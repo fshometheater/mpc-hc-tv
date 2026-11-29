@@ -79,8 +79,8 @@ and web interface are unchanged.
   the picture stays visible. **Every change applies instantly**: there's no Apply button like in madVR's own
   settings window, the picture updates while you change a value. On / off options are switches (OK or a
   click flips them); options with an on / off and a value keep both on one row (the value dimmed while off).
-  **Keys:** OK makes a setting active and Left / Right pick its part (value, switch, step size, mini-view
-  icon); OK on the value changes it with Left / Right, OK on the switch flips it, OK on the icon switches
+  **Keys:** OK makes a setting active and Left / Right pick its part (mini-view icon, step size, value,
+  switch); OK on the value changes it with Left / Right, OK on the switch flips it, OK on the icon switches
   the mini view. Up / Down always go on to the next setting. A number's **Step** chip picks how far each
   press moves it (auto, 1, 2, 5 ... 100; remembered per setting), and the option *Faster when holding
   Left / Right* (Appearance, off by default) speeds up a held key. In the **mini view**, Up / Down run

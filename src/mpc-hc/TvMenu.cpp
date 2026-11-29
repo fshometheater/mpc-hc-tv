@@ -2801,14 +2801,13 @@ std::vector<int> CTvMenu::MadVrParts(int row) const
     if (r.faded) {
         return parts; // only applies while an on / off above is on: can't be edited
     }
-    // In the order they're drawn: value, the switch of an on / off + value row, step size, mini-view icon
+    // In the order they're drawn, left to right: mini-view icon, step size, value, the switch of an on /
+    // off + value row. What only shows while the row is active (icon, step size) sits on the left, so
+    // the value and the switch stay where they are when the row becomes active or is turned on.
     const bool paired = r.data2 >= 0 && !r.prefix.IsEmpty();
     const bool hasValue = !r.value.IsEmpty() && !(r.data2 >= 0 && r.prefix != L"On"); // a paired value only while on
-    if (hasValue) {
-        parts.push_back(MvPartValue);
-    }
-    if (paired) {
-        parts.push_back(MvPartToggle); // OK on it flips the on / off
+    if (m_nMadVrSub != MvRoot) {
+        parts.push_back(MvPartMini);
     }
     if (hasValue) {
         // numbers: the step size the value changes by (Left / Right on it cycle the step sizes)
@@ -2816,11 +2815,23 @@ std::vector<int> CTvMenu::MadVrParts(int row) const
         if (MadVrDefs()[std::clamp(valueIndex, 0, MadVrSettingCount() - 1)].kind == MvKind::Int) {
             parts.push_back(MvPartStep);
         }
+        parts.push_back(MvPartValue);
     }
-    if (m_nMadVrSub != MvRoot) {
-        parts.push_back(MvPartMini);
+    if (paired) {
+        parts.push_back(MvPartToggle); // OK on it flips the on / off
     }
     return parts;
+}
+
+// The part a row starts on when it becomes active (or falls back to): its value, else its switch
+int CTvMenu::DefaultMadVrPart(const std::vector<int>& parts)
+{
+    for (int want : { static_cast<int>(MvPartValue), static_cast<int>(MvPartToggle) }) {
+        if (std::find(parts.begin(), parts.end(), want) != parts.end()) {
+            return want;
+        }
+    }
+    return parts.empty() ? -1 : parts.back();
 }
 
 void CTvMenu::StartMadVrEdit()
@@ -2829,7 +2840,7 @@ void CTvMenu::StartMadVrEdit()
     if (parts.empty()) {
         return;
     }
-    m_nMadVrPart = std::find(parts.begin(), parts.end(), MvPartValue) != parts.end() ? MvPartValue : parts[0];
+    m_nMadVrPart = DefaultMadVrPart(parts);
     m_bMadVrAdjust = false; // active; OK on the value starts changing it
     m_rowFade.valid = false;
     Render();
@@ -2855,7 +2866,7 @@ void CTvMenu::ToggleMadVrOnOff()
         const auto parts = MadVrParts(m_nFocus);
         if (std::find(parts.begin(), parts.end(), m_nMadVrPart) == parts.end()) {
             const bool hasToggle = std::find(parts.begin(), parts.end(), MvPartToggle) != parts.end();
-            m_nMadVrPart = hasToggle ? MvPartToggle : parts.empty() ? -1 : parts[0];
+            m_nMadVrPart = hasToggle ? MvPartToggle : DefaultMadVrPart(parts);
             m_bMadVrAdjust = false;
             Render();
         }
@@ -2915,7 +2926,7 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
     RebuildKeepingMadVrFocus(r.data); // shows what madVR now reports; rows may appear / go
     const auto parts = MadVrParts(m_nFocus);
     if (!parts.empty() && std::find(parts.begin(), parts.end(), m_nMadVrPart) == parts.end()) {
-        m_nMadVrPart = parts[0];
+        m_nMadVrPart = DefaultMadVrPart(parts);
         Render();
     }
 }
@@ -8210,7 +8221,7 @@ void CTvMenu::RenderPanel()
             const auto pickable = MadVrParts(i);
             auto parts = pickable;
             if (row.data2 >= 0 && !row.prefix.IsEmpty() && row.prefix != L"On" && !row.value.IsEmpty() && !row.faded) {
-                parts.insert(parts.begin(), MvPartValue); // off: its value still shows, faded back (not pickable)
+                parts.insert(parts.end() - 1, MvPartValue); // off: its value still shows left of the switch, faded back (not pickable)
             }
             const COLORREF rowBg = focused ? kFocusColor : kPanelColor;
             auto fadeBack = [&](COLORREF c, bool faded) { return faded ? Mix(c, rowBg, 0.75f) : c; };
@@ -8242,7 +8253,7 @@ void CTvMenu::RenderPanel()
                     continue; // the step size and the mini-view icon only while editing
                 }
                 if (!switchDrawn && part != MvPartMini && part != MvPartStep) {
-                    drawRowSwitch(); // right of the value, left of the step size and the mini-view icon
+                    drawRowSwitch(); // rightmost: the value, step size and mini-view icon to its left
                 }
                 if (part == MvPartToggle) {
                     continue; // the switch itself (drawn just above)
@@ -8550,15 +8561,16 @@ void CTvMenu::RenderPanel()
                 continue;
             }
             const float a = carAt(carAlpha, f) * carE;
-            const float h = carAt(carHt, f);
+            // the size of the slot it's rolling to: fixed while it moves (only its place and
+            // brightness ease), so the text never steps through font sizes
+            const float h = carHt[k + 3];
             if (a <= 0.01f) {
                 continue;
             }
             // at their full spacing: the growing strip uncovers them (clipped above), nothing squeezes
             const int top = y0 + static_cast<int>(std::lround(carAt(carTop, f)));
             // smaller further out ("further away"): text size and inset follow the height
-            // (even pixel sizes only: fewer fonts for the cache while rolling)
-            HFONT fontCar = MakeFont(std::max(2, static_cast<int>(std::lround(fontH * 0.41f * h / carH1)) * 2), FW_NORMAL);
+            HFONT fontCar = MakeFont(std::max(1, static_cast<int>(std::lround(fontH * 0.82f * h / carH1))), FW_NORMAL);
             const Row& nr = m_rows[idx];
             const bool paired = nr.data2 >= 0 && !nr.prefix.IsEmpty();
             const CStringW v = paired ? (nr.prefix == L"On" ? nr.value : CStringW(L"Off")) : nr.toggle >= 0 ? nr.prefix : nr.value;

@@ -132,6 +132,7 @@ public:
     static void OnUpdateCommand(CCmdUI* pCmdUI);             // check mark on View > TV Mode
 
     static bool IsOn();
+    static void AddMissingMenuItems(CMenu* pMenu); // TV items a translated menu lacks (OnInitMenuPopup)
     static bool RecommendedPending();    // the installer's "Apply recommended TV settings" box was ticked
     static void AskRecommendedOnFirstPortableStart(); // zip copy, first start: the same question as a dialog
     static void ApplyRecommendedSettings(CAppSettings& s); // its player settings (while settings load)

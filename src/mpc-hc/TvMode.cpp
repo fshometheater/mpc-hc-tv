@@ -496,7 +496,7 @@ namespace
             { _T("BackAction"), L"Back with nothing open", Fmt::Named, 0, Range(0, _countof(kBackActionNames) - 1, 1) },
             // off by default; the installer's recommended TV settings turn it on
             { _T("ResumeLast"), L"Resume the last file on start", Fmt::OnOff, 0, { 0, 1 } },
-            { _T("HoldSpeedupValues"), L"Faster when holding Up / Down", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("HoldSpeedupValues"), L"Faster when holding Left / Right", Fmt::OnOff, 0, { 0, 1 } },
             { _T("ClockFormat"), L"Clock", Fmt::Named, 0, { 0, 1, 2 } },
             // no key: MPC-HC's own logo setting (Options > Player > Logo), read and written live
             { nullptr, L"Logo", Fmt::Named, 1, { 0, 1, 2 } },

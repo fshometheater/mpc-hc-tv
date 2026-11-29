@@ -78,9 +78,13 @@ and web interface are unchanged.
   display (calibration, display modes, frame rate matching) and tools, edited live with a mini view so
   the picture stays visible. **Every change applies instantly**: there's no Apply button like in madVR's own
   settings window, the picture updates while you change a value. On / off options are switches (OK or a
-  click flips them); options with an on / off and a value keep both on one row. While editing a number,
-  a **Step** chip picks how far each press moves it (auto, 1, 2, 5 ... 100; remembered per setting), and the
-  option *Faster when holding Up / Down* (Appearance, off by default) speeds up a held key.
+  click flips them); options with an on / off and a value keep both on one row.
+  **Keys:** OK makes a setting active and Left / Right pick its part (value, switch, step size, mini-view
+  icon); OK on the value changes it with Left / Right, OK on the switch flips it, OK on the icon switches
+  the mini view. Up / Down always go on to the next setting. A number's **Step** chip picks how far each
+  press moves it (auto, 1, 2, 5 ... 100; remembered per setting), and the option *Faster when holding
+  Left / Right* (Appearance, off by default) speeds up a held key. In the **mini view**, Up / Down run
+  through all settings as one list, and the settings above and below show for a moment.
 - **LAV pages**: bitstreaming, DRC, output formats, hardware decoding, RGB levels, deinterlacing.
 
 <p align="center">

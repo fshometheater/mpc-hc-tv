@@ -750,7 +750,7 @@ namespace
             case TvOpt::MenuHideSec: return L"Close a menu on its own after this long without a key";
             case TvOpt::WrapAround: return L"Up on the first row goes to the last, Down on the last to the first";
             case TvOpt::WrapWhileHeld: return L"Also while a key is held: the list keeps going round instead of stopping at the end";
-            case TvOpt::HoldSpeedupValues: return L"Holding Up / Down on a madVR value changes it faster the longer it's held";
+            case TvOpt::HoldSpeedupValues: return L"Holding Left / Right on a madVR value changes it faster the longer it's held";
             case TvOpt::ClockFormat: return L"Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour";
             case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
@@ -2778,11 +2778,12 @@ void CTvMenu::RebuildKeepingMadVrFocus(int defIndex)
     Render();
 }
 
-// madVR rows: arrows only navigate (Up / Down within a column, Left / Right to the other column).
-// OK starts editing a row; while editing, Left / Right pick a part of the row (on / off, the
-// value, the mini-view icon) and Up / Down change it. OK on the icon shrinks the list to a small
-// strip at the top (just this row) so the picture can be seen changing; OK again brings the list
-// back. OK elsewhere or Back ends editing.
+// madVR rows: arrows navigate (Up / Down within a column, Left / Right to the other column). OK makes
+// a row active; Left / Right then pick its part (value, the switch of an on / off + value row, step size,
+// mini-view icon). OK on the value or step size changes it with Left / Right (OK or Back stops); OK on
+// the switch flips it; OK on the icon shrinks the list to a strip at the top (just this row) so the
+// picture can be seen changing, OK on it again brings the list back. Up / Down always go on to the next
+// setting; in the mini view through all settings as one list. Back steps out.
 namespace
 {
     enum MvPart { MvPartToggle = 0, MvPartValue = 1, MvPartMini = 2, MvPartStep = 3 };
@@ -2800,10 +2801,17 @@ std::vector<int> CTvMenu::MadVrParts(int row) const
     if (r.faded) {
         return parts; // only applies while an on / off above is on: can't be edited
     }
-    // the on / off of an on / off + value row is a switch that OK flips, not a part to pick
-    if (!r.value.IsEmpty() && !(r.data2 >= 0 && r.prefix != L"On")) {
-        parts.push_back(MvPartValue); // the number next to an on / off only while it's on
-        // numbers: the step size the value changes by (Up / Down on it cycle the step sizes)
+    // In the order they're drawn: value, the switch of an on / off + value row, step size, mini-view icon
+    const bool paired = r.data2 >= 0 && !r.prefix.IsEmpty();
+    const bool hasValue = !r.value.IsEmpty() && !(r.data2 >= 0 && r.prefix != L"On"); // a paired value only while on
+    if (hasValue) {
+        parts.push_back(MvPartValue);
+    }
+    if (paired) {
+        parts.push_back(MvPartToggle); // OK on it flips the on / off
+    }
+    if (hasValue) {
+        // numbers: the step size the value changes by (Left / Right on it cycle the step sizes)
         const int valueIndex = r.data2 >= 0 ? r.data2 : r.data;
         if (MadVrDefs()[std::clamp(valueIndex, 0, MadVrSettingCount() - 1)].kind == MvKind::Int) {
             parts.push_back(MvPartStep);
@@ -2822,6 +2830,7 @@ void CTvMenu::StartMadVrEdit()
         return;
     }
     m_nMadVrPart = std::find(parts.begin(), parts.end(), MvPartValue) != parts.end() ? MvPartValue : parts[0];
+    m_bMadVrAdjust = false; // active; OK on the value starts changing it
     m_rowFade.valid = false;
     Render();
 }
@@ -2841,18 +2850,13 @@ void CTvMenu::ToggleMadVrOnOff()
     m_nToggleAnimStart = GetTickCount64();
     StepMadVrSetting(r.data, +1);
     RebuildKeepingMadVrFocus(r.data); // shows what madVR now reports
-    if (m_nFocus < static_cast<int>(m_rows.size()) && m_rows[m_nFocus].prefix != L"On" && m_nMadVrPart >= 0) {
-        if (m_bMadVrCompact) {
-            m_nMadVrPart = -1; // mini view: stop editing, the strip stays
-            m_rowFade.valid = false;
-            Render();
-        } else {
-            EndMadVrEdit();
-        }
-    } else if (m_nMadVrPart >= 0) {
+    if (m_nMadVrPart >= 0) {
+        // the row stays active; a part that went away with the value (turned off) falls back to the switch
         const auto parts = MadVrParts(m_nFocus);
-        if (!parts.empty() && std::find(parts.begin(), parts.end(), m_nMadVrPart) == parts.end()) {
-            m_nMadVrPart = parts[0];
+        if (std::find(parts.begin(), parts.end(), m_nMadVrPart) == parts.end()) {
+            const bool hasToggle = std::find(parts.begin(), parts.end(), MvPartToggle) != parts.end();
+            m_nMadVrPart = hasToggle ? MvPartToggle : parts.empty() ? -1 : parts[0];
+            m_bMadVrAdjust = false;
             Render();
         }
     }
@@ -2861,11 +2865,12 @@ void CTvMenu::ToggleMadVrOnOff()
 void CTvMenu::EndMadVrEdit()
 {
     m_nMadVrPart = -1;
+    m_bMadVrAdjust = false;
     m_rowFade.valid = false;
     SetMadVrCompact(false); // draws (with the glide back when the strip was up)
 }
 
-// Up / Down (or the wheel) on the picked part: +1 up, -1 down
+// Left / Right while changing the picked part (or the wheel, the mouse's triangles): +1 right / up, -1 left / down
 void CTvMenu::MadVrEditStep(int dir, bool held)
 {
     if (m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size())) {
@@ -2876,7 +2881,7 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
     if (m_nMadVrPart == MvPartToggle) {
         StepMadVrSetting(r.data, +1); // on <-> off
     } else if (m_nMadVrPart == MvPartValue) {
-        // Hold speed-up (TV option, off by default): a held Up / Down moves by 2x, 5x, then 10x the step
+        // Hold speed-up (TV option, off by default): a held key moves by 2x, 5x, then 10x the step
         const ULONGLONG now = GetTickCount64();
         if (!held) {
             m_nMadVrHoldStart = now;
@@ -2888,7 +2893,7 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
         }
         StepMadVrSetting(valueIndex, dir, mult);
     } else if (m_nMadVrPart == MvPartStep) {
-        // cycle the step sizes (no wrap: Up = bigger, Down = smaller)
+        // cycle the step sizes (no wrap: Right = bigger, Left = smaller)
         if (held) {
             return; // one step size per press
         }
@@ -2905,11 +2910,7 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
         Render();
         return;
     } else {
-        // the mini / full icon: Up = mini view (the strip at the top), Down = full list
-        if (m_nMadVrPart == MvPartMini && m_bMadVrCompact != (dir > 0)) {
-            SetMadVrCompact(dir > 0);
-        }
-        return;
+        return; // the mini-view icon: OK switches the view
     }
     RebuildKeepingMadVrFocus(r.data); // shows what madVR now reports; rows may appear / go
     const auto parts = MadVrParts(m_nFocus);
@@ -2950,6 +2951,46 @@ void CTvMenu::MoveColumn(int dir)
         ShowScrollbar();
     }
     Render();
+}
+
+// Mini view: the settings as one list - down the left column, then the right one (headings and
+// settings that don't apply now left out). The setting before / after `row`, or -1.
+int CTvMenu::CompactNeighbour(int row, int dir) const
+{
+    std::vector<int> order;
+    for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
+        if (m_rows[i].kind == RowKind::MadVrSetting && (!IsSkipped(m_rows[i]) || i == row)) {
+            order.push_back(i);
+        }
+    }
+    std::stable_sort(order.begin(), order.end(), [this](int a, int b) {
+        return m_rows[a].col != m_rows[b].col ? m_rows[a].col < m_rows[b].col : m_rows[a].line < m_rows[b].line;
+    });
+    const auto it = std::find(order.begin(), order.end(), row);
+    if (it == order.end()) {
+        return -1;
+    }
+    const int pos = static_cast<int>(it - order.begin()) + (dir > 0 ? 1 : -1);
+    return (pos >= 0 && pos < static_cast<int>(order.size())) ? order[pos] : -1;
+}
+
+// Mini view Up / Down: the next setting of the one list; the neighbours show for a moment
+void CTvMenu::MoveCompact(int dir)
+{
+    const int next = CompactNeighbour(m_nFocus, dir);
+    if (next >= 0) {
+        m_nFocus = next;
+        ScrollFocusIntoView(); // where it is when the full list comes back
+    }
+    m_nCarouselShow = GetTickCount64();
+    m_rowFade.valid = false;
+    Render();
+}
+
+bool CTvMenu::CarouselWanted(ULONGLONG now) const
+{
+    return m_bMadVrCompact && m_page == Page::MadVR && m_nMadVrPart < 0 && m_nCarouselShow != 0 &&
+           now - m_nCarouselShow < 2000;
 }
 
 // Mouse on a madVR row: a click on another row starts editing it; on the edited row, a click on
@@ -3017,6 +3058,10 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
                     return true; // faded (needs the on / off on): can't be picked
                 }
                 m_nMadVrPart = hp.second; // the value itself: just picks it
+                m_bMadVrAdjust = false;
+                Render();
+            } else if (hp.second == MvPartValue || hp.second == MvPartStep) {
+                m_bMadVrAdjust = !m_bMadVrAdjust; // the picked value again: start / stop changing it
                 Render();
             }
             return true;
@@ -3139,26 +3184,50 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
         }
         return true;
     }
-    const bool editing = m_nMadVrPart >= 0 && m_rows[m_nFocus].kind == RowKind::MadVrSetting;
-    if (!editing) {
+    // A setting row: OK makes it active (Left / Right then pick its part: value, switch, step size,
+    // mini-view icon); OK on the value or step size changes it with Left / Right, OK on the switch flips
+    // it, OK on the icon switches the view. Up / Down always go on to the next setting.
+    const bool active = m_nMadVrPart >= 0 && m_rows[m_nFocus].kind == RowKind::MadVrSetting;
+    if (!active) {
         m_nMadVrPart = -1;
+        m_bMadVrAdjust = false;
+        if (m_bMadVrCompact) {
+            if (vk == VK_UP || vk == VK_DOWN) {
+                MoveCompact(vk == VK_DOWN ? 1 : -1); // one list, whatever the columns
+                return true;
+            }
+            if (vk == VK_LEFT || vk == VK_RIGHT) {
+                return true; // no columns in the mini view
+            }
+            return false;
+        }
         if (vk == VK_LEFT || vk == VK_RIGHT) {
             MoveColumn(vk == VK_RIGHT ? 1 : -1);
             return true;
         }
-        return false; // Up / Down move, OK opens / starts editing, Back as usual
+        return false; // Up / Down move, OK opens / activates, Back as usual
     }
     const auto parts = MadVrParts(m_nFocus);
     const int idx = static_cast<int>(std::find(parts.begin(), parts.end(), m_nMadVrPart) - parts.begin());
+    const bool adjusting = MadVrAdjusting() && (m_nMadVrPart == MvPartValue || m_nMadVrPart == MvPartStep);
     switch (vk) {
         case VK_UP:
         case VK_DOWN:
-            if (!(isRepeat && m_nMadVrPart == MvPartToggle)) {
-                MadVrEditStep(vk == VK_UP ? 1 : -1, isRepeat);
+            // always on to the next setting; the row stops being active
+            m_nMadVrPart = -1;
+            m_bMadVrAdjust = false;
+            m_rowFade.valid = false;
+            if (m_bMadVrCompact) {
+                MoveCompact(vk == VK_DOWN ? 1 : -1);
+                return true;
             }
-            return true;
+            return false; // the list moves as usual
         case VK_LEFT:
         case VK_RIGHT: {
+            if (adjusting) {
+                MadVrEditStep(vk == VK_RIGHT ? 1 : -1, isRepeat);
+                return true;
+            }
             const int next = std::clamp(idx + (vk == VK_RIGHT ? 1 : -1), 0, static_cast<int>(parts.size()) - 1);
             if (next < static_cast<int>(parts.size()) && parts[next] != m_nMadVrPart) {
                 m_nMadVrPart = parts[next];
@@ -3167,20 +3236,25 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
             return true;
         }
         case VK_RETURN:
-            // Editing: OK flips the on / off of an on / off + value row (Back is done); on a value
-            // without an on / off it only toggles the mini view when that icon is picked
             if (!isRepeat) {
-                const Row& cur = m_rows[m_nFocus];
-                if (cur.data2 >= 0 && !cur.prefix.IsEmpty()) {
+                if (m_nMadVrPart == MvPartToggle) {
                     ToggleMadVrOnOff();
                 } else if (m_nMadVrPart == MvPartMini) {
                     SetMadVrCompact(!m_bMadVrCompact); // mini view on / off
+                } else {
+                    m_bMadVrAdjust = !m_bMadVrAdjust; // start / stop changing the value (step size)
+                    Render();
                 }
             }
             return true;
         case VK_ESCAPE:
         case VK_BACK:
         case VK_BROWSER_BACK:
+            if (!isRepeat && adjusting) {
+                m_bMadVrAdjust = false; // stop changing it; the row stays active
+                Render();
+                return true;
+            }
             if (!isRepeat) {
                 if (m_bMadVrCompact) {
                     // mini view: first Back stops editing but stays small, so Up / Down roll
@@ -4972,8 +5046,10 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             }
             if (m_page != Page::Bar && m_page != Page::MiniSeek) {
                 const int dir = GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? -1 : 1;
-                if (IsInfoPage(m_page) || m_bMadVrCompact) {
-                    Move(dir * (IsInfoPage(m_page) ? 3 : 1)); // info panels scroll by line; the mini view steps rows
+                if (m_bMadVrCompact && m_page == Page::MadVR) {
+                    MoveCompact(dir); // the mini view steps through its one list
+                } else if (IsInfoPage(m_page)) {
+                    Move(dir * 3); // info panels scroll by line
                 } else {
                     // lists: the wheel scrolls the page, 2 lines per notch (finer wheels in proportion), gliding
                     ScrollBy(-GET_WHEEL_DELTA_WPARAM(pMsg->wParam) / static_cast<float>(WHEEL_DELTA) * 2.0f);
@@ -5023,6 +5099,9 @@ void CTvMenu::Close()
     m_bBarEditCarry = false;
     m_bMadVrCompact = false;
     m_nMadVrPart = -1;
+    m_bMadVrAdjust = false;
+    m_nCarouselShow = 0;
+    m_fCarousel = 0.0f;
     m_crumbs.clear();
     ApplyPending(); // a track picked with Left/Right counts as chosen
     m_rtPreview = -1;
@@ -5091,6 +5170,9 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_fMorph = 1.0f;
     m_bMadVrCompact = false;
     m_nMadVrPart = -1;
+    m_bMadVrAdjust = false;
+    m_nCarouselShow = 0;
+    m_fCarousel = 0.0f;
     m_bModeTagArmed = false;
     m_page = page;
     if (page != Page::Scopes) {
@@ -5628,7 +5710,7 @@ void CTvMenu::BuildRowsContent()
                     m_rows.back().value = MadVrHdrSummary();
                 }
                 addSub(MvUpRefine, L"Upscaling refinement");
-                addSub(MvSmoothMotion, L"Smooth motion");
+                addSettings(MvSmoothMotion); // one on / off + mode row: right here, no submenu
                 addSub(MvTradeQuality, L"Trade quality for performance");
                 const int tradeOn = MadVrTradeQualityCount(m_pMadVr);
                 m_rows.back().value = tradeOn < 0 ? CStringW() : tradeOn == 0 ? CStringW(L"None") : [tradeOn] {
@@ -6397,7 +6479,7 @@ void CTvMenu::Activate()
                 ToggleMadVrOnOff(); // an on / off + value that's off: OK turns it on ...
                 StartMadVrEdit();   // ... and edits its value
             } else {
-                StartMadVrEdit(); // OK starts editing: Up / Down change, OK flips an on / off, Back is done
+                StartMadVrEdit(); // OK makes the row active: Left / Right pick a part, OK on it changes / flips it
             }
             break;
         case RowKind::MadVrStats:
@@ -7161,6 +7243,10 @@ void CTvMenu::OnTick()
     if (m_fScroll > 0.0f && !m_bMouseRightEdge && m_nScrollShownAt != 0 && tickNow - m_nScrollShownAt >= 900) {
         m_bDirty = true;
     }
+    // Mini view neighbours: their 2 s are up (or the row became active): one redraw starts the fold
+    if (m_fCarousel > 0.0f && !CarouselWanted(tickNow)) {
+        m_bDirty = true;
+    }
     if (m_bDirty && !rendered) {
         Render(); // a throttled mouse redraw
         rendered = true;
@@ -7524,6 +7610,8 @@ void CTvMenu::SetMadVrCompact(bool on)
         m_fFade = std::min(m_fFade, 0.3f);
     }
     m_bMadVrCompact = on;
+    m_nCarouselShow = 0; // the neighbours only after an Up / Down in the mini view
+    m_fCarousel = 0.0f;
     m_rowFade.valid = false;
     if (anim && on && rowTop != INT_MIN) {
         m_morphFromRow = rowTop; // RenderPanel turns this into the glide distance
@@ -7759,13 +7847,42 @@ void CTvMenu::RenderPanel()
             }
         }
     }
+    // Mini view after an Up / Down: the settings above and below show for a moment (dimmed, smaller),
+    // the strip growing to fit them; they fold away after 2 s or when the row is made active. Eased,
+    // as fast as the Animations option (Off: at once); redraws only while it moves.
+    int carH = 0, carPrev = -1, carNext = -1;
+    float carE = 0.0f;
+    const int carRowH = rowH * 78 / 100;
+    if (compact) {
+        const ULONGLONG now = GetTickCount64();
+        const float target = CarouselWanted(now) ? 1.0f : 0.0f;
+        const float anim = CTvMode::AnimScale();
+        if (anim <= 0.0f) {
+            m_fCarousel = target;
+        } else if (m_fCarousel != target) {
+            const float ms = static_cast<float>(std::min<ULONGLONG>(now - m_nCarouselStepAt, 50)); // no jump after idle
+            const float step = ms / (200.0f * anim);
+            m_fCarousel = target > m_fCarousel ? std::min(target, m_fCarousel + step) : std::max(target, m_fCarousel - step);
+            if (m_fCarousel != target) {
+                m_bDirty = true; // next frame
+            }
+        }
+        m_nCarouselStepAt = now;
+        carE = m_fCarousel * m_fCarousel * (3.0f - 2.0f * m_fCarousel); // smoothstep
+        if (carE > 0.0f) {
+            carPrev = CompactNeighbour(m_nFocus, -1);
+            carNext = CompactNeighbour(m_nFocus, +1);
+            carH = static_cast<int>(std::lround(carE * carRowH));
+        }
+    }
+    const int listH = visible * rowH + 2 * carH;
     // TV options pages: one line explaining the focused option, between the list and the key hints
     const bool hasHelp = (m_page == Page::OptionsSection || m_page == Page::SubStyle) && !compact;
     const int helpH = hasHelp ? unit * 8 / 10 : 0;
-    const int panelH = pad + titleH + visible * rowH + helpH + hintH + pad;
+    const int panelH = pad + titleH + listH + helpH + hintH + pad;
     // the help and hint lines change with the focus: they crossfade along with the two rows
     // (kept inside the rounded corners: blending the full width would paint them square)
-    const RECT rFooter = { pad, pad + titleH + visible * rowH, panelW - pad, panelH - pad };
+    const RECT rFooter = { pad, pad + titleH + listH, panelW - pad, panelH - pad };
 
     // Hit areas for the mouse (output coordinates)
     const int panelX = (outW - panelW) / 2;
@@ -7800,10 +7917,10 @@ void CTvMenu::RenderPanel()
             return RECT {};
         }
         const int x = pad + (compact ? 0 : rr.col) * (colW + colGap);
-        const int y = pad + titleH + v * rowH - offPx;
+        const int y = pad + titleH + carH + v * rowH - offPx; // carH: mini view neighbours above
         return { x, y, x + colW, y + rowH };
     };
-    const int listTop = pad + titleH, listBottom = pad + titleH + visible * rowH;
+    const int listTop = pad + titleH, listBottom = pad + titleH + listH;
     for (int i = 0; i < count; i++) {
         const RECT rr = rowRect(i);
         if (!IsRectEmpty(&rr)) {
@@ -8065,8 +8182,14 @@ void CTvMenu::RenderPanel()
             bool switchDrawn = !paired;
             auto drawRowSwitch = [&]() {
                 const float cy = (r.top + r.bottom) / 2.0f;
-                const float xl = drawSwitch(static_cast<float>(x), cy, row.prefix == L"On", focused, row.faded, ToggleKey(row));
                 const float h = fontH * 0.95f;
+                if (editing && m_nMadVrPart == MvPartToggle) {
+                    // the picked part: the same see-through chip as a picked value, behind the switch
+                    const float l = x - h * 1.8f - chipPad, rgt = static_cast<float>(x + chipPad);
+                    const float t = static_cast<float>(r.top + rowH / 8), b = static_cast<float>(r.bottom - rowH / 8 + 1);
+                    canvas.FillRoundPolyAA({ { l, t }, { rgt, t }, { rgt, b }, { l, b } }, (b - t) * 0.35f, Mix(rowBg, kPanelColor, 0.3f));
+                }
+                const float xl = drawSwitch(static_cast<float>(x), cy, row.prefix == L"On", focused, row.faded, ToggleKey(row));
                 m_hitMadVrParts.push_back({ RECT { panelX + static_cast<LONG>(xl) - pad / 2, panelY + static_cast<LONG>(cy - h),
                                                    panelX + x + pad / 2, panelY + static_cast<LONG>(cy + h) }, kHitSwitchBase + i });
                 x = static_cast<int>(xl) - pad;
@@ -8080,6 +8203,9 @@ void CTvMenu::RenderPanel()
                 if (!switchDrawn && part != MvPartMini && part != MvPartStep) {
                     drawRowSwitch(); // right of the value, left of the step size and the mini-view icon
                 }
+                if (part == MvPartToggle) {
+                    continue; // the switch itself (drawn just above)
+                }
                 const bool icon = (part == MvPartMini);
                 const int valueIndex = row.data2 >= 0 ? row.data2 : row.data;
                 HFONT f = icon ? fontMdl : fontRow;
@@ -8088,13 +8214,15 @@ void CTvMenu::RenderPanel()
                                    : part == 0          ? row.prefix
                                                         : row.value;
                 const bool picked = editing && part == m_nMadVrPart;
-                const bool arrows = picked && !icon; // Up / Down change it
+                // picked: room for the Left / Right arrows from the start, drawn while it's being changed
+                // (OK on it), so nothing moves when changing starts or the value changes
+                const bool reserve = picked && !icon;
+                const bool arrows = reserve && MadVrAdjusting();
                 const bool faded = row.faded || (part == 1 && row.data2 >= 0 && row.prefix != L"On");
-                const int triW = arrows ? TextWidth(hdc, fontHint, kTriUp) : 0;
+                const int triW = reserve ? TextWidth(hdc, fontHint, kTriLeft) : 0;
                 int textW = TextWidth(hdc, f, s);
-                if (arrows) {
-                    // Editing: as wide as the widest value this setting can show, so the arrows don't
-                    // move while Up / Down change it (the value is centred between them)
+                if (reserve) {
+                    // as wide as the widest value this setting can show (the value is centred)
                     if (part == MvPartStep) {
                         for (int st : kMadVrSteps) {
                             textW = std::max(textW, TextWidth(hdc, f, MadVrStepText(valueIndex, st)));
@@ -8106,7 +8234,7 @@ void CTvMenu::RenderPanel()
                         }
                     }
                 }
-                const int w = textW + (arrows ? 2 * (triW + triGap) : 0);
+                const int w = textW + (reserve ? 2 * (triW + triGap) : 0);
                 RECT rc = { x - w - chipPad * 2, r.top + rowH / 8, x, r.bottom - rowH / 8 };
                 if (picked) {
                     // 70 % see-through panel colour over the highlight, rounded (anti-aliased)
@@ -8118,17 +8246,19 @@ void CTvMenu::RenderPanel()
                                            rad, Mix(rowBg, kPanelColor, 0.3f));
                 }
                 const COLORREF c = fadeBack(picked ? kTextColor : focused ? kFocusDimTextColor : kDimTextColor, faded);
-                if (arrows) {
+                if (reserve) {
                     RECT rDown = { rc.left + chipPad, rc.top, rc.left + chipPad + triW, rc.bottom };
                     RECT rUp = { rc.right - chipPad - triW, rc.top, rc.right - chipPad, rc.bottom };
                     RECT rText = { rDown.right + triGap, rc.top, rUp.left - triGap, rc.bottom };
-                    DrawLine(hdc, fontHint, c, kTriDown, rDown, DT_CENTER);
                     DrawLine(hdc, f, c, s, rText, DT_CENTER);
-                    DrawLine(hdc, fontHint, c, kTriUp, rUp, DT_CENTER);
-                    // mouse: the triangles change the value (a bit wider than drawn), tested first
-                    m_hitMadVrParts.insert(m_hitMadVrParts.begin(),
-                                           { { RECT { panelX + rc.left, panelY + rc.top, panelX + rText.left, panelY + rc.bottom }, kHitTriDown },
-                                             { RECT { panelX + rText.right, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, kHitTriUp } });
+                    if (arrows) {
+                        DrawLine(hdc, fontHint, c, kTriLeft, rDown, DT_CENTER);
+                        DrawLine(hdc, fontHint, c, kTriRight, rUp, DT_CENTER);
+                        // mouse: the triangles change the value (a bit wider than drawn), tested first
+                        m_hitMadVrParts.insert(m_hitMadVrParts.begin(),
+                                               { { RECT { panelX + rc.left, panelY + rc.top, panelX + rText.left, panelY + rc.bottom }, kHitTriDown },
+                                                 { RECT { panelX + rText.right, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, kHitTriUp } });
+                    }
                 } else {
                     DrawLine(hdc, f, c, s, rc, DT_CENTER);
                 }
@@ -8356,6 +8486,36 @@ void CTvMenu::RenderPanel()
         }
     }
 
+    // Mini view neighbours (see carousel above): label and value, smaller and dimmed, sliding out from
+    // behind the strip's row; clipped to the list area so they never cover the hint line
+    if (carE > 0.0f && (carPrev >= 0 || carNext >= 0)) {
+        HFONT fontCar = MakeFont(fontH * 82 / 100, FW_NORMAL);
+        const COLORREF cLabel = Mix(kPanelColor, kTextColor, 0.55f * carE);
+        const COLORREF cValue = Mix(kPanelColor, kDimTextColor, 0.75f * carE);
+        const int saved = SaveDC(hdc);
+        IntersectClipRect(hdc, 0, listTop, panelW, listBottom);
+        auto drawNeighbour = [&](int idx, int top) {
+            const Row& nr = m_rows[idx];
+            const bool paired = nr.data2 >= 0 && !nr.prefix.IsEmpty();
+            const CStringW v = paired ? (nr.prefix == L"On" ? nr.value : CStringW(L"Off")) : nr.toggle >= 0 ? nr.prefix : nr.value;
+            const int inset = pad * 2; // a little narrower than the strip's row: "further away"
+            RECT rr = { inset, top, panelW - inset, top + carRowH };
+            const int valueW = TextWidth(hdc, fontCar, v);
+            RECT rv = { std::max<int>(rr.left, rr.right - valueW), rr.top, rr.right, rr.bottom };
+            RECT rl = { rr.left, rr.top, std::max<int>(rr.left, rv.left - pad), rr.bottom };
+            DrawLine(hdc, fontCar, cLabel, nr.text, rl, DT_LEFT);
+            DrawLine(hdc, fontCar, cValue, v, rv, DT_RIGHT);
+        };
+        if (carPrev >= 0) {
+            drawNeighbour(carPrev, listTop + carH - carRowH);
+        }
+        if (carNext >= 0) {
+            drawNeighbour(carNext, listTop + carH + rowH);
+        }
+        RestoreDC(hdc, saved);
+        ReleaseFont(fontCar);
+    }
+
     // Key hint, with a marker when rows are hidden below
     CStringW hint;
     const bool madVrRow = m_page == Page::MadVR && m_nFocus < count && m_rows[m_nFocus].kind == RowKind::MadVrSetting;
@@ -8364,21 +8524,20 @@ void CTvMenu::RenderPanel()
         hint = L"OK remove this mode   Back keep it";
     } else if (tagRow) {
         hint.Format(L"%s%s pick   %s move   OK remove...   Back return", kTriLeft, kTriRight, kArrowUpDown);
-    } else if (madVrRow && m_nMadVrPart == MvPartStep) {
-        hint.Format(L"%s step size   %s%s pick   Back done", kArrowUpDown, kTriLeft, kTriRight);
-    } else if (madVrRow && m_nMadVrPart == 2) {
-        hint.Format(L"%s mini view   %s full list   %s%s pick   %sBack done", kTriUp, kTriDown, kTriLeft, kTriRight,
-                    (m_rows[m_nFocus].data2 >= 0 && !m_rows[m_nFocus].prefix.IsEmpty()) ? L"OK on / off   " : L"");
+    } else if (madVrRow && MadVrAdjusting()) {
+        hint.Format(L"%s%s %s   OK done   %s next setting", kTriLeft, kTriRight,
+                    m_nMadVrPart == MvPartStep ? L"step size" : L"change", kArrowUpDown);
     } else if (madVrRow && m_nMadVrPart >= 0) {
-        hint.Format(L"%s change   %s%s pick   %sBack done", kArrowUpDown, kTriLeft, kTriRight,
-                    (m_rows[m_nFocus].data2 >= 0 && !m_rows[m_nFocus].prefix.IsEmpty()) ? L"OK on / off   " : L"");
+        hint.Format(L"OK %s   %s%s pick   %s next setting   Back done",
+                    m_nMadVrPart == MvPartToggle ? L"on / off" : m_nMadVrPart == MvPartMini ? (m_bMadVrCompact ? L"full list" : L"mini view") : L"change",
+                    kTriLeft, kTriRight, kArrowUpDown);
     } else if (compact) {
-        hint.Format(L"%s next setting   %sOK edit   Back full list", kArrowUpDown,
-                    m_bTwoColumns ? (CStringW(kTriLeft) + kTriRight + L" column   ").GetString() : L"");
+        hint.Format(L"%s next setting   OK %s   Back full list", kArrowUpDown,
+                    m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
     } else if (m_page == Page::MadVR && m_nFocus < count) {
         hint.Format(L"%s move   %sOK %s   Back return", kArrowUpDown,
                     m_bTwoColumns ? (CStringW(kTriLeft) + kTriRight + L" column   ").GetString() : L"",
-                    madVrRow ? (m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"edit") : L"select");
+                    madVrRow && m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
     } else if (m_page == Page::Main) {
         hint.Format(L"%s move   %s%s change   OK open   Back return", kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_nListenKey >= 0) {
@@ -8418,11 +8577,11 @@ void CTvMenu::RenderPanel()
             }
         }
         HFONT fontHelp = MakeFont(fontH * 72 / 100, FW_NORMAL);
-        RECT rHelp = { pad * 2, pad + titleH + visible * rowH, panelW - pad * 2, pad + titleH + visible * rowH + helpH };
+        RECT rHelp = { pad * 2, pad + titleH + listH, panelW - pad * 2, pad + titleH + listH + helpH };
         DrawLine(hdc, fontHelp, Mix(kTextColor, kPanelColor, 0.25f), help, rHelp, DT_LEFT);
         ReleaseFont(fontHelp);
     }
-    RECT rHint = { pad * 2, pad + titleH + visible * rowH + helpH, panelW - pad * 2, panelH - pad };
+    RECT rHint = { pad * 2, pad + titleH + listH + helpH, panelW - pad * 2, panelH - pad };
     if (showHints) {
         DrawLine(hdc, fontHint, kDimTextColor, hint, rHint, DT_LEFT);
         if (m_nScroll + visible < lineCount && !compact) {

@@ -519,12 +519,58 @@ namespace
         return std::clamp(r + 0.5f - std::sqrt(dx * dx + dy * dy), 0.0f, 1.0f);
     }
 
+    // Areas of a drawing that are only a mix of the panel colour and one colour drawn on it (the bar's
+    // focus circles, which fade in and out): there the opacity follows the mix exactly, as a see-through
+    // layer would. WithAlpha's guess by colour distance turns a faint or edge pixel almost solid, which
+    // showed as a dark disc with hard edges while a circle faded. Kept per content slot, refilled with
+    // each drawing.
+    struct LinearArea {
+        RECT r;
+        COLORREF content;
+    };
+    std::vector<LinearArea> g_linear[SlotCount];
+
+    // px as a mix of kPanelColor (opacity bgA) and `content` (fullA): its alpha and colour as that layer
+    // would give them. False when px isn't such a mix (an icon or text on it): WithAlpha decides then.
+    bool MixAlpha(DWORD px, COLORREF content, BYTE bgA, BYTE fullA, DWORD& out)
+    {
+        const int v[3] = { static_cast<int>(px & 0xFF), static_cast<int>((px >> 8) & 0xFF), static_cast<int>((px >> 16) & 0xFF) };
+        const int p[3] = { GetBValue(kPanelColor), GetGValue(kPanelColor), GetRValue(kPanelColor) };
+        const int c[3] = { GetBValue(content), GetGValue(content), GetRValue(content) };
+        int num = 0, den = 0;
+        for (int i = 0; i < 3; i++) {
+            num += (v[i] - p[i]) * (c[i] - p[i]);
+            den += (c[i] - p[i]) * (c[i] - p[i]);
+        }
+        if (den < 64) {
+            return false; // content too close to the panel colour to tell
+        }
+        const float f = std::clamp(static_cast<float>(num) / den, 0.0f, 1.0f);
+        for (int i = 0; i < 3; i++) {
+            if (std::abs(v[i] - (p[i] + f * (c[i] - p[i]))) > 10.0f) {
+                return false;
+            }
+        }
+        const float a = bgA + f * (fullA - bgA);
+        if (a < 0.5f) {
+            out = 0;
+            return true;
+        }
+        DWORD rgb = 0;
+        for (int i = 0; i < 3; i++) {
+            const float ch = ((1.0f - f) * bgA * p[i] + f * fullA * c[i]) / a;
+            rgb |= static_cast<DWORD>(std::clamp(static_cast<int>(ch + 0.5f), 0, 255)) << (8 * i);
+        }
+        out = rgb | (static_cast<DWORD>(a + 0.5f) << 24);
+        return true;
+    }
+
     // dst (w x h) = src rect (sx, sy, w, h) with straight alpha `alpha` (0 outside the rounded
     // rectangle of the whole w x h picture), moved down by dy rows (up if negative; uncovered rows
     // are transparent), and `holes` (picture coordinates) left transparent.
     // full: alpha of what's drawn on the panel background (see WithAlpha); 0 = the same as `alpha`
     void Compose(const BYTE* src, int srcW, int sx, int sy, int w, int h, BYTE* dst, int radius, BYTE alpha, int dy,
-                 const RECT* holes = nullptr, int holeCount = 0, BYTE full = 0)
+                 const RECT* holes = nullptr, int holeCount = 0, BYTE full = 0, const std::vector<LinearArea>* linear = nullptr)
     {
         const int r = std::max(0, std::min(radius, std::min(w, h) / 2));
         if (full < alpha) {
@@ -548,6 +594,20 @@ namespace
                     lastOut = WithAlpha(v, alpha, full);
                 }
                 out[x] = lastOut;
+            }
+            if (linear) {
+                for (const LinearArea& la : *linear) {
+                    if (sy + py < la.r.top || sy + py >= la.r.bottom) {
+                        continue;
+                    }
+                    const int lx0 = std::clamp(static_cast<int>(la.r.left) - sx, 0, w), lx1 = std::clamp(static_cast<int>(la.r.right) - sx, 0, w);
+                    for (int x = lx0; x < lx1; x++) {
+                        DWORD v;
+                        if (MixAlpha(in[x] & 0x00FFFFFF, la.content, alpha, full, v)) {
+                            out[x] = v;
+                        }
+                    }
+                }
             }
             if (r > 0 && (py < r || py >= h - r)) {
                 for (int x = 0; x < w; x = (x == r - 1) ? std::max(r, w - r) : x + 1) {
@@ -583,10 +643,26 @@ namespace
             const BYTE* pb = b + (row + x0) * 4;
             DWORD* out = reinterpret_cast<DWORD*>(dst) + row;
             for (int x = x0; x < x1; x++, pa += 4, pb += 4) {
-                const int c0 = pa[0] + (((pb[0] - pa[0]) * ti) >> 8);
-                const int c1 = pa[1] + (((pb[1] - pa[1]) * ti) >> 8);
-                const int c2 = pa[2] + (((pb[2] - pa[2]) * ti) >> 8);
-                out[x] = full ? WithAlpha((static_cast<DWORD>(c2) << 16) | (static_cast<DWORD>(c1) << 8) | static_cast<DWORD>(c0), alpha, full) : 0;
+                if (!full) {
+                    out[x] = 0;
+                    continue;
+                }
+                // each picture with its own opacity, then blended as see-through layers (premultiplied):
+                // a fading highlight thins out instead of turning into a solid dark box
+                const DWORD va = WithAlpha(*reinterpret_cast<const DWORD*>(pa) & 0x00FFFFFF, alpha, full);
+                const DWORD vb = WithAlpha(*reinterpret_cast<const DWORD*>(pb) & 0x00FFFFFF, alpha, full);
+                const int aa = static_cast<int>(va >> 24), ab = static_cast<int>(vb >> 24);
+                const int a = aa + (((ab - aa) * ti) >> 8);
+                if (a <= 0) {
+                    out[x] = 0;
+                    continue;
+                }
+                DWORD rgb = 0;
+                for (int i = 0; i < 3; i++) {
+                    const int pm = static_cast<int>((va >> (8 * i)) & 0xFF) * aa * (256 - ti) + static_cast<int>((vb >> (8 * i)) & 0xFF) * ab * ti;
+                    rgb |= static_cast<DWORD>(std::min(255, (pm + a * 128) / (a * 256))) << (8 * i);
+                }
+                out[x] = rgb | (static_cast<DWORD>(a) << 24);
             }
         }
     }
@@ -7438,7 +7514,7 @@ void CTvMenu::Present(int elem, int slot, int x, int y, int radius, BYTE alpha, 
     }
     const BYTE outAlpha = static_cast<BYTE>(alpha * fade + 0.5f);   // the background
     const BYTE outFull = static_cast<BYTE>(255 * fade + 0.5f);      // text etc. on it (solid)
-    Compose(c->Bits(), w, 0, 0, w, h, bits, radius, outAlpha, dy, nullptr, 0, outFull);
+    Compose(c->Bits(), w, 0, 0, w, h, bits, radius, outAlpha, dy, nullptr, 0, outFull, g_linear[slot].empty() ? nullptr : &g_linear[slot]);
     // Focus crossfade: the two rows blend from the kept "before" picture to the new drawing, inside
     // this same picture (one element, so madVR always shows a complete page).
     CDibCanvas* was = g_content[SlotXfade].get();
@@ -8720,6 +8796,13 @@ void CTvMenu::RenderBar(bool preview)
     if (!canvas.IsValid()) {
         return;
     }
+    // focus circles / pills: see-through exactly by their mix with the panel (LinearArea)
+    auto& linear = g_linear[preview ? SlotPreview : SlotBar];
+    linear.clear();
+    auto markLinear = [&](float cx, float cy, float rx, float ry, COLORREF col) {
+        linear.push_back({ RECT { static_cast<LONG>(cx - rx) - 2, static_cast<LONG>(cy - ry) - 2, static_cast<LONG>(cx + rx) + 3,
+                                  static_cast<LONG>(cy + ry) + 3 }, col });
+    };
     HDC hdc = canvas.DC();
     SetBkMode(hdc, TRANSPARENT);
     RECT all = { 0, 0, outW, barH };
@@ -8988,6 +9071,7 @@ void CTvMenu::RenderBar(bool preview)
             const float hw = unit * 0.22f, hh = unit * 0.55f;
             canvas.FillRoundPolyAA({ { sx - hw, buttonCy - hh }, { sx + hw, buttonCy - hh }, { sx + hw, buttonCy + hh }, { sx - hw, buttonCy + hh } },
                                    hw, selColor);
+            markLinear(static_cast<float>(sx), static_cast<float>(buttonCy), hw, hh, selColor);
             editLabelX = sx;
         }
         const int lineW = std::max(1, unit / 20);
@@ -9008,6 +9092,7 @@ void CTvMenu::RenderBar(bool preview)
         for (const auto& p : placed) {
             if (p.first.li == editSelLi) {
                 canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, selColor);
+                markLinear(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, cell * 0.45f, selColor);
                 editLabelX = p.second;
             }
         }
@@ -9015,6 +9100,7 @@ void CTvMenu::RenderBar(bool preview)
         for (const auto& p : placed) {
             if (p.first.li == listSelLi) {
                 canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, selColor);
+                markLinear(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, cell * 0.45f, selColor);
             }
         }
     } else if (barRow == 1) {
@@ -9032,6 +9118,8 @@ void CTvMenu::RenderBar(bool preview)
             if (amount > 0.0f) {
                 canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f,
                                     Mix(kPanelColor, kFocusColor, amount));
+                // a faded circle is a mix of panel and accent: its opacity follows that mix
+                markLinear(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, cell * 0.45f, kFocusColor);
             }
         }
     }

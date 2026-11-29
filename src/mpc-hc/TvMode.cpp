@@ -117,6 +117,19 @@ namespace
                     s.eAfterPlayback = static_cast<CAppSettings::AfterPlayback>(*set);
                 }
                 return true;
+            case TvOpt::LogoChoice:
+                // Options > Player > Logo: MPC-HC's default (-1), the TV logo, or the blank one (black)
+                if (get) {
+                    *get = s.fLogoExternal ? 0 : s.nLogoId == IDF_LOGO_TV ? 1 : s.nLogoId == IDF_LOGO_TV_BLANK ? 2 : 0;
+                }
+                if (set) {
+                    s.fLogoExternal = false;
+                    s.nLogoId = *set == 1 ? IDF_LOGO_TV : *set == 2 ? IDF_LOGO_TV_BLANK : -1;
+                    if (CMainFrame* pMainFrame = AfxGetMainFrame()) {
+                        pMainFrame->UpdateControlState(CMainFrame::UPDATE_LOGO); // shows it right away
+                    }
+                }
+                return true;
             default:
                 return false;
         }
@@ -220,6 +233,8 @@ namespace
     const LPCWSTR kHoldOkNames[] = { L"Off", L"Opens Info", L"Opens Settings" };
     const LPCWSTR kBackActionNames[] = { L"Opens the power menu", L"Exits fullscreen", L"Exits the player" };
     // in the order of MPC-HC's AfterPlayback values
+    const LPCWSTR kClockNames[] = { L"Windows setting", L"24-hour", L"12-hour" };
+    const LPCWSTR kLogoNames[] = { L"MPC-HC", L"MPC-HC TV", L"Black" };
     const LPCWSTR kAfterPlaybackNames[] = { L"Do nothing", L"Play the next file in the folder", L"Go back to the start",
                                             L"Turn the display off", L"Close the file", L"Exit the player" };
 
@@ -249,6 +264,10 @@ namespace
                 return pick(kBackActionNames, _countof(kBackActionNames));
             case TvOpt::AfterPlayback:
                 return pick(kAfterPlaybackNames, _countof(kAfterPlaybackNames));
+            case TvOpt::ClockFormat:
+                return pick(kClockNames, _countof(kClockNames));
+            case TvOpt::LogoChoice:
+                return pick(kLogoNames, _countof(kLogoNames));
             case TvOpt::BackgroundColour:
                 return v == CTvMode::kCustomBackground ? CStringW(L"Custom")
                                                        : CStringW(kBackgrounds[std::clamp(v, 0, static_cast<int>(_countof(kBackgrounds)) - 1)].name);
@@ -478,6 +497,9 @@ namespace
             // off by default; the installer's recommended TV settings turn it on
             { _T("ResumeLast"), L"Resume the last file on start", Fmt::OnOff, 0, { 0, 1 } },
             { _T("HoldSpeedupValues"), L"Faster when holding Up / Down", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("ClockFormat"), L"Clock", Fmt::Named, 0, { 0, 1, 2 } },
+            // no key: MPC-HC's own logo setting (Options > Player > Logo), read and written live
+            { nullptr, L"Logo", Fmt::Named, 1, { 0, 1, 2 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },
@@ -575,6 +597,37 @@ void CTvMode::SetTvPresetLayout(bool minimal)
 bool CTvMode::RecommendedPending()
 {
     return GetInt(_T("ApplyRecommended"), 0) == 1;
+}
+
+// Zip / portable copy (no installer's uninstaller next to the player), first start: ask once whether to
+// apply the recommended TV settings, the same as the installer's box. Yes asks for them like the
+// installer does (they are applied on this very start). Asked only once, whatever the answer.
+void CTvMode::AskRecommendedOnFirstPortableStart()
+{
+    if (GetInt(_T("PortableAsked"), 0) != 0 || RecommendedPending()) {
+        return;
+    }
+    wchar_t exe[MAX_PATH] = {};
+    GetModuleFileNameW(nullptr, exe, MAX_PATH);
+    CStringW dir(exe);
+    dir = dir.Left(dir.ReverseFind(L'\\') + 1);
+    if (GetFileAttributesW(dir + L"unins000.exe") != INVALID_FILE_ATTRIBUTES) {
+        return; // installed: the installer had the box
+    }
+    SetInt(_T("PortableAsked"), 1);
+    const int answer = ::MessageBoxW(nullptr,
+        L"Welcome to MPC-HC TV.\n\n"
+        L"Apply the recommended TV settings?\n\n"
+        L"They turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV "
+        L"subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last "
+        L"unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\n"
+        L"This copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing "
+        L"MPC-HC options.\n\n"
+        L"Yes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode).",
+        L"MPC-HC TV", MB_YESNO | MB_ICONQUESTION | MB_SETFOREGROUND);
+    if (answer == IDYES) {
+        SetInt(_T("ApplyRecommended"), 1); // picked up right after, as the installer's request
+    }
 }
 
 void CTvMode::ApplyRecommendedSettings(CAppSettings& s)

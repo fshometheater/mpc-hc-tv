@@ -100,8 +100,8 @@ and web interface are unchanged.
 
 ### TV options
 - **Look**: accent colour (presets or custom), background colour, menu and bar opacity, icon
-  brightness, menu and bar size, font, animation speed (Off to Slowest).
-- **Control bar**: when it shows (start, pause, mouse), what's on it, Hold OK, skip distances.
+  brightness, menu and bar size, font, the logo with no file (MPC-HC, MPC-HC TV or black), animation speed (Off to Slowest).
+- **Control bar**: when it shows (start, pause, mouse), what's on it, the clock (Windows' format, 24-hour or 12-hour), Hold OK, skip distances.
 - **Player**: **Resume the last file on start** (started on its own, with no file from a media server,
   Explorer or the command line, the player carries on with the last file if it was stopped part-way),
   the pause screen, what Back does when nothing is open, and MPC-HC's own *remember file position*,
@@ -140,6 +140,8 @@ and web interface are unchanged.
    layout, fullscreen on open, the dark theme, the TV logo, the TV subtitle style and *Resume the last
    file on start*. It also turns on MPC-HC's *remember file position*; if a media server handles
    resume, untick the box or switch that option off afterwards.
+   The installer can also set a 24-hour clock for TV Mode. The **portable zip** asks the same question on its first
+   start; it keeps its settings where an installed MPC-HC does, so answering Yes may change those.
 3. TV Mode stays on from then on. To switch it off or on: View > TV Mode, or View > Presets > **TV**
    (key 5) / **TV Minimal** (key 6, borderless).
 4. Open the control bar with **Down** (or the key you set), move with the arrows, OK selects, Back goes

@@ -262,6 +262,8 @@ Name: tv_recommended_existing; Description: "Apply recommended TV settings (over
 ; TV MODE: the update check (fshometheater/mpc-hc-tv), instead of MPC-HC's question on the first start. Off by
 ; default; unticked leaves the current setting alone (never set = off), Options > Miscellaneous changes it later.
 Name: tv_updates;              Description: "Check for MPC-HC TV updates automatically (once a week)";                                         GroupDescription: "TV Mode:"; Flags: unchecked
+; TV MODE: clock format of TV Mode (bar clock, "Ends at", pause screen). Unticked leaves it alone (Windows' format).
+Name: tv_clock24;              Description: "Use a 24-hour clock in TV Mode (otherwise Windows' time format)";                               GroupDescription: "TV Mode:"; Flags: unchecked
 
 
 [Files]
@@ -556,6 +558,14 @@ begin
         SetIniInt('TvMode', 'ApplyRecommended', 1, ExpandConstant('{app}\{#mpchc_ini}'))
       else
         RegWriteDWordValue(HKCU, 'Software\MPC-HC\MPC-HC\TvMode', 'ApplyRecommended', 1);
+    end;
+
+    // TV MODE: 24-hour clock in TV Mode (TvMode\ClockFormat = 1, as TV options > Control bar > Clock)
+    if IsTaskSelected('tv_clock24') then begin
+      if FileExists(ExpandConstant('{app}\{#mpchc_ini}')) then
+        SetIniInt('TvMode', 'ClockFormat', 1, ExpandConstant('{app}\{#mpchc_ini}'))
+      else
+        RegWriteDWordValue(HKCU, 'Software\MPC-HC\MPC-HC\TvMode', 'ClockFormat', 1);
     end;
 
     // TV MODE: turn the update check on (Settings\UpdaterAutoCheck = 1, as Options > Miscellaneous)

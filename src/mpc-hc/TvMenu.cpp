@@ -706,14 +706,14 @@ namespace
     const OptionSection kOptionSections[] = {
         // how everything looks (colours, font, sizes, motion, where the overlay is drawn) and how menus behave
         { L"Appearance", { TvOpt::AccentColour, TvOpt::AccentBrightness, TvOpt::FontFace, TvOpt::BackgroundColour,
-                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround, TvOpt::WrapWhileHeld,
-                           TvOpt::HoldSpeedupValues, TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
-          false, false, L"\xE790", { { 0, L"Look" }, { 10, L"Menus" }, { 15, L"Motion and drawing" } } },
+                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::LogoChoice, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround,
+                           TvOpt::WrapWhileHeld, TvOpt::HoldSpeedupValues, TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
+          false, false, L"\xE790", { { 0, L"Look" }, { 11, L"Menus" }, { 16, L"Motion and drawing" } } },
         // when the bar shows and what's on it, then its buttons (show / hide, order)
         { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::ShowOnMouse, TvOpt::BarHideSec,
-                            TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ShowEndsAt, TvOpt::ButtonLabels, TvOpt::HoldOk,
-                            TvOpt::SkipBackSec, TvOpt::SkipFwdSec },
-          true, false, L"\xE768", { { 0, L"When it shows" }, { 4, L"What's on it" }, { 8, L"Button actions" } } },
+                            TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ClockFormat, TvOpt::ShowEndsAt, TvOpt::ButtonLabels,
+                            TvOpt::HoldOk, TvOpt::SkipBackSec, TvOpt::SkipFwdSec },
+          true, false, L"\xE768", { { 0, L"When it shows" }, { 4, L"What's on it" }, { 9, L"Button actions" } } },
         // the player around the bar: starting, pausing, the end of a file, Back; partly MPC-HC's own settings
         { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen, TvOpt::PauseScreenOn, TvOpt::PauseScreen,
                        TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction },
@@ -750,6 +750,8 @@ namespace
             case TvOpt::WrapAround: return L"Up on the first row goes to the last, Down on the last to the first";
             case TvOpt::WrapWhileHeld: return L"Also while a key is held: the list keeps going round instead of stopping at the end";
             case TvOpt::HoldSpeedupValues: return L"Holding Up / Down on a madVR value changes it faster the longer it's held";
+            case TvOpt::ClockFormat: return L"Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour";
+            case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
             case TvOpt::OverlayMode: return L"Own window works with any renderer; inside madVR for HDR passthrough";
@@ -921,7 +923,11 @@ namespace
             return L"";
         }
         wchar_t buf[64] = {};
-        if (!GetTimeFormatEx(LOCALE_NAME_USER_DEFAULT, TIME_NOSECONDS, &st, nullptr, buf, _countof(buf))) {
+        // TV option "Clock": Windows' own time format, or always 24-hour ("21:48") / 12-hour ("9:48 PM")
+        const int clock = CTvMode::Get(TvOpt::ClockFormat);
+        const DWORD flags = clock == 0 ? TIME_NOSECONDS : 0;
+        LPCWSTR format = clock == 1 ? L"HH':'mm" : clock == 2 ? L"h':'mm tt" : nullptr;
+        if (!GetTimeFormatEx(LOCALE_NAME_USER_DEFAULT, flags, &st, format, buf, _countof(buf))) {
             return L"";
         }
         return CStringW(L"Ends at ") + buf;

@@ -72,6 +72,8 @@ enum class TvOpt {
     BackAction,      // Back / Esc with no menu open: 0 the power menu, 1 leave fullscreen (MPC-HC's), 2 exit
     ResumeLast,      // started without a file: reopen the last one if it was stopped part-way (has a saved position)
     HoldSpeedupValues, // a held Up / Down on a madVR number changes it faster (2x, 5x, 10x the step); default off
+    ClockFormat,     // times on the bar / pause screen: 0 Windows' format, 1 24-hour, 2 12-hour
+    LogoChoice,      // the empty player's logo: 0 MPC-HC's, 1 MPC-HC TV, 2 black (nothing)
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,
@@ -108,7 +110,7 @@ inline bool IsSubtitleStyleOpt(TvOpt opt)
 inline bool IsMpcSettingOpt(TvOpt opt)
 {
     return IsSubtitleStyleOpt(opt) || opt == TvOpt::JumpSmall || opt == TvOpt::JumpMedium || opt == TvOpt::JumpLarge ||
-           (opt >= TvOpt::LaunchFullscreen && opt <= TvOpt::AfterPlayback);
+           (opt >= TvOpt::LaunchFullscreen && opt <= TvOpt::AfterPlayback) || opt == TvOpt::LogoChoice;
 }
 
 // Switching between TV Mode and Desktop Mode, and the TV options.
@@ -131,6 +133,7 @@ public:
 
     static bool IsOn();
     static bool RecommendedPending();    // the installer's "Apply recommended TV settings" box was ticked
+    static void AskRecommendedOnFirstPortableStart(); // zip copy, first start: the same question as a dialog
     static void ApplyRecommendedSettings(CAppSettings& s); // its player settings (while settings load)
     static void ApplyRecommended();      // ... and its layout, once the main window exists
     // View > Presets > TV: caption and menu, no toolbars; TV Minimal: borderless, no toolbars

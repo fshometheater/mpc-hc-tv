@@ -84,7 +84,8 @@ private:
     // ColourPicker: custom accent colour (Hue / Saturation / Lightness bars, remote and mouse)
     enum class Page { None, Bar, MiniSeek, Main, Audio, Subtitles, Options, VideoInfo, AudioInfo, ColourPicker, SubStyle, OptionsSection,
                       MadVR, Lav, Video, Advanced, Chapters, Pause, Scopes,
-                      Quit }; // Quit: Back with nothing open (exit, fullscreen, restart)
+                      Quit,     // Quit: Back with nothing open (exit, fullscreen, restart)
+                      BarAdd }; // editing the bar in place: the "+" list (hidden buttons, a separator)
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
@@ -136,6 +137,8 @@ private:
         MadVrDevice,   // madVR panel, several displays: which madVR device the settings are for (Left/Right)
         ChapterRow,    // Chapters list: one chapter (data = index in GetChapters()), OK jumps there
         ArrowRow,      // Button / key mapping: an arrow's tap / hold action during playback (data = slot 0-7)
+        BarEditStart,  // Control bar > Buttons: edit the buttons on the bar itself
+        BarAddItem,    // the bar's "+" list: add this button (data = BarButton) or a separator
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
@@ -316,6 +319,16 @@ public:
 private:
     int m_nMovingItem = -1;      // Bar buttons submenu: layout index being moved with Up/Down (-1 = none)
     void MoveBarItem(int dir);
+    // Editing the bar in place (Control bar > Buttons > "Edit the bar in place"): Left / Right select a
+    // button or separator (or the "+" at the end), OK picks it up / puts it down (Left / Right move it
+    // within its side), Down removes it, OK on "+" adds one, Back is done.
+    bool m_bBarEdit = false;
+    int m_nBarEditSel = 0;       // position in BarEditItems(); == its size: the "+"
+    bool m_bBarEditCarry = false;
+    static std::vector<int> BarEditItems(); // layout indices shown while editing, left to right
+    void StartBarEdit();
+    void EndBarEdit();
+    bool HandleBarEditKey(UINT vk, bool isRepeat);
 
     // Volume on the bar
     RECT m_hitVolume = {};       // slider (output coordinates)

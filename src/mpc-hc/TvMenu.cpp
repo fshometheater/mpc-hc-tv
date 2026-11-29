@@ -4320,7 +4320,7 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
         }
     }
     if (m_page == Page::Bar) {
-        return HandleBarKey(vk, isRepeat);
+        return m_bBarEdit ? HandleBarEditKey(vk, isRepeat) : HandleBarKey(vk, isRepeat);
     }
     if (m_page == Page::MiniSeek) {
         return HandleMiniSeekKey(vk, isRepeat);
@@ -5018,6 +5018,8 @@ void CTvMenu::Close()
     }
     m_bOpen = false;
     CTvScopes::Stop(); // nothing to measure for once the menu is closing
+    m_bBarEdit = false; // editing the bar in place ends with the menu
+    m_bBarEditCarry = false;
     m_bMadVrCompact = false;
     m_nMadVrPart = -1;
     m_crumbs.clear();
@@ -5194,6 +5196,9 @@ void CTvMenu::Back()
         return;
     }
     switch (m_page) {
+        case Page::BarAdd:
+            ShowPage(Page::Bar, 0); // nothing added: back to editing the bar
+            break;
         case Page::ColourPicker:
             ShowPage(Page::OptionsSection, m_nOptionsFocus); // back into the Look submenu
             break;
@@ -5388,6 +5393,24 @@ void CTvMenu::BuildRowsContent()
                 none.text = L"This file has no chapters";
                 m_rows.push_back(none);
             }
+            break;
+        }
+        case Page::BarAdd: {
+            // The bar's "+" (editing the bar in place): every hidden button, then a separator
+            for (const BarItem& it : BarLayout()) {
+                if (!it.on && it.id != BarButton::Separator) {
+                    Row r;
+                    r.kind = RowKind::BarAddItem;
+                    r.data = static_cast<int>(it.id);
+                    r.text = BarButtonName(it.id);
+                    m_rows.push_back(r);
+                }
+            }
+            Row sep;
+            sep.kind = RowKind::BarAddItem;
+            sep.data = static_cast<int>(BarButton::Separator);
+            sep.text = L"Separator";
+            m_rows.push_back(sep);
             break;
         }
         case Page::Advanced: {
@@ -5868,6 +5891,11 @@ void CTvMenu::BuildRowsContent()
                     h.kind = RowKind::Heading;
                     h.text = L"Buttons";
                     m_rows.push_back(h);
+                    Row edit;
+                    edit.kind = RowKind::BarEditStart;
+                    edit.text = L"Edit the bar in place";
+                    edit.icon = L"";
+                    m_rows.push_back(edit);
                     const auto layout = BarLayout();
                     for (size_t bi = 0; bi < layout.size(); bi++) {
                         const BarItem& it = layout[bi];
@@ -6157,6 +6185,123 @@ bool CTvMenu::AdjustRow(int dir)
 }
 
 // Bar buttons submenu: moves the picked-up button one place up / down within its side.
+// Editing the bar in place ---------------------------------------------------
+// What the bar shows while editing, left to right, as indices into BarLayout(): every shown button
+// (Chapters too, even for files without chapters) and every separator. The "+" follows the last one.
+std::vector<int> CTvMenu::BarEditItems()
+{
+    std::vector<int> out;
+    const auto layout = BarLayout();
+    for (int i = 0; i < static_cast<int>(layout.size()); i++) {
+        if (layout[i].on || layout[i].id == BarButton::Separator) {
+            out.push_back(i);
+        }
+    }
+    return out;
+}
+
+void CTvMenu::StartBarEdit()
+{
+    m_bBarEdit = true;
+    m_bBarEditCarry = false;
+    m_nBarEditSel = 0;
+    m_nBarRow = 1;
+    m_crumbs.clear();
+    ShowPage(Page::Bar, 0);
+}
+
+// Back from editing: to Control bar options, on the "Edit the bar in place" row
+void CTvMenu::EndBarEdit()
+{
+    m_bBarEdit = false;
+    m_bBarEditCarry = false;
+    ShowPage(Page::OptionsSection, 0);
+    for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
+        if (m_rows[i].kind == RowKind::BarEditStart) {
+            m_nFocus = i;
+            ScrollFocusIntoView();
+            Render();
+            break;
+        }
+    }
+}
+
+bool CTvMenu::HandleBarEditKey(UINT vk, bool isRepeat)
+{
+    auto layout = BarLayout();
+    const auto items = BarEditItems();
+    const int n = static_cast<int>(items.size());
+    m_nBarEditSel = std::clamp(m_nBarEditSel, 0, n); // n = the "+"
+    switch (vk) {
+        case VK_LEFT:
+        case VK_RIGHT: {
+            const int dir = vk == VK_RIGHT ? 1 : -1;
+            if (m_bBarEditCarry && m_nBarEditSel < n) {
+                // move the picked item one place within its side (never past the "+")
+                const int to = m_nBarEditSel + dir;
+                if (to < 0 || to >= n) {
+                    return true;
+                }
+                const int a = items[m_nBarEditSel], b = items[to];
+                if (IsLeftButton(layout[a].id) != IsLeftButton(layout[b].id)) {
+                    return true; // the end of its side of the bar
+                }
+                std::swap(layout[a], layout[b]);
+                SaveBarLayout(layout);
+                m_nBarEditSel = to;
+            } else {
+                m_nBarEditSel = std::clamp(m_nBarEditSel + dir, 0, n);
+            }
+            Render();
+            return true;
+        }
+        case VK_RETURN:
+            if (isRepeat) {
+                return true;
+            }
+            if (m_nBarEditSel == n) {
+                m_bBarEditCarry = false;
+                OpenChild(Page::BarAdd, 0); // the "+": hidden buttons and a separator
+            } else {
+                m_bBarEditCarry = !m_bBarEditCarry; // pick up / put down
+                Render();
+            }
+            return true;
+        case VK_DOWN:
+            // remove: a separator goes, a button is hidden (Play / Pause and Settings always stay)
+            if (!isRepeat && !m_bBarEditCarry && m_nBarEditSel < n) {
+                const int li = items[m_nBarEditSel];
+                if (layout[li].id == BarButton::Separator) {
+                    layout.erase(layout.begin() + li);
+                } else if (CanHide(layout[li].id)) {
+                    layout[li].on = false;
+                } else {
+                    return true;
+                }
+                SaveBarLayout(layout);
+                m_nBarEditSel = std::min(m_nBarEditSel, static_cast<int>(BarEditItems().size()));
+                Render();
+            }
+            return true;
+        case VK_UP:
+            return true;
+        case VK_ESCAPE:
+        case VK_BACK:
+        case VK_BROWSER_BACK:
+            if (!isRepeat) {
+                if (m_bBarEditCarry) {
+                    m_bBarEditCarry = false; // put it down where it is
+                    Render();
+                } else {
+                    EndBarEdit();
+                }
+            }
+            return true;
+        default:
+            return true; // nothing else acts while editing
+    }
+}
+
 void CTvMenu::MoveBarItem(int dir)
 {
     auto layout = BarLayout();
@@ -6350,6 +6495,31 @@ void CTvMenu::Activate()
             Render();
             break;
         }
+        case RowKind::BarEditStart:
+            StartBarEdit();
+            break;
+        case RowKind::BarAddItem: {
+            // From the bar's "+": show the button (or add a separator) at the end of its side, then
+            // back to editing the bar with it selected
+            auto layout = BarLayout();
+            const BarButton id = static_cast<BarButton>(row.data);
+            BarItem item = { id, true };
+            if (id != BarButton::Separator) {
+                layout.erase(std::remove_if(layout.begin(), layout.end(), [id](const BarItem& it) { return it.id == id; }), layout.end());
+            }
+            auto pos = layout.end();
+            if (IsLeftButton(id)) {
+                pos = std::find_if(layout.begin(), layout.end(), [](const BarItem& it) { return !IsLeftButton(it.id); });
+            }
+            const int at = static_cast<int>(pos - layout.begin());
+            layout.insert(pos, item);
+            SaveBarLayout(layout);
+            const auto items = BarEditItems();
+            m_nBarEditSel = static_cast<int>(std::find(items.begin(), items.end(), at) - items.begin());
+            m_bBarEditCarry = false;
+            ShowPage(Page::Bar, 0);
+            break;
+        }
         case RowKind::OpenAdvanced:
             OpenChild(Page::Advanced, 0);
             break;
@@ -6440,6 +6610,9 @@ bool CTvMenu::IsPlaying()
 
 void CTvMenu::PressBarButton(BarButton button)
 {
+    if (m_bBarEdit) {
+        return; // editing the bar in place: the buttons don't act (a click shouldn't play / pause)
+    }
     CMainFrame* pMF = m_pMainFrame;
     switch (button) {
         case BarButton::Prev:
@@ -7025,7 +7198,7 @@ void CTvMenu::OnTick()
         }
         // Hide while playing after a while; a paused bar stays up.
         const ULONGLONG barHideMs = static_cast<ULONGLONG>(CTvMode::Get(TvOpt::BarHideSec)) * 1000;
-        if (m_rtPreview < 0 && idle > barHideMs && IsPlaying()) {
+        if (m_rtPreview < 0 && idle > barHideMs && IsPlaying() && !m_bBarEdit) {
             Close();
             return;
         }
@@ -7722,6 +7895,7 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::Advanced ? L"Advanced (mouse)"
                     : m_page == Page::Chapters ? L"Chapters"
                     : m_page == Page::Quit ? L"Power menu"
+                    : m_page == Page::BarAdd ? L"Add to the bar"
                     : m_page == Page::Audio ? L"Audio" : L"Subtitles";
     RECT rTitle = { pad * 2, pad, panelW - pad * 2, pad + titleH };
     if (!compact) {
@@ -8235,6 +8409,8 @@ void CTvMenu::RenderPanel()
                 case RowKind::OpenPicker: help = fr.data == 1 ? L"Pick your own background colour" : L"Pick your own accent colour"; break;
                 case RowKind::BarItemRow: help = L"Left / Right show or hide it; OK picks it up to move it"; break;
                 case RowKind::AddSeparator: help = L"Adds a divider line to the bar; place it with Up / Down"; break;
+                case RowKind::BarEditStart: help = L"Shows the bar: pick, move, remove and add buttons right on it"; break;
+                case RowKind::BarAddItem: help = L"Adds it at the end of its side of the bar"; break;
                 case RowKind::KeyRow: help = L"OK, then press the key to use; Delete clears it"; break;
                 case RowKind::ResetSubStyle: help = L"Back to this build's subtitle look"; break;
                 default: break;
@@ -8300,8 +8476,10 @@ void CTvMenu::RenderBar(bool preview)
     const std::vector<Chapter> chapters = GetChapters();
     const bool hasChapters = !chapters.empty() && dur > 0;
     const int chapterRowH = hasChapters ? unit * 8 / 10 : 0; // starts below the (focused) playhead dot
-    // Bottom padding for the selected button's name (TV option), shown under the button
-    const int labelRowH = CTvMode::IsOn(TvOpt::ButtonLabels) ? unit * 55 / 100 : 0;
+    // Bottom padding for the selected button's name (TV option), shown under the button; always while
+    // editing the bar in place (the line says what the keys do)
+    const bool editing = m_bBarEdit && !preview;
+    const int labelRowH = (CTvMode::IsOn(TvOpt::ButtonLabels) || editing) ? unit * 55 / 100 : 0;
     const int barH = unit * 4 + chapterRowH + labelRowH; // was 5: less empty space above the seek row
     const int bubbleCy = unit * 6 / 10;        // time bubble, only shown while seeking / hovering
     const int seekCy = unit * 3 / 2;
@@ -8471,7 +8649,7 @@ void CTvMenu::RenderBar(bool preview)
     }
 
     // --- Button row
-    struct Btn { BarButton id; LPCWSTR icon; };
+    struct Btn { BarButton id; LPCWSTR icon; int li = -1; }; // li: index in BarLayout(); -2 = the editing "+"
     // The font has "10 s back" / "30 s forward" icons; other skip values get a plain
     // arrow with the seconds drawn inside.
     const int skipBack = CTvMode::Get(TvOpt::SkipBackSec);
@@ -8502,10 +8680,19 @@ void CTvMenu::RenderBar(bool preview)
         }
     };
     std::vector<Btn> left, right;
-    for (const BarItem& it : BarLayout()) {
-        if (it.on && (it.id != BarButton::Chapters || hasChapters)) { // Chapters: only for files that have them
-            (IsLeftButton(it.id) ? left : right).push_back({ it.id, iconFor(it.id) });
+    const auto barLayout = BarLayout();
+    for (int li = 0; li < static_cast<int>(barLayout.size()); li++) {
+        const BarItem& it = barLayout[li];
+        // Chapters: only for files that have them (always while editing, so it can be placed)
+        if (it.on && (it.id != BarButton::Chapters || hasChapters || editing)) {
+            (IsLeftButton(it.id) ? left : right).push_back({ it.id, iconFor(it.id), li });
         }
+    }
+    // Editing in place: the selected item (index in BarLayout(), -2 = the "+")
+    int editSelLi = -3;
+    if (editing) {
+        const auto items = BarEditItems();
+        editSelLi = (m_nBarEditSel >= 0 && m_nBarEditSel < static_cast<int>(items.size())) ? items[m_nBarEditSel] : -2;
     }
     HFONT fontSkipNum = MakeFont(unit * 32 / 100, FW_SEMIBOLD);
     HFONT fontBadge = MakeFont(unit * 17 / 10 * 30 / 100, FW_NORMAL, L"Segoe MDL2 Assets");
@@ -8531,7 +8718,7 @@ void CTvMenu::RenderBar(bool preview)
     // Right side: thin separators (with a little extra room) where the layout has them (TV options >
     // Control bar > Buttons; by default between the kinds of buttons). Every one is shown, also two in
     // a row; only ones at the very start or end of the right side are left out.
-    {
+    if (!editing) { // while editing every separator shows, so it can be selected
         std::vector<Btn> kept;
         for (size_t i = 0; i < right.size(); i++) {
             if (right[i].id == BarButton::Separator && kept.empty()) {
@@ -8543,24 +8730,35 @@ void CTvMenu::RenderBar(bool preview)
             kept.pop_back();
         }
         right = std::move(kept);
+    } else {
+        right.push_back({ BarButton::Count, L"\xE710", -2 }); // the "+" (Segoe MDL2 "Add")
     }
     const int sepGap = unit * 6 / 10;
     int rightW = 0;
     for (const auto& b : right) {
         rightW += b.id == BarButton::Separator ? sepGap : widthOf(b);
     }
-    std::vector<int> separators; // x of each separator line
+    std::vector<std::pair<int, int>> separators; // x of each separator line, its layout index
     cx = outW - margin - rightW;
     for (const auto& b : right) {
         if (b.id == BarButton::Separator) {
-            separators.push_back(cx + sepGap / 2);
+            separators.push_back({ cx + sepGap / 2, b.li });
             cx += sepGap;
             continue;
         }
         placed.push_back({ b, cx + cell / 2 });
         cx += widthOf(b);
     }
-    for (int sx : separators) {
+    int editLabelX = -1; // editing: where the selected item is (for its line of key hints)
+    for (const auto& sp : separators) {
+        const int sx = sp.first;
+        if (editing && sp.second == editSelLi) {
+            // the selected separator: an accent pill around its line (lighter while picked up)
+            const float hw = unit * 0.22f, hh = unit * 0.55f;
+            canvas.FillRoundPolyAA({ { sx - hw, buttonCy - hh }, { sx + hw, buttonCy - hh }, { sx + hw, buttonCy + hh }, { sx - hw, buttonCy + hh } },
+                                   hw, m_bBarEditCarry ? Mix(kFocusColor, kTextColor, 0.35f) : kFocusColor);
+            editLabelX = sx;
+        }
         const int lineW = std::max(1, unit / 20);
         RECT rSep = { sx - lineW / 2, buttonCy - unit * 4 / 10, sx - lineW / 2 + lineW, buttonCy + unit * 4 / 10 };
         FillSolid(hdc, rSep, kTrackColor);
@@ -8574,7 +8772,16 @@ void CTvMenu::RenderBar(bool preview)
         m_buttonFade.valid = false; // coming from the seek row: the circle appears at once
         m_nLastBarRowDrawn = m_nBarRow;
     }
-    if (barRow == 1) {
+    if (editing) {
+        // Editing in place: the selected button on the accent circle (lighter while picked up)
+        for (const auto& p : placed) {
+            if (p.first.li == editSelLi) {
+                canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f,
+                                    m_bBarEditCarry ? Mix(kFocusColor, kTextColor, 0.35f) : kFocusColor);
+                editLabelX = p.second;
+            }
+        }
+    } else if (barRow == 1) {
         // Crossfade the focus circle from the previous button to the new one (the preview's demo
         // selection just shows the circle: the crossfade state belongs to the real bar)
         bool running = false;
@@ -8603,7 +8810,7 @@ void CTvMenu::RenderBar(bool preview)
     const COLORREF fullTextColor = kTextColor;
     auto drawButton = [&](const Btn& b, int cx) {
         // everything below draws the icon in kTextColor: this local one is the icon colour for it
-        const bool selected = (barRow == 1 && b.id == focusedButton);
+        const bool selected = editing ? (b.li == editSelLi) : (barRow == 1 && b.id == focusedButton);
         const COLORREF kTextColor = selected ? fullTextColor : iconColor;
         hitButtons.push_back({ b.id, { cx, barY + buttonCy } });
         RECT r = { cx - cell / 2, buttonCy - cell / 2, cx + cell / 2, buttonCy + cell / 2 };
@@ -8731,7 +8938,23 @@ void CTvMenu::RenderBar(bool preview)
     if ((!preview || demoFocus) && labelRowH > 0) {
         CStringW label;
         int labelX = 0;
-        if (barRow == 1) {
+        if (editing) {
+            // Editing in place: what's selected and what the keys do
+            labelX = editLabelX;
+            if (editSelLi == -2) {
+                label = L"Add a button or separator   OK open   Back done";
+            } else if (editSelLi >= 0 && editSelLi < static_cast<int>(barLayout.size())) {
+                const BarButton id = barLayout[editSelLi].id;
+                const CStringW name = BarButtonName(id);
+                if (m_bBarEditCarry) {
+                    label.Format(L"%s   %s%s move   OK put down", name.GetString(), kTriLeft, kTriRight);
+                } else if (id == BarButton::Separator || CanHide(id)) {
+                    label.Format(L"%s   OK move   %s remove   Back done", name.GetString(), kTriDown);
+                } else {
+                    label.Format(L"%s   OK move   Back done", name.GetString()); // always shown
+                }
+            }
+        } else if (barRow == 1) {
             for (const auto& p : placed) {
                 if (p.first.id == focusedButton) {
                     labelX = p.second;

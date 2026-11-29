@@ -894,8 +894,21 @@ bool CTvMode::IsOnOff(TvOpt opt)
 
 CStringW CTvMode::ValueText(TvOpt opt)
 {
+    return ValueTextFor(opt, Get(opt));
+}
+
+std::vector<CStringW> CTvMode::AllValueTexts(TvOpt opt)
+{
+    std::vector<CStringW> out;
+    for (int v : Def(opt).choices) {
+        out.push_back(ValueTextFor(opt, v));
+    }
+    return out;
+}
+
+CStringW CTvMode::ValueTextFor(TvOpt opt, int v)
+{
     const OptionDef& d = Def(opt);
-    const int v = Get(opt);
     CStringW s;
     switch (d.fmt) {
         case Fmt::OnOff:

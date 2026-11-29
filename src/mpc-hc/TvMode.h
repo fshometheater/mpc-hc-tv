@@ -150,6 +150,8 @@ public:
     static CStringW Label(TvOpt opt);
     static bool IsOnOff(TvOpt opt);           // a plain on / off option (drawn as a switch)
     static CStringW ValueText(TvOpt opt);
+    static CStringW ValueTextFor(TvOpt opt, int value);       // as ValueText, for any of its values
+    static std::vector<CStringW> AllValueTexts(TvOpt opt);    // every choice's text (widest-value layout)
     static void ResetOptions();      // TV options only; MPC-HC's subtitle style is left alone
     // Subtitle style page: the TV defaults written into a style (also used by MPC-HC's
     // settings loader when no subtitle style was saved yet), or into the live one.

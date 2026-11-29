@@ -9087,6 +9087,8 @@ void CTvMenu::RenderBar(bool preview)
         m_buttonFade.valid = false; // coming from the seek row: the circle appears at once
         m_nLastBarRowDrawn = m_nBarRow;
     }
+    float btnFadeT = 1.0f; // focus circle crossfade: how far in, and the button fading out (-1 none)
+    int btnFadePrev = -1;
     if (editing) {
         // Editing in place: the selected button on the accent circle (lighter while picked up)
         for (const auto& p : placed) {
@@ -9112,6 +9114,8 @@ void CTvMenu::RenderBar(bool preview)
         if (running) {
             m_bDirty = true;
         }
+        btnFadeT = t; // the name under the button crossfades with it
+        btnFadePrev = prev;
         for (const auto& p : placed) {
             const int id = static_cast<int>(p.first.id);
             const float amount = (id == static_cast<int>(focusedButton)) ? t : (id == prev ? 1.0f - t : 0.0f);
@@ -9262,6 +9266,21 @@ void CTvMenu::RenderBar(bool preview)
     if ((!preview || demoFocus) && labelRowH > 0) {
         CStringW label;
         int labelX = 0;
+        auto nameOf = [&](BarButton id) -> CStringW {
+            CStringW s;
+            switch (id) {
+                case BarButton::Back10: s.Format(L"Back %d s", skipBack); break;
+                case BarButton::Fwd30: s.Format(L"Forward %d s", skipFwd); break;
+                case BarButton::PlayPause: s = TvText(playing ? L"Pause" : L"Play"); break;
+                case BarButton::Volume: s = muted ? L"Volume (muted)" : L"Volume"; break;
+                case BarButton::Stats: s = L"madVR"; break;
+                case BarButton::Shaders: s = ShadersOn(pMF) ? L"Shaders: on" : L"Shaders: off"; break;
+                default: s = BarButtonName(id); break;
+            }
+            return s;
+        };
+        CStringW prevLabel; // the name fading out with the previous button's circle
+        int prevX = 0;
         if (editing) {
             // Editing in place: what's selected and what the keys do
             labelX = editLabelX;
@@ -9282,27 +9301,34 @@ void CTvMenu::RenderBar(bool preview)
             for (const auto& p : placed) {
                 if (p.first.id == focusedButton) {
                     labelX = p.second;
-                    switch (focusedButton) {
-                        case BarButton::Back10: label.Format(L"Back %d s", skipBack); break;
-                        case BarButton::Fwd30: label.Format(L"Forward %d s", skipFwd); break;
-                        case BarButton::PlayPause: label = TvText(playing ? L"Pause" : L"Play"); break;
-                        case BarButton::Volume: label = muted ? L"Volume (muted)" : L"Volume"; break;
-                        case BarButton::Stats: label = L"madVR"; break;
-                        case BarButton::Shaders: label = ShadersOn(pMF) ? L"Shaders: on" : L"Shaders: off"; break;
-                        default: label = BarButtonName(focusedButton); break;
-                    }
+                    label = nameOf(focusedButton);
+                } else if (btnFadeT < 1.0f && static_cast<int>(p.first.id) == btnFadePrev) {
+                    prevX = p.second;
+                    prevLabel = nameOf(p.first.id);
                 }
             }
         }
-        if (!label.IsEmpty()) {
-            // In the bar's bottom padding, right under the button
-            HFONT fontLabel = MakeFont(unit * 40 / 100, FW_NORMAL);
-            const int halfW = TextWidth(hdc, fontLabel, label) / 2 + unit / 4;
-            const int lx = std::clamp(labelX, margin / 2 + halfW, outW - margin / 2 - halfW);
+        // In the bar's bottom padding, right under the button. While the focus circle crossfades, the
+        // old name fades out and the new one in with it (same timing; Animations Off: at once). Drawn as
+        // a mix with the panel, marked so it stays see-through while faint (LinearArea).
+        HFONT fontLabel = MakeFont(unit * 40 / 100, FW_NORMAL);
+        auto drawLabel = [&](const CStringW& s, int x, float amount) {
+            if (s.IsEmpty() || amount <= 0.0f) {
+                return;
+            }
+            const int halfW = TextWidth(hdc, fontLabel, s) / 2 + unit / 4;
+            const int lx = std::clamp(x, margin / 2 + halfW, outW - margin / 2 - halfW);
             RECT rLabel = { lx - halfW, buttonCy + cell / 2 - unit / 10, lx + halfW, buttonCy + cell / 2 - unit / 10 + labelRowH };
-            DrawLine(hdc, fontLabel, kTextColor, label, rLabel, DT_CENTER);
-            ReleaseFont(fontLabel);
-        }
+            if (amount >= 1.0f) {
+                DrawLine(hdc, fontLabel, kTextColor, s, rLabel, DT_CENTER);
+                return;
+            }
+            DrawLine(hdc, fontLabel, Mix(kPanelColor, kTextColor, amount), s, rLabel, DT_CENTER);
+            linear.push_back({ rLabel, kTextColor });
+        };
+        drawLabel(prevLabel, prevX, 1.0f - btnFadeT);
+        drawLabel(label, labelX, editing ? 1.0f : btnFadeT);
+        ReleaseFont(fontLabel);
     }
     // Clock and "Ends at", each optional: "21:12  .  Ends at 23:15"
     {

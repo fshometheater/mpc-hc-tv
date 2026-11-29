@@ -628,6 +628,9 @@
     <ClCompile Include="TvMenu.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
+    <ClCompile Include="TvLang.cpp">
+      <Filter>Main View</Filter>
+    </ClCompile>
     <ClCompile Include="TvTracks.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
@@ -1246,6 +1249,9 @@
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvMenu.h">
+      <Filter>Main View</Filter>
+    </ClInclude>
+    <ClInclude Include="TvLang.h">
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvTracks.h">

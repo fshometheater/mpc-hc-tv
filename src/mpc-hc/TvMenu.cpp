@@ -22,6 +22,7 @@
 #include "TvMenu.h"
 #include "TvTracks.h"
 #include "TvMode.h"
+#include "TvLang.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "resource.h"
@@ -1043,14 +1044,14 @@ LPCWSTR CTvMenu::BarButtonName(BarButton b)
         case BarButton::Stats: return L"madVR";
         case BarButton::VideoInfo: return L"Info";
         case BarButton::AudioInfo: return L"Audio info";
-        case BarButton::Subtitles: return L"Subtitles";
-        case BarButton::Audio: return L"Audio";
-        case BarButton::Video: return L"Video";
-        case BarButton::Settings: return L"Settings";
+        case BarButton::Subtitles: return TvText(L"Subtitles");
+        case BarButton::Audio: return TvText(L"Audio");
+        case BarButton::Video: return TvText(L"Video");
+        case BarButton::Settings: return TvText(L"Settings");
         case BarButton::Volume: return L"Volume";
         case BarButton::Shaders: return L"Shaders";
-        case BarButton::Separator: return L"Separator";
-        case BarButton::Chapters: return L"Chapters";
+        case BarButton::Separator: return TvText(L"Separator");
+        case BarButton::Chapters: return TvText(L"Chapters");
         case BarButton::Fullscreen: return L"Fullscreen";
         case BarButton::Power: return L"Power menu";
         default: return L"";
@@ -3849,11 +3850,11 @@ CStringW CTvMenu::ArrowActionName(int action)
         case kActAudio: return L"Audio list";
         case kActChapters: return L"Chapters list";
         case kActInfo: return L"Info";
-        case kActSettings: return L"Settings";
+        case kActSettings: return TvText(L"Settings");
         default:
             for (const KeyAction& k : kKeyActions) {
                 if (k.id == action) {
-                    return k.name;
+                    return TvText(k.name);
                 }
             }
             return L"?";
@@ -5290,7 +5291,7 @@ void CTvMenu::BuildRowsContent()
             // Setup only: what's playing now (tracks, delays, info) lives on the bar's own pages
             Row video;
             video.kind = RowKind::OpenVideo; // renderer, madVR, LAV Video, shaders
-            video.text = L"Video";
+            video.text = TvText(L"Video");
             video.icon = L"\xE8B2"; // film frame, like the bar's Video button
             video.value = RendererName(AfxGetAppSettings().iDSVideoRendererType);
             m_rows.push_back(video);
@@ -5298,7 +5299,7 @@ void CTvMenu::BuildRowsContent()
             Row audio;
             audio.kind = RowKind::OpenLav; // LAV Audio: bitstreaming, DRC, delay, output formats
             audio.data = 0;
-            audio.text = L"Audio";
+            audio.text = TvText(L"Audio");
             audio.icon = L"\xE767";
             audio.value = LavSummary(false);
             m_rows.push_back(audio);
@@ -5340,7 +5341,7 @@ void CTvMenu::BuildRowsContent()
 
             Row exitRow;
             exitRow.kind = RowKind::ExitPlayer;
-            exitRow.text = L"Exit";
+            exitRow.text = TvText(L"Exit");
             exitRow.icon = L"\xE7E8"; // power button
             m_rows.push_back(exitRow);
             break;
@@ -5349,7 +5350,7 @@ void CTvMenu::BuildRowsContent()
             // Back with nothing open (instead of leaving fullscreen): exit, fullscreen, restart
             Row exitRow;
             exitRow.kind = RowKind::ExitPlayer;
-            exitRow.text = L"Exit";
+            exitRow.text = TvText(L"Exit");
             exitRow.icon = L"\xE7E8"; // power button
             m_rows.push_back(exitRow);
             const bool fs = pMF && pMF->IsFullScreenMode();
@@ -5382,7 +5383,7 @@ void CTvMenu::BuildRowsContent()
                 r.data = i;
                 r.text = chapters[i].name;
                 if (r.text.IsEmpty()) {
-                    r.text.Format(L"Chapter %d", i + 1);
+                    r.text.Format(TvText(L"Chapter %d"), i + 1);
                 }
                 r.value = FormatTime(chapters[i].rt);
                 r.checked = (i == current);
@@ -5409,7 +5410,7 @@ void CTvMenu::BuildRowsContent()
             Row sep;
             sep.kind = RowKind::BarAddItem;
             sep.data = static_cast<int>(BarButton::Separator);
-            sep.text = L"Separator";
+            sep.text = TvText(L"Separator");
             m_rows.push_back(sep);
             break;
         }
@@ -5486,7 +5487,7 @@ void CTvMenu::BuildRowsContent()
 
                 Row off;
                 off.kind = RowKind::SubtitleOff;
-                off.text = L"Off";
+                off.text = TvText(L"Off");
                 off.checked = !on || std::none_of(tracks.begin(), tracks.end(), [](const TvTrack& t) { return t.isCurrent; });
                 m_rows.push_back(off);
                 for (const auto& t : tracks) {
@@ -5931,7 +5932,7 @@ void CTvMenu::BuildRowsContent()
                             group++;
                             Row h;
                             h.kind = RowKind::Heading;
-                            h.text = kKeyActions[ki].name;
+                            h.text = TvText(kKeyActions[ki].name);
                             h.col = group >= 3 ? 1 : 0;
                             m_rows.push_back(h);
                             continue;
@@ -5940,7 +5941,7 @@ void CTvMenu::BuildRowsContent()
                         r.col = group >= 3 ? 1 : 0;
                         r.kind = RowKind::KeyRow;
                         r.data = static_cast<int>(ki);
-                        r.text = kKeyActions[ki].name;
+                        r.text = TvText(kKeyActions[ki].name);
                         if (m_nListenKey == static_cast<int>(ki)) {
                             r.value = !m_strKeyMessage.IsEmpty() ? m_strKeyMessage
                                       : m_bListenHold ? CStringW(L"Press the key to hold...") : CStringW(L"Press a key...");
@@ -7885,7 +7886,7 @@ void CTvMenu::RenderPanel()
     m_hitTags.clear();
 
     // Title, with a marker when rows are hidden above
-    LPCWSTR title = m_page == Page::Main ? L"Settings"
+    LPCWSTR title = TvText(m_page == Page::Main ? L"Settings"
                     : m_page == Page::Options ? L"TV options"
                     : m_page == Page::OptionsSection ? kOptionSections[std::clamp(m_nSection, 0, static_cast<int>(_countof(kOptionSections)) - 1)].heading
                     : m_page == Page::SubStyle ? L"Subtitle style"
@@ -7896,7 +7897,7 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::Chapters ? L"Chapters"
                     : m_page == Page::Quit ? L"Power menu"
                     : m_page == Page::BarAdd ? L"Add to the bar"
-                    : m_page == Page::Audio ? L"Audio" : L"Subtitles";
+                    : m_page == Page::Audio ? L"Audio" : L"Subtitles");
     RECT rTitle = { pad * 2, pad, panelW - pad * 2, pad + titleH };
     if (!compact) {
         DrawLine(hdc, fontTitle, kDimTextColor, title, rTitle, DT_LEFT);
@@ -8961,7 +8962,7 @@ void CTvMenu::RenderBar(bool preview)
                     switch (focusedButton) {
                         case BarButton::Back10: label.Format(L"Back %d s", skipBack); break;
                         case BarButton::Fwd30: label.Format(L"Forward %d s", skipFwd); break;
-                        case BarButton::PlayPause: label = playing ? L"Pause" : L"Play"; break;
+                        case BarButton::PlayPause: label = TvText(playing ? L"Pause" : L"Play"); break;
                         case BarButton::Volume: label = muted ? L"Volume (muted)" : L"Volume"; break;
                         case BarButton::Stats: label = L"madVR"; break;
                         case BarButton::Shaders: label = ShadersOn(pMF) ? L"Shaders: on" : L"Shaders: off"; break;
@@ -9472,10 +9473,14 @@ void CTvMenu::RenderInfo()
         canvas.FillRoundPolyAA({ { l, t }, { r, t }, { r, b }, { l, b } }, radius / 2.0f, c);
     };
     // "COLOUR SPACE" -> "Colour space"
+    // Windows' case mapping, so translated labels' accented letters change case too (the CRT's only does A-Z)
     auto sentence = [](CStringW s) {
-        s.MakeLower();
         if (!s.IsEmpty()) {
-            s.SetAt(0, towupper(s[0]));
+            const int n = s.GetLength();
+            LPWSTR p = s.GetBuffer();
+            ::CharLowerBuffW(p, n);
+            ::CharUpperBuffW(p, 1);
+            s.ReleaseBuffer(n);
         }
         return s;
     };
@@ -9532,7 +9537,7 @@ void CTvMenu::RenderInfo()
         // with an accent line under it, the other dim
         {
             int tx = textX;
-            const LPCWSTR names[3] = { L"Video", L"Audio", L"Scopes" };
+            const LPCWSTR names[3] = { TvText(L"Video"), TvText(L"Audio"), L"Scopes" };
             for (int k = 0; k < InfoTabCount(); k++) {
                 const bool cur = (k == 1) == isAudio && k != 2;
                 const int w = TextWidth(hdc, fontTitle, names[k]);
@@ -9897,7 +9902,7 @@ void CTvMenu::RenderScopes()
     // --- Header: tabs (Video, Audio, Scopes) and what is being measured
     {
         int tx = margin;
-        const LPCWSTR names[3] = { L"Video", L"Audio", L"Scopes" };
+        const LPCWSTR names[3] = { TvText(L"Video"), TvText(L"Audio"), L"Scopes" };
         for (int k = 0; k < 3; k++) {
             const bool cur = (k == 2);
             const int w = TextWidth(hdc, fontTitle, names[k]);
@@ -10313,7 +10318,7 @@ void CTvMenu::RenderPauseScreen()
     const int x0 = pad * 5 / 2, x1 = boxW - pad * 5 / 2;
     int y = pad * 2;
     RECT rLabel = { x0, y, x1, y + labelH };
-    DrawLine(hdc, fontLabel, kFocusColor, L"PAUSED", rLabel, DT_LEFT);
+    DrawLine(hdc, fontLabel, kFocusColor, TvText(L"PAUSED"), rLabel, DT_LEFT);
     y += labelH;
     RECT rTitle = { x0, y, x1, y + titleH };
     DrawLine(hdc, fontTitle, kTextColor, title, rTitle, DT_LEFT);

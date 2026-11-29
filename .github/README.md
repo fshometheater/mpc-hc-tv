@@ -132,6 +132,11 @@ and web interface are unchanged.
 - **Inside madVR**: drawn into madVR's own picture, which keeps working in HDR passthrough and
   exclusive fullscreen.
 
+### Languages
+- TV Mode is in the View menu in every language MPC-HC is translated into.
+- The main words (bar buttons, list and page titles, Off, Exit, the Info labels, the key names) use
+  MPC-HC's own translations. The rest of TV Mode is in English for now. Translations are welcome.
+
 ## Getting started
 
 1. Download the installer or the portable zip from the

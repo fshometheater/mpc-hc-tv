@@ -21,6 +21,7 @@
 #include "stdafx.h"
 #include "TvInfo.h"
 #include "TvTracks.h"
+#include "TvLang.h"
 #include "TvNvApi.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
@@ -320,13 +321,13 @@ namespace
     void Add(std::vector<TvInfoLine>& lines, LPCWSTR name, const CStringW& value)
     {
         if (!value.IsEmpty()) {
-            lines.push_back({ name, value, false });
+            lines.push_back({ TvText(name), value, false });
         }
     }
 
     void Header(std::vector<TvInfoLine>& lines, LPCWSTR name)
     {
-        lines.push_back({ name, L"", true });
+        lines.push_back({ TvText(name), L"", true });
     }
 
     CStringW Join(const CStringW& a, const CStringW& b, LPCWSTR sep = L" ")
@@ -663,7 +664,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
     const MiSnapshot* snap = Snapshot(pMainFrame->m_wndPlaylistBar.GetCurFileName());
     auto chip = [](std::vector<TvInfoChip>& row, LPCWSTR label, const CStringW& value) {
         if (!value.IsEmpty()) {
-            row.push_back({ label, value });
+            row.push_back({ TvText(label), value });
         }
     };
 

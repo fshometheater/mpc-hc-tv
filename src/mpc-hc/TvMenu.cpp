@@ -706,9 +706,9 @@ namespace
     const OptionSection kOptionSections[] = {
         // how everything looks (colours, font, sizes, motion, where the overlay is drawn) and how menus behave
         { L"Appearance", { TvOpt::AccentColour, TvOpt::AccentBrightness, TvOpt::FontFace, TvOpt::BackgroundColour,
-                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround, TvOpt::WrapWhileHeld, TvOpt::AnimSpeed,
-                           TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
-          false, false, L"\xE790", { { 0, L"Look" }, { 10, L"Menus" }, { 14, L"Motion and drawing" } } },
+                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround, TvOpt::WrapWhileHeld,
+                           TvOpt::HoldSpeedupValues, TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
+          false, false, L"\xE790", { { 0, L"Look" }, { 10, L"Menus" }, { 15, L"Motion and drawing" } } },
         // when the bar shows and what's on it, then its buttons (show / hide, order)
         { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::ShowOnMouse, TvOpt::BarHideSec,
                             TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ShowEndsAt, TvOpt::ButtonLabels, TvOpt::HoldOk,
@@ -749,6 +749,7 @@ namespace
             case TvOpt::MenuHideSec: return L"Close a menu on its own after this long without a key";
             case TvOpt::WrapAround: return L"Up on the first row goes to the last, Down on the last to the first";
             case TvOpt::WrapWhileHeld: return L"Also while a key is held: the list keeps going round instead of stopping at the end";
+            case TvOpt::HoldSpeedupValues: return L"Holding Up / Down on a madVR value changes it faster the longer it's held";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
             case TvOpt::OverlayMode: return L"Own window works with any renderer; inside madVR for HDR passthrough";
@@ -2060,7 +2061,58 @@ CStringW CTvMenu::MadVrValueText(int index)
     }
 }
 
-void CTvMenu::StepMadVrSetting(int index, int dir)
+int CTvMenu::MadVrStepFor(int index)
+{
+    // "id=step|id=step" (setting ids contain backslashes, never '|' or '=')
+    const CStringW id = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)].id;
+    const CStringW all = CTvMode::GetText(_T("MadVrSteps"));
+    int pos = 0;
+    for (CStringW tok = all.Tokenize(L"|", pos); pos >= 0; tok = all.Tokenize(L"|", pos)) {
+        const int eq = tok.ReverseFind(L'=');
+        if (eq > 0 && tok.Left(eq) == id) {
+            return std::clamp(_wtoi(tok.Mid(eq + 1)), 0, 100);
+        }
+    }
+    return 0;
+}
+
+void CTvMenu::SetMadVrStepFor(int index, int step)
+{
+    const CStringW id = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)].id;
+    const CStringW all = CTvMode::GetText(_T("MadVrSteps"));
+    CStringW out;
+    int pos = 0;
+    for (CStringW tok = all.Tokenize(L"|", pos); pos >= 0; tok = all.Tokenize(L"|", pos)) {
+        const int eq = tok.ReverseFind(L'=');
+        if (eq > 0 && tok.Left(eq) != id) {
+            out += (out.IsEmpty() ? L"" : L"|") + tok;
+        }
+    }
+    if (step > 0) {
+        CStringW item;
+        item.Format(L"%s=%d", id.GetString(), step);
+        out += (out.IsEmpty() ? L"" : L"|") + item;
+    }
+    CTvMode::SetText(_T("MadVrSteps"), out);
+}
+
+// The step chip's text: "Step auto", or the step in the setting's own units ("Step 5", "Step 0.1")
+CStringW CTvMenu::MadVrStepText(int index, int step)
+{
+    if (step <= 0) {
+        return L"Step auto";
+    }
+    const MadVrSettingDef& d = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)];
+    CStringW s;
+    if (d.div > 1) {
+        s.Format(L"Step %.*f", d.decimals, static_cast<double>(step) / d.div);
+    } else {
+        s.Format(L"Step %d", step);
+    }
+    return s;
+}
+
+void CTvMenu::StepMadVrSetting(int index, int dir, int multiplier)
 {
     const MadVrSettingDef& d = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)];
     CComQIPtr<IMadVRSettings> s(m_pMadVr);
@@ -2112,10 +2164,16 @@ void CTvMenu::StepMadVrSetting(int index, int dir)
         }
         case MvKind::Int: {
             const int v = _wtoi(cur);
-            const int step = (dir > 0 ? v >= d.bigFrom : v > d.bigFrom) ? d.bigStep : d.step;
-            int next = v + dir * step;
-            if (dir < 0 && v > d.bigFrom && next < d.bigFrom) {
-                next = d.bigFrom; // land on the boundary when coming down
+            const int picked = MadVrStepFor(index); // the "Step" part: 0 = madVR's own steps
+            int next;
+            if (picked > 0) {
+                next = v + dir * picked * std::max(1, multiplier);
+            } else {
+                const int step = (dir > 0 ? v >= d.bigFrom : v > d.bigFrom) ? d.bigStep : d.step;
+                next = v + dir * step * std::max(1, multiplier);
+                if (dir < 0 && v > d.bigFrom && next < d.bigFrom) {
+                    next = d.bigFrom; // land on the boundary when coming down
+                }
             }
             // a value outside our range (set in madVR's window) is kept until moved towards the range
             s->SettingsSetInteger(path, std::clamp(next, std::min(d.minV, v), std::max(d.maxV, v)));
@@ -2720,7 +2778,9 @@ void CTvMenu::RebuildKeepingMadVrFocus(int defIndex)
 // back. OK elsewhere or Back ends editing.
 namespace
 {
-    enum MvPart { MvPartToggle = 0, MvPartValue = 1, MvPartMini = 2 };
+    enum MvPart { MvPartToggle = 0, MvPartValue = 1, MvPartMini = 2, MvPartStep = 3 };
+    // Step sizes the "Step" part cycles through (madVR's raw units; 0 = madVR's own steps)
+    const int kMadVrSteps[] = { 0, 1, 2, 5, 10, 20, 25, 50, 100 };
 }
 
 std::vector<int> CTvMenu::MadVrParts(int row) const
@@ -2736,6 +2796,11 @@ std::vector<int> CTvMenu::MadVrParts(int row) const
     // the on / off of an on / off + value row is a switch that OK flips, not a part to pick
     if (!r.value.IsEmpty() && !(r.data2 >= 0 && r.prefix != L"On")) {
         parts.push_back(MvPartValue); // the number next to an on / off only while it's on
+        // numbers: the step size the value changes by (Up / Down on it cycle the step sizes)
+        const int valueIndex = r.data2 >= 0 ? r.data2 : r.data;
+        if (MadVrDefs()[std::clamp(valueIndex, 0, MadVrSettingCount() - 1)].kind == MvKind::Int) {
+            parts.push_back(MvPartStep);
+        }
     }
     if (m_nMadVrSub != MvRoot) {
         parts.push_back(MvPartMini);
@@ -2794,16 +2859,44 @@ void CTvMenu::EndMadVrEdit()
 }
 
 // Up / Down (or the wheel) on the picked part: +1 up, -1 down
-void CTvMenu::MadVrEditStep(int dir)
+void CTvMenu::MadVrEditStep(int dir, bool held)
 {
     if (m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size())) {
         return;
     }
     const Row r = m_rows[m_nFocus]; // copy: rebuilt below
+    const int valueIndex = r.data2 >= 0 ? r.data2 : r.data;
     if (m_nMadVrPart == MvPartToggle) {
         StepMadVrSetting(r.data, +1); // on <-> off
     } else if (m_nMadVrPart == MvPartValue) {
-        StepMadVrSetting(r.data2 >= 0 ? r.data2 : r.data, dir);
+        // Hold speed-up (TV option, off by default): a held Up / Down moves by 2x, 5x, then 10x the step
+        const ULONGLONG now = GetTickCount64();
+        if (!held) {
+            m_nMadVrHoldStart = now;
+        }
+        int mult = 1;
+        if (held && CTvMode::IsOn(TvOpt::HoldSpeedupValues)) {
+            const ULONGLONG ms = now - m_nMadVrHoldStart;
+            mult = ms >= 3000 ? 10 : ms >= 1500 ? 5 : ms >= 600 ? 2 : 1;
+        }
+        StepMadVrSetting(valueIndex, dir, mult);
+    } else if (m_nMadVrPart == MvPartStep) {
+        // cycle the step sizes (no wrap: Up = bigger, Down = smaller)
+        if (held) {
+            return; // one step size per press
+        }
+        const int n = static_cast<int>(_countof(kMadVrSteps));
+        const int cur = MadVrStepFor(valueIndex);
+        int pos = 0;
+        for (int i = 0; i < n; i++) {
+            if (kMadVrSteps[i] == cur) {
+                pos = i;
+            }
+        }
+        pos = std::clamp(pos + dir, 0, n - 1);
+        SetMadVrStepFor(valueIndex, kMadVrSteps[pos]);
+        Render();
+        return;
     } else {
         // the mini / full icon: Up = mini view (the strip at the top), Down = full list
         if (m_nMadVrPart == MvPartMini && m_bMadVrCompact != (dir > 0)) {
@@ -3054,7 +3147,7 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
         case VK_UP:
         case VK_DOWN:
             if (!(isRepeat && m_nMadVrPart == MvPartToggle)) {
-                MadVrEditStep(vk == VK_UP ? 1 : -1);
+                MadVrEditStep(vk == VK_UP ? 1 : -1, isRepeat);
             }
             return true;
         case VK_LEFT:
@@ -7466,6 +7559,13 @@ void CTvMenu::RenderPanel()
                     valueW = std::max(valueW, TextWidth(mdc, fRow, t));
                 }
                 valueW += 2 * (triW + triGap) + chipPad * 2;
+                if (MadVrDefs()[std::clamp(defIndex, 0, MadVrSettingCount() - 1)].kind == MvKind::Int) {
+                    int stepW = 0; // numbers also show the step size while editing
+                    for (int st : kMadVrSteps) {
+                        stepW = std::max(stepW, TextWidth(mdc, fRow, MadVrStepText(defIndex, st)));
+                    }
+                    valueW += stepW + 2 * (triW + triGap) + chipPad * 2 + pad;
+                }
                 const int rowW = TextWidth(mdc, fRow, rr.text) + pad * 3 + valueW + (rr.data2 >= 0 || rr.toggle >= 0 ? switchW : 0) + iconW;
                 need = std::max(need, rowW);
             }
@@ -7789,16 +7889,19 @@ void CTvMenu::RenderPanel()
             };
             for (int k = static_cast<int>(parts.size()) - 1; k >= 0; k--) {
                 const int part = parts[k];
-                if (part == 2 && !editing) {
-                    continue; // the mini-view icon only while editing
+                if ((part == MvPartMini || part == MvPartStep) && !editing) {
+                    continue; // the step size and the mini-view icon only while editing
                 }
-                if (!switchDrawn && part != 2) {
-                    drawRowSwitch(); // right of the value, left of the mini-view icon
+                if (!switchDrawn && part != MvPartMini && part != MvPartStep) {
+                    drawRowSwitch(); // right of the value, left of the step size and the mini-view icon
                 }
-                const bool icon = (part == 2);
+                const bool icon = (part == MvPartMini);
+                const int valueIndex = row.data2 >= 0 ? row.data2 : row.data;
                 HFONT f = icon ? fontMdl : fontRow;
-                const CStringW s = icon ? CStringW(m_bMadVrCompact ? kIconExpand : kIconMini)
-                                        : part == 0 ? row.prefix : row.value;
+                const CStringW s = icon                 ? CStringW(m_bMadVrCompact ? kIconExpand : kIconMini)
+                                   : part == MvPartStep ? MadVrStepText(valueIndex, MadVrStepFor(valueIndex))
+                                   : part == 0          ? row.prefix
+                                                        : row.value;
                 const bool picked = editing && part == m_nMadVrPart;
                 const bool arrows = picked && !icon; // Up / Down change it
                 const bool faded = row.faded || (part == 1 && row.data2 >= 0 && row.prefix != L"On");
@@ -7807,9 +7910,15 @@ void CTvMenu::RenderPanel()
                 if (arrows) {
                     // Editing: as wide as the widest value this setting can show, so the arrows don't
                     // move while Up / Down change it (the value is centred between them)
-                    const int defIndex = (part == MvPartValue && row.data2 >= 0) ? row.data2 : row.data;
-                    for (const CStringW& t : MadVrAllValueTexts(MadVrDefs()[std::clamp(defIndex, 0, MadVrSettingCount() - 1)])) {
-                        textW = std::max(textW, TextWidth(hdc, f, t));
+                    if (part == MvPartStep) {
+                        for (int st : kMadVrSteps) {
+                            textW = std::max(textW, TextWidth(hdc, f, MadVrStepText(valueIndex, st)));
+                        }
+                    } else {
+                        const int defIndex = (part == MvPartValue && row.data2 >= 0) ? row.data2 : row.data;
+                        for (const CStringW& t : MadVrAllValueTexts(MadVrDefs()[std::clamp(defIndex, 0, MadVrSettingCount() - 1)])) {
+                            textW = std::max(textW, TextWidth(hdc, f, t));
+                        }
                     }
                 }
                 const int w = textW + (arrows ? 2 * (triW + triGap) : 0);
@@ -8070,6 +8179,8 @@ void CTvMenu::RenderPanel()
         hint = L"OK remove this mode   Back keep it";
     } else if (tagRow) {
         hint.Format(L"%s%s pick   %s move   OK remove...   Back return", kTriLeft, kTriRight, kArrowUpDown);
+    } else if (madVrRow && m_nMadVrPart == MvPartStep) {
+        hint.Format(L"%s step size   %s%s pick   Back done", kArrowUpDown, kTriLeft, kTriRight);
     } else if (madVrRow && m_nMadVrPart == 2) {
         hint.Format(L"%s mini view   %s full list   %s%s pick   %sBack done", kTriUp, kTriDown, kTriLeft, kTriRight,
                     (m_rows[m_nFocus].data2 >= 0 && !m_rows[m_nFocus].prefix.IsEmpty()) ? L"OK on / off   " : L"");

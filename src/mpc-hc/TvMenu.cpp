@@ -156,6 +156,38 @@ namespace
         pMF->SeekTo(rt, osd);
     }
 
+    // MPC-HC's "Fast seek (on keyframe)" (Options > Tweaks, on by default) for jumps that seek at once
+    // (seeking "Right away", the skip buttons), with the limits of MPC-HC's own jump keys: the nearest
+    // keyframe within 30 % of the jump (at most 10 s); with "allow inaccurate fast seek" up to 20 s on
+    // in the jump's direction or half the jump back. The decoder then shows the picture at once
+    // instead of decoding up from the keyframe before. Files under a minute, Shift held: exact.
+    REFERENCE_TIME FastSeekTarget(CMainFrame* pMF, REFERENCE_TIME target, REFERENCE_TIME jump)
+    {
+        const CAppSettings& s = AfxGetAppSettings();
+        if (!s.bFastSeek || jump == 0 || pMF->GetDur() < 600000000LL || GetKeyState(VK_SHIFT) < 0) {
+            return target;
+        }
+        REFERENCE_TIME fwd, back;
+        if (s.bAllowInaccurateFastseek) {
+            fwd = jump > 0 ? 200000000LL : -jump / 2;
+            back = jump > 0 ? jump / 2 : 200000000LL;
+        } else {
+            fwd = back = std::min<REFERENCE_TIME>(100000000LL, std::abs(jump) * 3 / 10);
+        }
+        const REFERENCE_TIME key = pMF->GetClosestKeyFrame(target, fwd, back);
+        if (g_perfOn) {
+            wchar_t path[MAX_PATH];
+            GetTempPathW(MAX_PATH, path);
+            wcscat_s(path, L"mpc-hc-tv-perf.log");
+            FILE* fp = nullptr;
+            if (_wfopen_s(&fp, path, L"a") == 0 && fp) {
+                fprintf(fp, "%llu fastseek target=%.3f key=%.3f\n", GetTickCount64(), target / 1e7, key / 1e7);
+                fclose(fp);
+            }
+        }
+        return key;
+    }
+
     void PerfMark(const char* name)
     {
         if (!g_perfOn) {
@@ -6804,16 +6836,20 @@ void CTvMenu::PressBarButton(BarButton button)
         case BarButton::Next:
             pMF->PostMessage(WM_COMMAND, ID_NAVIGATE_SKIPFORWARD); // next chapter / file
             break;
-        case BarButton::Back10:
-            TvSeek(pMF, std::max<REFERENCE_TIME>(0, pMF->GetPos() - CTvMode::Get(TvOpt::SkipBackSec) * kSecond));
+        case BarButton::Back10: {
+            const REFERENCE_TIME pos = pMF->GetPos();
+            const REFERENCE_TIME target = std::max<REFERENCE_TIME>(0, pos - CTvMode::Get(TvOpt::SkipBackSec) * kSecond);
+            TvSeek(pMF, FastSeekTarget(pMF, target, target - pos));
             break;
+        }
         case BarButton::Fwd30: {
             const REFERENCE_TIME dur = pMF->GetDur();
-            REFERENCE_TIME target = pMF->GetPos() + CTvMode::Get(TvOpt::SkipFwdSec) * kSecond;
+            const REFERENCE_TIME pos = pMF->GetPos();
+            REFERENCE_TIME target = pos + CTvMode::Get(TvOpt::SkipFwdSec) * kSecond;
             if (dur > 0) {
                 target = std::min(target, dur);
             }
-            TvSeek(pMF, target);
+            TvSeek(pMF, FastSeekTarget(pMF, target, target - pos));
             break;
         }
         case BarButton::PlayPause:
@@ -6943,10 +6979,13 @@ void CTvMenu::Scrub(int dir, bool isRepeat)
         // "Jump when seeking: Right away": every step seeks at once. Quick presses build on the
         // last target, since the reported position can lag just after a jump.
         const REFERENCE_TIME base = (m_rtInstantTarget >= 0 && sinceLast < 1500) ? m_rtInstantTarget : pMF->GetPos();
-        m_rtInstantTarget = SnapToChapter(base, std::clamp<REFERENCE_TIME>(base + dir * stepSec * kSecond, 0, dur), dir);
+        const REFERENCE_TIME raw = std::clamp<REFERENCE_TIME>(base + dir * stepSec * kSecond, 0, dur);
+        m_rtInstantTarget = SnapToChapter(base, raw, dir);
         m_nInstantAt = now;
         m_rtPreview = -1;
-        TvSeek(pMF, m_rtInstantTarget);
+        // the next quick press builds on the step's own target; the seek itself may land on a nearby
+        // keyframe (fast seek), a chapter start stays exact
+        TvSeek(pMF, m_rtInstantTarget == raw ? FastSeekTarget(pMF, raw, raw - base) : m_rtInstantTarget);
         m_nDotWatchUntil = now + 1500;
         m_nLastBarRender = 0;
         if (m_bOpen) {

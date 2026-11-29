@@ -49,7 +49,9 @@ and web interface are unchanged.
   **Subtitles**, **Audio**, **Chapters**, **Video**, **Info**, **Settings**, **Fullscreen** and **Power**.
 - Show, hide and reorder buttons and add separators, in the button editor or **right on the bar** (Control bar > Buttons > Edit the bar in place: pick, move, remove, and a **+** to add).
 - **Smooth seeking**: a tap moves one step; holding glides the preview every frame and speeds up.
-  The jump happens after a short pause, right away, or after OK (Back cancels).
+  The jump happens after a short pause, right away, or after OK (Back cancels). Jumps that happen at once
+  (right away, the skip buttons) land on a nearby keyframe when MPC-HC's *Fast seek* is on (Options > Tweaks,
+  on by default), so the picture shows sooner; chapter starts stay exact.
 - Smooth playhead, chapter snapping, a chapter list, and a pause screen with the title and times.
 
 ### Audio and subtitles

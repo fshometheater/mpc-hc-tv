@@ -42,6 +42,7 @@
 #include "GPUInfo.h"
 #include "FGFilterLAV.h"
 #include "TvMode.h" // TV MODE
+#include "TvTracks.h" // TV MODE
 #include <chrono>
 
 std::map<DWORD, const wmcmd_base*> CAppSettings::CommandIDToWMCMD;
@@ -2805,6 +2806,7 @@ void CAppSettings::ParseCommandLine(CAtlList<CString>& cmdln)
     cmdlnDVBScan.ulSymbolRate = 0;
     cmdlnDVBScan.strOutputPath.Empty();
     cmdlnDVBScan.bSaveChannels = false;
+    CTvTracks::ClearLaunchSwitches(); // TV MODE
 
     POSITION pos = cmdln.GetHeadPosition();
     while (pos) {
@@ -2886,6 +2888,8 @@ void CAppSettings::ParseCommandLine(CAtlList<CString>& cmdln)
                 nCLSwitches |= CLSW_STARTVALID;
             } else if (sw == _T("tv")) { // TV MODE
                 bTvMode = true;
+            } else if ((sw == _T("audiotrack") || sw == _T("subtitletrack")) && pos) { // TV MODE: tracks a media server chose
+                CTvTracks::ParseLaunchSwitch(sw, cmdln.GetNext(pos));
             } else if (sw == _T("nofocus")) {
                 nCLSwitches |= CLSW_NOFOCUS;
             } else if (sw == _T("close")) {

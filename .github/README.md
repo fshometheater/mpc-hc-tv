@@ -169,6 +169,19 @@ Set the media server's external player (Emby, Jellyfin and others) to `mpc-hc64.
 arguments are needed. MPC-HC's web interface (port 13579, `/variables.html`) works as before, so scripts that read
 `position`, `duration` and `state` keep working.
 
+To open a file with the audio and subtitle tracks the server chose, add:
+
+| Switch | Effect |
+|---|---|
+| `/audiotrack <n>` | the Nth audio track (1 = the first) |
+| `/subtitletrack <n>` | the Nth subtitle track **inside the file**, in file order (subtitle files next to it are not counted) |
+| `/subtitletrack off` | subtitles off |
+
+For example `mpc-hc64.exe "movie.mkv" /fullscreen /start 0 /audiotrack 2 /subtitletrack 4`. They apply once
+the file has opened, override the automatic language-based choice for that file only, and a number that
+is out of range is ignored. They also work when the player is already running and receives the file.
+As with choosing "Off" in the player, `off` turns MPC-HC's subtitles setting off until a track is chosen again.
+
 ### Updates
 Update checks are off by default; the installer has an option, and Options > Miscellaneous changes it
 later. The player compares its own version (MPC-HC TV 0.1.0) with this repository.

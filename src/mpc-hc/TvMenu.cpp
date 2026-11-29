@@ -8917,6 +8917,14 @@ void CTvMenu::RenderBar(bool preview)
         const auto items = BarEditItems();
         editSelLi = (m_nBarEditSel >= 0 && m_nBarEditSel < static_cast<int>(items.size())) ? items[m_nBarEditSel] : -2;
     }
+    // The preview under the Buttons list: the focused row's button (or separator) marked the same way
+    // (lighter while it's picked up); a hidden button isn't on the bar, so nothing is marked
+    int listSelLi = -3;
+    if (preview && m_page == Page::OptionsSection && m_nFocus >= 0 && m_nFocus < static_cast<int>(m_rows.size()) &&
+        m_rows[m_nFocus].kind == RowKind::BarItemRow) {
+        listSelLi = m_rows[m_nFocus].data;
+    }
+    const COLORREF selColor = (editing ? m_bBarEditCarry : m_nMovingItem >= 0) ? Mix(kFocusColor, kTextColor, 0.35f) : kFocusColor;
     HFONT fontSkipNum = MakeFont(unit * 32 / 100, FW_SEMIBOLD);
     HFONT fontBadge = MakeFont(unit * 17 / 10 * 30 / 100, FW_NORMAL, L"Segoe MDL2 Assets");
 
@@ -8975,11 +8983,11 @@ void CTvMenu::RenderBar(bool preview)
     int editLabelX = -1; // editing: where the selected item is (for its line of key hints)
     for (const auto& sp : separators) {
         const int sx = sp.first;
-        if (editing && sp.second == editSelLi) {
+        if ((editing && sp.second == editSelLi) || sp.second == listSelLi) {
             // the selected separator: an accent pill around its line (lighter while picked up)
             const float hw = unit * 0.22f, hh = unit * 0.55f;
             canvas.FillRoundPolyAA({ { sx - hw, buttonCy - hh }, { sx + hw, buttonCy - hh }, { sx + hw, buttonCy + hh }, { sx - hw, buttonCy + hh } },
-                                   hw, m_bBarEditCarry ? Mix(kFocusColor, kTextColor, 0.35f) : kFocusColor);
+                                   hw, selColor);
             editLabelX = sx;
         }
         const int lineW = std::max(1, unit / 20);
@@ -8999,9 +9007,14 @@ void CTvMenu::RenderBar(bool preview)
         // Editing in place: the selected button on the accent circle (lighter while picked up)
         for (const auto& p : placed) {
             if (p.first.li == editSelLi) {
-                canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f,
-                                    m_bBarEditCarry ? Mix(kFocusColor, kTextColor, 0.35f) : kFocusColor);
+                canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, selColor);
                 editLabelX = p.second;
+            }
+        }
+    } else if (listSelLi != -3) {
+        for (const auto& p : placed) {
+            if (p.first.li == listSelLi) {
+                canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, selColor);
             }
         }
     } else if (barRow == 1) {
@@ -9033,7 +9046,7 @@ void CTvMenu::RenderBar(bool preview)
     const COLORREF fullTextColor = kTextColor;
     auto drawButton = [&](const Btn& b, int cx) {
         // everything below draws the icon in kTextColor: this local one is the icon colour for it
-        const bool selected = editing ? (b.li == editSelLi) : (barRow == 1 && b.id == focusedButton);
+        const bool selected = editing ? (b.li == editSelLi) : listSelLi != -3 ? (b.li == listSelLi) : (barRow == 1 && b.id == focusedButton);
         const COLORREF kTextColor = selected ? fullTextColor : iconColor;
         hitButtons.push_back({ b.id, { cx, barY + buttonCy } });
         RECT r = { cx - cell / 2, buttonCy - cell / 2, cx + cell / 2, buttonCy + cell / 2 };

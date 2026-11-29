@@ -2823,10 +2823,10 @@ std::vector<int> CTvMenu::MadVrParts(int row) const
     return parts;
 }
 
-// The part a row starts on when it becomes active (or falls back to): its value, else its switch
+// The part a row starts on when it becomes active (or falls back to): its switch, else its value
 int CTvMenu::DefaultMadVrPart(const std::vector<int>& parts)
 {
-    for (int want : { static_cast<int>(MvPartValue), static_cast<int>(MvPartToggle) }) {
+    for (int want : { static_cast<int>(MvPartToggle), static_cast<int>(MvPartValue) }) {
         if (std::find(parts.begin(), parts.end(), want) != parts.end()) {
             return want;
         }
@@ -6494,14 +6494,7 @@ void CTvMenu::Activate()
                 RebuildKeepingMadVrFocus(row.data);
             } else if (row.data2 >= 0 && row.prefix != L"On") {
                 ToggleMadVrOnOff(); // an on / off + value that's off: OK turns it on ...
-                StartMadVrEdit();   // ... and the row is active, staying on the switch (Left picks the value)
-                if (m_nMadVrPart >= 0) {
-                    const auto parts = MadVrParts(m_nFocus);
-                    if (std::find(parts.begin(), parts.end(), MvPartToggle) != parts.end()) {
-                        m_nMadVrPart = MvPartToggle;
-                        Render();
-                    }
-                }
+                StartMadVrEdit();   // ... and the row is active, on the switch (Left picks the value)
             } else {
                 StartMadVrEdit(); // OK makes the row active: Left / Right pick a part, OK on it changes / flips it
             }

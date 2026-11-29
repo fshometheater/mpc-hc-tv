@@ -149,6 +149,13 @@ namespace
             }
         }
     };
+    // Every TV Mode seek goes through here (perf log: how long MPC-HC's SeekTo held the UI thread)
+    void TvSeek(CMainFrame* pMF, REFERENCE_TIME rt, bool osd = true)
+    {
+        PerfStep ps("seek");
+        pMF->SeekTo(rt, osd);
+    }
+
     void PerfMark(const char* name)
     {
         if (!g_perfOn) {
@@ -6766,7 +6773,7 @@ void CTvMenu::Activate()
             const auto chapters = GetChapters();
             if (row.data >= 0 && row.data < static_cast<int>(chapters.size())) {
                 Close();
-                m_pMainFrame->SeekTo(chapters[row.data].rt);
+                TvSeek(m_pMainFrame, chapters[row.data].rt);
             }
             break;
         }
@@ -6798,7 +6805,7 @@ void CTvMenu::PressBarButton(BarButton button)
             pMF->PostMessage(WM_COMMAND, ID_NAVIGATE_SKIPFORWARD); // next chapter / file
             break;
         case BarButton::Back10:
-            pMF->SeekTo(std::max<REFERENCE_TIME>(0, pMF->GetPos() - CTvMode::Get(TvOpt::SkipBackSec) * kSecond));
+            TvSeek(pMF, std::max<REFERENCE_TIME>(0, pMF->GetPos() - CTvMode::Get(TvOpt::SkipBackSec) * kSecond));
             break;
         case BarButton::Fwd30: {
             const REFERENCE_TIME dur = pMF->GetDur();
@@ -6806,7 +6813,7 @@ void CTvMenu::PressBarButton(BarButton button)
             if (dur > 0) {
                 target = std::min(target, dur);
             }
-            pMF->SeekTo(target);
+            TvSeek(pMF, target);
             break;
         }
         case BarButton::PlayPause:
@@ -6939,7 +6946,7 @@ void CTvMenu::Scrub(int dir, bool isRepeat)
         m_rtInstantTarget = SnapToChapter(base, std::clamp<REFERENCE_TIME>(base + dir * stepSec * kSecond, 0, dur), dir);
         m_nInstantAt = now;
         m_rtPreview = -1;
-        pMF->SeekTo(m_rtInstantTarget);
+        TvSeek(pMF, m_rtInstantTarget);
         m_nDotWatchUntil = now + 1500;
         m_nLastBarRender = 0;
         if (m_bOpen) {
@@ -7056,7 +7063,7 @@ void CTvMenu::ApplySeek()
     }
     const REFERENCE_TIME target = m_rtPreview;
     m_rtPreview = -1;
-    m_pMainFrame->SeekTo(target);
+    TvSeek(m_pMainFrame, target);
     m_nDotWatchUntil = GetTickCount64() + 1500; // the playhead glides there once it's reported
     m_nLastBarRender = 0;
     Render();
@@ -7091,7 +7098,7 @@ void CTvMenu::DragSeekNow(bool force)
     }
     m_nLastDragSeek = now;
     m_rtDragSought = target;
-    m_pMainFrame->SeekTo(target, false); // no MPC-HC OSD message for every step
+    TvSeek(m_pMainFrame, target, false); // no MPC-HC OSD message for every step
     m_nDotWatchUntil = now + 1500;        // the playhead glides after each live seek
 }
 

@@ -217,6 +217,7 @@ private:
     ULONGLONG m_nCarouselShow = 0;   // last Up / Down in the mini view
     ULONGLONG m_nCarouselStepAt = 0; // last animation step
     float m_fCarousel = 0.0f;        // 0 = folded away, 1 = fully shown
+    float m_fCarouselSlide = 0.0f;   // the roll after a move: +1 = everything still one place lower, eases to 0
     bool CarouselWanted(ULONGLONG now) const;
     std::vector<std::pair<RECT, int>> m_hitMadVrParts; // mouse: parts of the edited row
     std::vector<int> MadVrParts(int row) const;

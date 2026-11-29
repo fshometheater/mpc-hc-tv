@@ -2970,7 +2970,7 @@ int CTvMenu::CompactNeighbour(int row, int dir) const
     if (it == order.end()) {
         return -1;
     }
-    const int pos = static_cast<int>(it - order.begin()) + (dir > 0 ? 1 : -1);
+    const int pos = static_cast<int>(it - order.begin()) + dir; // dir: how many settings on (+) / back (-)
     return (pos >= 0 && pos < static_cast<int>(order.size())) ? order[pos] : -1;
 }
 
@@ -2981,6 +2981,10 @@ void CTvMenu::MoveCompact(int dir)
     if (next >= 0) {
         m_nFocus = next;
         ScrollFocusIntoView(); // where it is when the full list comes back
+        if (m_fCarousel > 0.0f && CTvMode::AnimScale() > 0.0f) {
+            // roll: everything starts one place back and eases to rest (only while the others show)
+            m_fCarouselSlide = std::clamp(m_fCarouselSlide + static_cast<float>(dir > 0 ? 1 : -1), -1.0f, 1.0f);
+        }
     }
     m_nCarouselShow = GetTickCount64();
     m_rowFade.valid = false;
@@ -5102,6 +5106,7 @@ void CTvMenu::Close()
     m_bMadVrAdjust = false;
     m_nCarouselShow = 0;
     m_fCarousel = 0.0f;
+    m_fCarouselSlide = 0.0f;
     m_crumbs.clear();
     ApplyPending(); // a track picked with Left/Right counts as chosen
     m_rtPreview = -1;
@@ -5173,6 +5178,7 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_bMadVrAdjust = false;
     m_nCarouselShow = 0;
     m_fCarousel = 0.0f;
+    m_fCarouselSlide = 0.0f;
     m_bModeTagArmed = false;
     m_page = page;
     if (page != Page::Scopes) {
@@ -6477,7 +6483,14 @@ void CTvMenu::Activate()
                 RebuildKeepingMadVrFocus(row.data);
             } else if (row.data2 >= 0 && row.prefix != L"On") {
                 ToggleMadVrOnOff(); // an on / off + value that's off: OK turns it on ...
-                StartMadVrEdit();   // ... and edits its value
+                StartMadVrEdit();   // ... and the row is active, staying on the switch (Left picks the value)
+                if (m_nMadVrPart >= 0) {
+                    const auto parts = MadVrParts(m_nFocus);
+                    if (std::find(parts.begin(), parts.end(), MvPartToggle) != parts.end()) {
+                        m_nMadVrPart = MvPartToggle;
+                        Render();
+                    }
+                }
             } else {
                 StartMadVrEdit(); // OK makes the row active: Left / Right pick a part, OK on it changes / flips it
             }
@@ -7612,6 +7625,7 @@ void CTvMenu::SetMadVrCompact(bool on)
     m_bMadVrCompact = on;
     m_nCarouselShow = 0; // the neighbours only after an Up / Down in the mini view
     m_fCarousel = 0.0f;
+    m_fCarouselSlide = 0.0f;
     m_rowFade.valid = false;
     if (anim && on && rowTop != INT_MIN) {
         m_morphFromRow = rowTop; // RenderPanel turns this into the glide distance
@@ -7850,9 +7864,22 @@ void CTvMenu::RenderPanel()
     // Mini view after an Up / Down: the settings above and below show for a moment (dimmed, smaller),
     // the strip growing to fit them; they fold away after 2 s or when the row is made active. Eased,
     // as fast as the Animations option (Off: at once); redraws only while it moves.
-    int carH = 0, carPrev = -1, carNext = -1;
-    float carE = 0.0f;
-    const int carRowH = rowH * 78 / 100;
+    // Two each side, the outer ones smaller and fainter; after a move they all roll one place, the
+    // strip's row with them (m_fCarouselSlide eases back to 0).
+    int carH = 0, focusDy = 0;
+    float carE = 0.0f, carSlide = 0.0f;
+    const int carH1 = rowH * 78 / 100, carH2 = rowH * 60 / 100;
+    // slots -3 .. 3 (0 = the strip's row): top relative to that row's top, height, how strongly drawn
+    const float carTop[7] = { -static_cast<float>(carH1 + 2 * carH2), -static_cast<float>(carH1 + carH2), -static_cast<float>(carH1), 0.0f,
+                              static_cast<float>(rowH), static_cast<float>(rowH + carH1), static_cast<float>(rowH + carH1 + carH2) };
+    const float carHt[7] = { static_cast<float>(carH2), static_cast<float>(carH2), static_cast<float>(carH1), static_cast<float>(rowH),
+                             static_cast<float>(carH1), static_cast<float>(carH2), static_cast<float>(carH2) };
+    const float carAlpha[7] = { 0.0f, 0.34f, 0.62f, 0.85f, 0.62f, 0.34f, 0.0f };
+    auto carAt = [](const float* t, float f) {
+        f = std::clamp(f, -3.0f, 3.0f) + 3.0f;
+        const int k = std::min(5, static_cast<int>(f));
+        return t[k] + (t[k + 1] - t[k]) * (f - k);
+    };
     if (compact) {
         const ULONGLONG now = GetTickCount64();
         const float target = CarouselWanted(now) ? 1.0f : 0.0f;
@@ -7867,12 +7894,22 @@ void CTvMenu::RenderPanel()
                 m_bDirty = true; // next frame
             }
         }
+        // the roll after a move: eases out (exponentially) back to rest
+        if (m_fCarouselSlide != 0.0f) {
+            const float ms = static_cast<float>(std::min<ULONGLONG>(now - m_nCarouselStepAt, 50));
+            m_fCarouselSlide = anim <= 0.0f ? 0.0f : m_fCarouselSlide * std::exp(-ms / (55.0f * anim));
+            if (std::abs(m_fCarouselSlide) < 0.01f) {
+                m_fCarouselSlide = 0.0f;
+            } else {
+                m_bDirty = true; // next frame
+            }
+        }
         m_nCarouselStepAt = now;
         carE = m_fCarousel * m_fCarousel * (3.0f - 2.0f * m_fCarousel); // smoothstep
         if (carE > 0.0f) {
-            carPrev = CompactNeighbour(m_nFocus, -1);
-            carNext = CompactNeighbour(m_nFocus, +1);
-            carH = static_cast<int>(std::lround(carE * carRowH));
+            carH = static_cast<int>(std::lround(carE * (carH1 + carH2)));
+            carSlide = m_fCarouselSlide;
+            focusDy = static_cast<int>(std::lround(carE * carAt(carTop, carSlide)));
         }
     }
     const int listH = visible * rowH + 2 * carH;
@@ -7917,7 +7954,7 @@ void CTvMenu::RenderPanel()
             return RECT {};
         }
         const int x = pad + (compact ? 0 : rr.col) * (colW + colGap);
-        const int y = pad + titleH + carH + v * rowH - offPx; // carH: mini view neighbours above
+        const int y = pad + titleH + carH + v * rowH - offPx + (compact && i == m_nFocus ? focusDy : 0); // carH: mini view neighbours above
         return { x, y, x + colW, y + rowH };
     };
     const int listTop = pad + titleH, listBottom = pad + titleH + listH;
@@ -8170,7 +8207,11 @@ void CTvMenu::RenderPanel()
             // small down / up triangles either side. Rows (or values) that only apply while some
             // option is on are shown faded back while it's off.
             const bool editing = focused && m_nMadVrPart >= 0;
-            const auto parts = MadVrParts(i);
+            const auto pickable = MadVrParts(i);
+            auto parts = pickable;
+            if (row.data2 >= 0 && !row.prefix.IsEmpty() && row.prefix != L"On" && !row.value.IsEmpty() && !row.faded) {
+                parts.insert(parts.begin(), MvPartValue); // off: its value still shows, faded back (not pickable)
+            }
             const COLORREF rowBg = focused ? kFocusColor : kPanelColor;
             auto fadeBack = [&](COLORREF c, bool faded) { return faded ? Mix(c, rowBg, 0.75f) : c; };
             int x = r.right - pad;
@@ -8262,7 +8303,7 @@ void CTvMenu::RenderPanel()
                 } else {
                     DrawLine(hdc, f, c, s, rc, DT_CENTER);
                 }
-                if (editing) {
+                if (editing && std::find(pickable.begin(), pickable.end(), part) != pickable.end()) {
                     m_hitMadVrParts.push_back({ RECT { panelX + rc.left, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, part });
                 }
                 x = rc.left - pad;
@@ -8488,32 +8529,49 @@ void CTvMenu::RenderPanel()
 
     // Mini view neighbours (see carousel above): label and value, smaller and dimmed, sliding out from
     // behind the strip's row; clipped to the list area so they never cover the hint line
-    if (carE > 0.0f && (carPrev >= 0 || carNext >= 0)) {
-        HFONT fontCar = MakeFont(fontH * 82 / 100, FW_NORMAL);
-        const COLORREF cLabel = Mix(kPanelColor, kTextColor, 0.55f * carE);
-        const COLORREF cValue = Mix(kPanelColor, kDimTextColor, 0.75f * carE);
+    if (carE > 0.0f) {
         const int saved = SaveDC(hdc);
         IntersectClipRect(hdc, 0, listTop, panelW, listBottom);
-        auto drawNeighbour = [&](int idx, int top) {
+        {
+            // behind the strip's row (they slide out from under it)
+            const RECT rf = rowRect(m_nFocus);
+            if (!IsRectEmpty(&rf)) {
+                ExcludeClipRect(hdc, rf.left, rf.top, rf.right, rf.bottom);
+            }
+        }
+        const int y0 = listTop + carH; // the strip's row at rest
+        for (int k = -3; k <= 3; k++) {
+            const float f = k + carSlide;
+            if (k == 0 || std::abs(f) >= 3.0f) {
+                continue;
+            }
+            const int idx = CompactNeighbour(m_nFocus, k);
+            if (idx < 0) {
+                continue;
+            }
+            const float a = carAt(carAlpha, f) * carE;
+            const float h = carAt(carHt, f);
+            if (a <= 0.01f) {
+                continue;
+            }
+            // at their full spacing: the growing strip uncovers them (clipped above), nothing squeezes
+            const int top = y0 + static_cast<int>(std::lround(carAt(carTop, f)));
+            // smaller further out ("further away"): text size and inset follow the height
+            // (even pixel sizes only: fewer fonts for the cache while rolling)
+            HFONT fontCar = MakeFont(std::max(2, static_cast<int>(std::lround(fontH * 0.41f * h / carH1)) * 2), FW_NORMAL);
             const Row& nr = m_rows[idx];
             const bool paired = nr.data2 >= 0 && !nr.prefix.IsEmpty();
             const CStringW v = paired ? (nr.prefix == L"On" ? nr.value : CStringW(L"Off")) : nr.toggle >= 0 ? nr.prefix : nr.value;
-            const int inset = pad * 2; // a little narrower than the strip's row: "further away"
-            RECT rr = { inset, top, panelW - inset, top + carRowH };
+            const int inset = pad + static_cast<int>(std::lround(pad * 2.0f * (1.0f - h / rowH)));
+            RECT rr = { inset, top, panelW - inset, top + static_cast<int>(std::lround(h)) };
             const int valueW = TextWidth(hdc, fontCar, v);
             RECT rv = { std::max<int>(rr.left, rr.right - valueW), rr.top, rr.right, rr.bottom };
             RECT rl = { rr.left, rr.top, std::max<int>(rr.left, rv.left - pad), rr.bottom };
-            DrawLine(hdc, fontCar, cLabel, nr.text, rl, DT_LEFT);
-            DrawLine(hdc, fontCar, cValue, v, rv, DT_RIGHT);
-        };
-        if (carPrev >= 0) {
-            drawNeighbour(carPrev, listTop + carH - carRowH);
-        }
-        if (carNext >= 0) {
-            drawNeighbour(carNext, listTop + carH + rowH);
+            DrawLine(hdc, fontCar, Mix(kPanelColor, kTextColor, a), nr.text, rl, DT_LEFT);
+            DrawLine(hdc, fontCar, Mix(kPanelColor, kDimTextColor, std::min(1.0f, a * 1.3f)), v, rv, DT_RIGHT);
+            ReleaseFont(fontCar);
         }
         RestoreDC(hdc, saved);
-        ReleaseFont(fontCar);
     }
 
     // Key hint, with a marker when rows are hidden below

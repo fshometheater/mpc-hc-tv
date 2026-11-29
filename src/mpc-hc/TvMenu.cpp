@@ -6983,6 +6983,10 @@ void CTvMenu::OnTick()
     if (!m_bOpen) {
         return;
     }
+    // The scrollbar's timed display (~0.9 s after a scroll) just ended: one redraw starts its fade-out
+    if (m_fScroll > 0.0f && !m_bMouseRightEdge && m_nScrollShownAt != 0 && tickNow - m_nScrollShownAt >= 900) {
+        m_bDirty = true;
+    }
     if (m_bDirty && !rendered) {
         Render(); // a throttled mouse redraw
         rendered = true;
@@ -9101,8 +9105,10 @@ float CTvMenu::ScrollbarAmount()
     m_nScrollAnimLast = now;
     const float step = g_scrollFadeMs > 0.0f ? dt / g_scrollFadeMs : 1.0f;
     m_fScroll += std::clamp(target - m_fScroll, -step, step);
-    // Keep redrawing while fading, and while the timed display counts down.
-    if (m_fScroll != target || timed) {
+    // Keep redrawing only while it fades. While the timed display counts down nothing changes, so
+    // nothing is redrawn (that used to redraw the whole page every tick for 0.9 s after each scroll,
+    // ~100 times a second with the own-window overlay): OnTick wakes the fade-out when the time is up.
+    if (m_fScroll != target) {
         m_bDirty = true;
     }
     return m_fScroll;

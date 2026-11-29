@@ -862,6 +862,14 @@ namespace
         DrawTextW(hdc, text, -1, &r, align | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
     }
 
+    // A font's full line height (ascent + descent), so nothing below the baseline is clipped
+    int FontHeight(HDC hdc, HFONT font) {
+        SelectObject(hdc, font);
+        TEXTMETRICW tm = {};
+        GetTextMetricsW(hdc, &tm);
+        return tm.tmHeight;
+    }
+
     int TextWidth(HDC hdc, HFONT font, LPCWSTR text) {
         // Measured the same way DrawLine draws: DrawText substitutes a fallback font for
         // characters the chosen font lacks (e.g. the arrows), GetTextExtentPoint32 doesn't,
@@ -1964,6 +1972,46 @@ int CTvMenu::MadVrSettingCount()
 CStringW CTvMenu::MadVrLabel(int index)
 {
     return MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)].label;
+}
+
+// Every text a setting's value can show (formatted like MadVrValueText): both ends of a number range,
+// every name of a list or choice. While editing, the value chip is as wide as the widest of these, so
+// its arrows stay put while the value changes.
+static std::vector<CStringW> MadVrAllValueTexts(const MadVrSettingDef& d)
+{
+    std::vector<CStringW> out;
+    auto number = [&](int v) {
+        if (v == 0 && d.zeroText) {
+            return CStringW(d.zeroText);
+        }
+        CStringW s;
+        if (d.div > 1) {
+            s.Format(L"%.*f", d.decimals, static_cast<double>(v) / d.div);
+        } else {
+            s.Format(L"%d", v);
+        }
+        return s + d.unit;
+    };
+    switch (d.kind) {
+        case MvKind::Bool:
+            out = { L"On", L"Off" };
+            break;
+        case MvKind::Int:
+            // the longest numbers are at the ends of the range (and "-" for negative ones); 0 for zeroText
+            out = { number(d.minV), number(d.maxV), number(0) };
+            break;
+        case MvKind::List:
+            out.assign(d.listNames.begin(), d.listNames.end());
+            break;
+        case MvKind::Choice:
+            for (const MadVrChoice& c : d.values) {
+                out.push_back(c.name);
+            }
+            break;
+        default:
+            break;
+    }
+    return out;
 }
 
 CStringW CTvMenu::MadVrValueText(int index)
@@ -7393,7 +7441,40 @@ void CTvMenu::RenderPanel()
     // (two columns, like madVR's HDR page: nearly the full width)
     const int widthPct = compact ? 50 : cols == 2 ? 112 : m_page == Page::Quit ? 30
                          : (m_page == Page::OptionsSection || m_page == Page::MadVR) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle ? 42 : (isMain ? 44 : 50));
-    const int panelW = std::min(outW - unit, std::max(unit * 12, outW * widthPct / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 120));
+    int panelW = std::min(outW - unit, std::max(unit * 12, outW * widthPct / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 120));
+    if (compact) {
+        // madVR mini view: as wide as the widest setting of this submenu needs (label, the widest value
+        // it can show with its edit arrows, its switch, the mini-view icon) plus some room, so the bar
+        // neither covers more picture than needed nor changes width while moving between settings.
+        // Between 28 % of the picture and the old fixed width.
+        HDC mdc = CreateCompatibleDC(nullptr);
+        if (mdc) {
+            HFONT fRow = MakeFont(fontH, FW_NORMAL), fHint = MakeFont(fontH * 6 / 10, FW_NORMAL);
+            HFONT fIcon = MakeFont(fontH, FW_NORMAL, L"Segoe MDL2 Assets");
+            const int chipPad = pad / 2, triGap = pad / 3;
+            const int triW = TextWidth(mdc, fHint, kTriUp);
+            const int iconW = TextWidth(mdc, fIcon, kIconMini) + chipPad * 2 + pad;
+            const int switchW = static_cast<int>(fontH * 0.95f * 1.8f) + pad;
+            int need = 0;
+            for (const Row& rr : m_rows) {
+                if (rr.kind != RowKind::MadVrSetting) {
+                    continue;
+                }
+                int valueW = 0;
+                const int defIndex = rr.data2 >= 0 ? rr.data2 : rr.data;
+                for (const CStringW& t : MadVrAllValueTexts(MadVrDefs()[std::clamp(defIndex, 0, MadVrSettingCount() - 1)])) {
+                    valueW = std::max(valueW, TextWidth(mdc, fRow, t));
+                }
+                valueW += 2 * (triW + triGap) + chipPad * 2;
+                const int rowW = TextWidth(mdc, fRow, rr.text) + pad * 3 + valueW + (rr.data2 >= 0 || rr.toggle >= 0 ? switchW : 0) + iconW;
+                need = std::max(need, rowW);
+            }
+            DeleteDC(mdc);
+            if (need > 0) {
+                panelW = std::clamp(need + pad * 4 + unit, outW * 28 / 100, panelW);
+            }
+        }
+    }
     // TV options pages: one line explaining the focused option, between the list and the key hints
     const bool hasHelp = (m_page == Page::OptionsSection || m_page == Page::SubStyle) && !compact;
     const int helpH = hasHelp ? unit * 8 / 10 : 0;
@@ -7664,13 +7745,11 @@ void CTvMenu::RenderPanel()
                     break;
                 }
                 const COLORREF bg = armed ? RGB(176, 58, 58) : picked ? kFocusColor : Mix(kPanelColor, kTextColor, 0.12f);
-                HBRUSH br = CreateSolidBrush(bg);
-                HGDIOBJ oldBr = SelectObject(hdc, br);
-                HGDIOBJ oldPen = SelectObject(hdc, GetStockObject(NULL_PEN));
-                RoundRect(hdc, rc.left, rc.top, rc.right + 1, rc.bottom + 1, tagH * 7 / 10, tagH * 7 / 10);
-                SelectObject(hdc, oldPen);
-                SelectObject(hdc, oldBr);
-                DeleteObject(br);
+                canvas.FillRoundPolyAA({ { static_cast<float>(rc.left), static_cast<float>(rc.top) },
+                                         { static_cast<float>(rc.right + 1), static_cast<float>(rc.top) },
+                                         { static_cast<float>(rc.right + 1), static_cast<float>(rc.bottom + 1) },
+                                         { static_cast<float>(rc.left), static_cast<float>(rc.bottom + 1) } },
+                                       tagH * 7 / 20.0f, bg); // anti-aliased (RoundRect took the diameter)
                 RECT rText = { rc.left + pad, rc.top, rc.left + pad + textW, rc.bottom };
                 DrawLine(hdc, fontRow, picked ? kTextColor : kDimTextColor, s, rText, DT_LEFT);
                 if (armed) {
@@ -7724,19 +7803,25 @@ void CTvMenu::RenderPanel()
                 const bool arrows = picked && !icon; // Up / Down change it
                 const bool faded = row.faded || (part == 1 && row.data2 >= 0 && row.prefix != L"On");
                 const int triW = arrows ? TextWidth(hdc, fontHint, kTriUp) : 0;
-                const int textW = TextWidth(hdc, f, s);
+                int textW = TextWidth(hdc, f, s);
+                if (arrows) {
+                    // Editing: as wide as the widest value this setting can show, so the arrows don't
+                    // move while Up / Down change it (the value is centred between them)
+                    const int defIndex = (part == MvPartValue && row.data2 >= 0) ? row.data2 : row.data;
+                    for (const CStringW& t : MadVrAllValueTexts(MadVrDefs()[std::clamp(defIndex, 0, MadVrSettingCount() - 1)])) {
+                        textW = std::max(textW, TextWidth(hdc, f, t));
+                    }
+                }
                 const int w = textW + (arrows ? 2 * (triW + triGap) : 0);
                 RECT rc = { x - w - chipPad * 2, r.top + rowH / 8, x, r.bottom - rowH / 8 };
                 if (picked) {
-                    // 70 % see-through panel colour over the highlight, rounded
-                    HBRUSH br = CreateSolidBrush(Mix(rowBg, kPanelColor, 0.3f));
-                    HGDIOBJ oldBr = SelectObject(hdc, br);
-                    HGDIOBJ oldPen = SelectObject(hdc, GetStockObject(NULL_PEN));
-                    const int rad = (rc.bottom - rc.top) * 7 / 10;
-                    RoundRect(hdc, rc.left, rc.top, rc.right + 1, rc.bottom + 1, rad, rad);
-                    SelectObject(hdc, oldPen);
-                    SelectObject(hdc, oldBr);
-                    DeleteObject(br);
+                    // 70 % see-through panel colour over the highlight, rounded (anti-aliased)
+                    const float rad = (rc.bottom - rc.top) * 0.35f;
+                    canvas.FillRoundPolyAA({ { static_cast<float>(rc.left), static_cast<float>(rc.top) },
+                                             { static_cast<float>(rc.right + 1), static_cast<float>(rc.top) },
+                                             { static_cast<float>(rc.right + 1), static_cast<float>(rc.bottom + 1) },
+                                             { static_cast<float>(rc.left), static_cast<float>(rc.bottom + 1) } },
+                                           rad, Mix(rowBg, kPanelColor, 0.3f));
                 }
                 const COLORREF c = fadeBack(picked ? kTextColor : focused ? kFocusDimTextColor : kDimTextColor, faded);
                 if (arrows) {
@@ -7866,7 +7951,16 @@ void CTvMenu::RenderPanel()
                 }
                 const int avail = rText.right - textLeft;
                 const int prefixW = row.prefix.IsEmpty() ? 0 : TextWidth(hdc, fontRow, row.prefix) + pad * 2;
-                const int valueW = TextWidth(hdc, fontRow, value) + pad / 2 + prefixW;
+                // TV options: room for the widest choice, so the left arrow stays put while Left / Right
+                // step through the values (the value stays right-aligned next to the right arrow)
+                int widestMid = 0;
+                if (row.kind == RowKind::Option) {
+                    for (const CStringW& t : CTvMode::AllValueTexts(static_cast<TvOpt>(row.data))) {
+                        widestMid = std::max(widestMid, TextWidth(hdc, fontRow, L"  " + t + L"  "));
+                    }
+                }
+                const int arrowsW = widestMid ? 2 * TextWidth(hdc, fontRow, kTriRight) : 0;
+                const int valueW = std::max(TextWidth(hdc, fontRow, value), widestMid + arrowsW) + pad / 2 + prefixW;
                 const int labelW = TextWidth(hdc, fontRow, text) + pad;
                 // Both fit: the value keeps its width. Otherwise (e.g. a long track name as the value)
                 // the label keeps up to 55 % and the value is shortened instead.
@@ -7893,7 +7987,7 @@ void CTvMenu::RenderPanel()
                     const int triW = TextWidth(hdc, fontRow, kTriRight);
                     RECT rRight = { rValue.right - triW, r.top, rValue.right, r.bottom };
                     RECT rMid = { rValue.left + triW, r.top, rRight.left, r.bottom };
-                    const int midW = std::min<int>(TextWidth(hdc, fontRow, mid), rMid.right - rMid.left);
+                    const int midW = std::min<int>(std::max(TextWidth(hdc, fontRow, mid), widestMid), rMid.right - rMid.left);
                     RECT rLeft = { rMid.right - midW - triW, r.top, rMid.right - midW, r.bottom };
                     // Mouse: the arrows at both ends of the value are click areas (not while faded)
                     if (!row.faded) {
@@ -7921,10 +8015,13 @@ void CTvMenu::RenderPanel()
                 DrawLine(hdc, fontRow, textColor, text, rText, DT_LEFT);
             }
         } else {
-            // Two lines: track title, then the original stream name.
-            const int mid = r.top + rowH * 56 / 100;
-            RECT rText = { textLeft, r.top + pad / 4, r.right - pad, mid };
-            RECT rDetail = { textLeft, mid, r.right - pad, r.bottom - pad / 4 };
+            // Two lines: track title, then the original stream name. Each line gets its font's full
+            // height (ascent + descent) and the pair is centred in the row: fixed shares of the row
+            // used to be shorter than the font, which cut off the bottom of g, p, y.
+            const int h1 = FontHeight(hdc, fontRow), h2 = FontHeight(hdc, fontDetail);
+            const int top = r.top + std::max(0, (rowH - h1 - h2) / 2);
+            RECT rText = { textLeft, top, r.right - pad, top + h1 };
+            RECT rDetail = { textLeft, top + h1, r.right - pad, top + h1 + h2 };
             DrawLine(hdc, fontRow, textColor, row.text, rText, DT_LEFT);
             DrawLine(hdc, fontDetail, focused ? kFocusDimTextColor : kDimTextColor, row.detail, rDetail, DT_LEFT);
         }
@@ -9021,14 +9118,12 @@ void CTvMenu::RenderInfo()
     HFONT fontHint = MakeFont(u * 32 / 100, FW_NORMAL);
     HGDIOBJ oldFont = SelectObject(hdc, fontTitle);
 
+    // Cards, badges and level pills: anti-aliased (GDI's RoundRect has jagged corners). `radius` is the
+    // corner's diameter, as RoundRect took it.
     auto fillRound = [&](const RECT& rc, COLORREF c, int radius) {
-        HBRUSH br = CreateSolidBrush(c);
-        HGDIOBJ oldBr = SelectObject(hdc, br);
-        HGDIOBJ oldPen = SelectObject(hdc, GetStockObject(NULL_PEN));
-        RoundRect(hdc, rc.left, rc.top, rc.right + 1, rc.bottom + 1, radius, radius);
-        SelectObject(hdc, oldPen);
-        SelectObject(hdc, oldBr);
-        DeleteObject(br);
+        const float l = static_cast<float>(rc.left), t = static_cast<float>(rc.top);
+        const float r = static_cast<float>(rc.right + 1), b = static_cast<float>(rc.bottom + 1);
+        canvas.FillRoundPolyAA({ { l, t }, { r, t }, { r, b }, { l, b } }, radius / 2.0f, c);
     };
     // "COLOUR SPACE" -> "Colour space"
     auto sentence = [](CStringW s) {

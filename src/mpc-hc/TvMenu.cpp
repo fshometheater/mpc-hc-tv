@@ -202,6 +202,7 @@ namespace
 
     const int kHitTriDown = 10, kHitTriUp = 11; // madVR edit chip: mouse areas of its triangles
     const int kHitSwitchBase = 1000;            // madVR on / off + value row's switch: 1000 + row index
+    const int kHitValueBase = 2000;             // madVR row's value while the row isn't active: 2000 + row index
     const wchar_t kIconRemove[] = { 0x2715, 0 }; // multiplication x: remove this tag
     const wchar_t kIconMini[] = { 0xE73F, 0 };   // BackToWindow: shrink the list to the mini view
     const wchar_t kIconExpand[] = { 0xE740, 0 }; // FullScreen: back to the full list
@@ -3372,9 +3373,18 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
     }
     for (const auto& hp : m_hitMadVrParts) {
         // the switch of an on / off + value row: a click flips it (focused, editing or not)
-        if (hp.second >= kHitSwitchBase && PtInRect(&hp.first, pt)) {
+        if (hp.second >= kHitSwitchBase && hp.second < kHitValueBase && PtInRect(&hp.first, pt)) {
             m_nFocus = hp.second - kHitSwitchBase;
             ToggleMadVrOnOff();
+            return true;
+        }
+        // the value of a row that isn't active: make it active on the value and start changing it at once
+        if (hp.second >= kHitValueBase && PtInRect(&hp.first, pt)) {
+            m_nFocus = hp.second - kHitValueBase;
+            m_nMadVrPart = MvPartValue;
+            m_bMadVrAdjust = true;
+            m_rowFade.valid = false;
+            Render();
             return true;
         }
     }
@@ -3403,8 +3413,8 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
                 if (std::find(parts.begin(), parts.end(), hp.second) == parts.end()) {
                     return true; // faded (needs the on / off on): can't be picked
                 }
-                m_nMadVrPart = hp.second; // the value itself: just picks it
-                m_bMadVrAdjust = false;
+                m_nMadVrPart = hp.second; // the value or step size itself: picks it and starts changing it
+                m_bMadVrAdjust = (hp.second == MvPartValue || hp.second == MvPartStep);
                 Render();
             } else if (hp.second == MvPartValue || hp.second == MvPartStep) {
                 m_bMadVrAdjust = !m_bMadVrAdjust; // the picked value again: start / stop changing it
@@ -8648,6 +8658,9 @@ void CTvMenu::RenderPanel()
                 }
                 if (editing && std::find(pickable.begin(), pickable.end(), part) != pickable.end()) {
                     m_hitMadVrParts.push_back({ RECT { panelX + rc.left, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, part });
+                } else if (!editing && part == MvPartValue && std::find(pickable.begin(), pickable.end(), part) != pickable.end()) {
+                    // mouse: a click on the value of a row that isn't active goes straight to changing it
+                    m_hitMadVrParts.push_back({ RECT { panelX + rc.left, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, kHitValueBase + i });
                 }
                 x = rc.left - pad;
             }

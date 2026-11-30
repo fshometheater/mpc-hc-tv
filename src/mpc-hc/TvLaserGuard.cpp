@@ -24,6 +24,7 @@
 #include "MainFrm.h"
 #include "../filters/switcher/AudioSwitcher/AudioSwitcher.h"
 #include <d3d11.h>
+#include <d3dcompiler.h>
 #include <dxgi1_2.h>
 #include <algorithm>
 #include <atomic>
@@ -89,6 +90,17 @@ namespace
         UINT level = 0, lw = 0, lh = 0;
         int stage = 0, staged = 0;
         bool canMeasure = false;
+        // measurement on the GPU (preferred): a compute shader samples a grid of the frame and counts
+        // the brightest channel of every sample into a histogram, plus the sum of the brightness
+        bool useCs = false;
+        UINT gw = 0, gh = 0;
+        CComPtr<ID3D11Texture2D> src;
+        CComPtr<ID3D11ShaderResourceView> srcSrv;
+        CComPtr<ID3D11Buffer> hist, cb;
+        CComPtr<ID3D11UnorderedAccessView> histUav;
+        CComPtr<ID3D11Buffer> histStaging[3];
+        CComPtr<ID3D11SamplerState> smp;
+        CComPtr<ID3D11ComputeShader> cs;
         // present timing
         LARGE_INTEGER last {};
         double intervalMs = 0.0;
@@ -97,6 +109,7 @@ namespace
         ULONGLONG logAt = 0;
         int logFrames = 0, logMeasured = 0;
         double sumMean = 0.0, maxMean = 0.0, maxPeak = 0.0, minMean = 1e9;
+        double sumHi = 0.0, maxHi = 0.0, minHi = 1e9;
     };
     State g_s;
     std::mutex g_lock;
@@ -152,9 +165,157 @@ namespace
         }
     }
 
+    // The measuring shader. One thread per grid point: the frame there (bilinear, so 2 x 2 pixels), the
+    // brightest channel as a signal level into a 1024-step histogram (what the projector's dimming goes
+    // by: its brightest part), and the brightness in linear light (BT.2020 weights) into a sum (the
+    // average picture level). Counted per thread group first, then added into the result buffer:
+    // [0] the brightness sum (x 4096 per sample), [1..1024] the histogram.
+    const char kMeasureCs[] =
+        "Texture2D<float4> src : register(t0);\n"
+        "SamplerState smp : register(s0);\n"
+        "RWByteAddressBuffer outb : register(u0);\n"
+        "cbuffer C : register(b0) { uint gw; uint gh; uint linearIn; uint pad0; float2 inv; float2 pad1; };\n"
+        "groupshared uint hist[1024];\n"
+        "groupshared uint gsum;\n"
+        "[numthreads(16, 16, 1)]\n"
+        "void main(uint3 id : SV_DispatchThreadID, uint gi : SV_GroupIndex)\n"
+        "{\n"
+        "    for (uint i = gi; i < 1024; i += 256) { hist[i] = 0; }\n"
+        "    if (gi == 0) { gsum = 0; }\n"
+        "    GroupMemoryBarrierWithGroupSync();\n"
+        "    if (id.x < gw && id.y < gh) {\n"
+        "        float3 c = src.SampleLevel(smp, (float2(id.xy) + 0.5) * inv, 0).rgb;\n"
+        "        float3 s, l;\n"
+        "        if (linearIn) { l = max(c, 0); s = pow(l, 1.0 / 2.2); } else { s = saturate(c); l = pow(s, 2.2); }\n"
+        "        float m = saturate(max(s.r, max(s.g, s.b)));\n"
+        "        InterlockedAdd(hist[min(1023u, (uint)(m * 1023.0 + 0.5))], 1u);\n"
+        "        InterlockedAdd(gsum, (uint)(saturate(dot(l, float3(0.2627, 0.6780, 0.0593))) * 4096.0 + 0.5));\n"
+        "    }\n"
+        "    GroupMemoryBarrierWithGroupSync();\n"
+        "    for (uint j = gi; j < 1024; j += 256) { if (hist[j]) { outb.InterlockedAdd(4 + 4 * j, hist[j]); } }\n"
+        "    if (gi == 0) { outb.InterlockedAdd(0, gsum); }\n"
+        "}\n";
+    const UINT kHistBytes = 4 * (1 + 1024);
+    const double kBrightArea = 0.0005; // the brightest 0.05 % of the picture
+
+    CComPtr<ID3DBlob> g_csBlob; // compiled once
+    bool g_csTried = false;
+
+    bool CompileMeasureCs()
+    {
+        if (g_csTried) {
+            return g_csBlob != nullptr;
+        }
+        g_csTried = true;
+        HMODULE comp = LoadLibraryExW(L"d3dcompiler_47.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+        auto compile = comp ? reinterpret_cast<pD3DCompile>(GetProcAddress(comp, "D3DCompile")) : nullptr;
+        if (!compile) {
+            Log("measure: no d3dcompiler_47.dll");
+            return false;
+        }
+        CComPtr<ID3DBlob> err;
+        if (FAILED(compile(kMeasureCs, sizeof(kMeasureCs) - 1, "laser-measure", nullptr, nullptr, "main", "cs_5_0",
+                           D3DCOMPILE_OPTIMIZATION_LEVEL3, 0, &g_csBlob, &err))) {
+            Log("measure: shader doesn't compile: %s", err ? static_cast<const char*>(err->GetBufferPointer()) : "?");
+            g_csBlob.Release();
+            return false;
+        }
+        return true;
+    }
+
+    // The shader way of measuring; false = use the scaled-down copy instead
+    bool SetupMeasureCs(ID3D11Device* dev, const D3D11_TEXTURE2D_DESC& bd)
+    {
+        if (dev->GetFeatureLevel() < D3D_FEATURE_LEVEL_11_0 || bd.SampleDesc.Count != 1 || !CompileMeasureCs()) {
+            return false;
+        }
+        if (FAILED(dev->CreateComputeShader(g_csBlob->GetBufferPointer(), g_csBlob->GetBufferSize(), nullptr, &g_s.cs))) {
+            Log("measure: can't create the shader");
+            return false;
+        }
+        // a copy of the frame the shader can read (the swap chain's own buffer usually can't be)
+        D3D11_TEXTURE2D_DESC td = {};
+        td.Width = bd.Width;
+        td.Height = bd.Height;
+        td.MipLevels = 1;
+        td.ArraySize = 1;
+        td.Format = bd.Format;
+        td.SampleDesc.Count = 1;
+        td.Usage = D3D11_USAGE_DEFAULT;
+        td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+        if (FAILED(dev->CreateTexture2D(&td, nullptr, &g_s.src)) || FAILED(dev->CreateShaderResourceView(g_s.src, nullptr, &g_s.srcSrv))) {
+            Log("measure: format %d can't be read by a shader", bd.Format);
+            return false;
+        }
+        // the grid: 480 points across (8 x 8 pixel cells at 3840 x 2160), as many down as the shape gives
+        g_s.gw = std::min<UINT>(480, bd.Width);
+        g_s.gh = std::max<UINT>(1, static_cast<UINT>(std::lround(static_cast<double>(g_s.gw) * bd.Height / bd.Width)));
+        D3D11_BUFFER_DESC hd = {};
+        hd.ByteWidth = kHistBytes;
+        hd.Usage = D3D11_USAGE_DEFAULT;
+        hd.BindFlags = D3D11_BIND_UNORDERED_ACCESS;
+        hd.MiscFlags = D3D11_RESOURCE_MISC_BUFFER_ALLOW_RAW_VIEWS;
+        D3D11_UNORDERED_ACCESS_VIEW_DESC ud = {};
+        ud.Format = DXGI_FORMAT_R32_TYPELESS;
+        ud.ViewDimension = D3D11_UAV_DIMENSION_BUFFER;
+        ud.Buffer.NumElements = kHistBytes / 4;
+        ud.Buffer.Flags = D3D11_BUFFER_UAV_FLAG_RAW;
+        if (FAILED(dev->CreateBuffer(&hd, nullptr, &g_s.hist)) || FAILED(dev->CreateUnorderedAccessView(g_s.hist, &ud, &g_s.histUav))) {
+            Log("measure: can't create the result buffer");
+            return false;
+        }
+        D3D11_BUFFER_DESC sd = {};
+        sd.ByteWidth = kHistBytes;
+        sd.Usage = D3D11_USAGE_STAGING;
+        sd.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+        for (auto& st : g_s.histStaging) {
+            if (FAILED(dev->CreateBuffer(&sd, nullptr, &st))) {
+                Log("measure: can't create the read-back buffers");
+                return false;
+            }
+        }
+        struct {
+            UINT gw, gh, linearIn, pad0;
+            float invX, invY, pad1, pad2;
+        } c = { g_s.gw, g_s.gh, bd.Format == DXGI_FORMAT_R16G16B16A16_FLOAT ? 1u : 0u, 0, 1.0f / g_s.gw, 1.0f / g_s.gh, 0, 0 };
+        D3D11_BUFFER_DESC cd = {};
+        cd.ByteWidth = sizeof(c);
+        cd.Usage = D3D11_USAGE_IMMUTABLE;
+        cd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+        D3D11_SUBRESOURCE_DATA init = { &c, 0, 0 };
+        D3D11_SAMPLER_DESC smd = {};
+        smd.Filter = D3D11_FILTER_MIN_MAG_MIP_LINEAR;
+        smd.AddressU = smd.AddressV = smd.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
+        smd.MaxLOD = D3D11_FLOAT32_MAX;
+        if (FAILED(dev->CreateBuffer(&cd, &init, &g_s.cb)) || FAILED(dev->CreateSamplerState(&smd, &g_s.smp))) {
+            Log("measure: can't create the shader settings");
+            return false;
+        }
+        g_s.useCs = true;
+        g_s.canMeasure = true;
+        Log("measure: %ux%u format %d, shader grid %ux%u (brightest %.2f%% = %u points)", bd.Width, bd.Height, bd.Format,
+            g_s.gw, g_s.gh, 100.0 * kBrightArea, static_cast<UINT>(std::ceil(g_s.gw * g_s.gh * kBrightArea)));
+        return true;
+    }
+
     // (Re)creates the measurement resources for this device / size / format
     void SetupMeasure(ID3D11Device* dev, const D3D11_TEXTURE2D_DESC& bd)
     {
+        if (SetupMeasureCs(dev, bd)) {
+            return;
+        }
+        // no shader: drop what was made for it, measure from a scaled-down copy (average and brightest
+        // cell only)
+        g_s.cs.Release();
+        g_s.src.Release();
+        g_s.srcSrv.Release();
+        g_s.hist.Release();
+        g_s.histUav.Release();
+        for (auto& st : g_s.histStaging) {
+            st.Release();
+        }
+        g_s.cb.Release();
+        g_s.smp.Release();
         UINT support = 0;
         if (FAILED(dev->CheckFormatSupport(bd.Format, &support)) || !(support & D3D11_FORMAT_SUPPORT_MIP_AUTOGEN) || bd.SampleDesc.Count != 1) {
             Log("measure: format %d can't be scaled down on the GPU (support 0x%x, samples %u): readings off", bd.Format, support, bd.SampleDesc.Count);
@@ -233,9 +394,101 @@ namespace
         Log("delay: %d presents of %.2f ms = %.0f ms", frames, g_s.intervalMs, frames * g_s.intervalMs);
     }
 
+    // A reading of one frame, for the log (hi < 0: not known)
+    void Accumulate(double mean, double peak, double hi)
+    {
+        g_s.logMeasured++;
+        g_s.sumMean += mean;
+        g_s.maxMean = std::max(g_s.maxMean, mean);
+        g_s.minMean = std::min(g_s.minMean, mean);
+        g_s.maxPeak = std::max(g_s.maxPeak, peak);
+        if (hi >= 0.0) {
+            g_s.sumHi += hi;
+            g_s.maxHi = std::max(g_s.maxHi, hi);
+            g_s.minHi = std::min(g_s.minHi, hi);
+        }
+    }
+
+    void MeasureCs(ID3D11DeviceContext* ctx, ID3D11Texture2D* back)
+    {
+        // this frame: copy, count on the GPU, queue a copy of the counts
+        ctx->CopyResource(g_s.src, back);
+        const UINT zero[4] = {};
+        ctx->ClearUnorderedAccessViewUint(g_s.histUav, zero);
+        // the renderer's compute settings, put back afterwards (it may count on them staying)
+        CComPtr<ID3D11ComputeShader> oCs;
+        CComPtr<ID3D11ShaderResourceView> oSrv;
+        CComPtr<ID3D11UnorderedAccessView> oUav;
+        CComPtr<ID3D11Buffer> oCb;
+        CComPtr<ID3D11SamplerState> oSmp;
+        ctx->CSGetShader(&oCs, nullptr, nullptr);
+        ctx->CSGetShaderResources(0, 1, &oSrv);
+        ctx->CSGetUnorderedAccessViews(0, 1, &oUav);
+        ctx->CSGetConstantBuffers(0, 1, &oCb);
+        ctx->CSGetSamplers(0, 1, &oSmp);
+
+        ID3D11ShaderResourceView* srv = g_s.srcSrv;
+        ID3D11UnorderedAccessView* uav = g_s.histUav;
+        ID3D11Buffer* cb = g_s.cb;
+        ID3D11SamplerState* smp = g_s.smp;
+        ctx->CSSetShader(g_s.cs, nullptr, 0);
+        ctx->CSSetShaderResources(0, 1, &srv);
+        ctx->CSSetUnorderedAccessViews(0, 1, &uav, nullptr);
+        ctx->CSSetConstantBuffers(0, 1, &cb);
+        ctx->CSSetSamplers(0, 1, &smp);
+        ctx->Dispatch((g_s.gw + 15) / 16, (g_s.gh + 15) / 16, 1);
+
+        ID3D11ShaderResourceView* rSrv = oSrv;
+        ID3D11UnorderedAccessView* rUav = oUav;
+        ID3D11Buffer* rCb = oCb;
+        ID3D11SamplerState* rSmp = oSmp;
+        const UINT keepCount = static_cast<UINT>(-1);
+        ctx->CSSetShader(oCs, nullptr, 0);
+        ctx->CSSetShaderResources(0, 1, &rSrv);
+        ctx->CSSetUnorderedAccessViews(0, 1, &rUav, &keepCount);
+        ctx->CSSetConstantBuffers(0, 1, &rCb);
+        ctx->CSSetSamplers(0, 1, &rSmp);
+
+        const int write = g_s.stage;
+        ctx->CopyResource(g_s.histStaging[write], g_s.hist);
+        g_s.stage = (write + 1) % 3;
+        g_s.staged++;
+        if (g_s.staged < 3) {
+            return;
+        }
+        // read the counts queued two presents ago (never waits for the GPU)
+        D3D11_MAPPED_SUBRESOURCE m;
+        if (FAILED(ctx->Map(g_s.histStaging[g_s.stage], 0, D3D11_MAP_READ, D3D11_MAP_FLAG_DO_NOT_WAIT, &m))) {
+            return;
+        }
+        const UINT32* d = static_cast<const UINT32*>(m.pData);
+        const double total = static_cast<double>(g_s.gw) * g_s.gh;
+        const double mean = d[0] / 4096.0 / total;
+        const UINT32 need = static_cast<UINT32>(std::ceil(total * kBrightArea));
+        UINT32 acc = 0;
+        int hiBin = 0, topBin = -1;
+        for (int b = 1023; b >= 0; b--) {
+            const UINT32 n = d[1 + b];
+            if (n && topBin < 0) {
+                topBin = b;
+            }
+            acc += n;
+            if (acc >= need) {
+                hiBin = b;
+                break;
+            }
+        }
+        ctx->Unmap(g_s.histStaging[g_s.stage], 0);
+        Accumulate(mean, std::max(0, topBin) / 1023.0, hiBin / 1023.0);
+    }
+
     void Measure(ID3D11DeviceContext* ctx, ID3D11Texture2D* back)
     {
         if (!g_s.canMeasure) {
+            return;
+        }
+        if (g_s.useCs) {
+            MeasureCs(ctx, back);
             return;
         }
         // this frame: scale down on the GPU and queue a copy of the small level
@@ -280,12 +533,7 @@ namespace
         if (n == 0) {
             return;
         }
-        const double mean = sum / n;
-        g_s.logMeasured++;
-        g_s.sumMean += mean;
-        g_s.maxMean = std::max(g_s.maxMean, mean);
-        g_s.minMean = std::min(g_s.minMean, mean);
-        g_s.maxPeak = std::max(g_s.maxPeak, peak);
+        Accumulate(sum / n, peak, -1.0);
     }
 
     void Process(IDXGISwapChain* sc)
@@ -383,7 +631,12 @@ namespace
         g_s.logFrames++;
         const ULONGLONG t = GetTickCount64();
         if (t - g_s.logAt >= 1000) {
-            if (g_s.logMeasured > 0) {
+            if (g_s.logMeasured > 0 && g_s.useCs) {
+                Log("frames=%d measured=%d interval=%.2fms delay=%d (%.0fms) mean=%.1f%% (min %.1f%%, max %.1f%%) brightest 0.05%%=%.1f%% (min %.1f%%, max %.1f%%) top=%.1f%%",
+                    g_s.logFrames, g_s.logMeasured, g_s.intervalMs, g_s.delayFrames, g_s.delayFrames * g_s.intervalMs,
+                    100.0 * g_s.sumMean / g_s.logMeasured, 100.0 * g_s.minMean, 100.0 * g_s.maxMean,
+                    100.0 * g_s.sumHi / g_s.logMeasured, 100.0 * g_s.minHi, 100.0 * g_s.maxHi, 100.0 * g_s.maxPeak);
+            } else if (g_s.logMeasured > 0) {
                 Log("frames=%d measured=%d interval=%.2fms delay=%d (%.0fms) mean=%.1f%% (min %.1f%%, max %.1f%%) brightest cell=%.1f%%",
                     g_s.logFrames, g_s.logMeasured, g_s.intervalMs, g_s.delayFrames, g_s.delayFrames * g_s.intervalMs,
                     100.0 * g_s.sumMean / g_s.logMeasured, 100.0 * g_s.minMean, 100.0 * g_s.maxMean, 100.0 * g_s.maxPeak);
@@ -392,8 +645,8 @@ namespace
             }
             g_s.logAt = t;
             g_s.logFrames = g_s.logMeasured = 0;
-            g_s.sumMean = g_s.maxMean = g_s.maxPeak = 0.0;
-            g_s.minMean = 1e9;
+            g_s.sumMean = g_s.maxMean = g_s.maxPeak = g_s.sumHi = g_s.maxHi = 0.0;
+            g_s.minMean = g_s.minHi = 1e9;
         }
     }
 

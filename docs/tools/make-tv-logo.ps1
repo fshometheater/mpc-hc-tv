@@ -9,7 +9,8 @@
 #
 # README (repository page), cropped, normal transparency (browsers blend properly):
 #   docs\screenshots\logo-dark.png    light text, for GitHub's dark theme
-#   docs\screenshots\logo-light.png   dark text, for GitHub's light theme
+#   docs\screenshots\logo-light.png   dark text with a white outline: for GitHub's light theme, and readable on
+#                                     dark backgrounds too (forum posts and other pages that can't switch by theme)
 
 Add-Type -AssemblyName System.Drawing
 $root = Split-Path (Split-Path $PSScriptRoot)
@@ -33,8 +34,9 @@ function New-RoundRect([float]$x, [float]$y, [float]$w, [float]$h, [float]$r) {
     return $p
 }
 
-# The logo on a transparent 1280 x 720 canvas, normal (straight) alpha, "MPC-HC" in $textColour
-function New-TvLogo([Drawing.Color]$textColour) {
+# The logo on a transparent 1280 x 720 canvas, normal (straight) alpha, "MPC-HC" in $textColour,
+# optionally with an outline around "MPC-HC" ($outlineWidth px wide, half of it outside the letters)
+function New-TvLogo([Drawing.Color]$textColour, [Drawing.Color]$outlineColour = [Drawing.Color]::Empty, [float]$outlineWidth = 0) {
     $bmp = New-Object Drawing.Bitmap $W, $H, ([Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [Drawing.Graphics]::FromImage($bmp)
     $g.SmoothingMode = 'AntiAlias'
@@ -74,6 +76,16 @@ function New-TvLogo([Drawing.Color]$textColour) {
     $textX = $sx + $emW + $gap
     $mainH = $fontMain.GetHeight($g)
     $brushText = New-Object Drawing.SolidBrush $textColour
+    if ($outlineWidth -gt 0) {
+        # the letters' shape traced with a round pen underneath, then the letters drawn on top as usual
+        $textPath = New-Object Drawing.Drawing2D.GraphicsPath
+        $textPath.AddString('MPC-HC', $fontMain.FontFamily, [int]$fontMain.Style, $fontMain.Size,
+            (New-Object Drawing.PointF($textX, ($cy - $mainH / 2))), $fmt)
+        $outlinePen = New-Object Drawing.Pen($outlineColour, $outlineWidth)
+        $outlinePen.LineJoin = 'Round'
+        $g.DrawPath($outlinePen, $textPath)
+        $outlinePen.Dispose(); $textPath.Dispose()
+    }
     $g.DrawString('MPC-HC', $fontMain, $brushText, $textX, ($cy - $mainH / 2), $fmt)
     $px = $textX + $mainW + $pillGap; $py = $cy - $pillH / 2
     $pill = New-RoundRect $px $py ($tvW + 2 * $pillPadX) $pillH ($pillH / 2)
@@ -140,8 +152,9 @@ $blank.Dispose()
 # README versions: cropped, normal transparency
 $shots = Join-Path $root 'docs\screenshots'
 New-Item -ItemType Directory -Force $shots | Out-Null
-foreach ($v in @(@('logo-dark.png', $softGrey), @('logo-light.png', $darkText))) {
-    $full = New-TvLogo $v[1]
+$white = [Drawing.Color]::FromArgb(255, 255, 255, 255)
+foreach ($v in @(@('logo-dark.png', $softGrey, [Drawing.Color]::Empty, 0), @('logo-light.png', $darkText, $white, 12))) {
+    $full = New-TvLogo $v[1] $v[2] $v[3]
     $part = $full.Clone($crop, $full.PixelFormat)
     $dst = Join-Path $shots $v[0]
     $part.Save($dst, [Drawing.Imaging.ImageFormat]::Png)

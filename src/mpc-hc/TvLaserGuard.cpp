@@ -73,47 +73,105 @@ namespace
         fclose(fp);
     }
 
-    // The projector's dynamic laser dimming, as a model (log only for now). Values measured on a Titan Noir
-    // Max by the ClipGuard project (firmware 1.3.38), approximated: the laser heads for a level set by the
-    // brightest part of the picture (its brightest channel as a signal level p): target = p ^ gamma,
-    // never below the floor; it gets there at a limited speed (taken as linear: the whole range in
-    // riseSec up, fallSec down). The picture is driven harder to make up for a dimmed laser, so anything
-    // above ceiling = laser ^ (1 / gamma) clips until the laser has caught up.
+    // The projector's dynamic laser dimming (DBLE), as a model. The method, the measured values and the
+    // curves are those of ClipGuard (github.com/peterbiancardi-fenceman, GPL-3), measured on a Titan Noir
+    // Max with firmware V1.3.38:
+    //  - DBLE goes by the brightest 0.05 % of the picture (its brightest channel as a signal level p);
+    //    smaller lights are ignored, except a tiny near-white one (0.02 % at 250 or more, not coloured),
+    //    which counts as p = 0.94 on High (Low: full)
+    //  - the laser heads for p ^ 2.15 (High) / p ^ 1.08 (Low), never below about 23 %
+    //  - up: a measured S-shaped rise, 1.3 s (High) / 2.6 s (Low) from 25 % to full, shorter from higher;
+    //    down: a steady fall reaching the new level in 2.3 s
+    //  - the picture is driven harder to make up for the dimmed laser: anything above
+    //    laser ^ (1 / 2.15) (both modes) clips until the laser has caught up
+    //  - small wobbles of p (under 3 %) are ignored, bigger changes followed over about half a second; a
+    //    scene cut (the average level 4 x up or down) jumps straight to the new shot's level
     struct DbleModel {
         const char* name;
-        double floor, gamma, riseSec, fallSec;
+        double floor, targetExp, riseSec;
+        double whiteP; // what a tiny near-white light counts as
     };
     const DbleModel kDble[2] = {
-        { "High", 0.23, 2.15, 1.3, 2.3 },
-        { "Low", 0.235, 1.08, 2.6, 2.3 },
+        { "High", 0.23, 2.15, 1.3, 0.94 },
+        { "Low", 0.235, 1.08, 2.6, 1.0 },
     };
-    const double kGuardOvershoot = 0.02; // the guard lets 2 % above the ceiling through, so the laser keeps rising
+    const double kCeilGamma = 2.15;      // the projector's measured gamma: ceiling = laser ^ (1 / this)
+    const double kFallSec = 2.3;
+    const double kKneeOfCeiling = 0.75;  // the roll-off starts at 3/4 of the ceiling
+    const double kWhiteArea = 0.0002;    // tiny near-white light counted after all
+    const double kWhiteMin = 250.0 / 255.0;
+    const double kHold = 0.03;           // p wobbles under this are ignored ...
+    const double kFollow = 0.15;         // ... bigger changes followed at this share per film frame (1/24 s)
     const double kCutRatio = 4.0;        // average level jumping 4 x (either way) = a scene cut
+    const double kCutMinMean = 0.002;    // ... when either is above 0.2 %
 
-    struct LaserSim {
-        double laser = 1.0;
-        void Step(const DbleModel& m, double p, double dt)
-        {
-            const double target = std::clamp(std::pow(std::max(0.0, p), m.gamma), m.floor, 1.0);
-            if (target > laser) {
-                laser = std::min(target, laser + (1.0 - m.floor) / m.riseSec * dt);
-            } else {
-                laser = std::max(target, laser - (1.0 - m.floor) / m.fallSec * dt);
+    // The measured rise: share of the way from the start level to full, by share of the rise time
+    double RiseShape(double u)
+    {
+        static const double tu[] = { 0.0, 0.12, 0.375, 0.625, 0.875, 1.0 };
+        static const double ts[] = { 0.0, 0.0, 0.27, 0.59, 0.95, 1.0 };
+        if (u <= 0.0) {
+            return 0.0;
+        }
+        for (int i = 1; i < 6; i++) {
+            if (u <= tu[i]) {
+                return ts[i - 1] + (ts[i] - ts[i - 1]) * (u - tu[i - 1]) / (tu[i] - tu[i - 1]);
             }
         }
-        double Ceiling(const DbleModel& m) const
+        return 1.0;
+    }
+
+    struct LaserSim {
+        double laser = 1.0, ps = 1.0;            // the laser, and the smoothed DBLE level
+        double riseFrom = 1.0, riseT = 0.0, riseDur = 0.0, fallFrom = 1.0;
+        bool rising = false, falling = false;
+        void Step(const DbleModel& m, double p, bool cut, double dt)
         {
-            return std::pow(laser, 1.0 / m.gamma);
+            if (cut) {
+                ps = p;
+            } else if (std::abs(p - ps) > kHold) {
+                ps += (1.0 - std::pow(1.0 - kFollow, dt * 24.0)) * (p - ps);
+            }
+            const double target = std::clamp(std::pow(std::max(0.0, ps), m.targetExp), m.floor, 1.0);
+            if (target < laser - 0.001) {
+                rising = false;
+                if (!falling) {
+                    falling = true;
+                    fallFrom = laser;
+                }
+                laser = std::max(target, laser - std::max(0.02, (fallFrom - target) / kFallSec) * dt);
+            } else if (target > laser + 0.001) {
+                falling = false;
+                if (!rising) {
+                    rising = true;
+                    riseFrom = laser;
+                    riseT = 0.0;
+                    const double a = (1.0 - riseFrom) / 0.75;
+                    riseDur = std::max(0.1, m.riseSec * a * a);
+                }
+                riseT += dt;
+                laser = std::min(target, riseFrom + (1.0 - riseFrom) * RiseShape(riseT / riseDur));
+                if (laser >= target - 0.001) {
+                    rising = false;
+                }
+            } else {
+                rising = falling = false;
+            }
+        }
+        double Ceiling() const
+        {
+            return laser < 0.995 ? std::pow(laser, 1.0 / kCeilGamma) : 1.0;
         }
     };
 
     struct Reading {
         int seq = -1;
-        float mean = 0.0f, hi = 0.0f, top = 0.0f;
+        float mean = 0.0f, hi = 0.0f, top = 0.0f, white = 0.0f; // white: share of near-white samples
     };
 
-    // What to do to the frame being sent: its brightest channel above `knee` rolled off so that `peak`
-    // (the frame's brightest) lands on `ceil` (one gain for all three channels: colours stay)
+    // What to do to the frame being sent: its brightest channel above `knee` rolled off so that full
+    // white lands on `ceil` (a fixed curve, so a level always comes out the same; one gain for all three
+    // channels: colours stay)
     struct Correction {
         bool on = false;
         float knee = 0.0f, peak = 1.0f, ceil = 1.0f;
@@ -122,8 +180,8 @@ namespace
 
     // What the model gave over the last second, per mode
     struct SimLog {
-        double minLaser = 1.0, minCeil = 1.0, maxOver = 0.0, maxOverGuarded = 0.0;
-        int clipped = 0, clippedGuarded = 0;
+        double minLaser = 1.0, minCeil = 1.0, maxOver = 0.0;
+        int clipped = 0;
     };
 
     // The correction: a full-screen triangle drawing the frame back with the highlights rolled off.
@@ -150,7 +208,6 @@ namespace
         "    c.rgb = linearIn > 0.5 ? pow(s, 2.2) : s;\n"
         "    return c;\n"
         "}\n";
-    const double kKneeOfCeiling = 0.75; // the roll-off starts at 3/4 of the ceiling
 
     // -1 = measure and log only, 0 = guard for DBLE High, 1 = for DBLE Low
     std::atomic<int> g_mode { 0 };
@@ -188,7 +245,7 @@ namespace
         Reading readings[kReadings];
         Reading lastReading;
         double lastMean = -1.0;
-        LaserSim sim[2], simGuarded[2];
+        LaserSim sim[2];
         SimLog simLog[2];
         int cuts = 0, unknownShown = 0;
         // the correction pass, drawn in a pipeline state of its own (the renderer's stays untouched)
@@ -266,8 +323,9 @@ namespace
     // The measuring shader. One thread per grid point: the frame there (bilinear, so 2 x 2 pixels), the
     // brightest channel as a signal level into a 1024-step histogram (what the projector's dimming goes
     // by: its brightest part), and the brightness in linear light (BT.2020 weights) into a sum (the
-    // average picture level). Counted per thread group first, then added into the result buffer:
-    // [0] the brightness sum (x 4096 per sample), [1..1024] the histogram.
+    // average picture level), and the near-white, uncoloured samples (250 or more, channels within 10 %)
+    // into a count. Counted per thread group first, then added into the result buffer:
+    // [0] the brightness sum (x 4096 per sample), [1..1024] the histogram, [1025] the near-white count.
     const char kMeasureCs[] =
         "Texture2D<float4> src : register(t0);\n"
         "SamplerState smp : register(s0);\n"
@@ -275,11 +333,12 @@ namespace
         "cbuffer C : register(b0) { uint gw; uint gh; uint linearIn; uint pad0; float2 inv; float2 pad1; };\n"
         "groupshared uint hist[1024];\n"
         "groupshared uint gsum;\n"
+        "groupshared uint gwhite;\n"
         "[numthreads(16, 16, 1)]\n"
         "void main(uint3 id : SV_DispatchThreadID, uint gi : SV_GroupIndex)\n"
         "{\n"
         "    for (uint i = gi; i < 1024; i += 256) { hist[i] = 0; }\n"
-        "    if (gi == 0) { gsum = 0; }\n"
+        "    if (gi == 0) { gsum = 0; gwhite = 0; }\n"
         "    GroupMemoryBarrierWithGroupSync();\n"
         "    if (id.x < gw && id.y < gh) {\n"
         "        float3 c = src.SampleLevel(smp, (float2(id.xy) + 0.5) * inv, 0).rgb;\n"
@@ -288,12 +347,14 @@ namespace
         "        float m = saturate(max(s.r, max(s.g, s.b)));\n"
         "        InterlockedAdd(hist[min(1023u, (uint)(m * 1023.0 + 0.5))], 1u);\n"
         "        InterlockedAdd(gsum, (uint)(saturate(dot(l, float3(0.2627, 0.6780, 0.0593))) * 4096.0 + 0.5));\n"
+        "        float mn = min(s.r, min(s.g, s.b));\n"
+        "        if (m >= 250.0 / 255.0 && m - mn <= 0.1 * m) { InterlockedAdd(gwhite, 1u); }\n"
         "    }\n"
         "    GroupMemoryBarrierWithGroupSync();\n"
         "    for (uint j = gi; j < 1024; j += 256) { if (hist[j]) { outb.InterlockedAdd(4 + 4 * j, hist[j]); } }\n"
-        "    if (gi == 0) { outb.InterlockedAdd(0, gsum); }\n"
+        "    if (gi == 0) { outb.InterlockedAdd(0, gsum); outb.InterlockedAdd(4 * 1025, gwhite); }\n"
         "}\n";
-    const UINT kHistBytes = 4 * (1 + 1024);
+    const UINT kHistBytes = 4 * (1 + 1024 + 1);
     const double kBrightArea = 0.0005; // the brightest 0.05 % of the picture
 
     CComPtr<ID3DBlob> g_csBlob; // compiled once
@@ -582,6 +643,7 @@ namespace
                 break;
             }
         }
+        const double white = d[1025] / total;
         ctx->Unmap(g_s.histStaging[g_s.stage], 0);
         const double hi = hiBin / 1023.0;
         Accumulate(mean, std::max(0, topBin) / 1023.0, hi);
@@ -592,15 +654,14 @@ namespace
             r.mean = static_cast<float>(mean);
             r.hi = static_cast<float>(hi);
             r.top = static_cast<float>(std::max(0, topBin) / 1023.0);
+            r.white = static_cast<float>(white);
             g_s.lastReading = r;
         }
     }
 
     // The model, one step per present, fed with the frame that goes to the projector in it (shownSeq).
     // Its reading is there when the look-ahead is at least two presents (the read-back lag); otherwise
-    // the newest one stands in.
-    // With the guard on, the projector is modelled by the guarded copy (it receives the corrected frames)
-    // and the frame gets the correction that copy's ceiling calls for.
+    // the newest one stands in. The frame then gets the correction the modelled laser calls for.
     Correction Simulate(int shownSeq, double dt, int mode)
     {
         Correction corr;
@@ -612,45 +673,36 @@ namespace
             r = g_s.lastReading;
             g_s.unknownShown++;
         }
-        if (mode >= 0) {
-            const DbleModel& m = kDble[mode];
-            const double ceil = g_s.simGuarded[mode].Ceiling(m);
-            const double out = std::min(1.0, ceil * (1.0 + kGuardOvershoot));
-            const double peak = std::max(r.hi, r.top);
-            if (out < 0.999 && peak > out) {
-                corr.on = true;
-                corr.ceil = static_cast<float>(out);
-                corr.knee = static_cast<float>(kKneeOfCeiling * ceil);
-                corr.peak = static_cast<float>(std::max(peak, out + 0.01));
-            }
-        }
-        if (g_s.lastMean > 0.0 && (r.mean > g_s.lastMean * kCutRatio || r.mean * kCutRatio < g_s.lastMean)) {
+        const double mean = r.mean;
+        const bool cut = g_s.lastMean >= 0.0 && std::max(mean, g_s.lastMean) > kCutMinMean &&
+                         (mean > g_s.lastMean * kCutRatio || mean * kCutRatio < g_s.lastMean);
+        if (cut) {
             g_s.cuts++;
         }
-        g_s.lastMean = std::max(1e-4, static_cast<double>(r.mean));
+        g_s.lastMean = mean;
         for (int i = 0; i < 2; i++) {
             const DbleModel& m = kDble[i];
             SimLog& lg = g_s.simLog[i];
-            // as sent now: how far the brightest part goes over what the laser can show
-            const double ceil = g_s.sim[i].Ceiling(m);
-            const double over = r.hi - ceil;
+            // the level DBLE goes by: the brightest 0.05 %, or a tiny near-white light
+            const double p = r.white >= kWhiteArea ? std::max(static_cast<double>(r.hi), m.whiteP) : r.hi;
+            g_s.sim[i].Step(m, p, cut, dt);
+            // as sent: how far the brightest part goes over what the laser can show now
+            const double ceil = g_s.sim[i].Ceiling();
+            const double over = r.top - ceil;
             if (over > 0.005) {
                 lg.clipped++;
             }
             lg.maxOver = std::max(lg.maxOver, over);
             lg.minLaser = std::min(lg.minLaser, g_s.sim[i].laser);
             lg.minCeil = std::min(lg.minCeil, ceil);
-            g_s.sim[i].Step(m, r.hi, dt);
-            // with a guard holding the brightest part at the ceiling (plus the overshoot that keeps the
-            // laser rising): what is left over, and how the laser then moves
-            const double gceil = g_s.simGuarded[i].Ceiling(m);
-            const double sent = std::min(static_cast<double>(r.hi), gceil * (1.0 + kGuardOvershoot));
-            const double gover = sent - gceil;
-            if (gover > 0.005) {
-                lg.clippedGuarded++;
+            // the correction: a fixed curve from the knee, full white landing on the ceiling (no pass
+            // when nothing in the frame reaches the knee)
+            if (i == mode && ceil < 0.999 && r.top > kKneeOfCeiling * ceil - 0.02) {
+                corr.on = true;
+                corr.ceil = static_cast<float>(ceil);
+                corr.knee = static_cast<float>(kKneeOfCeiling * ceil);
+                corr.peak = 1.0f;
             }
-            lg.maxOverGuarded = std::max(lg.maxOverGuarded, gover);
-            g_s.simGuarded[i].Step(m, sent, dt);
         }
         return corr;
     }
@@ -907,9 +959,9 @@ namespace
             if (g_s.lastReading.seq >= 0) {
                 for (int i = 0; i < 2; i++) {
                     SimLog& lg = g_s.simLog[i];
-                    Log("  DBLE %s: laser %.0f%% (min %.0f%%) ceiling min %.1f%% clipped %d frames (max %.1f%% over) | guarded: laser %.0f%% clipped %d (max %.1f%% over)",
-                        kDble[i].name, 100.0 * g_s.sim[i].laser, 100.0 * lg.minLaser, 100.0 * lg.minCeil, lg.clipped, 100.0 * std::max(0.0, lg.maxOver),
-                        100.0 * g_s.simGuarded[i].laser, lg.clippedGuarded, 100.0 * std::max(0.0, lg.maxOverGuarded));
+                    Log("  DBLE %s: level %.1f%% laser %.0f%% (min %.0f%%) ceiling min %.1f%%, would clip %d frames (max %.1f%% over)",
+                        kDble[i].name, 100.0 * g_s.sim[i].ps, 100.0 * g_s.sim[i].laser, 100.0 * lg.minLaser, 100.0 * lg.minCeil, lg.clipped,
+                        100.0 * std::max(0.0, lg.maxOver));
                     lg = SimLog();
                 }
                 if (g_s.cuts || g_s.unknownShown) {

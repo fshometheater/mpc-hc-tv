@@ -332,9 +332,9 @@ with no recent file (or history off) it opens File > Quick Open.
   repository is private for now, so the check fails quietly until it is public.
 
 ### Version numbers
-- This build has its own version, **MPC-HC TV 0.1.0**, in `include/version_tv.h`. It is shown as
-  "MPC-HC 2.8.5 TV 0.1.0": the installer file `MPC-HC-2.8.5-TV-0.1.0-x64.exe`, Windows' app list
-  ("MPC-HC 2.8.5 TV 0.1.0 (64-bit)"), and Help > About ("MPC-HC TV 0.1.0", MPC-HC's build below).
+- This build has its own version, **MPC-HC TV 0.2.0**, in `include/version_tv.h`. It is shown as
+  "MPC-HC 2.8.5 TV 0.2.0": the installer file `MPC-HC-2.8.5-TV-0.2.0-x64.exe`, Windows' app list
+  ("MPC-HC 2.8.5 TV 0.2.0 (64-bit)"), and Help > About ("MPC-HC TV 0.2.0", MPC-HC's build below).
 - MPC-HC's own version (`include/version.h`, 2.8.5 + git build number) is left as upstream's: the
   language DLLs must match it exactly, the installer uses it for upgrades, and upstream merges change it.
 - **For a release**: raise `MPC_TV_VERSION_PATCH` (0.1.1, 0.1.2 ...; MINOR for bigger steps), build,

@@ -7,8 +7,8 @@
 // Raise PATCH for each release, MINOR for bigger steps; keep MPC_TV_VERSION_STR the same.
 // Also read by the installer script (Inno Setup's preprocessor), so plain #defines only.
 #define MPC_TV_VERSION_MAJOR 0
-#define MPC_TV_VERSION_MINOR 1
+#define MPC_TV_VERSION_MINOR 2
 #define MPC_TV_VERSION_PATCH 0
-#define MPC_TV_VERSION_STR   _T("0.1.0")
+#define MPC_TV_VERSION_STR   _T("0.2.0")
 
 #endif

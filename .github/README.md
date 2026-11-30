@@ -24,7 +24,7 @@ a full-screen overlay for watching from the couch with a remote. Everything work
 Back, and with the mouse too. Outside TV Mode it is the normal MPC-HC: its menus, keys, Options dialog
 and web interface are unchanged.
 
-> **Development build.** This is an early version (0.1.0). Settings and behaviour may still change
+> **Development build.** This is an early version (0.2.0). Settings and behaviour may still change
 > between builds. Feedback and bug reports are welcome in the Issues.
 
 > **madVR:** TV Mode's madVR pages were made and tested with **madVR 0.92.17 test build 210**
@@ -191,7 +191,7 @@ As with choosing "Off" in the player, `off` turns MPC-HC's subtitles setting off
 
 ### Updates
 Update checks are off by default; the installer has an option, and Options > Miscellaneous changes it
-later. The player compares its own version (MPC-HC TV 0.1.0) with this repository.
+later. The player compares its own version (MPC-HC TV 0.2.0) with this repository.
 
 ## Building
 

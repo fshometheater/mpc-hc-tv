@@ -77,8 +77,9 @@ namespace
     // curves are those of ClipGuard (github.com/peterbiancardi-fenceman, GPL-3), measured on a Titan Noir
     // Max with firmware V1.3.38:
     //  - DBLE goes by the brightest 0.05 % of the picture (its brightest channel as a signal level p);
-    //    smaller lights are ignored, except a tiny near-white one (0.02 % at 250 or more, not coloured),
-    //    which counts as p = 0.94 on High (Low: full)
+    //    smaller lights are ignored, except a tiny near-white one (0.02 % at 250 or more, not warm),
+    //    which counts as p = 0.94 on High (Low: full); measured per cell as ClipGuard does (see kMeasureCs)
+    //  - the model steps in real time (ClipGuard steps 1/24 s per video frame: the same for 24p films)
     //  - the laser heads for p ^ 2.15 (High) / p ^ 1.08 (Low), never below about 23 %
     //  - up: a measured S-shaped rise, 1.3 s (High) / 2.6 s (Low) from 25 % to full, shorter from higher;
     //    down: a steady fall reaching the new level in 2.3 s
@@ -333,42 +334,50 @@ namespace
         }
     }
 
-    // The measuring shader. One thread per grid point: the frame there (bilinear, so 2 x 2 pixels), the
-    // brightest channel as a signal level into a 1024-step histogram (what the projector's dimming goes
-    // by: its brightest part), and the brightness in linear light (BT.2020 weights) into a sum (the
-    // average picture level), and the near-white, uncoloured samples (250 or more, channels within 10 %)
-    // into a count. Counted per thread group first, then added into the result buffer:
-    // [0] the brightness sum (x 4096 per sample), [1..1024] the histogram, [1025] the near-white count.
+    // The measuring shader, ClipGuard's per-cell measurement: the frame as a grid of 128 x 72 cells, 8 x 8
+    // samples each (bilinear). Per cell: the mean brightness in linear light (BT.709 weights, as theirs),
+    // the brightest sample (strongest channel, signal), and, for a cell peaking above the highlight start,
+    // its flat core (samples within 0.01 of its peak: the area DBLE counts at that level) and how warm its
+    // bright half is ((red - blue) / red of the samples at half its peak or more). One thread per cell,
+    // written as 4 floats: mean, peak, warmth, core samples.
     const char kMeasureCs[] =
         "Texture2D<float4> src : register(t0);\n"
         "SamplerState smp : register(s0);\n"
         "RWByteAddressBuffer outb : register(u0);\n"
-        "cbuffer C : register(b0) { uint gw; uint gh; uint linearIn; uint pad0; float2 inv; float2 pad1; };\n"
-        "groupshared uint hist[1024];\n"
-        "groupshared uint gsum;\n"
-        "groupshared uint gwhite;\n"
-        "[numthreads(16, 16, 1)]\n"
-        "void main(uint3 id : SV_DispatchThreadID, uint gi : SV_GroupIndex)\n"
+        "cbuffer C : register(b0) { uint cx; uint cy; float mknee; uint linearIn; float2 cellUV; float2 pad; };\n"
+        "float3 Sig(float3 c) { return linearIn ? pow(max(c, 0), 1.0 / 2.2) : c; }\n"
+        "[numthreads(8, 8, 1)]\n"
+        "void main(uint3 id : SV_DispatchThreadID)\n"
         "{\n"
-        "    for (uint i = gi; i < 1024; i += 256) { hist[i] = 0; }\n"
-        "    if (gi == 0) { gsum = 0; gwhite = 0; }\n"
-        "    GroupMemoryBarrierWithGroupSync();\n"
-        "    if (id.x < gw && id.y < gh) {\n"
-        "        float3 c = src.SampleLevel(smp, (float2(id.xy) + 0.5) * inv, 0).rgb;\n"
-        "        float3 s, l;\n"
-        "        if (linearIn) { l = max(c, 0); s = pow(l, 1.0 / 2.2); } else { s = saturate(c); l = pow(s, 2.2); }\n"
-        "        float m = saturate(max(s.r, max(s.g, s.b)));\n"
-        "        InterlockedAdd(hist[min(1023u, (uint)(m * 1023.0 + 0.5))], 1u);\n"
-        "        InterlockedAdd(gsum, (uint)(saturate(dot(l, float3(0.2627, 0.6780, 0.0593))) * 4096.0 + 0.5));\n"
-        "        float mn = min(s.r, min(s.g, s.b));\n"
-        "        if (m >= 250.0 / 255.0 && m - mn <= 0.1 * m) { InterlockedAdd(gwhite, 1u); }\n"
+        "    if (id.x >= cx || id.y >= cy) { return; }\n"
+        "    const float2 origin = float2(id.xy) * cellUV;\n"
+        "    float sumL = 0.0, maxS = 0.0;\n"
+        "    [loop] for (int y = 0; y < 8; y++) {\n"
+        "        [loop] for (int x = 0; x < 8; x++) {\n"
+        "            const float3 c = saturate(Sig(src.SampleLevel(smp, origin + (float2(x, y) + 0.5) * (cellUV / 8.0), 0).rgb));\n"
+        "            sumL += dot(pow(c, 2.2), float3(0.2126, 0.7152, 0.0722));\n"
+        "            maxS = max(maxS, max(c.r, max(c.g, c.b)));\n"
+        "        }\n"
         "    }\n"
-        "    GroupMemoryBarrierWithGroupSync();\n"
-        "    for (uint j = gi; j < 1024; j += 256) { if (hist[j]) { outb.InterlockedAdd(4 + 4 * j, hist[j]); } }\n"
-        "    if (gi == 0) { outb.InterlockedAdd(0, gsum); outb.InterlockedAdd(4 * 1025, gwhite); }\n"
+        "    float flat = 0.0, sumR = 0.0, sumB = 0.0;\n"
+        "    if (maxS > min(mknee, 0.75)) {\n"
+        "        [loop] for (int y2 = 0; y2 < 8; y2++) {\n"
+        "            [loop] for (int x2 = 0; x2 < 8; x2++) {\n"
+        "                const float3 c = saturate(Sig(src.SampleLevel(smp, origin + (float2(x2, y2) + 0.5) * (cellUV / 8.0), 0).rgb));\n"
+        "                const float m = max(c.r, max(c.g, c.b));\n"
+        "                if (m >= maxS - 0.01) { flat += 1.0; }\n"
+        "                if (m >= 0.5 * maxS) { sumR += c.r; sumB += c.b; }\n"
+        "            }\n"
+        "        }\n"
+        "    }\n"
+        "    const float warm = sumR > 0.0 ? floor(saturate((sumR - sumB) / sumR) * 99.0 + 0.5) / 99.0 : 0.0;\n"
+        "    outb.Store4((id.y * cx + id.x) * 16, asuint(float4(sumL / 64.0, maxS, warm, flat)));\n"
         "}\n";
-    const UINT kHistBytes = 4 * (1 + 1024 + 1);
-    const double kBrightArea = 0.0005; // the brightest 0.05 % of the picture
+    const UINT kCellsX = 128, kCellsY = 72;
+    const UINT kHistBytes = kCellsX * kCellsY * 16;
+    const double kBrightArea = 0.0005;    // DBLE counts the brightest 0.05 % of the picture
+    const float kHighlightStart = 0.40f;  // ClipGuard's "Highlight start" default: cells peaking at or below it count nothing
+    const float kContent = 0.04f;         // a cell row / column with nothing above this is a black bar
 
     CComPtr<ID3DBlob> g_csBlob; // compiled once
     bool g_csTried = false;
@@ -419,9 +428,8 @@ namespace
             Log("measure: format %d can't be read by a shader", bd.Format);
             return false;
         }
-        // the grid: 480 points across (8 x 8 pixel cells at 3840 x 2160), as many down as the shape gives
-        g_s.gw = std::min<UINT>(480, bd.Width);
-        g_s.gh = std::max<UINT>(1, static_cast<UINT>(std::lround(static_cast<double>(g_s.gw) * bd.Height / bd.Width)));
+        g_s.gw = kCellsX;
+        g_s.gh = kCellsY;
         D3D11_BUFFER_DESC hd = {};
         hd.ByteWidth = kHistBytes;
         hd.Usage = D3D11_USAGE_DEFAULT;
@@ -447,9 +455,11 @@ namespace
             }
         }
         struct {
-            UINT gw, gh, linearIn, pad0;
-            float invX, invY, pad1, pad2;
-        } c = { g_s.gw, g_s.gh, bd.Format == DXGI_FORMAT_R16G16B16A16_FLOAT ? 1u : 0u, 0, 1.0f / g_s.gw, 1.0f / g_s.gh, 0, 0 };
+            UINT cx, cy;
+            float knee;
+            UINT linearIn;
+            float cellU, cellV, pad1, pad2;
+        } c = { kCellsX, kCellsY, kHighlightStart, bd.Format == DXGI_FORMAT_R16G16B16A16_FLOAT ? 1u : 0u, 1.0f / kCellsX, 1.0f / kCellsY, 0, 0 };
         D3D11_BUFFER_DESC cd = {};
         cd.ByteWidth = sizeof(c);
         cd.Usage = D3D11_USAGE_IMMUTABLE;
@@ -465,8 +475,8 @@ namespace
         }
         g_s.useCs = true;
         g_s.canMeasure = true;
-        Log("measure: %ux%u format %d, shader grid %ux%u (brightest %.2f%% = %u points)", bd.Width, bd.Height, bd.Format,
-            g_s.gw, g_s.gh, 100.0 * kBrightArea, static_cast<UINT>(std::ceil(g_s.gw * g_s.gh * kBrightArea)));
+        Log("measure: %ux%u format %d, %ux%u cells of 8 x 8 samples (ClipGuard's measurement)", bd.Width, bd.Height, bd.Format,
+            g_s.gw, g_s.gh);
         return true;
     }
 
@@ -613,7 +623,7 @@ namespace
         ctx->CSSetUnorderedAccessViews(0, 1, &uav, nullptr);
         ctx->CSSetConstantBuffers(0, 1, &cb);
         ctx->CSSetSamplers(0, 1, &smp);
-        ctx->Dispatch((g_s.gw + 15) / 16, (g_s.gh + 15) / 16, 1);
+        ctx->Dispatch((g_s.gw + 7) / 8, (g_s.gh + 7) / 8, 1);
 
         ID3D11ShaderResourceView* rSrv = oSrv;
         ID3D11UnorderedAccessView* rUav = oUav;
@@ -639,27 +649,58 @@ namespace
         if (FAILED(ctx->Map(g_s.histStaging[g_s.stage], 0, D3D11_MAP_READ, D3D11_MAP_FLAG_DO_NOT_WAIT, &m))) {
             return;
         }
-        const UINT32* d = static_cast<const UINT32*>(m.pData);
-        const double total = static_cast<double>(g_s.gw) * g_s.gh;
-        const double mean = d[0] / 4096.0 / total;
-        const UINT32 need = static_cast<UINT32>(std::ceil(total * kBrightArea));
-        UINT32 acc = 0;
-        int hiBin = 0, topBin = -1;
-        for (int b = 1023; b >= 0; b--) {
-            const UINT32 n = d[1 + b];
-            if (n && topBin < 0) {
-                topBin = b;
+        // As ClipGuard reads it: the picture area (black bars trimmed: outer rows / columns with no cell
+        // above kContent), the mean brightness over it, and DBLE's level: walking down from the top, the
+        // level where the cells' flat cores (each counted at its cell's peak, as a share of the cell) add
+        // up to 0.05 % of the picture. Near-white cores (peak 250 or more, not warm) are added up too.
+        const float* d = static_cast<const float*>(m.pData);
+        const int cxN = static_cast<int>(g_s.gw), cyN = static_cast<int>(g_s.gh);
+        auto cell = [&](int x, int y, int ch) { return d[(static_cast<size_t>(y) * cxN + x) * 4 + ch]; };
+        bool rowHas[kCellsY] = {}, colHas[kCellsX] = {};
+        for (int y = 0; y < cyN; y++) {
+            for (int x = 0; x < cxN; x++) {
+                if (cell(x, y, 1) > kContent) {
+                    rowHas[y] = colHas[x] = true;
+                }
             }
-            acc += n;
-            if (acc >= need) {
-                hiBin = b;
+        }
+        int y0 = 0, y1 = cyN - 1, x0 = 0, x1 = cxN - 1;
+        while (y0 < cyN && !rowHas[y0]) { y0++; }
+        while (y1 >= 0 && !rowHas[y1]) { y1--; }
+        while (x0 < cxN && !colHas[x0]) { x0++; }
+        while (x1 >= 0 && !colHas[x1]) { x1--; }
+        double sum = 0.0;
+        float nearPeak[256] = {};
+        float whiteArea = 0.0f, framePeak = 0.0f;
+        int n = 0;
+        for (int y = y0; y <= y1; y++) {
+            for (int x = x0; x <= x1; x++) {
+                const float peak = cell(x, y, 1);
+                const float core = cell(x, y, 3) / 64.0f;
+                sum += cell(x, y, 0);
+                framePeak = std::max(framePeak, peak);
+                nearPeak[std::clamp(static_cast<int>(peak * 255.0f + 0.5f), 0, 255)] += core;
+                if (peak >= static_cast<float>(kWhiteMin) && cell(x, y, 2) <= 0.1f) {
+                    whiteArea += core;
+                }
+                n++;
+            }
+        }
+        ctx->Unmap(g_s.histStaging[g_s.stage], 0);
+        const float want = static_cast<float>(kBrightArea) * std::max(n, 1);
+        float acc = 0.0f;
+        int b = 255;
+        for (; b > 0; b--) {
+            acc += nearPeak[b];
+            if (acc >= want) {
                 break;
             }
         }
-        const double white = d[1025] / total;
-        ctx->Unmap(g_s.histStaging[g_s.stage], 0);
-        const double hi = hiBin / 1023.0;
-        Accumulate(mean, std::max(0, topBin) / 1023.0, hi);
+        const double mean = n ? sum / n : 0.0;
+        const double hi = b / 255.0;
+        const double white = n ? whiteArea / n : 0.0;
+        Accumulate(mean, framePeak, hi);
+        const int topBin = static_cast<int>(std::lround(framePeak * 1023.0));
         const int seq = g_s.stagingSeq[g_s.stage];
         if (seq >= 0) {
             Reading& r = g_s.readings[seq % kReadings];
@@ -708,9 +749,10 @@ namespace
             lg.maxOver = std::max(lg.maxOver, over);
             lg.minLaser = std::min(lg.minLaser, g_s.sim[i].laser);
             lg.minCeil = std::min(lg.minCeil, ceil);
-            // the correction: a fixed curve from the knee, full white landing on the ceiling (no pass
-            // when nothing in the frame reaches the knee)
-            if (i == mode && ceil < 0.999 && r.top > kKneeOfCeiling * ceil - 0.02) {
+            // the correction: a fixed curve from the knee, full white landing on the ceiling;
+            // the squeeze, as ClipGuard's: only while the ceiling is below 0.995 (their shader leaves the frame
+            // alone when its peak, fixed at 1, is within 0.005 of it), on every frame (any pixel may need it)
+            if (i == mode && ceil < 0.995) {
                 corr.on = true;
                 corr.ceil = static_cast<float>(ceil);
                 corr.knee = static_cast<float>(kKneeOfCeiling * ceil);

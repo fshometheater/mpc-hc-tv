@@ -23,7 +23,7 @@
 #include "TvMode.h"
 #include "MainFrm.h"
 #include "../filters/switcher/AudioSwitcher/AudioSwitcher.h"
-#include <d3d11.h>
+#include <d3d11_1.h>
 #include <d3dcompiler.h>
 #include <dxgi1_2.h>
 #include <algorithm>
@@ -109,7 +109,14 @@ namespace
 
     struct Reading {
         int seq = -1;
-        float mean = 0.0f, hi = 0.0f;
+        float mean = 0.0f, hi = 0.0f, top = 0.0f;
+    };
+
+    // What to do to the frame being sent: its brightest channel above `knee` rolled off so that `peak`
+    // (the frame's brightest) lands on `ceil` (one gain for all three channels: colours stay)
+    struct Correction {
+        bool on = false;
+        float knee = 0.0f, peak = 1.0f, ceil = 1.0f;
     };
     const int kReadings = 64;
 
@@ -118,6 +125,35 @@ namespace
         double minLaser = 1.0, minCeil = 1.0, maxOver = 0.0, maxOverGuarded = 0.0;
         int clipped = 0, clippedGuarded = 0;
     };
+
+    // The correction: a full-screen triangle drawing the frame back with the highlights rolled off.
+    // Signal values (the power-law curve) are scaled by one gain, so the colour ratios stay in linear light too.
+    const char kCorrectShader[] =
+        "Texture2D<float4> src : register(t0);\n"
+        "cbuffer C : register(b0) { float knee; float peak; float ceil; float linearIn; };\n"
+        "float4 vs(uint id : SV_VertexID) : SV_Position\n"
+        "{\n"
+        "    float2 uv = float2((id << 1) & 2, id & 2);\n"
+        "    return float4(uv * float2(2, -2) + float2(-1, 1), 0, 1);\n"
+        "}\n"
+        "float4 ps(float4 pos : SV_Position) : SV_Target\n"
+        "{\n"
+        "    float4 c = src.Load(int3(pos.xy, 0));\n"
+        "    float3 s = linearIn > 0.5 ? pow(max(c.rgb, 0), 1.0 / 2.2) : c.rgb;\n"
+        "    float m = max(s.r, max(s.g, s.b));\n"
+        "    if (m > knee) {\n"
+        "        float t = (m - knee) / (peak - knee);\n"
+        "        float r = (ceil - knee) / (peak - knee);\n"
+        "        float m2 = knee + (peak - knee) * t / (1.0 + t * (1.0 / r - 1.0));\n"
+        "        s *= m2 / m;\n"
+        "    }\n"
+        "    c.rgb = linearIn > 0.5 ? pow(s, 2.2) : s;\n"
+        "    return c;\n"
+        "}\n";
+    const double kKneeOfCeiling = 0.75; // the roll-off starts at 3/4 of the ceiling
+
+    // -1 = measure and log only, 0 = guard for DBLE High, 1 = for DBLE Low
+    std::atomic<int> g_mode { 0 };
 
     // Everything kept per renderer device / picture size (only the player's own swap chain gets here)
     struct State {
@@ -155,6 +191,14 @@ namespace
         LaserSim sim[2], simGuarded[2];
         SimLog simLog[2];
         int cuts = 0, unknownShown = 0;
+        // the correction pass, drawn in a pipeline state of its own (the renderer's stays untouched)
+        bool canCorrect = false, correctTried = false;
+        CComPtr<ID3DDeviceContextState> drawState;
+        CComPtr<ID3D11VertexShader> vs;
+        CComPtr<ID3D11PixelShader> ps;
+        CComPtr<ID3D11Buffer> drawCb;
+        int corrected = 0;
+        double minCorrCeil = 1.0;
         // present timing
         LARGE_INTEGER last {};
         double intervalMs = 0.0;
@@ -435,9 +479,14 @@ namespace
         rd.Format = bd.Format;
         rd.SampleDesc = bd.SampleDesc;
         rd.Usage = D3D11_USAGE_DEFAULT;
+        rd.BindFlags = D3D11_BIND_SHADER_RESOURCE; // the correction reads the held frame directly
         for (int i = 0; i <= frames; i++) {
             CComPtr<ID3D11Texture2D> t;
-            if (FAILED(dev->CreateTexture2D(&rd, nullptr, &t))) {
+            if (i == 0 && FAILED(dev->CreateTexture2D(&rd, nullptr, &t))) {
+                rd.BindFlags = 0; // copies only, no correction of held frames
+                t.Release();
+            }
+            if (!t && FAILED(dev->CreateTexture2D(&rd, nullptr, &t))) {
                 Log("delay: can't keep %d frames of %ux%u (out of video memory?): no delay", frames + 1, bd.Width, bd.Height);
                 g_s.ring.clear();
                 return;
@@ -542,6 +591,7 @@ namespace
             r.seq = seq;
             r.mean = static_cast<float>(mean);
             r.hi = static_cast<float>(hi);
+            r.top = static_cast<float>(std::max(0, topBin) / 1023.0);
             g_s.lastReading = r;
         }
     }
@@ -549,15 +599,30 @@ namespace
     // The model, one step per present, fed with the frame that goes to the projector in it (shownSeq).
     // Its reading is there when the look-ahead is at least two presents (the read-back lag); otherwise
     // the newest one stands in.
-    void Simulate(int shownSeq, double dt)
+    // With the guard on, the projector is modelled by the guarded copy (it receives the corrected frames)
+    // and the frame gets the correction that copy's ceiling calls for.
+    Correction Simulate(int shownSeq, double dt, int mode)
     {
+        Correction corr;
         Reading r = g_s.readings[((shownSeq % kReadings) + kReadings) % kReadings];
         if (r.seq != shownSeq) {
             if (g_s.lastReading.seq < 0) {
-                return;
+                return corr;
             }
             r = g_s.lastReading;
             g_s.unknownShown++;
+        }
+        if (mode >= 0) {
+            const DbleModel& m = kDble[mode];
+            const double ceil = g_s.simGuarded[mode].Ceiling(m);
+            const double out = std::min(1.0, ceil * (1.0 + kGuardOvershoot));
+            const double peak = std::max(r.hi, r.top);
+            if (out < 0.999 && peak > out) {
+                corr.on = true;
+                corr.ceil = static_cast<float>(out);
+                corr.knee = static_cast<float>(kKneeOfCeiling * ceil);
+                corr.peak = static_cast<float>(std::max(peak, out + 0.01));
+            }
         }
         if (g_s.lastMean > 0.0 && (r.mean > g_s.lastMean * kCutRatio || r.mean * kCutRatio < g_s.lastMean)) {
             g_s.cuts++;
@@ -587,6 +652,84 @@ namespace
             lg.maxOverGuarded = std::max(lg.maxOverGuarded, gover);
             g_s.simGuarded[i].Step(m, sent, dt);
         }
+        return corr;
+    }
+
+    bool SetupCorrect(ID3D11Device* dev)
+    {
+        g_s.correctTried = true;
+        CComQIPtr<ID3D11Device1> dev1(dev);
+        HMODULE comp = LoadLibraryExW(L"d3dcompiler_47.dll", nullptr, LOAD_LIBRARY_SEARCH_SYSTEM32);
+        auto compile = comp ? reinterpret_cast<pD3DCompile>(GetProcAddress(comp, "D3DCompile")) : nullptr;
+        if (!dev1 || !compile || dev->GetFeatureLevel() < D3D_FEATURE_LEVEL_10_0) {
+            Log("correct: needs Direct3D 11.1 and d3dcompiler_47.dll: correction off");
+            return false;
+        }
+        CComPtr<ID3DBlob> vsb, psb, err;
+        if (FAILED(compile(kCorrectShader, sizeof(kCorrectShader) - 1, "laser-correct", nullptr, nullptr, "vs", "vs_4_0", 0, 0, &vsb, &err)) ||
+                FAILED(compile(kCorrectShader, sizeof(kCorrectShader) - 1, "laser-correct", nullptr, nullptr, "ps", "ps_4_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, 0, &psb, &err))) {
+            Log("correct: shader doesn't compile: %s", err ? static_cast<const char*>(err->GetBufferPointer()) : "?");
+            return false;
+        }
+        const D3D_FEATURE_LEVEL fl = dev->GetFeatureLevel();
+        D3D11_BUFFER_DESC cd = {};
+        cd.ByteWidth = 16;
+        cd.Usage = D3D11_USAGE_DYNAMIC;
+        cd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+        cd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+        if (FAILED(dev->CreateVertexShader(vsb->GetBufferPointer(), vsb->GetBufferSize(), nullptr, &g_s.vs)) ||
+                FAILED(dev->CreatePixelShader(psb->GetBufferPointer(), psb->GetBufferSize(), nullptr, &g_s.ps)) ||
+                FAILED(dev->CreateBuffer(&cd, nullptr, &g_s.drawCb)) ||
+                FAILED(dev1->CreateDeviceContextState(0, &fl, 1, D3D11_SDK_VERSION, __uuidof(ID3D11Device), nullptr, &g_s.drawState))) {
+            Log("correct: can't create the drawing resources: correction off");
+            return false;
+        }
+        g_s.canCorrect = true;
+        Log("correct: ready");
+        return true;
+    }
+
+    // Draws `from` into the swap chain's buffer with the correction (in its own pipeline state)
+    void Correct(ID3D11Device* dev, ID3D11DeviceContext* ctx, ID3D11Texture2D* back, ID3D11Texture2D* from, const Correction& c)
+    {
+        if (!g_s.correctTried) {
+            SetupCorrect(dev);
+        }
+        CComQIPtr<ID3D11DeviceContext1> ctx1(ctx);
+        if (!g_s.canCorrect || !ctx1) {
+            return;
+        }
+        CComPtr<ID3D11ShaderResourceView> srv;
+        CComPtr<ID3D11RenderTargetView> rtv;
+        if (FAILED(dev->CreateShaderResourceView(from, nullptr, &srv)) || FAILED(dev->CreateRenderTargetView(back, nullptr, &rtv))) {
+            return;
+        }
+        CComPtr<ID3DDeviceContextState> prev;
+        ctx1->SwapDeviceContextState(g_s.drawState, &prev);
+        D3D11_MAPPED_SUBRESOURCE m;
+        if (SUCCEEDED(ctx->Map(g_s.drawCb, 0, D3D11_MAP_WRITE_DISCARD, 0, &m))) {
+            const float v[4] = { c.knee, c.peak, c.ceil, g_s.fmt == DXGI_FORMAT_R16G16B16A16_FLOAT ? 1.0f : 0.0f };
+            memcpy(m.pData, v, sizeof(v));
+            ctx->Unmap(g_s.drawCb, 0);
+            D3D11_VIEWPORT vp = { 0.0f, 0.0f, static_cast<float>(g_s.w), static_cast<float>(g_s.h), 0.0f, 1.0f };
+            ID3D11ShaderResourceView* srvs[] = { srv };
+            ID3D11Buffer* cbs[] = { g_s.drawCb };
+            ID3D11RenderTargetView* rtvs[] = { rtv };
+            ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+            ctx->VSSetShader(g_s.vs, nullptr, 0);
+            ctx->PSSetShader(g_s.ps, nullptr, 0);
+            ctx->PSSetShaderResources(0, 1, srvs);
+            ctx->PSSetConstantBuffers(0, 1, cbs);
+            ctx->RSSetViewports(1, &vp);
+            ctx->OMSetRenderTargets(1, rtvs, nullptr);
+            ctx->Draw(3, 0);
+            ID3D11ShaderResourceView* none[] = { nullptr };
+            ctx->PSSetShaderResources(0, 1, none);
+            ctx->OMSetRenderTargets(0, nullptr, nullptr);
+        }
+        ctx1->SwapDeviceContextState(prev, nullptr);
+        g_s.corrected++;
+        g_s.minCorrCeil = std::min(g_s.minCorrCeil, static_cast<double>(c.ceil));
     }
 
     void Measure(ID3D11DeviceContext* ctx, ID3D11Texture2D* back)
@@ -724,6 +867,7 @@ namespace
         // look-ahead: keep this frame, show the one from delayFrames presents ago (right after a flush,
         // the oldest one kept, so the first new frame holds until the buffer has filled)
         int ago = 0;
+        ID3D11Texture2D* shown = g_s.useCs ? g_s.src.p : nullptr; // a readable copy of the frame sent now
         if (g_s.delayFrames > 0 && !g_s.ring.empty()) {
             const int n = static_cast<int>(g_s.ring.size());
             g_s.head = (g_s.head + 1) % n;
@@ -731,10 +875,18 @@ namespace
             g_s.filled = std::min(g_s.filled + 1, n);
             ago = std::min(g_s.delayFrames, g_s.filled - 1);
             if (ago > 0) {
-                ctx->CopyResource(back, g_s.ring[(g_s.head - ago + n) % n]);
+                ID3D11Texture2D* old = g_s.ring[(g_s.head - ago + n) % n];
+                ctx->CopyResource(back, old);
+                D3D11_TEXTURE2D_DESC od;
+                old->GetDesc(&od);
+                shown = (od.BindFlags & D3D11_BIND_SHADER_RESOURCE) ? old : nullptr;
             }
         }
-        Simulate(g_s.presents - ago, g_s.intervalMs > 0.0 ? g_s.intervalMs / 1000.0 : 1.0 / 60.0);
+        const int mode = g_mode;
+        const Correction corr = Simulate(g_s.presents - ago, g_s.intervalMs > 0.0 ? g_s.intervalMs / 1000.0 : 1.0 / 60.0, mode);
+        if (corr.on && shown) {
+            Correct(dev, ctx, back, shown, corr);
+        }
 
         // about once a second: what was measured
         g_s.logFrames++;
@@ -763,7 +915,11 @@ namespace
                 if (g_s.cuts || g_s.unknownShown) {
                     Log("  scene cuts %d, shown frames without their own reading %d", g_s.cuts, g_s.unknownShown);
                 }
-                g_s.cuts = g_s.unknownShown = 0;
+                if (g_s.corrected) {
+                    Log("  corrected %d frames for DBLE %s (lowest ceiling %.1f%%)", g_s.corrected, kDble[std::max(0, mode)].name, 100.0 * g_s.minCorrCeil);
+                }
+                g_s.cuts = g_s.unknownShown = g_s.corrected = 0;
+                g_s.minCorrCeil = 1.0;
             }
             g_s.logAt = t;
             g_s.logFrames = g_s.logMeasured = 0;
@@ -879,6 +1035,8 @@ void CTvLaserGuard::OnMediaLoaded(CMainFrame* pMainFrame)
     }
     const int delayMs = std::clamp(CTvMode::GetValue(_T("LaserLookAheadMs"), 100), 0, 400);
     g_delayMs = delayMs;
+    // LaserMode: 0 = measure only, 1 = guard for DBLE High, 2 = for DBLE Low
+    g_mode = std::clamp(CTvMode::GetValue(_T("LaserMode"), 1), 0, 2) - 1;
     g_root = ::GetAncestor(pMainFrame->GetSafeHwnd(), GA_ROOT);
     if (!g_hookTried) {
         g_hookTried = true;
@@ -898,7 +1056,8 @@ void CTvLaserGuard::OnMediaLoaded(CMainFrame* pMainFrame)
             Log("audio: no audio switcher in the graph: sound NOT delayed to match");
         }
     }
-    Log("file opened: look-ahead %d ms, hook %s", delayMs, g_hooked ? "on" : "off");
+    Log("file opened: look-ahead %d ms, %s, hook %s", delayMs, g_mode >= 0 ? (g_mode == 0 ? "guard for DBLE High" : "guard for DBLE Low") : "measure only",
+        g_hooked ? "on" : "off");
 }
 
 void CTvLaserGuard::OnCloseMedia()

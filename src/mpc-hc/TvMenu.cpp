@@ -31,6 +31,7 @@
 #include "TvOsdWindow.h"
 #include "TvProbe.h"
 #include "TvScopes.h"
+#include "TvLaserGuard.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
 #include "LAVFilters/src/include/LAVAudioSettings.h"
 #include <functional>
@@ -4660,6 +4661,7 @@ void CTvMenu::CheckPauseScreen()
 void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
 {
     CTvProbe::Start(pMainFrame->m_pGB); // scopes measurement probe: only with MPCHC_TV_PROBE=1
+    CTvLaserGuard::OnMediaLoaded(pMainFrame); // laser-dimming guard test: only with TvMode LaserGuard=1
     m_nLoadedRenderer = AfxGetAppSettings().iDSVideoRendererType; // what this file plays with (Video page)
     if (AfxGetAppSettings().bTvMode) {
         pMainFrame->m_wndView.HideCursorNow(); // no arrow left in the middle of the picture at the start
@@ -4676,6 +4678,7 @@ void CTvMenu::OnCloseMedia()
     // and so is a seek preview.
     CTvProbe::Stop();
     CTvScopes::Stop();
+    CTvLaserGuard::OnCloseMedia();
     m_nLoadedRenderer = -1;
     CancelApplyTimer();
     ArmPauseTimer(0);

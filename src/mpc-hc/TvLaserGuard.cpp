@@ -1,0 +1,546 @@
+/*
+ * TV mode for MPC-HC (personal fork).
+ *
+ * This file is part of MPC-HC.
+ *
+ * MPC-HC is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * MPC-HC is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ */
+
+#include "stdafx.h"
+#include "TvLaserGuard.h"
+#include "TvMode.h"
+#include "MainFrm.h"
+#include "../filters/switcher/AudioSwitcher/AudioSwitcher.h"
+#include <d3d11.h>
+#include <dxgi1_2.h>
+#include <algorithm>
+#include <atomic>
+#include <cmath>
+#include <mutex>
+#include <vector>
+
+// How it gets the finished picture: the renderer runs inside the player's process, and every frame it
+// finishes goes to Windows through IDXGISwapChain::Present (or Present1). Those two entries of the
+// swap chain's function table (shared by all of the process's DXGI swap chains) are pointed at our own
+// functions, found through a throwaway 16 x 16 swap chain. Ours act only on swap chains drawing into
+// the player's own window, then call the original. One Present in, one Present out: the renderer's
+// frame queue and timing statistics see exactly what they would without us; with a look-ahead the
+// picture in the frame is simply the one from that many presents ago.
+
+namespace
+{
+    using PresentFn = HRESULT(STDMETHODCALLTYPE*)(IDXGISwapChain*, UINT, UINT);
+    using Present1Fn = HRESULT(STDMETHODCALLTYPE*)(IDXGISwapChain1*, UINT, UINT, const DXGI_PRESENT_PARAMETERS*);
+    PresentFn g_origPresent = nullptr;
+    Present1Fn g_origPresent1 = nullptr;
+    bool g_hooked = false;
+    bool g_hookTried = false;
+
+    std::atomic<bool> g_active { false };
+    std::atomic<bool> g_flush { false };
+    std::atomic<HWND> g_root { nullptr };
+    std::atomic<int> g_delayMs { 0 };
+    REFERENCE_TIME g_audioApplied = 0;
+
+    void Log(const char* fmt, ...)
+    {
+        wchar_t path[MAX_PATH];
+        GetTempPathW(MAX_PATH, path);
+        wcscat_s(path, L"mpc-hc-tv-laser.log");
+        FILE* fp = nullptr;
+        if (_wfopen_s(&fp, path, L"a") != 0 || !fp) {
+            return;
+        }
+        fprintf(fp, "%llu ", GetTickCount64());
+        va_list args;
+        va_start(args, fmt);
+        vfprintf(fp, fmt, args);
+        va_end(args);
+        fputc('\n', fp);
+        fclose(fp);
+    }
+
+    // Everything kept per renderer device / picture size (only the player's own swap chain gets here)
+    struct State {
+        CComPtr<ID3D11Device> dev;
+        UINT w = 0, h = 0;
+        DXGI_FORMAT fmt = DXGI_FORMAT_UNKNOWN;
+        // look-ahead: the last frames, oldest shown
+        std::vector<CComPtr<ID3D11Texture2D>> ring;
+        int head = -1, filled = 0, delayFrames = 0;
+        int ringTried = -1; // the delay (in presents) the buffer was last made for
+        double ringInterval = 0.0; // ... and the refresh interval it was made for
+        // measurement: the frame scaled down on the GPU (mip chain), read back two presents later
+        CComPtr<ID3D11Texture2D> mip;
+        CComPtr<ID3D11ShaderResourceView> mipSrv;
+        CComPtr<ID3D11Texture2D> staging[3];
+        UINT level = 0, lw = 0, lh = 0;
+        int stage = 0, staged = 0;
+        bool canMeasure = false;
+        // present timing
+        LARGE_INTEGER last {};
+        double intervalMs = 0.0;
+        int presents = 0, offBeat = 0;
+        // readings, logged about once a second
+        ULONGLONG logAt = 0;
+        int logFrames = 0, logMeasured = 0;
+        double sumMean = 0.0, maxMean = 0.0, maxPeak = 0.0, minMean = 1e9;
+    };
+    State g_s;
+    std::mutex g_lock;
+
+    void ResetState()
+    {
+        g_s = State();
+    }
+
+    // A texel of the scaled-down picture as R, G, B in 0..1 (signal values; FP16 = linear scRGB)
+    bool ReadTexel(DXGI_FORMAT fmt, const BYTE* p, float rgb[3], bool& linear)
+    {
+        linear = false;
+        switch (fmt) {
+            case DXGI_FORMAT_R10G10B10A2_UNORM: {
+                const UINT32 v = *reinterpret_cast<const UINT32*>(p);
+                rgb[0] = (v & 1023) / 1023.0f;
+                rgb[1] = ((v >> 10) & 1023) / 1023.0f;
+                rgb[2] = ((v >> 20) & 1023) / 1023.0f;
+                return true;
+            }
+            case DXGI_FORMAT_B8G8R8A8_UNORM:
+            case DXGI_FORMAT_B8G8R8X8_UNORM:
+                rgb[0] = p[2] / 255.0f;
+                rgb[1] = p[1] / 255.0f;
+                rgb[2] = p[0] / 255.0f;
+                return true;
+            case DXGI_FORMAT_R8G8B8A8_UNORM:
+                rgb[0] = p[0] / 255.0f;
+                rgb[1] = p[1] / 255.0f;
+                rgb[2] = p[2] / 255.0f;
+                return true;
+            case DXGI_FORMAT_R16G16B16A16_FLOAT: {
+                const UINT16* hv = reinterpret_cast<const UINT16*>(p);
+                for (int i = 0; i < 3; i++) {
+                    const UINT16 hh = hv[i];
+                    const UINT32 sign = (hh >> 15) & 1, exp = (hh >> 10) & 31, man = hh & 1023;
+                    float f;
+                    if (exp == 0) {
+                        f = std::ldexp(static_cast<float>(man), -24);
+                    } else if (exp == 31) {
+                        f = 65504.0f;
+                    } else {
+                        f = std::ldexp(static_cast<float>(man | 1024), static_cast<int>(exp) - 25);
+                    }
+                    rgb[i] = sign ? -f : f;
+                }
+                linear = true;
+                return true;
+            }
+            default:
+                return false;
+        }
+    }
+
+    // (Re)creates the measurement resources for this device / size / format
+    void SetupMeasure(ID3D11Device* dev, const D3D11_TEXTURE2D_DESC& bd)
+    {
+        UINT support = 0;
+        if (FAILED(dev->CheckFormatSupport(bd.Format, &support)) || !(support & D3D11_FORMAT_SUPPORT_MIP_AUTOGEN) || bd.SampleDesc.Count != 1) {
+            Log("measure: format %d can't be scaled down on the GPU (support 0x%x, samples %u): readings off", bd.Format, support, bd.SampleDesc.Count);
+            return;
+        }
+        D3D11_TEXTURE2D_DESC md = {};
+        md.Width = bd.Width;
+        md.Height = bd.Height;
+        md.MipLevels = 0; // the whole chain
+        md.ArraySize = 1;
+        md.Format = bd.Format;
+        md.SampleDesc.Count = 1;
+        md.Usage = D3D11_USAGE_DEFAULT;
+        md.BindFlags = D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET;
+        md.MiscFlags = D3D11_RESOURCE_MISC_GENERATE_MIPS;
+        if (FAILED(dev->CreateTexture2D(&md, nullptr, &g_s.mip)) || FAILED(dev->CreateShaderResourceView(g_s.mip, nullptr, &g_s.mipSrv))) {
+            Log("measure: can't create the scaled-down copy");
+            g_s.mip.Release();
+            return;
+        }
+        // the first level at most 160 wide (about 120 x 68 for 3840 x 2160: cells of 32 x 32 pixels)
+        UINT level = 0;
+        while ((bd.Width >> level) > 160 && (bd.Width >> level) > 1) {
+            level++;
+        }
+        g_s.level = level;
+        g_s.lw = std::max<UINT>(1, bd.Width >> level);
+        g_s.lh = std::max<UINT>(1, bd.Height >> level);
+        D3D11_TEXTURE2D_DESC sd = {};
+        sd.Width = g_s.lw;
+        sd.Height = g_s.lh;
+        sd.MipLevels = 1;
+        sd.ArraySize = 1;
+        sd.Format = bd.Format;
+        sd.SampleDesc.Count = 1;
+        sd.Usage = D3D11_USAGE_STAGING;
+        sd.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+        for (auto& st : g_s.staging) {
+            if (FAILED(dev->CreateTexture2D(&sd, nullptr, &st))) {
+                Log("measure: can't create the read-back copies");
+                return;
+            }
+        }
+        g_s.canMeasure = true;
+        Log("measure: %ux%u format %d, read back at level %u (%ux%u)", bd.Width, bd.Height, bd.Format, level, g_s.lw, g_s.lh);
+    }
+
+    // The look-ahead buffer for the wanted delay (in presents)
+    void SetupRing(ID3D11Device* dev, const D3D11_TEXTURE2D_DESC& bd, int frames)
+    {
+        g_s.ring.clear();
+        g_s.head = -1;
+        g_s.filled = 0;
+        g_s.delayFrames = 0;
+        if (frames <= 0) {
+            return;
+        }
+        D3D11_TEXTURE2D_DESC rd = {};
+        rd.Width = bd.Width;
+        rd.Height = bd.Height;
+        rd.MipLevels = 1;
+        rd.ArraySize = 1;
+        rd.Format = bd.Format;
+        rd.SampleDesc = bd.SampleDesc;
+        rd.Usage = D3D11_USAGE_DEFAULT;
+        for (int i = 0; i <= frames; i++) {
+            CComPtr<ID3D11Texture2D> t;
+            if (FAILED(dev->CreateTexture2D(&rd, nullptr, &t))) {
+                Log("delay: can't keep %d frames of %ux%u (out of video memory?): no delay", frames + 1, bd.Width, bd.Height);
+                g_s.ring.clear();
+                return;
+            }
+            g_s.ring.push_back(t);
+        }
+        g_s.delayFrames = frames;
+        Log("delay: %d presents of %.2f ms = %.0f ms", frames, g_s.intervalMs, frames * g_s.intervalMs);
+    }
+
+    void Measure(ID3D11DeviceContext* ctx, ID3D11Texture2D* back)
+    {
+        if (!g_s.canMeasure) {
+            return;
+        }
+        // this frame: scale down on the GPU and queue a copy of the small level
+        ctx->CopySubresourceRegion(g_s.mip, 0, 0, 0, 0, back, 0, nullptr);
+        ctx->GenerateMips(g_s.mipSrv);
+        const int write = g_s.stage;
+        ctx->CopySubresourceRegion(g_s.staging[write], 0, 0, 0, 0, g_s.mip, g_s.level, nullptr);
+        g_s.stage = (write + 1) % 3;
+        g_s.staged++;
+        if (g_s.staged < 3) {
+            return;
+        }
+        // read the copy queued two presents ago (never waits for the GPU)
+        D3D11_MAPPED_SUBRESOURCE m;
+        if (FAILED(ctx->Map(g_s.staging[g_s.stage], 0, D3D11_MAP_READ, D3D11_MAP_FLAG_DO_NOT_WAIT, &m))) {
+            return;
+        }
+        const UINT bpp = (g_s.fmt == DXGI_FORMAT_R16G16B16A16_FLOAT) ? 8 : 4;
+        double sum = 0.0, peak = 0.0;
+        UINT n = 0;
+        for (UINT y = 0; y < g_s.lh; y++) {
+            const BYTE* row = static_cast<const BYTE*>(m.pData) + static_cast<size_t>(y) * m.RowPitch;
+            for (UINT x = 0; x < g_s.lw; x++) {
+                float c[3];
+                bool linear = false;
+                if (!ReadTexel(g_s.fmt, row + x * bpp, c, linear)) {
+                    ctx->Unmap(g_s.staging[g_s.stage], 0);
+                    return;
+                }
+                // brightness in linear light, BT.2020 weights (madVR's SDR output after tone mapping);
+                // the cell's brightest channel as a signal level
+                float l[3];
+                for (int i = 0; i < 3; i++) {
+                    l[i] = linear ? c[i] : std::pow(std::max(0.0f, c[i]), 2.2f);
+                }
+                sum += 0.2627 * l[0] + 0.6780 * l[1] + 0.0593 * l[2];
+                peak = std::max(peak, static_cast<double>(std::max({ c[0], c[1], c[2] })));
+                n++;
+            }
+        }
+        ctx->Unmap(g_s.staging[g_s.stage], 0);
+        if (n == 0) {
+            return;
+        }
+        const double mean = sum / n;
+        g_s.logMeasured++;
+        g_s.sumMean += mean;
+        g_s.maxMean = std::max(g_s.maxMean, mean);
+        g_s.minMean = std::min(g_s.minMean, mean);
+        g_s.maxPeak = std::max(g_s.maxPeak, peak);
+    }
+
+    void Process(IDXGISwapChain* sc)
+    {
+        if (!g_active) {
+            return;
+        }
+        DXGI_SWAP_CHAIN_DESC d = {};
+        const HWND root = g_root;
+        if (FAILED(sc->GetDesc(&d)) || !root || !d.OutputWindow || ::GetAncestor(d.OutputWindow, GA_ROOT) != root) {
+            return; // not the player's picture
+        }
+        std::lock_guard<std::mutex> lock(g_lock);
+        CComPtr<ID3D11Texture2D> back;
+        if (FAILED(sc->GetBuffer(0, IID_PPV_ARGS(&back)))) {
+            return; // not Direct3D 11 (D3D10 / D3D12 renderers aren't handled)
+        }
+        CComPtr<ID3D11Device> dev;
+        back->GetDevice(&dev);
+        CComPtr<ID3D11DeviceContext> ctx;
+        dev->GetImmediateContext(&ctx);
+        D3D11_TEXTURE2D_DESC bd;
+        back->GetDesc(&bd);
+
+        // present timing (one present per refresh with madVR's "present a frame for every VSync")
+        LARGE_INTEGER now, freq;
+        QueryPerformanceCounter(&now);
+        QueryPerformanceFrequency(&freq);
+        if (g_s.last.QuadPart) {
+            // the refresh interval: one-off hiccups (a seek, a dropped frame) are left out, so the delay
+            // in presents stays put; a lasting change (another display mode) still comes through
+            const double ms = (now.QuadPart - g_s.last.QuadPart) * 1000.0 / freq.QuadPart;
+            if (ms > 1.0 && ms < 200.0) {
+                if (g_s.intervalMs <= 0.0 || std::abs(ms - g_s.intervalMs) < g_s.intervalMs * 0.25) {
+                    g_s.intervalMs = g_s.intervalMs > 0.0 ? g_s.intervalMs * 0.95 + ms * 0.05 : ms;
+                    g_s.offBeat = 0;
+                } else if (++g_s.offBeat > 30) {
+                    g_s.intervalMs = ms; // half a second at another rate: that's the rate now
+                    g_s.offBeat = 0;
+                }
+            }
+        }
+        g_s.last = now;
+        g_s.presents++;
+
+        if (dev != g_s.dev || bd.Width != g_s.w || bd.Height != g_s.h || bd.Format != g_s.fmt) {
+            const double keepInterval = g_s.intervalMs;
+            ResetState();
+            g_s.dev = dev;
+            g_s.w = bd.Width;
+            g_s.h = bd.Height;
+            g_s.fmt = bd.Format;
+            g_s.intervalMs = keepInterval;
+            g_s.last = now;
+            Log("swap chain: %ux%u format %d, %u buffers, window %p", bd.Width, bd.Height, bd.Format, d.BufferCount, d.OutputWindow);
+            SetupMeasure(dev, bd);
+        }
+
+        // the delay in presents, once the present interval is known; a clearly different interval
+        // (e.g. the display mode changed) sizes the buffer again
+        const int delayMs = g_delayMs;
+        if (g_s.presents > 60 && g_s.intervalMs > 0.0) { // the first frames after opening come irregularly
+            const double exact = delayMs / g_s.intervalMs;
+            const int want = delayMs > 0 ? std::clamp(static_cast<int>(std::lround(exact)), 1, 48) : 0;
+            // sized once; again only when the refresh rate has clearly changed (15 % or more), and once per
+            // size (no retrying a buffer that didn't fit every frame)
+            if (want != g_s.ringTried &&
+                    (g_s.ringTried < 0 || std::abs(g_s.intervalMs - g_s.ringInterval) > g_s.ringInterval * 0.15)) {
+                g_s.ringTried = want;
+                g_s.ringInterval = g_s.intervalMs;
+                SetupRing(dev, bd, want);
+            }
+        }
+        if (g_flush.exchange(false)) {
+            g_s.head = -1;
+            g_s.filled = 0;
+        }
+
+        Measure(ctx, back);
+
+        // look-ahead: keep this frame, show the one from delayFrames presents ago (right after a flush,
+        // the oldest one kept, so the first new frame holds until the buffer has filled)
+        if (g_s.delayFrames > 0 && !g_s.ring.empty()) {
+            const int n = static_cast<int>(g_s.ring.size());
+            g_s.head = (g_s.head + 1) % n;
+            ctx->CopyResource(g_s.ring[g_s.head], back);
+            g_s.filled = std::min(g_s.filled + 1, n);
+            const int ago = std::min(g_s.delayFrames, g_s.filled - 1);
+            if (ago > 0) {
+                ctx->CopyResource(back, g_s.ring[(g_s.head - ago + n) % n]);
+            }
+        }
+
+        // about once a second: what was measured
+        g_s.logFrames++;
+        const ULONGLONG t = GetTickCount64();
+        if (t - g_s.logAt >= 1000) {
+            if (g_s.logMeasured > 0) {
+                Log("frames=%d measured=%d interval=%.2fms delay=%d (%.0fms) mean=%.1f%% (min %.1f%%, max %.1f%%) brightest cell=%.1f%%",
+                    g_s.logFrames, g_s.logMeasured, g_s.intervalMs, g_s.delayFrames, g_s.delayFrames * g_s.intervalMs,
+                    100.0 * g_s.sumMean / g_s.logMeasured, 100.0 * g_s.minMean, 100.0 * g_s.maxMean, 100.0 * g_s.maxPeak);
+            } else {
+                Log("frames=%d measured=0 interval=%.2fms delay=%d", g_s.logFrames, g_s.intervalMs, g_s.delayFrames);
+            }
+            g_s.logAt = t;
+            g_s.logFrames = g_s.logMeasured = 0;
+            g_s.sumMean = g_s.maxMean = g_s.maxPeak = 0.0;
+            g_s.minMean = 1e9;
+        }
+    }
+
+    thread_local int t_depth = 0; // Present1 may call Present inside: act once
+
+    HRESULT STDMETHODCALLTYPE HookPresent(IDXGISwapChain* sc, UINT sync, UINT flags)
+    {
+        if (t_depth == 0 && !(flags & DXGI_PRESENT_TEST)) {
+            t_depth++;
+            try {
+                Process(sc);
+            } catch (...) {
+            }
+            t_depth--;
+        }
+        t_depth++;
+        const HRESULT hr = g_origPresent(sc, sync, flags);
+        t_depth--;
+        return hr;
+    }
+
+    HRESULT STDMETHODCALLTYPE HookPresent1(IDXGISwapChain1* sc, UINT sync, UINT flags, const DXGI_PRESENT_PARAMETERS* params)
+    {
+        if (t_depth == 0 && !(flags & DXGI_PRESENT_TEST)) {
+            t_depth++;
+            try {
+                Process(sc);
+            } catch (...) {
+            }
+            t_depth--;
+        }
+        t_depth++;
+        const HRESULT hr = g_origPresent1(sc, sync, flags, params);
+        t_depth--;
+        return hr;
+    }
+
+    bool PatchEntry(void** table, int index, void* hook, void** orig)
+    {
+        DWORD old = 0;
+        if (!VirtualProtect(&table[index], sizeof(void*), PAGE_READWRITE, &old)) {
+            return false;
+        }
+        *orig = table[index];
+        InterlockedExchangePointer(&table[index], hook);
+        VirtualProtect(&table[index], sizeof(void*), old, &old);
+        return true;
+    }
+
+    bool InstallHook()
+    {
+        HMODULE d3d = LoadLibraryW(L"d3d11.dll");
+        auto create = d3d ? reinterpret_cast<PFN_D3D11_CREATE_DEVICE>(GetProcAddress(d3d, "D3D11CreateDevice")) : nullptr;
+        if (!create) {
+            Log("hook: no d3d11.dll");
+            return false;
+        }
+        CComPtr<ID3D11Device> dev;
+        if (FAILED(create(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, 0, nullptr, 0, D3D11_SDK_VERSION, &dev, nullptr, nullptr)) &&
+                FAILED(create(nullptr, D3D_DRIVER_TYPE_WARP, nullptr, 0, nullptr, 0, D3D11_SDK_VERSION, &dev, nullptr, nullptr))) {
+            Log("hook: can't create a Direct3D 11 device");
+            return false;
+        }
+        CComQIPtr<IDXGIDevice> dxgiDev(dev);
+        CComPtr<IDXGIAdapter> adapter;
+        CComPtr<IDXGIFactory2> factory;
+        if (!dxgiDev || FAILED(dxgiDev->GetAdapter(&adapter)) || FAILED(adapter->GetParent(IID_PPV_ARGS(&factory)))) {
+            Log("hook: no DXGI factory");
+            return false;
+        }
+        HWND wnd = CreateWindowExW(0, L"STATIC", L"", WS_POPUP, 0, 0, 16, 16, nullptr, nullptr, nullptr, nullptr);
+        DXGI_SWAP_CHAIN_DESC1 sd = {};
+        sd.Width = 16;
+        sd.Height = 16;
+        sd.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+        sd.SampleDesc.Count = 1;
+        sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+        sd.BufferCount = 2;
+        sd.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
+        CComPtr<IDXGISwapChain1> sc;
+        HRESULT hr = wnd ? factory->CreateSwapChainForHwnd(dev, wnd, &sd, nullptr, nullptr, &sc) : E_FAIL;
+        bool ok = false;
+        if (SUCCEEDED(hr)) {
+            void** table = *reinterpret_cast<void***>(sc.p);
+            ok = PatchEntry(table, 8, reinterpret_cast<void*>(&HookPresent), reinterpret_cast<void**>(&g_origPresent)) &&
+                 PatchEntry(table, 22, reinterpret_cast<void*>(&HookPresent1), reinterpret_cast<void**>(&g_origPresent1));
+            Log("hook: %s (swap chain table %p)", ok ? "installed" : "can't patch", table);
+        } else {
+            Log("hook: can't create the probe swap chain (0x%08x)", hr);
+        }
+        sc.Release();
+        if (wnd) {
+            DestroyWindow(wnd);
+        }
+        return ok;
+    }
+}
+
+bool CTvLaserGuard::Enabled()
+{
+    return CTvMode::GetValue(_T("LaserGuard"), 0) != 0;
+}
+
+void CTvLaserGuard::OnMediaLoaded(CMainFrame* pMainFrame)
+{
+    if (!pMainFrame || !Enabled()) {
+        return;
+    }
+    const int delayMs = std::clamp(CTvMode::GetValue(_T("LaserLookAheadMs"), 100), 0, 400);
+    g_delayMs = delayMs;
+    g_root = ::GetAncestor(pMainFrame->GetSafeHwnd(), GA_ROOT);
+    if (!g_hookTried) {
+        g_hookTried = true;
+        g_hooked = InstallHook();
+    }
+    g_flush = true;
+    g_active = g_hooked;
+    // the picture comes delayMs later: the sound too, on top of the audio delay already set
+    g_audioApplied = 0;
+    if (g_hooked && delayMs > 0) {
+        if (CComQIPtr<IAudioSwitcherFilter> pASF = FindFilter(__uuidof(CAudioSwitcherFilter), pMainFrame->m_pGB)) {
+            const REFERENCE_TIME current = pASF->GetAudioTimeShift();
+            g_audioApplied = static_cast<REFERENCE_TIME>(delayMs) * 10000;
+            pASF->SetAudioTimeShift(current + g_audioApplied);
+            Log("audio: delayed by %d ms more (now %lld ms)", delayMs, (current + g_audioApplied) / 10000);
+        } else {
+            Log("audio: no audio switcher in the graph: sound NOT delayed to match");
+        }
+    }
+    Log("file opened: look-ahead %d ms, hook %s", delayMs, g_hooked ? "on" : "off");
+}
+
+void CTvLaserGuard::OnCloseMedia()
+{
+    if (!g_active) {
+        return;
+    }
+    g_active = false;
+    std::lock_guard<std::mutex> lock(g_lock);
+    ResetState(); // the renderer's device goes away with the graph
+    g_audioApplied = 0;
+    Log("file closed");
+}
+
+void CTvLaserGuard::Flush()
+{
+    if (g_active) {
+        g_flush = true;
+    }
+}

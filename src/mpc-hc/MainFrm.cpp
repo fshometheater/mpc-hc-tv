@@ -3998,6 +3998,7 @@ void CMainFrame::OnInitMenuPopup(CMenu* pPopupMenu, UINT nIndex, BOOL bSysMenu) 
         return;
     }
 
+    CTvMode::AddMissingMenuItems(pPopupMenu); // TV MODE: items a translated menu doesn't have yet
     UINT uiMenuCount = pPopupMenu->GetMenuItemCount();
     if (uiMenuCount == -1) {
         return;

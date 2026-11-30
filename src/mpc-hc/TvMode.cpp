@@ -594,6 +594,39 @@ void CTvMode::SetTvPresetLayout(bool minimal)
 // ticked by default; where settings exist its label says they will change).
 // Two parts: the player settings are set while the settings load (before the theme is chosen, so the
 // dark theme and the logo show on that very start), the window layout once the main window exists.
+// Menus from a language file: MPC-HC's translated menus (Lang\mpcresources.*.dll) come from the
+// official release and don't have this build's items. Just before a menu opens, add what's missing
+// (in English until the translations have them): "TV Mode" after "Full Screen", and "TV" /
+// "TV Minimal" at the end of View > Presets. Menus that already have them are left alone.
+void CTvMode::AddMissingMenuItems(CMenu* pMenu)
+{
+    if (!pMenu || !::IsMenu(pMenu->GetSafeHmenu())) {
+        return;
+    }
+    const bool themed = AppIsThemeLoaded();
+    auto has = [pMenu](UINT id) { return pMenu->GetMenuState(id, MF_BYCOMMAND) != static_cast<UINT>(-1); };
+    if (has(ID_VIEW_FULLSCREEN) && !has(ID_TV_MODE)) {
+        const UINT pos = CMPCThemeMenu::getPosFromID(pMenu, ID_VIEW_FULLSCREEN);
+        if (pMenu->InsertMenu(pos + 1, MF_BYPOSITION | MF_STRING, ID_TV_MODE, L"T&V Mode") && themed) {
+            CMPCThemeMenu::fulfillThemeReqsItem(pMenu, ID_TV_MODE, true);
+        }
+    }
+    if (has(ID_VIEW_PRESETS_MINIMAL) && !has(ID_VIEW_PRESETS_TV)) {
+        UINT last = 0; // after the last preset the menu has
+        for (UINT id : { ID_VIEW_PRESETS_MINIMAL, ID_VIEW_PRESETS_COMPACT, ID_VIEW_PRESETS_NORMAL, ID_VIEW_PRESETS_CUSTOM }) {
+            if (has(id)) {
+                last = std::max(last, CMPCThemeMenu::getPosFromID(pMenu, id));
+            }
+        }
+        if (pMenu->InsertMenu(last + 1, MF_BYPOSITION | MF_STRING, ID_VIEW_PRESETS_TV, L"&TV") && themed) {
+            CMPCThemeMenu::fulfillThemeReqsItem(pMenu, ID_VIEW_PRESETS_TV, true);
+        }
+        if (pMenu->InsertMenu(last + 2, MF_BYPOSITION | MF_STRING, ID_VIEW_PRESETS_TV_MINIMAL, L"TV M&inimal") && themed) {
+            CMPCThemeMenu::fulfillThemeReqsItem(pMenu, ID_VIEW_PRESETS_TV_MINIMAL, true);
+        }
+    }
+}
+
 bool CTvMode::RecommendedPending()
 {
     return GetInt(_T("ApplyRecommended"), 0) == 1;

@@ -20,6 +20,7 @@
 
 #include "stdafx.h"
 #include "TvTracks.h"
+#include "TvLang.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "../DSUtil/MediaTypeEx.h"
@@ -362,12 +363,12 @@ CStringW CTvTracks::CurrentSubtitleSummary(CMainFrame* pMainFrame)
         return L"Not available";
     }
     if (!on) {
-        return L"Off";
+        return TvText(L"Off");
     }
     for (const auto& t : tracks) {
         if (t.isCurrent) {
             return t.title;
         }
     }
-    return tracks.empty() ? L"None" : L"Off";
+    return TvText(tracks.empty() ? L"None" : L"Off");
 }

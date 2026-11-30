@@ -3020,9 +3020,12 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
         StepMadVrSetting(valueIndex, dir, mult);
     } else if (m_nMadVrPart == MvPartStep) {
         // cycle the step sizes (no wrap: Right = bigger, Left = smaller)
-        if (held) {
-            return; // one step size per press
+        // held: on through the sizes, one every 200 ms (the remote's own repeat is much faster)
+        const ULONGLONG now = GetTickCount64();
+        if (held && now - m_nMadVrStepAt < 200) {
+            return;
         }
+        m_nMadVrStepAt = now;
         const int n = static_cast<int>(_countof(kMadVrSteps));
         const int cur = MadVrStepFor(valueIndex);
         int pos = 0;

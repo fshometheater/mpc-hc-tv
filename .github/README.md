@@ -83,7 +83,7 @@ and web interface are unchanged.
   click flips them); options with an on / off and a value keep both on one row (the value dimmed while off).
   **Keys:** OK makes a setting active and Left / Right pick its part (mini-view icon, step size, value,
   switch); OK on the value changes it with Left / Right, OK on the switch flips it, OK on the icon switches
-  the mini view. Up / Down always go on to the next setting. A number's **Step** chip picks how far each
+  the mini view. Up / Down always go on to the next setting. A number's **Step** chip (hold to run through the sizes) picks how far each
   press moves it (auto, 1, 2, 5 ... 100; remembered per setting), and the option *Faster when holding
   Left / Right* (Appearance, off by default) speeds up a held key. In the **mini view**, Up / Down run
   through all settings as one list, and the two settings above and below show for a moment, rolling

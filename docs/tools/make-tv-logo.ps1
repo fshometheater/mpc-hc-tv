@@ -152,8 +152,8 @@ $blank.Dispose()
 # README versions: cropped, normal transparency
 $shots = Join-Path $root 'docs\screenshots'
 New-Item -ItemType Directory -Force $shots | Out-Null
-$white = [Drawing.Color]::FromArgb(255, 255, 255, 255)
-foreach ($v in @(@('logo-dark.png', $softGrey, [Drawing.Color]::Empty, 0), @('logo-light.png', $darkText, $white, 12))) {
+$outlineWhite = [Drawing.Color]::FromArgb(128, 255, 255, 255) # half see-through
+foreach ($v in @(@('logo-dark.png', $softGrey, [Drawing.Color]::Empty, 0), @('logo-light.png', $darkText, $outlineWhite, 3.6))) {
     $full = New-TvLogo $v[1] $v[2] $v[3]
     $part = $full.Clone($crop, $full.PixelFormat)
     $dst = Join-Path $shots $v[0]

@@ -173,8 +173,8 @@ the madVR pages use **madVR 0.92.17 test build 210**
 
 ### Using it from a media server
 In a media server app that can launch an external player, such as Emby Theater, set the external player to
-`mpc-hc64.exe`; no extra arguments are needed. Plex's and Jellyfin's own apps don't launch external players by
-default (third-party add-ons can). MPC-HC's web interface (port 13579, `/variables.html`) works as before, so scripts that read
+`mpc-hc64.exe`; no extra arguments are needed. Jellyfin needs some extra setup to use an external player;
+Plex hasn't been tried yet. MPC-HC's web interface (port 13579, `/variables.html`) works as before, so scripts that read
 `position`, `duration` and `state` keep working.
 
 To open a file with the audio and subtitle tracks the server chose, add:

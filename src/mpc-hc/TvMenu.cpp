@@ -875,7 +875,7 @@ namespace
             case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
             case TvOpt::LaserGuard: return L"Test: keeps highlights from clipping while a dimmed laser brightens; log in %TEMP%\\mpc-hc-tv-laser.log";
             case TvOpt::LaserMode: return L"The projector's dynamic laser mode it guards for; Measure only changes nothing (A/B)";
-            case TvOpt::LaserView: return L"Colours what the guard lowers: yellow 3-10 %, red 10-25 %, blue more (for checking, not watching)";
+            case TvOpt::LaserView: return L"For checking: colour what the guard lowers (yellow 3-10 %, red 10-25 %, blue more), or left half untouched";
             case TvOpt::LaserLookAhead: return L"The picture and the sound come this much later (applied at once)";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";

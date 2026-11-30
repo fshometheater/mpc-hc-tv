@@ -188,7 +188,7 @@ namespace
     // Signal values (the power-law curve) are scaled by one gain, so the colour ratios stay in linear light too.
     const char kCorrectShader[] =
         "Texture2D<float4> src : register(t0);\n"
-        "cbuffer C : register(b0) { float knee; float peak; float ceil; float linearIn; float view; float3 pad; };\n"
+        "cbuffer C : register(b0) { float knee; float peak; float ceil; float linearIn; float view; float halfW; float2 pad; };\n"
         "float4 vs(uint id : SV_VertexID) : SV_Position\n"
         "{\n"
         "    float2 uv = float2((id << 1) & 2, id & 2);\n"
@@ -197,6 +197,11 @@ namespace
         "float4 ps(float4 pos : SV_Position) : SV_Target\n"
         "{\n"
         "    float4 c = src.Load(int3(pos.xy, 0));\n"
+        "    // split screen: the left half as it comes, a thin line, the right half guarded\n"
+        "    if (view > 1.5) {\n"
+        "        if (abs(pos.x - halfW) < 1.0) { return float4(linearIn > 0.5 ? 0.22 : 0.5, linearIn > 0.5 ? 0.22 : 0.5, linearIn > 0.5 ? 0.22 : 0.5, c.a); }\n"
+        "        if (pos.x < halfW) { return c; }\n"
+        "    }\n"
         "    float3 s = linearIn > 0.5 ? pow(max(c.rgb, 0), 1.0 / 2.2) : c.rgb;\n"
         "    float m = max(s.r, max(s.g, s.b));\n"
         "    if (m > knee) {\n"
@@ -206,7 +211,7 @@ namespace
         "        s *= m2 / m;\n"
         "        // the areas view: pixels lowered 3-10 % yellow, 10-25 % red, more blue (tinted, keeping the detail)\n"
         "        float ratio = m2 / m;\n"
-        "        if (view > 0.5 && ratio < 0.97) {\n"
+        "        if (view > 0.5 && view < 1.5 && ratio < 0.97) {\n"
         "            float3 tint = ratio > 0.90 ? float3(1, 1, 0) : (ratio > 0.75 ? float3(1, 0, 0) : float3(0, 0.3, 1));\n"
         "            float g = dot(s, float3(0.2126, 0.7152, 0.0722));\n"
         "            s = lerp(s, tint * (0.35 + 0.65 * g), 0.8);\n"
@@ -218,7 +223,7 @@ namespace
 
     // -1 = measure and log only, 0 = guard for DBLE High, 1 = for DBLE Low
     std::atomic<int> g_mode { 0 };
-    std::atomic<bool> g_view { false }; // show the corrected areas in colour (LaserView)
+    std::atomic<int> g_view { 0 }; // LaserView: 0 normal, 1 corrected areas in colour, 2 split screen
 
     // Everything kept per renderer device / picture size (only the player's own swap chain gets here)
     struct State {
@@ -768,7 +773,8 @@ namespace
         ctx1->SwapDeviceContextState(g_s.drawState, &prev);
         D3D11_MAPPED_SUBRESOURCE m;
         if (SUCCEEDED(ctx->Map(g_s.drawCb, 0, D3D11_MAP_WRITE_DISCARD, 0, &m))) {
-            const float v[8] = { c.knee, c.peak, c.ceil, g_s.fmt == DXGI_FORMAT_R16G16B16A16_FLOAT ? 1.0f : 0.0f, g_view ? 1.0f : 0.0f, 0, 0, 0 };
+            const float v[8] = { c.knee, c.peak, c.ceil, g_s.fmt == DXGI_FORMAT_R16G16B16A16_FLOAT ? 1.0f : 0.0f,
+                                 static_cast<float>(g_view.load()), g_s.w * 0.5f, 0, 0 };
             memcpy(m.pData, v, sizeof(v));
             ctx->Unmap(g_s.drawCb, 0);
             D3D11_VIEWPORT vp = { 0.0f, 0.0f, static_cast<float>(g_s.w), static_cast<float>(g_s.h), 0.0f, 1.0f };
@@ -944,7 +950,7 @@ namespace
         }
         const int mode = g_mode;
         const Correction corr = Simulate(g_s.presents - ago, g_s.intervalMs > 0.0 ? g_s.intervalMs / 1000.0 : 1.0 / 60.0, mode);
-        if (corr.on && shown) {
+        if ((corr.on || (g_view == 2 && mode >= 0)) && shown) { // split screen: the line stays when nothing is corrected
             Correct(dev, ctx, back, shown, corr);
         }
 
@@ -1097,7 +1103,7 @@ void CTvLaserGuard::OnMediaLoaded(CMainFrame* pMainFrame)
     g_delayMs = delayMs;
     // LaserMode: 0 = measure only, 1 = guard for DBLE High, 2 = for DBLE Low
     g_mode = std::clamp(CTvMode::GetValue(_T("LaserMode"), 1), 0, 2) - 1;
-    g_view = CTvMode::GetValue(_T("LaserView"), 0) != 0;
+    g_view = std::clamp(CTvMode::GetValue(_T("LaserView"), 0), 0, 2);
     g_root = ::GetAncestor(pMainFrame->GetSafeHwnd(), GA_ROOT);
     if (!g_hookTried) {
         g_hookTried = true;

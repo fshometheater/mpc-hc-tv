@@ -236,6 +236,7 @@ namespace
     const LPCWSTR kClockNames[] = { L"Windows setting", L"24-hour", L"12-hour" };
     const LPCWSTR kLogoNames[] = { L"MPC-HC", L"MPC-HC TV", L"Black" };
     const LPCWSTR kLaserModeNames[] = { L"Measure only (no correction)", L"DBLE High", L"DBLE Low" };
+    const LPCWSTR kLaserViewNames[] = { L"Normal", L"Corrected areas", L"Split screen (left untouched)" };
     const LPCWSTR kAfterPlaybackNames[] = { L"Do nothing", L"Play the next file in the folder", L"Go back to the start",
                                             L"Turn the display off", L"Close the file", L"Exit the player" };
 
@@ -271,6 +272,8 @@ namespace
                 return pick(kLogoNames, _countof(kLogoNames));
             case TvOpt::LaserMode:
                 return pick(kLaserModeNames, _countof(kLaserModeNames));
+            case TvOpt::LaserView:
+                return pick(kLaserViewNames, _countof(kLaserViewNames));
             case TvOpt::BackgroundColour:
                 return v == CTvMode::kCustomBackground ? CStringW(L"Custom")
                                                        : CStringW(kBackgrounds[std::clamp(v, 0, static_cast<int>(_countof(kBackgrounds)) - 1)].name);
@@ -507,7 +510,7 @@ namespace
             { _T("LaserGuard"), L"Laser-dimming guard", Fmt::OnOff, 0, { 0, 1 } },
             { _T("LaserLookAheadMs"), L"Look-ahead", Fmt::Ms, 100, { 0, 100, 150, 200, 300, 400 } },
             { _T("LaserMode"), L"Projector dimming mode", Fmt::Named, 1, { 1, 2, 0 } },
-            { _T("LaserView"), L"Show corrected areas", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("LaserView"), L"View", Fmt::Named, 0, { 0, 1, 2 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

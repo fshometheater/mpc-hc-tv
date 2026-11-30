@@ -77,7 +77,7 @@ enum class TvOpt {
     LaserGuard,      // laser-dimming guard (test stage: measure + look-ahead delay, see TvLaserGuard)
     LaserLookAhead,  // ... its look-ahead in ms: the picture and the sound come this much later
     LaserMode,       // ... what it does: 0 measure only, 1 guard for DBLE High, 2 for DBLE Low
-    LaserView,       // ... colour the corrected areas (yellow / red / blue by how much they are lowered)
+    LaserView,       // ... 0 normal, 1 colour the corrected areas (yellow / red / blue by how much), 2 split screen
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

@@ -355,6 +355,12 @@ with no recent file (or history off) it opens File > Quick Open.
 5. The release notes end with the unsigned / SmartScreen note and a SHA-256 table of the four files
    (the values `make-release.ps1` prints; GitHub's own digest of each uploaded file must match them).
 
+**Installer branding:** the installer shows "MPC-HC TV" (wizard title, Windows' app list, shortcuts) and its own
+pictures (`distrib\WizardImageFile-TV*.bmp` / `WizardSmallImageFile-TV*.bmp` at 100 / 150 / 200 %, made from the
+README logo by `docs\tools\make-installer-images.ps1`). The install folder and the installer ID stay MPC-HC's, so
+upgrades work as before; an upgrade replaces the old "MPC-HC" shortcuts. Build with `/DNO_TV_BRANDING` (ISCC) for plain
+MPC-HC names, version text and pictures, e.g. for an upstream build.
+
 **Unsigned builds:** neither MPC-HC nor this fork is code-signed (upstream's installer, `mpc-hc64.exe`,
 LAV Filters and MPC Video Renderer are unsigned too; only MediaInfo.dll and Microsoft's DLLs carry
 signatures), so Windows SmartScreen warns on the first start of a new download ("Windows protected your

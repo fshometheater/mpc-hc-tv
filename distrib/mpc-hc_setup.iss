@@ -52,6 +52,13 @@
 
 #define copyright_str   str(MPC_COPYRIGHT_STR)
 #define app_name        "MPC-HC"
+; TV MODE: what the installer shows (wizard, shortcuts, Windows' app list) and its pictures. Build with
+; /DNO_TV_BRANDING for plain MPC-HC (names and MPC-HC's own pictures). app_name stays for folders and upgrades.
+#ifndef NO_TV_BRANDING
+  #define display_name  "MPC-HC TV"
+#else
+  #define display_name  app_name
+#endif
 
 #if MPC_NIGHTLY_RELEASE
   #define app_ver       str(MPC_VERSION_MAJOR) + "." + str(MPC_VERSION_MINOR) + "." + str(MPC_VERSION_PATCH) + "." + str(MPC_VERSION_REV)
@@ -64,7 +71,9 @@
 #include "..\include\version_tv.h"
 #define base_ver        str(MPC_VERSION_MAJOR) + "." + str(MPC_VERSION_MINOR) + "." + str(MPC_VERSION_PATCH)
 #define tv_ver          str(MPC_TV_VERSION_MAJOR) + "." + str(MPC_TV_VERSION_MINOR) + "." + str(MPC_TV_VERSION_PATCH)
-#define app_vername     = app_name + " " + base_ver + " TV " + tv_ver
+#ifndef NO_TV_BRANDING
+  #define app_vername   = app_name + " " + base_ver + " TV " + tv_ver   ; "MPC-HC 2.8.5 TV 0.1.0"
+#endif
 #define quick_launch    "{userappdata}\Microsoft\Internet Explorer\Quick Launch"
 
 #define base_bindir     = "..\bin"
@@ -155,7 +164,7 @@ AppId                     = {{2624B969-7135-4EB1-B0F6-2D8C397B45F7}
 DefaultGroupName          = {#app_name}
 #endif
 
-AppName                   = {#app_name}
+AppName                   = {#display_name}
 AppVersion                = {#app_ver}
 AppVerName                = {#app_vername}
 AppPublisher              = MPC-HC Team
@@ -169,8 +178,13 @@ DefaultDirName            = {code:GetInstallFolder}
 LicenseFile               = ..\COPYING.txt
 OutputDir                 = .
 SetupIconFile             = ..\src\mpc-hc\res\icon.ico
+#ifndef NO_TV_BRANDING
+WizardImageFile           = WizardImageFile-TV.bmp,WizardImageFile-TV-150.bmp,WizardImageFile-TV-200.bmp
+WizardSmallImageFile      = WizardSmallImageFile-TV.bmp,WizardSmallImageFile-TV-150.bmp,WizardSmallImageFile-TV-200.bmp
+#else
 WizardImageFile           = WizardImageFile.bmp
 WizardSmallImageFile      = WizardSmallImageFile.bmp
+#endif
 Compression               = lzma2/ultra
 InternalCompressLevel     = ultra
 SolidCompression          = yes
@@ -301,21 +315,21 @@ Source: CrashReporter_LICENSE.txt;                 DestDir: {app}\CrashReporter;
 
 [Icons]
 #ifdef x64Build
-Name: {group}\{#app_name} x64;                   Filename: {app}\{#mpchc_exe}; Comment: {#app_vername} (64-bit); WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0
-Name: {commondesktop}\{#app_name} x64;           Filename: {app}\{#mpchc_exe}; Comment: {#app_vername} (64-bit); WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: desktopicon\common
-Name: {userdesktop}\{#app_name} x64;             Filename: {app}\{#mpchc_exe}; Comment: {#app_vername} (64-bit); WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: desktopicon\user
-Name: {#quick_launch}\{#app_name} x64;           Filename: {app}\{#mpchc_exe}; Comment: {#app_vername} (64-bit); WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: quicklaunchicon
+Name: {group}\{#display_name} x64;                   Filename: {app}\{#mpchc_exe}; Comment: {#app_vername} (64-bit); WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0
+Name: {commondesktop}\{#display_name} x64;           Filename: {app}\{#mpchc_exe}; Comment: {#app_vername} (64-bit); WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: desktopicon\common
+Name: {userdesktop}\{#display_name} x64;             Filename: {app}\{#mpchc_exe}; Comment: {#app_vername} (64-bit); WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: desktopicon\user
+Name: {#quick_launch}\{#display_name} x64;           Filename: {app}\{#mpchc_exe}; Comment: {#app_vername} (64-bit); WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: quicklaunchicon
 #else
-Name: {group}\{#app_name};                       Filename: {app}\{#mpchc_exe}; Comment: {#app_vername}; WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0
-Name: {commondesktop}\{#app_name};               Filename: {app}\{#mpchc_exe}; Comment: {#app_vername}; WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: desktopicon\common
-Name: {userdesktop}\{#app_name};                 Filename: {app}\{#mpchc_exe}; Comment: {#app_vername}; WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: desktopicon\user
-Name: {#quick_launch}\{#app_name};               Filename: {app}\{#mpchc_exe}; Comment: {#app_vername}; WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: quicklaunchicon
+Name: {group}\{#display_name};                       Filename: {app}\{#mpchc_exe}; Comment: {#app_vername}; WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0
+Name: {commondesktop}\{#display_name};               Filename: {app}\{#mpchc_exe}; Comment: {#app_vername}; WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: desktopicon\common
+Name: {userdesktop}\{#display_name};                 Filename: {app}\{#mpchc_exe}; Comment: {#app_vername}; WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: desktopicon\user
+Name: {#quick_launch}\{#display_name};               Filename: {app}\{#mpchc_exe}; Comment: {#app_vername}; WorkingDir: {app}; IconFilename: {app}\{#mpchc_exe}; IconIndex: 0; Tasks: quicklaunchicon
 #endif
-Name: {group}\{cm:UninstallProgram,{#app_name}}; Filename: {uninstallexe};      Comment: {cm:UninstallProgram,{#app_name}}; WorkingDir: {app}
+Name: {group}\{cm:UninstallProgram,{#display_name}}; Filename: {uninstallexe};      Comment: {cm:UninstallProgram,{#display_name}}; WorkingDir: {app}
 
 
 [Run]
-Filename: {app}\{#mpchc_exe};                    Description: {cm:LaunchProgram,{#app_name}}; WorkingDir: {app}; Flags: nowait postinstall skipifsilent unchecked
+Filename: {app}\{#mpchc_exe};                    Description: {cm:LaunchProgram,{#display_name}}; WorkingDir: {app}; Flags: nowait postinstall skipifsilent unchecked
 
 
 [InstallDelete]
@@ -327,6 +341,22 @@ Type: files; Name: {app}\COPYING;                   Check: IsUpgrade()
 	#if !USE_DRDUMP_CRASH_REPORTER
 Type: filesandordirs; Name: {app}\CrashReporter;    Check: IsUpgrade()
 	#endif
+
+#ifndef NO_TV_BRANDING
+; TV MODE: shortcuts were named "MPC-HC" before the MPC-HC TV branding
+#ifdef x64Build
+Type: files; Name: {group}\{#app_name} x64.lnk;          Check: IsUpgrade()
+Type: files; Name: {commondesktop}\{#app_name} x64.lnk;  Check: IsUpgrade()
+Type: files; Name: {userdesktop}\{#app_name} x64.lnk;    Check: IsUpgrade()
+Type: files; Name: {#quick_launch}\{#app_name} x64.lnk;  Check: IsUpgrade()
+#else
+Type: files; Name: {group}\{#app_name}.lnk;              Check: IsUpgrade()
+Type: files; Name: {commondesktop}\{#app_name}.lnk;      Check: IsUpgrade()
+Type: files; Name: {userdesktop}\{#app_name}.lnk;        Check: IsUpgrade()
+Type: files; Name: {#quick_launch}\{#app_name}.lnk;      Check: IsUpgrade()
+#endif
+Type: files; Name: {group}\{cm:UninstallProgram,{#app_name}}.lnk; Check: IsUpgrade()
+#endif
 
 ; old shortcuts
 #ifdef x64Build

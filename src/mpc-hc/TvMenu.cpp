@@ -149,6 +149,45 @@ namespace
             }
         }
     };
+    // Every TV Mode seek goes through here (perf log: how long MPC-HC's SeekTo held the UI thread)
+    void TvSeek(CMainFrame* pMF, REFERENCE_TIME rt, bool osd = true)
+    {
+        PerfStep ps("seek");
+        pMF->SeekTo(rt, osd);
+    }
+
+    // MPC-HC's "Fast seek (on keyframe)" (Options > Tweaks, on by default) for jumps that seek at once
+    // (seeking "Right away", the skip buttons), with the limits of MPC-HC's own jump keys: the nearest
+    // keyframe within 30 % of the jump (at most 10 s); with "allow inaccurate fast seek" up to 20 s on
+    // in the jump's direction or half the jump back. The decoder then shows the picture at once
+    // instead of decoding up from the keyframe before. Files under a minute, Shift held: exact.
+    REFERENCE_TIME FastSeekTarget(CMainFrame* pMF, REFERENCE_TIME target, REFERENCE_TIME jump)
+    {
+        const CAppSettings& s = AfxGetAppSettings();
+        if (!s.bFastSeek || jump == 0 || pMF->GetDur() < 600000000LL || GetKeyState(VK_SHIFT) < 0) {
+            return target;
+        }
+        REFERENCE_TIME fwd, back;
+        if (s.bAllowInaccurateFastseek) {
+            fwd = jump > 0 ? 200000000LL : -jump / 2;
+            back = jump > 0 ? jump / 2 : 200000000LL;
+        } else {
+            fwd = back = std::min<REFERENCE_TIME>(100000000LL, std::abs(jump) * 3 / 10);
+        }
+        const REFERENCE_TIME key = pMF->GetClosestKeyFrame(target, fwd, back);
+        if (g_perfOn) {
+            wchar_t path[MAX_PATH];
+            GetTempPathW(MAX_PATH, path);
+            wcscat_s(path, L"mpc-hc-tv-perf.log");
+            FILE* fp = nullptr;
+            if (_wfopen_s(&fp, path, L"a") == 0 && fp) {
+                fprintf(fp, "%llu fastseek target=%.3f key=%.3f\n", GetTickCount64(), target / 1e7, key / 1e7);
+                fclose(fp);
+            }
+        }
+        return key;
+    }
+
     void PerfMark(const char* name)
     {
         if (!g_perfOn) {
@@ -171,7 +210,7 @@ namespace
     const wchar_t kIconPlay[] = { 0xE768, 0 };
     const wchar_t kIconPause[] = { 0xE769, 0 };
     const wchar_t kIconCC[] = { 0xEC42, 0 };     // speech bubble with lines (subtitles)
-    const wchar_t kIconAudio[] = { 0xE8D6, 0 };
+    const wchar_t kIconAudio[] = { 0xE7F5, 0 }; // "speakers": a tower speaker with a tweeter and a woofer
     const wchar_t kIconVideo[] = { 0xE8B2, 0 }; // "movies" (film frame): the Video options button
     const wchar_t kIconSettings[] = { 0xE713, 0 };
     const wchar_t kIconFullscreen[] = { 0xE740, 0 }; // "full screen" (four corners out)
@@ -519,12 +558,58 @@ namespace
         return std::clamp(r + 0.5f - std::sqrt(dx * dx + dy * dy), 0.0f, 1.0f);
     }
 
+    // Areas of a drawing that are only a mix of the panel colour and one colour drawn on it (the bar's
+    // focus circles, which fade in and out): there the opacity follows the mix exactly, as a see-through
+    // layer would. WithAlpha's guess by colour distance turns a faint or edge pixel almost solid, which
+    // showed as a dark disc with hard edges while a circle faded. Kept per content slot, refilled with
+    // each drawing.
+    struct LinearArea {
+        RECT r;
+        COLORREF content;
+    };
+    std::vector<LinearArea> g_linear[SlotCount];
+
+    // px as a mix of kPanelColor (opacity bgA) and `content` (fullA): its alpha and colour as that layer
+    // would give them. False when px isn't such a mix (an icon or text on it): WithAlpha decides then.
+    bool MixAlpha(DWORD px, COLORREF content, BYTE bgA, BYTE fullA, DWORD& out)
+    {
+        const int v[3] = { static_cast<int>(px & 0xFF), static_cast<int>((px >> 8) & 0xFF), static_cast<int>((px >> 16) & 0xFF) };
+        const int p[3] = { GetBValue(kPanelColor), GetGValue(kPanelColor), GetRValue(kPanelColor) };
+        const int c[3] = { GetBValue(content), GetGValue(content), GetRValue(content) };
+        int num = 0, den = 0;
+        for (int i = 0; i < 3; i++) {
+            num += (v[i] - p[i]) * (c[i] - p[i]);
+            den += (c[i] - p[i]) * (c[i] - p[i]);
+        }
+        if (den < 64) {
+            return false; // content too close to the panel colour to tell
+        }
+        const float f = std::clamp(static_cast<float>(num) / den, 0.0f, 1.0f);
+        for (int i = 0; i < 3; i++) {
+            if (std::abs(v[i] - (p[i] + f * (c[i] - p[i]))) > 10.0f) {
+                return false;
+            }
+        }
+        const float a = bgA + f * (fullA - bgA);
+        if (a < 0.5f) {
+            out = 0;
+            return true;
+        }
+        DWORD rgb = 0;
+        for (int i = 0; i < 3; i++) {
+            const float ch = ((1.0f - f) * bgA * p[i] + f * fullA * c[i]) / a;
+            rgb |= static_cast<DWORD>(std::clamp(static_cast<int>(ch + 0.5f), 0, 255)) << (8 * i);
+        }
+        out = rgb | (static_cast<DWORD>(a + 0.5f) << 24);
+        return true;
+    }
+
     // dst (w x h) = src rect (sx, sy, w, h) with straight alpha `alpha` (0 outside the rounded
     // rectangle of the whole w x h picture), moved down by dy rows (up if negative; uncovered rows
     // are transparent), and `holes` (picture coordinates) left transparent.
     // full: alpha of what's drawn on the panel background (see WithAlpha); 0 = the same as `alpha`
     void Compose(const BYTE* src, int srcW, int sx, int sy, int w, int h, BYTE* dst, int radius, BYTE alpha, int dy,
-                 const RECT* holes = nullptr, int holeCount = 0, BYTE full = 0)
+                 const RECT* holes = nullptr, int holeCount = 0, BYTE full = 0, const std::vector<LinearArea>* linear = nullptr)
     {
         const int r = std::max(0, std::min(radius, std::min(w, h) / 2));
         if (full < alpha) {
@@ -548,6 +633,20 @@ namespace
                     lastOut = WithAlpha(v, alpha, full);
                 }
                 out[x] = lastOut;
+            }
+            if (linear) {
+                for (const LinearArea& la : *linear) {
+                    if (sy + py < la.r.top || sy + py >= la.r.bottom) {
+                        continue;
+                    }
+                    const int lx0 = std::clamp(static_cast<int>(la.r.left) - sx, 0, w), lx1 = std::clamp(static_cast<int>(la.r.right) - sx, 0, w);
+                    for (int x = lx0; x < lx1; x++) {
+                        DWORD v;
+                        if (MixAlpha(in[x] & 0x00FFFFFF, la.content, alpha, full, v)) {
+                            out[x] = v;
+                        }
+                    }
+                }
             }
             if (r > 0 && (py < r || py >= h - r)) {
                 for (int x = 0; x < w; x = (x == r - 1) ? std::max(r, w - r) : x + 1) {
@@ -583,10 +682,26 @@ namespace
             const BYTE* pb = b + (row + x0) * 4;
             DWORD* out = reinterpret_cast<DWORD*>(dst) + row;
             for (int x = x0; x < x1; x++, pa += 4, pb += 4) {
-                const int c0 = pa[0] + (((pb[0] - pa[0]) * ti) >> 8);
-                const int c1 = pa[1] + (((pb[1] - pa[1]) * ti) >> 8);
-                const int c2 = pa[2] + (((pb[2] - pa[2]) * ti) >> 8);
-                out[x] = full ? WithAlpha((static_cast<DWORD>(c2) << 16) | (static_cast<DWORD>(c1) << 8) | static_cast<DWORD>(c0), alpha, full) : 0;
+                if (!full) {
+                    out[x] = 0;
+                    continue;
+                }
+                // each picture with its own opacity, then blended as see-through layers (premultiplied):
+                // a fading highlight thins out instead of turning into a solid dark box
+                const DWORD va = WithAlpha(*reinterpret_cast<const DWORD*>(pa) & 0x00FFFFFF, alpha, full);
+                const DWORD vb = WithAlpha(*reinterpret_cast<const DWORD*>(pb) & 0x00FFFFFF, alpha, full);
+                const int aa = static_cast<int>(va >> 24), ab = static_cast<int>(vb >> 24);
+                const int a = aa + (((ab - aa) * ti) >> 8);
+                if (a <= 0) {
+                    out[x] = 0;
+                    continue;
+                }
+                DWORD rgb = 0;
+                for (int i = 0; i < 3; i++) {
+                    const int pm = static_cast<int>((va >> (8 * i)) & 0xFF) * aa * (256 - ti) + static_cast<int>((vb >> (8 * i)) & 0xFF) * ab * ti;
+                    rgb |= static_cast<DWORD>(std::min(255, (pm + a * 128) / (a * 256))) << (8 * i);
+                }
+                out[x] = rgb | (static_cast<DWORD>(a) << 24);
             }
         }
     }
@@ -723,7 +838,7 @@ namespace
                         TvOpt::ChapterSnap,
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
           false, false, L"\xE916", { { 0, L"Left / Right" }, { 6, L"Jump distances (keys)" } } },
-        { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xE7F0" },
+        { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xEC42" }, // the bar's subtitle icon
         { L"Button / key mapping", {}, false, true, L"\xE765" },
     };
     // Pause screen delay in ms; 0 = off (switched off, or an earlier "Never")
@@ -750,7 +865,7 @@ namespace
             case TvOpt::MenuHideSec: return L"Close a menu on its own after this long without a key";
             case TvOpt::WrapAround: return L"Up on the first row goes to the last, Down on the last to the first";
             case TvOpt::WrapWhileHeld: return L"Also while a key is held: the list keeps going round instead of stopping at the end";
-            case TvOpt::HoldSpeedupValues: return L"Holding Up / Down on a madVR value changes it faster the longer it's held";
+            case TvOpt::HoldSpeedupValues: return L"Holding Left / Right on a madVR value changes it faster the longer it's held";
             case TvOpt::ClockFormat: return L"Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour";
             case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
@@ -864,6 +979,189 @@ namespace
         SelectObject(hdc, font);
         SetTextColor(hdc, color);
         DrawTextW(hdc, text, -1, &r, align | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
+    }
+
+    // A short text under a 2x2 transform `m` (slanted / flattened letters), with the centre of its ink
+    // box at (cx, cy) to a quarter pixel: drawn at 4x into a small bitmap, averaged down, blended into
+    // `bits` (w x h, B G R A) in `color`. GDI alone can only place text on whole pixels, which shows on
+    // letters a few pixels tall. The coverage is kept per `key` + quarter-pixel position.
+    void DrawTextCentredAA(BYTE* bits, int w, int h, HFONT font, LPCWSTR text, const float m[4], const RECT& r, float cx, float cy,
+                           COLORREF color, const CStringW& key)
+    {
+        struct Mask {
+            int x0 = 0, y0 = 0, size = 0; // relative to floor(cx), floor(cy)
+            std::vector<BYTE> a;
+        };
+        static std::map<CStringW, Mask> cache;
+        if (cache.size() > 96) {
+            cache.clear();
+        }
+        const float fx = std::floor(cx), fy = std::floor(cy);
+        const int qx = static_cast<int>((cx - fx) * 4.0f + 0.5f), qy = static_cast<int>((cy - fy) * 4.0f + 0.5f);
+        CStringW k;
+        k.Format(L"%s|%d|%d", key.GetString(), qx, qy);
+        auto it = cache.find(k);
+        if (it == cache.end()) {
+            Mask mk;
+            const int D = 2 * std::max<int>(r.right - r.left, r.bottom - r.top) + 4; // device pixels around the letter
+            const int S = D * 4;
+            BITMAPINFO bi = {};
+            bi.bmiHeader = { sizeof(BITMAPINFOHEADER), S, -S, 1, 32, BI_RGB };
+            BYTE* src = nullptr;
+            HDC mdc = CreateCompatibleDC(nullptr);
+            HBITMAP hbm = mdc ? CreateDIBSection(mdc, &bi, DIB_RGB_COLORS, reinterpret_cast<void**>(&src), nullptr, 0) : nullptr;
+            if (hbm && src) {
+                HGDIOBJ oldBm = SelectObject(mdc, hbm);
+                SetBkMode(mdc, TRANSPARENT);
+                SetGraphicsMode(mdc, GM_ADVANCED);
+                // 1) the letter upright (4x): the centre of its ink box in its own coordinates. Centring that
+                // point, slanted with the letter, is centring it on the face's plane (a slanted letter's upright
+                // screen box is uneven for shapes like "V", so its middle isn't the letter's)
+                memset(src, 0, static_cast<size_t>(S) * S * 4);
+                const XFORM up = { 4.0f, 0.0f, 0.0f, 4.0f, S / 2.0f, S / 2.0f };
+                SetWorldTransform(mdc, &up);
+                DrawLine(mdc, font, RGB(255, 255, 255), text, r, DT_CENTER);
+                GdiFlush();
+                int x0 = S, x1 = -1, y0 = S, y1 = -1;
+                for (int y = 0; y < S; y++) {
+                    for (int x = 0; x < S; x++) {
+                        if (src[(static_cast<size_t>(y) * S + x) * 4 + 1] > 96) {
+                            x0 = std::min(x0, x);
+                            x1 = std::max(x1, x);
+                            y0 = std::min(y0, y);
+                            y1 = std::max(y1, y);
+                        }
+                    }
+                }
+                // 2) the letter as it shows (slanted / flattened, 4x), origin in the middle of the bitmap
+                memset(src, 0, static_cast<size_t>(S) * S * 4);
+                const XFORM t = { 4.0f * m[0], 4.0f * m[1], 4.0f * m[2], 4.0f * m[3], S / 2.0f, S / 2.0f };
+                SetWorldTransform(mdc, &t);
+                DrawLine(mdc, font, RGB(255, 255, 255), text, r, DT_CENTER);
+                GdiFlush();
+                if (x1 >= x0) {
+                    // where the letter's own centre lands (4x pixels), then the shift that puts it on (cx, cy):
+                    // the device area starts D/2 left / up of floor(c)
+                    const float lx = ((x0 + x1 + 1) / 2.0f - S / 2.0f) / 4.0f, ly = ((y0 + y1 + 1) / 2.0f - S / 2.0f) / 4.0f;
+                    const int ux = static_cast<int>(std::lround(S / 2.0f + 4.0f * (m[0] * lx + m[2] * ly)));
+                    const int uy = static_cast<int>(std::lround(S / 2.0f + 4.0f * (m[1] * lx + m[3] * ly)));
+                    const int sx = (D / 2) * 4 + qx - ux, sy = (D / 2) * 4 + qy - uy;
+                    mk.x0 = -D / 2;
+                    mk.y0 = -D / 2;
+                    mk.size = D;
+                    mk.a.assign(static_cast<size_t>(D) * D, 0);
+                    for (int y = 0; y < D; y++) {
+                        for (int x = 0; x < D; x++) {
+                            int sum = 0;
+                            for (int j = 0; j < 4; j++) {
+                                const int yy = y * 4 + j - sy;
+                                if (yy < 0 || yy >= S) {
+                                    continue;
+                                }
+                                for (int i = 0; i < 4; i++) {
+                                    const int xx = x * 4 + i - sx;
+                                    if (xx >= 0 && xx < S) {
+                                        sum += src[(static_cast<size_t>(yy) * S + xx) * 4 + 1];
+                                    }
+                                }
+                            }
+                            mk.a[static_cast<size_t>(y) * D + x] = static_cast<BYTE>(sum / 16);
+                        }
+                    }
+                }
+                SelectObject(mdc, oldBm);
+            }
+            if (hbm) {
+                DeleteObject(hbm);
+            }
+            if (mdc) {
+                DeleteDC(mdc);
+            }
+            it = cache.emplace(k, std::move(mk)).first;
+        }
+        const Mask& mk = it->second;
+        GdiFlush();
+        const int bx = static_cast<int>(fx) + mk.x0, by = static_cast<int>(fy) + mk.y0;
+        for (int y = 0; y < mk.size; y++) {
+            const int py = by + y;
+            if (py < 0 || py >= h) {
+                continue;
+            }
+            for (int x = 0; x < mk.size; x++) {
+                const int px = bx + x;
+                const int a = mk.a[static_cast<size_t>(y) * mk.size + x];
+                if (a == 0 || px < 0 || px >= w) {
+                    continue;
+                }
+                BYTE* p = bits + (static_cast<size_t>(py) * w + px) * 4;
+                p[0] = static_cast<BYTE>(p[0] + ((GetBValue(color) - p[0]) * a) / 255);
+                p[1] = static_cast<BYTE>(p[1] + ((GetGValue(color) - p[1]) * a) / 255);
+                p[2] = static_cast<BYTE>(p[2] + ((GetRValue(color) - p[2]) * a) / 255);
+            }
+        }
+    }
+
+    // Where DrawLine(font, text, r, DT_CENTER) under the world transform `xf` (or none) actually puts ink:
+    // the centre of its ink box, relative to the transform's origin (device pixels). Measured by drawing
+    // it once into a small offscreen bitmap (font metrics don't match what shows for slanted or scaled
+    // letters, or for icon glyphs that aren't centred in their box); kept per `key`.
+    bool InkCentre(HFONT font, LPCWSTR text, const XFORM* xf, const RECT& r, const CStringW& key, float& ox, float& oy, UINT align = DT_CENTER)
+    {
+        static std::map<CStringW, std::pair<float, float>> cache;
+        if (cache.size() > 64) {
+            cache.clear();
+        }
+        const auto it = cache.find(key);
+        if (it != cache.end()) {
+            ox = it->second.first;
+            oy = it->second.second;
+            return true;
+        }
+        const int S = std::max<int>(16, 3 * std::max<int>(r.right - r.left, r.bottom - r.top));
+        BITMAPINFO bi = {};
+        bi.bmiHeader = { sizeof(BITMAPINFOHEADER), S, -S, 1, 32, BI_RGB };
+        BYTE* bits = nullptr;
+        HDC mdc = CreateCompatibleDC(nullptr);
+        HBITMAP hbm = mdc ? CreateDIBSection(mdc, &bi, DIB_RGB_COLORS, reinterpret_cast<void**>(&bits), nullptr, 0) : nullptr;
+        bool ok = false;
+        if (hbm && bits) {
+            HGDIOBJ oldBm = SelectObject(mdc, hbm);
+            memset(bits, 0, static_cast<size_t>(S) * S * 4);
+            SetBkMode(mdc, TRANSPARENT);
+            SetGraphicsMode(mdc, GM_ADVANCED);
+            XFORM t = xf ? *xf : XFORM { 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f };
+            t.eDx = S / 2.0f;
+            t.eDy = S / 2.0f;
+            SetWorldTransform(mdc, &t);
+            DrawLine(mdc, font, RGB(255, 255, 255), text, r, align);
+            GdiFlush();
+            int x0 = S, x1 = -1, y0 = S, y1 = -1;
+            for (int y = 0; y < S; y++) {
+                const BYTE* row = bits + static_cast<size_t>(y) * S * 4;
+                for (int x = 0; x < S; x++) {
+                    if (row[x * 4 + 1] > 96) { // green: the ink (anti-aliased edges count from about a third)
+                        x0 = std::min(x0, x);
+                        x1 = std::max(x1, x);
+                        y0 = std::min(y0, y);
+                        y1 = std::max(y1, y);
+                    }
+                }
+            }
+            if (x1 >= x0) {
+                ox = (x0 + x1 + 1) / 2.0f - S / 2.0f;
+                oy = (y0 + y1 + 1) / 2.0f - S / 2.0f;
+                cache[key] = { ox, oy };
+                ok = true;
+            }
+            SelectObject(mdc, oldBm);
+        }
+        if (hbm) {
+            DeleteObject(hbm);
+        }
+        if (mdc) {
+            DeleteDC(mdc);
+        }
+        return ok;
     }
 
     // A font's full line height (ascent + descent), so nothing below the baseline is clipped
@@ -2778,11 +3076,12 @@ void CTvMenu::RebuildKeepingMadVrFocus(int defIndex)
     Render();
 }
 
-// madVR rows: arrows only navigate (Up / Down within a column, Left / Right to the other column).
-// OK starts editing a row; while editing, Left / Right pick a part of the row (on / off, the
-// value, the mini-view icon) and Up / Down change it. OK on the icon shrinks the list to a small
-// strip at the top (just this row) so the picture can be seen changing; OK again brings the list
-// back. OK elsewhere or Back ends editing.
+// madVR rows: arrows navigate (Up / Down within a column, Left / Right to the other column). OK makes
+// a row active; Left / Right then pick its part (value, the switch of an on / off + value row, step size,
+// mini-view icon). OK on the value or step size changes it with Left / Right (OK or Back stops); OK on
+// the switch flips it; OK on the icon shrinks the list to a strip at the top (just this row) so the
+// picture can be seen changing, OK on it again brings the list back. Up / Down always go on to the next
+// setting; in the mini view through all settings as one list. Back steps out.
 namespace
 {
     enum MvPart { MvPartToggle = 0, MvPartValue = 1, MvPartMini = 2, MvPartStep = 3 };
@@ -2800,19 +3099,37 @@ std::vector<int> CTvMenu::MadVrParts(int row) const
     if (r.faded) {
         return parts; // only applies while an on / off above is on: can't be edited
     }
-    // the on / off of an on / off + value row is a switch that OK flips, not a part to pick
-    if (!r.value.IsEmpty() && !(r.data2 >= 0 && r.prefix != L"On")) {
-        parts.push_back(MvPartValue); // the number next to an on / off only while it's on
-        // numbers: the step size the value changes by (Up / Down on it cycle the step sizes)
+    // In the order they're drawn, left to right: mini-view icon, step size, value, the switch of an on /
+    // off + value row. What only shows while the row is active (icon, step size) sits on the left, so
+    // the value and the switch stay where they are when the row becomes active or is turned on.
+    const bool paired = r.data2 >= 0 && !r.prefix.IsEmpty();
+    const bool hasValue = !r.value.IsEmpty() && !(r.data2 >= 0 && r.prefix != L"On"); // a paired value only while on
+    if (m_nMadVrSub != MvRoot) {
+        parts.push_back(MvPartMini);
+    }
+    if (hasValue) {
+        // numbers: the step size the value changes by (Left / Right on it cycle the step sizes)
         const int valueIndex = r.data2 >= 0 ? r.data2 : r.data;
         if (MadVrDefs()[std::clamp(valueIndex, 0, MadVrSettingCount() - 1)].kind == MvKind::Int) {
             parts.push_back(MvPartStep);
         }
+        parts.push_back(MvPartValue);
     }
-    if (m_nMadVrSub != MvRoot) {
-        parts.push_back(MvPartMini);
+    if (paired) {
+        parts.push_back(MvPartToggle); // OK on it flips the on / off
     }
     return parts;
+}
+
+// The part a row starts on when it becomes active (or falls back to): its switch, else its value
+int CTvMenu::DefaultMadVrPart(const std::vector<int>& parts)
+{
+    for (int want : { static_cast<int>(MvPartToggle), static_cast<int>(MvPartValue) }) {
+        if (std::find(parts.begin(), parts.end(), want) != parts.end()) {
+            return want;
+        }
+    }
+    return parts.empty() ? -1 : parts.back();
 }
 
 void CTvMenu::StartMadVrEdit()
@@ -2821,7 +3138,8 @@ void CTvMenu::StartMadVrEdit()
     if (parts.empty()) {
         return;
     }
-    m_nMadVrPart = std::find(parts.begin(), parts.end(), MvPartValue) != parts.end() ? MvPartValue : parts[0];
+    m_nMadVrPart = DefaultMadVrPart(parts);
+    m_bMadVrAdjust = false; // active; OK on the value starts changing it
     m_rowFade.valid = false;
     Render();
 }
@@ -2841,18 +3159,13 @@ void CTvMenu::ToggleMadVrOnOff()
     m_nToggleAnimStart = GetTickCount64();
     StepMadVrSetting(r.data, +1);
     RebuildKeepingMadVrFocus(r.data); // shows what madVR now reports
-    if (m_nFocus < static_cast<int>(m_rows.size()) && m_rows[m_nFocus].prefix != L"On" && m_nMadVrPart >= 0) {
-        if (m_bMadVrCompact) {
-            m_nMadVrPart = -1; // mini view: stop editing, the strip stays
-            m_rowFade.valid = false;
-            Render();
-        } else {
-            EndMadVrEdit();
-        }
-    } else if (m_nMadVrPart >= 0) {
+    if (m_nMadVrPart >= 0) {
+        // the row stays active; a part that went away with the value (turned off) falls back to the switch
         const auto parts = MadVrParts(m_nFocus);
-        if (!parts.empty() && std::find(parts.begin(), parts.end(), m_nMadVrPart) == parts.end()) {
-            m_nMadVrPart = parts[0];
+        if (std::find(parts.begin(), parts.end(), m_nMadVrPart) == parts.end()) {
+            const bool hasToggle = std::find(parts.begin(), parts.end(), MvPartToggle) != parts.end();
+            m_nMadVrPart = hasToggle ? MvPartToggle : DefaultMadVrPart(parts);
+            m_bMadVrAdjust = false;
             Render();
         }
     }
@@ -2861,11 +3174,12 @@ void CTvMenu::ToggleMadVrOnOff()
 void CTvMenu::EndMadVrEdit()
 {
     m_nMadVrPart = -1;
+    m_bMadVrAdjust = false;
     m_rowFade.valid = false;
     SetMadVrCompact(false); // draws (with the glide back when the strip was up)
 }
 
-// Up / Down (or the wheel) on the picked part: +1 up, -1 down
+// Left / Right while changing the picked part (or the wheel, the mouse's triangles): +1 right / up, -1 left / down
 void CTvMenu::MadVrEditStep(int dir, bool held)
 {
     if (m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size())) {
@@ -2876,7 +3190,7 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
     if (m_nMadVrPart == MvPartToggle) {
         StepMadVrSetting(r.data, +1); // on <-> off
     } else if (m_nMadVrPart == MvPartValue) {
-        // Hold speed-up (TV option, off by default): a held Up / Down moves by 2x, 5x, then 10x the step
+        // Hold speed-up (TV option, off by default): a held key moves by 2x, 5x, then 10x the step
         const ULONGLONG now = GetTickCount64();
         if (!held) {
             m_nMadVrHoldStart = now;
@@ -2888,10 +3202,13 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
         }
         StepMadVrSetting(valueIndex, dir, mult);
     } else if (m_nMadVrPart == MvPartStep) {
-        // cycle the step sizes (no wrap: Up = bigger, Down = smaller)
-        if (held) {
-            return; // one step size per press
+        // cycle the step sizes (no wrap: Right = bigger, Left = smaller)
+        // held: on through the sizes, one every 200 ms (the remote's own repeat is much faster)
+        const ULONGLONG now = GetTickCount64();
+        if (held && now - m_nMadVrStepAt < 200) {
+            return;
         }
+        m_nMadVrStepAt = now;
         const int n = static_cast<int>(_countof(kMadVrSteps));
         const int cur = MadVrStepFor(valueIndex);
         int pos = 0;
@@ -2905,16 +3222,12 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
         Render();
         return;
     } else {
-        // the mini / full icon: Up = mini view (the strip at the top), Down = full list
-        if (m_nMadVrPart == MvPartMini && m_bMadVrCompact != (dir > 0)) {
-            SetMadVrCompact(dir > 0);
-        }
-        return;
+        return; // the mini-view icon: OK switches the view
     }
     RebuildKeepingMadVrFocus(r.data); // shows what madVR now reports; rows may appear / go
     const auto parts = MadVrParts(m_nFocus);
     if (!parts.empty() && std::find(parts.begin(), parts.end(), m_nMadVrPart) == parts.end()) {
-        m_nMadVrPart = parts[0];
+        m_nMadVrPart = DefaultMadVrPart(parts);
         Render();
     }
 }
@@ -2950,6 +3263,50 @@ void CTvMenu::MoveColumn(int dir)
         ShowScrollbar();
     }
     Render();
+}
+
+// Mini view: the settings as one list - down the left column, then the right one (headings and
+// settings that don't apply now left out). The setting before / after `row`, or -1.
+int CTvMenu::CompactNeighbour(int row, int dir) const
+{
+    std::vector<int> order;
+    for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
+        if (m_rows[i].kind == RowKind::MadVrSetting && (!IsSkipped(m_rows[i]) || i == row)) {
+            order.push_back(i);
+        }
+    }
+    std::stable_sort(order.begin(), order.end(), [this](int a, int b) {
+        return m_rows[a].col != m_rows[b].col ? m_rows[a].col < m_rows[b].col : m_rows[a].line < m_rows[b].line;
+    });
+    const auto it = std::find(order.begin(), order.end(), row);
+    if (it == order.end()) {
+        return -1;
+    }
+    const int pos = static_cast<int>(it - order.begin()) + dir; // dir: how many settings on (+) / back (-)
+    return (pos >= 0 && pos < static_cast<int>(order.size())) ? order[pos] : -1;
+}
+
+// Mini view Up / Down: the next setting of the one list; the neighbours show for a moment
+void CTvMenu::MoveCompact(int dir)
+{
+    const int next = CompactNeighbour(m_nFocus, dir);
+    if (next >= 0) {
+        m_nFocus = next;
+        ScrollFocusIntoView(); // where it is when the full list comes back
+        if (m_fCarousel > 0.0f && CTvMode::AnimScale() > 0.0f) {
+            // roll: everything starts one place back and eases to rest (only while the others show)
+            m_fCarouselSlide = std::clamp(m_fCarouselSlide + static_cast<float>(dir > 0 ? 1 : -1), -1.0f, 1.0f);
+        }
+    }
+    m_nCarouselShow = GetTickCount64();
+    m_rowFade.valid = false;
+    Render();
+}
+
+bool CTvMenu::CarouselWanted(ULONGLONG now) const
+{
+    return m_bMadVrCompact && m_page == Page::MadVR && m_nMadVrPart < 0 && m_nCarouselShow != 0 &&
+           now - m_nCarouselShow < 2000;
 }
 
 // Mouse on a madVR row: a click on another row starts editing it; on the edited row, a click on
@@ -3017,6 +3374,10 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
                     return true; // faded (needs the on / off on): can't be picked
                 }
                 m_nMadVrPart = hp.second; // the value itself: just picks it
+                m_bMadVrAdjust = false;
+                Render();
+            } else if (hp.second == MvPartValue || hp.second == MvPartStep) {
+                m_bMadVrAdjust = !m_bMadVrAdjust; // the picked value again: start / stop changing it
                 Render();
             }
             return true;
@@ -3139,26 +3500,50 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
         }
         return true;
     }
-    const bool editing = m_nMadVrPart >= 0 && m_rows[m_nFocus].kind == RowKind::MadVrSetting;
-    if (!editing) {
+    // A setting row: OK makes it active (Left / Right then pick its part: value, switch, step size,
+    // mini-view icon); OK on the value or step size changes it with Left / Right, OK on the switch flips
+    // it, OK on the icon switches the view. Up / Down always go on to the next setting.
+    const bool active = m_nMadVrPart >= 0 && m_rows[m_nFocus].kind == RowKind::MadVrSetting;
+    if (!active) {
         m_nMadVrPart = -1;
+        m_bMadVrAdjust = false;
+        if (m_bMadVrCompact) {
+            if (vk == VK_UP || vk == VK_DOWN) {
+                MoveCompact(vk == VK_DOWN ? 1 : -1); // one list, whatever the columns
+                return true;
+            }
+            if (vk == VK_LEFT || vk == VK_RIGHT) {
+                return true; // no columns in the mini view
+            }
+            return false;
+        }
         if (vk == VK_LEFT || vk == VK_RIGHT) {
             MoveColumn(vk == VK_RIGHT ? 1 : -1);
             return true;
         }
-        return false; // Up / Down move, OK opens / starts editing, Back as usual
+        return false; // Up / Down move, OK opens / activates, Back as usual
     }
     const auto parts = MadVrParts(m_nFocus);
     const int idx = static_cast<int>(std::find(parts.begin(), parts.end(), m_nMadVrPart) - parts.begin());
+    const bool adjusting = MadVrAdjusting() && (m_nMadVrPart == MvPartValue || m_nMadVrPart == MvPartStep);
     switch (vk) {
         case VK_UP:
         case VK_DOWN:
-            if (!(isRepeat && m_nMadVrPart == MvPartToggle)) {
-                MadVrEditStep(vk == VK_UP ? 1 : -1, isRepeat);
+            // always on to the next setting; the row stops being active
+            m_nMadVrPart = -1;
+            m_bMadVrAdjust = false;
+            m_rowFade.valid = false;
+            if (m_bMadVrCompact) {
+                MoveCompact(vk == VK_DOWN ? 1 : -1);
+                return true;
             }
-            return true;
+            return false; // the list moves as usual
         case VK_LEFT:
         case VK_RIGHT: {
+            if (adjusting) {
+                MadVrEditStep(vk == VK_RIGHT ? 1 : -1, isRepeat);
+                return true;
+            }
             const int next = std::clamp(idx + (vk == VK_RIGHT ? 1 : -1), 0, static_cast<int>(parts.size()) - 1);
             if (next < static_cast<int>(parts.size()) && parts[next] != m_nMadVrPart) {
                 m_nMadVrPart = parts[next];
@@ -3167,20 +3552,25 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
             return true;
         }
         case VK_RETURN:
-            // Editing: OK flips the on / off of an on / off + value row (Back is done); on a value
-            // without an on / off it only toggles the mini view when that icon is picked
             if (!isRepeat) {
-                const Row& cur = m_rows[m_nFocus];
-                if (cur.data2 >= 0 && !cur.prefix.IsEmpty()) {
+                if (m_nMadVrPart == MvPartToggle) {
                     ToggleMadVrOnOff();
                 } else if (m_nMadVrPart == MvPartMini) {
                     SetMadVrCompact(!m_bMadVrCompact); // mini view on / off
+                } else {
+                    m_bMadVrAdjust = !m_bMadVrAdjust; // start / stop changing the value (step size)
+                    Render();
                 }
             }
             return true;
         case VK_ESCAPE:
         case VK_BACK:
         case VK_BROWSER_BACK:
+            if (!isRepeat && adjusting) {
+                m_bMadVrAdjust = false; // stop changing it; the row stays active
+                Render();
+                return true;
+            }
             if (!isRepeat) {
                 if (m_bMadVrCompact) {
                     // mini view: first Back stops editing but stays small, so Up / Down roll
@@ -4972,8 +5362,10 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             }
             if (m_page != Page::Bar && m_page != Page::MiniSeek) {
                 const int dir = GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? -1 : 1;
-                if (IsInfoPage(m_page) || m_bMadVrCompact) {
-                    Move(dir * (IsInfoPage(m_page) ? 3 : 1)); // info panels scroll by line; the mini view steps rows
+                if (m_bMadVrCompact && m_page == Page::MadVR) {
+                    MoveCompact(dir); // the mini view steps through its one list
+                } else if (IsInfoPage(m_page)) {
+                    Move(dir * 3); // info panels scroll by line
                 } else {
                     // lists: the wheel scrolls the page, 2 lines per notch (finer wheels in proportion), gliding
                     ScrollBy(-GET_WHEEL_DELTA_WPARAM(pMsg->wParam) / static_cast<float>(WHEEL_DELTA) * 2.0f);
@@ -5023,6 +5415,10 @@ void CTvMenu::Close()
     m_bBarEditCarry = false;
     m_bMadVrCompact = false;
     m_nMadVrPart = -1;
+    m_bMadVrAdjust = false;
+    m_nCarouselShow = 0;
+    m_fCarousel = 0.0f;
+    m_fCarouselSlide = 0.0f;
     m_crumbs.clear();
     ApplyPending(); // a track picked with Left/Right counts as chosen
     m_rtPreview = -1;
@@ -5091,6 +5487,10 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_fMorph = 1.0f;
     m_bMadVrCompact = false;
     m_nMadVrPart = -1;
+    m_bMadVrAdjust = false;
+    m_nCarouselShow = 0;
+    m_fCarousel = 0.0f;
+    m_fCarouselSlide = 0.0f;
     m_bModeTagArmed = false;
     m_page = page;
     if (page != Page::Scopes) {
@@ -5292,7 +5692,7 @@ void CTvMenu::BuildRowsContent()
             Row video;
             video.kind = RowKind::OpenVideo; // renderer, madVR, LAV Video, shaders
             video.text = TvText(L"Video");
-            video.icon = L"\xE8B2"; // film frame, like the bar's Video button
+            video.icon = L"\xE8B2"; // film frame with a play arrow (RenderPanel), like the bar's Video button
             video.value = RendererName(AfxGetAppSettings().iDSVideoRendererType);
             m_rows.push_back(video);
 
@@ -5300,7 +5700,7 @@ void CTvMenu::BuildRowsContent()
             audio.kind = RowKind::OpenLav; // LAV Audio: bitstreaming, DRC, delay, output formats
             audio.data = 0;
             audio.text = TvText(L"Audio");
-            audio.icon = L"\xE767";
+            audio.icon = L"\xE7F5"; // tower speaker, like the bar's Audio button
             audio.value = LavSummary(false);
             m_rows.push_back(audio);
 
@@ -5628,7 +6028,7 @@ void CTvMenu::BuildRowsContent()
                     m_rows.back().value = MadVrHdrSummary();
                 }
                 addSub(MvUpRefine, L"Upscaling refinement");
-                addSub(MvSmoothMotion, L"Smooth motion");
+                addSettings(MvSmoothMotion); // one on / off + mode row: right here, no submenu
                 addSub(MvTradeQuality, L"Trade quality for performance");
                 const int tradeOn = MadVrTradeQualityCount(m_pMadVr);
                 m_rows.back().value = tradeOn < 0 ? CStringW() : tradeOn == 0 ? CStringW(L"None") : [tradeOn] {
@@ -6395,9 +6795,9 @@ void CTvMenu::Activate()
                 RebuildKeepingMadVrFocus(row.data);
             } else if (row.data2 >= 0 && row.prefix != L"On") {
                 ToggleMadVrOnOff(); // an on / off + value that's off: OK turns it on ...
-                StartMadVrEdit();   // ... and edits its value
+                StartMadVrEdit();   // ... and the row is active, on the switch (Left picks the value)
             } else {
-                StartMadVrEdit(); // OK starts editing: Up / Down change, OK flips an on / off, Back is done
+                StartMadVrEdit(); // OK makes the row active: Left / Right pick a part, OK on it changes / flips it
             }
             break;
         case RowKind::MadVrStats:
@@ -6591,7 +6991,7 @@ void CTvMenu::Activate()
             const auto chapters = GetChapters();
             if (row.data >= 0 && row.data < static_cast<int>(chapters.size())) {
                 Close();
-                m_pMainFrame->SeekTo(chapters[row.data].rt);
+                TvSeek(m_pMainFrame, chapters[row.data].rt);
             }
             break;
         }
@@ -6622,16 +7022,20 @@ void CTvMenu::PressBarButton(BarButton button)
         case BarButton::Next:
             pMF->PostMessage(WM_COMMAND, ID_NAVIGATE_SKIPFORWARD); // next chapter / file
             break;
-        case BarButton::Back10:
-            pMF->SeekTo(std::max<REFERENCE_TIME>(0, pMF->GetPos() - CTvMode::Get(TvOpt::SkipBackSec) * kSecond));
+        case BarButton::Back10: {
+            const REFERENCE_TIME pos = pMF->GetPos();
+            const REFERENCE_TIME target = std::max<REFERENCE_TIME>(0, pos - CTvMode::Get(TvOpt::SkipBackSec) * kSecond);
+            TvSeek(pMF, FastSeekTarget(pMF, target, target - pos));
             break;
+        }
         case BarButton::Fwd30: {
             const REFERENCE_TIME dur = pMF->GetDur();
-            REFERENCE_TIME target = pMF->GetPos() + CTvMode::Get(TvOpt::SkipFwdSec) * kSecond;
+            const REFERENCE_TIME pos = pMF->GetPos();
+            REFERENCE_TIME target = pos + CTvMode::Get(TvOpt::SkipFwdSec) * kSecond;
             if (dur > 0) {
                 target = std::min(target, dur);
             }
-            pMF->SeekTo(target);
+            TvSeek(pMF, FastSeekTarget(pMF, target, target - pos));
             break;
         }
         case BarButton::PlayPause:
@@ -6761,10 +7165,13 @@ void CTvMenu::Scrub(int dir, bool isRepeat)
         // "Jump when seeking: Right away": every step seeks at once. Quick presses build on the
         // last target, since the reported position can lag just after a jump.
         const REFERENCE_TIME base = (m_rtInstantTarget >= 0 && sinceLast < 1500) ? m_rtInstantTarget : pMF->GetPos();
-        m_rtInstantTarget = SnapToChapter(base, std::clamp<REFERENCE_TIME>(base + dir * stepSec * kSecond, 0, dur), dir);
+        const REFERENCE_TIME raw = std::clamp<REFERENCE_TIME>(base + dir * stepSec * kSecond, 0, dur);
+        m_rtInstantTarget = SnapToChapter(base, raw, dir);
         m_nInstantAt = now;
         m_rtPreview = -1;
-        pMF->SeekTo(m_rtInstantTarget);
+        // the next quick press builds on the step's own target; the seek itself may land on a nearby
+        // keyframe (fast seek), a chapter start stays exact
+        TvSeek(pMF, m_rtInstantTarget == raw ? FastSeekTarget(pMF, raw, raw - base) : m_rtInstantTarget);
         m_nDotWatchUntil = now + 1500;
         m_nLastBarRender = 0;
         if (m_bOpen) {
@@ -6881,7 +7288,7 @@ void CTvMenu::ApplySeek()
     }
     const REFERENCE_TIME target = m_rtPreview;
     m_rtPreview = -1;
-    m_pMainFrame->SeekTo(target);
+    TvSeek(m_pMainFrame, target);
     m_nDotWatchUntil = GetTickCount64() + 1500; // the playhead glides there once it's reported
     m_nLastBarRender = 0;
     Render();
@@ -6916,7 +7323,7 @@ void CTvMenu::DragSeekNow(bool force)
     }
     m_nLastDragSeek = now;
     m_rtDragSought = target;
-    m_pMainFrame->SeekTo(target, false); // no MPC-HC OSD message for every step
+    TvSeek(m_pMainFrame, target, false); // no MPC-HC OSD message for every step
     m_nDotWatchUntil = now + 1500;        // the playhead glides after each live seek
 }
 
@@ -7161,6 +7568,10 @@ void CTvMenu::OnTick()
     if (m_fScroll > 0.0f && !m_bMouseRightEdge && m_nScrollShownAt != 0 && tickNow - m_nScrollShownAt >= 900) {
         m_bDirty = true;
     }
+    // Mini view neighbours: their 2 s are up (or the row became active): one redraw starts the fold
+    if (m_fCarousel > 0.0f && !CarouselWanted(tickNow)) {
+        m_bDirty = true;
+    }
     if (m_bDirty && !rendered) {
         Render(); // a throttled mouse redraw
         rendered = true;
@@ -7335,7 +7746,7 @@ void CTvMenu::Present(int elem, int slot, int x, int y, int radius, BYTE alpha, 
     }
     const BYTE outAlpha = static_cast<BYTE>(alpha * fade + 0.5f);   // the background
     const BYTE outFull = static_cast<BYTE>(255 * fade + 0.5f);      // text etc. on it (solid)
-    Compose(c->Bits(), w, 0, 0, w, h, bits, radius, outAlpha, dy, nullptr, 0, outFull);
+    Compose(c->Bits(), w, 0, 0, w, h, bits, radius, outAlpha, dy, nullptr, 0, outFull, g_linear[slot].empty() ? nullptr : &g_linear[slot]);
     // Focus crossfade: the two rows blend from the kept "before" picture to the new drawing, inside
     // this same picture (one element, so madVR always shows a complete page).
     CDibCanvas* was = g_content[SlotXfade].get();
@@ -7524,6 +7935,9 @@ void CTvMenu::SetMadVrCompact(bool on)
         m_fFade = std::min(m_fFade, 0.3f);
     }
     m_bMadVrCompact = on;
+    m_nCarouselShow = 0; // the neighbours only after an Up / Down in the mini view
+    m_fCarousel = 0.0f;
+    m_fCarouselSlide = 0.0f;
     m_rowFade.valid = false;
     if (anim && on && rowTop != INT_MIN) {
         m_morphFromRow = rowTop; // RenderPanel turns this into the glide distance
@@ -7759,13 +8173,65 @@ void CTvMenu::RenderPanel()
             }
         }
     }
+    // Mini view after an Up / Down: the settings above and below show for a moment (dimmed, smaller),
+    // the strip growing to fit them; they fold away after 2 s or when the row is made active. Eased,
+    // as fast as the Animations option (Off: at once); redraws only while it moves.
+    // Two each side, the outer ones smaller and fainter; after a move they all roll one place, the
+    // strip's row with them (m_fCarouselSlide eases back to 0).
+    int carH = 0, focusDy = 0;
+    float carE = 0.0f, carSlide = 0.0f;
+    const int carH1 = rowH * 78 / 100, carH2 = rowH * 60 / 100;
+    // slots -3 .. 3 (0 = the strip's row): top relative to that row's top, height, how strongly drawn
+    const float carTop[7] = { -static_cast<float>(carH1 + 2 * carH2), -static_cast<float>(carH1 + carH2), -static_cast<float>(carH1), 0.0f,
+                              static_cast<float>(rowH), static_cast<float>(rowH + carH1), static_cast<float>(rowH + carH1 + carH2) };
+    const float carHt[7] = { static_cast<float>(carH2), static_cast<float>(carH2), static_cast<float>(carH1), static_cast<float>(rowH),
+                             static_cast<float>(carH1), static_cast<float>(carH2), static_cast<float>(carH2) };
+    const float carAlpha[7] = { 0.0f, 0.34f, 0.62f, 0.85f, 0.62f, 0.34f, 0.0f };
+    auto carAt = [](const float* t, float f) {
+        f = std::clamp(f, -3.0f, 3.0f) + 3.0f;
+        const int k = std::min(5, static_cast<int>(f));
+        return t[k] + (t[k + 1] - t[k]) * (f - k);
+    };
+    if (compact) {
+        const ULONGLONG now = GetTickCount64();
+        const float target = CarouselWanted(now) ? 1.0f : 0.0f;
+        const float anim = CTvMode::AnimScale();
+        if (anim <= 0.0f) {
+            m_fCarousel = target;
+        } else if (m_fCarousel != target) {
+            const float ms = static_cast<float>(std::min<ULONGLONG>(now - m_nCarouselStepAt, 50)); // no jump after idle
+            const float step = ms / (200.0f * anim);
+            m_fCarousel = target > m_fCarousel ? std::min(target, m_fCarousel + step) : std::max(target, m_fCarousel - step);
+            if (m_fCarousel != target) {
+                m_bDirty = true; // next frame
+            }
+        }
+        // the roll after a move: eases out (exponentially) back to rest
+        if (m_fCarouselSlide != 0.0f) {
+            const float ms = static_cast<float>(std::min<ULONGLONG>(now - m_nCarouselStepAt, 50));
+            m_fCarouselSlide = anim <= 0.0f ? 0.0f : m_fCarouselSlide * std::exp(-ms / (55.0f * anim));
+            if (std::abs(m_fCarouselSlide) < 0.01f) {
+                m_fCarouselSlide = 0.0f;
+            } else {
+                m_bDirty = true; // next frame
+            }
+        }
+        m_nCarouselStepAt = now;
+        carE = m_fCarousel * m_fCarousel * (3.0f - 2.0f * m_fCarousel); // smoothstep
+        if (carE > 0.0f) {
+            carH = static_cast<int>(std::lround(carE * (carH1 + carH2)));
+            carSlide = m_fCarouselSlide;
+            focusDy = static_cast<int>(std::lround(carE * carAt(carTop, carSlide)));
+        }
+    }
+    const int listH = visible * rowH + 2 * carH;
     // TV options pages: one line explaining the focused option, between the list and the key hints
     const bool hasHelp = (m_page == Page::OptionsSection || m_page == Page::SubStyle) && !compact;
     const int helpH = hasHelp ? unit * 8 / 10 : 0;
-    const int panelH = pad + titleH + visible * rowH + helpH + hintH + pad;
+    const int panelH = pad + titleH + listH + helpH + hintH + pad;
     // the help and hint lines change with the focus: they crossfade along with the two rows
     // (kept inside the rounded corners: blending the full width would paint them square)
-    const RECT rFooter = { pad, pad + titleH + visible * rowH, panelW - pad, panelH - pad };
+    const RECT rFooter = { pad, pad + titleH + listH, panelW - pad, panelH - pad };
 
     // Hit areas for the mouse (output coordinates)
     const int panelX = (outW - panelW) / 2;
@@ -7800,10 +8266,10 @@ void CTvMenu::RenderPanel()
             return RECT {};
         }
         const int x = pad + (compact ? 0 : rr.col) * (colW + colGap);
-        const int y = pad + titleH + v * rowH - offPx;
+        const int y = pad + titleH + carH + v * rowH - offPx + (compact && i == m_nFocus ? focusDy : 0); // carH: mini view neighbours above
         return { x, y, x + colW, y + rowH };
     };
-    const int listTop = pad + titleH, listBottom = pad + titleH + visible * rowH;
+    const int listTop = pad + titleH, listBottom = pad + titleH + listH;
     for (int i = 0; i < count; i++) {
         const RECT rr = rowRect(i);
         if (!IsRectEmpty(&rr)) {
@@ -8053,7 +8519,11 @@ void CTvMenu::RenderPanel()
             // small down / up triangles either side. Rows (or values) that only apply while some
             // option is on are shown faded back while it's off.
             const bool editing = focused && m_nMadVrPart >= 0;
-            const auto parts = MadVrParts(i);
+            const auto pickable = MadVrParts(i);
+            auto parts = pickable;
+            if (row.data2 >= 0 && !row.prefix.IsEmpty() && row.prefix != L"On" && !row.value.IsEmpty() && !row.faded) {
+                parts.insert(parts.end() - 1, MvPartValue); // off: its value still shows left of the switch, faded back (not pickable)
+            }
             const COLORREF rowBg = focused ? kFocusColor : kPanelColor;
             auto fadeBack = [&](COLORREF c, bool faded) { return faded ? Mix(c, rowBg, 0.75f) : c; };
             int x = r.right - pad;
@@ -8065,8 +8535,14 @@ void CTvMenu::RenderPanel()
             bool switchDrawn = !paired;
             auto drawRowSwitch = [&]() {
                 const float cy = (r.top + r.bottom) / 2.0f;
-                const float xl = drawSwitch(static_cast<float>(x), cy, row.prefix == L"On", focused, row.faded, ToggleKey(row));
                 const float h = fontH * 0.95f;
+                if (editing && m_nMadVrPart == MvPartToggle) {
+                    // the picked part: the same see-through chip as a picked value, behind the switch
+                    const float l = x - h * 1.8f - chipPad, rgt = static_cast<float>(x + chipPad);
+                    const float t = static_cast<float>(r.top + rowH / 8), b = static_cast<float>(r.bottom - rowH / 8 + 1);
+                    canvas.FillRoundPolyAA({ { l, t }, { rgt, t }, { rgt, b }, { l, b } }, (b - t) * 0.35f, Mix(rowBg, kPanelColor, 0.3f));
+                }
+                const float xl = drawSwitch(static_cast<float>(x), cy, row.prefix == L"On", focused, row.faded, ToggleKey(row));
                 m_hitMadVrParts.push_back({ RECT { panelX + static_cast<LONG>(xl) - pad / 2, panelY + static_cast<LONG>(cy - h),
                                                    panelX + x + pad / 2, panelY + static_cast<LONG>(cy + h) }, kHitSwitchBase + i });
                 x = static_cast<int>(xl) - pad;
@@ -8078,7 +8554,10 @@ void CTvMenu::RenderPanel()
                     continue; // the step size and the mini-view icon only while editing
                 }
                 if (!switchDrawn && part != MvPartMini && part != MvPartStep) {
-                    drawRowSwitch(); // right of the value, left of the step size and the mini-view icon
+                    drawRowSwitch(); // rightmost: the value, step size and mini-view icon to its left
+                }
+                if (part == MvPartToggle) {
+                    continue; // the switch itself (drawn just above)
                 }
                 const bool icon = (part == MvPartMini);
                 const int valueIndex = row.data2 >= 0 ? row.data2 : row.data;
@@ -8088,13 +8567,15 @@ void CTvMenu::RenderPanel()
                                    : part == 0          ? row.prefix
                                                         : row.value;
                 const bool picked = editing && part == m_nMadVrPart;
-                const bool arrows = picked && !icon; // Up / Down change it
+                // picked: room for the Left / Right arrows from the start, drawn while it's being changed
+                // (OK on it), so nothing moves when changing starts or the value changes
+                const bool reserve = picked && !icon;
+                const bool arrows = reserve && MadVrAdjusting();
                 const bool faded = row.faded || (part == 1 && row.data2 >= 0 && row.prefix != L"On");
-                const int triW = arrows ? TextWidth(hdc, fontHint, kTriUp) : 0;
+                const int triW = reserve ? TextWidth(hdc, fontHint, kTriLeft) : 0;
                 int textW = TextWidth(hdc, f, s);
-                if (arrows) {
-                    // Editing: as wide as the widest value this setting can show, so the arrows don't
-                    // move while Up / Down change it (the value is centred between them)
+                if (reserve) {
+                    // as wide as the widest value this setting can show (the value is centred)
                     if (part == MvPartStep) {
                         for (int st : kMadVrSteps) {
                             textW = std::max(textW, TextWidth(hdc, f, MadVrStepText(valueIndex, st)));
@@ -8106,7 +8587,7 @@ void CTvMenu::RenderPanel()
                         }
                     }
                 }
-                const int w = textW + (arrows ? 2 * (triW + triGap) : 0);
+                const int w = textW + (reserve ? 2 * (triW + triGap) : 0);
                 RECT rc = { x - w - chipPad * 2, r.top + rowH / 8, x, r.bottom - rowH / 8 };
                 if (picked) {
                     // 70 % see-through panel colour over the highlight, rounded (anti-aliased)
@@ -8118,21 +8599,23 @@ void CTvMenu::RenderPanel()
                                            rad, Mix(rowBg, kPanelColor, 0.3f));
                 }
                 const COLORREF c = fadeBack(picked ? kTextColor : focused ? kFocusDimTextColor : kDimTextColor, faded);
-                if (arrows) {
+                if (reserve) {
                     RECT rDown = { rc.left + chipPad, rc.top, rc.left + chipPad + triW, rc.bottom };
                     RECT rUp = { rc.right - chipPad - triW, rc.top, rc.right - chipPad, rc.bottom };
                     RECT rText = { rDown.right + triGap, rc.top, rUp.left - triGap, rc.bottom };
-                    DrawLine(hdc, fontHint, c, kTriDown, rDown, DT_CENTER);
                     DrawLine(hdc, f, c, s, rText, DT_CENTER);
-                    DrawLine(hdc, fontHint, c, kTriUp, rUp, DT_CENTER);
-                    // mouse: the triangles change the value (a bit wider than drawn), tested first
-                    m_hitMadVrParts.insert(m_hitMadVrParts.begin(),
-                                           { { RECT { panelX + rc.left, panelY + rc.top, panelX + rText.left, panelY + rc.bottom }, kHitTriDown },
-                                             { RECT { panelX + rText.right, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, kHitTriUp } });
+                    if (arrows) {
+                        DrawLine(hdc, fontHint, c, kTriLeft, rDown, DT_CENTER);
+                        DrawLine(hdc, fontHint, c, kTriRight, rUp, DT_CENTER);
+                        // mouse: the triangles change the value (a bit wider than drawn), tested first
+                        m_hitMadVrParts.insert(m_hitMadVrParts.begin(),
+                                               { { RECT { panelX + rc.left, panelY + rc.top, panelX + rText.left, panelY + rc.bottom }, kHitTriDown },
+                                                 { RECT { panelX + rText.right, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, kHitTriUp } });
+                    }
                 } else {
                     DrawLine(hdc, f, c, s, rc, DT_CENTER);
                 }
-                if (editing) {
+                if (editing && std::find(pickable.begin(), pickable.end(), part) != pickable.end()) {
                     m_hitMadVrParts.push_back({ RECT { panelX + rc.left, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, part });
                 }
                 x = rc.left - pad;
@@ -8160,6 +8643,17 @@ void CTvMenu::RenderPanel()
             const int iconW = unit * 9 / 10;
             RECT rIcon = { textLeft, r.top, textLeft + iconW, r.bottom };
             DrawLine(hdc, fontMdl, textColor, row.icon, rIcon, DT_LEFT);
+            if (row.kind == RowKind::OpenVideo) {
+                // the film frame with a small play arrow in its middle (as on the bar's Video button)
+                float ox = 0.0f, oy = 0.0f;
+                const RECT r0 = { 0, -rowH / 2, iconW, rowH - rowH / 2 };
+                CStringW key;
+                key.Format(L"filmrow|%d|%d", fontH, rowH);
+                if (InkCentre(fontMdl, row.icon, nullptr, r0, key, ox, oy, DT_LEFT)) {
+                    const float px = rIcon.left + ox, py = r.top + rowH / 2 + oy, s = fontH * 0.122f;
+                    canvas.FillRoundPolyAA({ { px - s * 0.577f, py - s }, { px + s * 1.155f, py }, { px - s * 0.577f, py + s } }, s * 0.12f, textColor);
+                }
+            }
             textLeft += iconW;
         }
         if (row.kind == RowKind::KeyRow && i == m_nKeyEditRow) {
@@ -8356,6 +8850,54 @@ void CTvMenu::RenderPanel()
         }
     }
 
+    // Mini view neighbours (see carousel above): label and value, smaller and dimmed, sliding out from
+    // behind the strip's row; clipped to the list area so they never cover the hint line
+    if (carE > 0.0f) {
+        const int saved = SaveDC(hdc);
+        IntersectClipRect(hdc, 0, listTop, panelW, listBottom);
+        {
+            // behind the strip's row (they slide out from under it)
+            const RECT rf = rowRect(m_nFocus);
+            if (!IsRectEmpty(&rf)) {
+                ExcludeClipRect(hdc, rf.left, rf.top, rf.right, rf.bottom);
+            }
+        }
+        const int y0 = listTop + carH; // the strip's row at rest
+        for (int k = -3; k <= 3; k++) {
+            const float f = k + carSlide;
+            if (k == 0 || std::abs(f) >= 3.0f) {
+                continue;
+            }
+            const int idx = CompactNeighbour(m_nFocus, k);
+            if (idx < 0) {
+                continue;
+            }
+            const float a = carAt(carAlpha, f) * carE;
+            // the size of the slot it's rolling to: fixed while it moves (only its place and
+            // brightness ease), so the text never steps through font sizes
+            const float h = carHt[k + 3];
+            if (a <= 0.01f) {
+                continue;
+            }
+            // at their full spacing: the growing strip uncovers them (clipped above), nothing squeezes
+            const int top = y0 + static_cast<int>(std::lround(carAt(carTop, f)));
+            // smaller further out ("further away"): text size and inset follow the height
+            HFONT fontCar = MakeFont(std::max(1, static_cast<int>(std::lround(fontH * 0.82f * h / carH1))), FW_NORMAL);
+            const Row& nr = m_rows[idx];
+            const bool paired = nr.data2 >= 0 && !nr.prefix.IsEmpty();
+            const CStringW v = paired ? (nr.prefix == L"On" ? nr.value : CStringW(L"Off")) : nr.toggle >= 0 ? nr.prefix : nr.value;
+            const int inset = pad + static_cast<int>(std::lround(pad * 2.0f * (1.0f - h / rowH)));
+            RECT rr = { inset, top, panelW - inset, top + static_cast<int>(std::lround(h)) };
+            const int valueW = TextWidth(hdc, fontCar, v);
+            RECT rv = { std::max<int>(rr.left, rr.right - valueW), rr.top, rr.right, rr.bottom };
+            RECT rl = { rr.left, rr.top, std::max<int>(rr.left, rv.left - pad), rr.bottom };
+            DrawLine(hdc, fontCar, Mix(kPanelColor, kTextColor, a), nr.text, rl, DT_LEFT);
+            DrawLine(hdc, fontCar, Mix(kPanelColor, kDimTextColor, std::min(1.0f, a * 1.3f)), v, rv, DT_RIGHT);
+            ReleaseFont(fontCar);
+        }
+        RestoreDC(hdc, saved);
+    }
+
     // Key hint, with a marker when rows are hidden below
     CStringW hint;
     const bool madVrRow = m_page == Page::MadVR && m_nFocus < count && m_rows[m_nFocus].kind == RowKind::MadVrSetting;
@@ -8364,21 +8906,20 @@ void CTvMenu::RenderPanel()
         hint = L"OK remove this mode   Back keep it";
     } else if (tagRow) {
         hint.Format(L"%s%s pick   %s move   OK remove...   Back return", kTriLeft, kTriRight, kArrowUpDown);
-    } else if (madVrRow && m_nMadVrPart == MvPartStep) {
-        hint.Format(L"%s step size   %s%s pick   Back done", kArrowUpDown, kTriLeft, kTriRight);
-    } else if (madVrRow && m_nMadVrPart == 2) {
-        hint.Format(L"%s mini view   %s full list   %s%s pick   %sBack done", kTriUp, kTriDown, kTriLeft, kTriRight,
-                    (m_rows[m_nFocus].data2 >= 0 && !m_rows[m_nFocus].prefix.IsEmpty()) ? L"OK on / off   " : L"");
+    } else if (madVrRow && MadVrAdjusting()) {
+        hint.Format(L"%s%s %s   OK done   %s next setting", kTriLeft, kTriRight,
+                    m_nMadVrPart == MvPartStep ? L"step size" : L"change", kArrowUpDown);
     } else if (madVrRow && m_nMadVrPart >= 0) {
-        hint.Format(L"%s change   %s%s pick   %sBack done", kArrowUpDown, kTriLeft, kTriRight,
-                    (m_rows[m_nFocus].data2 >= 0 && !m_rows[m_nFocus].prefix.IsEmpty()) ? L"OK on / off   " : L"");
+        hint.Format(L"OK %s   %s%s pick   %s next setting   Back done",
+                    m_nMadVrPart == MvPartToggle ? L"on / off" : m_nMadVrPart == MvPartMini ? (m_bMadVrCompact ? L"full list" : L"mini view") : L"change",
+                    kTriLeft, kTriRight, kArrowUpDown);
     } else if (compact) {
-        hint.Format(L"%s next setting   %sOK edit   Back full list", kArrowUpDown,
-                    m_bTwoColumns ? (CStringW(kTriLeft) + kTriRight + L" column   ").GetString() : L"");
+        hint.Format(L"%s next setting   OK %s   Back full list", kArrowUpDown,
+                    m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
     } else if (m_page == Page::MadVR && m_nFocus < count) {
         hint.Format(L"%s move   %sOK %s   Back return", kArrowUpDown,
                     m_bTwoColumns ? (CStringW(kTriLeft) + kTriRight + L" column   ").GetString() : L"",
-                    madVrRow ? (m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"edit") : L"select");
+                    madVrRow && m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
     } else if (m_page == Page::Main) {
         hint.Format(L"%s move   %s%s change   OK open   Back return", kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_nListenKey >= 0) {
@@ -8418,11 +8959,11 @@ void CTvMenu::RenderPanel()
             }
         }
         HFONT fontHelp = MakeFont(fontH * 72 / 100, FW_NORMAL);
-        RECT rHelp = { pad * 2, pad + titleH + visible * rowH, panelW - pad * 2, pad + titleH + visible * rowH + helpH };
+        RECT rHelp = { pad * 2, pad + titleH + listH, panelW - pad * 2, pad + titleH + listH + helpH };
         DrawLine(hdc, fontHelp, Mix(kTextColor, kPanelColor, 0.25f), help, rHelp, DT_LEFT);
         ReleaseFont(fontHelp);
     }
-    RECT rHint = { pad * 2, pad + titleH + visible * rowH + helpH, panelW - pad * 2, panelH - pad };
+    RECT rHint = { pad * 2, pad + titleH + listH + helpH, panelW - pad * 2, panelH - pad };
     if (showHints) {
         DrawLine(hdc, fontHint, kDimTextColor, hint, rHint, DT_LEFT);
         if (m_nScroll + visible < lineCount && !compact) {
@@ -8498,6 +9039,13 @@ void CTvMenu::RenderBar(bool preview)
     if (!canvas.IsValid()) {
         return;
     }
+    // focus circles / pills: see-through exactly by their mix with the panel (LinearArea)
+    auto& linear = g_linear[preview ? SlotPreview : SlotBar];
+    linear.clear();
+    auto markLinear = [&](float cx, float cy, float rx, float ry, COLORREF col) {
+        linear.push_back({ RECT { static_cast<LONG>(cx - rx) - 2, static_cast<LONG>(cy - ry) - 2, static_cast<LONG>(cx + rx) + 3,
+                                  static_cast<LONG>(cy + ry) + 3 }, col });
+    };
     HDC hdc = canvas.DC();
     SetBkMode(hdc, TRANSPARENT);
     RECT all = { 0, 0, outW, barH };
@@ -8695,6 +9243,14 @@ void CTvMenu::RenderBar(bool preview)
         const auto items = BarEditItems();
         editSelLi = (m_nBarEditSel >= 0 && m_nBarEditSel < static_cast<int>(items.size())) ? items[m_nBarEditSel] : -2;
     }
+    // The preview under the Buttons list: the focused row's button (or separator) marked the same way
+    // (lighter while it's picked up); a hidden button isn't on the bar, so nothing is marked
+    int listSelLi = -3;
+    if (preview && m_page == Page::OptionsSection && m_nFocus >= 0 && m_nFocus < static_cast<int>(m_rows.size()) &&
+        m_rows[m_nFocus].kind == RowKind::BarItemRow) {
+        listSelLi = m_rows[m_nFocus].data;
+    }
+    const COLORREF selColor = (editing ? m_bBarEditCarry : m_nMovingItem >= 0) ? Mix(kFocusColor, kTextColor, 0.35f) : kFocusColor;
     HFONT fontSkipNum = MakeFont(unit * 32 / 100, FW_SEMIBOLD);
     HFONT fontBadge = MakeFont(unit * 17 / 10 * 30 / 100, FW_NORMAL, L"Segoe MDL2 Assets");
 
@@ -8753,11 +9309,12 @@ void CTvMenu::RenderBar(bool preview)
     int editLabelX = -1; // editing: where the selected item is (for its line of key hints)
     for (const auto& sp : separators) {
         const int sx = sp.first;
-        if (editing && sp.second == editSelLi) {
+        if ((editing && sp.second == editSelLi) || sp.second == listSelLi) {
             // the selected separator: an accent pill around its line (lighter while picked up)
             const float hw = unit * 0.22f, hh = unit * 0.55f;
             canvas.FillRoundPolyAA({ { sx - hw, buttonCy - hh }, { sx + hw, buttonCy - hh }, { sx + hw, buttonCy + hh }, { sx - hw, buttonCy + hh } },
-                                   hw, m_bBarEditCarry ? Mix(kFocusColor, kTextColor, 0.35f) : kFocusColor);
+                                   hw, selColor);
+            markLinear(static_cast<float>(sx), static_cast<float>(buttonCy), hw, hh, selColor);
             editLabelX = sx;
         }
         const int lineW = std::max(1, unit / 20);
@@ -8773,13 +9330,22 @@ void CTvMenu::RenderBar(bool preview)
         m_buttonFade.valid = false; // coming from the seek row: the circle appears at once
         m_nLastBarRowDrawn = m_nBarRow;
     }
+    float btnFadeT = 1.0f; // focus circle crossfade: how far in, and the button fading out (-1 none)
+    int btnFadePrev = -1;
     if (editing) {
         // Editing in place: the selected button on the accent circle (lighter while picked up)
         for (const auto& p : placed) {
             if (p.first.li == editSelLi) {
-                canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f,
-                                    m_bBarEditCarry ? Mix(kFocusColor, kTextColor, 0.35f) : kFocusColor);
+                canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, selColor);
+                markLinear(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, cell * 0.45f, selColor);
                 editLabelX = p.second;
+            }
+        }
+    } else if (listSelLi != -3) {
+        for (const auto& p : placed) {
+            if (p.first.li == listSelLi) {
+                canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, selColor);
+                markLinear(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, cell * 0.45f, selColor);
             }
         }
     } else if (barRow == 1) {
@@ -8791,12 +9357,16 @@ void CTvMenu::RenderBar(bool preview)
         if (running) {
             m_bDirty = true;
         }
+        btnFadeT = t; // the name under the button crossfades with it
+        btnFadePrev = prev;
         for (const auto& p : placed) {
             const int id = static_cast<int>(p.first.id);
             const float amount = (id == static_cast<int>(focusedButton)) ? t : (id == prev ? 1.0f - t : 0.0f);
             if (amount > 0.0f) {
                 canvas.FillCircleAA(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f,
                                     Mix(kPanelColor, kFocusColor, amount));
+                // a faded circle is a mix of panel and accent: its opacity follows that mix
+                markLinear(static_cast<float>(p.second), static_cast<float>(buttonCy), cell * 0.45f, cell * 0.45f, kFocusColor);
             }
         }
     }
@@ -8811,7 +9381,7 @@ void CTvMenu::RenderBar(bool preview)
     const COLORREF fullTextColor = kTextColor;
     auto drawButton = [&](const Btn& b, int cx) {
         // everything below draws the icon in kTextColor: this local one is the icon colour for it
-        const bool selected = editing ? (b.li == editSelLi) : (barRow == 1 && b.id == focusedButton);
+        const bool selected = editing ? (b.li == editSelLi) : listSelLi != -3 ? (b.li == listSelLi) : (barRow == 1 && b.id == focusedButton);
         const COLORREF kTextColor = selected ? fullTextColor : iconColor;
         hitButtons.push_back({ b.id, { cx, barY + buttonCy } });
         RECT r = { cx - cell / 2, buttonCy - cell / 2, cx + cell / 2, buttonCy + cell / 2 };
@@ -8863,32 +9433,44 @@ void CTvMenu::RenderBar(bool preview)
             const std::vector<P> faces[3] = { { V[5], V[0], V[1], C }, { V[5], C, V[3], V[4] }, { C, V[1], V[2], V[3] } };
             const LPCWSTR letters[3] = { L"m", L"V", L"R" };
             HFONT fontFace = MakeFont(static_cast<int>(cell * 0.21f), FW_BOLD);
+            // drawn as outlines, like the other icons: each face as before (rounded, with the thin gaps),
+            // then the same face a stroke smaller in the colour behind it; the letters in the icon colour
+            const float stroke = cell * 0.04f, faceRad = cell * 0.035f, faceGap = cell * 0.012f;
             for (int f = 0; f < 3; f++) {
-                canvas.FillRoundPolyAA(faces[f], cell * 0.035f, kTextColor, cell * 0.012f);
+                canvas.FillRoundPolyAA(faces[f], faceRad, kTextColor, faceGap);
+                // (at least ~1 px of rounding: with none, the routine only half-covers the inside)
+                canvas.FillRoundPolyAA(faces[f], std::max(1.0f, faceRad - stroke), behind, faceGap + stroke);
             }
             // Each letter lies on its face's plane: slanted along the two sides; on the top it stays
             // upright and is only flattened (seen from above at an angle), so it still reads as "m"
             // (x axis, then the letter's "down" axis, as GDI world transforms).
             const float axes[3][4] = { { 1.1f, 0.0f, 0.0f, 0.62f }, { 0.866f, 0.5f, 0.0f, 1.0f }, { 0.866f, -0.5f, 0.0f, 1.0f } };
-            const int oldMode = SetGraphicsMode(hdc, GM_ADVANCED);
             for (int f = 0; f < 3; f++) {
                 float mx = 0.0f, my = 0.0f;
                 for (const auto& q : faces[f]) {
                     mx += q.first / 4.0f;
                     my += q.second / 4.0f;
                 }
-                if (f == 0) {
-                    my -= cell * 0.022f; // "m" has no ascender: it sits a little low in its line
-                }
-                const XFORM xf = { axes[f][0], axes[f][1], axes[f][2], axes[f][3], mx, my };
-                SetWorldTransform(hdc, &xf);
+                // what the letter actually draws (slanted / flattened as on screen) centred on its face to a
+                // quarter pixel: its character box isn't centred on it, and GDI only places whole pixels
                 const LONG half = static_cast<LONG>(cell / 4);
-                RECT rl = { -half, -half, half, half };
-                DrawLine(hdc, fontFace, behind, letters[f], rl, DT_CENTER);
-                ModifyWorldTransform(hdc, nullptr, MWT_IDENTITY);
+                const RECT rl = { -half, -half, half, half };
+                CStringW key;
+                key.Format(L"cube|%s|%d", letters[f], cell);
+                DrawTextCentredAA(canvas.Bits(), outW, barH, fontFace, letters[f], axes[f], rl, mx, my, kTextColor, key);
             }
-            SetGraphicsMode(hdc, oldMode);
             ReleaseFont(fontFace);
+        } else if (b.id == BarButton::Video) {
+            // The film frame with a small play arrow in its middle: the arrow's centre of mass on the
+            // centre of the frame as drawn (the glyph isn't centred in its character box)
+            DrawLine(hdc, fontIcon, kTextColor, b.icon, r, DT_CENTER);
+            float ox = 0.0f, oy = 0.0f;
+            const RECT r0 = { -cell / 2, -cell / 2, cell / 2, cell / 2 };
+            CStringW key;
+            key.Format(L"film|%d", cell);
+            InkCentre(fontIcon, b.icon, nullptr, r0, key, ox, oy);
+            const float px = cx + ox, py = buttonCy + oy, s = unit * 0.11f; // s: half the arrow's height
+            canvas.FillRoundPolyAA({ { px - s * 0.577f, py - s }, { px + s * 1.155f, py }, { px - s * 0.577f, py + s } }, s * 0.12f, kTextColor);
         } else if (b.id == BarButton::VideoInfo) {
             // The info glyph's drawing isn't centred in its character box: centre its ink instead
             RECT rc = r;
@@ -8939,6 +9521,21 @@ void CTvMenu::RenderBar(bool preview)
     if ((!preview || demoFocus) && labelRowH > 0) {
         CStringW label;
         int labelX = 0;
+        auto nameOf = [&](BarButton id) -> CStringW {
+            CStringW s;
+            switch (id) {
+                case BarButton::Back10: s.Format(L"Back %d s", skipBack); break;
+                case BarButton::Fwd30: s.Format(L"Forward %d s", skipFwd); break;
+                case BarButton::PlayPause: s = TvText(playing ? L"Pause" : L"Play"); break;
+                case BarButton::Volume: s = muted ? L"Volume (muted)" : L"Volume"; break;
+                case BarButton::Stats: s = L"madVR"; break;
+                case BarButton::Shaders: s = ShadersOn(pMF) ? L"Shaders: on" : L"Shaders: off"; break;
+                default: s = BarButtonName(id); break;
+            }
+            return s;
+        };
+        CStringW prevLabel; // the name fading out with the previous button's circle
+        int prevX = 0;
         if (editing) {
             // Editing in place: what's selected and what the keys do
             labelX = editLabelX;
@@ -8959,27 +9556,34 @@ void CTvMenu::RenderBar(bool preview)
             for (const auto& p : placed) {
                 if (p.first.id == focusedButton) {
                     labelX = p.second;
-                    switch (focusedButton) {
-                        case BarButton::Back10: label.Format(L"Back %d s", skipBack); break;
-                        case BarButton::Fwd30: label.Format(L"Forward %d s", skipFwd); break;
-                        case BarButton::PlayPause: label = TvText(playing ? L"Pause" : L"Play"); break;
-                        case BarButton::Volume: label = muted ? L"Volume (muted)" : L"Volume"; break;
-                        case BarButton::Stats: label = L"madVR"; break;
-                        case BarButton::Shaders: label = ShadersOn(pMF) ? L"Shaders: on" : L"Shaders: off"; break;
-                        default: label = BarButtonName(focusedButton); break;
-                    }
+                    label = nameOf(focusedButton);
+                } else if (btnFadeT < 1.0f && static_cast<int>(p.first.id) == btnFadePrev) {
+                    prevX = p.second;
+                    prevLabel = nameOf(p.first.id);
                 }
             }
         }
-        if (!label.IsEmpty()) {
-            // In the bar's bottom padding, right under the button
-            HFONT fontLabel = MakeFont(unit * 40 / 100, FW_NORMAL);
-            const int halfW = TextWidth(hdc, fontLabel, label) / 2 + unit / 4;
-            const int lx = std::clamp(labelX, margin / 2 + halfW, outW - margin / 2 - halfW);
+        // In the bar's bottom padding, right under the button. While the focus circle crossfades, the
+        // old name fades out and the new one in with it (same timing; Animations Off: at once). Drawn as
+        // a mix with the panel, marked so it stays see-through while faint (LinearArea).
+        HFONT fontLabel = MakeFont(unit * 40 / 100, FW_NORMAL);
+        auto drawLabel = [&](const CStringW& s, int x, float amount) {
+            if (s.IsEmpty() || amount <= 0.0f) {
+                return;
+            }
+            const int halfW = TextWidth(hdc, fontLabel, s) / 2 + unit / 4;
+            const int lx = std::clamp(x, margin / 2 + halfW, outW - margin / 2 - halfW);
             RECT rLabel = { lx - halfW, buttonCy + cell / 2 - unit / 10, lx + halfW, buttonCy + cell / 2 - unit / 10 + labelRowH };
-            DrawLine(hdc, fontLabel, kTextColor, label, rLabel, DT_CENTER);
-            ReleaseFont(fontLabel);
-        }
+            if (amount >= 1.0f) {
+                DrawLine(hdc, fontLabel, kTextColor, s, rLabel, DT_CENTER);
+                return;
+            }
+            DrawLine(hdc, fontLabel, Mix(kPanelColor, kTextColor, amount), s, rLabel, DT_CENTER);
+            linear.push_back({ rLabel, kTextColor });
+        };
+        drawLabel(prevLabel, prevX, 1.0f - btnFadeT);
+        drawLabel(label, labelX, editing ? 1.0f : btnFadeT);
+        ReleaseFont(fontLabel);
     }
     // Clock and "Ends at", each optional: "21:12  .  Ends at 23:15"
     {

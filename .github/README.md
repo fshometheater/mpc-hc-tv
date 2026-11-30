@@ -49,7 +49,9 @@ and web interface are unchanged.
   **Subtitles**, **Audio**, **Chapters**, **Video**, **Info**, **Settings**, **Fullscreen** and **Power**.
 - Show, hide and reorder buttons and add separators, in the button editor or **right on the bar** (Control bar > Buttons > Edit the bar in place: pick, move, remove, and a **+** to add).
 - **Smooth seeking**: a tap moves one step; holding glides the preview every frame and speeds up.
-  The jump happens after a short pause, right away, or after OK (Back cancels).
+  The jump happens after a short pause, right away, or after OK (Back cancels). Jumps that happen at once
+  (right away, the skip buttons) land on a nearby keyframe when MPC-HC's *Fast seek* is on (Options > Tweaks,
+  on by default), so the picture shows sooner; chapter starts stay exact.
 - Smooth playhead, chapter snapping, a chapter list, and a pause screen with the title and times.
 
 ### Audio and subtitles
@@ -78,9 +80,14 @@ and web interface are unchanged.
   display (calibration, display modes, frame rate matching) and tools, edited live with a mini view so
   the picture stays visible. **Every change applies instantly**: there's no Apply button like in madVR's own
   settings window, the picture updates while you change a value. On / off options are switches (OK or a
-  click flips them); options with an on / off and a value keep both on one row. While editing a number,
-  a **Step** chip picks how far each press moves it (auto, 1, 2, 5 ... 100; remembered per setting), and the
-  option *Faster when holding Up / Down* (Appearance, off by default) speeds up a held key.
+  click flips them); options with an on / off and a value keep both on one row (the value dimmed while off).
+  **Keys:** OK makes a setting active and Left / Right pick its part (mini-view icon, step size, value,
+  switch); OK on the value changes it with Left / Right, OK on the switch flips it, OK on the icon switches
+  the mini view. Up / Down always go on to the next setting. A number's **Step** chip (hold to run through the sizes) picks how far each
+  press moves it (auto, 1, 2, 5 ... 100; remembered per setting), and the option *Faster when holding
+  Left / Right* (Appearance, off by default) speeds up a held key. In the **mini view**, Up / Down run
+  through all settings as one list, and the two settings above and below show for a moment, rolling
+  along with each move.
 - **LAV pages**: bitstreaming, DRC, output formats, hardware decoding, RGB levels, deinterlacing.
 
 <p align="center">

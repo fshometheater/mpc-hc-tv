@@ -207,9 +207,21 @@ private:
     CStringW LavSummary(bool video);
     void LavWindow(bool video);
     bool m_bMadVrCompact = false; // live-adjust strip: only the focused madVR row, at the top
-    int m_nMadVrPart = -1;        // editing a madVR row: the picked part (MvPart), -1 = not editing
+    int m_nMadVrPart = -1;        // a madVR row is active: its picked part (MvPart), -1 = none
+    bool m_bMadVrAdjust = false;  // ... and that part (value or step size) is being changed with Left / Right
+    bool MadVrAdjusting() const { return m_bMadVrAdjust && m_nMadVrPart >= 0; }
+    // Mini view: Up / Down run through the settings as one list (left column, then the right one), and
+    // the settings above and below show for a moment (dimmed, smaller), then fold away
+    void MoveCompact(int dir);
+    int CompactNeighbour(int row, int dir) const;
+    ULONGLONG m_nCarouselShow = 0;   // last Up / Down in the mini view
+    ULONGLONG m_nCarouselStepAt = 0; // last animation step
+    float m_fCarousel = 0.0f;        // 0 = folded away, 1 = fully shown
+    float m_fCarouselSlide = 0.0f;   // the roll after a move: +1 = everything still one place lower, eases to 0
+    bool CarouselWanted(ULONGLONG now) const;
     std::vector<std::pair<RECT, int>> m_hitMadVrParts; // mouse: parts of the edited row
     std::vector<int> MadVrParts(int row) const;
+    static int DefaultMadVrPart(const std::vector<int>& parts);
     void StartMadVrEdit();
     void ToggleMadVrOnOff();   // the focused madVR on / off + value row: flips the on / off (OK, a click)
     void EndMadVrEdit();
@@ -219,7 +231,8 @@ private:
     static int MadVrStepFor(int index);
     static void SetMadVrStepFor(int index, int step);
     static CStringW MadVrStepText(int index, int step);
-    ULONGLONG m_nMadVrHoldStart = 0; // a held Up / Down on a madVR value: since when (hold speed-up)
+    ULONGLONG m_nMadVrHoldStart = 0; // a held Left / Right on a madVR value: since when (hold speed-up)
+    ULONGLONG m_nMadVrStepAt = 0;    // ... on the step size: when it last moved (held: one size every 200 ms)
     void MoveColumn(int dir);
     bool HandleMadVrKey(UINT vk, bool isRepeat);
     bool MadVrClick(int row, POINT pt);

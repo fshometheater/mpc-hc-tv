@@ -544,3 +544,32 @@ void CTvLaserGuard::Flush()
         g_flush = true;
     }
 }
+
+void CTvLaserGuard::Refresh(CMainFrame* pMainFrame)
+{
+    if (!pMainFrame) {
+        return;
+    }
+    // take back what was added to the sound, then apply the settings as on opening a file
+    if (g_audioApplied != 0) {
+        if (CComQIPtr<IAudioSwitcherFilter> pASF = FindFilter(__uuidof(CAudioSwitcherFilter), pMainFrame->m_pGB)) {
+            pASF->SetAudioTimeShift(pASF->GetAudioTimeShift() - g_audioApplied);
+        }
+        g_audioApplied = 0;
+    }
+    {
+        std::lock_guard<std::mutex> lock(g_lock);
+        g_s.ringTried = -1; // size the buffer again for the new look-ahead
+        g_s.ringInterval = 0.0;
+    }
+    if (!Enabled()) {
+        g_active = false;
+        std::lock_guard<std::mutex> lock(g_lock);
+        ResetState();
+        Log("turned off");
+        return;
+    }
+    if (pMainFrame->GetLoadState() == MLS::LOADED) {
+        OnMediaLoaded(pMainFrame);
+    }
+}

@@ -841,6 +841,8 @@ namespace
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
           false, false, L"\xE916", { { 0, L"Left / Right" }, { 6, L"Jump distances (keys)" } } },
         { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xEC42" }, // the bar's subtitle icon
+        // laser-dimming guard, test stage: measures the finished picture and holds it back (sound to match)
+        { L"Laser dimming (test)", { TvOpt::LaserGuard, TvOpt::LaserLookAhead }, false, false, L"\xE706" }, // brightness (sun)
         { L"Button / key mapping", {}, false, true, L"\xE765" },
     };
     // Pause screen delay in ms; 0 = off (switched off, or an earlier "Never")
@@ -870,6 +872,8 @@ namespace
             case TvOpt::HoldSpeedupValues: return L"Holding Left / Right on a madVR value changes it faster the longer it's held";
             case TvOpt::ClockFormat: return L"Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour";
             case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
+            case TvOpt::LaserGuard: return L"Test: measures the picture the projector gets and holds it back by the look-ahead; no correction yet";
+            case TvOpt::LaserLookAhead: return L"The picture and the sound come this much later (applied at once); 0 = measure only";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
             case TvOpt::OverlayMode: return L"Own window works with any renderer; inside madVR for HDR passthrough";
@@ -6566,6 +6570,9 @@ bool CTvMenu::AdjustRow(int dir)
         if (m_rows[m_nFocus].data == static_cast<int>(TvOpt::OverlayMode)) {
             SwitchOverlay(); // takes effect right away
         }
+        if (m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserGuard) || m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserLookAhead)) {
+            CTvLaserGuard::Refresh(m_pMainFrame); // the playing file too, sound included
+        }
         BuildRows();
         Render();
     } else if (kind == RowKind::OpenAudio || kind == RowKind::OpenSubtitles) {
@@ -6926,6 +6933,9 @@ void CTvMenu::Activate()
             if (row.data == static_cast<int>(TvOpt::OverlayMode)) {
                 SwitchOverlay();
             }
+            if (row.data == static_cast<int>(TvOpt::LaserGuard) || row.data == static_cast<int>(TvOpt::LaserLookAhead)) {
+                CTvLaserGuard::Refresh(m_pMainFrame); // the playing file too, sound included
+            }
             BuildRows();
             Render();
             break;
@@ -6938,6 +6948,7 @@ void CTvMenu::Activate()
                 m_bResetArmed = false;
                 if (row.kind == RowKind::ResetOptions) {
                     CTvMode::ResetOptions();
+                    CTvLaserGuard::Refresh(m_pMainFrame); // back to off: the sound's added delay goes too
                 } else {
                     CTvMode::ResetSubtitleStyle();
                 }

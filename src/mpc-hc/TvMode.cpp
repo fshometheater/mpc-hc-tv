@@ -500,6 +500,9 @@ namespace
             { _T("ClockFormat"), L"Clock", Fmt::Named, 0, { 0, 1, 2 } },
             // no key: MPC-HC's own logo setting (Options > Player > Logo), read and written live
             { nullptr, L"Logo", Fmt::Named, 1, { 0, 1, 2 } },
+            // laser-dimming guard, test stage (TvLaserGuard reads the same keys)
+            { _T("LaserGuard"), L"Laser-dimming guard", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("LaserLookAheadMs"), L"Look-ahead", Fmt::Ms, 100, { 0, 100, 150, 200, 300, 400 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

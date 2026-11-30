@@ -27,8 +27,8 @@ class CMainFrame;
 // D3D11 presentation or MPC Video Renderer), so it sees exactly what the projector receives.
 //   - measures every frame (average brightness and the brightest part, from a small scaled-down copy)
 //   - optionally holds the picture back by a fixed time (look-ahead), the audio delayed to match
-// No correction yet. Off unless TvMode "LaserGuard" = 1 (test setting, no menu yet); with it on, the
-// readings go to %TEMP%\mpc-hc-tv-laser.log. "LaserLookAheadMs" (0..400, default 100) sets the delay.
+// No correction yet. Off unless TV options > Laser dimming (test) is on (TvMode "LaserGuard" = 1); with it
+// on, the readings go to %TEMP%\mpc-hc-tv-laser.log. "LaserLookAheadMs" (0..400, default 100) sets the delay.
 class CTvLaserGuard
 {
 public:
@@ -36,4 +36,5 @@ public:
     static void OnMediaLoaded(CMainFrame* pMainFrame); // installs the hook (once) and delays the audio to match
     static void OnCloseMedia();                     // stops (the graph and its renderer go away)
     static void Flush();                            // after a seek: drop the held frames
+    static void Refresh(CMainFrame* pMainFrame);    // a setting changed (TV options > Laser dimming): apply it now
 };

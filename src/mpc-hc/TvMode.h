@@ -74,6 +74,8 @@ enum class TvOpt {
     HoldSpeedupValues, // a held Up / Down on a madVR number changes it faster (2x, 5x, 10x the step); default off
     ClockFormat,     // times on the bar / pause screen: 0 Windows' format, 1 24-hour, 2 12-hour
     LogoChoice,      // the empty player's logo: 0 MPC-HC's, 1 MPC-HC TV, 2 black (nothing)
+    LaserGuard,      // laser-dimming guard (test stage: measure + look-ahead delay, see TvLaserGuard)
+    LaserLookAhead,  // ... its look-ahead in ms: the picture and the sound come this much later; 0 = measure only
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

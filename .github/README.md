@@ -47,7 +47,7 @@ and web interface are unchanged.
   "Ends at".
 - Transport (previous, skip back, play / pause, skip forward, next), volume with a slider, then
   **Subtitles**, **Audio**, **Chapters**, **Video**, **Info**, **Settings**, **Fullscreen** and **Power**.
-- Show, hide and reorder buttons and add separators in the button editor.
+- Show, hide and reorder buttons and add separators, in the button editor or **right on the bar** (Control bar > Buttons > Edit the bar in place: pick, move, remove, and a **+** to add).
 - **Smooth seeking**: a tap moves one step; holding glides the preview every frame and speeds up.
   The jump happens after a short pause, right away, or after OK (Back cancels).
 - Smooth playhead, chapter snapping, a chapter list, and a pause screen with the title and times.

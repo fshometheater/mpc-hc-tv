@@ -25,7 +25,7 @@
 #include "../filters/switcher/AudioSwitcher/AudioSwitcher.h"
 #include <d3d11_1.h>
 #include <d3dcompiler.h>
-#include <dxgi1_2.h>
+#include <dxgi1_6.h>
 #include <algorithm>
 #include <atomic>
 #include <cmath>
@@ -46,6 +46,18 @@ namespace
     using Present1Fn = HRESULT(STDMETHODCALLTYPE*)(IDXGISwapChain1*, UINT, UINT, const DXGI_PRESENT_PARAMETERS*);
     PresentFn g_origPresent = nullptr;
     Present1Fn g_origPresent1 = nullptr;
+    // HDR output: the Titan model was measured with an SDR gamma signal, so with PQ (or scRGB) going out
+    // the guard stands aside, as ClipGuard does. Seen two ways: the renderer setting its swap chain's
+    // colour space (IDXGISwapChain3::SetColorSpace1, entry 38), and the display in Windows' HDR mode.
+    using SetColorSpace1Fn = HRESULT(STDMETHODCALLTYPE*)(IDXGISwapChain3*, DXGI_COLOR_SPACE_TYPE);
+    SetColorSpace1Fn g_origSetColorSpace1 = nullptr;
+    std::atomic<IDXGISwapChain*> g_csChain { nullptr }; // the last swap chain given a colour space ...
+    std::atomic<int> g_csSpace { DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P709 }; // ... and which one
+    bool IsHdrSpace(int cs)
+    {
+        return cs == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020 || cs == DXGI_COLOR_SPACE_RGB_STUDIO_G2084_NONE_P2020 ||
+               cs == DXGI_COLOR_SPACE_RGB_FULL_G10_NONE_P709;
+    }
     bool g_hooked = false;
     bool g_hookTried = false;
 
@@ -176,6 +188,7 @@ namespace
     struct Correction {
         bool on = false;
         float knee = 0.0f, peak = 1.0f, ceil = 1.0f;
+        float keep = 2.0f; // while the laser rises: pixels at the level DBLE goes by keep theirs (2 = none)
     };
     const int kReadings = 64;
 
@@ -189,7 +202,7 @@ namespace
     // Signal values (the power-law curve) are scaled by one gain, so the colour ratios stay in linear light too.
     const char kCorrectShader[] =
         "Texture2D<float4> src : register(t0);\n"
-        "cbuffer C : register(b0) { float knee; float peak; float ceil; float linearIn; float view; float halfW; float2 pad; };\n"
+        "cbuffer C : register(b0) { float knee; float peak; float ceil; float linearIn; float view; float halfW; float keep; float pad; };\n"
         "float4 vs(uint id : SV_VertexID) : SV_Position\n"
         "{\n"
         "    float2 uv = float2((id << 1) & 2, id & 2);\n"
@@ -209,6 +222,9 @@ namespace
         "        float t = (m - knee) / (peak - knee);\n"
         "        float r = (ceil - knee) / (peak - knee);\n"
         "        float m2 = knee + (peak - knee) * t / (1.0 + t * (1.0 / r - 1.0));\n"
+        "        // while the laser climbs, the pixels at the level DBLE goes by keep it (faded in over 0.03 below),\n"
+        "        // so the projector still sees what brings its laser up (ClipGuard's RampKeep)\n"
+        "        m2 = lerp(m2, m, smoothstep(keep - 0.06, keep - 0.03, m));\n"
         "        s *= m2 / m;\n"
         "        // the areas view: pixels lowered 3-10 % yellow, 10-25 % red, more blue (tinted, keeping the detail)\n"
         "        float ratio = m2 / m;\n"
@@ -268,8 +284,11 @@ namespace
         CComPtr<ID3D11VertexShader> vs;
         CComPtr<ID3D11PixelShader> ps;
         CComPtr<ID3D11Buffer> drawCb;
-        int corrected = 0;
+        int corrected = 0, kept = 0; // kept: of those, with the keep band (laser rising)
         double minCorrCeil = 1.0;
+        // HDR output (see IsHdrSpace): the display's colour space, checked once a second
+        ULONGLONG outputCheckAt = 0;
+        bool outputHdr = false, hdr = false;
         // present timing
         LARGE_INTEGER last {};
         double intervalMs = 0.0;
@@ -757,6 +776,7 @@ namespace
                 corr.ceil = static_cast<float>(ceil);
                 corr.knee = static_cast<float>(kKneeOfCeiling * ceil);
                 corr.peak = 1.0f;
+                corr.keep = g_s.sim[i].rising ? static_cast<float>(g_s.sim[i].ps) : 2.0f;
             }
         }
         return corr;
@@ -816,7 +836,7 @@ namespace
         D3D11_MAPPED_SUBRESOURCE m;
         if (SUCCEEDED(ctx->Map(g_s.drawCb, 0, D3D11_MAP_WRITE_DISCARD, 0, &m))) {
             const float v[8] = { c.knee, c.peak, c.ceil, g_s.fmt == DXGI_FORMAT_R16G16B16A16_FLOAT ? 1.0f : 0.0f,
-                                 static_cast<float>(g_view.load()), g_s.w * 0.5f, 0, 0 };
+                                 static_cast<float>(g_view.load()), g_s.w * 0.5f, c.keep, 0 };
             memcpy(m.pData, v, sizeof(v));
             ctx->Unmap(g_s.drawCb, 0);
             D3D11_VIEWPORT vp = { 0.0f, 0.0f, static_cast<float>(g_s.w), static_cast<float>(g_s.h), 0.0f, 1.0f };
@@ -837,6 +857,9 @@ namespace
         }
         ctx1->SwapDeviceContextState(prev, nullptr);
         g_s.corrected++;
+        if (c.keep < 1.5f) {
+            g_s.kept++;
+        }
         g_s.minCorrCeil = std::min(g_s.minCorrCeil, static_cast<double>(c.ceil));
     }
 
@@ -990,11 +1013,38 @@ namespace
                 shown = (od.BindFlags & D3D11_BIND_SHADER_RESOURCE) ? old : nullptr;
             }
         }
-        const int mode = g_mode;
-        const Correction corr = Simulate(g_s.presents - ago, g_s.intervalMs > 0.0 ? g_s.intervalMs / 1000.0 : 1.0 / 60.0, mode);
-        if ((corr.on || (g_view == 2 && mode >= 0)) && shown) { // split screen: the line stays when nothing is corrected
-            Correct(dev, ctx, back, shown, corr);
+        // HDR going out (the swap chain's colour space, or the display in Windows' HDR mode, checked once a
+        // second): the model doesn't apply; the laser counts as full and nothing is corrected
+        const ULONGLONG nowTick = GetTickCount64();
+        if (nowTick - g_s.outputCheckAt >= 1000) {
+            g_s.outputCheckAt = nowTick;
+            g_s.outputHdr = false;
+            CComPtr<IDXGIOutput> out;
+            if (SUCCEEDED(sc->GetContainingOutput(&out))) {
+                DXGI_OUTPUT_DESC1 od1;
+                if (CComQIPtr<IDXGIOutput6> out6 = out; out6 && SUCCEEDED(out6->GetDesc1(&od1))) {
+                    g_s.outputHdr = IsHdrSpace(od1.ColorSpace);
+                }
+            }
         }
+        const bool hdr = g_s.outputHdr || (g_csChain == sc && IsHdrSpace(g_csSpace));
+        if (hdr != g_s.hdr) {
+            g_s.hdr = hdr;
+            Log(hdr ? "HDR output (%s): guard stands aside (the model is for an SDR signal)" : "SDR output again (%s): guard back on",
+                g_s.outputHdr ? "display in HDR mode" : "swap chain colour space");
+        }
+        if (hdr) {
+            for (auto& s : g_s.sim) {
+                s = LaserSim();
+            }
+        } else {
+            const int mode = g_mode;
+            const Correction corr = Simulate(g_s.presents - ago, g_s.intervalMs > 0.0 ? g_s.intervalMs / 1000.0 : 1.0 / 60.0, mode);
+            if ((corr.on || (g_view == 2 && mode >= 0)) && shown) { // split screen: the line stays when nothing is corrected
+                Correct(dev, ctx, back, shown, corr);
+            }
+        }
+        const int mode = g_mode;
 
         // about once a second: what was measured
         g_s.logFrames++;
@@ -1024,9 +1074,10 @@ namespace
                     Log("  scene cuts %d, shown frames without their own reading %d", g_s.cuts, g_s.unknownShown);
                 }
                 if (g_s.corrected) {
-                    Log("  corrected %d frames for DBLE %s (lowest ceiling %.1f%%)", g_s.corrected, kDble[std::max(0, mode)].name, 100.0 * g_s.minCorrCeil);
+                    Log("  corrected %d frames for DBLE %s (lowest ceiling %.1f%%), %d with the keep band (laser rising)", g_s.corrected,
+                        kDble[std::max(0, mode)].name, 100.0 * g_s.minCorrCeil, g_s.kept);
                 }
-                g_s.cuts = g_s.unknownShown = g_s.corrected = 0;
+                g_s.cuts = g_s.unknownShown = g_s.corrected = g_s.kept = 0;
                 g_s.minCorrCeil = 1.0;
             }
             g_s.logAt = t;
@@ -1037,6 +1088,16 @@ namespace
     }
 
     thread_local int t_depth = 0; // Present1 may call Present inside: act once
+
+    HRESULT STDMETHODCALLTYPE HookSetColorSpace1(IDXGISwapChain3* sc, DXGI_COLOR_SPACE_TYPE cs)
+    {
+        const HRESULT hr = g_origSetColorSpace1(sc, cs);
+        if (SUCCEEDED(hr)) {
+            g_csChain = sc;
+            g_csSpace = static_cast<int>(cs);
+        }
+        return hr;
+    }
 
     HRESULT STDMETHODCALLTYPE HookPresent(IDXGISwapChain* sc, UINT sync, UINT flags)
     {
@@ -1119,6 +1180,10 @@ namespace
             void** table = *reinterpret_cast<void***>(sc.p);
             ok = PatchEntry(table, 8, reinterpret_cast<void*>(&HookPresent), reinterpret_cast<void**>(&g_origPresent)) &&
                  PatchEntry(table, 22, reinterpret_cast<void*>(&HookPresent1), reinterpret_cast<void**>(&g_origPresent1));
+            if (ok && CComQIPtr<IDXGISwapChain3>(sc)) {
+                // the colour space a renderer sets (HDR output); the table is long enough when it has IDXGISwapChain3
+                PatchEntry(table, 38, reinterpret_cast<void*>(&HookSetColorSpace1), reinterpret_cast<void**>(&g_origSetColorSpace1));
+            }
             Log("hook: %s (swap chain table %p)", ok ? "installed" : "can't patch", table);
         } else {
             Log("hook: can't create the probe swap chain (0x%08x)", hr);

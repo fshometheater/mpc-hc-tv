@@ -368,8 +368,8 @@ PC" > More info > Run anyway). Signing would need a certificate (for example Sig
 signing for open-source projects, or Azure Trusted Signing), and even then a new publisher builds trust
 over time.
 
-**Note for Emby / Jellyfin / Plex users:** "remember file position" makes MPC-HC resume files itself.
-If your media server handles resume (it passes the start position to the player), untick the box or
+**Note for media server users** (MPC-HC TV started by a media server app as its external player):
+"remember file position" makes MPC-HC resume files itself. If your media server handles resume (it passes the start position to the player), untick the box or
 turn Options > Player > History > "Remember File position" (or TV options > Player > Remember file position) off afterwards, or both will try to resume.
 
 ---

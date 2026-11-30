@@ -73,6 +73,52 @@ namespace
         fclose(fp);
     }
 
+    // The projector's dynamic laser dimming, as a model (log only for now). Values measured on a Titan Noir
+    // Max by the ClipGuard project (firmware 1.3.38), approximated: the laser heads for a level set by the
+    // brightest part of the picture (its brightest channel as a signal level p): target = p ^ gamma,
+    // never below the floor; it gets there at a limited speed (taken as linear: the whole range in
+    // riseSec up, fallSec down). The picture is driven harder to make up for a dimmed laser, so anything
+    // above ceiling = laser ^ (1 / gamma) clips until the laser has caught up.
+    struct DbleModel {
+        const char* name;
+        double floor, gamma, riseSec, fallSec;
+    };
+    const DbleModel kDble[2] = {
+        { "High", 0.23, 2.15, 1.3, 2.3 },
+        { "Low", 0.235, 1.08, 2.6, 2.3 },
+    };
+    const double kGuardOvershoot = 0.02; // the guard lets 2 % above the ceiling through, so the laser keeps rising
+    const double kCutRatio = 4.0;        // average level jumping 4 x (either way) = a scene cut
+
+    struct LaserSim {
+        double laser = 1.0;
+        void Step(const DbleModel& m, double p, double dt)
+        {
+            const double target = std::clamp(std::pow(std::max(0.0, p), m.gamma), m.floor, 1.0);
+            if (target > laser) {
+                laser = std::min(target, laser + (1.0 - m.floor) / m.riseSec * dt);
+            } else {
+                laser = std::max(target, laser - (1.0 - m.floor) / m.fallSec * dt);
+            }
+        }
+        double Ceiling(const DbleModel& m) const
+        {
+            return std::pow(laser, 1.0 / m.gamma);
+        }
+    };
+
+    struct Reading {
+        int seq = -1;
+        float mean = 0.0f, hi = 0.0f;
+    };
+    const int kReadings = 64;
+
+    // What the model gave over the last second, per mode
+    struct SimLog {
+        double minLaser = 1.0, minCeil = 1.0, maxOver = 0.0, maxOverGuarded = 0.0;
+        int clipped = 0, clippedGuarded = 0;
+    };
+
     // Everything kept per renderer device / picture size (only the player's own swap chain gets here)
     struct State {
         CComPtr<ID3D11Device> dev;
@@ -101,6 +147,14 @@ namespace
         CComPtr<ID3D11Buffer> histStaging[3];
         CComPtr<ID3D11SamplerState> smp;
         CComPtr<ID3D11ComputeShader> cs;
+        int stagingSeq[3] = { -1, -1, -1 }; // which present each read-back copy is of
+        // the readings of the last presents (by present number) and the model fed with the shown frames
+        Reading readings[kReadings];
+        Reading lastReading;
+        double lastMean = -1.0;
+        LaserSim sim[2], simGuarded[2];
+        SimLog simLog[2];
+        int cuts = 0, unknownShown = 0;
         // present timing
         LARGE_INTEGER last {};
         double intervalMs = 0.0;
@@ -451,6 +505,7 @@ namespace
 
         const int write = g_s.stage;
         ctx->CopyResource(g_s.histStaging[write], g_s.hist);
+        g_s.stagingSeq[write] = g_s.presents;
         g_s.stage = (write + 1) % 3;
         g_s.staged++;
         if (g_s.staged < 3) {
@@ -479,7 +534,59 @@ namespace
             }
         }
         ctx->Unmap(g_s.histStaging[g_s.stage], 0);
-        Accumulate(mean, std::max(0, topBin) / 1023.0, hiBin / 1023.0);
+        const double hi = hiBin / 1023.0;
+        Accumulate(mean, std::max(0, topBin) / 1023.0, hi);
+        const int seq = g_s.stagingSeq[g_s.stage];
+        if (seq >= 0) {
+            Reading& r = g_s.readings[seq % kReadings];
+            r.seq = seq;
+            r.mean = static_cast<float>(mean);
+            r.hi = static_cast<float>(hi);
+            g_s.lastReading = r;
+        }
+    }
+
+    // The model, one step per present, fed with the frame that goes to the projector in it (shownSeq).
+    // Its reading is there when the look-ahead is at least two presents (the read-back lag); otherwise
+    // the newest one stands in.
+    void Simulate(int shownSeq, double dt)
+    {
+        Reading r = g_s.readings[((shownSeq % kReadings) + kReadings) % kReadings];
+        if (r.seq != shownSeq) {
+            if (g_s.lastReading.seq < 0) {
+                return;
+            }
+            r = g_s.lastReading;
+            g_s.unknownShown++;
+        }
+        if (g_s.lastMean > 0.0 && (r.mean > g_s.lastMean * kCutRatio || r.mean * kCutRatio < g_s.lastMean)) {
+            g_s.cuts++;
+        }
+        g_s.lastMean = std::max(1e-4, static_cast<double>(r.mean));
+        for (int i = 0; i < 2; i++) {
+            const DbleModel& m = kDble[i];
+            SimLog& lg = g_s.simLog[i];
+            // as sent now: how far the brightest part goes over what the laser can show
+            const double ceil = g_s.sim[i].Ceiling(m);
+            const double over = r.hi - ceil;
+            if (over > 0.005) {
+                lg.clipped++;
+            }
+            lg.maxOver = std::max(lg.maxOver, over);
+            lg.minLaser = std::min(lg.minLaser, g_s.sim[i].laser);
+            lg.minCeil = std::min(lg.minCeil, ceil);
+            g_s.sim[i].Step(m, r.hi, dt);
+            // with a guard holding the brightest part at the ceiling (plus the overshoot that keeps the
+            // laser rising): what is left over, and how the laser then moves
+            const double gceil = g_s.simGuarded[i].Ceiling(m);
+            const double sent = std::min(static_cast<double>(r.hi), gceil * (1.0 + kGuardOvershoot));
+            const double gover = sent - gceil;
+            if (gover > 0.005) {
+                lg.clippedGuarded++;
+            }
+            lg.maxOverGuarded = std::max(lg.maxOverGuarded, gover);
+            g_s.simGuarded[i].Step(m, sent, dt);
+        }
     }
 
     void Measure(ID3D11DeviceContext* ctx, ID3D11Texture2D* back)
@@ -616,16 +723,18 @@ namespace
 
         // look-ahead: keep this frame, show the one from delayFrames presents ago (right after a flush,
         // the oldest one kept, so the first new frame holds until the buffer has filled)
+        int ago = 0;
         if (g_s.delayFrames > 0 && !g_s.ring.empty()) {
             const int n = static_cast<int>(g_s.ring.size());
             g_s.head = (g_s.head + 1) % n;
             ctx->CopyResource(g_s.ring[g_s.head], back);
             g_s.filled = std::min(g_s.filled + 1, n);
-            const int ago = std::min(g_s.delayFrames, g_s.filled - 1);
+            ago = std::min(g_s.delayFrames, g_s.filled - 1);
             if (ago > 0) {
                 ctx->CopyResource(back, g_s.ring[(g_s.head - ago + n) % n]);
             }
         }
+        Simulate(g_s.presents - ago, g_s.intervalMs > 0.0 ? g_s.intervalMs / 1000.0 : 1.0 / 60.0);
 
         // about once a second: what was measured
         g_s.logFrames++;
@@ -642,6 +751,19 @@ namespace
                     100.0 * g_s.sumMean / g_s.logMeasured, 100.0 * g_s.minMean, 100.0 * g_s.maxMean, 100.0 * g_s.maxPeak);
             } else {
                 Log("frames=%d measured=0 interval=%.2fms delay=%d", g_s.logFrames, g_s.intervalMs, g_s.delayFrames);
+            }
+            if (g_s.lastReading.seq >= 0) {
+                for (int i = 0; i < 2; i++) {
+                    SimLog& lg = g_s.simLog[i];
+                    Log("  DBLE %s: laser %.0f%% (min %.0f%%) ceiling min %.1f%% clipped %d frames (max %.1f%% over) | guarded: laser %.0f%% clipped %d (max %.1f%% over)",
+                        kDble[i].name, 100.0 * g_s.sim[i].laser, 100.0 * lg.minLaser, 100.0 * lg.minCeil, lg.clipped, 100.0 * std::max(0.0, lg.maxOver),
+                        100.0 * g_s.simGuarded[i].laser, lg.clippedGuarded, 100.0 * std::max(0.0, lg.maxOverGuarded));
+                    lg = SimLog();
+                }
+                if (g_s.cuts || g_s.unknownShown) {
+                    Log("  scene cuts %d, shown frames without their own reading %d", g_s.cuts, g_s.unknownShown);
+                }
+                g_s.cuts = g_s.unknownShown = 0;
             }
             g_s.logAt = t;
             g_s.logFrames = g_s.logMeasured = 0;

@@ -8957,7 +8957,9 @@ void CTvMenu::RenderPanel()
             const Row& nr = m_rows[idx];
             const bool paired = nr.data2 >= 0 && !nr.prefix.IsEmpty();
             const CStringW v = paired ? (nr.prefix == L"On" ? nr.value : CStringW(L"Off")) : nr.toggle >= 0 ? nr.prefix : nr.value;
-            const int inset = pad + static_cast<int>(std::lround(pad * 2.0f * (1.0f - h / rowH)));
+            // lined up with the strip's row: label where its label starts, value ending where its parts end
+            // (the row sits pad in from the panel, its text another pad), whatever the neighbour's size
+            const int inset = pad * 2;
             RECT rr = { inset, top, panelW - inset, top + static_cast<int>(std::lround(h)) };
             const int valueW = TextWidth(hdc, fontCar, v);
             RECT rv = { std::max<int>(rr.left, rr.right - valueW), rr.top, rr.right, rr.bottom };

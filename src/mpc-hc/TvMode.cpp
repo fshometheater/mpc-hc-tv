@@ -507,6 +507,7 @@ namespace
             { _T("LaserGuard"), L"Laser-dimming guard", Fmt::OnOff, 0, { 0, 1 } },
             { _T("LaserLookAheadMs"), L"Look-ahead", Fmt::Ms, 100, { 0, 100, 150, 200, 300, 400 } },
             { _T("LaserMode"), L"Projector dimming mode", Fmt::Named, 1, { 1, 2, 0 } },
+            { _T("LaserView"), L"Show corrected areas", Fmt::OnOff, 0, { 0, 1 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

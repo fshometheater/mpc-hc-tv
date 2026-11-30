@@ -843,7 +843,7 @@ namespace
         { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xEC42" }, // the bar's subtitle icon
         // laser-dimming guard, test stage: measures the finished picture, holds it back (sound to match) and
         // rolls off the highlights a dimmed laser can't show yet
-        { L"Laser dimming (test)", { TvOpt::LaserGuard, TvOpt::LaserMode, TvOpt::LaserLookAhead }, false, false, L"\xE706" }, // brightness (sun)
+        { L"Laser dimming (test)", { TvOpt::LaserGuard, TvOpt::LaserMode, TvOpt::LaserView, TvOpt::LaserLookAhead }, false, false, L"\xE706" }, // brightness (sun)
         { L"Button / key mapping", {}, false, true, L"\xE765" },
     };
     // Pause screen delay in ms; 0 = off (switched off, or an earlier "Never")
@@ -875,6 +875,7 @@ namespace
             case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
             case TvOpt::LaserGuard: return L"Test: keeps highlights from clipping while a dimmed laser brightens; log in %TEMP%\\mpc-hc-tv-laser.log";
             case TvOpt::LaserMode: return L"The projector's dynamic laser mode it guards for; Measure only changes nothing (A/B)";
+            case TvOpt::LaserView: return L"Colours what the guard lowers: yellow 3-10 %, red 10-25 %, blue more (for checking, not watching)";
             case TvOpt::LaserLookAhead: return L"The picture and the sound come this much later (applied at once)";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
@@ -6573,7 +6574,7 @@ bool CTvMenu::AdjustRow(int dir)
             SwitchOverlay(); // takes effect right away
         }
         if (m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserGuard) || m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserLookAhead) ||
-                m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserMode)) {
+                m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserMode) || m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserView)) {
             CTvLaserGuard::Refresh(m_pMainFrame); // the playing file too, sound included
         }
         BuildRows();
@@ -6937,7 +6938,7 @@ void CTvMenu::Activate()
                 SwitchOverlay();
             }
             if (row.data == static_cast<int>(TvOpt::LaserGuard) || row.data == static_cast<int>(TvOpt::LaserLookAhead) ||
-                    row.data == static_cast<int>(TvOpt::LaserMode)) {
+                    row.data == static_cast<int>(TvOpt::LaserMode) || row.data == static_cast<int>(TvOpt::LaserView)) {
                 CTvLaserGuard::Refresh(m_pMainFrame); // the playing file too, sound included
             }
             BuildRows();

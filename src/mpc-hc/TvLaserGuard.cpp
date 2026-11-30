@@ -188,7 +188,7 @@ namespace
     // Signal values (the power-law curve) are scaled by one gain, so the colour ratios stay in linear light too.
     const char kCorrectShader[] =
         "Texture2D<float4> src : register(t0);\n"
-        "cbuffer C : register(b0) { float knee; float peak; float ceil; float linearIn; };\n"
+        "cbuffer C : register(b0) { float knee; float peak; float ceil; float linearIn; float view; float3 pad; };\n"
         "float4 vs(uint id : SV_VertexID) : SV_Position\n"
         "{\n"
         "    float2 uv = float2((id << 1) & 2, id & 2);\n"
@@ -204,6 +204,13 @@ namespace
         "        float r = (ceil - knee) / (peak - knee);\n"
         "        float m2 = knee + (peak - knee) * t / (1.0 + t * (1.0 / r - 1.0));\n"
         "        s *= m2 / m;\n"
+        "        // the areas view: pixels lowered 3-10 % yellow, 10-25 % red, more blue (tinted, keeping the detail)\n"
+        "        float ratio = m2 / m;\n"
+        "        if (view > 0.5 && ratio < 0.97) {\n"
+        "            float3 tint = ratio > 0.90 ? float3(1, 1, 0) : (ratio > 0.75 ? float3(1, 0, 0) : float3(0, 0.3, 1));\n"
+        "            float g = dot(s, float3(0.2126, 0.7152, 0.0722));\n"
+        "            s = lerp(s, tint * (0.35 + 0.65 * g), 0.8);\n"
+        "        }\n"
         "    }\n"
         "    c.rgb = linearIn > 0.5 ? pow(s, 2.2) : s;\n"
         "    return c;\n"
@@ -211,6 +218,7 @@ namespace
 
     // -1 = measure and log only, 0 = guard for DBLE High, 1 = for DBLE Low
     std::atomic<int> g_mode { 0 };
+    std::atomic<bool> g_view { false }; // show the corrected areas in colour (LaserView)
 
     // Everything kept per renderer device / picture size (only the player's own swap chain gets here)
     struct State {
@@ -725,7 +733,7 @@ namespace
         }
         const D3D_FEATURE_LEVEL fl = dev->GetFeatureLevel();
         D3D11_BUFFER_DESC cd = {};
-        cd.ByteWidth = 16;
+        cd.ByteWidth = 32;
         cd.Usage = D3D11_USAGE_DYNAMIC;
         cd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
         cd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
@@ -760,7 +768,7 @@ namespace
         ctx1->SwapDeviceContextState(g_s.drawState, &prev);
         D3D11_MAPPED_SUBRESOURCE m;
         if (SUCCEEDED(ctx->Map(g_s.drawCb, 0, D3D11_MAP_WRITE_DISCARD, 0, &m))) {
-            const float v[4] = { c.knee, c.peak, c.ceil, g_s.fmt == DXGI_FORMAT_R16G16B16A16_FLOAT ? 1.0f : 0.0f };
+            const float v[8] = { c.knee, c.peak, c.ceil, g_s.fmt == DXGI_FORMAT_R16G16B16A16_FLOAT ? 1.0f : 0.0f, g_view ? 1.0f : 0.0f, 0, 0, 0 };
             memcpy(m.pData, v, sizeof(v));
             ctx->Unmap(g_s.drawCb, 0);
             D3D11_VIEWPORT vp = { 0.0f, 0.0f, static_cast<float>(g_s.w), static_cast<float>(g_s.h), 0.0f, 1.0f };
@@ -1089,6 +1097,7 @@ void CTvLaserGuard::OnMediaLoaded(CMainFrame* pMainFrame)
     g_delayMs = delayMs;
     // LaserMode: 0 = measure only, 1 = guard for DBLE High, 2 = for DBLE Low
     g_mode = std::clamp(CTvMode::GetValue(_T("LaserMode"), 1), 0, 2) - 1;
+    g_view = CTvMode::GetValue(_T("LaserView"), 0) != 0;
     g_root = ::GetAncestor(pMainFrame->GetSafeHwnd(), GA_ROOT);
     if (!g_hookTried) {
         g_hookTried = true;

@@ -2485,6 +2485,7 @@ void CAppSettings::LoadSettings()
         }
     }
 
+    CTvMode::AskRecommendedOnFirstPortableStart(); // TV MODE: zip copy, first start (once)
     if (CTvMode::RecommendedPending()) { // TV MODE: the installer's TV box; before the theme is chosen
         CTvMode::ApplyRecommendedSettings(*this);
     }

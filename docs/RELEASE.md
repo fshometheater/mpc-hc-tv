@@ -224,6 +224,11 @@ display stays at a high refresh rate (e.g. 120 Hz) during playback.
   upgrades included: untick it when upgrading to keep your current settings (a silent install applies it).
 - **Windows SmartScreen** may warn on the first start (the files are unsigned, like MPC-HC's): More
   info > Run anyway. The release notes list each file's SHA-256 (`Get-FileHash <file>` to compare).
+- **Zip / portable, first start**: no installer's uninstaller (`unins000.exe`) next to the player = a zip copy. On its
+  first start it asks once (TvMode `PortableAsked`) whether to apply the recommended TV settings, warning that it
+  shares settings with an installed MPC-HC (the zip has no `mpc-hc64.ini`, so it uses the registry). Yes sets
+  `ApplyRecommended` and the settings apply on that same start, exactly as the installer's box.
+- **Installer**: "Use a 24-hour clock in TV Mode" (unticked by default) sets TvMode `ClockFormat` = 1.
 - **Zip / portable**: unpack, run `mpc-hc64.exe`. Turn TV mode on once with View > TV Mode or View >
   Presets > TV; it stays on. Nothing else is changed automatically.
 - **madVR is not included.** Install it separately and pick it in Options > Playback > Output (or add

@@ -53,6 +53,14 @@ namespace
         return name;
     }
 
+    // LAV Splitter adds "No subtitles" and "Forced Subtitles (auto)" to the file's subtitle tracks
+    bool IsVirtualSubtitle(const CStringW& raw)
+    {
+        CStringW name = CleanName(raw);
+        name.MakeLower();
+        return name == L"no subtitles" || name.Find(L"forced subtitles (auto)") == 0;
+    }
+
     void NameFlags(const CStringW& name, bool& isDefault, bool& isForced)
     {
         CStringW lower(name);
@@ -242,6 +250,7 @@ bool CTvTracks::GetSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& track
     auto withSource = [](TvTrack t, bool external) {
         const CStringW source = external ? L"External file" : L"Embedded";
         t.detail = t.detail.IsEmpty() ? source : source + L"  -  " + t.detail;
+        t.external = external;
         return t;
     };
 
@@ -265,6 +274,7 @@ bool CTvTracks::GetSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& track
                 if (dwGroup == 2) {
                     tracks.push_back(withSource(MakeTrack(idx, lcid, pName ? CStringW(pName) : CStringW(),
                                                           SubtitleFormatFromType(pmt), subtitlesOn && idx == current), false));
+                    tracks.back().isVirtual = IsVirtualSubtitle(pName ? CStringW(pName) : CStringW());
                     idx++;
                 }
                 if (pmt) {
@@ -371,4 +381,86 @@ CStringW CTvTracks::CurrentSubtitleSummary(CMainFrame* pMainFrame)
         }
     }
     return TvText(tracks.empty() ? L"None" : L"Off");
+}
+
+namespace
+{
+    // Launch switches: 0 = not given; subtitles: -1 = off
+    int g_launchAudio = 0;
+    int g_launchSubtitle = 0;
+
+    // A whole positive number, else 0
+    int PositiveNumber(const CString& value)
+    {
+        CString v(value);
+        v.Trim();
+        if (v.IsEmpty() || v.GetLength() > 4 || v.SpanIncluding(_T("0123456789")).GetLength() != v.GetLength()) {
+            return 0;
+        }
+        return _ttoi(v);
+    }
+}
+
+bool CTvTracks::ParseLaunchSwitch(const CString& name, const CString& value)
+{
+    if (name == _T("audiotrack")) {
+        g_launchAudio = PositiveNumber(value);
+        return true;
+    }
+    if (name == _T("subtitletrack")) {
+        CString v(value);
+        v.Trim();
+        g_launchSubtitle = v.CompareNoCase(_T("off")) == 0 ? -1 : PositiveNumber(v);
+        return true;
+    }
+    return false;
+}
+
+void CTvTracks::ClearLaunchSwitches()
+{
+    g_launchAudio = 0;
+    g_launchSubtitle = 0;
+}
+
+void CTvTracks::ApplyLaunchSwitches(CMainFrame* pMainFrame)
+{
+    // once, for the file the command line opened
+    const int audio = g_launchAudio, subtitle = g_launchSubtitle;
+    ClearLaunchSwitches();
+    if (!pMainFrame || pMainFrame->GetPlaybackMode() != PM_FILE) {
+        return;
+    }
+
+    if (audio > 0) {
+        std::vector<TvTrack> tracks;
+        if (GetAudio(pMainFrame, tracks) && audio <= static_cast<int>(tracks.size()) && !tracks[audio - 1].isCurrent) {
+            SelectAudio(pMainFrame, tracks[audio - 1].index);
+        }
+    }
+
+    if (subtitle != 0) {
+        std::vector<TvTrack> tracks;
+        bool on = false;
+        if (!GetSubtitles(pMainFrame, tracks, on)) {
+            return;
+        }
+        if (subtitle < 0) {
+            if (on) {
+                SelectSubtitle(pMainFrame, -1);
+            }
+            return;
+        }
+        int n = 0;
+        for (const TvTrack& t : tracks) {
+            if (t.external || t.isVirtual) {
+                continue;
+            }
+            if (++n == subtitle) {
+                if (!t.isCurrent) {
+                    SelectSubtitle(pMainFrame, t.index);
+                }
+                return;
+            }
+        }
+    }
 }

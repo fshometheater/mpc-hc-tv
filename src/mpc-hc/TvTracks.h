@@ -30,6 +30,8 @@ struct TvTrack {
     CStringW title;         // e.g. "Japanese - TrueHD 7.1 - Default"
     CStringW detail;        // raw stream name from the splitter/file, shown dimmed (may be empty)
     bool isCurrent = false;
+    bool external = false;  // subtitles: a separate subtitle file, not a track inside the media file
+    bool isVirtual = false; // subtitles: the splitter's "No subtitles" / "Forced Subtitles (auto)" entries
 };
 
 // Read-only view of the player's audio and subtitle tracks, built the same way as
@@ -60,4 +62,15 @@ public:
     // Short text for the main list, e.g. "Japanese - TrueHD 7.1" or "Off".
     static CStringW CurrentAudioSummary(CMainFrame* pMainFrame);
     static CStringW CurrentSubtitleSummary(CMainFrame* pMainFrame);
+
+    // Launch switches, so a media server can pass the tracks it chose:
+    //   /audiotrack <n>      the Nth audio track (1-based, audio tracks only)
+    //   /subtitletrack <n>   the Nth subtitle track inside the file (1-based, file order; subtitle
+    //                        files next to it and the splitter's virtual entries are not counted)
+    //   /subtitletrack off   subtitles off
+    // An out-of-range number or an unknown value is ignored. Applied once, after the file has opened,
+    // so they win over the automatic (preferred language) selection for that file only.
+    static bool ParseLaunchSwitch(const CString& name, const CString& value); // false: not one of these
+    static void ClearLaunchSwitches();
+    static void ApplyLaunchSwitches(CMainFrame* pMainFrame);
 };

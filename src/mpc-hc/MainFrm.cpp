@@ -26,6 +26,7 @@
 #include "version.h"
 #include "TvMenu.h" // TV MODE
 #include "TvMode.h" // TV MODE
+#include "TvTracks.h" // TV MODE
 
 #include "GraphThread.h"
 #include "FGFilterLAV.h"
@@ -4797,6 +4798,7 @@ LRESULT CMainFrame::OnFilePostOpenmedia(WPARAM wParam, LPARAM lParam)
         }
     }
 
+    CTvTracks::ApplyLaunchSwitches(this); // TV MODE: /audiotrack, /subtitletrack
     CTvMenu::Instance().OnMediaLoaded(this); // TV MODE: "show controls when playback starts"
 
     return 0;

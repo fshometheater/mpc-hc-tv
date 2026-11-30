@@ -1480,7 +1480,7 @@ namespace
     // Choice: text value; List: int value with names; Int: number; Bool: on/off; Heading: section title
     enum class MvKind { Choice, List, Int, Bool, Heading };
     // madVR submenus (MadVrSettingDef::sub)
-    enum MvSub { MvRoot = 0, MvHdr, MvCalibration, MvProperties, MvSmoothMotion, MvUpRefine, MvModes, MvTradeQuality, MvSubCount };
+    enum MvSub { MvRoot = 0, MvHdr, MvCalibration, MvProperties, MvSmoothMotion, MvUpRefine, MvModes, MvTradeQuality, MvEnhance, MvSubCount };
     struct MadVrSettingDef {
         MvKind kind = MvKind::Heading;
         int sub = MvRoot;
@@ -1841,6 +1841,35 @@ namespace
         add(MvBool(MvUpRefine, U(L"superResAR"), L"SuperRes anti-ringing", false).If(U(L"superRes"), L"true"));
         add(MvBool(MvUpRefine, U(L"refineOnce"), L"Refine only once after upscaling", false));
 
+        // --- Image enhancements (global, active profile): the same sharpeners as upscaling refinement,
+        // applied to the picture at its own size (before upscaling); madVR's names without "upRef"
+        const LPCWSTR en = L"processing\\enhancements\\";
+        auto E = [&](LPCWSTR leaf) {
+            static std::vector<CStringW> keep; // stable storage for the joined paths (never reallocates)
+            if (keep.capacity() < 32) {
+                keep.reserve(32);
+            }
+            keep.push_back(CStringW(en) + leaf);
+            return keep.back().GetString();
+        };
+        add(MvBool(MvEnhance, E(L"sharpenEdges"), L"Sharpen edges", false));
+        add(MvDec(MvEnhance, E(L"sharpenEdgesStrength"), L"Sharpen edges strength", 1, 40, 1, 10, 1, false).Paired());
+        add(MvBool(MvEnhance, E(L"crispenEdges"), L"Crispen edges", false));
+        add(MvDec(MvEnhance, E(L"crispenEdgesStrength"), L"Crispen edges strength", 1, 40, 1, 10, 1, false).Paired());
+        add(MvBool(MvEnhance, E(L"crispenEdgesLL"), L"Crispen edges in linear light", false).If(E(L"crispenEdges"), L"true"));
+        add(MvBool(MvEnhance, E(L"thinEdges"), L"Thin edges", false));
+        add(MvDec(MvEnhance, E(L"thinEdgesStrength"), L"Thin edges strength", 1, 80, 1, 10, 1, false).Paired());
+        add(MvBool(MvEnhance, E(L"enhanceDetail"), L"Enhance detail", false));
+        add(MvDec(MvEnhance, E(L"enhanceDetailStrength"), L"Enhance detail strength", 1, 40, 1, 10, 1, false).Paired());
+        add(MvBool(MvEnhance, E(L"lumaSharpen"), L"LumaSharpen", false));
+        add(MvDec(MvEnhance, E(L"lumaSharpenStrength"), L"LumaSharpen strength", 10, 1000, 5, 100, 2, false).Paired());
+        add(MvBool(MvEnhance, E(L"adaptiveSharpen"), L"AdaptiveSharpen", false));
+        add(MvDec(MvEnhance, E(L"adaptiveSharpenStrength"), L"AdaptiveSharpen strength", 1, 100, 1, 10, 1, false).Paired());
+        add(MvBool(MvEnhance, E(L"adaptiveSharpenLinear"), L"AdaptiveSharpen in linear light", false).If(E(L"adaptiveSharpen"), L"true"));
+        add(MvBool(MvEnhance, E(L"sharpenAB"), L"Anti-bloating filter", false));
+        add(MvInt(MvEnhance, E(L"sharpenABStrength"), L"Anti-bloating strength", 25, 150, 25, L" %", false).Paired());
+        add(MvBool(MvEnhance, E(L"sharpenAR"), L"Anti-ringing filter", false));
+
         // --- trade quality for performance (rendering\tradeQuality, global): madVR's own page and order;
         // its hidden copyback / 3dlut options are left out like on madVR's page
         const auto T = [](LPCWSTR id) { return CStringW(L"rendering\\tradeQuality\\") + id; };
@@ -1902,6 +1931,7 @@ namespace
             case MvProperties: return L"madVR  Properties";
             case MvSmoothMotion: return L"madVR  Smooth motion";
             case MvUpRefine: return L"madVR  Upscaling refinement";
+            case MvEnhance: return L"madVR  Image enhancements";
             case MvModes: return L"madVR  Display modes";
             case MvTradeQuality: return L"madVR  Trade quality for performance";
             default: return L"madVR settings";
@@ -6027,6 +6057,7 @@ void CTvMenu::BuildRowsContent()
                     addSub(MvHdr, L"HDR");
                     m_rows.back().value = MadVrHdrSummary();
                 }
+                addSub(MvEnhance, L"Image enhancements"); // madVR's order: on the picture's own size, then upscaling
                 addSub(MvUpRefine, L"Upscaling refinement");
                 addSettings(MvSmoothMotion); // one on / off + mode row: right here, no submenu
                 addSub(MvTradeQuality, L"Trade quality for performance");

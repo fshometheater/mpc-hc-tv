@@ -71,6 +71,13 @@ smoothMotionEnabled (bool), smoothMotionMode (avoidJudder | almostAlways | alway
 "only if there would be motion judder without it" / "... or if the display refresh rate is an exact
 multiple of the movie frame rate" / "always").
 
+## processing\enhancements  (image enhancements)
+The same sharpeners as upscaling refinement, on the picture at its own size (before upscaling), named
+without "upRef": sharpenEdges (+Strength 1..40, shown /10), crispenEdges (+Strength 1..40, +LL linear
+light), thinEdges (+Strength 1..80), enhanceDetail (+Strength 1..40), lumaSharpen (+Strength 10..1000,
+shown /100), adaptiveSharpen (+Strength 1..100 shown /10, +Linear), sharpenAB (+Strength 1..150 %),
+sharpenAR. No soften edges, grain, SuperRes or "refine once" here.
+
 ## scalingParent\upRefine  (upscaling refinement)
 refineOnce, upRefSharpenEdges (+Strength 1..40, shown /10), upRefCrispenEdges (+Strength 1..40, +LL
 linear light), upRefThinEdges (+Strength 1..80), upRefEnhanceDetail (+Strength 1..40),

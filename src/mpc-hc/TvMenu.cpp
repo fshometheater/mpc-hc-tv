@@ -202,6 +202,7 @@ namespace
 
     const int kHitTriDown = 10, kHitTriUp = 11; // madVR edit chip: mouse areas of its triangles
     const int kHitSwitchBase = 1000;            // madVR on / off + value row's switch: 1000 + row index
+    const int kHitValueBase = 2000;             // madVR row's value while the row isn't active: 2000 + row index
     const wchar_t kIconRemove[] = { 0x2715, 0 }; // multiplication x: remove this tag
     const wchar_t kIconMini[] = { 0xE73F, 0 };   // BackToWindow: shrink the list to the mini view
     const wchar_t kIconExpand[] = { 0xE740, 0 }; // FullScreen: back to the full list
@@ -1480,7 +1481,7 @@ namespace
     // Choice: text value; List: int value with names; Int: number; Bool: on/off; Heading: section title
     enum class MvKind { Choice, List, Int, Bool, Heading };
     // madVR submenus (MadVrSettingDef::sub)
-    enum MvSub { MvRoot = 0, MvHdr, MvCalibration, MvProperties, MvSmoothMotion, MvUpRefine, MvModes, MvTradeQuality, MvSubCount };
+    enum MvSub { MvRoot = 0, MvHdr, MvCalibration, MvProperties, MvSmoothMotion, MvUpRefine, MvModes, MvTradeQuality, MvEnhance, MvSubCount };
     struct MadVrSettingDef {
         MvKind kind = MvKind::Heading;
         int sub = MvRoot;
@@ -1841,6 +1842,35 @@ namespace
         add(MvBool(MvUpRefine, U(L"superResAR"), L"SuperRes anti-ringing", false).If(U(L"superRes"), L"true"));
         add(MvBool(MvUpRefine, U(L"refineOnce"), L"Refine only once after upscaling", false));
 
+        // --- Image enhancements (global, active profile): the same sharpeners as upscaling refinement,
+        // applied to the picture at its own size (before upscaling); madVR's names without "upRef"
+        const LPCWSTR en = L"processing\\enhancements\\";
+        auto E = [&](LPCWSTR leaf) {
+            static std::vector<CStringW> keep; // stable storage for the joined paths (never reallocates)
+            if (keep.capacity() < 32) {
+                keep.reserve(32);
+            }
+            keep.push_back(CStringW(en) + leaf);
+            return keep.back().GetString();
+        };
+        add(MvBool(MvEnhance, E(L"sharpenEdges"), L"Sharpen edges", false));
+        add(MvDec(MvEnhance, E(L"sharpenEdgesStrength"), L"Sharpen edges strength", 1, 40, 1, 10, 1, false).Paired());
+        add(MvBool(MvEnhance, E(L"crispenEdges"), L"Crispen edges", false));
+        add(MvDec(MvEnhance, E(L"crispenEdgesStrength"), L"Crispen edges strength", 1, 40, 1, 10, 1, false).Paired());
+        add(MvBool(MvEnhance, E(L"crispenEdgesLL"), L"Crispen edges in linear light", false).If(E(L"crispenEdges"), L"true"));
+        add(MvBool(MvEnhance, E(L"thinEdges"), L"Thin edges", false));
+        add(MvDec(MvEnhance, E(L"thinEdgesStrength"), L"Thin edges strength", 1, 80, 1, 10, 1, false).Paired());
+        add(MvBool(MvEnhance, E(L"enhanceDetail"), L"Enhance detail", false));
+        add(MvDec(MvEnhance, E(L"enhanceDetailStrength"), L"Enhance detail strength", 1, 40, 1, 10, 1, false).Paired());
+        add(MvBool(MvEnhance, E(L"lumaSharpen"), L"LumaSharpen", false));
+        add(MvDec(MvEnhance, E(L"lumaSharpenStrength"), L"LumaSharpen strength", 10, 1000, 5, 100, 2, false).Paired());
+        add(MvBool(MvEnhance, E(L"adaptiveSharpen"), L"AdaptiveSharpen", false));
+        add(MvDec(MvEnhance, E(L"adaptiveSharpenStrength"), L"AdaptiveSharpen strength", 1, 100, 1, 10, 1, false).Paired());
+        add(MvBool(MvEnhance, E(L"adaptiveSharpenLinear"), L"AdaptiveSharpen in linear light", false).If(E(L"adaptiveSharpen"), L"true"));
+        add(MvBool(MvEnhance, E(L"sharpenAB"), L"Anti-bloating filter", false));
+        add(MvInt(MvEnhance, E(L"sharpenABStrength"), L"Anti-bloating strength", 25, 150, 25, L" %", false).Paired());
+        add(MvBool(MvEnhance, E(L"sharpenAR"), L"Anti-ringing filter", false));
+
         // --- trade quality for performance (rendering\tradeQuality, global): madVR's own page and order;
         // its hidden copyback / 3dlut options are left out like on madVR's page
         const auto T = [](LPCWSTR id) { return CStringW(L"rendering\\tradeQuality\\") + id; };
@@ -1902,6 +1932,7 @@ namespace
             case MvProperties: return L"madVR  Properties";
             case MvSmoothMotion: return L"madVR  Smooth motion";
             case MvUpRefine: return L"madVR  Upscaling refinement";
+            case MvEnhance: return L"madVR  Image enhancements";
             case MvModes: return L"madVR  Display modes";
             case MvTradeQuality: return L"madVR  Trade quality for performance";
             default: return L"madVR settings";
@@ -3342,9 +3373,18 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
     }
     for (const auto& hp : m_hitMadVrParts) {
         // the switch of an on / off + value row: a click flips it (focused, editing or not)
-        if (hp.second >= kHitSwitchBase && PtInRect(&hp.first, pt)) {
+        if (hp.second >= kHitSwitchBase && hp.second < kHitValueBase && PtInRect(&hp.first, pt)) {
             m_nFocus = hp.second - kHitSwitchBase;
             ToggleMadVrOnOff();
+            return true;
+        }
+        // the value of a row that isn't active: make it active on the value and start changing it at once
+        if (hp.second >= kHitValueBase && PtInRect(&hp.first, pt)) {
+            m_nFocus = hp.second - kHitValueBase;
+            m_nMadVrPart = MvPartValue;
+            m_bMadVrAdjust = true;
+            m_rowFade.valid = false;
+            Render();
             return true;
         }
     }
@@ -3373,8 +3413,8 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
                 if (std::find(parts.begin(), parts.end(), hp.second) == parts.end()) {
                     return true; // faded (needs the on / off on): can't be picked
                 }
-                m_nMadVrPart = hp.second; // the value itself: just picks it
-                m_bMadVrAdjust = false;
+                m_nMadVrPart = hp.second; // the value or step size itself: picks it and starts changing it
+                m_bMadVrAdjust = (hp.second == MvPartValue || hp.second == MvPartStep);
                 Render();
             } else if (hp.second == MvPartValue || hp.second == MvPartStep) {
                 m_bMadVrAdjust = !m_bMadVrAdjust; // the picked value again: start / stop changing it
@@ -5355,7 +5395,34 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             }
             m_bSwallowRUp = true;
             return true;
-        case WM_MOUSEWHEEL:
+        case WM_MOUSEWHEEL: {
+            // One wheel notch reaches us up to three times: MPC-HC's wheel hook (CMouseWheelHook) walks it
+            // through PreTranslateMessage for the window under the cursor and for the main window, then the
+            // queued message itself arrives; the copies can carry a new message time. So a notch the menu
+            // acted on is swallowed when the same message (delta, keys, position) comes again within 30 ms.
+            // Notches the menu leaves alone (over the bar: volume) still go on to MPC-HC every time.
+            static ULONGLONG handledAt = 0;
+            static LPARAM handledPos = 0;
+            static WPARAM handledWParam = 0;
+            const ULONGLONG nowWheel = GetTickCount64();
+            if (pMsg->lParam == handledPos && pMsg->wParam == handledWParam && nowWheel - handledAt < 30) {
+                return true;
+            }
+            if (!(m_page != Page::Bar && m_page != Page::MiniSeek) && !(m_page == Page::MadVR && m_nMadVrPart >= 0)) {
+                return false; // over the bar the wheel keeps its MPC-HC meaning (volume)
+            }
+            handledAt = nowWheel;
+            handledPos = pMsg->lParam;
+            handledWParam = pMsg->wParam;
+        }
+            if (m_page == Page::MadVR && m_bMadVrCompact && !MadVrAdjusting()) {
+                // mini view: the wheel runs through the settings like Up / Down (an active row stops being
+                // active), also right after the mini view was opened from its icon
+                m_nMadVrPart = -1;
+                m_bMadVrAdjust = false;
+                MoveCompact(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? -1 : 1);
+                return true;
+            }
             if (m_page == Page::MadVR && m_nMadVrPart >= 0) {
                 MadVrEditStep(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? 1 : -1); // editing: the wheel changes the part
                 return true;
@@ -6027,6 +6094,7 @@ void CTvMenu::BuildRowsContent()
                     addSub(MvHdr, L"HDR");
                     m_rows.back().value = MadVrHdrSummary();
                 }
+                addSub(MvEnhance, L"Image enhancements"); // madVR's order: on the picture's own size, then upscaling
                 addSub(MvUpRefine, L"Upscaling refinement");
                 addSettings(MvSmoothMotion); // one on / off + mode row: right here, no submenu
                 addSub(MvTradeQuality, L"Trade quality for performance");
@@ -8617,6 +8685,9 @@ void CTvMenu::RenderPanel()
                 }
                 if (editing && std::find(pickable.begin(), pickable.end(), part) != pickable.end()) {
                     m_hitMadVrParts.push_back({ RECT { panelX + rc.left, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, part });
+                } else if (!editing && part == MvPartValue && std::find(pickable.begin(), pickable.end(), part) != pickable.end()) {
+                    // mouse: a click on the value of a row that isn't active goes straight to changing it
+                    m_hitMadVrParts.push_back({ RECT { panelX + rc.left, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, kHitValueBase + i });
                 }
                 x = rc.left - pad;
             }
@@ -8886,7 +8957,9 @@ void CTvMenu::RenderPanel()
             const Row& nr = m_rows[idx];
             const bool paired = nr.data2 >= 0 && !nr.prefix.IsEmpty();
             const CStringW v = paired ? (nr.prefix == L"On" ? nr.value : CStringW(L"Off")) : nr.toggle >= 0 ? nr.prefix : nr.value;
-            const int inset = pad + static_cast<int>(std::lround(pad * 2.0f * (1.0f - h / rowH)));
+            // lined up with the strip's row: label where its label starts, value ending where its parts end
+            // (the row sits pad in from the panel, its text another pad), whatever the neighbour's size
+            const int inset = pad * 2;
             RECT rr = { inset, top, panelW - inset, top + static_cast<int>(std::lround(h)) };
             const int valueW = TextWidth(hdc, fontCar, v);
             RECT rv = { std::max<int>(rr.left, rr.right - valueW), rr.top, rr.right, rr.bottom };

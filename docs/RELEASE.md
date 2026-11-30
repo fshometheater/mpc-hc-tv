@@ -40,7 +40,7 @@ What TV mode adds, in short:
 - **Holding Back** closes every menu at once, from any depth.
 - **madVR panel** (only when madVR is the renderer), in three groups: *Display* (properties,
   calibration, frame matching, display mode list: add 2160p / 1440p / 1080p / current modes, remove
-  modes as tags), *Picture* (HDR in two columns like madVR's own page, upscaling refinement, smooth
+  modes as tags), *Picture* (HDR in two columns like madVR's own page, image enhancements, upscaling refinement, smooth
   motion, trade quality for performance) and *Tools* (statistics Ctrl+J, madVR's own settings window).
   On / off options are switches; options with an on / off and a value show both on one row (OK flips,
   Up / Down change the value, Back is done).

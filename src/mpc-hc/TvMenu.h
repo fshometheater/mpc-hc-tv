@@ -139,6 +139,7 @@ private:
         ArrowRow,      // Button / key mapping: an arrow's tap / hold action during playback (data = slot 0-7)
         BarEditStart,  // Control bar > Buttons: edit the buttons on the bar itself
         BarAddItem,    // the bar's "+" list: add this button (data = BarButton) or a separator
+        OptionsMini,   // TV options > Laser dimming: the mini view (just the focused setting, at the top)
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {

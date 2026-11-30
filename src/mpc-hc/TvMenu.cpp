@@ -5395,7 +5395,34 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             }
             m_bSwallowRUp = true;
             return true;
-        case WM_MOUSEWHEEL:
+        case WM_MOUSEWHEEL: {
+            // One wheel notch reaches us up to three times: MPC-HC's wheel hook (CMouseWheelHook) walks it
+            // through PreTranslateMessage for the window under the cursor and for the main window, then the
+            // queued message itself arrives; the copies can carry a new message time. So a notch the menu
+            // acted on is swallowed when the same message (delta, keys, position) comes again within 30 ms.
+            // Notches the menu leaves alone (over the bar: volume) still go on to MPC-HC every time.
+            static ULONGLONG handledAt = 0;
+            static LPARAM handledPos = 0;
+            static WPARAM handledWParam = 0;
+            const ULONGLONG nowWheel = GetTickCount64();
+            if (pMsg->lParam == handledPos && pMsg->wParam == handledWParam && nowWheel - handledAt < 30) {
+                return true;
+            }
+            if (!(m_page != Page::Bar && m_page != Page::MiniSeek) && !(m_page == Page::MadVR && m_nMadVrPart >= 0)) {
+                return false; // over the bar the wheel keeps its MPC-HC meaning (volume)
+            }
+            handledAt = nowWheel;
+            handledPos = pMsg->lParam;
+            handledWParam = pMsg->wParam;
+        }
+            if (m_page == Page::MadVR && m_bMadVrCompact && !MadVrAdjusting()) {
+                // mini view: the wheel runs through the settings like Up / Down (an active row stops being
+                // active), also right after the mini view was opened from its icon
+                m_nMadVrPart = -1;
+                m_bMadVrAdjust = false;
+                MoveCompact(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? -1 : 1);
+                return true;
+            }
             if (m_page == Page::MadVR && m_nMadVrPart >= 0) {
                 MadVrEditStep(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? 1 : -1); // editing: the wheel changes the part
                 return true;

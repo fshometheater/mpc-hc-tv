@@ -477,6 +477,7 @@ namespace
             { _T("BackAction"), L"Back with nothing open", Fmt::Named, 0, Range(0, _countof(kBackActionNames) - 1, 1) },
             // off by default; the installer's recommended TV settings turn it on
             { _T("ResumeLast"), L"Resume the last file on start", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("HoldSpeedupValues"), L"Faster when holding Up / Down", Fmt::OnOff, 0, { 0, 1 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

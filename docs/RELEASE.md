@@ -136,6 +136,10 @@ display stays at a high refresh rate (e.g. 120 Hz) during playback.
   panel says why.
 - Changes are written to madVR's settings immediately, the same settings madVR's own window edits, and
   take effect on the playing picture instantly: there is no Apply step as in madVR's own window.
+- Editing a number: Left / Right also reach a **Step** chip (Up / Down: auto, 1, 2, 5, 10, 20, 25, 50, 100 in
+  madVR's units, shown in the setting's own units; auto = madVR's own steps). Remembered per setting (TvMode text
+  `MadVrSteps`). With TV option Appearance > *Faster when holding Up / Down* (off by default) a held Up / Down moves by
+  2x the step after 0.6 s, 5x after 1.5 s, 10x after 3 s.
   Don't edit the same setting in madVR's window at the same time.
 - **Display mode list** ("Display modes" submenu): madVR offers no API to write this value, so the
   player exports madVR's settings record, replaces only that value, imports it and compares a fresh

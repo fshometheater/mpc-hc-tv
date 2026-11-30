@@ -210,7 +210,13 @@ private:
     void StartMadVrEdit();
     void ToggleMadVrOnOff();   // the focused madVR on / off + value row: flips the on / off (OK, a click)
     void EndMadVrEdit();
-    void MadVrEditStep(int dir);
+    void MadVrEditStep(int dir, bool held = false);
+    // Step size picked for a madVR number while editing (the "Step" part): 0 = madVR's own steps.
+    // Remembered per setting (TvMode text "MadVrSteps").
+    static int MadVrStepFor(int index);
+    static void SetMadVrStepFor(int index, int step);
+    static CStringW MadVrStepText(int index, int step);
+    ULONGLONG m_nMadVrHoldStart = 0; // a held Up / Down on a madVR value: since when (hold speed-up)
     void MoveColumn(int dir);
     bool HandleMadVrKey(UINT vk, bool isRepeat);
     bool MadVrClick(int row, POINT pt);
@@ -241,7 +247,7 @@ private:
     static int MadVrSettingCount();
     static CStringW MadVrLabel(int index);
     CStringW MadVrValueText(int index);
-    void StepMadVrSetting(int index, int dir);
+    void StepMadVrSetting(int index, int dir, int multiplier = 1);
     void ToggleMadVrStats();
     static std::vector<BarButton> VisibleButtons(); // left to right
 

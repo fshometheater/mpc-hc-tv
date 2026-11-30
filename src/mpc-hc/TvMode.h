@@ -71,6 +71,7 @@ enum class TvOpt {
     BarIconOpacity,  // ... and opacity % (the selected button stays full)
     BackAction,      // Back / Esc with no menu open: 0 the power menu, 1 leave fullscreen (MPC-HC's), 2 exit
     ResumeLast,      // started without a file: reopen the last one if it was stopped part-way (has a saved position)
+    HoldSpeedupValues, // a held Up / Down on a madVR number changes it faster (2x, 5x, 10x the step); default off
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

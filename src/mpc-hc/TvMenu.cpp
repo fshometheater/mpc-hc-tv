@@ -210,7 +210,7 @@ namespace
     const wchar_t kIconPlay[] = { 0xE768, 0 };
     const wchar_t kIconPause[] = { 0xE769, 0 };
     const wchar_t kIconCC[] = { 0xEC42, 0 };     // speech bubble with lines (subtitles)
-    const wchar_t kIconAudio[] = { 0xE8D6, 0 };
+    const wchar_t kIconAudio[] = { 0xE7F5, 0 }; // "speakers": a tower speaker with a tweeter and a woofer
     const wchar_t kIconVideo[] = { 0xE8B2, 0 }; // "movies" (film frame): the Video options button
     const wchar_t kIconSettings[] = { 0xE713, 0 };
     const wchar_t kIconFullscreen[] = { 0xE740, 0 }; // "full screen" (four corners out)
@@ -838,7 +838,7 @@ namespace
                         TvOpt::ChapterSnap,
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
           false, false, L"\xE916", { { 0, L"Left / Right" }, { 6, L"Jump distances (keys)" } } },
-        { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xE7F0" },
+        { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xEC42" }, // the bar's subtitle icon
         { L"Button / key mapping", {}, false, true, L"\xE765" },
     };
     // Pause screen delay in ms; 0 = off (switched off, or an earlier "Never")
@@ -979,6 +979,189 @@ namespace
         SelectObject(hdc, font);
         SetTextColor(hdc, color);
         DrawTextW(hdc, text, -1, &r, align | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
+    }
+
+    // A short text under a 2x2 transform `m` (slanted / flattened letters), with the centre of its ink
+    // box at (cx, cy) to a quarter pixel: drawn at 4x into a small bitmap, averaged down, blended into
+    // `bits` (w x h, B G R A) in `color`. GDI alone can only place text on whole pixels, which shows on
+    // letters a few pixels tall. The coverage is kept per `key` + quarter-pixel position.
+    void DrawTextCentredAA(BYTE* bits, int w, int h, HFONT font, LPCWSTR text, const float m[4], const RECT& r, float cx, float cy,
+                           COLORREF color, const CStringW& key)
+    {
+        struct Mask {
+            int x0 = 0, y0 = 0, size = 0; // relative to floor(cx), floor(cy)
+            std::vector<BYTE> a;
+        };
+        static std::map<CStringW, Mask> cache;
+        if (cache.size() > 96) {
+            cache.clear();
+        }
+        const float fx = std::floor(cx), fy = std::floor(cy);
+        const int qx = static_cast<int>((cx - fx) * 4.0f + 0.5f), qy = static_cast<int>((cy - fy) * 4.0f + 0.5f);
+        CStringW k;
+        k.Format(L"%s|%d|%d", key.GetString(), qx, qy);
+        auto it = cache.find(k);
+        if (it == cache.end()) {
+            Mask mk;
+            const int D = 2 * std::max<int>(r.right - r.left, r.bottom - r.top) + 4; // device pixels around the letter
+            const int S = D * 4;
+            BITMAPINFO bi = {};
+            bi.bmiHeader = { sizeof(BITMAPINFOHEADER), S, -S, 1, 32, BI_RGB };
+            BYTE* src = nullptr;
+            HDC mdc = CreateCompatibleDC(nullptr);
+            HBITMAP hbm = mdc ? CreateDIBSection(mdc, &bi, DIB_RGB_COLORS, reinterpret_cast<void**>(&src), nullptr, 0) : nullptr;
+            if (hbm && src) {
+                HGDIOBJ oldBm = SelectObject(mdc, hbm);
+                SetBkMode(mdc, TRANSPARENT);
+                SetGraphicsMode(mdc, GM_ADVANCED);
+                // 1) the letter upright (4x): the centre of its ink box in its own coordinates. Centring that
+                // point, slanted with the letter, is centring it on the face's plane (a slanted letter's upright
+                // screen box is uneven for shapes like "V", so its middle isn't the letter's)
+                memset(src, 0, static_cast<size_t>(S) * S * 4);
+                const XFORM up = { 4.0f, 0.0f, 0.0f, 4.0f, S / 2.0f, S / 2.0f };
+                SetWorldTransform(mdc, &up);
+                DrawLine(mdc, font, RGB(255, 255, 255), text, r, DT_CENTER);
+                GdiFlush();
+                int x0 = S, x1 = -1, y0 = S, y1 = -1;
+                for (int y = 0; y < S; y++) {
+                    for (int x = 0; x < S; x++) {
+                        if (src[(static_cast<size_t>(y) * S + x) * 4 + 1] > 96) {
+                            x0 = std::min(x0, x);
+                            x1 = std::max(x1, x);
+                            y0 = std::min(y0, y);
+                            y1 = std::max(y1, y);
+                        }
+                    }
+                }
+                // 2) the letter as it shows (slanted / flattened, 4x), origin in the middle of the bitmap
+                memset(src, 0, static_cast<size_t>(S) * S * 4);
+                const XFORM t = { 4.0f * m[0], 4.0f * m[1], 4.0f * m[2], 4.0f * m[3], S / 2.0f, S / 2.0f };
+                SetWorldTransform(mdc, &t);
+                DrawLine(mdc, font, RGB(255, 255, 255), text, r, DT_CENTER);
+                GdiFlush();
+                if (x1 >= x0) {
+                    // where the letter's own centre lands (4x pixels), then the shift that puts it on (cx, cy):
+                    // the device area starts D/2 left / up of floor(c)
+                    const float lx = ((x0 + x1 + 1) / 2.0f - S / 2.0f) / 4.0f, ly = ((y0 + y1 + 1) / 2.0f - S / 2.0f) / 4.0f;
+                    const int ux = static_cast<int>(std::lround(S / 2.0f + 4.0f * (m[0] * lx + m[2] * ly)));
+                    const int uy = static_cast<int>(std::lround(S / 2.0f + 4.0f * (m[1] * lx + m[3] * ly)));
+                    const int sx = (D / 2) * 4 + qx - ux, sy = (D / 2) * 4 + qy - uy;
+                    mk.x0 = -D / 2;
+                    mk.y0 = -D / 2;
+                    mk.size = D;
+                    mk.a.assign(static_cast<size_t>(D) * D, 0);
+                    for (int y = 0; y < D; y++) {
+                        for (int x = 0; x < D; x++) {
+                            int sum = 0;
+                            for (int j = 0; j < 4; j++) {
+                                const int yy = y * 4 + j - sy;
+                                if (yy < 0 || yy >= S) {
+                                    continue;
+                                }
+                                for (int i = 0; i < 4; i++) {
+                                    const int xx = x * 4 + i - sx;
+                                    if (xx >= 0 && xx < S) {
+                                        sum += src[(static_cast<size_t>(yy) * S + xx) * 4 + 1];
+                                    }
+                                }
+                            }
+                            mk.a[static_cast<size_t>(y) * D + x] = static_cast<BYTE>(sum / 16);
+                        }
+                    }
+                }
+                SelectObject(mdc, oldBm);
+            }
+            if (hbm) {
+                DeleteObject(hbm);
+            }
+            if (mdc) {
+                DeleteDC(mdc);
+            }
+            it = cache.emplace(k, std::move(mk)).first;
+        }
+        const Mask& mk = it->second;
+        GdiFlush();
+        const int bx = static_cast<int>(fx) + mk.x0, by = static_cast<int>(fy) + mk.y0;
+        for (int y = 0; y < mk.size; y++) {
+            const int py = by + y;
+            if (py < 0 || py >= h) {
+                continue;
+            }
+            for (int x = 0; x < mk.size; x++) {
+                const int px = bx + x;
+                const int a = mk.a[static_cast<size_t>(y) * mk.size + x];
+                if (a == 0 || px < 0 || px >= w) {
+                    continue;
+                }
+                BYTE* p = bits + (static_cast<size_t>(py) * w + px) * 4;
+                p[0] = static_cast<BYTE>(p[0] + ((GetBValue(color) - p[0]) * a) / 255);
+                p[1] = static_cast<BYTE>(p[1] + ((GetGValue(color) - p[1]) * a) / 255);
+                p[2] = static_cast<BYTE>(p[2] + ((GetRValue(color) - p[2]) * a) / 255);
+            }
+        }
+    }
+
+    // Where DrawLine(font, text, r, DT_CENTER) under the world transform `xf` (or none) actually puts ink:
+    // the centre of its ink box, relative to the transform's origin (device pixels). Measured by drawing
+    // it once into a small offscreen bitmap (font metrics don't match what shows for slanted or scaled
+    // letters, or for icon glyphs that aren't centred in their box); kept per `key`.
+    bool InkCentre(HFONT font, LPCWSTR text, const XFORM* xf, const RECT& r, const CStringW& key, float& ox, float& oy, UINT align = DT_CENTER)
+    {
+        static std::map<CStringW, std::pair<float, float>> cache;
+        if (cache.size() > 64) {
+            cache.clear();
+        }
+        const auto it = cache.find(key);
+        if (it != cache.end()) {
+            ox = it->second.first;
+            oy = it->second.second;
+            return true;
+        }
+        const int S = std::max<int>(16, 3 * std::max<int>(r.right - r.left, r.bottom - r.top));
+        BITMAPINFO bi = {};
+        bi.bmiHeader = { sizeof(BITMAPINFOHEADER), S, -S, 1, 32, BI_RGB };
+        BYTE* bits = nullptr;
+        HDC mdc = CreateCompatibleDC(nullptr);
+        HBITMAP hbm = mdc ? CreateDIBSection(mdc, &bi, DIB_RGB_COLORS, reinterpret_cast<void**>(&bits), nullptr, 0) : nullptr;
+        bool ok = false;
+        if (hbm && bits) {
+            HGDIOBJ oldBm = SelectObject(mdc, hbm);
+            memset(bits, 0, static_cast<size_t>(S) * S * 4);
+            SetBkMode(mdc, TRANSPARENT);
+            SetGraphicsMode(mdc, GM_ADVANCED);
+            XFORM t = xf ? *xf : XFORM { 1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f };
+            t.eDx = S / 2.0f;
+            t.eDy = S / 2.0f;
+            SetWorldTransform(mdc, &t);
+            DrawLine(mdc, font, RGB(255, 255, 255), text, r, align);
+            GdiFlush();
+            int x0 = S, x1 = -1, y0 = S, y1 = -1;
+            for (int y = 0; y < S; y++) {
+                const BYTE* row = bits + static_cast<size_t>(y) * S * 4;
+                for (int x = 0; x < S; x++) {
+                    if (row[x * 4 + 1] > 96) { // green: the ink (anti-aliased edges count from about a third)
+                        x0 = std::min(x0, x);
+                        x1 = std::max(x1, x);
+                        y0 = std::min(y0, y);
+                        y1 = std::max(y1, y);
+                    }
+                }
+            }
+            if (x1 >= x0) {
+                ox = (x0 + x1 + 1) / 2.0f - S / 2.0f;
+                oy = (y0 + y1 + 1) / 2.0f - S / 2.0f;
+                cache[key] = { ox, oy };
+                ok = true;
+            }
+            SelectObject(mdc, oldBm);
+        }
+        if (hbm) {
+            DeleteObject(hbm);
+        }
+        if (mdc) {
+            DeleteDC(mdc);
+        }
+        return ok;
     }
 
     // A font's full line height (ascent + descent), so nothing below the baseline is clipped
@@ -5509,7 +5692,7 @@ void CTvMenu::BuildRowsContent()
             Row video;
             video.kind = RowKind::OpenVideo; // renderer, madVR, LAV Video, shaders
             video.text = TvText(L"Video");
-            video.icon = L"\xE8B2"; // film frame, like the bar's Video button
+            video.icon = L"\xE8B2"; // film frame with a play arrow (RenderPanel), like the bar's Video button
             video.value = RendererName(AfxGetAppSettings().iDSVideoRendererType);
             m_rows.push_back(video);
 
@@ -5517,7 +5700,7 @@ void CTvMenu::BuildRowsContent()
             audio.kind = RowKind::OpenLav; // LAV Audio: bitstreaming, DRC, delay, output formats
             audio.data = 0;
             audio.text = TvText(L"Audio");
-            audio.icon = L"\xE767";
+            audio.icon = L"\xE7F5"; // tower speaker, like the bar's Audio button
             audio.value = LavSummary(false);
             m_rows.push_back(audio);
 
@@ -8460,6 +8643,17 @@ void CTvMenu::RenderPanel()
             const int iconW = unit * 9 / 10;
             RECT rIcon = { textLeft, r.top, textLeft + iconW, r.bottom };
             DrawLine(hdc, fontMdl, textColor, row.icon, rIcon, DT_LEFT);
+            if (row.kind == RowKind::OpenVideo) {
+                // the film frame with a small play arrow in its middle (as on the bar's Video button)
+                float ox = 0.0f, oy = 0.0f;
+                const RECT r0 = { 0, -rowH / 2, iconW, rowH - rowH / 2 };
+                CStringW key;
+                key.Format(L"filmrow|%d|%d", fontH, rowH);
+                if (InkCentre(fontMdl, row.icon, nullptr, r0, key, ox, oy, DT_LEFT)) {
+                    const float px = rIcon.left + ox, py = r.top + rowH / 2 + oy, s = fontH * 0.122f;
+                    canvas.FillRoundPolyAA({ { px - s * 0.577f, py - s }, { px + s * 1.155f, py }, { px - s * 0.577f, py + s } }, s * 0.12f, textColor);
+                }
+            }
             textLeft += iconW;
         }
         if (row.kind == RowKind::KeyRow && i == m_nKeyEditRow) {
@@ -9239,32 +9433,44 @@ void CTvMenu::RenderBar(bool preview)
             const std::vector<P> faces[3] = { { V[5], V[0], V[1], C }, { V[5], C, V[3], V[4] }, { C, V[1], V[2], V[3] } };
             const LPCWSTR letters[3] = { L"m", L"V", L"R" };
             HFONT fontFace = MakeFont(static_cast<int>(cell * 0.21f), FW_BOLD);
+            // drawn as outlines, like the other icons: each face as before (rounded, with the thin gaps),
+            // then the same face a stroke smaller in the colour behind it; the letters in the icon colour
+            const float stroke = cell * 0.04f, faceRad = cell * 0.035f, faceGap = cell * 0.012f;
             for (int f = 0; f < 3; f++) {
-                canvas.FillRoundPolyAA(faces[f], cell * 0.035f, kTextColor, cell * 0.012f);
+                canvas.FillRoundPolyAA(faces[f], faceRad, kTextColor, faceGap);
+                // (at least ~1 px of rounding: with none, the routine only half-covers the inside)
+                canvas.FillRoundPolyAA(faces[f], std::max(1.0f, faceRad - stroke), behind, faceGap + stroke);
             }
             // Each letter lies on its face's plane: slanted along the two sides; on the top it stays
             // upright and is only flattened (seen from above at an angle), so it still reads as "m"
             // (x axis, then the letter's "down" axis, as GDI world transforms).
             const float axes[3][4] = { { 1.1f, 0.0f, 0.0f, 0.62f }, { 0.866f, 0.5f, 0.0f, 1.0f }, { 0.866f, -0.5f, 0.0f, 1.0f } };
-            const int oldMode = SetGraphicsMode(hdc, GM_ADVANCED);
             for (int f = 0; f < 3; f++) {
                 float mx = 0.0f, my = 0.0f;
                 for (const auto& q : faces[f]) {
                     mx += q.first / 4.0f;
                     my += q.second / 4.0f;
                 }
-                if (f == 0) {
-                    my -= cell * 0.022f; // "m" has no ascender: it sits a little low in its line
-                }
-                const XFORM xf = { axes[f][0], axes[f][1], axes[f][2], axes[f][3], mx, my };
-                SetWorldTransform(hdc, &xf);
+                // what the letter actually draws (slanted / flattened as on screen) centred on its face to a
+                // quarter pixel: its character box isn't centred on it, and GDI only places whole pixels
                 const LONG half = static_cast<LONG>(cell / 4);
-                RECT rl = { -half, -half, half, half };
-                DrawLine(hdc, fontFace, behind, letters[f], rl, DT_CENTER);
-                ModifyWorldTransform(hdc, nullptr, MWT_IDENTITY);
+                const RECT rl = { -half, -half, half, half };
+                CStringW key;
+                key.Format(L"cube|%s|%d", letters[f], cell);
+                DrawTextCentredAA(canvas.Bits(), outW, barH, fontFace, letters[f], axes[f], rl, mx, my, kTextColor, key);
             }
-            SetGraphicsMode(hdc, oldMode);
             ReleaseFont(fontFace);
+        } else if (b.id == BarButton::Video) {
+            // The film frame with a small play arrow in its middle: the arrow's centre of mass on the
+            // centre of the frame as drawn (the glyph isn't centred in its character box)
+            DrawLine(hdc, fontIcon, kTextColor, b.icon, r, DT_CENTER);
+            float ox = 0.0f, oy = 0.0f;
+            const RECT r0 = { -cell / 2, -cell / 2, cell / 2, cell / 2 };
+            CStringW key;
+            key.Format(L"film|%d", cell);
+            InkCentre(fontIcon, b.icon, nullptr, r0, key, ox, oy);
+            const float px = cx + ox, py = buttonCy + oy, s = unit * 0.11f; // s: half the arrow's height
+            canvas.FillRoundPolyAA({ { px - s * 0.577f, py - s }, { px + s * 1.155f, py }, { px - s * 0.577f, py + s } }, s * 0.12f, kTextColor);
         } else if (b.id == BarButton::VideoInfo) {
             // The info glyph's drawing isn't centred in its character box: centre its ink instead
             RECT rc = r;

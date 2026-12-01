@@ -104,6 +104,7 @@ private:
         int audioNth = 0, subtitleNth = 0; // the app's chosen tracks, counted as CTvTracks::SelectNth does
     } m_lookup;
     bool m_tracksDone = false;
+    ULONGLONG m_nLoadedAt = 0; // when the file opened (the app's tracks only apply in its first seconds)
     void ApplyTracks(const Lookup& lookup);
     struct Early {
         CStringW url;

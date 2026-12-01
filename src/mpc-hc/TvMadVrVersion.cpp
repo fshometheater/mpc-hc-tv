@@ -69,7 +69,8 @@ namespace
         CStringW sub;
         sub.Format(L"CLSID\\%s\\InprocServer32", clsid);
         DWORD bytes = sizeof(path);
-        if (RegGetValueW(HKEY_CLASSES_ROOT, sub, nullptr, RRF_RT_REG_SZ, nullptr, path, &bytes) == ERROR_SUCCESS) {
+        // REG_EXPAND_SZ too (RegGetValue expands it): some installers register the path that way
+        if (RegGetValueW(HKEY_CLASSES_ROOT, sub, nullptr, RRF_RT_REG_SZ | RRF_RT_REG_EXPAND_SZ, nullptr, path, &bytes) == ERROR_SUCCESS) {
             return path;
         }
         return L"";

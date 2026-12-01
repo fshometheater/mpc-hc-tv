@@ -838,7 +838,7 @@ namespace
         { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen, TvOpt::PauseScreenOn, TvOpt::PauseScreen,
                        TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction, TvOpt::ServerReport, TvOpt::ServerResume },
           false, false, L"\xE714", { { 0, L"Starting" }, { 3, L"When paused" }, { 5, L"At the end of a file" }, { 7, L"Keys" },
-                                     { 8, L"Jellyfin / Emby streams" } } },
+                                     { 8, L"Jellyfin / Emby / Plex streams" } } },
         { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekMode, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
                         TvOpt::ChapterSnap,
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
@@ -892,8 +892,8 @@ namespace
             case TvOpt::BackAction: return L"What Back / Esc does when no menu or bar is showing";
             case TvOpt::ResumeLast: return L"Started without a file: carry on with the last one if it was stopped part-way";
             case TvOpt::RememberFilePos: return L"MPC-HC carries on where a file was stopped (off if a media server handles resume)";
-            case TvOpt::ServerReport: return L"Playing a Jellyfin / Emby stream: the server shows it as playing and keeps the position";
-            case TvOpt::ServerResume: return L"Playing a Jellyfin / Emby stream: start where it was stopped last time";
+            case TvOpt::ServerReport: return L"Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position";
+            case TvOpt::ServerResume: return L"Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time";
             case TvOpt::LaunchFullscreen: return L"Files open in fullscreen";
             case TvOpt::ExitFullscreenAtEnd: return L"Back to the window when a file has played to the end";
             case TvOpt::AfterPlayback: return L"What happens when a file has played to the end";

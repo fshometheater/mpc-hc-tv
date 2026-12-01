@@ -42,10 +42,14 @@ public:
     struct Stream {
         bool valid = false;
         bool secure = false;
+        bool plex = false;      // a Plex file part: /library/parts/<part>/<n>/file.ext?X-Plex-Token=...
+        CStringW url;
         CStringW host;
         WORD port = 0;
-        CStringW base;          // the path before "/Videos/" ("" or e.g. "/emby", "/jellyfin")
+        CStringW base;          // the path before "/Videos/" or "/library/parts/" ("" or e.g. "/emby", "/jellyfin")
         CStringW itemId, mediaSourceId, playSessionId, deviceId, key;
+        CStringW partId;        // Plex: the file part (the item it belongs to is looked up)
+        CStringW clientId;      // Plex: this player's id, sent with every request
     };
     static Stream Parse(LPCWSTR url);
 
@@ -65,8 +69,11 @@ private:
     static void CALLBACK TimerProc(HWND, UINT, UINT_PTR, DWORD);
     void OnTimer();
     void Post(std::function<void()> job);
-    void Report(LPCWSTR what, REFERENCE_TIME pos, bool paused, LPCWSTR eventName = nullptr);
+    enum class Rep { Start, Progress, Stop };
+    void Report(Rep what, REFERENCE_TIME pos, bool paused, LPCWSTR eventName = nullptr, bool watched = false);
     void Stop();
+    Stream ParseHere(LPCWSTR url); // Parse, with this player's Plex id
+    CStringW m_clientId;
 
     // UI thread
     CMainFrame* m_pMainFrame = nullptr;
@@ -92,14 +99,16 @@ private:
         bool done = false;
         bool refused = false;   // the server didn't accept the key: no more reports for this file
         LONGLONG resumeTicks = 0, runTimeTicks = 0;
+        CStringW ratingKey;     // Plex: the item the file part belongs to
     } m_lookup;
     struct Early {
         CStringW url;
         int id = 0;
         ULONGLONG started = 0;
-        bool done = false, used = false;
+        bool done = false, used = false, resume = false;
         Lookup found;
     } m_early;
+    static Lookup LookUpPlex(const Stream& st);
     int m_earlyIds = 0;
     static Lookup LookUp(const Stream& st);
     static REFERENCE_TIME ResumeAt(const Lookup& found, REFERENCE_TIME duration);

@@ -30,7 +30,11 @@
 
 #pragma comment(lib, "winhttp.lib")
 
-// The server's API (the same for Jellyfin and Emby; the key goes in both servers' headers):
+// Plex (address /library/parts/<part>/<n>/file.ext?X-Plex-Token=...; token in X-Plex-Token, plus this player's id):
+//   GET  /library/sections, /library/sections/{key}/all?type=1|4  -> the item with this part: ratingKey, viewOffset, duration (ms)
+//   GET  /:/timeline?ratingKey=..&key=/library/metadata/..&state=playing|paused|stopped&time=ms&duration=ms
+//   GET  /:/scrobble?key={ratingKey}&identifier=com.plexapp.plugins.library   (played to the end: watched)
+// Jellyfin / Emby (the same API; the key goes in both servers' headers):
 //   GET  {base}/Users/Me                         -> Id (Jellyfin); else
 //   GET  {base}/Sessions?DeviceId=<the address's> -> [0].UserId
 //   GET  {base}/Users/{user}/Items/{item}         -> UserData.PlaybackPositionTicks, RunTimeTicks
@@ -141,7 +145,8 @@ namespace
     }
 
     // One request to the stream's own server. status 0 = no answer.
-    DWORD Request(const CTvMediaServer::Stream& st, LPCWSTR verb, const CStringW& path, const CStringA& body, CStringA* response)
+    DWORD Request(const CTvMediaServer::Stream& st, LPCWSTR verb, const CStringW& path, const CStringA& body, CStringA* response,
+                  int maxBytes = 4 * 1024 * 1024)
     {
         DWORD status = 0;
         const CStringW agent = CStringW(L"MPC-HC TV/") + MPC_TV_VERSION_STR;
@@ -161,8 +166,14 @@ namespace
             DWORD never = WINHTTP_OPTION_REDIRECT_POLICY_NEVER;
             WinHttpSetOption(req, WINHTTP_OPTION_REDIRECT_POLICY, &never, sizeof(never));
             CStringW headers;
-            headers.Format(L"X-Emby-Token: %s\r\nAuthorization: MediaBrowser Token=\"%s\"\r\nAccept: application/json\r\n",
-                           st.key.GetString(), st.key.GetString());
+            if (st.plex) {
+                headers.Format(L"X-Plex-Token: %s\r\nX-Plex-Client-Identifier: %s\r\nX-Plex-Product: MPC-HC TV\r\nX-Plex-Version: %s\r\n"
+                               L"X-Plex-Platform: Windows\r\nX-Plex-Device-Name: MPC-HC TV\r\nAccept: application/json\r\n",
+                               st.key.GetString(), st.clientId.GetString(), CStringW(MPC_TV_VERSION_STR).GetString());
+            } else {
+                headers.Format(L"X-Emby-Token: %s\r\nAuthorization: MediaBrowser Token=\"%s\"\r\nAccept: application/json\r\n",
+                               st.key.GetString(), st.key.GetString());
+            }
             if (!body.IsEmpty()) {
                 headers += L"Content-Type: application/json\r\n";
             }
@@ -174,7 +185,7 @@ namespace
                                     &size, WINHTTP_NO_HEADER_INDEX);
                 if (response) {
                     DWORD avail = 0;
-                    while (WinHttpQueryDataAvailable(req, &avail) && avail && response->GetLength() < 4 * 1024 * 1024) {
+                    while (WinHttpQueryDataAvailable(req, &avail) && avail && response->GetLength() < maxBytes) {
                         CStringA chunk;
                         DWORD read = 0;
                         if (!WinHttpReadData(req, chunk.GetBuffer(avail), avail, &read)) {
@@ -227,7 +238,41 @@ namespace
         if (v.IsObject() && v.HasMember(name) && v[name].IsNumber()) {
             return v[name].IsInt64() ? v[name].GetInt64() : static_cast<LONGLONG>(v[name].GetDouble());
         }
+        if (v.IsObject() && v.HasMember(name) && v[name].IsString()) {
+            return _atoi64(v[name].GetString());
+        }
         return 0;
+    }
+
+    // A number or text field as text (Plex sends ids sometimes as one, sometimes as the other)
+    CStringW JsonId(const rapidjson::Value& v, const char* name)
+    {
+        if (v.IsObject() && v.HasMember(name)) {
+            if (v[name].IsString()) {
+                return CStringW(CA2W(v[name].GetString(), CP_UTF8));
+            }
+            if (v[name].IsInt64()) {
+                CStringW s;
+                s.Format(L"%lld", v[name].GetInt64());
+                return s;
+            }
+        }
+        return L"";
+    }
+
+    const rapidjson::Value* JsonArray(const rapidjson::Value& v, const char* name)
+    {
+        return v.IsObject() && v.HasMember(name) && v[name].IsArray() ? &v[name] : nullptr;
+    }
+
+    CStringW Digits(const CStringW& s)
+    {
+        for (int i = 0; i < s.GetLength(); i++) {
+            if (!iswdigit(s[i])) {
+                return L"";
+            }
+        }
+        return s;
     }
 }
 
@@ -266,10 +311,43 @@ CTvMediaServer::Stream CTvMediaServer::Parse(LPCWSTR url)
     st.port = uc.nPort;
     const CStringW path = uc.lpszUrlPath ? CStringW(uc.lpszUrlPath, uc.dwUrlPathLength) : CStringW();
     const CStringW query = uc.lpszExtraInfo ? CStringW(uc.lpszExtraInfo, uc.dwExtraInfoLength) : CStringW();
-
-    // .../Videos/<item>/stream[.ext] (also Audio/<item>/stream, /universal, and HLS master / main.m3u8)
+    st.url = url;
     CStringW lower = path;
     lower.MakeLower();
+
+    // Plex: .../library/parts/<part>/<n>/file.ext?X-Plex-Token=...
+    const int partAt = lower.Find(L"/library/parts/");
+    if (partAt >= 0) {
+        const int idStart = partAt + 15;
+        const int idEnd = path.Find(L'/', idStart);
+        st.partId = Digits(idEnd > idStart ? path.Mid(idStart, idEnd - idStart) : path.Mid(idStart));
+        st.base = path.Left(partAt);
+        int pos = 0;
+        const CStringW q = query.Mid(query.Left(1) == L"?" ? 1 : 0);
+        CStringW pair = q.Tokenize(L"&", pos);
+        while (pos >= 0) {
+            const int eq = pair.Find(L'=');
+            if (eq > 0) {
+                CStringW name = UrlDecode(pair.Left(eq));
+                name.MakeLower();
+                if (name == L"x-plex-token") {
+                    st.key = UrlDecode(pair.Mid(eq + 1));
+                }
+            }
+            pair = q.Tokenize(L"&", pos);
+        }
+        if (st.partId.IsEmpty() || st.partId.GetLength() > 20 || !IsSafeToken(st.key, 8, 128) || !IsSafeBase(st.base)) {
+            Log(CStringW(L"not used: ") + (st.partId.IsEmpty() ? L"part" : !IsSafeBase(st.base) ? L"path" :
+                st.key.IsEmpty() ? L"no token in the address" : L"token") + L" not as expected");
+            return st;
+        }
+        st.plex = true;
+        st.itemId = st.partId;
+        st.valid = true;
+        return st;
+    }
+
+    // Jellyfin / Emby: .../Videos/<item>/stream[.ext] (also Audio/<item>/stream, /universal, and HLS master / main.m3u8)
     int at = -1, skip = 0;
     for (LPCWSTR kind : { L"/videos/", L"/audio/" }) {
         const int p = lower.Find(kind);
@@ -362,16 +440,76 @@ void CTvMediaServer::Post(std::function<void()> job)
     m_cv.notify_all();
 }
 
-void CTvMediaServer::Report(LPCWSTR what, REFERENCE_TIME pos, bool paused, LPCWSTR eventName)
+CTvMediaServer::Stream CTvMediaServer::ParseHere(LPCWSTR url)
+{
+    Stream st = Parse(url);
+    if (st.valid && st.plex) {
+        if (m_clientId.IsEmpty()) {
+            // this player's own id for Plex, kept so the server sees the same player each time
+            m_clientId = CTvMode::GetText(_T("ServerClientId"));
+            if (!IsSafeToken(m_clientId, 16, 64)) {
+                m_clientId = L"mpc-hc-tv-" + NewSessionId();
+                CTvMode::SetText(_T("ServerClientId"), m_clientId);
+            }
+        }
+        st.clientId = m_clientId;
+    }
+    return st;
+}
+
+void CTvMediaServer::Report(Rep what, REFERENCE_TIME pos, bool paused, LPCWSTR eventName, bool watched)
 {
     const Stream st = m_stream;
     const int generation = m_generation;
+    pos = std::max<REFERENCE_TIME>(0, pos);
+    if (st.plex) {
+        // Plex: the timeline of the item the part belongs to (known once the lookup is in), in ms
+        const REFERENCE_TIME dur = m_pMainFrame ? m_pMainFrame->GetDur() : 0;
+        const LPCWSTR state = what == Rep::Stop ? L"stopped" : paused ? L"paused" : L"playing";
+        Post([this, st, generation, pos, dur, state, watched] {
+            CStringW ratingKey;
+            LONGLONG runTime = 0;
+            {
+                std::lock_guard<std::mutex> lock(m_mx);
+                if (m_lookup.generation == generation && m_lookup.refused) {
+                    return;
+                }
+                if (m_lookup.generation == generation && m_lookup.done) {
+                    ratingKey = m_lookup.ratingKey;
+                    runTime = m_lookup.runTimeTicks;
+                }
+                if (ratingKey.IsEmpty() && m_early.url == st.url && m_early.done) {
+                    ratingKey = m_early.found.ratingKey;
+                    runTime = m_early.found.runTimeTicks;
+                }
+            }
+            if (ratingKey.IsEmpty()) {
+                return; // the part's item wasn't found: nothing to report to
+            }
+            const LONGLONG durMs = (runTime > 0 ? runTime : dur) / 10000;
+            CStringW path;
+            path.Format(L"/:/timeline?ratingKey=%s&key=%%2Flibrary%%2Fmetadata%%2F%s&state=%s&time=%lld&duration=%lld"
+                        L"&identifier=com.plexapp.plugins.library", ratingKey.GetString(), ratingKey.GetString(), state, pos / 10000, durMs);
+            DWORD status = Request(st, L"GET", path, "", nullptr);
+            if (watched && Ok(status)) {
+                status = Request(st, L"GET", L"/:/scrobble?identifier=com.plexapp.plugins.library&key=" + ratingKey, "", nullptr);
+            }
+            if (Refused(status)) {
+                std::lock_guard<std::mutex> lock(m_mx);
+                if (m_lookup.generation == generation) {
+                    m_lookup.refused = true;
+                }
+            }
+        });
+        return;
+    }
+    const CStringW path = what == Rep::Start ? L"/Sessions/Playing" : what == Rep::Progress ? L"/Sessions/Playing/Progress"
+                                                                                             : L"/Sessions/Playing/Stopped";
     CStringA body;
     body.Format("{\"ItemId\":\"%S\",\"MediaSourceId\":\"%S\",\"PlaySessionId\":\"%S\",\"PositionTicks\":%lld,\"IsPaused\":%s,"
                 "\"CanSeek\":true,\"PlayMethod\":\"DirectStream\"%s%S%s}",
-                st.itemId.GetString(), st.mediaSourceId.GetString(), st.playSessionId.GetString(), std::max<REFERENCE_TIME>(0, pos),
+                st.itemId.GetString(), st.mediaSourceId.GetString(), st.playSessionId.GetString(), pos,
                 paused ? "true" : "false", eventName ? ",\"EventName\":\"" : "", eventName ? eventName : L"", eventName ? "\"" : "");
-    const CStringW path = what;
     Post([this, st, path, body, generation] {
         {
             std::lock_guard<std::mutex> lock(m_mx);
@@ -401,7 +539,7 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
     if (!pMainFrame || (!report && !resume)) {
         return;
     }
-    m_stream = Parse(CStringW(pMainFrame->lastOpenFile));
+    m_stream = ParseHere(CStringW(pMainFrame->lastOpenFile));
     if (!m_stream.valid) {
         return;
     }
@@ -417,22 +555,23 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
         m_lookup = Lookup();
         m_lookup.generation = m_generation;
     }
-    if (report) {
-        Report(L"/Sessions/Playing", pMainFrame->GetPos(), false); // already the resume point, usually
-    }
-    if (resume) {
-        // usually the position was asked for while the file opened, and playback already started there
+    // the lookup goes first: Plex reports need the item it finds
+    if (resume || m_stream.plex) {
+        // usually it was asked for while the file opened (and playback already started at the resume point);
+        // still on its way, it's picked up by the timer
         bool started = false, asked = false;
         {
             std::lock_guard<std::mutex> lock(m_mx);
-            if (m_early.url == CStringW(pMainFrame->lastOpenFile) && m_early.done) {
-                started = m_early.used;
+            if (m_early.url == m_stream.url) {
                 asked = true;
-                m_lookup = m_early.found;
-                m_lookup.generation = m_generation;
+                if (m_early.done) {
+                    started = m_early.used;
+                    m_lookup = m_early.found;
+                    m_lookup.generation = m_generation;
+                }
             }
         }
-        m_resumeChecked = started;
+        m_resumeChecked = started || !resume;
         if (!asked) {
             const Stream st = m_stream;
             const int generation = m_generation;
@@ -447,13 +586,86 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
             });
         }
     }
+    if (report) {
+        Report(Rep::Start, pMainFrame->GetPos(), false); // already the resume point, usually
+    }
     if (!m_timer) {
         m_timer = ::SetTimer(nullptr, 0, 250, TimerProc);
     }
 }
 
+// Plex: the address names a file part; resume and watched belong to the movie / episode that has it. Plex
+// has no call for "the item of this part", so the libraries' movies and episodes are listed (asking Plex to
+// filter by the part, which it may or may not do) and the one with this part is picked; the listing already
+// has its saved position (viewOffset, ms) and length (duration, ms).
+CTvMediaServer::Lookup CTvMediaServer::LookUpPlex(const Stream& st)
+{
+    Lookup found;
+    CStringA resp;
+    rapidjson::Document d;
+    DWORD status = Request(st, L"GET", L"/library/sections", "", &resp);
+    found.refused = Refused(status);
+    std::vector<std::pair<CStringW, int>> sections; // key, type to list (1 movies, 4 episodes)
+    if (Ok(status) && !d.Parse(resp.GetString()).HasParseError() && d.IsObject() && d.HasMember("MediaContainer")) {
+        if (const rapidjson::Value* dirs = JsonArray(d["MediaContainer"], "Directory")) {
+            for (const auto& dir : dirs->GetArray()) {
+                const CStringW type = JsonString(dir, "type");
+                const CStringW key = Digits(JsonId(dir, "key"));
+                if (!key.IsEmpty() && (type == L"movie" || type == L"show")) {
+                    sections.emplace_back(key, type == L"movie" ? 1 : 4);
+                }
+            }
+        }
+    }
+    for (const auto& sec : sections) {
+        if (!found.ratingKey.IsEmpty()) {
+            break;
+        }
+        CStringW path;
+        path.Format(L"/library/sections/%s/all?type=%d&part.id=%s&includeGuids=0", sec.first.GetString(), sec.second, st.partId.GetString());
+        resp.Empty();
+        status = Request(st, L"GET", path, "", &resp, 256 * 1024 * 1024);
+        if (!Ok(status) && !Refused(status)) { // no such filter here: the whole list
+            path.Format(L"/library/sections/%s/all?type=%d&includeGuids=0", sec.first.GetString(), sec.second);
+            resp.Empty();
+            status = Request(st, L"GET", path, "", &resp, 256 * 1024 * 1024);
+        }
+        if (!Ok(status) || d.Parse(resp.GetString()).HasParseError() || !d.IsObject() || !d.HasMember("MediaContainer")) {
+            continue;
+        }
+        const rapidjson::Value* items = JsonArray(d["MediaContainer"], "Metadata");
+        for (rapidjson::SizeType i = 0; items && i < items->Size() && found.ratingKey.IsEmpty(); i++) {
+            const rapidjson::Value& item = (*items)[i];
+            const rapidjson::Value* media = JsonArray(item, "Media");
+            for (rapidjson::SizeType m = 0; media && m < media->Size() && found.ratingKey.IsEmpty(); m++) {
+                const rapidjson::Value* parts = JsonArray((*media)[m], "Part");
+                for (rapidjson::SizeType p = 0; parts && p < parts->Size(); p++) {
+                    if (JsonId((*parts)[p], "id") == st.partId) {
+                        found.ratingKey = Digits(JsonId(item, "ratingKey"));
+                        found.resumeTicks = JsonInt64(item, "viewOffset") * 10000;
+                        found.runTimeTicks = JsonInt64(item, "duration") * 10000;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    found.done = true;
+    if (g_log) {
+        CStringW l;
+        l.Format(L"lookup: %u libraries, item %s, resume %lld s, length %lld s%s", static_cast<unsigned>(sections.size()),
+                 found.ratingKey.IsEmpty() ? L"NOT FOUND" : found.ratingKey.GetString(), found.resumeTicks / 10000000,
+                 found.runTimeTicks / 10000000, found.refused ? L", token refused" : L"");
+        Log(l);
+    }
+    return found;
+}
+
 CTvMediaServer::Lookup CTvMediaServer::LookUp(const Stream& st)
 {
+    if (st.plex) {
+        return LookUpPlex(st);
+    }
     Lookup found;
     CStringA resp;
     CStringW user;
@@ -511,11 +723,12 @@ void CTvMediaServer::Prefetch(LPCWSTR url)
     if (g_log && url && (_wcsnicmp(url, L"http://", 7) == 0 || _wcsnicmp(url, L"https://", 8) == 0)) {
         Log(L"open " + ForLog(url));
     }
-    if (!CTvMode::IsOn(TvOpt::ServerResume)) {
+    const bool resume = CTvMode::IsOn(TvOpt::ServerResume);
+    if (!resume && !CTvMode::IsOn(TvOpt::ServerReport)) {
         return;
     }
-    const Stream st = Parse(url);
-    if (!st.valid) {
+    const Stream st = ParseHere(url);
+    if (!st.valid || (!resume && !st.plex)) { // reporting alone needs no lookup, except for Plex
         return;
     }
     if (g_log) {
@@ -526,7 +739,8 @@ void CTvMediaServer::Prefetch(LPCWSTR url)
     {
         std::lock_guard<std::mutex> lock(m_mx);
         m_early = Early();
-        m_early.url = url;
+        m_early.url = st.url;
+        m_early.resume = resume;
         m_early.id = id = ++m_earlyIds;
         m_early.started = GetTickCount64();
     }
@@ -544,7 +758,7 @@ void CTvMediaServer::Prefetch(LPCWSTR url)
 REFERENCE_TIME CTvMediaServer::StartPosition(LPCWSTR url, REFERENCE_TIME duration)
 {
     std::unique_lock<std::mutex> lock(m_mx);
-    if (!url || m_early.url.IsEmpty() || m_early.url != url) {
+    if (!url || m_early.url.IsEmpty() || m_early.url != url || !m_early.resume) {
         return 0;
     }
     // the stream itself took a while to open; give the server up to 3 s from the start of the open
@@ -578,6 +792,13 @@ void CTvMediaServer::OnTimer()
     Lookup lookup;
     {
         std::lock_guard<std::mutex> lock(m_mx);
+        if (!m_lookup.done && m_early.url == m_stream.url && m_early.done) {
+            // the lookup started while the file opened came in after it had opened
+            const bool refused = m_lookup.refused;
+            m_lookup = m_early.found;
+            m_lookup.generation = m_generation;
+            m_lookup.refused |= refused;
+        }
         lookup = m_lookup;
     }
     if (lookup.refused) {
@@ -599,7 +820,7 @@ void CTvMediaServer::OnTimer()
             m_lastPos = lookup.resumeTicks;
             m_lastTick = now;
             if (CTvMode::IsOn(TvOpt::ServerReport)) {
-                Report(L"/Sessions/Playing/Progress", lookup.resumeTicks, paused, L"timeupdate");
+                Report(Rep::Progress, lookup.resumeTicks, paused, L"timeupdate");
                 m_lastSent = now;
             }
             return;
@@ -613,7 +834,7 @@ void CTvMediaServer::OnTimer()
         const REFERENCE_TIME expected = m_lastPos + (m_lastPaused ? 0 : static_cast<REFERENCE_TIME>(now - m_lastTick) * 10000);
         const bool jumped = _abs64(pos - expected) > 10 * kSecond;
         if (paused != m_lastPaused || jumped || now - m_lastSent >= kProgressEveryMs) {
-            Report(L"/Sessions/Playing/Progress", pos, paused,
+            Report(Rep::Progress, pos, paused,
                    paused != m_lastPaused ? (paused ? L"pause" : L"unpause") : L"timeupdate");
             m_lastSent = now;
         }
@@ -641,7 +862,7 @@ void CTvMediaServer::Stop()
         if (m_nearEnd && dur > 0) {
             pos = dur; // played to the end (MPC-HC may already be back at the start): watched
         }
-        Report(L"/Sessions/Playing/Stopped", pos, false);
+        Report(Rep::Stop, pos, false, nullptr, m_nearEnd && dur > 0);
     }
 }
 

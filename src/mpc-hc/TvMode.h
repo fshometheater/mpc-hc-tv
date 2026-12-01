@@ -76,6 +76,8 @@ enum class TvOpt {
     LogoChoice,      // the empty player's logo: 0 MPC-HC's, 1 MPC-HC TV, 2 black (nothing)
     MadVrBuild,      // which madVR the madVR pages are for: 0 auto (detected, see TvMadVrVersion), 1 release, 2 test build
     BackupAsk,       // Backup and restore: choose the file each time (file dialog) instead of Documents\MPC-HC TV\Backups
+    ServerReport,    // a Jellyfin / Emby / Plex stream: tell the server what plays, where, and when it stops (see TvMediaServer)
+    ServerResume,    // ... and start where the server says it was stopped
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

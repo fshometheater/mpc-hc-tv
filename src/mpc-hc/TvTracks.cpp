@@ -388,6 +388,7 @@ namespace
     // Launch switches: 0 = not given; subtitles: -1 = off
     int g_launchAudio = 0;
     int g_launchSubtitle = 0;
+    bool g_launchGiven = false; // the file now playing came with a switch
 
     // A whole positive number, else 0
     int PositiveNumber(const CString& value)
@@ -422,11 +423,22 @@ void CTvTracks::ClearLaunchSwitches()
     g_launchSubtitle = 0;
 }
 
+bool CTvTracks::LaunchSwitchesGiven()
+{
+    return g_launchGiven;
+}
+
 void CTvTracks::ApplyLaunchSwitches(CMainFrame* pMainFrame)
 {
     // once, for the file the command line opened
     const int audio = g_launchAudio, subtitle = g_launchSubtitle;
     ClearLaunchSwitches();
+    g_launchGiven = audio != 0 || subtitle != 0;
+    SelectNth(pMainFrame, audio, subtitle);
+}
+
+void CTvTracks::SelectNth(CMainFrame* pMainFrame, int audio, int subtitle)
+{
     if (!pMainFrame || pMainFrame->GetPlaybackMode() != PM_FILE) {
         return;
     }

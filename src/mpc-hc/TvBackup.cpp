@@ -35,6 +35,7 @@
 #include <functional>
 #include <map>
 #include <set>
+#include <string>
 
 #pragma comment(lib, "crypt32.lib")
 #pragma comment(lib, "bcrypt.lib")
@@ -1015,7 +1016,19 @@ bool CTvBackup::Export(const CStringW& path, const bool parts[PartCount], IUnkno
         Rec({ L"store", IsRegistry(AfxGetProfile()) ? L"registry" : L"ini" }),
         Rec({ L"machine", MachineId() }),
     };
-    int written = 0, files = 0;
+    int written = 0, files = 0, tooBig = 0;
+    // the backup stays within what restoring reads (kMaxBackupBytes, with room for the settings): files that
+    // would take it past are left out, and the message says so
+    ULONGLONG total = 0;
+    auto fits = [&](size_t bytes) {
+        const ULONGLONG b64 = (static_cast<ULONGLONG>(bytes) + 2) / 3 * 4 + 1024;
+        if (total + b64 > kMaxBackupBytes - 8 * 1024 * 1024) {
+            tooBig++;
+            return false;
+        }
+        total += b64;
+        return true;
+    };
     CStringW skipped;
     for (int part = 0; part < PartCount; part++) {
         if (!parts[part]) {
@@ -1028,6 +1041,7 @@ bool CTvBackup::Export(const CStringW& path, const bool parts[PartCount], IUnkno
             if (s && s->SettingsExport(&buf, &size) && buf && size > 0) {
                 lines.push_back(Rec({ L"part", kPartKeys[part] }));
                 lines.push_back(Rec({ L"blob", Base64(static_cast<const BYTE*>(buf), static_cast<DWORD>(size)) }));
+                total += (static_cast<ULONGLONG>(size) + 2) / 3 * 4; // madVR's record counts towards the limit
                 written++;
                 if (CComQIPtr<IMadVRSettings2> s2 = s) {
                     std::vector<std::pair<CStringW, CStringW>> refs;
@@ -1036,7 +1050,7 @@ bool CTvBackup::Export(const CStringW& path, const bool parts[PartCount], IUnkno
                     }
                     for (const auto& r : refs) {
                         std::vector<BYTE> data;
-                        if (ReadFileBytes(r.second, data)) {
+                        if (ReadFileBytes(r.second, data) && fits(data.size())) {
                             lines.push_back(Rec({ L"file", L"madvr", r.first, r.second, Base64(data.data(), static_cast<DWORD>(data.size())) }));
                             files++;
                         }
@@ -1055,7 +1069,7 @@ bool CTvBackup::Export(const CStringW& path, const bool parts[PartCount], IUnkno
             lines.push_back(Rec({ L"part", kPartKeys[part] }));
             for (const auto& f : list) {
                 std::vector<BYTE> data;
-                if (ReadFileBytes(f.second, data)) {
+                if (ReadFileBytes(f.second, data) && fits(data.size())) {
                     lines.push_back(Rec({ L"file", L"shaders", f.first.first, f.first.second, Base64(data.data(), static_cast<DWORD>(data.size())) }));
                     files++;
                 }
@@ -1081,6 +1095,9 @@ bool CTvBackup::Export(const CStringW& path, const bool parts[PartCount], IUnkno
         message.AppendFormat(L" and %d file%s", files, files == 1 ? L"" : L"s");
     }
     message += L" to " + path.Mid(slash + 1);
+    if (tooBig) {
+        message.AppendFormat(L" (%d file%s left out: too big for one backup)", tooBig, tooBig == 1 ? L"" : L"s");
+    }
     if (!skipped.IsEmpty()) {
         message += L" (not available: " + skipped + L")";
     }
@@ -1092,26 +1109,31 @@ CTvBackup::Info CTvBackup::ReadInfo(const CStringW& path)
     Info info;
     info.path = path;
     info.name = path.Mid(path.ReverseFind(L'\\') + 1);
-    const std::vector<CStringW> lines = ReadLines(path);
-    if (lines.empty() || Fields(lines[0])[0] != kMagic) {
+    // Only the header and which parts have something: the file is streamed, and values / files / madVR's
+    // record (most of a big backup) are passed over without being kept or converted
+    CFile file;
+    if (!file.Open(path, CFile::modeRead | CFile::shareDenyWrite | CFile::typeBinary) || file.GetLength() > kMaxBackupBytes) {
         return info;
     }
-    info.valid = true;
+    bool first = true, skipping = false;
     int current = -1;
-    for (size_t i = 1; i < lines.size(); i++) {
-        if (lines[i].IsEmpty()) {
-            continue;
+    std::string line;
+    auto handle = [&](std::string raw) {
+        if (!raw.empty() && raw.back() == '\r') {
+            raw.pop_back();
         }
-        // values and files: only what part they're in matters here (no splitting of the big ones)
-        if (IsValueLine(lines[i]) || lines[i].Left(5) == L"file|" || lines[i].Left(5) == L"blob|") {
-            if (current >= 0) {
-                info.has[current] = true;
-            }
-            continue;
+        if (first && raw.size() >= 3 && static_cast<BYTE>(raw[0]) == 0xEF && static_cast<BYTE>(raw[1]) == 0xBB && static_cast<BYTE>(raw[2]) == 0xBF) {
+            raw.erase(0, 3);
         }
-        const std::vector<CStringW> f = Fields(lines[i]);
+        const CStringW l(CA2W(raw.c_str(), CP_UTF8));
+        if (first) {
+            first = false;
+            info.valid = !l.IsEmpty() && Fields(l)[0] == kMagic;
+            return;
+        }
+        const std::vector<CStringW> f = Fields(l);
         if (f.size() < 2) {
-            continue;
+            return;
         }
         if (f[0] == L"created") {
             info.created = f[1];
@@ -1125,6 +1147,47 @@ CTvBackup::Info CTvBackup::ReadInfo(const CStringW& path)
         } else if (f[0] == L"part") {
             current = PartIndex(f[1]);
         }
+    };
+    std::vector<char> buf(1 << 20);
+    try {
+        for (UINT n; (n = file.Read(buf.data(), static_cast<UINT>(buf.size()))) > 0;) {
+            for (UINT i = 0; i < n; i++) {
+                const char c = buf[i];
+                if (c == '\n') {
+                    if (!skipping) {
+                        handle(line);
+                        if (!info.valid) {
+                            return info; // not a backup: no need to read on
+                        }
+                    }
+                    skipping = false;
+                    line.clear();
+                    continue;
+                }
+                if (skipping) {
+                    continue;
+                }
+                line.push_back(c);
+                // a value, a file or madVR's record: only the part it's in counts here
+                if (!first && ((line.size() == 2 && line == "v|") || (line.size() == 5 && (line == "file|" || line == "blob|")))) {
+                    if (current >= 0) {
+                        info.has[current] = true;
+                    }
+                    skipping = true;
+                    line.clear();
+                } else if (line.size() > 64 * 1024) {
+                    skipping = true; // header lines are short
+                    line.clear();
+                }
+            }
+        }
+    } catch (CException* e) {
+        e->Delete();
+        info.valid = false;
+        return info;
+    }
+    if (!skipping && !line.empty()) {
+        handle(line);
     }
     return info;
 }

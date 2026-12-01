@@ -84,6 +84,10 @@ namespace
     }
 
     const DWORD kTimeoutMs = 4000;
+    // Plex lookup: at most this many movie / show libraries are looked through, each listing at most this big
+    // (a big library's full list is tens of MB; a server answering with more is not a library)
+    const size_t kMaxSections = 32;
+    const int kMaxListing = 64 * 1024 * 1024;
     const ULONGLONG kProgressEveryMs = 10000;
     const REFERENCE_TIME kSecond = 10000000;
 
@@ -234,15 +238,21 @@ namespace
         return L"";
     }
 
+    // A whole number from the server's answer, kept to 0 .. 10^14 (positions and lengths: about three years
+    // in 100 ns ticks, more than a century in ms), so nothing that follows can overflow on odd values
     LONGLONG JsonInt64(const rapidjson::Value& v, const char* name)
     {
+        constexpr LONGLONG kMax = 100000000000000LL;
+        double d = 0.0;
         if (v.IsObject() && v.HasMember(name) && v[name].IsNumber()) {
-            return v[name].IsInt64() ? v[name].GetInt64() : static_cast<LONGLONG>(v[name].GetDouble());
+            if (v[name].IsInt64()) {
+                return std::clamp<LONGLONG>(v[name].GetInt64(), 0, kMax);
+            }
+            d = v[name].GetDouble();
+        } else if (v.IsObject() && v.HasMember(name) && v[name].IsString()) {
+            d = atof(v[name].GetString());
         }
-        if (v.IsObject() && v.HasMember(name) && v[name].IsString()) {
-            return _atoi64(v[name].GetString());
-        }
-        return 0;
+        return (d > 0.0 && d < static_cast<double>(kMax)) ? static_cast<LONGLONG>(d) : (d >= static_cast<double>(kMax) ? kMax : 0);
     }
 
     // A number or text field as text (Plex sends ids sometimes as one, sometimes as the other)
@@ -266,8 +276,12 @@ namespace
         return v.IsObject() && v.HasMember(name) && v[name].IsArray() ? &v[name] : nullptr;
     }
 
+    // A plain number of up to 20 digits (Plex ids, library keys), else empty
     CStringW Digits(const CStringW& s)
     {
+        if (s.GetLength() > 20) {
+            return L"";
+        }
         for (int i = 0; i < s.GetLength(); i++) {
             if (!iswdigit(s[i])) {
                 return L"";
@@ -630,7 +644,9 @@ CTvMediaServer::Lookup CTvMediaServer::LookUpPlex(const Stream& st)
                 const CStringW type = JsonString(dir, "type");
                 const CStringW key = Digits(JsonId(dir, "key"));
                 if (!key.IsEmpty() && (type == L"movie" || type == L"show")) {
-                    sections.emplace_back(key, type == L"movie" ? 1 : 4);
+                    if (sections.size() < kMaxSections) {
+                        sections.emplace_back(key, type == L"movie" ? 1 : 4);
+                    }
                 }
             }
         }
@@ -642,11 +658,11 @@ CTvMediaServer::Lookup CTvMediaServer::LookUpPlex(const Stream& st)
         CStringW path;
         path.Format(L"/library/sections/%s/all?type=%d&part.id=%s&includeGuids=0", sec.first.GetString(), sec.second, st.partId.GetString());
         resp.Empty();
-        status = Request(st, L"GET", path, "", &resp, 256 * 1024 * 1024);
+        status = Request(st, L"GET", path, "", &resp, kMaxListing);
         if (!Ok(status) && !Refused(status)) { // no such filter here: the whole list
             path.Format(L"/library/sections/%s/all?type=%d&includeGuids=0", sec.first.GetString(), sec.second);
             resp.Empty();
-            status = Request(st, L"GET", path, "", &resp, 256 * 1024 * 1024);
+            status = Request(st, L"GET", path, "", &resp, kMaxListing);
         }
         if (!Ok(status) || d.Parse(resp.GetString()).HasParseError() || !d.IsObject() || !d.HasMember("MediaContainer")) {
             continue;

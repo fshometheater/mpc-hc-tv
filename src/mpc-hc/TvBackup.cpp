@@ -21,6 +21,7 @@
 #include "stdafx.h"
 #include "TvBackup.h"
 #include "TvMadVrVersion.h"
+#include "TvPrivacy.h"
 #include "mplayerc.h"
 #include "Profile.h"
 #include "Shaders.h"
@@ -33,6 +34,7 @@
 #include <algorithm>
 #include <functional>
 #include <map>
+#include <set>
 
 #pragma comment(lib, "crypt32.lib")
 #pragma comment(lib, "bcrypt.lib")
@@ -62,7 +64,7 @@ namespace
         L"All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)",
         L"TV Mode's look, control bar, menus and behaviour",
         L"MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions",
-        L"All other MPC-HC options, filters and shaders in use (subtitle download logins are left out)",
+        L"All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)",
         L"The shader files in the player's Shaders folders",
         L"Recent files, resume positions, window and panel positions",
     };
@@ -91,9 +93,21 @@ namespace
         { L"Settings", L"AudioRendererType" }, { L"Internal Filters\\Audio Renderer", L"DeviceId" },
         { L"Settings", L"D3D9RenderDevice" }, { L"Settings", L"FullScreenMonitorDevice" },
     };
+    // always this PC's, never taken from a backup: the web interface (it opens the player to the network)
+    // and the downloader the player runs for web addresses (a program it starts)
+    const std::pair<LPCWSTR, LPCWSTR> kKeepValues[] = {
+        { L"Settings", L"EnableWebServer" }, { L"Settings", L"WebServerPort" }, { L"Settings", L"WebServerLocalhostOnly" },
+        { L"Settings", L"WebRoot" }, { L"Settings", L"WebServerCGI" }, { L"Settings", L"WebDefIndex" },
+        { L"Settings", L"WebServerPrintDebugIfo" }, { L"Settings", L"YDLExePath" }, { L"Settings", L"YDLCommandLine" },
+    };
+    const LPCWSTR kExternalFilters = L"Filters"; // Filters\x64\0000 ...: "Path" is a filter file the player loads
     const LPCWSTR kProvidersSection = L"Settings";
     const LPCWSTR kProvidersValue = L"SubtitlesProviders"; // "<|name|user|password|enabled|0|>..."
     const ULONGLONG kMaxFileBytes = 64ull * 1024 * 1024;  // bigger files a madVR setting points to are left out
+    const ULONGLONG kMaxBackupBytes = 256ull * 1024 * 1024; // bigger backup files aren't read
+    // the kinds of file a madVR setting may point to that a restore writes (3DLUTs, calibration and
+    // measurement files, colour profiles)
+    const LPCWSTR kMadVrFileTypes[] = { L".3dlut", L".3dl", L".cube", L".cal", L".ti3", L".icc", L".icm", L".txt", L".csv" };
 
     const CLSID kClsidMadVr = { 0xE1A8B82A, 0x32CE, 0x4B0D, { 0xBE, 0x0D, 0xAA, 0x68, 0xC7, 0x72, 0xE4, 0x23 } };
 
@@ -127,6 +141,73 @@ namespace
     bool IsStorePart(int part)
     {
         return part != CTvBackup::MadVr && part != CTvBackup::ShaderFiles;
+    }
+
+    bool IsKept(const CStringW& sec, const CStringW& name)
+    {
+        for (const auto& k : kKeepValues) {
+            if (sec.CompareNoCase(k.first) == 0 && name.CompareNoCase(k.second) == 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // A plain file name from a backup: no folders, no characters Windows doesn't allow in a name, not a
+    // device name; empty when nothing usable is left
+    CStringW SafeFileName(const CStringW& from)
+    {
+        const CStringW name = from.Mid(std::max(from.ReverseFind(L'\\'), from.ReverseFind(L'/')) + 1);
+        CStringW out;
+        for (int i = 0; i < name.GetLength() && out.GetLength() < 120; i++) {
+            const wchar_t c = name[i];
+            if (c >= 0x20 && c != 0x7F && !wcschr(L"<>:\"/\\|?*", c)) {
+                out += c;
+            }
+        }
+        out.Trim(L" ");
+        out.TrimRight(L". ");
+        CStringW stem = out.SpanExcluding(L".");
+        stem.TrimRight(L" ");
+        stem.MakeUpper();
+        const bool device = stem == L"CON" || stem == L"PRN" || stem == L"AUX" || stem == L"NUL" ||
+                            (stem.GetLength() == 4 && (stem.Left(3) == L"COM" || stem.Left(3) == L"LPT") && iswdigit(stem[3]));
+        return device ? CStringW() : out;
+    }
+
+    template <size_t N>
+    bool HasType(const CStringW& name, const LPCWSTR (&types)[N])
+    {
+        return InList(CStringW(PathFindExtensionW(name)), types);
+    }
+
+    // A full path on a local drive ("C:\..."), not on another computer
+    bool IsLocalFullPath(const CStringW& path)
+    {
+        return path.GetLength() > 3 && iswalpha(path[0]) && path[1] == L':' && (path[2] == L'\\' || path[2] == L'/') &&
+               !CTvPrivacy::IsNetworkPath(path);
+    }
+
+    // A value naming a place on another computer (also inside a list such as "subtitles;\\server\subs")
+    bool HasNetworkPath(const CStringW& value)
+    {
+        int pos = 0;
+        CStringW piece = value.Tokenize(L";|,\r\n\t", pos);
+        while (pos >= 0) {
+            piece.Trim(L" \"'<>");
+            if (CTvPrivacy::IsNetworkPath(piece)) {
+                return true;
+            }
+            piece = value.Tokenize(L";|,\r\n\t", pos);
+        }
+        return false;
+    }
+
+    // An external filter's file the player may load: an existing .ax / .dll on a local drive
+    bool IsLocalFilterFile(const CStringW& path)
+    {
+        static const LPCWSTR types[] = { L".ax", L".dll" };
+        return IsLocalFullPath(path) && HasType(path, types) && PathFileExistsW(path) && !PathIsDirectoryW(path);
     }
 
     CStringW Esc(const CStringW& s)
@@ -265,20 +346,23 @@ namespace
         return true;
     }
 
-    // A file put back where it came from; left as it is when it's already there unchanged.
-    // false: couldn't (no rights, or another file is there)
-    bool PutFile(const CStringW& path, const std::vector<BYTE>& data, bool& unchanged)
+    // The file at path (a local one) has exactly this content
+    bool SameFile(const CStringW& path, const std::vector<BYTE>& data)
     {
-        unchanged = false;
         std::vector<BYTE> now;
-        if (PathFileExistsW(path)) {
-            if (ReadFileBytes(path, now, ~0ull) && now == data) {
-                unchanged = true;
-                return true;
-            }
-            return false; // don't overwrite something else
+        return IsLocalFullPath(path) && PathFileExistsW(path) && ReadFileBytes(path, now, data.size()) && now == data;
+    }
+
+    // A file put into folder under name; left as it is when it's already there unchanged, never written
+    // over another file. false: couldn't (no rights, or another file is there)
+    bool PutFile(const CStringW& folder, const CStringW& name, const std::vector<BYTE>& data, bool& unchanged)
+    {
+        const CStringW path = folder + L"\\" + name;
+        unchanged = SameFile(path, data);
+        if (unchanged) {
+            return true;
         }
-        return WriteFileBytes(path, data);
+        return !PathFileExistsW(path) && WriteFileBytes(path, data);
     }
 
     CStringW Sha256Short(const BYTE* d, ULONG n)
@@ -468,7 +552,54 @@ namespace
         return !(InList(root, kSkipRoots) || InList(root, kHistorySections) || InList(root, kKeySections) || root.CompareNoCase(kTvSection) == 0);
     }
 
+    void CollectPartAll(int part, std::vector<Value>& out);
+
+    // A value a part covers (the same split as CollectPart's); the staged restore's own value is in none
+    bool BelongsToPart(int part, const CStringW& sec, const CStringW& name)
+    {
+        if (sec.CompareNoCase(kTvSection) == 0 && name.CompareNoCase(kPendingValue) == 0) {
+            return false;
+        }
+        switch (part) {
+            case CTvBackup::LavAudio:
+                return IsUnder(sec, kLavAudio);
+            case CTvBackup::LavVideo:
+                return IsUnder(sec, kLavVideo);
+            case CTvBackup::LavSplitter:
+                return IsUnder(sec, kLavSplitter);
+            case CTvBackup::Tv:
+                return IsUnder(sec, kTvSection) && !IsTvKey(name);
+            case CTvBackup::Keys:
+                for (LPCWSTR s : kKeySections) {
+                    if (IsUnder(sec, s)) {
+                        return true;
+                    }
+                }
+                return sec.CompareNoCase(kTvSection) == 0 && IsTvKey(name);
+            case CTvBackup::Mpc:
+                return MpcRoot(sec.SpanExcluding(L"\\")) && InMpcPart(sec, name);
+            case CTvBackup::MpcHistory:
+                for (LPCWSTR s : kHistorySections) {
+                    if (IsUnder(sec, s)) {
+                        return true;
+                    }
+                }
+                return sec.CompareNoCase(L"Settings") == 0 && InList(name, kHistoryValues);
+        }
+        return false;
+    }
+
     void CollectPart(int part, std::vector<Value>& out)
+    {
+        CollectPartAll(part, out);
+        // never in a backup: this PC's web interface and downloader, and anything with an access key or
+        // password in it
+        out.erase(std::remove_if(out.begin(), out.end(), [](const Value& v) {
+            return IsKept(v.section, v.name) || CTvPrivacy::HasSecret(v.value);
+        }), out.end());
+    }
+
+    void CollectPartAll(int part, std::vector<Value>& out)
     {
         CProfile& p = AfxGetProfile();
         const auto all = [](const CStringW&, const CStringW&) { return true; };
@@ -593,11 +724,55 @@ namespace
         }
     }
 
+    const LPCWSTR kMadVrTops[] = { L"rendering", L"processing", L"scalingParent", L"scaling", L"devices", L"settings", L"general" };
+
+    // All of madVR's text settings: setting path -> value
+    void MadVrStrings(IMadVRSettings2* s, const CStringW& path, int depth, std::map<CStringW, CStringW>& out)
+    {
+        if (depth > 8) {
+            return;
+        }
+        for (int i = 0;; i++) {
+            wchar_t id[256], name[512], type[64];
+            int a = _countof(id), b = _countof(name), c = _countof(type);
+            if (!s->SettingsEnumValues(path, i, id, name, type, &a, &b, &c)) {
+                break;
+            }
+            if (_wcsicmp(type, L"string") == 0) {
+                const CStringW full = path + L"\\" + id;
+                wchar_t value[MAX_PATH * 2] = {};
+                int len = _countof(value);
+                if (s->SettingsGetString(full, value, &len)) {
+                    out[full] = value;
+                }
+            }
+        }
+        for (int i = 0;; i++) {
+            wchar_t id[256], name[512], type[64];
+            int a = _countof(id), b = _countof(name), c = _countof(type);
+            if (!s->SettingsEnumFolders(path, i, id, name, type, &a, &b, &c)) {
+                break;
+            }
+            MadVrStrings(s, path + L"\\" + id, depth + 1, out);
+        }
+    }
+
+    std::map<CStringW, CStringW> MadVrStrings(IMadVRSettings* s)
+    {
+        std::map<CStringW, CStringW> out;
+        if (CComQIPtr<IMadVRSettings2> s2 = s) {
+            for (LPCWSTR top : kMadVrTops) {
+                MadVrStrings(s2, top, 0, out);
+            }
+        }
+        return out;
+    }
+
     std::vector<CStringW> ReadLines(const CStringW& path)
     {
         std::vector<CStringW> lines;
         std::vector<BYTE> data;
-        if (!ReadFileBytes(path, data, 1024ull * 1024 * 1024)) {
+        if (!ReadFileBytes(path, data, kMaxBackupBytes)) {
             return lines;
         }
         size_t start = (data.size() >= 3 && data[0] == 0xEF && data[1] == 0xBB && data[2] == 0xBF) ? 3 : 0;
@@ -765,6 +940,12 @@ namespace
         const int slash = backups.ReverseFind(L'\\');
         return slash > 0 ? backups.Left(slash) + L"\\" + sub : CStringW();
     }
+
+    // Where a restore waits for the next start
+    CStringW StagedPath()
+    {
+        return CTvBackup::DefaultFolder() + L"\\.pending\\restore.mpctv";
+    }
 }
 
 LPCWSTR CTvBackup::PartName(int part)
@@ -850,7 +1031,7 @@ bool CTvBackup::Export(const CStringW& path, const bool parts[PartCount], IUnkno
                 written++;
                 if (CComQIPtr<IMadVRSettings2> s2 = s) {
                     std::vector<std::pair<CStringW, CStringW>> refs;
-                    for (LPCWSTR top : { L"rendering", L"processing", L"scalingParent", L"scaling", L"devices", L"settings", L"general" }) {
+                    for (LPCWSTR top : kMadVrTops) {
                         MadVrFiles(s2, top, 0, refs);
                     }
                     for (const auto& r : refs) {
@@ -987,17 +1168,55 @@ bool CTvBackup::Import(const CStringW& path, const bool parts[PartCount], bool k
         staged.push_back(Rec({ L"keepdevices", L"1" }));
     }
     int current = -1, stagedParts = 0;
+    // external filters whose file isn't an existing local .ax / .dll: left out whole (the player would load it)
+    std::set<CStringW> badFilters;
+    for (size_t i = 1; i < lines.size(); i++) {
+        if (IsValueLine(lines[i])) {
+            const std::vector<CStringW> f = Fields(lines[i]);
+            if (current == Mpc && f.size() >= 5 && IsUnder(f[2], kExternalFilters) && f[3].CompareNoCase(L"Path") == 0 &&
+                    !f[4].IsEmpty() && !IsLocalFilterFile(f[4])) {
+                badFilters.insert(CStringW(f[2]).MakeLower());
+            }
+        } else if (lines[i].Left(5) == L"part|") {
+            const std::vector<CStringW> f = Fields(lines[i]);
+            current = f.size() > 1 ? PartIndex(f[1]) : -1;
+        }
+    }
+    current = -1;
+    int valuesLeftOut = 0;
+    // A value restored as it is: one of its part's, not this PC's own, and no network location or access
+    // key that this PC doesn't already have there (a backup is a file that may have come from anywhere)
+    auto restoreValue = [&](int part, const std::vector<CStringW>& f) {
+        if (f.size() < 5 || f[1].IsEmpty() || IsKept(f[2], f[3])) {
+            return false;
+        }
+        if (!BelongsToPart(part, f[2], f[3]) || badFilters.count(CStringW(f[2]).MakeLower())) {
+            valuesLeftOut++;
+            return false;
+        }
+        const bool secret = CTvPrivacy::HasSecret(f[4]);
+        const bool network = part != MpcHistory && !IsUnder(f[2], L"Favorites") && HasNetworkPath(f[4]);
+        if (secret || network) {
+            Value now;
+            if (!ReadOne(StoreFor(f[2]), f[2], f[3], now) || now.value != f[4]) {
+                valuesLeftOut++;
+                return false;
+            }
+        }
+        return true;
+    };
     bool madVrDone = false, madVrFailed = false;
     CComQIPtr<IMadVRSettings> mvr;
+    std::map<CStringW, CStringW> madVrBefore;
     std::vector<std::pair<CStringW, CStringW>> madVrMoved; // setting -> where its file went instead
-    int filesPut = 0, filesElsewhere = 0;
+    int filesPut = 0, filesElsewhere = 0, filesLeftOut = 0;
     CStringW shaderFallback;
     for (size_t i = 1; i < lines.size(); i++) {
         if (lines[i].IsEmpty()) {
             continue;
         }
         if (IsValueLine(lines[i])) {
-            if (current >= 0 && IsStorePart(current) && parts[current]) {
+            if (current >= 0 && IsStorePart(current) && parts[current] && restoreValue(current, Fields(lines[i]))) {
                 staged.push_back(lines[i]);
             }
             continue;
@@ -1012,8 +1231,20 @@ bool CTvBackup::Import(const CStringW& path, const bool parts[PartCount], bool k
         } else if (f[0] == L"blob" && current == MadVr && parts[MadVr] && f.size() > 1) {
             std::vector<BYTE> rec = Unbase64(f[1]);
             mvr = MadVrSettings(madVr);
+            if (mvr) {
+                madVrBefore = MadVrStrings(mvr);
+            }
             if (mvr && !rec.empty() && mvr->SettingsImport(rec.data(), static_cast<int>(rec.size()))) {
                 madVrDone = true;
+                // settings that now point to another computer (and didn't before) go back to what they were
+                for (const auto& now : MadVrStrings(mvr)) {
+                    const auto before = madVrBefore.find(now.first);
+                    const CStringW old = before != madVrBefore.end() ? before->second : CStringW();
+                    if (now.second != old && HasNetworkPath(now.second)) {
+                        mvr->SettingsSetString(now.first, old);
+                        valuesLeftOut++;
+                    }
+                }
             } else {
                 madVrFailed = true;
             }
@@ -1021,20 +1252,30 @@ bool CTvBackup::Import(const CStringW& path, const bool parts[PartCount], bool k
             const std::vector<BYTE> data = Unbase64(f[4]);
             bool unchanged = false;
             if (f[1] == L"madvr" && current == MadVr && parts[MadVr] && madVrDone) {
-                // back where madVR expects it; else into Documents\MPC-HC TV\madVR files, madVR pointed there
-                if (PutFile(f[3], data, unchanged)) {
-                    filesPut += unchanged ? 0 : 1;
-                } else {
-                    const CStringW name = f[3].Mid(f[3].ReverseFind(L'\\') + 1);
-                    const CStringW alt = Unique(DocumentsSub(L"madVR files"), name);
-                    if (WriteFileBytes(alt, data)) {
-                        madVrMoved.emplace_back(f[2], alt);
+                // the file madVR expects, if it's already there unchanged; else into Documents\MPC-HC TV\madVR
+                // files (never a place the backup names), madVR pointed there
+                const CStringW name = SafeFileName(f[3]);
+                if (name.IsEmpty() || !HasType(name, kMadVrFileTypes) || data.empty()) {
+                    filesLeftOut++;
+                } else if (!SameFile(f[3], data)) {
+                    const CStringW folder = DocumentsSub(L"madVR files");
+                    CStringW alt = folder + L"\\" + name;
+                    if (!SameFile(alt, data)) {
+                        alt = Unique(folder, name);
+                        if (!WriteFileBytes(alt, data)) {
+                            filesLeftOut++;
+                            continue;
+                        }
                         filesElsewhere++;
                     }
+                    madVrMoved.emplace_back(f[2], alt);
                 }
             } else if (f[1] == L"shaders" && current == ShaderFiles && parts[ShaderFiles]) {
-                const CStringW name = f[3].Mid(f[3].ReverseFind(L'\\') + 1); // a plain file name only
-                if (PutFile(ShaderDir(f[2]) + L"\\" + name, data, unchanged)) {
+                static const LPCWSTR shaderTypes[] = { L".hlsl" };
+                const CStringW name = SafeFileName(f[3]);
+                if (name.IsEmpty() || !HasType(name, shaderTypes) || (f[2] != L"Shaders" && f[2] != L"Shaders11")) {
+                    filesLeftOut++;
+                } else if (PutFile(ShaderDir(f[2]), name, data, unchanged)) {
                     filesPut += unchanged ? 0 : 1;
                 } else {
                     shaderFallback = DocumentsSub(L"Shader files") + L"\\" + f[2];
@@ -1047,15 +1288,17 @@ bool CTvBackup::Import(const CStringW& path, const bool parts[PartCount], bool k
             staged.push_back(lines[i]); // the header, for ApplyPending
         }
     }
-    for (const auto& m : madVrMoved) {
-        if (mvr) {
-            mvr->SettingsSetString(m.first, m.second);
+    if (mvr && !madVrMoved.empty()) {
+        const auto settings = MadVrStrings(mvr);
+        for (const auto& m : madVrMoved) {
+            if (settings.count(m.first)) { // only an existing text setting of madVR's
+                mvr->SettingsSetString(m.first, m.second);
+            }
         }
     }
     if (stagedParts > 0) {
-        const CStringW folder = DefaultFolder() + L"\\.pending";
-        SHCreateDirectoryExW(nullptr, folder, nullptr);
-        const CStringW stagedPath = folder + L"\\restore.mpctv";
+        const CStringW stagedPath = StagedPath();
+        SHCreateDirectoryExW(nullptr, stagedPath.Left(stagedPath.ReverseFind(L'\\')), nullptr);
         if (!WriteLines(stagedPath, staged)) {
             message = L"Couldn't prepare the restore";
             return false;
@@ -1089,6 +1332,17 @@ bool CTvBackup::Import(const CStringW& path, const bool parts[PartCount], bool k
         s.Format(L"%d part%s restored when the player restarts", stagedParts, stagedParts == 1 ? L"" : L"s");
         add(s);
     }
+    if (valuesLeftOut || filesLeftOut) {
+        // network locations, access keys, filters that aren't on this PC, unexpected files
+        CStringW s = L"left out for safety:";
+        if (valuesLeftOut) {
+            s.AppendFormat(L" %d setting%s", valuesLeftOut, valuesLeftOut == 1 ? L"" : L"s");
+        }
+        if (filesLeftOut) {
+            s.AppendFormat(L"%s %d file%s", valuesLeftOut ? L"," : L"", filesLeftOut, filesLeftOut == 1 ? L"" : L"s");
+        }
+        add(s);
+    }
     const bool any = madVrDone || stagedParts > 0 || filesPut > 0 || filesElsewhere > 0 ||
                      (parts[ShaderFiles] || parts[MadVr]); // files already in place count too
     message = m.IsEmpty() ? CStringW(any ? L"Already as in the backup" : L"Nothing selected to restore") : m;
@@ -1109,6 +1363,9 @@ void CTvBackup::ApplyPending()
         return;
     }
     p.DeleteValue(kTvSection, kPendingValue);
+    if (stagedPath.CompareNoCase(StagedPath()) != 0) {
+        return; // only the player's own staged file
+    }
     const std::vector<CStringW> lines = ReadLines(stagedPath);
     if (!lines.empty() && Fields(lines[0])[0] == kMagic) {
         // what stays this PC's: its subtitle download logins, and (when asked) its audio and display devices
@@ -1120,13 +1377,16 @@ void CTvBackup::ApplyPending()
                 keepDevices = true;
             }
         }
-        std::vector<std::pair<bool, Value>> devicesNow; // had it, its value
+        // this PC's values that a restore never changes (web interface, downloader), and its devices when asked
+        std::vector<std::pair<LPCWSTR, LPCWSTR>> keep(std::begin(kKeepValues), std::end(kKeepValues));
         if (keepDevices) {
-            for (const auto& d : kDeviceValues) {
-                Value v;
-                const bool had = ReadOne(p, d.first, d.second, v);
-                devicesNow.emplace_back(had, v);
-            }
+            keep.insert(keep.end(), std::begin(kDeviceValues), std::end(kDeviceValues));
+        }
+        std::vector<std::pair<bool, Value>> keptNow; // had it, its value
+        for (const auto& k : keep) {
+            Value v;
+            const bool had = ReadOne(p, k.first, k.second, v);
+            keptNow.emplace_back(had, v);
         }
         bool fromIni = false, mpcRestored = false;
         int current = -1;
@@ -1143,7 +1403,8 @@ void CTvBackup::ApplyPending()
                     ClearPart(current);
                     mpcRestored |= (current == Mpc);
                 }
-            } else if (f[0] == L"v" && f.size() >= 5 && current >= 0 && IsStorePart(current) && !f[1].IsEmpty()) {
+            } else if (f[0] == L"v" && f.size() >= 5 && current >= 0 && IsStorePart(current) && !f[1].IsEmpty() &&
+                       BelongsToPart(current, f[2], f[3])) {
                 Put({ f[1][0], f[2], f[3], f[4] }, fromIni);
             }
         }
@@ -1154,11 +1415,11 @@ void CTvBackup::ApplyPending()
                 p.WriteString(kProvidersSection, kProvidersValue, ProvidersWithLogins(restored.value, &current));
             }
         }
-        for (size_t d = 0; d < devicesNow.size(); d++) {
-            if (devicesNow[d].first) {
-                Put(devicesNow[d].second, false);
+        for (size_t k = 0; k < keptNow.size(); k++) {
+            if (keptNow[k].first) {
+                Put(keptNow[k].second, false);
             } else {
-                p.DeleteValue(kDeviceValues[d].first, kDeviceValues[d].second);
+                p.DeleteValue(keep[k].first, keep[k].second);
             }
         }
         p.Flush(true);

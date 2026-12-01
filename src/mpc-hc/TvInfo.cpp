@@ -23,6 +23,7 @@
 #include "TvTracks.h"
 #include "TvLang.h"
 #include "TvNvApi.h"
+#include "TvMadVrVersion.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "MediaInfo/MediaInfoDLL.h"
@@ -955,11 +956,18 @@ void CTvInfo::AddDisplay(CMainFrame* pMainFrame, int level, std::vector<TvInfoLi
         }
     }
     if (level >= 1 && pMvr) {
-        LPWSTR ver = nullptr;
-        int chars = 0;
-        if (SUCCEEDED(pMvr->GetString("version", &ver, &chars)) && ver) {
-            Add(lines, L"madVR", CStringW(ver));
-            LocalFree(ver);
+        // madVR reports only its version number; its build (a test build keeps the release's number) is
+        // recognised from the file (TvMadVrVersion)
+        const TvMadVrBuild& b = CTvMadVrVersion::Detect();
+        if (b.found) {
+            Add(lines, L"madVR", CTvMadVrVersion::Summary());
+        } else {
+            LPWSTR ver = nullptr;
+            int chars = 0;
+            if (SUCCEEDED(pMvr->GetString("version", &ver, &chars)) && ver) {
+                Add(lines, L"madVR", CStringW(ver));
+                LocalFree(ver);
+            }
         }
     }
 }

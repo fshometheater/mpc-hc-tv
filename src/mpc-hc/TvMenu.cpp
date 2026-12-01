@@ -869,6 +869,7 @@ namespace
             case TvOpt::HoldSpeedupValues: return L"Holding Left / Right on a madVR value changes it faster the longer it's held";
             case TvOpt::ClockFormat: return L"Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour";
             case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
+            case TvOpt::MadVrBuild: return L"Which madVR the madVR pages are for; Auto recognises it from madVR's file";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
             case TvOpt::OverlayMode: return L"Own window works with any renderer; inside madVR for HDR passthrough";
@@ -3558,6 +3559,10 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
             return false;
         }
         if (vk == VK_LEFT || vk == VK_RIGHT) {
+            const RowKind k = m_rows[m_nFocus].kind;
+            if (!m_bTwoColumns && (k == RowKind::Option || k == RowKind::MadVrDevice)) {
+                return false; // a value of its own (madVR build, display): Left / Right change it as usual
+            }
             MoveColumn(vk == VK_RIGHT ? 1 : -1);
             return true;
         }
@@ -6143,6 +6148,13 @@ void CTvMenu::BuildRowsContent()
             window.text = L"madVR settings window (mouse)";
             window.data = MvActionSettingsWindow;
             m_rows.push_back(window);
+            // which madVR this is (detected from its file; Left / Right override it if that's wrong)
+            Row build;
+            build.kind = RowKind::Option;
+            build.data = static_cast<int>(TvOpt::MadVrBuild);
+            build.text = CTvMode::Label(TvOpt::MadVrBuild);
+            build.value.Format(L"%s  %s  %s", kTriLeft, CTvMode::ValueText(TvOpt::MadVrBuild).GetString(), kTriRight);
+            m_rows.push_back(build);
             break;
         }
         case Page::Video: {

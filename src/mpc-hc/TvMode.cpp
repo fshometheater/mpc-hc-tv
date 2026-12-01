@@ -21,6 +21,7 @@
 #include "stdafx.h"
 #include "TvMode.h"
 #include "TvMenu.h"
+#include "TvMadVrVersion.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "resource.h"
@@ -268,6 +269,8 @@ namespace
                 return pick(kClockNames, _countof(kClockNames));
             case TvOpt::LogoChoice:
                 return pick(kLogoNames, _countof(kLogoNames));
+            case TvOpt::MadVrBuild:
+                return CTvMadVrVersion::ChoiceText(v); // "Auto: 0.92.17 test build 210", "Release", "Test build"
             case TvOpt::BackgroundColour:
                 return v == CTvMode::kCustomBackground ? CStringW(L"Custom")
                                                        : CStringW(kBackgrounds[std::clamp(v, 0, static_cast<int>(_countof(kBackgrounds)) - 1)].name);
@@ -500,6 +503,7 @@ namespace
             { _T("ClockFormat"), L"Clock", Fmt::Named, 0, { 0, 1, 2 } },
             // no key: MPC-HC's own logo setting (Options > Player > Logo), read and written live
             { nullptr, L"Logo", Fmt::Named, 1, { 0, 1, 2 } },
+            { _T("MadVrBuild"), L"madVR build", Fmt::Named, 0, { 0, 1, 2 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

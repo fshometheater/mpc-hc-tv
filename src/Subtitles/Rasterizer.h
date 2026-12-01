@@ -73,7 +73,7 @@ struct COverlayData {
         , mOverlayHeight(overlayData.mOverlayHeight)
         , mOverlayPitch(overlayData.mOverlayPitch) {
         if (mOverlayPitch > 0 && mOverlayHeight > 0) {
-            uint64_t buffersize = mOverlayPitch * mOverlayHeight;
+            uint64_t buffersize = static_cast<uint64_t>(mOverlayPitch) * mOverlayHeight;
             if (buffersize <= 134217728ULL) {
                 mpOverlayBufferBody = (byte*)_aligned_malloc(buffersize, 16);
                 mpOverlayBufferBorder = (byte*)_aligned_malloc(buffersize, 16);

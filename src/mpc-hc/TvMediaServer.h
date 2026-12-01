@@ -49,6 +49,11 @@ public:
     };
     static Stream Parse(LPCWSTR url);
 
+    // A file starts opening: a stream's resume position is asked for now, while the stream opens
+    void Prefetch(LPCWSTR url);
+    // Where the file should start, while it opens (any thread; waits a little for the server's answer
+    // when it isn't in yet); 0 = from the start / not a stream
+    REFERENCE_TIME StartPosition(LPCWSTR url, REFERENCE_TIME duration);
     void OnMediaLoaded(CMainFrame* pMainFrame); // a file has opened
     void OnCloseMedia();                        // it's closing (the graph is still there)
     void Shutdown();                            // the player is closing: last reports out (a few seconds at most)
@@ -88,4 +93,14 @@ private:
         bool refused = false;   // the server didn't accept the key: no more reports for this file
         LONGLONG resumeTicks = 0, runTimeTicks = 0;
     } m_lookup;
+    struct Early {
+        CStringW url;
+        int id = 0;
+        ULONGLONG started = 0;
+        bool done = false, used = false;
+        Lookup found;
+    } m_early;
+    int m_earlyIds = 0;
+    static Lookup LookUp(const Stream& st);
+    static REFERENCE_TIME ResumeAt(const Lookup& found, REFERENCE_TIME duration);
 };

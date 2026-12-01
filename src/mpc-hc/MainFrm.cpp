@@ -17401,6 +17401,10 @@ bool CMainFrame::OpenMediaPrivate(CAutoPtr<OpenMediaData> pOMD)
                 reloadABRepeat = ABRepeat();
             }
 
+            if (!rtPos) {
+                rtPos = CTvMediaServer::Instance().StartPosition(fn, rtDur); // TV MODE: where the media server says
+            }
+
             auto* pMRU = &AfxGetAppSettings().MRU;
             if (pMRU->rfe_array.GetCount()) {
                 if (!rtPos && m_bRememberFilePos) {
@@ -21139,6 +21143,9 @@ void CMainFrame::OpenMediaInternal(CAutoPtr<OpenMediaData> pOMD)
     auto pFileData = dynamic_cast<const OpenFileData*>(pOMD.m_p);
     //auto pDVDData = dynamic_cast<const OpenDVDData*>(pOMD.m_p);
     auto pDeviceData = dynamic_cast<const OpenDeviceData*>(pOMD.m_p);
+    if (pFileData && !pFileData->fns.IsEmpty()) {
+        CTvMediaServer::Instance().Prefetch(pFileData->fns.GetHead()); // TV MODE: a stream's resume position, asked for now
+    }
 
     // if the tuner graph is already loaded, we just change its channel
     if (pDeviceData) {

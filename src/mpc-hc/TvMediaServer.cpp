@@ -353,7 +353,7 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
     }
     m_active = true;
     m_generation++;
-    m_lastPos = 0;
+    m_lastPos = pMainFrame->GetPos(); // the resume point when playback started there
     m_lastPaused = false;
     m_nearEnd = false;
     m_resumeChecked = !resume;
@@ -364,54 +364,131 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
         m_lookup.generation = m_generation;
     }
     if (report) {
-        Report(L"/Sessions/Playing", 0, false);
+        Report(L"/Sessions/Playing", pMainFrame->GetPos(), false); // already the resume point, usually
     }
     if (resume) {
-        const Stream st = m_stream;
-        const int generation = m_generation;
-        Post([this, st, generation] {
-            Lookup found;
-            found.generation = generation;
-            CStringA resp;
-            CStringW user;
-            DWORD status = Request(st, L"GET", L"/Users/Me", "", &resp);
-            rapidjson::Document d;
-            if (Ok(status) && !d.Parse(resp.GetString()).HasParseError()) {
-                user = JsonString(d, "Id");
-            }
-            if (user.IsEmpty() && !st.deviceId.IsEmpty() && !Refused(status)) {
-                resp.Empty();
-                status = Request(st, L"GET", L"/Sessions?DeviceId=" + st.deviceId, "", &resp);
-                if (Ok(status) && !d.Parse(resp.GetString()).HasParseError() && d.IsArray() && d.Size() > 0) {
-                    user = JsonString(d[0], "UserId");
-                }
-            }
-            found.refused = Refused(status);
-            if (IsSafeToken(user, 8, 64)) {
-                resp.Empty();
-                status = Request(st, L"GET", L"/Users/" + user + L"/Items/" + st.itemId, "", &resp);
-                if (!Ok(status) && !Refused(status)) {
-                    resp.Empty();
-                    status = Request(st, L"GET", L"/Items/" + st.itemId + L"?userId=" + user, "", &resp);
-                }
-                if (Ok(status) && !d.Parse(resp.GetString()).HasParseError() && d.IsObject()) {
-                    found.runTimeTicks = JsonInt64(d, "RunTimeTicks");
-                    if (d.HasMember("UserData")) {
-                        found.resumeTicks = JsonInt64(d["UserData"], "PlaybackPositionTicks");
-                    }
-                }
-            }
-            found.done = true;
+        // usually the position was asked for while the file opened, and playback already started there
+        bool started = false, asked = false;
+        {
             std::lock_guard<std::mutex> lock(m_mx);
-            if (m_lookup.generation == generation) {
-                found.refused |= m_lookup.refused;
-                m_lookup = found;
+            if (m_early.url == CStringW(pMainFrame->lastOpenFile) && m_early.done) {
+                started = m_early.used;
+                asked = true;
+                m_lookup = m_early.found;
+                m_lookup.generation = m_generation;
             }
-        });
+        }
+        m_resumeChecked = started;
+        if (!asked) {
+            const Stream st = m_stream;
+            const int generation = m_generation;
+            Post([this, st, generation] {
+                Lookup found = LookUp(st);
+                found.generation = generation;
+                std::lock_guard<std::mutex> lock(m_mx);
+                if (m_lookup.generation == generation) {
+                    found.refused |= m_lookup.refused;
+                    m_lookup = found;
+                }
+            });
+        }
     }
     if (!m_timer) {
-        m_timer = ::SetTimer(nullptr, 0, 1000, TimerProc);
+        m_timer = ::SetTimer(nullptr, 0, 250, TimerProc);
     }
+}
+
+CTvMediaServer::Lookup CTvMediaServer::LookUp(const Stream& st)
+{
+    Lookup found;
+    CStringA resp;
+    CStringW user;
+    DWORD status = Request(st, L"GET", L"/Users/Me", "", &resp);
+    rapidjson::Document d;
+    if (Ok(status) && !d.Parse(resp.GetString()).HasParseError()) {
+        user = JsonString(d, "Id");
+    }
+    if (user.IsEmpty() && !st.deviceId.IsEmpty() && !Refused(status)) {
+        resp.Empty();
+        status = Request(st, L"GET", L"/Sessions?DeviceId=" + st.deviceId, "", &resp);
+        if (Ok(status) && !d.Parse(resp.GetString()).HasParseError() && d.IsArray() && d.Size() > 0) {
+            user = JsonString(d[0], "UserId");
+        }
+    }
+    found.refused = Refused(status);
+    if (IsSafeToken(user, 8, 64)) {
+        resp.Empty();
+        status = Request(st, L"GET", L"/Users/" + user + L"/Items/" + st.itemId, "", &resp);
+        if (!Ok(status) && !Refused(status)) {
+            resp.Empty();
+            status = Request(st, L"GET", L"/Items/" + st.itemId + L"?userId=" + user, "", &resp);
+        }
+        if (Ok(status) && !d.Parse(resp.GetString()).HasParseError() && d.IsObject()) {
+            found.runTimeTicks = JsonInt64(d, "RunTimeTicks");
+            if (d.HasMember("UserData")) {
+                found.resumeTicks = JsonInt64(d["UserData"], "PlaybackPositionTicks");
+            }
+        }
+    }
+    found.done = true;
+    return found;
+}
+
+// Where to start from what the server said: not the first 30 s, not the last 5 %
+REFERENCE_TIME CTvMediaServer::ResumeAt(const Lookup& found, REFERENCE_TIME duration)
+{
+    const LONGLONG runTime = found.runTimeTicks > 0 ? found.runTimeTicks : duration;
+    if (found.resumeTicks > 30 * kSecond && (runTime <= 0 || found.resumeTicks < runTime / 20 * 19) &&
+            (duration <= 0 || found.resumeTicks < duration)) {
+        return found.resumeTicks;
+    }
+    return 0;
+}
+
+void CTvMediaServer::Prefetch(LPCWSTR url)
+{
+    if (!CTvMode::IsOn(TvOpt::ServerResume)) {
+        return;
+    }
+    const Stream st = Parse(url);
+    if (!st.valid) {
+        return;
+    }
+    int id;
+    {
+        std::lock_guard<std::mutex> lock(m_mx);
+        m_early = Early();
+        m_early.url = url;
+        m_early.id = id = ++m_earlyIds;
+        m_early.started = GetTickCount64();
+    }
+    Post([this, st, id] {
+        const Lookup found = LookUp(st);
+        std::lock_guard<std::mutex> lock(m_mx);
+        if (m_early.id == id) {
+            m_early.found = found;
+            m_early.done = true;
+            m_cv.notify_all();
+        }
+    });
+}
+
+REFERENCE_TIME CTvMediaServer::StartPosition(LPCWSTR url, REFERENCE_TIME duration)
+{
+    std::unique_lock<std::mutex> lock(m_mx);
+    if (!url || m_early.url.IsEmpty() || m_early.url != url) {
+        return 0;
+    }
+    // the stream itself took a while to open; give the server up to 3 s from the start of the open
+    const ULONGLONG waited = GetTickCount64() - m_early.started;
+    if (!m_early.done && waited < 3000) {
+        m_cv.wait_for(lock, std::chrono::milliseconds(3000 - waited), [this] { return m_early.done; });
+    }
+    if (!m_early.done) {
+        return 0; // too slow: the player moves there itself once the answer is in
+    }
+    m_early.used = true;
+    return ResumeAt(m_early.found, duration);
 }
 
 void CALLBACK CTvMediaServer::TimerProc(HWND, UINT, UINT_PTR, DWORD)
@@ -441,9 +518,9 @@ void CTvMediaServer::OnTimer()
     // start where the server says it was stopped, unless something else already moved (a /start time)
     if (!m_resumeChecked && lookup.done) {
         m_resumeChecked = true;
-        const LONGLONG runTime = lookup.runTimeTicks > 0 ? lookup.runTimeTicks : dur;
-        if (lookup.resumeTicks > 30 * kSecond && pos < 15 * kSecond && (runTime <= 0 || lookup.resumeTicks < runTime / 20 * 19)) { // not in the last 5 %
-            m_pMainFrame->SeekTo(lookup.resumeTicks);
+        const REFERENCE_TIME at = ResumeAt(lookup, dur);
+        if (at > 0 && pos < 15 * kSecond) {
+            m_pMainFrame->SeekTo(at);
             m_lastPos = lookup.resumeTicks;
             m_lastTick = now;
             if (CTvMode::IsOn(TvOpt::ServerReport)) {

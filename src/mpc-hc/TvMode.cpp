@@ -237,6 +237,8 @@ namespace
     // in the order of MPC-HC's AfterPlayback values
     const LPCWSTR kClockNames[] = { L"Windows setting", L"24-hour", L"12-hour" };
     const LPCWSTR kLogoNames[] = { L"MPC-HC", L"MPC-HC TV", L"Black" };
+    const LPCWSTR kLaserModeNames[] = { L"Measure only (no correction)", L"DBLE High", L"DBLE Low" };
+    const LPCWSTR kLaserViewNames[] = { L"Normal", L"Corrected areas", L"Split screen (left untouched)" };
     const LPCWSTR kAfterPlaybackNames[] = { L"Do nothing", L"Play the next file in the folder", L"Go back to the start",
                                             L"Turn the display off", L"Close the file", L"Exit the player" };
 
@@ -270,6 +272,10 @@ namespace
                 return pick(kClockNames, _countof(kClockNames));
             case TvOpt::LogoChoice:
                 return pick(kLogoNames, _countof(kLogoNames));
+            case TvOpt::LaserMode:
+                return pick(kLaserModeNames, _countof(kLaserModeNames));
+            case TvOpt::LaserView:
+                return pick(kLaserViewNames, _countof(kLaserViewNames));
             case TvOpt::MadVrBuild:
                 return CTvMadVrVersion::ChoiceText(v); // "Auto: 0.92.17 test build 210", "Release", "Test build"
             case TvOpt::BackgroundColour:
@@ -504,6 +510,11 @@ namespace
             { _T("ClockFormat"), L"Clock", Fmt::Named, 0, { 0, 1, 2 } },
             // no key: MPC-HC's own logo setting (Options > Player > Logo), read and written live
             { nullptr, L"Logo", Fmt::Named, 1, { 0, 1, 2 } },
+            // laser-dimming guard, test stage (TvLaserGuard reads the same keys)
+            { _T("LaserGuard"), L"Laser-dimming guard", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("LaserLookAheadMs"), L"Look-ahead", Fmt::Ms, 100, { 0, 100, 150, 200, 300, 400 } },
+            { _T("LaserMode"), L"Projector dimming mode", Fmt::Named, 1, { 1, 2, 0 } },
+            { _T("LaserView"), L"View", Fmt::Named, 0, { 0, 1, 2 } },
             { _T("MadVrBuild"), L"madVR build", Fmt::Named, 0, { 0, 1, 2 } },
             { _T("BackupAsk"), L"Choose the file each time", Fmt::OnOff, 0, { 0, 1 } },
             { _T("ServerReport"), L"Report playback to the server", Fmt::OnOff, 1, { 0, 1 } },

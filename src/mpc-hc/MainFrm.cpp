@@ -29,6 +29,7 @@
 #include "TvPrivacy.h" // TV MODE
 #include "TvMediaServer.h" // TV MODE
 #include "TvTracks.h" // TV MODE
+#include "TvLaserGuard.h" // TV MODE
 
 #include "GraphThread.h"
 #include "FGFilterLAV.h"
@@ -20354,6 +20355,7 @@ void CMainFrame::DoSeekTo(REFERENCE_TIME rtPos, bool bShowOSD /*= true*/)
         return;
     }
     OAFilterState fs = GetMediaState();
+    CTvLaserGuard::Flush(); // TV MODE: no frames from before the seek after it
 
     if (rtPos < 0) {
         rtPos = 0;

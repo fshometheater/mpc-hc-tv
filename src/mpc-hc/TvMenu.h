@@ -143,10 +143,10 @@ private:
         BarAddItem,    // the bar's "+" list: add this button (data = BarButton) or a separator
         OpenBackup,    // Settings: Backup and restore
         BackupPart,    // Backup / Restore page: one part on / off (data = CTvBackup::Part)
-        BackupNow,     // Backup page: back up the parts that are on
+        BackupNow,     // Backup page: back up the selected items
         BackupOpenList,// Backup page: restore from a backup (the list, or a file dialog)
         BackupFile,    // backups list: one file (data = index in m_backupList)
-        BackupRestoreNow, // Restore page: restore the parts that are on (OK twice)
+        BackupRestoreNow, // Restore page: restore the selected items (OK twice)
         BackupKeepDevices, // Restore page, backup from another PC: keep this PC's audio and display devices (on / off)
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
@@ -218,6 +218,12 @@ private:
     CTvBackup::Info m_backupInfo;
     CStringW m_strBackupMsg;
     bool m_bBackupNeedRestart = false;
+    // "Backed up at ..." on the Back up row for a few seconds after a backup (fades in and out), and the
+    // full result as that row's help line
+    CStringW m_strBackupDone, m_strBackupDoneHelp;
+    ULONGLONG m_nBackupDoneAt = 0;
+    int m_nBackupsThisRun = 0;
+    float BackupDoneAlpha(ULONGLONG now) const; // 0 hidden .. 1 fully shown
     bool m_bBackupKeepDevices = false; // restore from another PC: this PC's audio and display devices stay
     Page m_backupRestoreParent = Page::BackupFiles;
     void OpenBackupPage();

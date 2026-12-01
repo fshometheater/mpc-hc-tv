@@ -24,15 +24,15 @@ a full-screen overlay for watching from the couch with a remote. Everything work
 Back, and with the mouse too. Outside TV Mode it is the normal MPC-HC: its menus, keys, Options dialog
 and web interface are unchanged.
 
-> **Development build.** This is an early version (0.2.1). Settings and behaviour may still change
+> **Development build.** This is an early version (0.2.2). Settings and behaviour may still change
 > between builds. Feedback and bug reports are welcome in the Issues.
 
 > **madVR:** TV Mode's madVR pages were made and tested with **madVR 0.92.17 test build 210**
 > (madshi's HDR measurement build):
 > [announcement on AVS Forum](https://www.avsforum.com/posts/64465710/) ·
 > [download (madVRhdrMeasure210.zip)](https://madshi.net/madVRhdrMeasure210.zip).
-> The standard 0.92.17 release may store some settings differently, so not every madVR option may show
-> or work with it. Everything else in TV Mode works with any renderer.
+> The standard 0.92.17 release is recognised too: the pages show the settings of the build that's
+> installed. Everything else in TV Mode works with any renderer.
 
 <p align="center">
   <img src="../docs/screenshots/tv-mode.png" alt="MPC-HC TV's control bar over a film" width="100%">
@@ -88,6 +88,8 @@ and web interface are unchanged.
   Left / Right* (Appearance, off by default) speeds up a held key. In the **mini view**, Up / Down run
   through all settings as one list, and the two settings above and below show for a moment, rolling
   along with each move.
+- **madVR build detection**: the madVR pages recognise which madVR is installed (the 0.92.17 release or
+  test build 210) and show that build's own settings; madVR panel > Tools > *madVR build* sets it by hand.
 - **LAV pages**: bitstreaming, DRC, output formats, hardware decoding, RGB levels, deinterlacing.
 
 <p align="center">
@@ -105,6 +107,30 @@ and web interface are unchanged.
   <img src="../docs/screenshots/video-page.png" alt="Video page" width="60%">
 </p>
 
+### Media servers (Jellyfin, Emby, Plex)
+When an app starts the player with a **stream address** from a Jellyfin, Emby or Plex server:
+- **Resume**: playback starts where the server says the item was stopped, right from the first frame.
+- **Progress**: playing, the position, pause and stop are reported back, so the server's *Continue
+  watching* and watched status stay right (played to the end = watched).
+- **Tracks**: the audio and subtitle tracks chosen in the app are used when the address or the server
+  knows them.
+- **Access keys stay private**: an address's key or password is never kept in history, recent files,
+  Windows' recent items or the saved playlist, and the window title, the OSD and the web interface show it
+  as "hidden". The player talks only to the server in the address.
+- TV options > Player > *Jellyfin / Emby / Plex streams* turns reporting and resuming off. Local files are
+  not affected.
+
+### Backup and restore
+- Settings > **Backup and restore**: LAV Audio, LAV Video, LAV Splitter, madVR (all its settings and the
+  files they point to, such as 3DLUTs), TV Mode, keys and remote, MPC-HC's settings and shader files, and
+  optionally recent files / resume / window positions, in one file (`Documents\MPC-HC TV\Backups`, or a file
+  you choose each time). The row shows when the backup was made.
+- **Restore** lists the backups, lets you pick the parts, applies madVR at once and the rest after a
+  restart (offered right there). Subtitle download logins, the web interface and the downloader stay this
+  PC's; a backup from another PC can keep this PC's audio and display devices.
+- A backup file is treated as untrusted: network locations, access keys, external filters that aren't on
+  this PC and files aimed outside the backup folders are left out, and the result says so.
+
 ### TV options
 - **Look**: accent colour (presets or custom), background colour, menu and bar opacity, icon
   brightness, menu and bar size, font, the logo with no file (MPC-HC, MPC-HC TV or black), animation speed (Off to Slowest).
@@ -112,7 +138,8 @@ and web interface are unchanged.
 - **Player**: **Resume the last file on start** (started on its own, with no file from a media server,
   Explorer or the command line, the player carries on with the last file if it was stopped part-way),
   the pause screen, what Back does when nothing is open, and MPC-HC's own *remember file position*,
-  *open in fullscreen*, *leave fullscreen at the end* and *after playback*, changed from the remote.
+  *open in fullscreen*, *leave fullscreen at the end* and *after playback*, changed from the remote,
+  and the media server switches (report playback, resume where the server says).
 - **Seeking**: step, hold speed-up, smooth scrubbing, chapter snapping, MPC-HC's jump distances.
 - **Button / key mapping**: any key for any command, including holds (0.6 s, OK included) and the arrow
   keys, so a remote with few buttons goes a long way. Set, Set hold, Edit and Clear work from the
@@ -167,14 +194,20 @@ and web interface are unchanged.
 > and compare.
 
 madVR is not included; install it the usual way and select it under Options > Playback > Output. For
-the madVR pages use **madVR 0.92.17 test build 210**
+the madVR pages, **madVR 0.92.17 test build 210**
 ([download](https://madshi.net/madVRhdrMeasure210.zip),
-[announcement](https://www.avsforum.com/posts/64465710/)); see the note at the top.
+[announcement](https://www.avsforum.com/posts/64465710/)) or the 0.92.17 release; see the note at the top.
 
 ### Using it from a media server
-An app that can start an external player with a file can use `mpc-hc64.exe`; no extra arguments are needed.
-How to set that up depends on the app. MPC-HC's web interface (port 13579, `/variables.html`) works as before, so scripts that read
+An app that can start an external player with a file or a stream address can use `mpc-hc64.exe`; no extra arguments are needed.
+How to set that up depends on the app. If the app can pass a start position, add `/start` followed by it in
+milliseconds. MPC-HC's web interface (port 13579, `/variables.html`) works as before, so scripts that read
 `position`, `duration` and `state` keep working.
+
+With a Jellyfin, Emby or Plex **stream address**, the player resumes, reports progress and picks the app's
+tracks by itself (see [Media servers](#media-servers-jellyfin-emby-plex)); a `/start` given by the app wins
+over the server's position. If the media server handles resume, switch MPC-HC's own *remember file position*
+off.
 
 To open a file with the audio and subtitle tracks the server chose, add:
 
@@ -191,7 +224,7 @@ As with choosing "Off" in the player, `off` turns MPC-HC's subtitles setting off
 
 ### Updates
 Update checks are off by default; the installer has an option, and Options > Miscellaneous changes it
-later. The player compares its own version (MPC-HC TV 0.2.1) with this repository.
+later. The player compares its own version (MPC-HC TV 0.2.2) with this repository.
 
 ## Building
 
@@ -209,7 +242,7 @@ MPC-HC it is licensed under the **GPL-3.0** (see [COPYING.txt](../COPYING.txt)).
 [LAV Filters](https://github.com/clsid2/LAVFilters), [MediaInfo](https://mediaarea.net/MediaInfo) and
 [MPC Video Renderer](https://github.com/Aleksoid1978/VideoRenderer) as shipped with MPC-HC.
 
-Not affiliated with MPC-HC, madVR, LAV Filters, Emby or Jellyfin. The track lists follow the look and
+Not affiliated with MPC-HC, madVR, LAV Filters, Emby, Jellyfin or Plex. The track lists follow the look and
 behaviour of Emby's and Jellyfin's players; no code, icons or fonts were taken from them.
 
 The film behind the screenshots of the control bar, the info panel and the madVR mini view is [*Singularity*](https://studio.blender.org/films/singularity/)

@@ -37,6 +37,9 @@ namespace
         LPCWSTR note;
     };
     const KnownBuild kKnown[] = {
+        // the 0.92.17 release (madVR09217.zip), dated 2018-09-29
+        { L"9F684BA984344D5F578E1590D7D0A62B6B93386598FDFEE6B5AE0AA560BF7164", L"0.92.17", false, L"" },
+        { L"EDEED42DCFAAE84B9D827700862288B9B42066BCB5FACADB12175DE4BA6C3297", L"0.92.17", false, L"" },
         // madshi's HDR measurement build (madVRhdrMeasure210.zip), file version 0.92.17.0, dated 2026-02-11
         // (it stops working about February 2027)
         { L"C4093C6DFC2F549FAB5F08BC940587C6FCB35195F8A589B1130D58BF5E4460E4", L"0.92.17 test build 210", true, L"until Feb 2027" },

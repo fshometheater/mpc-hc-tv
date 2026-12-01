@@ -30,6 +30,7 @@
 #include "SettingsDefines.h"
 #include "InternalFiltersConfig.h"
 #include "PathUtils.h"
+#include "TvPrivacy.h" // TV MODE
 #include "WinAPIUtils.h"
 #include "CMPCTheme.h"
 #include "CMPCThemeUtil.h"
@@ -1095,7 +1096,7 @@ bool CPlayerPlaylistBar::PlaylistCanStripPath(CString path)
     return true;
 }
 
-bool CPlayerPlaylistBar::SaveMPCPlayList(CString fn, CTextFile::enc e)
+bool CPlayerPlaylistBar::SaveMPCPlayList(CString fn, CTextFile::enc e, bool skipSecrets /*= false*/)
 {
     CAppSettings& s = AfxGetAppSettings();
     CTextFile f;
@@ -1115,6 +1116,10 @@ bool CPlayerPlaylistBar::SaveMPCPlayList(CString fn, CTextFile::enc e)
     POSITION pos = m_pl.GetHeadPosition(), pos2;
     for (int i = 1; pos; i++) {
         CPlaylistItem& pli = m_pl.GetNext(pos);
+        if (skipSecrets && CTvPrivacy::PlaylistItemHasSecret(pli)) { // TV MODE: never in the remembered playlist
+            i--;
+            continue;
+        }
 
         CString idx;
         idx.Format(_T("%d"), i);
@@ -2001,7 +2006,7 @@ void CPlayerPlaylistBar::SavePlaylist(bool can_delay /* = false*/)
                     ::CreateDirectory(base, nullptr);
                 }
 
-                SaveMPCPlayList(p, CTextFile::UTF8);
+                SaveMPCPlayList(p, CTextFile::UTF8, true); // TV MODE: entries with an access key left out
             }
         } else if (p.FileExists()) {
             ::DeleteFile(p);

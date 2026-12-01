@@ -22,6 +22,7 @@
 #include "TvMode.h"
 #include "TvMenu.h"
 #include "TvMadVrVersion.h"
+#include "TvPrivacy.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "resource.h"
@@ -744,6 +745,7 @@ void CTvMode::ResumeAtStart(CMainFrame* pMainFrame)
 void CTvMode::OnMainFrameCreated(CMainFrame* pMainFrame)
 {
     auto& s = AfxGetAppSettings();
+    CTvPrivacy::PurgeStoredSecrets(); // history kept by older builds: entries with an access key go (any mode)
     if (RecommendedPending()) {
         ApplyRecommended();
         SetInt(_T("ApplyRecommended"), 0); // done

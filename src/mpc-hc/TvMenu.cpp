@@ -5989,7 +5989,12 @@ void CTvMenu::BuildRowsContent()
                 r.faded = !avail;
                 r.help = CTvBackup::PartNote(part);
                 if (!avail) {
-                    r.value = restore ? L"Not in this backup" : L"Nothing to back up";
+                    // backing up: a settings part with nothing stored is still at its defaults; the others say why
+                    r.value = restore ? L"Not in this backup"
+                              : part == CTvBackup::MadVr ? L"madVR not found"
+                              : part == CTvBackup::ShaderFiles ? L"No shader files"
+                              : part == CTvBackup::MpcHistory ? L"Nothing saved yet"
+                              : L"Defaults, nothing to back up";
                     r.toggle = -1;
                 }
                 m_rows.push_back(r);

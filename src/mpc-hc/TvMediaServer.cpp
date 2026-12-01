@@ -21,7 +21,9 @@
 #include "stdafx.h"
 #include "TvMediaServer.h"
 #include "TvMode.h"
+#include "TvPrivacy.h"
 #include "MainFrm.h"
+#include <atomic>
 #include "version_tv.h"
 #include "rapidjson/include/rapidjson/document.h"
 #include <winhttp.h>
@@ -37,6 +39,45 @@
 // Positions are in "ticks" of 100 ns, the same unit as DirectShow's REFERENCE_TIME.
 namespace
 {
+    // TvMode "ServerLog"=1 (no menu entry): what the player asks the server and what it answers, in
+    // %TEMP%\mpc-hc-tv-server.log; paths and answer codes only, never the key or the server's address
+    std::atomic<bool> g_log = false;
+    std::mutex g_logMx;
+
+    void Log(const CStringW& line)
+    {
+        if (!g_log) {
+            return;
+        }
+        wchar_t temp[MAX_PATH];
+        if (!GetTempPathW(MAX_PATH, temp)) {
+            return;
+        }
+        SYSTEMTIME t;
+        GetLocalTime(&t);
+        CStringW l;
+        l.Format(L"%02u:%02u:%02u.%03u %s\r\n", t.wHour, t.wMinute, t.wSecond, t.wMilliseconds, line.GetString());
+        const CStringA utf8(CW2A(l, CP_UTF8));
+        std::lock_guard<std::mutex> lock(g_logMx);
+        CFile f;
+        if (f.Open(CStringW(temp) + L"mpc-hc-tv-server.log", CFile::modeCreate | CFile::modeNoTruncate | CFile::modeWrite | CFile::shareDenyNone)) {
+            f.SeekToEnd();
+            f.Write(utf8.GetString(), utf8.GetLength());
+        }
+    }
+
+    // An address for the log: path and query only (no server address), secrets hidden
+    CStringW ForLog(LPCWSTR url)
+    {
+        CStringW u = CTvPrivacy::Redact(url);
+        const int scheme = u.Find(L"://");
+        if (scheme > 0) {
+            const int path = u.Find(L'/', scheme + 3);
+            u = path > 0 ? u.Mid(path) : CStringW(L"/");
+        }
+        return u;
+    }
+
     const DWORD kTimeoutMs = 4000;
     const ULONGLONG kProgressEveryMs = 10000;
     const REFERENCE_TIME kSecond = 10000000;
@@ -147,10 +188,19 @@ namespace
             }
             WinHttpCloseHandle(req);
         }
+        const DWORD error = status ? 0 : GetLastError();
         if (connect) {
             WinHttpCloseHandle(connect);
         }
         WinHttpCloseHandle(session);
+        if (g_log) {
+            CStringW l;
+            l.Format(L"%s %s -> %lu (%d bytes)", verb, (st.base + path).GetString(), status, response ? response->GetLength() : 0);
+            if (!status) {
+                l.AppendFormat(L" error %lu", error);
+            }
+            Log(l);
+        }
         return status;
     }
 
@@ -263,7 +313,10 @@ CTvMediaServer::Stream CTvMediaServer::Parse(LPCWSTR url)
         }
         pair = q.Tokenize(L"&", pos);
     }
-    if (!IsSafeToken(st.itemId, 8, 64) || !IsSafeToken(st.key, 16, 128) || !IsSafeBase(st.base)) {
+    // item ids: Jellyfin's are 32 hex digits, Emby's short numbers
+    if (!IsSafeToken(st.itemId, 1, 64) || !IsSafeToken(st.key, 16, 128) || !IsSafeBase(st.base)) {
+        Log(CStringW(L"not used: ") + (!IsSafeToken(st.itemId, 1, 64) ? L"item id" : !IsSafeBase(st.base) ? L"path" :
+            st.key.IsEmpty() ? L"no key in the address" : L"key") + L" not as expected");
         return st;
     }
     if (!IsSafeToken(st.mediaSourceId, 1, 64)) {
@@ -342,6 +395,7 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
         Stop(); // a new file without a close in between
     }
     m_pMainFrame = pMainFrame;
+    g_log = CTvMode::GetValue(_T("ServerLog"), 0) != 0;
     const bool report = CTvMode::IsOn(TvOpt::ServerReport);
     const bool resume = CTvMode::IsOn(TvOpt::ServerResume);
     if (!pMainFrame || (!report && !resume)) {
@@ -431,6 +485,12 @@ CTvMediaServer::Lookup CTvMediaServer::LookUp(const Stream& st)
         }
     }
     found.done = true;
+    if (g_log) {
+        CStringW l;
+        l.Format(L"lookup: user %s, resume %lld s, length %lld s%s", user.IsEmpty() ? L"NOT FOUND" : L"found",
+                 found.resumeTicks / 10000000, found.runTimeTicks / 10000000, found.refused ? L", key refused" : L"");
+        Log(l);
+    }
     return found;
 }
 
@@ -447,12 +507,20 @@ REFERENCE_TIME CTvMediaServer::ResumeAt(const Lookup& found, REFERENCE_TIME dura
 
 void CTvMediaServer::Prefetch(LPCWSTR url)
 {
+    g_log = CTvMode::GetValue(_T("ServerLog"), 0) != 0;
+    if (g_log && url && (_wcsnicmp(url, L"http://", 7) == 0 || _wcsnicmp(url, L"https://", 8) == 0)) {
+        Log(L"open " + ForLog(url));
+    }
     if (!CTvMode::IsOn(TvOpt::ServerResume)) {
         return;
     }
     const Stream st = Parse(url);
     if (!st.valid) {
         return;
+    }
+    if (g_log) {
+        Log(CStringW(L"stream: item ") + st.itemId + L", base \"" + st.base + L"\", device id " + (st.deviceId.IsEmpty() ? L"no" : L"yes") +
+            L", media source " + (st.mediaSourceId == st.itemId ? L"= item" : L"own"));
     }
     int id;
     {
@@ -488,7 +556,13 @@ REFERENCE_TIME CTvMediaServer::StartPosition(LPCWSTR url, REFERENCE_TIME duratio
         return 0; // too slow: the player moves there itself once the answer is in
     }
     m_early.used = true;
-    return ResumeAt(m_early.found, duration);
+    const REFERENCE_TIME at = ResumeAt(m_early.found, duration);
+    if (g_log) {
+        CStringW l;
+        l.Format(L"starts at %lld s (answer after %llu ms)", at / kSecond, GetTickCount64() - m_early.started);
+        Log(l);
+    }
+    return at;
 }
 
 void CALLBACK CTvMediaServer::TimerProc(HWND, UINT, UINT_PTR, DWORD)
@@ -520,6 +594,7 @@ void CTvMediaServer::OnTimer()
         m_resumeChecked = true;
         const REFERENCE_TIME at = ResumeAt(lookup, dur);
         if (at > 0 && pos < 15 * kSecond) {
+            Log(L"late answer: moved to the resume point");
             m_pMainFrame->SeekTo(at);
             m_lastPos = lookup.resumeTicks;
             m_lastTick = now;

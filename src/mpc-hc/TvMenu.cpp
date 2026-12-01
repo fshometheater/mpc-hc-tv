@@ -1217,6 +1217,29 @@ namespace
         return str;
     }
 
+    // A time of day as the TV option "Clock" says: Windows' own time format, or always 24-hour ("21:48") /
+    // 12-hour ("9:48 PM")
+    CStringW ClockTime(const SYSTEMTIME& st) {
+        wchar_t buf[64] = {};
+        const int clock = CTvMode::Get(TvOpt::ClockFormat);
+        const DWORD flags = clock == 0 ? TIME_NOSECONDS : 0;
+        LPCWSTR format = clock == 1 ? L"HH':'mm" : clock == 2 ? L"h':'mm tt" : nullptr;
+        if (!GetTimeFormatEx(LOCALE_NAME_USER_DEFAULT, flags, &st, format, buf, _countof(buf))) {
+            return L"";
+        }
+        return buf;
+    }
+
+    // When a backup was made ("2026-11-30 21:48" as stored in it), with its time in the "Clock" format
+    CStringW BackupWhen(const CStringW& created) {
+        SYSTEMTIME st = {};
+        if (swscanf_s(created, L"%hu-%hu-%hu %hu:%hu", &st.wYear, &st.wMonth, &st.wDay, &st.wHour, &st.wMinute) != 5) {
+            return created;
+        }
+        const CStringW time = ClockTime(st);
+        return time.IsEmpty() ? created : created.Left(created.Find(L' ')) + L" " + time;
+    }
+
     // "Ends at 21:48" in the user's time format
     CStringW EndsAt(REFERENCE_TIME remaining) {
         FILETIME ftNow;
@@ -1230,15 +1253,8 @@ namespace
         if (!FileTimeToLocalFileTime(&ftEnd, &ftLocal) || !FileTimeToSystemTime(&ftLocal, &st)) {
             return L"";
         }
-        wchar_t buf[64] = {};
-        // TV option "Clock": Windows' own time format, or always 24-hour ("21:48") / 12-hour ("9:48 PM")
-        const int clock = CTvMode::Get(TvOpt::ClockFormat);
-        const DWORD flags = clock == 0 ? TIME_NOSECONDS : 0;
-        LPCWSTR format = clock == 1 ? L"HH':'mm" : clock == 2 ? L"h':'mm tt" : nullptr;
-        if (!GetTimeFormatEx(LOCALE_NAME_USER_DEFAULT, flags, &st, format, buf, _countof(buf))) {
-            return L"";
-        }
-        return CStringW(L"Ends at ") + buf;
+        const CStringW time = ClockTime(st);
+        return time.IsEmpty() ? CStringW() : L"Ends at " + time;
     }
 
     // Scale factor from a TvOpt percentage option
@@ -5955,7 +5971,7 @@ void CTvMenu::BuildRowsContent()
             if (restore) {
                 info(L"Backup", m_backupInfo.name);
                 if (!m_backupInfo.created.IsEmpty()) {
-                    info(L"Made", m_backupInfo.created + (m_backupInfo.player.IsEmpty() ? CStringW() : L" with " + m_backupInfo.player));
+                    info(L"Made", BackupWhen(m_backupInfo.created) + (m_backupInfo.player.IsEmpty() ? CStringW() : L" with " + m_backupInfo.player));
                 }
                 if (m_backupInfo.otherPc) {
                     info(L"Made on another PC", CStringW());
@@ -6054,7 +6070,7 @@ void CTvMenu::BuildRowsContent()
                 Row r;
                 r.kind = RowKind::BackupFile;
                 r.data = i;
-                r.text = b.created.IsEmpty() ? b.name : b.created;
+                r.text = b.created.IsEmpty() ? b.name : BackupWhen(b.created);
                 int n = 0;
                 for (bool h : b.has) {
                     n += h ? 1 : 0;

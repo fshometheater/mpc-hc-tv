@@ -32,6 +32,7 @@
 #include "TvProbe.h"
 #include "TvScopes.h"
 #include "TvMadVrVersion.h"
+#include "TvPrivacy.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
 #include "LAVFilters/src/include/LAVAudioSettings.h"
 #include <functional>
@@ -11589,9 +11590,13 @@ void CTvMenu::RestartPlayer()
     wchar_t exe[MAX_PATH] = {};
     GetModuleFileNameW(nullptr, exe, MAX_PATH);
     CStringW args;
-    if (pMF->GetLoadState() == MLS::LOADED && !pMF->lastOpenFile.IsEmpty()) {
+    // the file goes through cmd inside quotes: a quote character in it would end them early and let the
+    // rest run as a command, so a web address gets it encoded (%22) and a name that can't be made safe
+    // is left out (the player then just starts again)
+    const CStringW file = CTvPrivacy::ForQuotedCommandLine(CStringW(pMF->lastOpenFile));
+    if (pMF->GetLoadState() == MLS::LOADED && !file.IsEmpty()) {
         const REFERENCE_TIME pos = pMF->m_wndSeekBar.HasDuration() ? pMF->m_wndSeekBar.GetPos() : 0;
-        args.Format(L"\"%s\" /start %lld", CStringW(pMF->lastOpenFile).GetString(), pos / 10000);
+        args.Format(L"\"%s\" /start %lld", file.GetString(), pos / 10000);
     }
     if (pMF->IsFullScreenMode()) {
         args += L" /fullscreen";

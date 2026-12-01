@@ -28,6 +28,7 @@
 #include "WebClientSocket.h"
 #include "text.h"
 #include "PathUtils.h"
+#include "TvPrivacy.h" // TV MODE
 
 #define MAX_HEADER_SIZE 512 * 1024
 #define MAX_DATA_SIZE 2 * 1024 * 1024
@@ -700,6 +701,7 @@ bool CWebClientSocket::OnControls(CStringA& hdr, CStringA& body, CStringA& mime)
         p.RemoveFileSpec();
         dir = (LPCTSTR)p;
     }
+    path = CTvPrivacy::Redact(path); // TV MODE: no access key in what the web interface serves
 
     OAFilterState fs = m_pMainFrame->GetMediaState();
     CString state;
@@ -756,6 +758,7 @@ bool CWebClientSocket::OnVariables(CStringA& hdr, CStringA& body, CStringA& mime
         p.RemoveFileSpec();
         dir = (LPCTSTR)p;
     }
+    path = CTvPrivacy::Redact(path); // TV MODE: no access key in what the web interface serves
 
     OAFilterState fs = m_pMainFrame->GetMediaState();
     CString state;
@@ -839,7 +842,8 @@ bool CWebClientSocket::OnStatus(CStringA& hdr, CStringA& body, CStringA& mime)
     // than evaluating it, so a backslash escape is shown as is: escaping "'"
     // as "\'" put a stray backslash into every title with an apostrophe. A line
     // break though stops the expression from matching at all.
-    CString filePath = (LPCTSTR)file;
+    CString filePath = CTvPrivacy::Redact((LPCTSTR)file); // TV MODE: no access key in what the web interface serves
+    title = CTvPrivacy::Redact(title);
     for (CString* str : { &title, &status, &filePath }) {
         str->Replace(_T('\r'), _T(' '));
         str->Replace(_T('\n'), _T(' '));
@@ -1431,7 +1435,7 @@ void CWebClientSocket::BuildStatusJSON(CMainFrame* pMainFrame, CStringA& body)
 
     body = "{";
     body += "\"file\":" + JSONString(pMainFrame->GetFileName());
-    body += ",\"path\":" + JSONString(pMainFrame->m_wndPlaylistBar.GetCurFileName());
+    body += ",\"path\":" + JSONString(CTvPrivacy::Redact(pMainFrame->m_wndPlaylistBar.GetCurFileName())); // TV MODE: no access key
     body.AppendFormat(",\"state\":%ld", fs);
     body += ",\"stateString\":" + JSONString(statestring);
     body.AppendFormat(",\"position\":%ld,\"duration\":%ld",
@@ -1467,7 +1471,7 @@ void CWebClientSocket::BuildPlaylistJSON(CMainFrame* pMainFrame, CStringA& body)
             items += ",";
         }
         items.AppendFormat("{\"index\":%d,\"label\":%s,\"duration\":%ld}",
-                           index, JSONString(pli.GetLabel()).GetString(),
+                           index, JSONString(CTvPrivacy::Redact(pli.GetLabel())).GetString(), // TV MODE: no access key
                            std::lround(pli.m_duration / 10000i64));
         index++;
     }

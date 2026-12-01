@@ -646,6 +646,9 @@
     <ClCompile Include="TvBackup.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
+    <ClCompile Include="TvPrivacy.cpp">
+      <Filter>Main View</Filter>
+    </ClCompile>
     <ClCompile Include="TvProbe.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
@@ -1273,6 +1276,9 @@
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvBackup.h">
+      <Filter>Main View</Filter>
+    </ClInclude>
+    <ClInclude Include="TvPrivacy.h">
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvProbe.h">

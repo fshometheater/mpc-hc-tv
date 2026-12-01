@@ -26,6 +26,7 @@
 #include "version.h"
 #include "TvMenu.h" // TV MODE
 #include "TvMode.h" // TV MODE
+#include "TvPrivacy.h" // TV MODE
 #include "TvTracks.h" // TV MODE
 
 #include "GraphThread.h"
@@ -16781,6 +16782,7 @@ void CMainFrame::OpenSetupWindowTitle(bool reset /*= false*/)
         }
     }
 
+    title = CTvPrivacy::Redact(title); // TV MODE: other programs can read window titles
     SetWindowText(title);
     m_Lcd.SetMediaTitle(title);
 }
@@ -24738,7 +24740,7 @@ CString CMainFrame::GetFileName()
             }
         }
         if (PathUtils::IsURL(path)) {
-            path = ShortenURL(path);
+            path = ShortenURL(CTvPrivacy::Redact(path)); // TV MODE: no access key in titles, messages, the web interface
         }
         return pli.m_bYoutubeDL ? path : PathUtils::StripPathOrUrl(path);
     }

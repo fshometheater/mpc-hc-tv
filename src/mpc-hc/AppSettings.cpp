@@ -28,6 +28,7 @@
 #include "ExceptionHandler.h"
 #include "PathUtils.h"
 #include "Translations.h"
+#include "TvPrivacy.h" // TV MODE
 #include "UpdateChecker.h"
 #include "WinAPIUtils.h"
 #include "moreuuids.h"
@@ -3285,6 +3286,9 @@ static bool MatchesHistoryExcludeFilter(const CStringW& lowerPath, const CString
 
 // Matching is case-insensitive: correct for local paths, and the friendlier choice for URLs.
 bool CAppSettings::IsExcludedFromHistory(LPCWSTR path) const {
+    if (CTvPrivacy::HasSecret(path)) {
+        return true; // TV MODE: an address with an access key / password in it is never kept
+    }
     if (sHistoryExcludeFilter.IsEmpty() && sHistoryExcludeFilterPrivate.IsEmpty()) {
         return false;
     }

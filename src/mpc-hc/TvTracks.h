@@ -73,4 +73,8 @@ public:
     static bool ParseLaunchSwitch(const CString& name, const CString& value); // false: not one of these
     static void ClearLaunchSwitches();
     static void ApplyLaunchSwitches(CMainFrame* pMainFrame);
+    static bool LaunchSwitchesGiven(); // the file now playing was opened with one of them
+    // The same choice from elsewhere (a media server's chosen tracks): audio / subtitle as the switches
+    // count them, 0 = leave as it is, subtitle -1 = off
+    static void SelectNth(CMainFrame* pMainFrame, int audio, int subtitle);
 };

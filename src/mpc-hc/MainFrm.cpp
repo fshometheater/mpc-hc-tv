@@ -26,6 +26,8 @@
 #include "version.h"
 #include "TvMenu.h" // TV MODE
 #include "TvMode.h" // TV MODE
+#include "TvPrivacy.h" // TV MODE
+#include "TvMediaServer.h" // TV MODE
 #include "TvTracks.h" // TV MODE
 #include "TvLaserGuard.h" // TV MODE
 
@@ -1280,6 +1282,7 @@ LRESULT CMainFrame::OnLAVPropPageCallback(WPARAM, LPARAM lParam)
 
 void CMainFrame::OnDestroy()
 {
+    CTvMediaServer::Instance().Shutdown(); // TV MODE: the media server's "stopped" report goes out first
     WTSUnRegisterSessionNotification();
     ShowTrayIcon(false);
     m_dropTarget.Revoke();
@@ -16782,6 +16785,7 @@ void CMainFrame::OpenSetupWindowTitle(bool reset /*= false*/)
         }
     }
 
+    title = CTvPrivacy::Redact(title); // TV MODE: other programs can read window titles
     SetWindowText(title);
     m_Lcd.SetMediaTitle(title);
 }
@@ -17396,6 +17400,10 @@ bool CMainFrame::OpenMediaPrivate(CAutoPtr<OpenMediaData> pOMD)
             if (reloadABRepeat) {
                 abRepeat = reloadABRepeat;
                 reloadABRepeat = ABRepeat();
+            }
+
+            if (!rtPos) {
+                rtPos = CTvMediaServer::Instance().StartPosition(fn, rtDur); // TV MODE: where the media server says
             }
 
             auto* pMRU = &AfxGetAppSettings().MRU;
@@ -21137,6 +21145,9 @@ void CMainFrame::OpenMediaInternal(CAutoPtr<OpenMediaData> pOMD)
     auto pFileData = dynamic_cast<const OpenFileData*>(pOMD.m_p);
     //auto pDVDData = dynamic_cast<const OpenDVDData*>(pOMD.m_p);
     auto pDeviceData = dynamic_cast<const OpenDeviceData*>(pOMD.m_p);
+    if (pFileData && !pFileData->fns.IsEmpty()) {
+        CTvMediaServer::Instance().Prefetch(pFileData->fns.GetHead()); // TV MODE: a stream's resume position, asked for now
+    }
 
     // if the tuner graph is already loaded, we just change its channel
     if (pDeviceData) {
@@ -24740,7 +24751,7 @@ CString CMainFrame::GetFileName()
             }
         }
         if (PathUtils::IsURL(path)) {
-            path = ShortenURL(path);
+            path = ShortenURL(CTvPrivacy::Redact(path)); // TV MODE: no access key in titles, messages, the web interface
         }
         return pli.m_bYoutubeDL ? path : PathUtils::StripPathOrUrl(path);
     }

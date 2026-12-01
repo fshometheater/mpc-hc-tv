@@ -47,6 +47,22 @@ Dropdowns that madVR stores as a number store the item index (0 = first item) un
 | do shadow recovery only if at least [x] / % of pixels / below nits | dynShadowBoost / dynShadowBoostPercent / dynShadowBoostNits | bool / ints |
 | custom gamut (not in the TV panel) | customGamut, customGamutRx..By | |
 
+### Only in the 0.92.17 release
+The release (madVR09217.zip, 2018-09-29) has none of the test build's dynamic tone mapping settings above
+(dynamicTuning, HSTM, custom TM curves, sky, flicker, M1 / M2, scene change, ...) and these instead; the TV
+panel shows whichever the installed madVR reports. `hdrHighlightRecovery` is 0..5 in both, called
+"highlight recovery strength" (none / low / medium / high / very high / are you nuts!?) in the release.
+
+| UI (madVR) | id | type / values |
+|---|---|---|
+| tone mapping curve | hdrToneMapCurve | 0 clipping, 1 BT.2390 (default), 2 arve custom curve |
+| custom curve peak nits / diffuse white | hdrToneMapCustomCurveNits / hdrToneMapCustomCurveDiffuseWhite | 1..10000 (200 / 100) |
+| custom curve data (loaded from a file; not in the TV panel) | hdrToneMapCustomCurveData | binary |
+| measure each frame's peak luminance | hdrMeasureFrameNits | bool |
+| desaturation | hdrDesatControl | 0 = 0%, 1..10 = 10..100% scaled to 10,000 nits (10 = v0.92.16, default), 11..20 = scaled to static metadata, 21..30 = scaled to measured peak |
+| limit gamut to ... [x] / target gamut | hdrLimitGamutBool / hdrLimitGamutStr | bool (on) / string (DCI-P3; target not in the TV panel) |
+| (trade quality) store custom pixel shader results in 16bit buffer instead of 32bit | rendering\tradeQuality\customShaders16f | bool |
+
 ## devices\<id>\calibration
 calibrate (text: disable calibration controls for this display | this display is already calibrated |
 calibrate this display by using yCMS | calibrate this display by using an external 3dlut file),

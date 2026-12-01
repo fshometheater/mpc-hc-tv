@@ -21,6 +21,8 @@
 #include "stdafx.h"
 #include "TvMode.h"
 #include "TvMenu.h"
+#include "TvMadVrVersion.h"
+#include "TvPrivacy.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "resource.h"
@@ -274,6 +276,8 @@ namespace
                 return pick(kLaserModeNames, _countof(kLaserModeNames));
             case TvOpt::LaserView:
                 return pick(kLaserViewNames, _countof(kLaserViewNames));
+            case TvOpt::MadVrBuild:
+                return CTvMadVrVersion::ChoiceText(v); // "Auto: 0.92.17 test build 210", "Release", "Test build"
             case TvOpt::BackgroundColour:
                 return v == CTvMode::kCustomBackground ? CStringW(L"Custom")
                                                        : CStringW(kBackgrounds[std::clamp(v, 0, static_cast<int>(_countof(kBackgrounds)) - 1)].name);
@@ -511,6 +515,10 @@ namespace
             { _T("LaserLookAheadMs"), L"Look-ahead", Fmt::Ms, 100, { 0, 100, 150, 200, 300, 400 } },
             { _T("LaserMode"), L"Projector dimming mode", Fmt::Named, 1, { 1, 2, 0 } },
             { _T("LaserView"), L"View", Fmt::Named, 0, { 0, 1, 2 } },
+            { _T("MadVrBuild"), L"madVR build", Fmt::Named, 0, { 0, 1, 2 } },
+            { _T("BackupAsk"), L"Choose the file each time", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("ServerReport"), L"Report playback to the server", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("ServerResume"), L"Resume where the server says", Fmt::OnOff, 1, { 0, 1 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },
@@ -750,6 +758,7 @@ void CTvMode::ResumeAtStart(CMainFrame* pMainFrame)
 void CTvMode::OnMainFrameCreated(CMainFrame* pMainFrame)
 {
     auto& s = AfxGetAppSettings();
+    CTvPrivacy::PurgeStoredSecrets(); // history kept by older builds: entries with an access key go (any mode)
     if (RecommendedPending()) {
         ApplyRecommended();
         SetInt(_T("ApplyRecommended"), 0); // done

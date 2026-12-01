@@ -36,6 +36,7 @@
 #include "PathUtils.h"
 #include "RedirectWaitDlg.h"
 #include "TvMode.h" // TV MODE
+#include "TvBackup.h" // TV MODE
 #include "Struct.h"
 #include "UpdateChecker.h"
 #include "WebServer.h"
@@ -2377,6 +2378,8 @@ BOOL CMPlayerCApp::InitInstance()
     // settings policies (newer-version warning + HKLM machine defaults) before
     // settings are read.
     ApplySettingsPolicies();
+
+    CTvBackup::ApplyPending(); // TV MODE: a settings restore staged before the restart, before the settings are read
 
     m_s->MigrateSettings(); // migrate old settings
     m_s->LoadSettings();    // read settings

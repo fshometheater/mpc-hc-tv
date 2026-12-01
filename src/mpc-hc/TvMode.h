@@ -78,6 +78,10 @@ enum class TvOpt {
     LaserLookAhead,  // ... its look-ahead in ms: the picture and the sound come this much later
     LaserMode,       // ... what it does: 0 measure only, 1 guard for DBLE High, 2 for DBLE Low
     LaserView,       // ... 0 normal, 1 colour the corrected areas (yellow / red / blue by how much), 2 split screen
+    MadVrBuild,      // which madVR the madVR pages are for: 0 auto (detected, see TvMadVrVersion), 1 release, 2 test build
+    BackupAsk,       // Backup and restore: choose the file each time (file dialog) instead of Documents\MPC-HC TV\Backups
+    ServerReport,    // a Jellyfin / Emby / Plex stream: tell the server what plays, where, and when it stops (see TvMediaServer)
+    ServerResume,    // ... and start where the server says it was stopped
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

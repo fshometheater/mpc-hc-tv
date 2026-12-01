@@ -31,6 +31,7 @@
 #include "TvOsdWindow.h"
 #include "TvProbe.h"
 #include "TvScopes.h"
+#include "TvMadVrVersion.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
 #include "LAVFilters/src/include/LAVAudioSettings.h"
 #include <functional>
@@ -870,6 +871,7 @@ namespace
             case TvOpt::ClockFormat: return L"Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour";
             case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
             case TvOpt::MadVrBuild: return L"Which madVR the madVR pages are for; Auto recognises it from madVR's file";
+            case TvOpt::BackupAsk: return L"Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
             case TvOpt::OverlayMode: return L"Own window works with any renderer; inside madVR for HDR passthrough";
@@ -5701,6 +5703,15 @@ void CTvMenu::Back()
         case Page::OptionsSection:
             ShowPage(Page::Main, m_nSectionFocus); // the sections are on the Settings page
             break;
+        case Page::Backup:
+            ShowPage(Page::Main, m_nMainFocus);
+            break;
+        case Page::BackupFiles:
+            ShowPage(Page::Backup, 0);
+            break;
+        case Page::BackupRestore:
+            ShowPage(m_backupRestoreParent, 0);
+            break;
         case Page::SubStyle:
             ShowPage(m_subStyleReturn == Page::None ? Page::Main : m_subStyleReturn, m_nSubStyleReturnFocus);
             break;
@@ -5828,6 +5839,12 @@ void CTvMenu::BuildRowsContent()
             advanced.icon = L"\xE713";
             m_rows.push_back(advanced);
 
+            Row backup;
+            backup.kind = RowKind::OpenBackup;
+            backup.text = L"Backup and restore";
+            backup.icon = L"\xE8F1"; // library / archive
+            m_rows.push_back(backup);
+
             Row desktop;
             desktop.kind = RowKind::DesktopMode;
             desktop.text = L"Switch to Desktop Mode";
@@ -5907,6 +5924,122 @@ void CTvMenu::BuildRowsContent()
             sep.data = static_cast<int>(BarButton::Separator);
             sep.text = TvText(L"Separator");
             m_rows.push_back(sep);
+            break;
+        }
+        case Page::Backup:
+        case Page::BackupRestore: {
+            // Backup and restore: the parts as switches (greyed when there's nothing of it: not set up yet,
+            // or not in the backup), then what to do
+            const bool restore = (m_page == Page::BackupRestore);
+            auto heading = [&](LPCWSTR text) {
+                Row h;
+                h.kind = RowKind::Heading;
+                h.text = text;
+                m_rows.push_back(h);
+            };
+            auto info = [&](LPCWSTR text, const CStringW& value) {
+                Row r;
+                r.kind = RowKind::Info;
+                r.text = text;
+                r.value = value;
+                r.skip = true; // shown; the focus passes over it
+                m_rows.push_back(r);
+            };
+            if (restore) {
+                info(L"Backup", m_backupInfo.name);
+                if (!m_backupInfo.created.IsEmpty()) {
+                    info(L"Made", m_backupInfo.created + (m_backupInfo.player.IsEmpty() ? CStringW() : L" with " + m_backupInfo.player));
+                }
+                if (m_backupInfo.has[CTvBackup::MadVr] && !m_backupInfo.madVr.IsEmpty()) {
+                    const TvMadVrBuild& now = CTvMadVrVersion::Detect();
+                    info(L"madVR in the backup", m_backupInfo.madVr +
+                         ((now.found && now.name.CompareNoCase(m_backupInfo.madVr) != 0) ? L" (installed: " + now.name + L")" : CStringW()));
+                }
+                heading(L"Restore");
+            } else {
+                heading(L"Back up");
+            }
+            for (int part = 0; part < CTvBackup::PartCount; part++) {
+                const bool avail = restore ? m_backupInfo.has[part] : m_backupAvail[part];
+                const bool on = avail && (restore ? m_restoreSel[part] : m_backupSel[part]);
+                Row r;
+                r.kind = RowKind::BackupPart;
+                r.data = part;
+                r.text = CTvBackup::PartName(part);
+                r.toggle = on ? 1 : 0;
+                r.faded = !avail;
+                if (!avail) {
+                    r.value = restore ? L"Not in this backup" : L"Nothing to back up";
+                    r.toggle = -1;
+                }
+                m_rows.push_back(r);
+            }
+            if (restore) {
+                Row go;
+                go.kind = RowKind::BackupRestoreNow;
+                go.text = m_bResetArmed ? L"Press OK again to restore" : L"Restore the parts that are on";
+                go.icon = L"\xE777"; // restore
+                m_rows.push_back(go);
+            } else {
+                Row now;
+                now.kind = RowKind::BackupNow;
+                now.text = L"Back up the parts that are on";
+                now.icon = L"\xE74E"; // save
+                m_rows.push_back(now);
+                heading(L"Restore");
+                Row open;
+                open.kind = RowKind::BackupOpenList;
+                open.text = L"Restore from a backup";
+                open.icon = L"\xE777";
+                m_rows.push_back(open);
+                heading(L"Options");
+                Row ask;
+                ask.kind = RowKind::Option;
+                ask.data = static_cast<int>(TvOpt::BackupAsk);
+                ask.text = CTvMode::Label(TvOpt::BackupAsk);
+                ask.toggle = CTvMode::IsOn(TvOpt::BackupAsk) ? 1 : 0;
+                ask.value.Format(L"%s  %s  %s", kTriLeft, CTvMode::ValueText(TvOpt::BackupAsk).GetString(), kTriRight);
+                m_rows.push_back(ask);
+                if (!CTvMode::IsOn(TvOpt::BackupAsk)) {
+                    info(L"Folder", CTvBackup::DefaultFolder());
+                }
+            }
+            if (!m_strBackupMsg.IsEmpty()) {
+                info(m_strBackupMsg, CStringW());
+            }
+            if (m_bBackupNeedRestart) {
+                Row restart;
+                restart.kind = RowKind::RestartPlayer;
+                restart.text = L"Restart the player now to finish";
+                restart.icon = L"\xE72C"; // refresh
+                m_rows.push_back(restart);
+            }
+            break;
+        }
+        case Page::BackupFiles: {
+            if (m_backupList.empty()) {
+                Row none;
+                none.kind = RowKind::Info;
+                none.text = L"No backups in " + CTvBackup::DefaultFolder();
+                m_rows.push_back(none);
+                break;
+            }
+            for (int i = 0; i < static_cast<int>(m_backupList.size()); i++) {
+                const CTvBackup::Info& b = m_backupList[i];
+                Row r;
+                r.kind = RowKind::BackupFile;
+                r.data = i;
+                r.text = b.created.IsEmpty() ? b.name : b.created;
+                int n = 0;
+                for (bool h : b.has) {
+                    n += h ? 1 : 0;
+                }
+                r.value.Format(L"%d part%s", n, n == 1 ? L"" : L"s");
+                if (b.has[CTvBackup::MadVr] && !b.madVr.IsEmpty()) {
+                    r.value += L" \x00B7 madVR " + b.madVr;
+                }
+                m_rows.push_back(r);
+            }
             break;
         }
         case Page::Advanced: {
@@ -6600,6 +6733,13 @@ bool CTvMenu::AdjustRow(int dir)
         }
         BuildRows();
         Render();
+    } else if (kind == RowKind::BackupPart) {
+        const int part = std::clamp(m_rows[m_nFocus].data, 0, CTvBackup::PartCount - 1);
+        bool* sel = m_page == Page::BackupRestore ? m_restoreSel : m_backupSel;
+        sel[part] = !sel[part];
+        m_bResetArmed = false; // a restore that was asking asks again for the new choice
+        BuildRows();
+        Render();
     } else if (kind == RowKind::OpenAudio || kind == RowKind::OpenSubtitles) {
         CycleTrack(kind, dir);
     } else if (kind == RowKind::LavSetting) {
@@ -7026,6 +7166,26 @@ void CTvMenu::Activate()
         }
         case RowKind::OpenAdvanced:
             OpenChild(Page::Advanced, 0);
+            break;
+        case RowKind::OpenBackup:
+            OpenBackupPage();
+            break;
+        case RowKind::BackupPart:
+            AdjustRow(+1); // OK switches it like Left / Right
+            break;
+        case RowKind::BackupNow:
+            BackupExport();
+            break;
+        case RowKind::BackupOpenList:
+            BackupOpenRestoreList();
+            break;
+        case RowKind::BackupFile:
+            if (row.data >= 0 && row.data < static_cast<int>(m_backupList.size())) {
+                BackupOpenFile(m_backupList[row.data].path);
+            }
+            break;
+        case RowKind::BackupRestoreNow:
+            BackupRestore();
             break;
         case RowKind::MpcOptions:
             // The overlay steps aside; MPC-HC's own dialog is used with the mouse.
@@ -8200,7 +8360,7 @@ void CTvMenu::RenderPanel()
     // Settings and TV options: label + value rows, no check column
     const bool isMain = (m_page == Page::Main || m_page == Page::Options || m_page == Page::OptionsSection || m_page == Page::SubStyle ||
                          m_page == Page::MadVR || m_page == Page::Lav || m_page == Page::Video || m_page == Page::Advanced ||
-                         m_page == Page::Quit);
+                         m_page == Page::Quit || m_page == Page::Backup || m_page == Page::BackupFiles || m_page == Page::BackupRestore);
     const int count = static_cast<int>(m_rows.size());
     // madVR live-adjust strip: just the focused row, small, at the top of the picture
     const bool compact = m_bMadVrCompact && m_page == Page::MadVR && m_nFocus >= 0 && m_nFocus < count;
@@ -8234,7 +8394,8 @@ void CTvMenu::RenderPanel()
     // TV options: wider, so values like "Seeking speed-up when holding ... Normal (default)" fit
     // (two columns, like madVR's HDR page: nearly the full width)
     const int widthPct = compact ? 50 : cols == 2 ? 112 : m_page == Page::Quit ? 30
-                         : (m_page == Page::OptionsSection || m_page == Page::MadVR) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle ? 42 : (isMain ? 44 : 50));
+                         : (m_page == Page::OptionsSection || m_page == Page::MadVR || m_page == Page::Backup || m_page == Page::BackupFiles ||
+                            m_page == Page::BackupRestore) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle ? 42 : (isMain ? 44 : 50));
     int panelW = std::min(outW - unit, std::max(unit * 12, outW * widthPct / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 120));
     if (compact) {
         // madVR mini view: as wide as the widest setting of this submenu needs (label, the widest value
@@ -8463,6 +8624,9 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::Lav ? (m_nLavPage == 1 ? L"LAV Video decoder" : L"LAV Audio decoder")
                     : m_page == Page::Video ? L"Video"
                     : m_page == Page::Advanced ? L"Advanced (mouse)"
+                    : m_page == Page::Backup ? L"Backup and restore"
+                    : m_page == Page::BackupFiles ? L"Restore from a backup"
+                    : m_page == Page::BackupRestore ? L"Restore"
                     : m_page == Page::Chapters ? L"Chapters"
                     : m_page == Page::Quit ? L"Power menu"
                     : m_page == Page::BarAdd ? L"Add to the bar"
@@ -8831,7 +8995,8 @@ void CTvMenu::RenderPanel()
             if (row.kind == RowKind::OpenAudio || row.kind == RowKind::OpenSubtitles || row.kind == RowKind::OpenOptions ||
                 row.kind == RowKind::OpenPicker || row.kind == RowKind::OpenSubStyle || row.kind == RowKind::OpenSection ||
                 row.kind == RowKind::MadVrOpenSub || row.kind == RowKind::OpenLav || row.kind == RowKind::OpenMadVr ||
-                row.kind == RowKind::OpenVideo || row.kind == RowKind::OpenAdvanced) {
+                row.kind == RowKind::OpenVideo || row.kind == RowKind::OpenAdvanced || row.kind == RowKind::OpenBackup ||
+                (row.kind == RowKind::BackupOpenList && !CTvMode::IsOn(TvOpt::BackupAsk))) {
                 text += L"  ";
                 text += kChevron;
             }
@@ -11162,6 +11327,117 @@ void CTvMenu::SwitchInfoKind()
 {
     const int cur = m_page == Page::AudioInfo ? 1 : m_page == Page::Scopes ? 2 : 0;
     ShowInfoTab((cur + 1) % InfoTabCount());
+}
+
+// Settings > Backup and restore: the parts on as last chosen (first time: all but MPC-HC's history), and
+// which of them there is anything of to back up
+void CTvMenu::OpenBackupPage()
+{
+    if (!m_bBackupInit) {
+        for (int part = 0; part < CTvBackup::PartCount; part++) {
+            m_backupSel[part] = CTvBackup::PartDefault(part);
+        }
+        m_bBackupInit = true;
+    }
+    for (int part = 0; part < CTvBackup::PartCount; part++) {
+        m_backupAvail[part] = CTvBackup::Available(part, m_pMadVr);
+    }
+    m_strBackupMsg.Empty();
+    m_bBackupNeedRestart = CTvBackup::HasPending();
+    if (m_bBackupNeedRestart) {
+        m_strBackupMsg = L"A restore is waiting for the player to restart";
+    }
+    OpenChild(Page::Backup, 0);
+}
+
+// Back up the parts that are on: into the backups folder, or where the file window says
+void CTvMenu::BackupExport()
+{
+    CStringW path;
+    if (CTvMode::IsOn(TvOpt::BackupAsk)) {
+        CFileDialog dlg(FALSE, L"mpctv", CTvBackup::NewFileName(), OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_HIDEREADONLY,
+                        L"MPC-HC TV backups (*.mpctv)|*.mpctv|All files (*.*)|*.*||", m_pMainFrame);
+        const CStringW folder = CTvBackup::DefaultFolder();
+        SHCreateDirectoryExW(nullptr, folder, nullptr);
+        dlg.m_ofn.lpstrInitialDir = folder;
+        if (dlg.DoModal() != IDOK) {
+            Render();
+            return;
+        }
+        path = dlg.GetPathName();
+    } else {
+        path = CTvBackup::DefaultFolder() + L"\\" + CTvBackup::NewFileName();
+    }
+    bool parts[CTvBackup::PartCount];
+    for (int part = 0; part < CTvBackup::PartCount; part++) {
+        parts[part] = m_backupSel[part] && m_backupAvail[part];
+    }
+    CTvBackup::Export(path, parts, m_pMadVr, m_strBackupMsg);
+    BuildRows();
+    Render();
+}
+
+// Restore: the backups in the folder (newest first), or a file window
+void CTvMenu::BackupOpenRestoreList()
+{
+    if (CTvMode::IsOn(TvOpt::BackupAsk)) {
+        CFileDialog dlg(TRUE, L"mpctv", nullptr, OFN_FILEMUSTEXIST | OFN_HIDEREADONLY,
+                        L"MPC-HC TV backups (*.mpctv)|*.mpctv|All files (*.*)|*.*||", m_pMainFrame);
+        const CStringW folder = CTvBackup::DefaultFolder();
+        dlg.m_ofn.lpstrInitialDir = folder;
+        if (dlg.DoModal() == IDOK) {
+            m_backupRestoreParent = Page::Backup;
+            BackupOpenFile(dlg.GetPathName());
+        } else {
+            Render();
+        }
+        return;
+    }
+    m_backupList = CTvBackup::List(CTvBackup::DefaultFolder());
+    OpenChild(Page::BackupFiles, 0);
+}
+
+// One backup: what's in it, its parts on (all it has but MPC-HC's history)
+void CTvMenu::BackupOpenFile(const CStringW& path)
+{
+    m_backupInfo = CTvBackup::ReadInfo(path);
+    if (!m_backupInfo.valid) {
+        m_strBackupMsg = L"Not an MPC-HC TV backup: " + m_backupInfo.name;
+        BuildRows();
+        Render();
+        return;
+    }
+    if (m_page == Page::BackupFiles) {
+        m_backupRestoreParent = Page::BackupFiles;
+    }
+    for (int part = 0; part < CTvBackup::PartCount; part++) {
+        m_restoreSel[part] = m_backupInfo.has[part] && CTvBackup::PartDefault(part);
+    }
+    m_strBackupMsg.Empty();
+    m_bBackupNeedRestart = false;
+    OpenChild(Page::BackupRestore, 0);
+}
+
+// Restore the parts that are on (the first OK asks, the second restores): madVR at once, the rest when
+// the player restarts
+void CTvMenu::BackupRestore()
+{
+    if (!m_bResetArmed) {
+        m_bResetArmed = true;
+        BuildRows();
+        Render();
+        return;
+    }
+    m_bResetArmed = false;
+    bool parts[CTvBackup::PartCount];
+    for (int part = 0; part < CTvBackup::PartCount; part++) {
+        parts[part] = m_restoreSel[part] && m_backupInfo.has[part];
+    }
+    bool needRestart = false;
+    CTvBackup::Import(m_backupInfo.path, parts, m_pMadVr, needRestart, m_strBackupMsg);
+    m_bBackupNeedRestart = needRestart || CTvBackup::HasPending();
+    BuildRows();
+    Render();
 }
 
 // Quit page > Restart player: start the player again with the current file at the current place (and

@@ -24,6 +24,7 @@
 #include <vector>
 #include <array>
 #include "TvInfo.h"
+#include "TvBackup.h"
 
 // Info > Scopes (waveform, tone curve; TvScopes.cpp) is held back from tv-mode for now: 0 = no Scopes
 // tab and nothing measured. Work on it continues on the feature/tv-scopes branch, where this is 1.
@@ -85,12 +86,13 @@ private:
     enum class Page { None, Bar, MiniSeek, Main, Audio, Subtitles, Options, VideoInfo, AudioInfo, ColourPicker, SubStyle, OptionsSection,
                       MadVR, Lav, Video, Advanced, Chapters, Pause, Scopes,
                       Quit,     // Quit: Back with nothing open (exit, fullscreen, restart)
-                      BarAdd }; // editing the bar in place: the "+" list (hidden buttons, a separator)
+                      BarAdd,   // editing the bar in place: the "+" list (hidden buttons, a separator)
+                      Backup, BackupFiles, BackupRestore }; // Settings > Backup and restore (TvBackup)
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
                p == Page::Chapters ||
-               p == Page::Video || p == Page::Advanced;
+               p == Page::Video || p == Page::Advanced || p == Page::Backup || p == Page::BackupFiles || p == Page::BackupRestore;
     }
     static bool IsInfoPage(Page p) { return p == Page::VideoInfo || p == Page::AudioInfo; }
 
@@ -139,10 +141,18 @@ private:
         ArrowRow,      // Button / key mapping: an arrow's tap / hold action during playback (data = slot 0-7)
         BarEditStart,  // Control bar > Buttons: edit the buttons on the bar itself
         BarAddItem,    // the bar's "+" list: add this button (data = BarButton) or a separator
+        OpenBackup,    // Settings: Backup and restore
+        BackupPart,    // Backup / Restore page: one part on / off (data = CTvBackup::Part)
+        BackupNow,     // Backup page: back up the selected items
+        BackupOpenList,// Backup page: restore from a backup (the list, or a file dialog)
+        BackupFile,    // backups list: one file (data = index in m_backupList)
+        BackupRestoreNow, // Restore page: restore the selected items (OK twice)
+        BackupKeepDevices, // Restore page, backup from another PC: keep this PC's audio and display devices (on / off)
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
-        return k == RowKind::Option || k == RowKind::LavSetting || k == RowKind::MadVrSetting;
+        return k == RowKind::Option || k == RowKind::LavSetting || k == RowKind::MadVrSetting || k == RowKind::BackupPart ||
+               k == RowKind::BackupKeepDevices;
     }
 
     struct Row {
@@ -198,6 +208,29 @@ private:
     CStringW MadVrPath(int index);
     int m_nMadVrSub = 0;        // madVR panel submenu (0 = the panel itself)
     int m_nMadVrSubFocus = 0;   // row to return to in the panel
+    // Backup and restore (TvBackup): which parts are on for a backup / a restore, what each has, the
+    // backups found, the one being restored, and the last result
+    bool m_backupSel[CTvBackup::PartCount] = {};
+    bool m_backupAvail[CTvBackup::PartCount] = {};
+    bool m_restoreSel[CTvBackup::PartCount] = {};
+    bool m_bBackupInit = false;
+    std::vector<CTvBackup::Info> m_backupList;
+    CTvBackup::Info m_backupInfo;
+    CStringW m_strBackupMsg;
+    bool m_bBackupNeedRestart = false;
+    // "Backed up at ..." on the Back up row for a few seconds after a backup (fades in and out), and the
+    // full result as that row's help line
+    CStringW m_strBackupDone, m_strBackupDoneHelp;
+    ULONGLONG m_nBackupDoneAt = 0;
+    int m_nBackupsThisRun = 0;
+    float BackupDoneAlpha(ULONGLONG now) const; // 0 hidden .. 1 fully shown
+    bool m_bBackupKeepDevices = false; // restore from another PC: this PC's audio and display devices stay
+    Page m_backupRestoreParent = Page::BackupFiles;
+    void OpenBackupPage();
+    void BackupExport();
+    void BackupOpenRestoreList();
+    void BackupOpenFile(const CStringW& path);
+    void BackupRestore();
     // LAV Audio / Video pages: settings changed through LAV's own interface on the running
     // filter, then saved the way MPC-HC's Options save them
     int m_nLavPage = 0; // 0 audio, 1 video

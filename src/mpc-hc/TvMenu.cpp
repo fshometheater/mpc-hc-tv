@@ -869,6 +869,7 @@ namespace
             case TvOpt::HoldSpeedupValues: return L"Holding Left / Right on a madVR value changes it faster the longer it's held";
             case TvOpt::ClockFormat: return L"Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour";
             case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
+            case TvOpt::MadVrBuild: return L"Which madVR the madVR pages are for; Auto recognises it from madVR's file";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
             case TvOpt::OverlayMode: return L"Own window works with any renderer; inside madVR for HDR passthrough";
@@ -1649,11 +1650,33 @@ namespace
             d.bigStep = 100;
             add(tmOn(d));
         }
+        // the 0.92.17 release's own tone mapping options (its test builds replaced them; each page shows only
+        // what the installed madVR reports, so these show with the release and the newer ones with test builds)
+        // (item lists from the release's own settings dialog, madHcCtrl.exe)
+        add(tmOn(MvIndex(MvHdr, L"hdr\\hdrToneMapCurve", L"Tone mapping curve", Names({ L"clipping", L"BT.2390", L"Arve custom curve" }))));
+        add(MvInt(MvHdr, L"hdr\\hdrToneMapCustomCurveNits", L"Custom curve peak nits", 1, 10000, 10, L" nits").If(L"hdr\\hdrToneMapCurve", L"2"));
+        add(MvInt(MvHdr, L"hdr\\hdrToneMapCustomCurveDiffuseWhite", L"Custom curve diffuse white", 1, 10000, 10, L" nits")
+                .If(L"hdr\\hdrToneMapCurve", L"2"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\hdrMeasureFrameNits", L"Measure each frame's peak luminance")));
+        {
+            std::vector<CStringW> desat = { L"0%" };
+            for (LPCWSTR scale : { L"10,000 nits", L"static metadata", L"measured peak" }) {
+                for (int p = 10; p <= 100; p += 10) {
+                    CStringW s;
+                    s.Format(L"%d%% scaled to %s%s", p, scale, (p == 100 && wcscmp(scale, L"10,000 nits") == 0) ? L" (v0.92.16)" : L"");
+                    desat.push_back(s);
+                }
+            }
+            add(tmOn(MvIndex(MvHdr, L"hdr\\hdrDesatControl", L"Desaturation", std::move(desat))));
+        }
+        add(tmOn(MvBool(MvHdr, L"hdr\\hdrLimitGamutBool", L"Limit gamut")));
         add(tmOn(MvIndex(MvHdr, L"hdr\\bakedInDesat", L"Global desaturation", pct(0, 200, 10, L" (recommended)"))));
         add(tmOn(MvIndex(MvHdr, L"hdr\\highlightSat", L"Highlight saturation",
                          Names({ L"-4", L"-3", L"-2", L"-1", L"balanced", L"+1", L"+2", L"+3", L"+4", L"+5" }))));
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrHueShift", L"Color tweaks for fire & explosions",
                          Names({ L"high strength", L"balanced", L"disabled" }))));
+        // the release calls it "highlight recovery strength" (none ... are you nuts!?), test build 210 "highlight
+        // recovery filter"; the same six levels in both
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrHighlightRecovery", L"Highlight recovery",
                          Names({ L"disabled", L"low", L"medium", L"high", L"very high", L"are you nuts!?" }))));
         add(tmOn(MvInt(MvHdr, L"hdr\\hdrHighlightRecoveryStrength", L"Highlight recovery strength", 0, 1000, 5)));
@@ -1891,6 +1914,7 @@ namespace
             { L"10bitChroma", L"Use 10-bit chroma buffer instead of 16-bit" },
             { L"10bitLuma", L"Use 10-bit image buffer instead of 16-bit" },
             { L"customShadersTv", L"Run custom pixel shaders in video levels instead of PC levels" },
+            { L"customShaders16f", L"Store custom pixel shader results in 16-bit buffer instead of 32-bit" }, // release 0.92.17 only
             { nullptr, L"Should not be used" },
             { L"halfDxvaDeintFramerate", L"Use half frame rate for DXVA deinterlacing" },
             { L"dxvaTrustMatrix", L"Trust DXVA color & levels conversion" },
@@ -3558,6 +3582,10 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
             return false;
         }
         if (vk == VK_LEFT || vk == VK_RIGHT) {
+            const RowKind k = m_rows[m_nFocus].kind;
+            if (!m_bTwoColumns && (k == RowKind::Option || k == RowKind::MadVrDevice)) {
+                return false; // a value of its own (madVR build, display): Left / Right change it as usual
+            }
             MoveColumn(vk == VK_RIGHT ? 1 : -1);
             return true;
         }
@@ -6143,6 +6171,13 @@ void CTvMenu::BuildRowsContent()
             window.text = L"madVR settings window (mouse)";
             window.data = MvActionSettingsWindow;
             m_rows.push_back(window);
+            // which madVR this is (detected from its file; Left / Right override it if that's wrong)
+            Row build;
+            build.kind = RowKind::Option;
+            build.data = static_cast<int>(TvOpt::MadVrBuild);
+            build.text = CTvMode::Label(TvOpt::MadVrBuild);
+            build.value.Format(L"%s  %s  %s", kTriLeft, CTvMode::ValueText(TvOpt::MadVrBuild).GetString(), kTriRight);
+            m_rows.push_back(build);
             break;
         }
         case Page::Video: {

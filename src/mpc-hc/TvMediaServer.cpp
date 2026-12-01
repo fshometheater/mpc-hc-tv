@@ -153,7 +153,7 @@ namespace
     DWORD Request(const CTvMediaServer::Stream& st, LPCWSTR verb, const CStringW& path, const CStringA& body, CStringA* response,
                   int maxBytes = 4 * 1024 * 1024)
     {
-        DWORD status = 0;
+        DWORD status = 0, error = 0;
         const CStringW agent = CStringW(L"MPC-HC TV/") + MPC_TV_VERSION_STR;
         HINTERNET session = WinHttpOpen(agent, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
         if (!session) {
@@ -201,10 +201,13 @@ namespace
                         *response += chunk;
                     }
                 }
+            } else {
+                error = GetLastError(); // why it failed, before closing anything resets it
             }
             WinHttpCloseHandle(req);
+        } else {
+            error = GetLastError();
         }
-        const DWORD error = status ? 0 : GetLastError();
         if (connect) {
             WinHttpCloseHandle(connect);
         }
@@ -293,22 +296,13 @@ namespace
 
 CTvMediaServer& CTvMediaServer::Instance()
 {
-    static CTvMediaServer instance;
-    return instance;
+    // Made once and never destroyed: a request still on its way when the player exits (a slow or
+    // unreachable server) must not find its mutex and queue gone; the process ending stops the worker.
+    static CTvMediaServer* instance = new CTvMediaServer();
+    return *instance;
 }
 
-CTvMediaServer::~CTvMediaServer()
-{
-    {
-        std::lock_guard<std::mutex> lock(m_mx);
-        m_quit = true;
-        m_jobs.clear();
-    }
-    m_cv.notify_all();
-    if (m_thread.joinable()) {
-        m_thread.detach(); // the process is ending; a request in flight must not hold it up
-    }
-}
+CTvMediaServer::~CTvMediaServer() = default; // never runs (see Instance)
 
 CTvMediaServer::Stream CTvMediaServer::Parse(LPCWSTR url)
 {
@@ -566,6 +560,7 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
     }
     m_active = true;
     m_tracksDone = !resume;
+    m_nLoadedAt = GetTickCount64();
     m_generation++;
     m_lastPos = pMainFrame->GetPos(); // the resume point when playback started there
     m_lastPaused = false;
@@ -867,10 +862,13 @@ REFERENCE_TIME CTvMediaServer::StartPosition(LPCWSTR url, REFERENCE_TIME duratio
     if (!url || m_early.url.IsEmpty() || m_early.url != url || !m_early.resume) {
         return 0;
     }
-    // the stream itself took a while to open; give the server up to 3 s from the start of the open
+    // the stream itself took a while to open; give the server up to 3 s from the start of the open (on the
+    // window's own thread, where the remote would stop responding, 1 s: a later answer still moves playback)
+    const bool uiThread = AfxGetApp() && GetCurrentThreadId() == AfxGetApp()->m_nThreadID;
+    const ULONGLONG limit = uiThread ? 1000 : 3000;
     const ULONGLONG waited = GetTickCount64() - m_early.started;
-    if (!m_early.done && waited < 3000) {
-        m_cv.wait_for(lock, std::chrono::milliseconds(3000 - waited), [this] { return m_early.done; });
+    if (!m_early.done && waited < limit) {
+        m_cv.wait_for(lock, std::chrono::milliseconds(limit - waited), [this] { return m_early.done; });
     }
     if (!m_early.done) {
         return 0; // too slow: the player moves there itself once the answer is in
@@ -894,6 +892,11 @@ void CTvMediaServer::ApplyTracks(const Lookup& lookup)
     }
     m_tracksDone = true;
     if (CTvTracks::LaunchSwitchesGiven() || (lookup.audioNth == 0 && lookup.subtitleNth == 0) || !m_pMainFrame) {
+        return;
+    }
+    // a late answer doesn't undo a track the user may have picked by now
+    if (GetTickCount64() - m_nLoadedAt > 5000) {
+        Log(L"the app's tracks came too late: left as they are");
         return;
     }
     CTvTracks::SelectNth(m_pMainFrame, lookup.audioNth, lookup.subtitleNth);
@@ -1006,6 +1009,10 @@ void CTvMediaServer::OnCloseMedia()
 void CTvMediaServer::Shutdown()
 {
     OnCloseMedia();
+    {
+        std::lock_guard<std::mutex> lock(m_mx);
+        m_quit = true; // nothing new from here on; what's queued (the last report) still goes out
+    }
     // let the last report go out, but don't hold the player's exit up for long
     std::unique_lock<std::mutex> lock(m_mx);
     m_cv.wait_for(lock, std::chrono::milliseconds(kTimeoutMs + 1000), [this] { return m_jobs.empty() && !m_busy; });

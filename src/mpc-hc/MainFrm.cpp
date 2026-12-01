@@ -27,6 +27,7 @@
 #include "TvMenu.h" // TV MODE
 #include "TvMode.h" // TV MODE
 #include "TvPrivacy.h" // TV MODE
+#include "TvMediaServer.h" // TV MODE
 #include "TvTracks.h" // TV MODE
 
 #include "GraphThread.h"
@@ -1280,6 +1281,7 @@ LRESULT CMainFrame::OnLAVPropPageCallback(WPARAM, LPARAM lParam)
 
 void CMainFrame::OnDestroy()
 {
+    CTvMediaServer::Instance().Shutdown(); // TV MODE: the media server's "stopped" report goes out first
     WTSUnRegisterSessionNotification();
     ShowTrayIcon(false);
     m_dropTarget.Revoke();

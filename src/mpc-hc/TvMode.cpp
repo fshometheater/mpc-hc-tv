@@ -506,6 +506,8 @@ namespace
             { nullptr, L"Logo", Fmt::Named, 1, { 0, 1, 2 } },
             { _T("MadVrBuild"), L"madVR build", Fmt::Named, 0, { 0, 1, 2 } },
             { _T("BackupAsk"), L"Choose the file each time", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("ServerReport"), L"Report playback to the server", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("ServerResume"), L"Resume where the server says", Fmt::OnOff, 1, { 0, 1 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

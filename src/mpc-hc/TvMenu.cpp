@@ -33,6 +33,7 @@
 #include "TvScopes.h"
 #include "TvMadVrVersion.h"
 #include "TvPrivacy.h"
+#include "TvMediaServer.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
 #include "LAVFilters/src/include/LAVAudioSettings.h"
 #include <functional>
@@ -835,8 +836,9 @@ namespace
           true, false, L"\xE768", { { 0, L"When it shows" }, { 4, L"What's on it" }, { 9, L"Button actions" } } },
         // the player around the bar: starting, pausing, the end of a file, Back; partly MPC-HC's own settings
         { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen, TvOpt::PauseScreenOn, TvOpt::PauseScreen,
-                       TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction },
-          false, false, L"\xE714", { { 0, L"Starting" }, { 3, L"When paused" }, { 5, L"At the end of a file" }, { 7, L"Keys" } } },
+                       TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction, TvOpt::ServerReport, TvOpt::ServerResume },
+          false, false, L"\xE714", { { 0, L"Starting" }, { 3, L"When paused" }, { 5, L"At the end of a file" }, { 7, L"Keys" },
+                                     { 8, L"Jellyfin / Emby streams" } } },
         { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekMode, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
                         TvOpt::ChapterSnap,
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
@@ -890,6 +892,8 @@ namespace
             case TvOpt::BackAction: return L"What Back / Esc does when no menu or bar is showing";
             case TvOpt::ResumeLast: return L"Started without a file: carry on with the last one if it was stopped part-way";
             case TvOpt::RememberFilePos: return L"MPC-HC carries on where a file was stopped (off if a media server handles resume)";
+            case TvOpt::ServerReport: return L"Playing a Jellyfin / Emby stream: the server shows it as playing and keeps the position";
+            case TvOpt::ServerResume: return L"Playing a Jellyfin / Emby stream: start where it was stopped last time";
             case TvOpt::LaunchFullscreen: return L"Files open in fullscreen";
             case TvOpt::ExitFullscreenAtEnd: return L"Back to the window when a file has played to the end";
             case TvOpt::AfterPlayback: return L"What happens when a file has played to the end";
@@ -4691,6 +4695,7 @@ void CTvMenu::CheckPauseScreen()
 void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
 {
     CTvProbe::Start(pMainFrame->m_pGB); // scopes measurement probe: only with MPCHC_TV_PROBE=1
+    CTvMediaServer::Instance().OnMediaLoaded(pMainFrame); // a Jellyfin / Emby stream: resume and report (any mode)
     m_nLoadedRenderer = AfxGetAppSettings().iDSVideoRendererType; // what this file plays with (Video page)
     if (AfxGetAppSettings().bTvMode) {
         pMainFrame->m_wndView.HideCursorNow(); // no arrow left in the middle of the picture at the start
@@ -4707,6 +4712,7 @@ void CTvMenu::OnCloseMedia()
     // and so is a seek preview.
     CTvProbe::Stop();
     CTvScopes::Stop();
+    CTvMediaServer::Instance().OnCloseMedia(); // where it stopped, while the position can still be read
     m_nLoadedRenderer = -1;
     CancelApplyTimer();
     ArmPauseTimer(0);

@@ -147,10 +147,12 @@ private:
         BackupOpenList,// Backup page: restore from a backup (the list, or a file dialog)
         BackupFile,    // backups list: one file (data = index in m_backupList)
         BackupRestoreNow, // Restore page: restore the parts that are on (OK twice)
+        BackupKeepDevices, // Restore page, backup from another PC: keep this PC's audio and display devices (on / off)
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
-        return k == RowKind::Option || k == RowKind::LavSetting || k == RowKind::MadVrSetting || k == RowKind::BackupPart;
+        return k == RowKind::Option || k == RowKind::LavSetting || k == RowKind::MadVrSetting || k == RowKind::BackupPart ||
+               k == RowKind::BackupKeepDevices;
     }
 
     struct Row {
@@ -216,6 +218,7 @@ private:
     CTvBackup::Info m_backupInfo;
     CStringW m_strBackupMsg;
     bool m_bBackupNeedRestart = false;
+    bool m_bBackupKeepDevices = false; // restore from another PC: this PC's audio and display devices stay
     Page m_backupRestoreParent = Page::BackupFiles;
     void OpenBackupPage();
     void BackupExport();

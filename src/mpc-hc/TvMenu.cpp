@@ -5950,6 +5950,9 @@ void CTvMenu::BuildRowsContent()
                 if (!m_backupInfo.created.IsEmpty()) {
                     info(L"Made", m_backupInfo.created + (m_backupInfo.player.IsEmpty() ? CStringW() : L" with " + m_backupInfo.player));
                 }
+                if (m_backupInfo.otherPc) {
+                    info(L"Made on another PC", CStringW());
+                }
                 if (m_backupInfo.has[CTvBackup::MadVr] && !m_backupInfo.madVr.IsEmpty()) {
                     const TvMadVrBuild& now = CTvMadVrVersion::Detect();
                     info(L"madVR in the backup", m_backupInfo.madVr +
@@ -5968,29 +5971,43 @@ void CTvMenu::BuildRowsContent()
                 r.text = CTvBackup::PartName(part);
                 r.toggle = on ? 1 : 0;
                 r.faded = !avail;
+                r.help = CTvBackup::PartNote(part);
                 if (!avail) {
                     r.value = restore ? L"Not in this backup" : L"Nothing to back up";
                     r.toggle = -1;
                 }
                 m_rows.push_back(r);
             }
+            if (restore && m_backupInfo.otherPc) {
+                // made on another PC: its devices may not exist here
+                Row keep;
+                keep.kind = RowKind::BackupKeepDevices;
+                keep.text = L"Keep this PC's audio and display devices";
+                keep.toggle = m_bBackupKeepDevices ? 1 : 0;
+                keep.help = L"This backup is from another PC: its audio output and display devices may not be here. "
+                            L"madVR's display settings belong to its displays";
+                m_rows.push_back(keep);
+            }
             if (restore) {
                 Row go;
                 go.kind = RowKind::BackupRestoreNow;
                 go.text = m_bResetArmed ? L"Press OK again to restore" : L"Restore the parts that are on";
                 go.icon = L"\xE777"; // restore
+                go.help = L"madVR and files at once; the rest when the player restarts";
                 m_rows.push_back(go);
             } else {
                 Row now;
                 now.kind = RowKind::BackupNow;
                 now.text = L"Back up the parts that are on";
                 now.icon = L"\xE74E"; // save
+                now.help = L"Saves one backup file with the parts that are on";
                 m_rows.push_back(now);
                 heading(L"Restore");
                 Row open;
                 open.kind = RowKind::BackupOpenList;
                 open.text = L"Restore from a backup";
                 open.icon = L"\xE777";
+                open.help = L"Pick a backup, then which of its parts to restore";
                 m_rows.push_back(open);
                 heading(L"Options");
                 Row ask;
@@ -5999,6 +6016,7 @@ void CTvMenu::BuildRowsContent()
                 ask.text = CTvMode::Label(TvOpt::BackupAsk);
                 ask.toggle = CTvMode::IsOn(TvOpt::BackupAsk) ? 1 : 0;
                 ask.value.Format(L"%s  %s  %s", kTriLeft, CTvMode::ValueText(TvOpt::BackupAsk).GetString(), kTriRight);
+                ask.help = OptionHelp(TvOpt::BackupAsk);
                 m_rows.push_back(ask);
                 if (!CTvMode::IsOn(TvOpt::BackupAsk)) {
                     info(L"Folder", CTvBackup::DefaultFolder());
@@ -6733,6 +6751,11 @@ bool CTvMenu::AdjustRow(int dir)
         }
         BuildRows();
         Render();
+    } else if (kind == RowKind::BackupKeepDevices) {
+        m_bBackupKeepDevices = !m_bBackupKeepDevices;
+        m_bResetArmed = false;
+        BuildRows();
+        Render();
     } else if (kind == RowKind::BackupPart) {
         const int part = std::clamp(m_rows[m_nFocus].data, 0, CTvBackup::PartCount - 1);
         bool* sel = m_page == Page::BackupRestore ? m_restoreSel : m_backupSel;
@@ -7171,6 +7194,7 @@ void CTvMenu::Activate()
             OpenBackupPage();
             break;
         case RowKind::BackupPart:
+        case RowKind::BackupKeepDevices:
             AdjustRow(+1); // OK switches it like Left / Right
             break;
         case RowKind::BackupNow:
@@ -8325,7 +8349,8 @@ int CTvMenu::MaxRows() const
     const int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
     const int pad = unit / 3;
     const int hintH = CTvMode::IsOn(TvOpt::KeyHints) ? unit * 7 / 10 : 0;
-    const int helpH = (m_page == Page::OptionsSection || m_page == Page::SubStyle) ? unit * 8 / 10 : 0; // as RenderPanel
+    const int helpH = (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Backup ||
+                       m_page == Page::BackupRestore) ? unit * 8 / 10 : 0; // as RenderPanel
     int bandTop = 0, bandBottom = 0;
     SettingsBand(outH, bandTop, bandBottom);
     const int avail = (m_page == Page::SubStyle) ? outH * 62 / 100 : bandBottom - bandTop;
@@ -8490,7 +8515,8 @@ void CTvMenu::RenderPanel()
     }
     const int listH = visible * rowH + 2 * carH;
     // TV options pages: one line explaining the focused option, between the list and the key hints
-    const bool hasHelp = (m_page == Page::OptionsSection || m_page == Page::SubStyle) && !compact;
+    const bool hasHelp = (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Backup ||
+                          m_page == Page::BackupRestore) && !compact;
     const int helpH = hasHelp ? unit * 8 / 10 : 0;
     const int panelH = pad + titleH + listH + helpH + hintH + pad;
     // the help and hint lines change with the focus: they crossfade along with the two rows
@@ -11413,6 +11439,7 @@ void CTvMenu::BackupOpenFile(const CStringW& path)
     for (int part = 0; part < CTvBackup::PartCount; part++) {
         m_restoreSel[part] = m_backupInfo.has[part] && CTvBackup::PartDefault(part);
     }
+    m_bBackupKeepDevices = m_backupInfo.otherPc; // from another PC: keep this one's devices unless switched off
     m_strBackupMsg.Empty();
     m_bBackupNeedRestart = false;
     OpenChild(Page::BackupRestore, 0);
@@ -11434,7 +11461,7 @@ void CTvMenu::BackupRestore()
         parts[part] = m_restoreSel[part] && m_backupInfo.has[part];
     }
     bool needRestart = false;
-    CTvBackup::Import(m_backupInfo.path, parts, m_pMadVr, needRestart, m_strBackupMsg);
+    CTvBackup::Import(m_backupInfo.path, parts, m_backupInfo.otherPc && m_bBackupKeepDevices, m_pMadVr, needRestart, m_strBackupMsg);
     m_bBackupNeedRestart = needRestart || CTvBackup::HasPending();
     BuildRows();
     Render();

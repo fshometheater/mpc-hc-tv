@@ -48,6 +48,7 @@ public:
         WORD port = 0;
         CStringW base;          // the path before "/Videos/" or "/library/parts/" ("" or e.g. "/emby", "/jellyfin")
         CStringW itemId, mediaSourceId, playSessionId, deviceId, key;
+        int audioIndex = -2, subtitleIndex = -2; // tracks chosen in the app, if the address names them (-2 = not)
         CStringW partId;        // Plex: the file part (the item it belongs to is looked up)
         CStringW clientId;      // Plex: this player's id, sent with every request
     };
@@ -100,7 +101,10 @@ private:
         bool refused = false;   // the server didn't accept the key: no more reports for this file
         LONGLONG resumeTicks = 0, runTimeTicks = 0;
         CStringW ratingKey;     // Plex: the item the file part belongs to
+        int audioNth = 0, subtitleNth = 0; // the app's chosen tracks, counted as CTvTracks::SelectNth does
     } m_lookup;
+    bool m_tracksDone = false;
+    void ApplyTracks(const Lookup& lookup);
     struct Early {
         CStringW url;
         int id = 0;

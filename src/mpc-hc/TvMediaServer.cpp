@@ -22,6 +22,7 @@
 #include "TvMediaServer.h"
 #include "TvMode.h"
 #include "TvPrivacy.h"
+#include "TvTracks.h"
 #include "MainFrm.h"
 #include <atomic>
 #include "version_tv.h"
@@ -366,7 +367,9 @@ CTvMediaServer::Stream CTvMediaServer::Parse(LPCWSTR url)
     st.base = path.Left(at);
     st.itemId = path.Mid(at + skip, idEnd - at - skip);
     CStringW leaf = lower.Mid(idEnd + 1);
-    if (!(leaf.Left(6) == L"stream" || leaf == L"master.m3u8" || leaf == L"main.m3u8" || leaf.Left(9) == L"universal")) {
+    // stream[.ext] (apps such as Plezy), original[.ext] (Emby Theater's external player)
+    if (!(leaf.Left(6) == L"stream" || leaf.Left(8) == L"original" || leaf == L"master.m3u8" || leaf == L"main.m3u8" ||
+          leaf.Left(9) == L"universal")) {
         return st;
     }
     // query: the key, the media source and the play session
@@ -387,6 +390,10 @@ CTvMediaServer::Stream CTvMediaServer::Parse(LPCWSTR url)
                 st.playSessionId = value;
             } else if (name == L"deviceid") {
                 st.deviceId = value;
+            } else if (name == L"audiostreamindex" && !Digits(value).IsEmpty() && value.GetLength() < 5) {
+                st.audioIndex = _wtoi(value);
+            } else if (name == L"subtitlestreamindex" && value.GetLength() < 5 && (value == L"-1" || !Digits(value).IsEmpty())) {
+                st.subtitleIndex = _wtoi(value);
             }
         }
         pair = q.Tokenize(L"&", pos);
@@ -544,6 +551,7 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
         return;
     }
     m_active = true;
+    m_tracksDone = !resume;
     m_generation++;
     m_lastPos = pMainFrame->GetPos(); // the resume point when playback started there
     m_lastPaused = false;
@@ -584,6 +592,16 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
                     m_lookup = found;
                 }
             });
+        }
+    }
+    {
+        Lookup now;
+        {
+            std::lock_guard<std::mutex> lock(m_mx);
+            now = m_lookup;
+        }
+        if (now.done) {
+            ApplyTracks(now); // the app's audio / subtitle choice, before much has played
         }
     }
     if (report) {
@@ -674,11 +692,42 @@ CTvMediaServer::Lookup CTvMediaServer::LookUp(const Stream& st)
     if (Ok(status) && !d.Parse(resp.GetString()).HasParseError()) {
         user = JsonString(d, "Id");
     }
-    if (user.IsEmpty() && !st.deviceId.IsEmpty() && !Refused(status)) {
+    // the app's session (its device id is in the address): who is playing (Emby has no /Users/Me), and the
+    // audio / subtitle tracks the app chose, when the address doesn't name them (Emby Theater reports them)
+    int audioIndex = st.audioIndex, subtitleIndex = st.subtitleIndex;
+    if (!st.deviceId.IsEmpty() && !Refused(status) && (user.IsEmpty() || audioIndex == -2 || subtitleIndex == -2)) {
         resp.Empty();
-        status = Request(st, L"GET", L"/Sessions?DeviceId=" + st.deviceId, "", &resp);
-        if (Ok(status) && !d.Parse(resp.GetString()).HasParseError() && d.IsArray() && d.Size() > 0) {
-            user = JsonString(d[0], "UserId");
+        const DWORD sessionStatus = Request(st, L"GET", L"/Sessions?DeviceId=" + st.deviceId, "", &resp);
+        if (user.IsEmpty()) {
+            status = sessionStatus;
+        }
+        if (Ok(sessionStatus) && !d.Parse(resp.GetString()).HasParseError() && d.IsArray() && d.Size() > 0) {
+            const rapidjson::Value* session = &d[0];
+            for (rapidjson::SizeType i = 0; i < d.Size(); i++) { // the one playing this item, if several
+                if (d[i].IsObject() && d[i].HasMember("NowPlayingItem") && JsonId(d[i]["NowPlayingItem"], "Id") == st.itemId) {
+                    session = &d[i];
+                    break;
+                }
+            }
+            if (user.IsEmpty()) {
+                user = JsonString(*session, "UserId");
+            }
+            const bool playingThis = session->HasMember("NowPlayingItem") && JsonId((*session)["NowPlayingItem"], "Id") == st.itemId;
+            if (playingThis && session->HasMember("PlayState") && (*session)["PlayState"].IsObject()) {
+                const rapidjson::Value& ps = (*session)["PlayState"];
+                if (audioIndex == -2 && ps.HasMember("AudioStreamIndex") && ps["AudioStreamIndex"].IsInt()) {
+                    audioIndex = ps["AudioStreamIndex"].GetInt();
+                }
+                if (subtitleIndex == -2 && ps.HasMember("SubtitleStreamIndex") && ps["SubtitleStreamIndex"].IsInt()) {
+                    subtitleIndex = ps["SubtitleStreamIndex"].GetInt();
+                }
+            }
+            if (g_log) {
+                CStringW l;
+                l.Format(L"session: %u found, playing this item %s, chosen audio %d, subtitle %d (-2 = none given)",
+                         d.Size(), playingThis ? L"yes" : L"no", audioIndex, subtitleIndex);
+                Log(l);
+            }
         }
     }
     found.refused = Refused(status);
@@ -693,6 +742,47 @@ CTvMediaServer::Lookup CTvMediaServer::LookUp(const Stream& st)
             found.runTimeTicks = JsonInt64(d, "RunTimeTicks");
             if (d.HasMember("UserData")) {
                 found.resumeTicks = JsonInt64(d["UserData"], "PlaybackPositionTicks");
+            }
+            // the server numbers all streams of the file together; the player counts audio tracks, and
+            // subtitle tracks inside the file, each from 1 (as /audiotrack and /subtitletrack do)
+            const rapidjson::Value* sources = JsonArray(d, "MediaSources");
+            const rapidjson::Value* source = sources && sources->Size() > 0 ? &(*sources)[0] : nullptr;
+            for (rapidjson::SizeType i = 0; sources && i < sources->Size(); i++) {
+                if (JsonId((*sources)[i], "Id") == st.mediaSourceId) {
+                    source = &(*sources)[i];
+                }
+            }
+            const rapidjson::Value* streams = source ? JsonArray(*source, "MediaStreams") : nullptr;
+            int audioN = 0, subN = 0;
+            bool externalSub = false;
+            for (rapidjson::SizeType i = 0; streams && i < streams->Size(); i++) {
+                const rapidjson::Value& s = (*streams)[i];
+                const CStringW type = JsonString(s, "Type");
+                const int index = static_cast<int>(JsonInt64(s, "Index"));
+                const bool external = s.HasMember("IsExternal") && s["IsExternal"].IsBool() && s["IsExternal"].GetBool();
+                if (type == L"Audio") {
+                    audioN++;
+                    if (index == audioIndex) {
+                        found.audioNth = audioN;
+                    }
+                } else if (type == L"Subtitle") {
+                    if (!external) {
+                        subN++;
+                    }
+                    if (index == subtitleIndex) {
+                        found.subtitleNth = external ? 0 : subN;
+                        externalSub = external;
+                    }
+                }
+            }
+            if (subtitleIndex == -1) {
+                found.subtitleNth = -1; // chosen: no subtitles
+            }
+            if (g_log && (audioIndex != -2 || subtitleIndex != -2)) {
+                CStringW l;
+                l.Format(L"tracks: audio %d of %d, subtitle %d of %d inside the file%s", found.audioNth, audioN, found.subtitleNth, subN,
+                         externalSub ? L" (the chosen subtitle is a separate file: left to the player's own choice)" : L"");
+                Log(l);
             }
         }
     }
@@ -779,6 +869,25 @@ REFERENCE_TIME CTvMediaServer::StartPosition(LPCWSTR url, REFERENCE_TIME duratio
     return at;
 }
 
+// Once per file: the audio / subtitle tracks the app chose, unless the command line already named them
+// (/audiotrack, /subtitletrack win) or the app chose nothing
+void CTvMediaServer::ApplyTracks(const Lookup& lookup)
+{
+    if (m_tracksDone) {
+        return;
+    }
+    m_tracksDone = true;
+    if (CTvTracks::LaunchSwitchesGiven() || (lookup.audioNth == 0 && lookup.subtitleNth == 0) || !m_pMainFrame) {
+        return;
+    }
+    CTvTracks::SelectNth(m_pMainFrame, lookup.audioNth, lookup.subtitleNth);
+    if (g_log) {
+        CStringW l;
+        l.Format(L"applied the app's tracks: audio %d, subtitle %d", lookup.audioNth, lookup.subtitleNth);
+        Log(l);
+    }
+}
+
 void CALLBACK CTvMediaServer::TimerProc(HWND, UINT, UINT_PTR, DWORD)
 {
     Instance().OnTimer();
@@ -804,6 +913,9 @@ void CTvMediaServer::OnTimer()
     if (lookup.refused) {
         Stop(); // the server doesn't take this key: nothing more to send
         return;
+    }
+    if (!m_tracksDone && lookup.done) {
+        ApplyTracks(lookup);
     }
     const OAFilterState state = m_pMainFrame->GetMediaState();
     const REFERENCE_TIME pos = m_pMainFrame->GetPos(), dur = m_pMainFrame->GetDur();

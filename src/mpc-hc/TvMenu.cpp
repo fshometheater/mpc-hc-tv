@@ -920,6 +920,7 @@ namespace
             case TvOpt::SubShadowOpacity: return L"How solid the shadow is";
             case TvOpt::SubMargin: return L"Distance of the subtitles from the bottom";
             case TvOpt::SubRelativeTo: return L"Place subtitles in the window or on the picture";
+            case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colours look like this too (signs lose their look)";
             default: return L"";
         }
     }
@@ -930,6 +931,7 @@ namespace
         { L"Border", { TvOpt::SubBorderStyle, TvOpt::SubOutlineWidth, TvOpt::SubOutlineOpacity,
                        TvOpt::SubShadowDepth, TvOpt::SubShadowOpacity } },
         { L"Position", { TvOpt::SubMargin, TvOpt::SubRelativeTo } },
+        { L"Subtitles with their own style", { TvOpt::SubOverrideStyled } },
     };
 
     std::map<CStringW, HFONT>* g_fontCache = nullptr;

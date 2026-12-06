@@ -119,6 +119,16 @@ namespace
                     s.eAfterPlayback = static_cast<CAppSettings::AfterPlayback>(*set);
                 }
                 return true;
+            case TvOpt::SubOverrideStyled:
+                // Same as Play > Subtitles > Override all styles: applies to the subtitles showing now
+                flag(s.bSubtitleOverrideAllStyles);
+                if (set) {
+                    if (CMainFrame* pMainFrame = AfxGetMainFrame()) {
+                        pMainFrame->UpdateSubtitleRenderingParameters();
+                        pMainFrame->RepaintVideo();
+                    }
+                }
+                return true;
             case TvOpt::LogoChoice:
                 // Options > Player > Logo: MPC-HC's default (-1), the TV logo, or the blank one (black)
                 if (get) {
@@ -544,6 +554,7 @@ namespace
             { nullptr, L"Remember file position", Fmt::OnOff, 0, { 0, 1 } },
             { nullptr, L"Leave fullscreen at the end", Fmt::OnOff, 1, { 0, 1 } },
             { nullptr, L"After playback", Fmt::Named, 0, Range(0, _countof(kAfterPlaybackNames) - 1, 1) },
+            { nullptr, L"Use this style for them too", Fmt::OnOff, 0, { 0, 1 } },
         };
         static_assert(_countof(defs) == static_cast<size_t>(TvOpt::Count), "one definition per TvOpt");
         return defs[static_cast<size_t>(opt)];

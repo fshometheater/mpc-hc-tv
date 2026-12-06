@@ -101,6 +101,7 @@ enum class TvOpt {
     RememberFilePos,     // Options > Player > History: remember file position
     ExitFullscreenAtEnd, // Options > Playback > Fullscreen: leave fullscreen at the end
     AfterPlayback,       // Play > After playback (MPC-HC's AfterPlayback values)
+    SubOverrideStyled,   // Play > Subtitles > Override all styles: subtitles with their own styles use the default style too
     Count
 };
 
@@ -114,7 +115,7 @@ inline bool IsSubtitleStyleOpt(TvOpt opt)
 inline bool IsMpcSettingOpt(TvOpt opt)
 {
     return IsSubtitleStyleOpt(opt) || opt == TvOpt::JumpSmall || opt == TvOpt::JumpMedium || opt == TvOpt::JumpLarge ||
-           (opt >= TvOpt::LaunchFullscreen && opt <= TvOpt::AfterPlayback) || opt == TvOpt::LogoChoice;
+           (opt >= TvOpt::LaunchFullscreen && opt <= TvOpt::SubOverrideStyled) || opt == TvOpt::LogoChoice;
 }
 
 // Switching between TV Mode and Desktop Mode, and the TV options.

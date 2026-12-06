@@ -551,7 +551,7 @@ namespace
             { nullptr, L"Remember file position", Fmt::OnOff, 0, { 0, 1 } },
             { nullptr, L"Leave fullscreen at the end", Fmt::OnOff, 1, { 0, 1 } },
             { nullptr, L"After playback", Fmt::Named, 0, Range(0, _countof(kAfterPlaybackNames) - 1, 1) },
-            { nullptr, L"Use my style", Fmt::OnOff, 0, { 0, 1 } },
+            { nullptr, L"Override styles", Fmt::OnOff, 0, { 0, 1 } },
         };
         static_assert(_countof(defs) == static_cast<size_t>(TvOpt::Count), "one definition per TvOpt");
         return defs[static_cast<size_t>(opt)];

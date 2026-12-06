@@ -8160,6 +8160,11 @@ bool CTvMenu::RepresentMenu()
     if (p.valid && g_content[p.slot]) {
         Present(ElemPreview, p.slot, p.x, p.y, p.radius, p.alpha, p.slideMode, p.slideDist);
     }
+    // the sample subtitle fades with the page too (it was left at the opacity it had when the page was drawn,
+    // often part-way into the fade-in)
+    if (m_hbmSubPreview && std::fabs(std::clamp(m_fFade, 0.0f, 1.0f) - m_subCacheFade) >= 0.002f) {
+        SendSubtitlePreview(std::clamp(m_fFade, 0.0f, 1.0f));
+    }
     return true;
 }
 
@@ -10047,20 +10052,34 @@ void CTvMenu::RenderSubtitlePreview()
 {
     // A sample line in MPC-HC's default subtitle style, at the chosen opacity. Drawn as two GDI
     // coverage masks (text, outline) composed with each part's own colour and opacity.
-    const RECT outRect = GetOutputRect(m_pOsd);
+    const STSStyle& st = AfxGetAppSettings().subtitlesDefStyle;
+    // Sized and placed like MPC-HC's subtitle renderer (RTS) does for a text subtitle in this style:
+    // relative to the picture ("Video") or to the whole output ("Window"; "Auto" is the window for
+    // text subtitles), with the style's sizes in 288-line script pixels of that area.
+    // madVR knows where the picture is in either drawing mode (TV Mode's own windows only know the whole
+    // window); without madVR the picture is taken as the whole output
+    RECT full = {}, video = {};
+    CComQIPtr<IMadVROsdServices> madVrOsd(m_pMadVr);
+    bool haveRects = madVrOsd && SUCCEEDED(madVrOsd->OsdGetVideoRects(&full, &video)) && full.right > full.left && full.bottom > full.top;
+    if (!haveRects) {
+        haveRects = m_pOsd && SUCCEEDED(m_pOsd->OsdGetVideoRects(&full, &video)) && full.right > full.left && full.bottom > full.top;
+    }
+    const RECT outRect = haveRects ? full : GetOutputRect(m_pOsd);
     const int outW = outRect.right - outRect.left;
     const int outH = outRect.bottom - outRect.top;
-    const STSStyle& st = AfxGetAppSettings().subtitlesDefStyle;
+    const bool relVideo = st.relativeTo == STSStyle::VIDEO && haveRects && video.right > video.left && video.bottom > video.top;
+    const RECT target = relVideo ? video : outRect;
+    const int targetW = target.right - target.left, targetH = target.bottom - target.top;
 
     // Rebuilt only when the style or the output size changes; otherwise the cached picture is
     // reused and only re-sent when the fade changed (this runs on every Render, i.e. every
     // animation tick and mouse move, and drawing it from scratch is expensive at 4K).
     const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
     CStringW key;
-    key.Format(L"%dx%d|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", outW, outH, CStringW(st.fontName).GetString(),
-               st.fontSize, st.fontScaleY, st.fontWeight, st.fItalic, st.borderStyle, st.outlineWidthX, st.outlineWidthY,
-               st.shadowDepthX, st.shadowDepthY, st.colors[0], st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3],
-               st.marginRect.bottom);
+    key.Format(L"%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", outW, outH, target.left,
+               target.top, target.right, target.bottom, CStringW(st.fontName).GetString(), st.fontSize, st.fontScaleY, st.fontWeight,
+               st.fItalic, st.borderStyle, st.outlineWidthX, st.outlineWidthY, st.shadowDepthX, st.shadowDepthY, st.colors[0],
+               st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], st.marginRect.bottom);
     if (key == m_subCacheKey && !m_subCache.empty()) {
         if (m_hbmSubPreview && std::fabs(fade - m_subCacheFade) < 0.002f) {
             return; // nothing changed on screen
@@ -10069,46 +10088,59 @@ void CTvMenu::RenderSubtitlePreview()
         return;
     }
 
-    const float scale = outH / 288.0f; // default style sizes are in 288-line script pixels
-    const int fontPx = std::max(12, static_cast<int>(st.fontSize * scale * st.fontScaleY / 100.0));
-    const int outline = static_cast<int>(std::max(st.outlineWidthX, st.outlineWidthY) * scale + 0.5);
-    const int shadow = static_cast<int>(std::max(st.shadowDepthX, st.shadowDepthY) * scale + 0.5);
+    const float scale = targetH / 288.0f; // default style sizes are in 288-line script pixels of the area
+    // RTS makes its font with a positive height (the whole character cell, CreateFont's convention),
+    // so the same here: a negative height (the letters alone) came out about a third bigger
+    const int fontPx = std::max(12, static_cast<int>(st.fontSize * scale * st.fontScaleY / 100.0 + 0.5));
+    // Outline and shadow are NOT scaled with the area: for text subtitles and the player's own style RTS takes
+    // their widths in screen pixels (no ScaledBorderAndShadow). A width under one pixel is drawn one pixel wide
+    // at a share of its opacity, which is how a thinner edge looks.
+    const double outlineW = std::max(st.outlineWidthX, st.outlineWidthY);
+    const int outline = outlineW > 0.0 ? std::max(1, static_cast<int>(outlineW + 0.5)) : 0;
+    const float outlineShare = outlineW > 0.0 && outlineW < 1.0 ? static_cast<float>(outlineW) : 1.0f;
+    const int shadow = static_cast<int>(std::max(st.shadowDepthX, st.shadowDepthY) + 0.5);
     const int marginPx = static_cast<int>(st.marginRect.bottom * scale + 0.5);
     const bool box = (st.borderStyle == 1); // opaque box instead of an outline
     LPCWSTR text = L"This is how your subtitles look";
 
-    HFONT font = CreateFontW(-fontPx, 0, 0, 0, st.fontWeight, st.fItalic, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
+    // Drawn at kSS times the size and averaged down, as RTS draws its glyphs far bigger and scales them
+    // down: at the real size Windows' hinting snaps stems to whole pixels, which looked bolder and narrower
+    constexpr int kSS = 4;
+    HFONT font = CreateFontW(fontPx * kSS, 0, 0, 0, st.fontWeight, st.fItalic, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
                              CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, DEFAULT_PITCH, CStringW(st.fontName));
-    SIZE sz = {};
+    SIZE szBig = {};
     {
         HDC hdcScreen = GetDC(nullptr);
         HGDIOBJ old = SelectObject(hdcScreen, font);
-        GetTextExtentPoint32W(hdcScreen, text, static_cast<int>(wcslen(text)), &sz);
+        GetTextExtentPoint32W(hdcScreen, text, static_cast<int>(wcslen(text)), &szBig);
         SelectObject(hdcScreen, old);
         ReleaseDC(nullptr, hdcScreen);
     }
-    const int boxPad = box ? std::max(outline, fontPx / 10) : outline; // the box needs a little room even at width 0
+    const SIZE sz = { (szBig.cx + kSS - 1) / kSS, (szBig.cy + kSS - 1) / kSS }; // at the real size
+    const int boxPad = outline; // RTS's opaque box is the text's character cell grown by the outline width
     const int padX = boxPad * 2 + fontPx / 4, padY = boxPad * 2 + fontPx / 8;
     const int w = std::min(outW, static_cast<int>(sz.cx) + padX * 2 + shadow);
     const int h = static_cast<int>(sz.cy) + padY * 2 + shadow;
+    const int wBig = w * kSS, hBig = h * kSS;
 
-    CDibCanvas textMask(w, h), outlineMask(w, h), shadowMask(w, h), out(w, h);
-    if (!textMask.IsValid() || !outlineMask.IsValid() || !shadowMask.IsValid() || !out.IsValid()) {
+    CDibCanvas textMask(wBig, hBig), outlineMask(wBig, hBig), shadowMask(wBig, hBig);
+    if (!textMask.IsValid() || !outlineMask.IsValid() || !shadowMask.IsValid()) {
         DeleteObject(font); // made with CreateFontW here, not cached
         return;
     }
-    // Coverage masks: the text alone, or text + outline (or the box), optionally offset (shadow)
+    // Coverage masks (at kSS times the size): the text alone, or text + outline (or the box), optionally
+    // offset (shadow)
     auto drawMask = [&](CDibCanvas& c, bool withBorder, int off) {
         HDC hdc = c.DC();
-        RECT all = { 0, 0, w, h };
+        RECT all = { 0, 0, wBig, hBig };
         FillSolid(hdc, all, RGB(0, 0, 0));
         SetBkMode(hdc, TRANSPARENT);
         SetTextColor(hdc, RGB(255, 255, 255));
         HGDIOBJ old = SelectObject(hdc, font);
-        const int x = padX + off, y = padY + off;
+        const int x = (padX + off) * kSS, y = (padY + off) * kSS;
         if (withBorder && box) {
-            RECT rb = { x - boxPad - fontPx / 8, y - boxPad, x + static_cast<int>(sz.cx) + boxPad + fontPx / 8,
-                        y + static_cast<int>(sz.cy) + boxPad };
+            RECT rb = { x - boxPad * kSS, y - boxPad * kSS, x + static_cast<int>(szBig.cx) + boxPad * kSS,
+                        y + static_cast<int>(szBig.cy) + boxPad * kSS };
             FillSolid(hdc, rb, RGB(255, 255, 255));
         } else if (withBorder && outline > 0) {
             // Text outline in one go: the glyph outlines as a path, filled and stroked with a
@@ -10117,7 +10149,7 @@ void CTvMenu::RenderSubtitlePreview()
             TextOutW(hdc, x, y, text, static_cast<int>(wcslen(text)));
             EndPath(hdc);
             LOGBRUSH lb = { BS_SOLID, RGB(255, 255, 255), 0 };
-            HPEN pen = ExtCreatePen(PS_GEOMETRIC | PS_SOLID | PS_ENDCAP_ROUND | PS_JOIN_ROUND, outline * 2, &lb, 0, nullptr);
+            HPEN pen = ExtCreatePen(PS_GEOMETRIC | PS_SOLID | PS_ENDCAP_ROUND | PS_JOIN_ROUND, outline * 2 * kSS, &lb, 0, nullptr);
             HBRUSH brush = CreateSolidBrush(RGB(255, 255, 255));
             HGDIOBJ oldPen = SelectObject(hdc, pen);
             HGDIOBJ oldBrush = SelectObject(hdc, brush);
@@ -10140,17 +10172,29 @@ void CTvMenu::RenderSubtitlePreview()
 
     // Compose: text over outline over shadow, each with its own colour and opacity (alpha 0 = opaque).
     const COLORREF tc = st.colors[0], oc = st.colors[2], sc = st.colors[3];
-    const float ta = (255 - st.alpha[0]) / 255.0f, oa = (255 - st.alpha[2]) / 255.0f;
+    const float ta = (255 - st.alpha[0]) / 255.0f, oa = (255 - st.alpha[2]) / 255.0f * (box ? 1.0f : outlineShare);
     const float sa = shadow > 0 ? (255 - st.alpha[3]) / 255.0f : 0.0f;
     const BYTE* pt = textMask.Bits();
     const BYTE* po = outlineMask.Bits();
     const BYTE* ps = shadowMask.Bits();
     m_subCache.assign(static_cast<size_t>(w) * h * 4, 0);
     BYTE* pd = m_subCache.data();
+    // each pixel's coverage: the average of its kSS x kSS samples
+    auto cover = [&](const BYTE* mask, int px, int py) {
+        int sum = 0;
+        for (int sy = 0; sy < kSS; sy++) {
+            const BYTE* row = mask + (static_cast<size_t>(py * kSS + sy) * wBig + static_cast<size_t>(px) * kSS) * 4;
+            for (int sx = 0; sx < kSS; sx++) {
+                sum += row[sx * 4];
+            }
+        }
+        return sum / (255.0f * kSS * kSS);
+    };
     for (int i = 0; i < w * h; i++) {
-        const float t = pt[i * 4] / 255.0f * ta;
-        const float o = po[i * 4] / 255.0f * oa * (1.0f - t);
-        const float s = ps[i * 4] / 255.0f * sa * std::max(0.0f, 1.0f - t - o);
+        const int px = i % w, py = i / w;
+        const float t = cover(pt, px, py) * ta;
+        const float o = cover(po, px, py) * oa * (1.0f - t);
+        const float s = cover(ps, px, py) * sa * std::max(0.0f, 1.0f - t - o);
         const float a = t + o + s;
         if (a <= 0.0f) {
             continue;
@@ -10163,9 +10207,12 @@ void CTvMenu::RenderSubtitlePreview()
     m_subCacheKey = key;
     m_subCacheW = w;
     m_subCacheH = h;
-    // Centred, with its bottom at the chosen distance from the bottom (like a bottom-aligned subtitle)
-    m_subCacheX = std::max(0, (outW - w) / 2);
-    m_subCacheY = std::clamp(outH - marginPx - (h - padY + boxPad), 0, std::max(0, outH - h));
+    // Centred on the area, with its bottom at the chosen distance from the area's bottom (like a
+    // bottom-aligned subtitle; with "Video" that's the picture's bottom edge, above any black bars)
+    const int areaLeft = target.left - outRect.left, areaBottom = target.bottom - outRect.top;
+    m_subCacheX = std::clamp(areaLeft + (targetW - w) / 2, 0, std::max(0, outW - w));
+    // RTS puts the bottom of the text's character cell at the margin (the outline or box reaches past it)
+    m_subCacheY = std::clamp(areaBottom - marginPx - (padY + static_cast<int>(sz.cy)), 0, std::max(0, outH - h));
     SendSubtitlePreview(fade);
 }
 

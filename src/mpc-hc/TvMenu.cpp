@@ -10095,10 +10095,23 @@ void CTvMenu::RenderSubtitlePreview()
     // Outline and shadow are NOT scaled with the area: for text subtitles and the player's own style RTS takes
     // their widths in screen pixels (no ScaledBorderAndShadow). A width under one pixel is drawn one pixel wide
     // at a share of its opacity, which is how a thinner edge looks.
-    const double outlineW = std::max(st.outlineWidthX, st.outlineWidthY);
+    // Those are pixels of the subtitle texture, though: when the output is bigger than the maximum texture size
+    // (Options > Subtitles), subtitles are drawn smaller and stretched, the same way the renderer sizes it.
+    double texScale = 1.0;
+    {
+        const auto& q = AfxGetAppSettings().m_RenderersSettings.subPicQueueSettings;
+        if (q.nMaxResX >= 384 && q.nMaxResY >= 288 && static_cast<long long>(outW) * outH > static_cast<long long>(q.nMaxResX) * q.nMaxResY) {
+            if (q.nMaxResX == 2560 && outW >= 3800 && outW <= 4096) {
+                texScale = 2.0;
+            } else {
+                texScale = std::sqrt(static_cast<double>(outW) * outH / (static_cast<double>(q.nMaxResX) * q.nMaxResY));
+            }
+        }
+    }
+    const double outlineW = std::max(st.outlineWidthX, st.outlineWidthY) * texScale;
     const int outline = outlineW > 0.0 ? std::max(1, static_cast<int>(outlineW + 0.5)) : 0;
     const float outlineShare = outlineW > 0.0 && outlineW < 1.0 ? static_cast<float>(outlineW) : 1.0f;
-    const int shadow = static_cast<int>(std::max(st.shadowDepthX, st.shadowDepthY) + 0.5);
+    const int shadow = static_cast<int>(std::max(st.shadowDepthX, st.shadowDepthY) * texScale + 0.5);
     const int marginPx = static_cast<int>(st.marginRect.bottom * scale + 0.5);
     const bool box = (st.borderStyle == 1); // opaque box instead of an outline
     LPCWSTR text = L"This is how your subtitles look";

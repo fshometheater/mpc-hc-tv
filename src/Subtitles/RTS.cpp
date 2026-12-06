@@ -2452,7 +2452,9 @@ void CRenderedTextSubtitle::SetOverride(bool bOverrideDefault, bool bOverrideAll
     
     if (changed) {
         m_bStyleOverrideActive = bOverride;
-        m_SubRendererSettings.defaultStyle = bOverride ? styleOverride : GetOriginalDefaultStyle();
+        // Subtitles without a style of their own (e.g. SRT) use the player's style, which may have changed since
+        // the file was opened: go back to that one, not the style captured then
+        m_SubRendererSettings.defaultStyle = bOverride || m_bUsingPlayerDefaultStyle ? styleOverride : GetOriginalDefaultStyle();
         m_SubRendererSettings.overrideDefaultStyle = bOverride;
         m_SubRendererSettings.overrideAllStyles = bOverrideAll;
 

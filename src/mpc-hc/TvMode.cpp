@@ -526,20 +526,17 @@ namespace
             // MPC-HC's default subtitle style (no key: read and written live, see SubStyleGet / SubStyleSet).
             // Defaults = this build's TV look; used for "(default)", "Reset subtitle style" and a fresh setup.
             { nullptr, L"Font", Fmt::Named, 3 /* Segoe UI Semibold */, Range(0, _countof(kSubFonts) - 1, 1) },
-            { nullptr, L"Size", Fmt::Percent, 80, Range(50, 250, 10) }, // TV default style: scale 80 %
+            { nullptr, L"Size", Fmt::Percent, 90, Range(50, 250, 10) }, // TV default style: scale 90 %
             { nullptr, L"Text colour", Fmt::Named, 0, Range(0, _countof(kSubColours) - 1, 1) },
             { nullptr, L"Border style", Fmt::Named, 0, { 0, 1 } },
-            // Outline width in hundredths: default 0.75, steps of 0.10
-            { nullptr, L"Outline width", Fmt::Hundredths, 75, [] {
+            // Outline width in hundredths: default 3.00, steps of 0.10 up to 10 (0.75 kept, the earlier default)
+            { nullptr, L"Outline width", Fmt::Hundredths, 300, [] {
                   std::vector<int> v;
-                  for (int i = 0; i <= 300; i += 10) {
+                  for (int i = 0; i <= 1000; i += 10) {
                       v.push_back(i);
                       if (i == 70) {
-                          v.push_back(75); // the default sits between 0.70 and 0.80
+                          v.push_back(75);
                       }
-                  }
-                  for (int i : { 400, 500, 600, 800 }) {
-                      v.push_back(i);
                   }
                   return v;
               }() },

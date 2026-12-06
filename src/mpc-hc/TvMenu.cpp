@@ -920,6 +920,7 @@ namespace
             case TvOpt::SubShadowOpacity: return L"How solid the shadow is";
             case TvOpt::SubMargin: return L"Distance of the subtitles from the bottom";
             case TvOpt::SubRelativeTo: return L"Place subtitles in the window or on the picture";
+            case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colours use this style instead (signs lose their look)";
             default: return L"";
         }
     }
@@ -930,6 +931,7 @@ namespace
         { L"Border", { TvOpt::SubBorderStyle, TvOpt::SubOutlineWidth, TvOpt::SubOutlineOpacity,
                        TvOpt::SubShadowDepth, TvOpt::SubShadowOpacity } },
         { L"Position", { TvOpt::SubMargin, TvOpt::SubRelativeTo } },
+        { L"Styled subtitles", { TvOpt::SubOverrideStyled } },
     };
 
     std::map<CStringW, HFONT>* g_fontCache = nullptr;
@@ -5721,7 +5723,8 @@ void CTvMenu::Back()
             ShowPage(Page::Bar, 0); // nothing added: back to editing the bar
             break;
         case Page::ColourPicker:
-            ShowPage(Page::OptionsSection, m_nOptionsFocus); // back into the Look submenu
+            // back into the Look submenu, or the subtitle style page
+            ShowPage(m_nPickerTarget == 2 ? Page::SubStyle : Page::OptionsSection, m_nOptionsFocus);
             break;
         case Page::OptionsSection:
             ShowPage(Page::Main, m_nSectionFocus); // the sections are on the Settings page
@@ -6569,11 +6572,11 @@ void CTvMenu::BuildRowsContent()
                         r.faded = true;
                     }
                     m_rows.push_back(r);
-                    if (opt == TvOpt::AccentColour || opt == TvOpt::BackgroundColour) {
+                    if (opt == TvOpt::AccentColour || opt == TvOpt::BackgroundColour || opt == TvOpt::SubColour) {
                         Row picker;
                         picker.kind = RowKind::OpenPicker;
-                        picker.data = opt == TvOpt::BackgroundColour ? 1 : 0; // what the picker edits
-                        picker.text = opt == TvOpt::BackgroundColour ? L"Custom background colour" : L"Custom colour";
+                        picker.data = opt == TvOpt::SubColour ? 2 : opt == TvOpt::BackgroundColour ? 1 : 0; // what the picker edits
+                        picker.text = opt == TvOpt::SubColour ? L"Custom text colour" : opt == TvOpt::BackgroundColour ? L"Custom background colour" : L"Custom colour";
                         m_rows.push_back(picker);
                     }
                 }
@@ -7146,8 +7149,10 @@ void CTvMenu::Activate()
         case RowKind::OpenPicker:
             m_nOptionsFocus = m_nFocus;
             // Opening the picker makes the custom colour the accent / background (from the current values)
-            m_nPickerTarget = row.data == 1 ? 1 : 0;
-            if (m_nPickerTarget == 1) {
+            m_nPickerTarget = std::clamp(row.data, 0, 2);
+            if (m_nPickerTarget == 2) {
+                CTvMode::SubColourFromStyle(); // starts at the subtitles' current colour; changes it only when adjusted
+            } else if (m_nPickerTarget == 1) {
                 CTvMode::SetCustomBackground(CTvMode::BgHue(), CTvMode::BgSat(), CTvMode::BgLight());
             } else {
                 CTvMode::SetCustom(CTvMode::CustomHue(), CTvMode::CustomSat(), CTvMode::CustomLight());
@@ -8159,6 +8164,11 @@ bool CTvMenu::RepresentMenu()
     const Shown p = m_shown[ElemPreview];
     if (p.valid && g_content[p.slot]) {
         Present(ElemPreview, p.slot, p.x, p.y, p.radius, p.alpha, p.slideMode, p.slideDist);
+    }
+    // the sample subtitle fades with the page too (it was left at the opacity it had when the page was drawn,
+    // often part-way into the fade-in)
+    if (m_hbmSubPreview && std::fabs(std::clamp(m_fFade, 0.0f, 1.0f) - m_subCacheFade) >= 0.002f) {
+        SendSubtitlePreview(std::clamp(m_fFade, 0.0f, 1.0f));
     }
     return true;
 }
@@ -9305,7 +9315,7 @@ void CTvMenu::RenderPanel()
         CStringW help = fr.help;
         if (help.IsEmpty()) {
             switch (fr.kind) {
-                case RowKind::OpenPicker: help = fr.data == 1 ? L"Pick your own background colour" : L"Pick your own accent colour"; break;
+                case RowKind::OpenPicker: help = fr.data == 2 ? L"Pick your own subtitle colour" : fr.data == 1 ? L"Pick your own background colour" : L"Pick your own accent colour"; break;
                 case RowKind::BarItemRow: help = L"Left / Right show or hide it; OK picks it up to move it"; break;
                 case RowKind::AddSeparator: help = L"Adds a divider line to the bar; place it with Up / Down"; break;
                 case RowKind::BarEditStart: help = L"Shows the bar: pick, move, remove and add buttons right on it"; break;
@@ -10009,12 +10019,13 @@ void CTvMenu::UpdateBarPreview()
         TvOpt::AudioInfoButton, TvOpt::SkipBackSec, TvOpt::SkipFwdSec, TvOpt::ButtonLabels, TvOpt::BarIconBrightness,
         TvOpt::BarIconOpacity,
     };
-    bool wantBar = m_page == Page::ColourPicker || (row && (row->kind == RowKind::OpenPicker || row->kind == RowKind::BarItemRow));
+    const bool subPicker = m_page == Page::ColourPicker && m_nPickerTarget == 2; // subtitle colour: the sample subtitle shows
+    bool wantBar = (m_page == Page::ColourPicker && !subPicker) || (row &&(row->kind == RowKind::OpenPicker || row->kind == RowKind::BarItemRow));
     for (TvOpt o : barOptions) {
         wantBar = wantBar || opt == static_cast<int>(o);
     }
     wantBar = wantBar && m_bOpen;
-    const bool wantSub = m_bOpen && m_page == Page::SubStyle; // sample subtitle for the whole page
+    const bool wantSub = m_bOpen && (m_page == Page::SubStyle || subPicker); // sample subtitle for the whole page
 
     // Fades in when wanted and out when not (OnTick steps m_fPreviewFade towards the target)
     m_fPreviewTarget = wantBar ? 1.0f : 0.0f;
@@ -10047,20 +10058,34 @@ void CTvMenu::RenderSubtitlePreview()
 {
     // A sample line in MPC-HC's default subtitle style, at the chosen opacity. Drawn as two GDI
     // coverage masks (text, outline) composed with each part's own colour and opacity.
-    const RECT outRect = GetOutputRect(m_pOsd);
+    const STSStyle& st = AfxGetAppSettings().subtitlesDefStyle;
+    // Sized and placed like MPC-HC's subtitle renderer (RTS) does for a text subtitle in this style:
+    // relative to the picture ("Video") or to the whole output ("Window"; "Auto" is the window for
+    // text subtitles), with the style's sizes in 288-line script pixels of that area.
+    // madVR knows where the picture is in either drawing mode (TV Mode's own windows only know the whole
+    // window); without madVR the picture is taken as the whole output
+    RECT full = {}, video = {};
+    CComQIPtr<IMadVROsdServices> madVrOsd(m_pMadVr);
+    bool haveRects = madVrOsd && SUCCEEDED(madVrOsd->OsdGetVideoRects(&full, &video)) && full.right > full.left && full.bottom > full.top;
+    if (!haveRects) {
+        haveRects = m_pOsd && SUCCEEDED(m_pOsd->OsdGetVideoRects(&full, &video)) && full.right > full.left && full.bottom > full.top;
+    }
+    const RECT outRect = haveRects ? full : GetOutputRect(m_pOsd);
     const int outW = outRect.right - outRect.left;
     const int outH = outRect.bottom - outRect.top;
-    const STSStyle& st = AfxGetAppSettings().subtitlesDefStyle;
+    const bool relVideo = st.relativeTo == STSStyle::VIDEO && haveRects && video.right > video.left && video.bottom > video.top;
+    const RECT target = relVideo ? video : outRect;
+    const int targetW = target.right - target.left, targetH = target.bottom - target.top;
 
     // Rebuilt only when the style or the output size changes; otherwise the cached picture is
     // reused and only re-sent when the fade changed (this runs on every Render, i.e. every
     // animation tick and mouse move, and drawing it from scratch is expensive at 4K).
     const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
     CStringW key;
-    key.Format(L"%dx%d|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", outW, outH, CStringW(st.fontName).GetString(),
-               st.fontSize, st.fontScaleY, st.fontWeight, st.fItalic, st.borderStyle, st.outlineWidthX, st.outlineWidthY,
-               st.shadowDepthX, st.shadowDepthY, st.colors[0], st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3],
-               st.marginRect.bottom);
+    key.Format(L"%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", outW, outH, target.left,
+               target.top, target.right, target.bottom, CStringW(st.fontName).GetString(), st.fontSize, st.fontScaleY, st.fontWeight,
+               st.fItalic, st.borderStyle, st.outlineWidthX, st.outlineWidthY, st.shadowDepthX, st.shadowDepthY, st.colors[0],
+               st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], st.marginRect.bottom);
     if (key == m_subCacheKey && !m_subCache.empty()) {
         if (m_hbmSubPreview && std::fabs(fade - m_subCacheFade) < 0.002f) {
             return; // nothing changed on screen
@@ -10069,46 +10094,72 @@ void CTvMenu::RenderSubtitlePreview()
         return;
     }
 
-    const float scale = outH / 288.0f; // default style sizes are in 288-line script pixels
-    const int fontPx = std::max(12, static_cast<int>(st.fontSize * scale * st.fontScaleY / 100.0));
-    const int outline = static_cast<int>(std::max(st.outlineWidthX, st.outlineWidthY) * scale + 0.5);
-    const int shadow = static_cast<int>(std::max(st.shadowDepthX, st.shadowDepthY) * scale + 0.5);
+    const float scale = targetH / 288.0f; // default style sizes are in 288-line script pixels of the area
+    // RTS makes its font with a positive height (the whole character cell, CreateFont's convention),
+    // so the same here: a negative height (the letters alone) came out about a third bigger
+    const int fontPx = std::max(12, static_cast<int>(st.fontSize * scale * st.fontScaleY / 100.0 + 0.5));
+    // Outline and shadow are NOT scaled with the area: for text subtitles and the player's own style RTS takes
+    // their widths in screen pixels (no ScaledBorderAndShadow). A width under one pixel is drawn one pixel wide
+    // at a share of its opacity, which is how a thinner edge looks.
+    // Those are pixels of the subtitle texture, though: when the output is bigger than the maximum texture size
+    // (Options > Subtitles), subtitles are drawn smaller and stretched, the same way the renderer sizes it.
+    double texScale = 1.0;
+    {
+        const auto& q = AfxGetAppSettings().m_RenderersSettings.subPicQueueSettings;
+        if (q.nMaxResX >= 384 && q.nMaxResY >= 288 && static_cast<long long>(outW) * outH > static_cast<long long>(q.nMaxResX) * q.nMaxResY) {
+            if (q.nMaxResX == 2560 && outW >= 3800 && outW <= 4096) {
+                texScale = 2.0;
+            } else {
+                texScale = std::sqrt(static_cast<double>(outW) * outH / (static_cast<double>(q.nMaxResX) * q.nMaxResY));
+            }
+        }
+    }
+    const double outlineW = std::max(st.outlineWidthX, st.outlineWidthY) * texScale;
+    const int outline = outlineW > 0.0 ? std::max(1, static_cast<int>(outlineW + 0.5)) : 0;
+    const float outlineShare = outlineW > 0.0 && outlineW < 1.0 ? static_cast<float>(outlineW) : 1.0f;
+    const int shadow = static_cast<int>(std::max(st.shadowDepthX, st.shadowDepthY) * texScale + 0.5);
     const int marginPx = static_cast<int>(st.marginRect.bottom * scale + 0.5);
     const bool box = (st.borderStyle == 1); // opaque box instead of an outline
     LPCWSTR text = L"This is how your subtitles look";
 
-    HFONT font = CreateFontW(-fontPx, 0, 0, 0, st.fontWeight, st.fItalic, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
+    // Drawn at kSS times the size and averaged down, as RTS draws its glyphs far bigger and scales them
+    // down: at the real size Windows' hinting snaps stems to whole pixels, which looked bolder and narrower
+    constexpr int kSS = 4;
+    HFONT font = CreateFontW(fontPx * kSS, 0, 0, 0, st.fontWeight, st.fItalic, FALSE, FALSE, DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
                              CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, DEFAULT_PITCH, CStringW(st.fontName));
-    SIZE sz = {};
+    SIZE szBig = {};
     {
         HDC hdcScreen = GetDC(nullptr);
         HGDIOBJ old = SelectObject(hdcScreen, font);
-        GetTextExtentPoint32W(hdcScreen, text, static_cast<int>(wcslen(text)), &sz);
+        GetTextExtentPoint32W(hdcScreen, text, static_cast<int>(wcslen(text)), &szBig);
         SelectObject(hdcScreen, old);
         ReleaseDC(nullptr, hdcScreen);
     }
-    const int boxPad = box ? std::max(outline, fontPx / 10) : outline; // the box needs a little room even at width 0
+    const SIZE sz = { (szBig.cx + kSS - 1) / kSS, (szBig.cy + kSS - 1) / kSS }; // at the real size
+    const int boxPad = outline; // RTS's opaque box is the text's character cell grown by the outline width
     const int padX = boxPad * 2 + fontPx / 4, padY = boxPad * 2 + fontPx / 8;
     const int w = std::min(outW, static_cast<int>(sz.cx) + padX * 2 + shadow);
     const int h = static_cast<int>(sz.cy) + padY * 2 + shadow;
+    const int wBig = w * kSS, hBig = h * kSS;
 
-    CDibCanvas textMask(w, h), outlineMask(w, h), shadowMask(w, h), out(w, h);
-    if (!textMask.IsValid() || !outlineMask.IsValid() || !shadowMask.IsValid() || !out.IsValid()) {
+    CDibCanvas textMask(wBig, hBig), outlineMask(wBig, hBig), shadowMask(wBig, hBig);
+    if (!textMask.IsValid() || !outlineMask.IsValid() || !shadowMask.IsValid()) {
         DeleteObject(font); // made with CreateFontW here, not cached
         return;
     }
-    // Coverage masks: the text alone, or text + outline (or the box), optionally offset (shadow)
+    // Coverage masks (at kSS times the size): the text alone, or text + outline (or the box), optionally
+    // offset (shadow)
     auto drawMask = [&](CDibCanvas& c, bool withBorder, int off) {
         HDC hdc = c.DC();
-        RECT all = { 0, 0, w, h };
+        RECT all = { 0, 0, wBig, hBig };
         FillSolid(hdc, all, RGB(0, 0, 0));
         SetBkMode(hdc, TRANSPARENT);
         SetTextColor(hdc, RGB(255, 255, 255));
         HGDIOBJ old = SelectObject(hdc, font);
-        const int x = padX + off, y = padY + off;
+        const int x = (padX + off) * kSS, y = (padY + off) * kSS;
         if (withBorder && box) {
-            RECT rb = { x - boxPad - fontPx / 8, y - boxPad, x + static_cast<int>(sz.cx) + boxPad + fontPx / 8,
-                        y + static_cast<int>(sz.cy) + boxPad };
+            RECT rb = { x - boxPad * kSS, y - boxPad * kSS, x + static_cast<int>(szBig.cx) + boxPad * kSS,
+                        y + static_cast<int>(szBig.cy) + boxPad * kSS };
             FillSolid(hdc, rb, RGB(255, 255, 255));
         } else if (withBorder && outline > 0) {
             // Text outline in one go: the glyph outlines as a path, filled and stroked with a
@@ -10117,7 +10168,7 @@ void CTvMenu::RenderSubtitlePreview()
             TextOutW(hdc, x, y, text, static_cast<int>(wcslen(text)));
             EndPath(hdc);
             LOGBRUSH lb = { BS_SOLID, RGB(255, 255, 255), 0 };
-            HPEN pen = ExtCreatePen(PS_GEOMETRIC | PS_SOLID | PS_ENDCAP_ROUND | PS_JOIN_ROUND, outline * 2, &lb, 0, nullptr);
+            HPEN pen = ExtCreatePen(PS_GEOMETRIC | PS_SOLID | PS_ENDCAP_ROUND | PS_JOIN_ROUND, outline * 2 * kSS, &lb, 0, nullptr);
             HBRUSH brush = CreateSolidBrush(RGB(255, 255, 255));
             HGDIOBJ oldPen = SelectObject(hdc, pen);
             HGDIOBJ oldBrush = SelectObject(hdc, brush);
@@ -10140,32 +10191,57 @@ void CTvMenu::RenderSubtitlePreview()
 
     // Compose: text over outline over shadow, each with its own colour and opacity (alpha 0 = opaque).
     const COLORREF tc = st.colors[0], oc = st.colors[2], sc = st.colors[3];
-    const float ta = (255 - st.alpha[0]) / 255.0f, oa = (255 - st.alpha[2]) / 255.0f;
+    const float ta = (255 - st.alpha[0]) / 255.0f, oa = (255 - st.alpha[2]) / 255.0f * (box ? 1.0f : outlineShare);
     const float sa = shadow > 0 ? (255 - st.alpha[3]) / 255.0f : 0.0f;
     const BYTE* pt = textMask.Bits();
     const BYTE* po = outlineMask.Bits();
     const BYTE* ps = shadowMask.Bits();
     m_subCache.assign(static_cast<size_t>(w) * h * 4, 0);
     BYTE* pd = m_subCache.data();
+    // each pixel's coverage: the average of its kSS x kSS samples
+    auto cover = [&](const BYTE* mask, int px, int py) {
+        int sum = 0;
+        for (int sy = 0; sy < kSS; sy++) {
+            const BYTE* row = mask + (static_cast<size_t>(py * kSS + sy) * wBig + static_cast<size_t>(px) * kSS) * 4;
+            for (int sx = 0; sx < kSS; sx++) {
+                sum += row[sx * 4];
+            }
+        }
+        return sum / (255.0f * kSS * kSS);
+    };
+    // Like RTS: the shadow (the whole text + outline shape), then the outline over it, then the text over that.
+    // Unless the text is fully opaque, RTS leaves the outline out where the text is (border minus body), so
+    // see-through text shows the picture behind it, not the outline colour.
+    const bool outlineUnderText = box || st.alpha[0] == 0;
     for (int i = 0; i < w * h; i++) {
-        const float t = pt[i * 4] / 255.0f * ta;
-        const float o = po[i * 4] / 255.0f * oa * (1.0f - t);
-        const float s = ps[i * 4] / 255.0f * sa * std::max(0.0f, 1.0f - t - o);
-        const float a = t + o + s;
+        const int px = i % w, py = i / w;
+        const float ct = cover(pt, px, py);
+        const float t = ct * ta;
+        const float o = (outlineUnderText ? cover(po, px, py) : std::max(0.0f, cover(po, px, py) - ct)) * oa;
+        const float s = sa > 0.0f ? cover(ps, px, py) * sa : 0.0f;
+        // "over" compositing, premultiplied colour
+        float a = s, r = GetRValue(sc) * s, g = GetGValue(sc) * s, b = GetBValue(sc) * s;
+        r = GetRValue(oc) * o + r * (1.0f - o); g = GetGValue(oc) * o + g * (1.0f - o); b = GetBValue(oc) * o + b * (1.0f - o);
+        a = o + a * (1.0f - o);
+        r = GetRValue(tc) * t + r * (1.0f - t); g = GetGValue(tc) * t + g * (1.0f - t); b = GetBValue(tc) * t + b * (1.0f - t);
+        a = t + a * (1.0f - t);
         if (a <= 0.0f) {
             continue;
         }
-        pd[i * 4 + 0] = static_cast<BYTE>((GetBValue(tc) * t + GetBValue(oc) * o + GetBValue(sc) * s) / a);
-        pd[i * 4 + 1] = static_cast<BYTE>((GetGValue(tc) * t + GetGValue(oc) * o + GetGValue(sc) * s) / a);
-        pd[i * 4 + 2] = static_cast<BYTE>((GetRValue(tc) * t + GetRValue(oc) * o + GetRValue(sc) * s) / a);
-        pd[i * 4 + 3] = static_cast<BYTE>(std::min(255.0f, a * 255.0f));
+        pd[i * 4 + 0] = static_cast<BYTE>(std::min(255.0f, b / a + 0.5f));
+        pd[i * 4 + 1] = static_cast<BYTE>(std::min(255.0f, g / a + 0.5f));
+        pd[i * 4 + 2] = static_cast<BYTE>(std::min(255.0f, r / a + 0.5f));
+        pd[i * 4 + 3] = static_cast<BYTE>(std::min(255.0f, a * 255.0f + 0.5f));
     }
     m_subCacheKey = key;
     m_subCacheW = w;
     m_subCacheH = h;
-    // Centred, with its bottom at the chosen distance from the bottom (like a bottom-aligned subtitle)
-    m_subCacheX = std::max(0, (outW - w) / 2);
-    m_subCacheY = std::clamp(outH - marginPx - (h - padY + boxPad), 0, std::max(0, outH - h));
+    // Centred on the area, with its bottom at the chosen distance from the area's bottom (like a
+    // bottom-aligned subtitle; with "Video" that's the picture's bottom edge, above any black bars)
+    const int areaLeft = target.left - outRect.left, areaBottom = target.bottom - outRect.top;
+    m_subCacheX = std::clamp(areaLeft + (targetW - w) / 2, 0, std::max(0, outW - w));
+    // RTS puts the bottom of the text's character cell at the margin (the outline or box reaches past it)
+    m_subCacheY = std::clamp(areaBottom - marginPx - (padY + static_cast<int>(sz.cy)), 0, std::max(0, outH - h));
     SendSubtitlePreview(fade);
 }
 
@@ -10663,7 +10739,9 @@ void CTvMenu::RenderInfo()
 // The picker edits the custom accent (target 0) or the custom background colour (target 1)
 void CTvMenu::PickerGet(int& h, int& s, int& l) const
 {
-    if (m_nPickerTarget == 1) {
+    if (m_nPickerTarget == 2) {
+        h = CTvMode::SubHue(), s = CTvMode::SubSat(), l = CTvMode::SubLight();
+    } else if (m_nPickerTarget == 1) {
         h = CTvMode::BgHue(), s = CTvMode::BgSat(), l = CTvMode::BgLight();
     } else {
         h = CTvMode::CustomHue(), s = CTvMode::CustomSat(), l = CTvMode::CustomLight();
@@ -10672,7 +10750,9 @@ void CTvMenu::PickerGet(int& h, int& s, int& l) const
 
 void CTvMenu::PickerSet(int h, int s, int l)
 {
-    if (m_nPickerTarget == 1) {
+    if (m_nPickerTarget == 2) {
+        CTvMode::SetSubColour(h, s, l);
+    } else if (m_nPickerTarget == 1) {
         CTvMode::SetCustomBackground(h, s, l);
     } else {
         CTvMode::SetCustom(h, s, l);
@@ -11145,7 +11225,7 @@ void CTvMenu::RenderPicker()
     // Title, with a preview swatch and the hex value on the right
     const COLORREF chosen = CTvMode::Hsl(hue, sat, light);
     RECT rTitle = { pad * 2, pad, panelW - pad * 2, pad + titleH };
-    DrawLine(hdc, fontTitle, kDimTextColor, m_nPickerTarget == 1 ? L"Custom background colour" : L"Custom accent colour", rTitle, DT_LEFT);
+    DrawLine(hdc, fontTitle, kDimTextColor, m_nPickerTarget == 2 ? L"Custom subtitle colour" : m_nPickerTarget == 1 ? L"Custom background colour" : L"Custom accent colour", rTitle, DT_LEFT);
     const int swatchW = unit * 2;
     RECT rSwatch = { rTitle.right - swatchW, rTitle.top + pad / 2, rTitle.right, rTitle.bottom - pad / 2 };
     FillSolid(hdc, rSwatch, chosen);

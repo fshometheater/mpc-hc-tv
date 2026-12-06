@@ -101,6 +101,7 @@ enum class TvOpt {
     RememberFilePos,     // Options > Player > History: remember file position
     ExitFullscreenAtEnd, // Options > Playback > Fullscreen: leave fullscreen at the end
     AfterPlayback,       // Play > After playback (MPC-HC's AfterPlayback values)
+    SubOverrideStyled,   // Play > Subtitles > Override all styles: subtitles with their own styles use the default style too
     Count
 };
 
@@ -114,7 +115,7 @@ inline bool IsSubtitleStyleOpt(TvOpt opt)
 inline bool IsMpcSettingOpt(TvOpt opt)
 {
     return IsSubtitleStyleOpt(opt) || opt == TvOpt::JumpSmall || opt == TvOpt::JumpMedium || opt == TvOpt::JumpLarge ||
-           (opt >= TvOpt::LaunchFullscreen && opt <= TvOpt::AfterPlayback) || opt == TvOpt::LogoChoice;
+           (opt >= TvOpt::LaunchFullscreen && opt <= TvOpt::SubOverrideStyled) || opt == TvOpt::LogoChoice;
 }
 
 // Switching between TV Mode and Desktop Mode, and the TV options.
@@ -182,6 +183,13 @@ public:
     static int BgLight();
     static void SetCustomBackground(int hue, int sat, int light); // also selects Custom as the background
     static COLORREF Background();             // panel / bar background colour
+    // Custom subtitle text colour (picker): kept as hue / saturation / lightness so the hue survives greys;
+    // SubColourFromStyle re-reads them from the subtitle style when it was changed elsewhere
+    static void SubColourFromStyle();
+    static int SubHue();
+    static int SubSat();
+    static int SubLight();
+    static void SetSubColour(int hue, int sat, int light); // also sets the subtitle style's text colour
     static COLORREF Hsl(int hue, int sat, int light);
 
     // Animation speed factor: 0 = off, 0.5 = fast, 1 = normal, 2 = slow

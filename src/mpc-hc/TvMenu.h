@@ -422,7 +422,7 @@ private:
     void RenderPicker();
     bool HandlePickerKey(UINT vk, bool isRepeat);
     void PickerAdjust(int row, int delta);  // row 0 hue, 1 saturation, 2 lightness
-    int m_nPickerTarget = 0;                // what the picker edits: 0 custom accent, 1 custom background
+    int m_nPickerTarget = 0;                // what the picker edits: 0 custom accent, 1 custom background, 2 subtitle text
     void PickerGet(int& h, int& s, int& l) const;
     void PickerSet(int h, int s, int l);
     void PickerSetFromX(int row, int x);     // mouse on a bar

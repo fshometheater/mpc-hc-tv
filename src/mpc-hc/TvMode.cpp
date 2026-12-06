@@ -119,6 +119,16 @@ namespace
                     s.eAfterPlayback = static_cast<CAppSettings::AfterPlayback>(*set);
                 }
                 return true;
+            case TvOpt::SubOverrideStyled:
+                // Same as Play > Subtitles > Override all styles: applies to the subtitles showing now
+                flag(s.bSubtitleOverrideAllStyles);
+                if (set) {
+                    if (CMainFrame* pMainFrame = AfxGetMainFrame()) {
+                        pMainFrame->UpdateSubtitleRenderingParameters();
+                        pMainFrame->RepaintVideo();
+                    }
+                }
+                return true;
             case TvOpt::LogoChoice:
                 // Options > Player > Logo: MPC-HC's default (-1), the TV logo, or the blank one (black)
                 if (get) {
@@ -516,20 +526,17 @@ namespace
             // MPC-HC's default subtitle style (no key: read and written live, see SubStyleGet / SubStyleSet).
             // Defaults = this build's TV look; used for "(default)", "Reset subtitle style" and a fresh setup.
             { nullptr, L"Font", Fmt::Named, 3 /* Segoe UI Semibold */, Range(0, _countof(kSubFonts) - 1, 1) },
-            { nullptr, L"Size", Fmt::Percent, 80, Range(50, 250, 10) }, // TV default style: scale 80 %
+            { nullptr, L"Size", Fmt::Percent, 90, Range(50, 250, 10) }, // TV default style: scale 90 %
             { nullptr, L"Text colour", Fmt::Named, 0, Range(0, _countof(kSubColours) - 1, 1) },
             { nullptr, L"Border style", Fmt::Named, 0, { 0, 1 } },
-            // Outline width in hundredths: default 0.75, steps of 0.10
-            { nullptr, L"Outline width", Fmt::Hundredths, 75, [] {
+            // Outline width in hundredths: default 3.00, steps of 0.10 up to 10 (0.75 kept, the earlier default)
+            { nullptr, L"Outline width", Fmt::Hundredths, 300, [] {
                   std::vector<int> v;
-                  for (int i = 0; i <= 300; i += 10) {
+                  for (int i = 0; i <= 1000; i += 10) {
                       v.push_back(i);
                       if (i == 70) {
-                          v.push_back(75); // the default sits between 0.70 and 0.80
+                          v.push_back(75);
                       }
-                  }
-                  for (int i : { 400, 500, 600, 800 }) {
-                      v.push_back(i);
                   }
                   return v;
               }() },
@@ -544,6 +551,7 @@ namespace
             { nullptr, L"Remember file position", Fmt::OnOff, 0, { 0, 1 } },
             { nullptr, L"Leave fullscreen at the end", Fmt::OnOff, 1, { 0, 1 } },
             { nullptr, L"After playback", Fmt::Named, 0, Range(0, _countof(kAfterPlaybackNames) - 1, 1) },
+            { nullptr, L"Override styles", Fmt::OnOff, 0, { 0, 1 } },
         };
         static_assert(_countof(defs) == static_cast<size_t>(TvOpt::Count), "one definition per TvOpt");
         return defs[static_cast<size_t>(opt)];
@@ -924,6 +932,40 @@ void CTvMode::SetCustomBackground(int hue, int sat, int light)
     SetInt(_T("BgSat"), std::clamp(sat, 0, 100));
     SetInt(_T("BgLight"), std::clamp(light, 0, 100));
     SetInt(Def(TvOpt::BackgroundColour).key, kCustomBackground);
+}
+
+// Custom subtitle text colour; default white
+int CTvMode::SubHue() { return std::clamp(GetInt(_T("SubHue"), 0), 0, 359); }
+int CTvMode::SubSat() { return std::clamp(GetInt(_T("SubSat"), 0), 0, 100); }
+int CTvMode::SubLight() { return std::clamp(GetInt(_T("SubLight"), 100), 0, 100); }
+
+void CTvMode::SetSubColour(int hue, int sat, int light)
+{
+    SetInt(_T("SubHue"), ((hue % 360) + 360) % 360);
+    SetInt(_T("SubSat"), std::clamp(sat, 0, 100));
+    SetInt(_T("SubLight"), std::clamp(light, 0, 100));
+    AfxGetAppSettings().subtitlesDefStyle.colors[0] = Hsl(SubHue(), SubSat(), SubLight());
+    ApplySubtitleStyleSoon();
+}
+
+void CTvMode::SubColourFromStyle()
+{
+    const COLORREF c = AfxGetAppSettings().subtitlesDefStyle.colors[0];
+    if (Hsl(SubHue(), SubSat(), SubLight()) == c) {
+        return; // the stored values already give this colour (keeps the hue of a grey)
+    }
+    const float r = GetRValue(c) / 255.0f, g = GetGValue(c) / 255.0f, b = GetBValue(c) / 255.0f;
+    const float mx = std::max({ r, g, b }), mn = std::min({ r, g, b }), d = mx - mn;
+    const float l = (mx + mn) / 2.0f;
+    float h = 0.0f, s = 0.0f;
+    if (d > 0.0f) {
+        s = d / (1.0f - std::fabs(2.0f * l - 1.0f));
+        h = mx == r ? std::fmod((g - b) / d + 6.0f, 6.0f) : mx == g ? (b - r) / d + 2.0f : (r - g) / d + 4.0f;
+        h *= 60.0f;
+    }
+    SetInt(_T("SubHue"), static_cast<int>(h + 0.5f) % 360);
+    SetInt(_T("SubSat"), std::clamp(static_cast<int>(s * 100.0f + 0.5f), 0, 100));
+    SetInt(_T("SubLight"), std::clamp(static_cast<int>(l * 100.0f + 0.5f), 0, 100));
 }
 
 COLORREF CTvMode::Background()

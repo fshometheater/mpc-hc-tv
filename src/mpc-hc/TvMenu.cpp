@@ -920,7 +920,7 @@ namespace
             case TvOpt::SubShadowOpacity: return L"How solid the shadow is";
             case TvOpt::SubMargin: return L"Distance of the subtitles from the bottom";
             case TvOpt::SubRelativeTo: return L"Place subtitles in the window or on the picture";
-            case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colours look like this too (signs lose their look)";
+            case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colours use this style instead (signs lose their look)";
             default: return L"";
         }
     }
@@ -931,7 +931,7 @@ namespace
         { L"Border", { TvOpt::SubBorderStyle, TvOpt::SubOutlineWidth, TvOpt::SubOutlineOpacity,
                        TvOpt::SubShadowDepth, TvOpt::SubShadowOpacity } },
         { L"Position", { TvOpt::SubMargin, TvOpt::SubRelativeTo } },
-        { L"Subtitles with their own style", { TvOpt::SubOverrideStyled } },
+        { L"Styled subtitles", { TvOpt::SubOverrideStyled } },
     };
 
     std::map<CStringW, HFONT>* g_fontCache = nullptr;
@@ -5723,7 +5723,8 @@ void CTvMenu::Back()
             ShowPage(Page::Bar, 0); // nothing added: back to editing the bar
             break;
         case Page::ColourPicker:
-            ShowPage(Page::OptionsSection, m_nOptionsFocus); // back into the Look submenu
+            // back into the Look submenu, or the subtitle style page
+            ShowPage(m_nPickerTarget == 2 ? Page::SubStyle : Page::OptionsSection, m_nOptionsFocus);
             break;
         case Page::OptionsSection:
             ShowPage(Page::Main, m_nSectionFocus); // the sections are on the Settings page
@@ -6571,11 +6572,11 @@ void CTvMenu::BuildRowsContent()
                         r.faded = true;
                     }
                     m_rows.push_back(r);
-                    if (opt == TvOpt::AccentColour || opt == TvOpt::BackgroundColour) {
+                    if (opt == TvOpt::AccentColour || opt == TvOpt::BackgroundColour || opt == TvOpt::SubColour) {
                         Row picker;
                         picker.kind = RowKind::OpenPicker;
-                        picker.data = opt == TvOpt::BackgroundColour ? 1 : 0; // what the picker edits
-                        picker.text = opt == TvOpt::BackgroundColour ? L"Custom background colour" : L"Custom colour";
+                        picker.data = opt == TvOpt::SubColour ? 2 : opt == TvOpt::BackgroundColour ? 1 : 0; // what the picker edits
+                        picker.text = opt == TvOpt::SubColour ? L"Custom text colour" : opt == TvOpt::BackgroundColour ? L"Custom background colour" : L"Custom colour";
                         m_rows.push_back(picker);
                     }
                 }
@@ -7148,8 +7149,10 @@ void CTvMenu::Activate()
         case RowKind::OpenPicker:
             m_nOptionsFocus = m_nFocus;
             // Opening the picker makes the custom colour the accent / background (from the current values)
-            m_nPickerTarget = row.data == 1 ? 1 : 0;
-            if (m_nPickerTarget == 1) {
+            m_nPickerTarget = std::clamp(row.data, 0, 2);
+            if (m_nPickerTarget == 2) {
+                CTvMode::SubColourFromStyle(); // starts at the subtitles' current colour; changes it only when adjusted
+            } else if (m_nPickerTarget == 1) {
                 CTvMode::SetCustomBackground(CTvMode::BgHue(), CTvMode::BgSat(), CTvMode::BgLight());
             } else {
                 CTvMode::SetCustom(CTvMode::CustomHue(), CTvMode::CustomSat(), CTvMode::CustomLight());
@@ -9312,7 +9315,7 @@ void CTvMenu::RenderPanel()
         CStringW help = fr.help;
         if (help.IsEmpty()) {
             switch (fr.kind) {
-                case RowKind::OpenPicker: help = fr.data == 1 ? L"Pick your own background colour" : L"Pick your own accent colour"; break;
+                case RowKind::OpenPicker: help = fr.data == 2 ? L"Pick your own subtitle colour" : fr.data == 1 ? L"Pick your own background colour" : L"Pick your own accent colour"; break;
                 case RowKind::BarItemRow: help = L"Left / Right show or hide it; OK picks it up to move it"; break;
                 case RowKind::AddSeparator: help = L"Adds a divider line to the bar; place it with Up / Down"; break;
                 case RowKind::BarEditStart: help = L"Shows the bar: pick, move, remove and add buttons right on it"; break;
@@ -10016,12 +10019,13 @@ void CTvMenu::UpdateBarPreview()
         TvOpt::AudioInfoButton, TvOpt::SkipBackSec, TvOpt::SkipFwdSec, TvOpt::ButtonLabels, TvOpt::BarIconBrightness,
         TvOpt::BarIconOpacity,
     };
-    bool wantBar = m_page == Page::ColourPicker || (row && (row->kind == RowKind::OpenPicker || row->kind == RowKind::BarItemRow));
+    const bool subPicker = m_page == Page::ColourPicker && m_nPickerTarget == 2; // subtitle colour: the sample subtitle shows
+    bool wantBar = (m_page == Page::ColourPicker && !subPicker) || (row &&(row->kind == RowKind::OpenPicker || row->kind == RowKind::BarItemRow));
     for (TvOpt o : barOptions) {
         wantBar = wantBar || opt == static_cast<int>(o);
     }
     wantBar = wantBar && m_bOpen;
-    const bool wantSub = m_bOpen && m_page == Page::SubStyle; // sample subtitle for the whole page
+    const bool wantSub = m_bOpen && (m_page == Page::SubStyle || subPicker); // sample subtitle for the whole page
 
     // Fades in when wanted and out when not (OnTick steps m_fPreviewFade towards the target)
     m_fPreviewTarget = wantBar ? 1.0f : 0.0f;
@@ -10205,19 +10209,29 @@ void CTvMenu::RenderSubtitlePreview()
         }
         return sum / (255.0f * kSS * kSS);
     };
+    // Like RTS: the shadow (the whole text + outline shape), then the outline over it, then the text over that.
+    // Unless the text is fully opaque, RTS leaves the outline out where the text is (border minus body), so
+    // see-through text shows the picture behind it, not the outline colour.
+    const bool outlineUnderText = box || st.alpha[0] == 0;
     for (int i = 0; i < w * h; i++) {
         const int px = i % w, py = i / w;
-        const float t = cover(pt, px, py) * ta;
-        const float o = cover(po, px, py) * oa * (1.0f - t);
-        const float s = cover(ps, px, py) * sa * std::max(0.0f, 1.0f - t - o);
-        const float a = t + o + s;
+        const float ct = cover(pt, px, py);
+        const float t = ct * ta;
+        const float o = (outlineUnderText ? cover(po, px, py) : std::max(0.0f, cover(po, px, py) - ct)) * oa;
+        const float s = sa > 0.0f ? cover(ps, px, py) * sa : 0.0f;
+        // "over" compositing, premultiplied colour
+        float a = s, r = GetRValue(sc) * s, g = GetGValue(sc) * s, b = GetBValue(sc) * s;
+        r = GetRValue(oc) * o + r * (1.0f - o); g = GetGValue(oc) * o + g * (1.0f - o); b = GetBValue(oc) * o + b * (1.0f - o);
+        a = o + a * (1.0f - o);
+        r = GetRValue(tc) * t + r * (1.0f - t); g = GetGValue(tc) * t + g * (1.0f - t); b = GetBValue(tc) * t + b * (1.0f - t);
+        a = t + a * (1.0f - t);
         if (a <= 0.0f) {
             continue;
         }
-        pd[i * 4 + 0] = static_cast<BYTE>((GetBValue(tc) * t + GetBValue(oc) * o + GetBValue(sc) * s) / a);
-        pd[i * 4 + 1] = static_cast<BYTE>((GetGValue(tc) * t + GetGValue(oc) * o + GetGValue(sc) * s) / a);
-        pd[i * 4 + 2] = static_cast<BYTE>((GetRValue(tc) * t + GetRValue(oc) * o + GetRValue(sc) * s) / a);
-        pd[i * 4 + 3] = static_cast<BYTE>(std::min(255.0f, a * 255.0f));
+        pd[i * 4 + 0] = static_cast<BYTE>(std::min(255.0f, b / a + 0.5f));
+        pd[i * 4 + 1] = static_cast<BYTE>(std::min(255.0f, g / a + 0.5f));
+        pd[i * 4 + 2] = static_cast<BYTE>(std::min(255.0f, r / a + 0.5f));
+        pd[i * 4 + 3] = static_cast<BYTE>(std::min(255.0f, a * 255.0f + 0.5f));
     }
     m_subCacheKey = key;
     m_subCacheW = w;
@@ -10725,7 +10739,9 @@ void CTvMenu::RenderInfo()
 // The picker edits the custom accent (target 0) or the custom background colour (target 1)
 void CTvMenu::PickerGet(int& h, int& s, int& l) const
 {
-    if (m_nPickerTarget == 1) {
+    if (m_nPickerTarget == 2) {
+        h = CTvMode::SubHue(), s = CTvMode::SubSat(), l = CTvMode::SubLight();
+    } else if (m_nPickerTarget == 1) {
         h = CTvMode::BgHue(), s = CTvMode::BgSat(), l = CTvMode::BgLight();
     } else {
         h = CTvMode::CustomHue(), s = CTvMode::CustomSat(), l = CTvMode::CustomLight();
@@ -10734,7 +10750,9 @@ void CTvMenu::PickerGet(int& h, int& s, int& l) const
 
 void CTvMenu::PickerSet(int h, int s, int l)
 {
-    if (m_nPickerTarget == 1) {
+    if (m_nPickerTarget == 2) {
+        CTvMode::SetSubColour(h, s, l);
+    } else if (m_nPickerTarget == 1) {
         CTvMode::SetCustomBackground(h, s, l);
     } else {
         CTvMode::SetCustom(h, s, l);
@@ -11207,7 +11225,7 @@ void CTvMenu::RenderPicker()
     // Title, with a preview swatch and the hex value on the right
     const COLORREF chosen = CTvMode::Hsl(hue, sat, light);
     RECT rTitle = { pad * 2, pad, panelW - pad * 2, pad + titleH };
-    DrawLine(hdc, fontTitle, kDimTextColor, m_nPickerTarget == 1 ? L"Custom background colour" : L"Custom accent colour", rTitle, DT_LEFT);
+    DrawLine(hdc, fontTitle, kDimTextColor, m_nPickerTarget == 2 ? L"Custom subtitle colour" : m_nPickerTarget == 1 ? L"Custom background colour" : L"Custom accent colour", rTitle, DT_LEFT);
     const int swatchW = unit * 2;
     RECT rSwatch = { rTitle.right - swatchW, rTitle.top + pad / 2, rTitle.right, rTitle.bottom - pad / 2 };
     FillSolid(hdc, rSwatch, chosen);

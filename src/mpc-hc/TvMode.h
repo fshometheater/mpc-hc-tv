@@ -183,6 +183,13 @@ public:
     static int BgLight();
     static void SetCustomBackground(int hue, int sat, int light); // also selects Custom as the background
     static COLORREF Background();             // panel / bar background colour
+    // Custom subtitle text colour (picker): kept as hue / saturation / lightness so the hue survives greys;
+    // SubColourFromStyle re-reads them from the subtitle style when it was changed elsewhere
+    static void SubColourFromStyle();
+    static int SubHue();
+    static int SubSat();
+    static int SubLight();
+    static void SetSubColour(int hue, int sat, int light); // also sets the subtitle style's text colour
     static COLORREF Hsl(int hue, int sat, int light);
 
     // Animation speed factor: 0 = off, 0.5 = fast, 1 = normal, 2 = slow

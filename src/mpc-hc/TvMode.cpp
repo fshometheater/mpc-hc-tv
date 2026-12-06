@@ -551,7 +551,7 @@ namespace
             { nullptr, L"Remember file position", Fmt::OnOff, 0, { 0, 1 } },
             { nullptr, L"Leave fullscreen at the end", Fmt::OnOff, 1, { 0, 1 } },
             { nullptr, L"After playback", Fmt::Named, 0, Range(0, _countof(kAfterPlaybackNames) - 1, 1) },
-            { nullptr, L"Use this style for them too", Fmt::OnOff, 0, { 0, 1 } },
+            { nullptr, L"Use my style", Fmt::OnOff, 0, { 0, 1 } },
         };
         static_assert(_countof(defs) == static_cast<size_t>(TvOpt::Count), "one definition per TvOpt");
         return defs[static_cast<size_t>(opt)];
@@ -932,6 +932,40 @@ void CTvMode::SetCustomBackground(int hue, int sat, int light)
     SetInt(_T("BgSat"), std::clamp(sat, 0, 100));
     SetInt(_T("BgLight"), std::clamp(light, 0, 100));
     SetInt(Def(TvOpt::BackgroundColour).key, kCustomBackground);
+}
+
+// Custom subtitle text colour; default white
+int CTvMode::SubHue() { return std::clamp(GetInt(_T("SubHue"), 0), 0, 359); }
+int CTvMode::SubSat() { return std::clamp(GetInt(_T("SubSat"), 0), 0, 100); }
+int CTvMode::SubLight() { return std::clamp(GetInt(_T("SubLight"), 100), 0, 100); }
+
+void CTvMode::SetSubColour(int hue, int sat, int light)
+{
+    SetInt(_T("SubHue"), ((hue % 360) + 360) % 360);
+    SetInt(_T("SubSat"), std::clamp(sat, 0, 100));
+    SetInt(_T("SubLight"), std::clamp(light, 0, 100));
+    AfxGetAppSettings().subtitlesDefStyle.colors[0] = Hsl(SubHue(), SubSat(), SubLight());
+    ApplySubtitleStyleSoon();
+}
+
+void CTvMode::SubColourFromStyle()
+{
+    const COLORREF c = AfxGetAppSettings().subtitlesDefStyle.colors[0];
+    if (Hsl(SubHue(), SubSat(), SubLight()) == c) {
+        return; // the stored values already give this colour (keeps the hue of a grey)
+    }
+    const float r = GetRValue(c) / 255.0f, g = GetGValue(c) / 255.0f, b = GetBValue(c) / 255.0f;
+    const float mx = std::max({ r, g, b }), mn = std::min({ r, g, b }), d = mx - mn;
+    const float l = (mx + mn) / 2.0f;
+    float h = 0.0f, s = 0.0f;
+    if (d > 0.0f) {
+        s = d / (1.0f - std::fabs(2.0f * l - 1.0f));
+        h = mx == r ? std::fmod((g - b) / d + 6.0f, 6.0f) : mx == g ? (b - r) / d + 2.0f : (r - g) / d + 4.0f;
+        h *= 60.0f;
+    }
+    SetInt(_T("SubHue"), static_cast<int>(h + 0.5f) % 360);
+    SetInt(_T("SubSat"), std::clamp(static_cast<int>(s * 100.0f + 0.5f), 0, 100));
+    SetInt(_T("SubLight"), std::clamp(static_cast<int>(l * 100.0f + 0.5f), 0, 100));
 }
 
 COLORREF CTvMode::Background()

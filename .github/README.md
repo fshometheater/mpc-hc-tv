@@ -24,7 +24,7 @@ a full-screen overlay for watching from the couch with a remote. Everything work
 Back, and with the mouse too. Outside TV Mode it is the normal MPC-HC: its menus, keys, Options dialog
 and web interface are unchanged.
 
-> **Development build.** This is an early version (0.2.2). Settings and behaviour may still change
+> **Development build.** This is an early version (0.2.3). Settings and behaviour may still change
 > between builds. Feedback and bug reports are welcome in the Issues.
 
 > **madVR:** TV Mode's madVR pages were made and tested with **madVR 0.92.17 test build 210**
@@ -59,7 +59,9 @@ and web interface are unchanged.
   current track is marked and the list opens on it. Subtitles start with "Off" and say whether a track
   is embedded or an external file.
 - Audio and subtitle delay in the same lists (OK resets to 0).
-- A subtitle style page (font, size, colour, opacity, outline, shadow, position).
+- A subtitle style page (font, size, colour or a custom colour, opacity, outline, shadow, position)
+  with a sample line drawn like the real subtitles, and *Override styles* to apply it to styled
+  subtitles (such as ASS) too.
 - MPC-HC's own automatic track selection by preferred language is untouched.
 
 ### Info
@@ -224,7 +226,7 @@ As with choosing "Off" in the player, `off` turns MPC-HC's subtitles setting off
 
 ### Updates
 Update checks are off by default; the installer has an option, and Options > Miscellaneous changes it
-later. The player compares its own version (MPC-HC TV 0.2.2) with this repository.
+later. The player compares its own version (MPC-HC TV 0.2.3) with this repository.
 
 ## Building
 

@@ -74,6 +74,10 @@ enum class TvOpt {
     HoldSpeedupValues, // a held Up / Down on a madVR number changes it faster (2x, 5x, 10x the step); default off
     ClockFormat,     // times on the bar / pause screen: 0 Windows' format, 1 24-hour, 2 12-hour
     LogoChoice,      // the empty player's logo: 0 MPC-HC's, 1 MPC-HC TV, 2 black (nothing)
+    LaserGuard,      // laser-dimming guard (test stage: measure + look-ahead delay, see TvLaserGuard)
+    LaserLookAhead,  // ... its look-ahead in ms: the picture and the sound come this much later
+    LaserMode,       // ... what it does: 0 measure only, 1 guard for DBLE High, 2 for DBLE Low
+    LaserView,       // ... 0 normal, 1 colour the corrected areas (yellow / red / blue by how much), 2 split screen
     MadVrBuild,      // which madVR the madVR pages are for: 0 auto (detected, see TvMadVrVersion), 1 release, 2 test build
     BackupAsk,       // Backup and restore: choose the file each time (file dialog) instead of Documents\MPC-HC TV\Backups
     ServerReport,    // a Jellyfin / Emby / Plex stream: tell the server what plays, where, and when it stops (see TvMediaServer)

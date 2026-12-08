@@ -259,6 +259,7 @@ private:
     friend class CTvTracks; // TV MODE: reads track lists, calls the player's own track setters
     friend class CTvMode; // TV MODE: hides / restores bars, caption and playlist
     friend class CTvInfo; // TV MODE: reads the graph, the current file and the video window for the info panels
+    friend class CTvLaserGuard; // TV MODE: the audio switcher in the graph (audio delayed with the picture)
 
     // TODO: wrap these graph objects into a class to make it look cleaner
 

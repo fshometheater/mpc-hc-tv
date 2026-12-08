@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Player Config">
@@ -634,6 +634,9 @@
     <ClCompile Include="TvTracks.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
+    <ClCompile Include="TvLaserGuard.cpp">
+      <Filter>Main View</Filter>
+    </ClCompile>
     <ClCompile Include="TvMode.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
@@ -1267,6 +1270,9 @@
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvTracks.h">
+      <Filter>Main View</Filter>
+    </ClInclude>
+    <ClInclude Include="TvLaserGuard.h">
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvMode.h">

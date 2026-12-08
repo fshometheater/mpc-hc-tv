@@ -31,6 +31,7 @@
 #include "TvOsdWindow.h"
 #include "TvProbe.h"
 #include "TvScopes.h"
+#include "TvLaserGuard.h"
 #include "TvMadVrVersion.h"
 #include "TvPrivacy.h"
 #include "TvMediaServer.h"
@@ -844,6 +845,9 @@ namespace
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
           false, false, L"\xE916", { { 0, L"Left / Right" }, { 6, L"Jump distances (keys)" } } },
         { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xEC42" }, // the bar's subtitle icon
+        // laser-dimming guard, test stage: measures the finished picture, holds it back (sound to match) and
+        // rolls off the highlights a dimmed laser can't show yet
+        { L"Laser dimming (test)", { TvOpt::LaserGuard, TvOpt::LaserMode, TvOpt::LaserView, TvOpt::LaserLookAhead }, false, false, L"\xE706" }, // brightness (sun)
         { L"Button / key mapping", {}, false, true, L"\xE765" },
     };
     // Pause screen delay in ms; 0 = off (switched off, or an earlier "Never")
@@ -873,6 +877,10 @@ namespace
             case TvOpt::HoldSpeedupValues: return L"Holding Left / Right on a madVR value changes it faster the longer it's held";
             case TvOpt::ClockFormat: return L"Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour";
             case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
+            case TvOpt::LaserGuard: return L"Test: keeps highlights from clipping while a dimmed laser brightens; log in %TEMP%\\mpc-hc-tv-laser.log";
+            case TvOpt::LaserMode: return L"The projector's dynamic laser mode it guards for; Measure only changes nothing (A/B)";
+            case TvOpt::LaserView: return L"For checking: colour what the guard lowers (yellow 3-10 %, red 10-25 %, blue more), or left half untouched";
+            case TvOpt::LaserLookAhead: return L"The picture and the sound come this much later (applied at once)";
             case TvOpt::MadVrBuild: return L"Which madVR the madVR pages are for; Auto recognises it from madVR's file";
             case TvOpt::BackupAsk: return L"Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
@@ -3351,7 +3359,7 @@ int CTvMenu::CompactNeighbour(int row, int dir) const
 {
     std::vector<int> order;
     for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
-        if (m_rows[i].kind == RowKind::MadVrSetting && (!IsSkipped(m_rows[i]) || i == row)) {
+        if ((m_rows[i].kind == RowKind::MadVrSetting || m_rows[i].kind == RowKind::Option) && (!IsSkipped(m_rows[i]) || i == row)) {
             order.push_back(i);
         }
     }
@@ -3385,7 +3393,7 @@ void CTvMenu::MoveCompact(int dir)
 
 bool CTvMenu::CarouselWanted(ULONGLONG now) const
 {
-    return m_bMadVrCompact && m_page == Page::MadVR && m_nMadVrPart < 0 && m_nCarouselShow != 0 &&
+    return m_bMadVrCompact && (m_page == Page::MadVR || m_page == Page::OptionsSection) && m_nMadVrPart < 0 && m_nCarouselShow != 0 &&
            now - m_nCarouselShow < 2000;
 }
 
@@ -4713,6 +4721,7 @@ void CTvMenu::CheckPauseScreen()
 void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
 {
     CTvProbe::Start(pMainFrame->m_pGB); // scopes measurement probe: only with MPCHC_TV_PROBE=1
+    CTvLaserGuard::OnMediaLoaded(pMainFrame); // laser-dimming guard test: only with TvMode LaserGuard=1
     CTvMediaServer::Instance().OnMediaLoaded(pMainFrame); // a Jellyfin / Emby stream: resume and report (any mode)
     m_nLoadedRenderer = AfxGetAppSettings().iDSVideoRendererType; // what this file plays with (Video page)
     if (AfxGetAppSettings().bTvMode) {
@@ -4730,6 +4739,7 @@ void CTvMenu::OnCloseMedia()
     // and so is a seek preview.
     CTvProbe::Stop();
     CTvScopes::Stop();
+    CTvLaserGuard::OnCloseMedia();
     CTvMediaServer::Instance().OnCloseMedia(); // where it stopped, while the position can still be read
     m_nLoadedRenderer = -1;
     CancelApplyTimer();
@@ -4864,6 +4874,10 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
         return true;
     }
     if (m_page == Page::MadVR && HandleMadVrKey(vk, isRepeat)) {
+        return true;
+    }
+    if (m_page == Page::OptionsSection && m_bMadVrCompact && (vk == VK_UP || vk == VK_DOWN)) {
+        MoveCompact(vk == VK_DOWN ? 1 : -1); // mini view (Laser dimming): through the settings, neighbours shown
         return true;
     }
     const bool moving = (m_nMovingItem >= 0); // Bar buttons submenu: a button is picked up
@@ -6618,6 +6632,15 @@ void CTvMenu::BuildRowsContent()
                     add.text = L"Add a separator";
                     m_rows.push_back(add);
                 }
+                if (!subStyle && std::find(s.opts.begin(), s.opts.end(), TvOpt::LaserGuard) != s.opts.end()) {
+                    // Laser dimming: the mini view, to see the picture while changing these
+                    Row mini;
+                    mini.kind = RowKind::OptionsMini;
+                    mini.text = L"Mini view (see the picture while changing these)";
+                    mini.icon = kIconMini;
+                    mini.help = L"Shrinks the menu to one setting at the top: Up / Down pick, Left / Right change, Back returns";
+                    m_rows.push_back(mini);
+                }
                 if (s.keys) {
                     // Two columns: the first three groups (TV menu, Playback, Jumps) on the left, the rest
                     // on the right; Up / Down stay in a column, Left / Right change it
@@ -6789,6 +6812,10 @@ bool CTvMenu::AdjustRow(int dir)
         CTvMode::Step(static_cast<TvOpt>(m_rows[m_nFocus].data), dir);
         if (m_rows[m_nFocus].data == static_cast<int>(TvOpt::OverlayMode)) {
             SwitchOverlay(); // takes effect right away
+        }
+        if (m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserGuard) || m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserLookAhead) ||
+                m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserMode) || m_rows[m_nFocus].data == static_cast<int>(TvOpt::LaserView)) {
+            CTvLaserGuard::Refresh(m_pMainFrame); // the playing file too, sound included
         }
         BuildRows();
         Render();
@@ -7164,6 +7191,10 @@ void CTvMenu::Activate()
             if (row.data == static_cast<int>(TvOpt::OverlayMode)) {
                 SwitchOverlay();
             }
+            if (row.data == static_cast<int>(TvOpt::LaserGuard) || row.data == static_cast<int>(TvOpt::LaserLookAhead) ||
+                    row.data == static_cast<int>(TvOpt::LaserMode) || row.data == static_cast<int>(TvOpt::LaserView)) {
+                CTvLaserGuard::Refresh(m_pMainFrame); // the playing file too, sound included
+            }
             BuildRows();
             Render();
             break;
@@ -7176,6 +7207,7 @@ void CTvMenu::Activate()
                 m_bResetArmed = false;
                 if (row.kind == RowKind::ResetOptions) {
                     CTvMode::ResetOptions();
+                    CTvLaserGuard::Refresh(m_pMainFrame); // back to off: the sound's added delay goes too
                 } else {
                     CTvMode::ResetSubtitleStyle();
                 }
@@ -7207,6 +7239,14 @@ void CTvMenu::Activate()
         }
         case RowKind::BarEditStart:
             StartBarEdit();
+            break;
+        case RowKind::OptionsMini:
+            // the same strip as madVR's mini view; it starts on the section's first setting
+            if (!m_bMadVrCompact) {
+                m_nFocus = 0;
+                ScrollFocusIntoView();
+            }
+            SetMadVrCompact(!m_bMadVrCompact);
             break;
         case RowKind::BarAddItem: {
             // From the bar's "+": show the button (or add a separator) at the end of its side, then
@@ -8451,7 +8491,7 @@ void CTvMenu::RenderPanel()
                          m_page == Page::Quit || m_page == Page::Backup || m_page == Page::BackupFiles || m_page == Page::BackupRestore);
     const int count = static_cast<int>(m_rows.size());
     // madVR live-adjust strip: just the focused row, small, at the top of the picture
-    const bool compact = m_bMadVrCompact && m_page == Page::MadVR && m_nFocus >= 0 && m_nFocus < count;
+    const bool compact = m_bMadVrCompact && (m_page == Page::MadVR || m_page == Page::OptionsSection) && m_nFocus >= 0 && m_nFocus < count;
     const int lineCount = LineCount();      // = count for one column
     // A wheel scroll glides: the list is drawn between lines (first line + offPx pixels up)
     if (!m_bScrollGlide || compact) {
@@ -9250,7 +9290,8 @@ void CTvMenu::RenderPanel()
             HFONT fontCar = MakeFont(std::max(1, static_cast<int>(std::lround(fontH * 0.82f * h / carH1))), FW_NORMAL);
             const Row& nr = m_rows[idx];
             const bool paired = nr.data2 >= 0 && !nr.prefix.IsEmpty();
-            const CStringW v = paired ? (nr.prefix == L"On" ? nr.value : CStringW(L"Off")) : nr.toggle >= 0 ? nr.prefix : nr.value;
+            const CStringW v = nr.kind == RowKind::Option ? CTvMode::ValueText(static_cast<TvOpt>(nr.data)) // TV options: no arrows
+                               : paired ? (nr.prefix == L"On" ? nr.value : CStringW(L"Off")) : nr.toggle >= 0 ? nr.prefix : nr.value;
             // lined up with the strip's row: label where its label starts, value ending where its parts end
             // (the row sits pad in from the panel, its text another pad), whatever the neighbour's size
             const int inset = pad * 2;
@@ -9280,6 +9321,12 @@ void CTvMenu::RenderPanel()
         hint.Format(L"OK %s   %s%s pick   %s next setting   Back done",
                     m_nMadVrPart == MvPartToggle ? L"on / off" : m_nMadVrPart == MvPartMini ? (m_bMadVrCompact ? L"full list" : L"mini view") : L"change",
                     kTriLeft, kTriRight, kArrowUpDown);
+    } else if (compact && m_page == Page::OptionsSection) {
+        if (m_rows[m_nFocus].kind == RowKind::OptionsMini) {
+            hint.Format(L"%s next setting   OK full list   Back full list", kArrowUpDown);
+        } else {
+            hint.Format(L"%s%s change   %s next setting   Back full list", kTriLeft, kTriRight, kArrowUpDown);
+        }
     } else if (compact) {
         hint.Format(L"%s next setting   OK %s   Back full list", kArrowUpDown,
                     m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");

@@ -692,7 +692,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
         double refresh = d.refresh;
         SIZE mode = { d.width, d.height };
         bool hdrKnown = false, hdr = false;
-        if (CComPtr<IMadVRInfo> pMvr = FindInGraph<IMadVRInfo>(pMainFrame->m_pGB)) {
+        if (CComPtr<IMadVRInfo> pMvr = FindInGraph<IMadVRInfo>(pMainFrame->m_graph.m_pGB)) {
             double r = 0.0;
             if (SUCCEEDED(pMvr->GetDouble("refreshRate", &r)) && r > 0.0) {
                 refresh = r;
@@ -736,7 +736,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
             }
             chip(row2, L"SIGNAL", sig);
         }
-        if (CComPtr<ILAVVideoStatus> pLav = FindInGraph<ILAVVideoStatus>(pMainFrame->m_pGB)) {
+        if (CComPtr<ILAVVideoStatus> pLav = FindInGraph<ILAVVideoStatus>(pMainFrame->m_graph.m_pGB)) {
             LPCWSTR dec = pLav->GetActiveDecoderName();
             chip(row2, L"DECODER", dec ? CStringW(dec) : CStringW());
         }
@@ -762,7 +762,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
         chip(row1, L"SAMPLE RATE", a.Text(L"SamplingRate"));
         chip(row1, L"BIT RATE", a.Text(L"BitRate"));
     }
-    if (CComPtr<ILAVAudioStatus> pLav = FindInGraph<ILAVAudioStatus>(pMainFrame->m_pGB)) {
+    if (CComPtr<ILAVAudioStatus> pLav = FindInGraph<ILAVAudioStatus>(pMainFrame->m_graph.m_pGB)) {
         LPCSTR codec = nullptr, decodeFmt = nullptr, outFmt = nullptr;
         int ch = 0, rate = 0, outCh = 0, outRate = 0;
         DWORD mask = 0, outMask = 0;
@@ -895,7 +895,7 @@ void CTvInfo::AddDisplay(CMainFrame* pMainFrame, int level, std::vector<TvInfoLi
     const DisplayInfo d = QueryDisplay(pMainFrame->m_pVideoWnd ? pMainFrame->m_pVideoWnd->m_hWnd : pMainFrame->m_hWnd);
 
     // madVR knows the exact refresh rate and whether it outputs HDR.
-    CComPtr<IMadVRInfo> pMvr = FindInGraph<IMadVRInfo>(pMainFrame->m_pGB);
+    CComPtr<IMadVRInfo> pMvr = FindInGraph<IMadVRInfo>(pMainFrame->m_graph.m_pGB);
     double refresh = d.refresh;
     bool hdrOut = false, haveHdrOut = false;
     SIZE mode = { d.width, d.height };
@@ -975,7 +975,7 @@ void CTvInfo::AddDisplay(CMainFrame* pMainFrame, int level, std::vector<TvInfoLi
 void CTvInfo::AddVideoPlayback(CMainFrame* pMainFrame, int level, std::vector<TvInfoLine>& lines)
 {
     Header(lines, L"Playback");
-    if (CComPtr<ILAVVideoStatus> pLav = FindInGraph<ILAVVideoStatus>(pMainFrame->m_pGB)) {
+    if (CComPtr<ILAVVideoStatus> pLav = FindInGraph<ILAVVideoStatus>(pMainFrame->m_graph.m_pGB)) {
         LPCWSTR dec = pLav->GetActiveDecoderName();
         CStringW decoder = dec ? CStringW(dec) : CStringW();
         CComBSTR device;
@@ -985,7 +985,7 @@ void CTvInfo::AddVideoPlayback(CMainFrame* pMainFrame, int level, std::vector<Tv
         Add(lines, L"Decoder", Join(L"LAV Video", decoder, L": "));
     }
     if (level >= 1) {
-        if (CComPtr<IMadVRInfo> pMvr = FindInGraph<IMadVRInfo>(pMainFrame->m_pGB)) {
+        if (CComPtr<IMadVRInfo> pMvr = FindInGraph<IMadVRInfo>(pMainFrame->m_graph.m_pGB)) {
             SIZE sz = {};
             if (SUCCEEDED(pMvr->GetSize("originalVideoSize", &sz)) && sz.cx > 0) {
                 CStringW s;
@@ -1011,7 +1011,7 @@ void CTvInfo::AddVideoPlayback(CMainFrame* pMainFrame, int level, std::vector<Tv
 void CTvInfo::AddAudioPlayback(CMainFrame* pMainFrame, int level, std::vector<TvInfoLine>& lines)
 {
     Header(lines, L"Playback");
-    CComPtr<ILAVAudioStatus> pLav = FindInGraph<ILAVAudioStatus>(pMainFrame->m_pGB);
+    CComPtr<ILAVAudioStatus> pLav = FindInGraph<ILAVAudioStatus>(pMainFrame->m_graph.m_pGB);
     if (!pLav) {
         Add(lines, L"Decoder", L"(not LAV Audio)");
         return;

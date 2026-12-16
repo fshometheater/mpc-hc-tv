@@ -124,7 +124,7 @@ namespace
                 flag(s.bSubtitleOverrideAllStyles);
                 if (set) {
                     if (CMainFrame* pMainFrame = AfxGetMainFrame()) {
-                        pMainFrame->UpdateSubtitleRenderingParameters();
+                        pMainFrame->m_subs.UpdateSubtitleRenderingParameters();
                         pMainFrame->RepaintVideo();
                     }
                 }
@@ -404,7 +404,7 @@ namespace
     {
         // Apply now, exactly like Options > Subtitles > Default Style does.
         if (CMainFrame* pMainFrame = AfxGetMainFrame()) {
-            pMainFrame->UpdateSubtitleRenderingParameters();
+            pMainFrame->m_subs.UpdateSubtitleRenderingParameters();
             pMainFrame->RepaintVideo();
         }
     }
@@ -717,7 +717,7 @@ bool CTvMode::OpenLastFile(CMainFrame* pMainFrame)
 {
     auto& s = AfxGetAppSettings();
     s.MRU.ReadMediaHistory();
-    const bool haveRecent = s.fKeepHistory && s.MRU.GetSize() > 0 && !s.MRU[0].fns.IsEmpty() && !s.MRU[0].fns.GetHead().IsEmpty();
+    const bool haveRecent = s.fKeepHistory && s.MRU.GetSize() > 0 && !s.MRU[0].fns.empty() && !s.MRU[0].fns.front().IsEmpty();
     pMainFrame->PostMessage(WM_COMMAND, haveRecent ? ID_RECENT_FILE_START : ID_FILE_OPENQUICK);
     return haveRecent;
 }
@@ -726,7 +726,7 @@ bool CTvMode::OpenLastFile(CMainFrame* pMainFrame)
 // file opened from Explorer and /slave all bring their own), and no other player window already open.
 bool CTvMode::StartsWithoutMedia(const CAppSettings& s)
 {
-    if (!s.slFiles.IsEmpty() || (s.nCLSwitches & (CLSW_DVD | CLSW_CD | CLSW_DEVICE | CLSW_DVBSCAN | CLSW_SLAVE | CLSW_ADD |
+    if (!s.slFiles.empty() || (s.nCLSwitches & (CLSW_DVD | CLSW_CD | CLSW_DEVICE | CLSW_DVBSCAN | CLSW_SLAVE | CLSW_ADD |
                                                    CLSW_CLOSE | CLSW_THUMBNAILS))) {
         return false;
     }
@@ -747,7 +747,7 @@ void CTvMode::ResumeAtStart(CMainFrame* pMainFrame)
         return;
     }
     s.MRU.ReadMediaHistory();
-    if (s.MRU.GetSize() > 0 && !s.MRU[0].fns.IsEmpty() && !s.MRU[0].fns.GetHead().IsEmpty() && s.MRU[0].filePosition > 0) {
+    if (s.MRU.GetSize() > 0 && !s.MRU[0].fns.empty() && !s.MRU[0].fns.front().IsEmpty() && s.MRU[0].filePosition > 0) {
         pMainFrame->PostMessage(WM_COMMAND, ID_RECENT_FILE_START);
     }
 }

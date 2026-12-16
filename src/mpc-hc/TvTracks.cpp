@@ -204,7 +204,7 @@ bool CTvTracks::GetAudio(CMainFrame* pMainFrame, std::vector<TvTrack>& tracks)
     if (pMainFrame->GetLoadState() != MLS::LOADED || pMainFrame->GetPlaybackMode() == PM_DVD) {
         return false;
     }
-    IAMStreamSelect* pSS = pMainFrame->m_pAudioSwitcherSS;
+    IAMStreamSelect* pSS = pMainFrame->m_graph.m_pAudioSwitcherSS;
     DWORD cStreams = 0;
     if (!pSS || FAILED(pSS->Count(&cStreams)) || cStreams == 0) {
         return false;
@@ -240,11 +240,11 @@ bool CTvTracks::GetSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& track
 {
     tracks.clear();
     subtitlesOn = AfxGetAppSettings().fEnableSubtitles;
-    if (pMainFrame->GetLoadState() != MLS::LOADED || pMainFrame->m_fAudioOnly || !pMainFrame->m_pCAP) {
+    if (pMainFrame->GetLoadState() != MLS::LOADED || pMainFrame->m_fAudioOnly || !pMainFrame->m_graph.m_pCAP) {
         return false;
     }
 
-    const int current = pMainFrame->GetCurrentSubtitleTrackIdx();
+    const int current = pMainFrame->m_subs.GetCurrentSubtitleTrackIdx();
     int idx = 0;
     // Where each track comes from, on its second line: in the file, or a separate subtitle file
     auto withSource = [](TvTrack t, bool external) {
@@ -255,9 +255,9 @@ bool CTvTracks::GetSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& track
     };
 
     // Same enumeration order as CMainFrame::GetCurrentSubtitleTrackIdx / SetSubtitle.
-    POSITION pos = pMainFrame->m_pSubStreams.GetHeadPosition();
+    POSITION pos = pMainFrame->m_subs.m_pSubStreams.GetHeadPosition();
     while (pos) {
-        SubtitleInput& subInput = pMainFrame->m_pSubStreams.GetNext(pos);
+        SubtitleInput& subInput = pMainFrame->m_subs.m_pSubStreams.GetNext(pos);
         if (CComQIPtr<IAMStreamSelect> pSSF = subInput.pSourceFilter) {
             DWORD cStreams = 0;
             if (FAILED(pSSF->Count(&cStreams))) {
@@ -292,7 +292,7 @@ bool CTvTracks::GetSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& track
                 }
                 // tracks inside the file can also arrive this way (MPC-HC's own renderer); subtitle
                 // files MPC-HC loaded itself are listed in m_ExternalSubstreams
-                const auto& ext = pMainFrame->m_ExternalSubstreams;
+                const auto& ext = pMainFrame->m_subs.m_ExternalSubstreams;
                 const bool external = std::find(ext.begin(), ext.end(), static_cast<ISubStream*>(pSubStream)) != ext.end();
                 tracks.push_back(withSource(MakeTrack(idx, lcid, pName ? CStringW(pName) : CStringW(), format,
                                                       subtitlesOn && idx == current), external));
@@ -305,7 +305,7 @@ bool CTvTracks::GetSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& track
 
 void CTvTracks::SelectSubtitle(CMainFrame* pMainFrame, int index)
 {
-    pMainFrame->SetSubtitleTrackIdx(index);
+    pMainFrame->m_subs.SetSubtitleTrackIdx(index);
 }
 
 bool CTvTracks::GetSubtitleDelay(CMainFrame* pMainFrame, int& delayMs)
@@ -314,12 +314,12 @@ bool CTvTracks::GetSubtitleDelay(CMainFrame* pMainFrame, int& delayMs)
     if (pMainFrame->GetLoadState() != MLS::LOADED) {
         return false;
     }
-    if (pMainFrame->m_pDVS) {
+    if (pMainFrame->m_subs.m_pDVS) {
         int speedMul = 0, speedDiv = 0;
-        return SUCCEEDED(pMainFrame->m_pDVS->get_SubtitleTiming(&delayMs, &speedMul, &speedDiv));
+        return SUCCEEDED(pMainFrame->m_subs.m_pDVS->get_SubtitleTiming(&delayMs, &speedMul, &speedDiv));
     }
-    if (pMainFrame->m_pCAP) {
-        delayMs = pMainFrame->m_pCAP->GetSubtitleDelay();
+    if (pMainFrame->m_graph.m_pCAP) {
+        delayMs = pMainFrame->m_graph.m_pCAP->GetSubtitleDelay();
         return true;
     }
     return false;
@@ -327,7 +327,7 @@ bool CTvTracks::GetSubtitleDelay(CMainFrame* pMainFrame, int& delayMs)
 
 void CTvTracks::ChangeSubtitleDelay(CMainFrame* pMainFrame, int deltaMs)
 {
-    pMainFrame->SetSubtitleDelay(deltaMs, true);
+    pMainFrame->m_subs.SetSubtitleDelay(deltaMs, true);
 }
 
 bool CTvTracks::GetAudioDelay(CMainFrame* pMainFrame, int& delayMs)
@@ -336,7 +336,7 @@ bool CTvTracks::GetAudioDelay(CMainFrame* pMainFrame, int& delayMs)
     if (pMainFrame->GetLoadState() != MLS::LOADED) {
         return false;
     }
-    CComQIPtr<IAudioSwitcherFilter> pASF = FindFilter(__uuidof(CAudioSwitcherFilter), pMainFrame->m_pGB);
+    CComQIPtr<IAudioSwitcherFilter> pASF = FindFilter(__uuidof(CAudioSwitcherFilter), pMainFrame->m_graph.m_pGB);
     if (!pASF) {
         return false;
     }

@@ -351,7 +351,7 @@ private:
     static float SliderPos(int index, int value);     // 0..1 along the bar
     static int SliderValue(int index, float pos);     // the (stepped) value there
     void DrawSlider(const RECT& row, COLORREF rowBg, int pad, int panelX, int panelY);
-    static int SliderDrop(int rowH) { return rowH / 4; } // how far the row's highlight reaches down for it
+    static int SliderDrop(int rowH) { return rowH / 6; } // how far the row's highlight reaches down for it
     bool HitSlider(POINT pt) const;
     void DragSlider(int x, bool force);  // sets the value under the mouse, at most ~30 times a second
     RECT m_hitSlider = {};               // the bar (x) and where it can be grabbed (y), output coordinates; empty = none

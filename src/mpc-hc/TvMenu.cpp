@@ -3673,8 +3673,9 @@ void CTvMenu::DrawSlider(const RECT& row, COLORREF rowBg, int pad, int panelX, i
     bar(x0, x1, Mix(rowBg, kTextColor, 0.28f));
     bar(x0, x, kTextColor);
     canvas.FillCircleAA(x, cy, h * (0.095f + 0.045f * m_fSliderHot), Mix(rowBg, kTextColor, m_fSliderShow));
-    m_hitSlider = { panelX + static_cast<LONG>(x0), panelY + static_cast<LONG>(cy - h * 0.21f), panelX + static_cast<LONG>(x1),
-                    panelY + static_cast<LONG>(cy + h * 0.16f) };
+    const float hiBottom = row.bottom + SliderDrop(row.bottom - row.top) * m_fSliderShow; // the highlight's bottom edge
+    m_hitSlider = { panelX + static_cast<LONG>(x0), panelY + static_cast<LONG>(row.bottom - h * 0.12f), panelX + static_cast<LONG>(x1),
+                    panelY + static_cast<LONG>(std::lround(std::max(hiBottom, cy + half) + 3.0f)) }; // a little past the edge
 }
 
 // Left / Right in a two-column page: the nearest row of the other column
@@ -5746,7 +5747,7 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 m_nArrowHover = hover;
             } else {
                 const int row = HitRow(pt);
-                if (row >= 0 && row != m_nFocus && m_nMovingItem < 0 && m_nMadVrPart < 0) { // not while a bar button is picked up / a madVR row is edited
+                if (row >= 0 && row != m_nFocus && m_nMovingItem < 0 && m_nMadVrPart < 0 && !(SliderKey() >= 0 && HitSlider(pt))) { // not while a bar button is picked up / a madVR row is edited
                     m_nFocus = row;
                     m_nMadVrCarry = -1;
                     redraw = true;

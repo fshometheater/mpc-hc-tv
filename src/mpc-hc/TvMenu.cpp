@@ -1956,6 +1956,89 @@ namespace
         return defs;
     }
 
+    // madVR's own default of each setting on the pages above (stored form), nullptr if unknown. As a madVR
+    // without any settings reports them; the same in the 0.92.17 release and test build 210.
+    LPCWSTR MadVrDefault(LPCWSTR id)
+    {
+        static const std::map<std::wstring, LPCWSTR> defaults = {
+            { L"hdr\\hdrMode", L"auto" }, { L"hdr\\sendHdrMetadata", L"true" }, { L"hdr\\hdrNits", L"200" },
+            { L"hdr\\hdrToneMapCurve", L"1" }, { L"hdr\\hdrToneMapCustomCurveNits", L"200" },
+            { L"hdr\\hdrToneMapCustomCurveDiffuseWhite", L"100" }, { L"hdr\\hdrMeasureFrameNits", L"false" },
+            { L"hdr\\hdrDesatControl", L"10" }, { L"hdr\\hdrLimitGamutBool", L"true" }, { L"hdr\\bakedInDesat", L"5" },
+            { L"hdr\\highlightSat", L"4" }, { L"hdr\\hdrHueShift", L"1" }, { L"hdr\\hdrHighlightRecovery", L"0" },
+            { L"hdr\\hdrHighlightRecoveryStrength", L"100" }, { L"hdr\\hdrContrastRecovery", L"6" },
+            { L"hdr\\hdrShadowRecovery", L"1" }, { L"hdr\\applyDynamicClipping", L"false" },
+            { L"hdr\\dynamicRangeRecoveryStrength", L"100" }, { L"hdr\\clip4000", L"false" }, { L"hdr\\useStim", L"false" },
+            { L"hdr\\hdrOutputHdr", L"false" }, { L"hdr\\noSceneChange", L"false" }, { L"hdr\\nscPercent", L"20" },
+            { L"hdr\\nscNits", L"5" }, { L"hdr\\M2Low2New", L"10" }, { L"hdr\\M1High", L"750" },
+            { L"hdr\\M1Thresh2New", L"102" }, { L"hdr\\M2Thresh2New", L"72" }, { L"hdr\\adjSceneCutApl", L"false" },
+            { L"hdr\\limitContrastRecovery", L"true" }, { L"hdr\\limitContrastRecoveryMin", L"0" },
+            { L"hdr\\limitContrastRecoveryMax", L"100" }, { L"hdr\\hstmNoBrighten", L"true" }, { L"hdr\\hstmNoDarken", L"true" },
+            { L"hdr\\flickerProtect", L"false" }, { L"hdr\\flickerProtectMs", L"500" }, { L"hdr\\dynShadowBoost", L"true" },
+            { L"hdr\\dynShadowBoostPercent", L"10" }, { L"hdr\\dynShadowBoostNits", L"1" }, { L"hdr\\tmCurve", L"0" },
+            { L"hdr\\tmCurvePunch", L"0" }, { L"hdr\\useCustomTmCurves", L"false" }, { L"hdr\\dif0speed2", L"0" },
+            { L"hdr\\dif20speed2", L"20" }, { L"hdr\\dif50speed2", L"50" }, { L"hdr\\dif100speed2", L"100" },
+            { L"hdr\\dif200speed2", L"200" }, { L"hdr\\dif400speed2", L"400" }, { L"hdr\\dif800speed2", L"800" },
+            { L"hdr\\flickerRiskMul", L"1" }, { L"hdr\\applyTargetNitsSelection", L"true" }, { L"hdr\\dynamicTuning", L"50" },
+            { L"hdr\\dontAddPeakNits", L"false" }, { L"hdr\\disableAvgH", L"false" }, { L"hdr\\avgHFactor", L"200" },
+            { L"hdr\\noComprLimit", L"100" }, { L"hdr\\fallHighlight", L"0" }, { L"hdr\\fallDetail", L"0" },
+            { L"hdr\\skyStrength", L"0" }, { L"hdr\\maxSkyWidth", L"20" }, { L"hdr\\minSky", L"15" }, { L"hdr\\maxSky", L"30" },
+            { L"calibration\\calibrate", L"disable calibration controls for this display" },
+            { L"calibration\\disableGpuGammaRamps", L"false" }, { L"calibration\\displayPrimaries", L"BT.709 (HD)" },
+            { L"calibration\\displayGammaCurve", L"pure power curve" }, { L"calibration\\displayGammaValue", L"2.20" },
+            { L"calibration\\report2020", L"false" }, { L"properties\\levels", L"PC Levels" }, { L"properties\\black", L"0" },
+            { L"properties\\white", L"255" }, { L"properties\\displayBitdepth", L"0" }, { L"properties\\3dFormat", L"auto" },
+            { L"properties\\swapEyes", L"false" }, { L"scalingParent\\upRefine\\upRefSharpenEdges", L"false" },
+            { L"scalingParent\\upRefine\\upRefSharpenEdgesStrength", L"10" },
+            { L"scalingParent\\upRefine\\upRefCrispenEdges", L"false" },
+            { L"scalingParent\\upRefine\\upRefCrispenEdgesStrength", L"10" },
+            { L"scalingParent\\upRefine\\upRefCrispenEdgesLL", L"false" },
+            { L"scalingParent\\upRefine\\upRefThinEdges", L"false" },
+            { L"scalingParent\\upRefine\\upRefThinEdgesStrength", L"10" },
+            { L"scalingParent\\upRefine\\upRefEnhanceDetail", L"false" },
+            { L"scalingParent\\upRefine\\upRefEnhanceDetailStrength", L"10" },
+            { L"scalingParent\\upRefine\\upRefLumaSharpen", L"false" },
+            { L"scalingParent\\upRefine\\upRefLumaSharpenStrength", L"65" },
+            { L"scalingParent\\upRefine\\upRefAdaptiveSharpen", L"false" },
+            { L"scalingParent\\upRefine\\upRefAdaptiveSharpenStrength", L"5" },
+            { L"scalingParent\\upRefine\\upRefAdaptiveSharpenLinear", L"true" },
+            { L"scalingParent\\upRefine\\upRefSharpenAB", L"false" },
+            { L"scalingParent\\upRefine\\upRefSharpenABStrength", L"100" },
+            { L"scalingParent\\upRefine\\upRefSharpenAR", L"true" }, { L"scalingParent\\upRefine\\upRefSoftenEdges", L"false" },
+            { L"scalingParent\\upRefine\\upRefSoftenEdgesStrength", L"2" },
+            { L"scalingParent\\upRefine\\upRefAddGrain", L"false" }, { L"scalingParent\\upRefine\\upRefAddGrainStrength", L"2" },
+            { L"scalingParent\\upRefine\\superRes", L"false" }, { L"scalingParent\\upRefine\\superResStrength", L"3" },
+            { L"scalingParent\\upRefine\\superResLinear", L"false" }, { L"scalingParent\\upRefine\\superResAB", L"false" },
+            { L"scalingParent\\upRefine\\superResABStrength", L"100" }, { L"scalingParent\\upRefine\\superResAR", L"false" },
+            { L"scalingParent\\upRefine\\refineOnce", L"false" }, { L"processing\\enhancements\\sharpenEdges", L"false" },
+            { L"processing\\enhancements\\sharpenEdgesStrength", L"10" },
+            { L"processing\\enhancements\\crispenEdges", L"false" },
+            { L"processing\\enhancements\\crispenEdgesStrength", L"10" },
+            { L"processing\\enhancements\\crispenEdgesLL", L"false" }, { L"processing\\enhancements\\thinEdges", L"false" },
+            { L"processing\\enhancements\\thinEdgesStrength", L"10" }, { L"processing\\enhancements\\enhanceDetail", L"false" },
+            { L"processing\\enhancements\\enhanceDetailStrength", L"10" },
+            { L"processing\\enhancements\\lumaSharpen", L"false" }, { L"processing\\enhancements\\lumaSharpenStrength", L"65" },
+            { L"processing\\enhancements\\adaptiveSharpen", L"false" },
+            { L"processing\\enhancements\\adaptiveSharpenStrength", L"5" },
+            { L"processing\\enhancements\\adaptiveSharpenLinear", L"true" }, { L"processing\\enhancements\\sharpenAB", L"true" },
+            { L"processing\\enhancements\\sharpenABStrength", L"100" }, { L"processing\\enhancements\\sharpenAR", L"true" },
+            { L"rendering\\tradeQuality\\fastSubtitles", L"true" },
+            { L"rendering\\tradeQuality\\dxvaChromaWhenDecode", L"true" },
+            { L"rendering\\tradeQuality\\dxvaChromaWhenDeint", L"true" },
+            { L"rendering\\tradeQuality\\gammaDithering", L"true" }, { L"rendering\\tradeQuality\\noGradientAngles", L"true" },
+            { L"rendering\\tradeQuality\\dontRerenderFades", L"true" }, { L"rendering\\tradeQuality\\downscalePath", L"true" },
+            { L"rendering\\tradeQuality\\dumbToneMapping", L"true" }, { L"rendering\\tradeQuality\\fastRepair", L"true" },
+            { L"rendering\\tradeQuality\\staticHdr", L"false" }, { L"rendering\\tradeQuality\\mayLoseBtb", L"false" },
+            { L"rendering\\tradeQuality\\gammaBlending", L"false" }, { L"rendering\\tradeQuality\\10bitChroma", L"false" },
+            { L"rendering\\tradeQuality\\10bitLuma", L"false" }, { L"rendering\\tradeQuality\\customShadersTv", L"false" },
+            { L"rendering\\tradeQuality\\customShaders16f", L"true" },
+            { L"rendering\\tradeQuality\\halfDxvaDeintFramerate", L"false" },
+            { L"rendering\\tradeQuality\\dxvaTrustMatrix", L"false" },
+        };
+        const auto it = defaults.find(id);
+        return it != defaults.end() ? it->second : nullptr;
+    }
+
     // How many of madVR's "trade quality for performance" options are on (-1: unknown)
     int MadVrTradeQualityCount(IUnknown* madVr)
     {
@@ -3368,6 +3451,131 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
     }
 }
 
+int CTvMenu::SliderIndex() const
+{
+    if (m_page != Page::MadVR || m_nMadVrPart < 0 || m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size())) {
+        return -1;
+    }
+    const auto parts = MadVrParts(m_nFocus);
+    if (std::find(parts.begin(), parts.end(), MvPartStep) == parts.end()) { // only numbers have a step size
+        return -1;
+    }
+    const Row& r = m_rows[m_nFocus];
+    return r.data2 >= 0 ? r.data2 : r.data;
+}
+
+// Very wide ranges (nits up to 10000) give the low end more room: that's where the values in use are
+static bool SliderCurved(const MadVrSettingDef& d)
+{
+    return d.maxV - d.minV >= 2000;
+}
+
+float CTvMenu::SliderPos(int index, int value)
+{
+    const MadVrSettingDef& d = MadVrDefs()[index];
+    const float f = std::clamp((value - d.minV) / static_cast<float>(std::max(1, d.maxV - d.minV)), 0.0f, 1.0f);
+    return SliderCurved(d) ? std::sqrt(f) : f;
+}
+
+int CTvMenu::SliderValue(int index, float pos)
+{
+    const MadVrSettingDef& d = MadVrDefs()[index];
+    pos = std::clamp(pos, 0.0f, 1.0f);
+    if (pos <= 0.0f || pos >= 1.0f) {
+        return pos <= 0.0f ? d.minV : d.maxV; // the ends are reachable whatever the step
+    }
+    const float v = d.minV + (SliderCurved(d) ? pos * pos : pos) * (d.maxV - d.minV);
+    const int picked = MadVrStepFor(index);
+    const int step = std::max(1, picked > 0 ? picked : v >= d.bigFrom ? d.bigStep : d.step);
+    return std::clamp(static_cast<int>(std::lround(v / step)) * step, d.minV, d.maxV);
+}
+
+// Over the bar (below the row's value and icons, so a click meant for those never lands on it)
+bool CTvMenu::HitSlider(POINT pt) const
+{
+    const RECT& s = m_hitSlider;
+    const int room = (s.bottom - s.top) / 2; // past the ends
+    return s.bottom > s.top && pt.x >= s.left - room && pt.x <= s.right + room && pt.y >= s.top && pt.y < s.bottom;
+}
+
+void CTvMenu::DragSlider(int x, bool force)
+{
+    const int index = m_nDragSlider;
+    if (index < 0 || index != SliderIndex() || IsRectEmpty(&m_hitSlider)) {
+        m_nDragSlider = -1; // the row changed meanwhile (a key)
+        m_bDragSliderPending = false;
+        return;
+    }
+    m_nDragSliderX = x;
+    const ULONGLONG now = GetTickCount64();
+    if (!force && now - m_nDragSliderAt < 33) {
+        m_bDragSliderPending = true; // the tick catches up
+        return;
+    }
+    m_bDragSliderPending = false;
+    const int value = SliderValue(index, (x - m_hitSlider.left) / static_cast<float>(m_hitSlider.right - m_hitSlider.left));
+    CStringW cur;
+    CComQIPtr<IMadVRSettings> s(m_pMadVr);
+    if (s && MadVrGet(index, cur) && _wtoi(cur) != value) {
+        m_nDragSliderAt = now;
+        s->SettingsSetInteger(MadVrPath(index), value); // applied right away, as Left / Right
+        RebuildKeepingMadVrFocus(m_rows[m_nFocus].data);
+    }
+}
+
+void CTvMenu::DrawSlider(const RECT& row, COLORREF rowBg, int pad, int panelX, int panelY)
+{
+    const int index = SliderIndex();
+    CStringW cur;
+    if (index < 0 || !MadVrGet(index, cur)) {
+        m_nSliderShown = -1;
+        return;
+    }
+    const float target = SliderPos(index, _wtoi(cur));
+    const float anim = CTvMode::AnimScale();
+    const ULONGLONG now = GetTickCount64();
+    if (index != m_nSliderShown) { // another setting: its bar fades in, the knob in place
+        m_nSliderShown = index;
+        m_fSliderPos = target;
+        m_fSliderShow = m_fSliderHot = 0.0f;
+        m_bSliderMoving = false;
+    }
+    const float ms = m_bSliderMoving ? static_cast<float>(std::min<ULONGLONG>(now - m_nSliderStepAt, 50)) : 0.0f;
+    const float step = anim <= 0.0f ? 1.0f : 1.0f - std::exp(-ms / (40.0f * anim));
+    m_nSliderStepAt = now;
+    m_bSliderMoving = false;
+    auto ease = [&](float& v, float to, float close) {
+        v += (to - v) * step;
+        if (std::abs(to - v) < close) {
+            v = to;
+        } else {
+            m_bSliderMoving = true;
+        }
+    };
+    ease(m_fSliderPos, target, 0.0005f);
+    ease(m_fSliderShow, 1.0f, 0.01f);
+    ease(m_fSliderHot, (m_bSliderHover || m_nDragSlider >= 0) ? 1.0f : 0.0f, 0.01f);
+    if (m_bSliderMoving) {
+        m_bDirty = true; // next frame
+    }
+
+    CDibCanvas& canvas = *g_content[SlotPanel]; // what RenderPanel draws on
+    const float h = static_cast<float>(row.bottom - row.top);
+    const float x0 = static_cast<float>(row.left + pad), x1 = static_cast<float>(row.right - pad);
+    const float cy = row.bottom + SliderDrop(row.bottom - row.top) * m_fSliderShow - h * 0.1f, x = x0 + (x1 - x0) * m_fSliderPos;
+    const float half = std::max(1.0f, h * (0.032f + 0.012f * m_fSliderHot));
+    auto bar = [&](float l, float r, COLORREF c) {
+        if (r - l > 0.5f) {
+            canvas.FillRoundPolyAA({ { l, cy - half }, { r, cy - half }, { r, cy + half }, { l, cy + half } }, half, Mix(rowBg, c, m_fSliderShow));
+        }
+    };
+    bar(x0, x1, Mix(rowBg, kTextColor, 0.28f));
+    bar(x0, x, kTextColor);
+    canvas.FillCircleAA(x, cy, h * (0.095f + 0.045f * m_fSliderHot), Mix(rowBg, kTextColor, m_fSliderShow));
+    m_hitSlider = { panelX + static_cast<LONG>(x0), panelY + static_cast<LONG>(cy - h * 0.21f), panelX + static_cast<LONG>(x1),
+                    panelY + static_cast<LONG>(cy + h * 0.16f) };
+}
+
 // Left / Right in a two-column page: the nearest row of the other column
 void CTvMenu::MoveColumn(int dir)
 {
@@ -3744,6 +3952,77 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
         default:
             return false;
     }
+}
+
+std::vector<std::pair<int, CStringW>> CTvMenu::MadVrChangedFromDefault(int sub)
+{
+    std::vector<std::pair<int, CStringW>> out;
+    const auto& defs = MadVrDefs();
+    for (int i = 0; i < static_cast<int>(defs.size()); i++) {
+        const LPCWSTR def = (defs[i].sub == sub && defs[i].kind != MvKind::Heading) ? MadVrDefault(defs[i].id) : nullptr;
+        CStringW cur;
+        if (def && MadVrGet(i, cur) && cur.CompareNoCase(def) != 0) { // also those hidden right now; not what this madVR doesn't have
+            out.push_back({ i, def });
+        }
+    }
+    return out;
+}
+
+void CTvMenu::MadVrSetRaw(int index, const CStringW& raw)
+{
+    CComQIPtr<IMadVRSettings> s(m_pMadVr);
+    if (!s) {
+        return;
+    }
+    const CStringW path = MadVrPath(index);
+    switch (MadVrDefs()[index].kind) {
+        case MvKind::Bool: s->SettingsSetBoolean(path, raw == L"true" ? TRUE : FALSE); break;
+        case MvKind::Int:
+        case MvKind::List: s->SettingsSetInteger(path, _wtoi(raw)); break;
+        case MvKind::Choice: s->SettingsSetString(path, raw); break;
+        default: break;
+    }
+}
+
+// The reset row: OK asks (how many settings would change), OK again resets, then OK undoes it
+void CTvMenu::MadVrResetPage()
+{
+    if (!m_madVrUndo.empty()) {
+        for (const auto& u : m_madVrUndo) {
+            MadVrSetRaw(u.first, u.second);
+        }
+        m_madVrUndo.clear();
+        m_bResetArmed = false;
+        m_strMadVrReset = L"The previous values are back";
+    } else {
+        const auto changes = MadVrChangedFromDefault(m_nMadVrSub);
+        if (changes.empty()) {
+            m_bResetArmed = false;
+            m_strMadVrReset = L"Already at madVR's defaults";
+        } else if (!m_bResetArmed) {
+            m_bResetArmed = true;
+            m_strMadVrReset.Format(L"Press OK again to reset %d setting%s", static_cast<int>(changes.size()), changes.size() == 1 ? L"" : L"s");
+        } else {
+            m_bResetArmed = false;
+            for (const auto& c : changes) {
+                CStringW before;
+                if (MadVrGet(c.first, before)) {
+                    m_madVrUndo.push_back({ c.first, before });
+                    MadVrSetRaw(c.first, c.second);
+                }
+            }
+            m_strMadVrReset = L"Reset done: OK to undo";
+        }
+    }
+    BuildRows();
+    for (int i = 0; i < static_cast<int>(m_rows.size()); i++) { // rows may have appeared or gone
+        if (m_rows[i].kind == RowKind::MadVrReset) {
+            m_nFocus = i;
+        }
+    }
+    ScrollFocusIntoView();
+    m_rowFade.valid = false;
+    Render();
 }
 
 // madVR panel buttons
@@ -5217,6 +5496,21 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
     // The button-up that belongs to a press we handled must not reach MPC-HC either
     // (its click-to-pause and context menu act on button-up).
     if (msg == WM_LBUTTONUP) {
+        if (m_bSliderCapture) { // also when a key ended the drag meanwhile
+            m_bSliderCapture = false;
+            if (::GetCapture() == pMsg->hwnd) {
+                ::ReleaseCapture();
+            }
+        }
+        if (m_nDragSlider >= 0) {
+            if (m_bDragSliderPending) {
+                DragSlider(m_nDragSliderX, true);
+            }
+            m_nDragSlider = -1;
+            m_bSwallowLUp = false;
+            RequestRender();
+            return true;
+        }
         if (m_nDragPicker >= 0) {
             m_nDragPicker = -1;
             m_bSwallowLUp = false;
@@ -5270,7 +5564,7 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             }
             return false;
         }
-        if (!moved && !m_bDragSeek && !m_bDragScroll && m_nDragPicker < 0) {
+        if (!moved && !m_bDragSeek && !m_bDragScroll && m_nDragPicker < 0 && m_nDragSlider < 0) {
             return false;
         }
         m_nLastInput = GetTickCount64();
@@ -5289,6 +5583,10 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
         }
         if (m_nDragPicker >= 0) {
             PickerSetFromX(m_nDragPicker, pt.x); // dragging along a colour bar
+            return false;
+        }
+        if (m_nDragSlider >= 0) {
+            DragSlider(pt.x, false); // dragging a madVR number's slider
             return false;
         }
         if (m_page == Page::ColourPicker) {
@@ -5360,6 +5658,14 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                             break;
                         }
                     }
+                }
+                const bool overSlider = SliderIndex() >= 0 && HitSlider(pt);
+                if (overSlider) {
+                    hover = 0;
+                }
+                if (overSlider != m_bSliderHover) {
+                    m_bSliderHover = overSlider;
+                    redraw = true;
                 }
                 if (hover != m_nRowArrowHover) {
                     m_nRowArrowHover = hover;
@@ -5498,7 +5804,18 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             }
             // Lists: click a row = select it, click outside = Back. On a row with "< value >",
             // the left / right arrow areas step the value back / forward like Left / Right.
-            if (inside) {
+            if (inside && SliderIndex() >= 0 && HitSlider(pt)) {
+                // a madVR number's slider: goes there and follows the drag (captured, as the seek row)
+                m_nMadVrPart = MvPartValue;
+                m_bMadVrAdjust = true;
+                m_nMadVrCarry = -1;
+                m_nCarouselShow = 0;
+                m_nDragSlider = SliderIndex();
+                m_bSliderCapture = true;
+                ::SetCapture(pMsg->hwnd);
+                DragSlider(pt.x, true);
+                Render();
+            } else if (inside) {
                 const int row = HitRow(pt);
                 if (row >= 0 && MadVrClick(row, pt)) {
                     // madVR row: handled (start editing / pick a part / mini view)
@@ -5550,7 +5867,28 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             handledPos = pMsg->lParam;
             handledWParam = pMsg->wParam;
         }
-            if (m_page == Page::MadVR && m_bMadVrCompact && !MadVrAdjusting()) {
+            // An active madVR setting: the wheel changes its value (or step size) only right over it. Anywhere
+            // else it moves through the list, and a value that comes under the mouse that way isn't changed.
+            if (m_page == Page::MadVR && m_nMadVrPart >= 0) {
+                int over = -1;
+                for (const auto& hp : m_hitMadVrParts) {
+                    if (PtInRect(&hp.first, pt)) {
+                        over = (hp.second == kHitTriDown || hp.second == kHitTriUp) ? m_nMadVrPart : hp.second;
+                        break;
+                    }
+                }
+                if ((over == MvPartValue || over == MvPartStep) && GetTickCount64() - m_nWheelMovedAt > 400) {
+                    if (over != m_nMadVrPart) {
+                        m_nMadVrCarry = -1;
+                    }
+                    m_nMadVrPart = over;
+                    m_bMadVrAdjust = true;
+                    MadVrEditStep(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? 1 : -1);
+                    return true;
+                }
+            }
+            m_nWheelMovedAt = GetTickCount64();
+            if (m_page == Page::MadVR && m_bMadVrCompact) {
                 // mini view: the wheel runs through the settings like Up / Down (an active row stops being
                 // active), also right after the mini view was opened from its icon
                 m_nMadVrPart = -1;
@@ -5559,15 +5897,9 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 MoveCompact(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? -1 : 1);
                 return true;
             }
-            if (m_page == Page::MadVR && m_nMadVrPart >= 0) {
-                MadVrEditStep(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? 1 : -1); // editing: the wheel changes the part
-                return true;
-            }
             if (m_page != Page::Bar && m_page != Page::MiniSeek) {
                 const int dir = GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? -1 : 1;
-                if (m_bMadVrCompact && m_page == Page::MadVR) {
-                    MoveCompact(dir); // the mini view steps through its one list
-                } else if (IsInfoPage(m_page)) {
+                if (IsInfoPage(m_page)) {
                     Move(dir * 3); // info panels scroll by line
                 } else {
                     // lists: the wheel scrolls the page, 2 lines per notch (finer wheels in proportion), gliding
@@ -5646,10 +5978,12 @@ void CTvMenu::RemoveNow()
 {
     StopTick();
     m_bOpen = false;
-    if (m_bDragSeek && m_pMainFrame && m_pMainFrame->m_pVideoWnd && ::GetCapture() == m_pMainFrame->m_pVideoWnd->m_hWnd) {
+    if ((m_bDragSeek || m_bSliderCapture) && m_pMainFrame && m_pMainFrame->m_pVideoWnd && ::GetCapture() == m_pMainFrame->m_pVideoWnd->m_hWnd) {
         ::ReleaseCapture(); // closed in the middle of a seek drag
     }
     m_bDragSeek = false;
+    m_nDragSlider = -1;
+    m_bSliderCapture = false;
     m_bPausedForDrag = false;
     m_rtHover = -1;
     m_nArrowHover = 0;
@@ -5681,6 +6015,8 @@ void CTvMenu::RemoveNow()
 void CTvMenu::ShowPage(Page page, int focusRow)
 {
     m_bResetArmed = false; // a Reset that was asking doesn't carry over to another page
+    m_madVrUndo.clear();
+    m_strMadVrReset.Empty();
     if (m_bOpen && (page != m_page || m_bForceTransition) && CTvMode::AnimScale() > 0.0f) {
         StartOldFrame();                   // the page on screen fades out and drifts away...
         m_fFade = std::min(m_fFade, 0.2f); // ...while the new one fades / slides in
@@ -5697,6 +6033,8 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_fCarouselSlide = 0.0f;
     m_bModeTagArmed = false;
     m_bTagsReady = false;
+    m_nDragSlider = -1;
+    m_bSliderHover = false;
     m_page = page;
     if (page != Page::Scopes) {
         CTvScopes::Stop(); // the scopes only measure while their page is open
@@ -6388,6 +6726,17 @@ void CTvMenu::BuildRowsContent()
             }
             if (m_nMadVrSub != MvRoot) {
                 addSettings(m_nMadVrSub);
+                // at the very end (two columns: of the right one)
+                const int col = m_rows.empty() ? 0 : m_rows.back().col;
+                Row space;
+                space.kind = RowKind::Heading;
+                space.col = col;
+                m_rows.push_back(space);
+                Row reset;
+                reset.kind = RowKind::MadVrReset;
+                reset.text = !m_strMadVrReset.IsEmpty() ? m_strMadVrReset : CStringW(L"Reset this page to madVR's defaults");
+                reset.col = col;
+                m_rows.push_back(reset);
                 break;
             }
             // The panel: Picture (how the video is processed), Display (the display in use = madVR's
@@ -6790,8 +7139,9 @@ void CTvMenu::Move(int delta, bool mayWrap)
     if (m_rows.empty()) {
         return;
     }
-    if (m_bResetArmed) {
+    if (m_bResetArmed || (m_madVrUndo.empty() && !m_strMadVrReset.IsEmpty())) {
         m_bResetArmed = false; // moved away from a Reset row that was asking: nothing is reset
+        m_strMadVrReset.Empty(); // (a finished madVR reset keeps its Undo)
         BuildRows();
     }
     // Clamp at the ends instead of wrapping, like TV apps do. Section headings are skipped.
@@ -7331,6 +7681,9 @@ void CTvMenu::Activate()
             } else {
                 StartMadVrEdit(); // OK makes the row active: Left / Right pick a part, OK on it changes / flips it
             }
+            break;
+        case RowKind::MadVrReset:
+            MadVrResetPage();
             break;
         case RowKind::MadVrStats:
             ToggleMadVrStats(); // the menu stays open
@@ -8119,6 +8472,9 @@ void CTvMenu::OnTick()
     if (!m_bOpen) {
         return;
     }
+    if (m_nDragSlider >= 0 && m_bDragSliderPending) {
+        DragSlider(m_nDragSliderX, false);
+    }
     // The scrollbar's timed display (~0.9 s after a scroll) just ended: one redraw starts its fade-out
     if (m_fScroll > 0.0f && !m_bMouseRightEdge && m_nScrollShownAt != 0 && tickNow - m_nScrollShownAt >= 900) {
         m_bDirty = true;
@@ -8887,7 +9243,10 @@ void CTvMenu::RenderPanel()
             focusDy = static_cast<int>(std::lround(carE * carAt(carTop, carSlide)));
         }
     }
-    int listH = visible * rowH + 2 * carH;
+    // a madVR number being changed: its highlight reaches a little into the gap below, with the slider in it
+    const int sliderIndex = SliderIndex();
+    const int sliderExt = (sliderIndex >= 0 && sliderIndex == m_nSliderShown) ? static_cast<int>(std::lround(SliderDrop(rowH) * m_fSliderShow)) : 0;
+    int listH = visible * rowH + 2 * carH + (compact ? sliderExt : 0);
     // Display modes: the tags (StepModeTags), and the list's height easing to the number of lines. It
     // shrinks once the removed tags on the lines that go are gone.
     const bool modeTags = m_page == Page::MadVR && m_nMadVrSub == MvModes;
@@ -9046,6 +9405,10 @@ void CTvMenu::RenderPanel()
     HGDIOBJ oldFont = SelectObject(hdc, fontTitle);
     m_hitMadVrParts.clear();
     m_hitTags.clear();
+    m_hitSlider = {};
+    if (m_nMadVrPart < 0) {
+        m_nSliderShown = -1;
+    }
 
     // Title, with a marker when rows are hidden above
     LPCWSTR title = m_page == Page::Choices ? static_cast<LPCWSTR>(m_choiceRow.text)
@@ -9076,8 +9439,9 @@ void CTvMenu::RenderPanel()
     {
         auto highlight = [&](int row, float amount) {
             if (row >= 0 && row < count && m_rows[row].kind != RowKind::MadVrModeTags) { // tags light up on their own
-                const RECT rHi = rowRect(row);
+                RECT rHi = rowRect(row);
                 if (!IsRectEmpty(&rHi)) {
+                    rHi.bottom += row == m_nFocus ? sliderExt : 0;
                     // rounded corners (anti-aliased)
                     const float l = static_cast<float>(rHi.left), t = static_cast<float>(rHi.top);
                     const float rr = static_cast<float>(rHi.right), b = static_cast<float>(rHi.bottom);
@@ -9308,6 +9672,9 @@ void CTvMenu::RenderPanel()
             }
             RECT rLabel = { r.left + pad, r.top, std::max<int>(r.left + pad, x - pad), r.bottom };
             DrawLine(hdc, fontRow, fadeBack(kTextColor, row.faded), row.text, rLabel, DT_LEFT);
+            if (editing) {
+                DrawSlider(r, rowBg, pad, panelX, panelY);
+            }
             continue;
         }
 
@@ -10748,6 +11115,9 @@ void CTvMenu::SetScrollTarget(float target, bool follow)
     const int oldFocus = m_nFocus;
     KeepFocusInView(); // only moves when the highlighted row scrolled out of view
     if (m_nFocus != oldFocus) {
+        m_nMadVrPart = -1; // a madVR setting being changed scrolled away: done with it
+        m_bMadVrAdjust = false;
+        m_nMadVrCarry = -1;
         m_rowFade.valid = false; // no crossfade from a row that is no longer there
     }
     StartTick();

@@ -89,9 +89,12 @@ and web interface are unchanged.
   switch); OK on the value changes it with Left / Right, OK on the switch flips it, OK on the icon switches
   the mini view. Up / Down always go on to the next setting, where the same part stays picked (a value being changed stays so). A number's **Step** chip (hold to run through the sizes) picks how far each
   press moves it (auto, 1, 2, 5 ... 100; remembered per setting), and the option *Faster when holding
-  Left / Right* (Appearance, off by default) speeds up a held key. In the **mini view**, Up / Down run
+  Left / Right* (Appearance, off by default) speeds up a held key. A number being changed
+  shows a **slider** along its row: drag or click it with the mouse, in steps of the Step chip. In the **mini view**, Up / Down run
   through all settings as one list, and the two settings above and below show for a moment, rolling
   along with each move.
+- **Reset a madVR page**: the last row of HDR, Image enhancements, Upscaling refinement, Trade quality, Calibration
+  and Properties puts that page back to madVR's defaults (OK twice), with Undo until you leave the page.
 - **madVR build detection**: the madVR pages recognise which madVR is installed (the 0.92.17 release or
   test build 210) and show that build's own settings; madVR panel > Tools > *madVR build* sets it by hand.
 - **LAV pages**: bitstreaming, DRC, output formats, hardware decoding, RGB levels, deinterlacing.

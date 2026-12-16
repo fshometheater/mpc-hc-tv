@@ -191,13 +191,8 @@ bool CTvPrivacy::PlaylistItemHasSecret(const CPlaylistItem& pli)
     if (HasSecret(pli.m_label) || HasSecret(pli.m_ydlSourceURL)) {
         return true;
     }
-    for (POSITION p = pli.m_fns.GetHeadPosition(); p;) {
-        if (HasSecret(pli.m_fns.GetNext(p))) {
-            return true;
-        }
-    }
-    for (POSITION p = pli.m_subs.GetHeadPosition(); p;) {
-        if (HasSecret(pli.m_subs.GetNext(p))) {
+    for (const auto* list : { &pli.m_fns, &pli.m_subs }) {
+        if (std::any_of(list->begin(), list->end(), [](const CString& f) { return HasSecret(f); })) {
             return true;
         }
     }
@@ -213,11 +208,8 @@ void CTvPrivacy::PurgeStoredSecrets()
     for (int i = 0; i < s.MRU.GetSize(); i++) {
         RecentFileEntry& r = s.MRU[i];
         bool secret = HasSecret(r.cue) || HasSecret(r.title);
-        for (POSITION p = r.fns.GetHeadPosition(); p && !secret;) {
-            secret = HasSecret(r.fns.GetNext(p));
-        }
-        for (POSITION p = r.subs.GetHeadPosition(); p && !secret;) {
-            secret = HasSecret(r.subs.GetNext(p));
+        for (const auto* list : { &r.fns, &r.subs }) {
+            secret = secret || std::any_of(list->begin(), list->end(), [](const CString& f) { return HasSecret(f); });
         }
         if (secret) {
             hashes.push_back(r.hash);

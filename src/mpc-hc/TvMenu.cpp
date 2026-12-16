@@ -2988,11 +2988,11 @@ namespace
 CComPtr<IBaseFilter> CTvMenu::LavFilter(bool video)
 {
     CComPtr<IBaseFilter> found;
-    if (!m_pMainFrame || !m_pMainFrame->m_pGB) {
+    if (!m_pMainFrame || !m_pMainFrame->m_graph.m_pGB) {
         return found;
     }
     CComPtr<IEnumFilters> pEnum;
-    if (FAILED(m_pMainFrame->m_pGB->EnumFilters(&pEnum))) {
+    if (FAILED(m_pMainFrame->m_graph.m_pGB->EnumFilters(&pEnum))) {
         return found;
     }
     for (CComPtr<IBaseFilter> pBF; pEnum->Next(1, &pBF, nullptr) == S_OK; pBF.Release()) {
@@ -4132,8 +4132,8 @@ bool CTvMenu::ShadersOn(CMainFrame* pMainFrame)
         return false;
     }
     const auto& preset = AfxGetAppSettings().m_Shaders.GetCurrentPreset();
-    return (pMainFrame->m_bToggleShader && !preset.GetPreResize().empty()) ||
-           (pMainFrame->m_bToggleShaderScreenSpace && !preset.GetPostResize().empty());
+    return (pMainFrame->m_shaders.m_bToggleShader && !preset.GetPreResize().empty()) ||
+           (pMainFrame->m_shaders.m_bToggleShaderScreenSpace && !preset.GetPostResize().empty());
 }
 
 std::vector<CTvMenu::BarButton> CTvMenu::VisibleButtons()
@@ -5062,7 +5062,7 @@ void CTvMenu::CheckPauseScreen()
 
 void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
 {
-    CTvProbe::Start(pMainFrame->m_pGB); // scopes measurement probe: only with MPCHC_TV_PROBE=1
+    CTvProbe::Start(pMainFrame->m_graph.m_pGB); // scopes measurement probe: only with MPCHC_TV_PROBE=1
     CTvMediaServer::Instance().OnMediaLoaded(pMainFrame); // a Jellyfin / Emby stream: resume and report (any mode)
     m_nLoadedRenderer = AfxGetAppSettings().iDSVideoRendererType; // what this file plays with (Video page)
     if (AfxGetAppSettings().bTvMode) {
@@ -6868,7 +6868,7 @@ void CTvMenu::BuildRowsContent()
                 shaders.faded = true;
             }
             m_rows.push_back(shaders);
-            if (shaders.toggle == 1 && pMF->m_bTvShadersFailed) {
+            if (shaders.toggle == 1 && pMF->m_shaders.m_bTvShadersFailed) {
                 Row note;
                 note.kind = RowKind::Info;
                 note.text.Format(L"%s didn't accept these shaders", RendererName(m_nLoadedRenderer >= 0 ? m_nLoadedRenderer : s.iDSVideoRendererType).GetString());
@@ -7875,7 +7875,7 @@ void CTvMenu::Activate()
             pMF->m_rtReloadPos = pMF->m_wndSeekBar.HasDuration() ? pMF->m_wndSeekBar.GetPos() : 0;
             pMF->reloadABRepeat = pMF->abRepeat;
             pMF->m_iReloadAudioIdx = pMF->GetCurrentAudioTrackIdx();
-            pMF->m_iReloadSubIdx = pMF->GetCurrentSubtitleTrackIdx();
+            pMF->m_iReloadSubIdx = pMF->m_subs.GetCurrentSubtitleTrackIdx();
             ForceClose();
             pMF->OnFileReopen();
             break;
@@ -8006,19 +8006,19 @@ void CTvMenu::ToggleShaders(CMainFrame* pMF)
     const bool hasPre = !preset.GetPreResize().empty();
     const bool hasPost = !preset.GetPostResize().empty();
     if (ShadersOn(pMF)) {
-        if (pMF->m_bToggleShader) {
+        if (pMF->m_shaders.m_bToggleShader) {
             pMF->SendMessage(WM_COMMAND, ID_PRESIZE_SHADERS_TOGGLE);
         }
-        if (pMF->m_bToggleShaderScreenSpace) {
+        if (pMF->m_shaders.m_bToggleShaderScreenSpace) {
             pMF->SendMessage(WM_COMMAND, ID_POSTSIZE_SHADERS_TOGGLE);
         }
     } else if (!hasPre && !hasPost) {
         pMF->m_OSD.DisplayMessage(OSD_TOPLEFT, L"No shaders in the current shader preset (Play > Shaders)", 3000);
     } else {
-        if (hasPre && !pMF->m_bToggleShader) {
+        if (hasPre && !pMF->m_shaders.m_bToggleShader) {
             pMF->SendMessage(WM_COMMAND, ID_PRESIZE_SHADERS_TOGGLE);
         }
-        if (hasPost && !pMF->m_bToggleShaderScreenSpace) {
+        if (hasPost && !pMF->m_shaders.m_bToggleShaderScreenSpace) {
             pMF->SendMessage(WM_COMMAND, ID_POSTSIZE_SHADERS_TOGGLE);
         }
     }
@@ -12555,7 +12555,7 @@ CComPtr<IMadVROsdServices> CTvMenu::FindMadVrOsd(CMainFrame* pMainFrame)
     // Look for the madVR filter itself instead of going through m_pCAP: that also works
     // when madVR is added as an External Filter (no MPC-HC allocator presenter, m_pCAP == nullptr).
     CComPtr<IEnumFilters> pEnum;
-    if (!pMainFrame->m_pGB || FAILED(pMainFrame->m_pGB->EnumFilters(&pEnum))) {
+    if (!pMainFrame->m_graph.m_pGB || FAILED(pMainFrame->m_graph.m_pGB->EnumFilters(&pEnum))) {
         return nullptr;
     }
     for (CComPtr<IBaseFilter> pBF; pEnum->Next(1, &pBF, nullptr) == S_OK; pBF.Release()) {

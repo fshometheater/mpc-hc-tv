@@ -2448,10 +2448,11 @@ void CRenderedTextSubtitle::Empty()
 void CRenderedTextSubtitle::SetOverride(bool bOverrideDefault, bool bOverrideAll, const STSStyle& styleOverride) {
     overrideANSICharset = styleOverride.charSet;
     bool bOverride = bOverrideDefault || bOverrideAll;
-    bool changed = (bOverride && !m_bStyleOverrideActive) || (m_SubRendererSettings.overrideDefaultStyle != bOverrideDefault) || (m_SubRendererSettings.overrideAllStyles != bOverrideAll) || bOverride && (m_SubRendererSettings.defaultStyle != styleOverride);
+    bool changed = (bOverride && !m_bStyleOverrideActive) || (m_SubRendererSettings.overrideDefaultStyle != bOverride) || (m_SubRendererSettings.overrideAllStyles != bOverrideAll) || bOverride && (m_styleOverrideSource != styleOverride);
     
     if (changed) {
         m_bStyleOverrideActive = bOverride;
+        m_styleOverrideSource = styleOverride;
         // Subtitles without a style of their own (e.g. SRT) use the player's style, which may have changed since
         // the file was opened: go back to that one, not the style captured then
         m_SubRendererSettings.defaultStyle = bOverride || m_bUsingPlayerDefaultStyle ? styleOverride : GetOriginalDefaultStyle();
@@ -3813,7 +3814,7 @@ STDMETHODIMP_(REFERENCE_TIME) CRenderedTextSubtitle::GetStart(POSITION pos, doub
 {
 #if USE_LIBASS
     if (m_LibassContext.IsLibassActive()) {
-        return m_LibassContext.GetCurrent(pos);
+        return m_LibassContext.GetStart(pos);
     }
 #endif
     __assume((INT_PTR)pos - 1 >= INT_MIN && (INT_PTR)pos <= INT_MAX);
@@ -3824,7 +3825,7 @@ STDMETHODIMP_(REFERENCE_TIME) CRenderedTextSubtitle::GetStop(POSITION pos, doubl
 {
 #if USE_LIBASS
     if (m_LibassContext.IsLibassActive()) {
-        return m_LibassContext.GetCurrent(pos) + 1;
+        return m_LibassContext.GetStop(pos);
     }
 #endif
     __assume((INT_PTR)pos - 1 >= INT_MIN && (INT_PTR)pos <= INT_MAX);
@@ -3835,7 +3836,7 @@ STDMETHODIMP_(bool) CRenderedTextSubtitle::IsAnimated(POSITION pos)
 {
 #if USE_LIBASS
     if (m_LibassContext.IsLibassActive()) {
-        return false;
+        return m_LibassContext.IsAnimated(pos);
     }
 #endif
     __assume((INT_PTR)pos - 1 >= INT_MIN && (INT_PTR)pos <= INT_MAX);

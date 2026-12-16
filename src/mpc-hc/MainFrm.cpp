@@ -14680,6 +14680,8 @@ void CMainFrame::SetShaders(bool bSetPreResize/* = true*/, bool bSetPostResize/*
         postFailed = !s.m_Shaders.GetCurrentPreset().GetPostResize().empty();
     }
 
+    m_bTvShadersFailed = preFailed || postFailed; // TV MODE
+
     CString errMsg;
     if (preFailed && postFailed) {
         VERIFY(errMsg.LoadString(IDS_MAINFRM_BOTH_SHADERS_FAILED));

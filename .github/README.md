@@ -78,6 +78,8 @@ and web interface are unchanged.
 ### Video, madVR and LAV
 - **Video page**: video renderer, madVR settings, LAV Video, pixel shaders. After changing the
   renderer, "Restart playback to apply" reopens the file at the same place with the same tracks.
+- **Lists of values**: OK (or a click) on a setting with several values, such as the renderer, a colour or a
+  font, opens them as a list with the current one marked; Left / Right still step through them in place.
 - **madVR panel**: picture (HDR, scaling refinement, smooth motion, trade quality for performance),
   display (calibration, display modes, frame rate matching) and tools, edited live with a mini view so
   the picture stays visible. **Every change applies instantly**: there's no Apply button like in madVR's own

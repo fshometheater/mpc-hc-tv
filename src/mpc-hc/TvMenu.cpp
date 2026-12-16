@@ -2921,6 +2921,20 @@ CComPtr<IBaseFilter> CTvMenu::LavFilter(bool video)
     return found;
 }
 
+// The hardware decoder (LAVHWAccel) the file is really decoded with, -1 for software. LAV's CheckHWAccelSupport
+// says "in use" for whatever is selected while any hardware decoder runs, so the decoder's name decides.
+static int LavActiveHw(IBaseFilter* pBF)
+{
+    CComQIPtr<ILAVVideoStatus> p(pBF);
+    const LPCWSTR name = p ? p->GetActiveDecoderName() : nullptr;
+    if (!name) {
+        return -1;
+    }
+    auto starts = [name](LPCWSTR s) { return wcsncmp(name, s, wcslen(s)) == 0; };
+    return starts(L"cuvid") ? HWAccel_CUDA : starts(L"quicksync") ? HWAccel_QuickSync : starts(L"dxva2n") ? HWAccel_DXVA2Native
+           : starts(L"dxva2") ? HWAccel_DXVA2CopyBack : starts(L"d3d11") ? HWAccel_D3D11 : -1;
+}
+
 // MPC-HC's own LAV keeps its settings in MPC-HC's settings (it runs LAV in "runtime config"
 // mode), so save them the way Options > Internal Filters does. A separately installed LAV
 // saves its own settings when they're set.
@@ -2963,8 +2977,7 @@ void CTvMenu::LavStep(int defIndex, int dir)
     } else if (d.kind == LvKind::Int) {
         v = std::clamp(v + dir * d.step, d.minV, d.maxV);
     }
-    d.set(pBF, v);
-    LavSave(d.page == 1);
+    LavSet(defIndex, v);
     BuildRows();
     for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
         if (m_rows[i].kind == RowKind::LavSetting && m_rows[i].data == defIndex) {
@@ -2973,6 +2986,15 @@ void CTvMenu::LavStep(int defIndex, int dir)
     }
     m_rowFade.valid = false;
     Render();
+}
+
+void CTvMenu::LavSet(int defIndex, int value)
+{
+    const LavDef& d = LavDefs()[defIndex];
+    if (CComPtr<IBaseFilter> pBF = LavFilter(d.page == 1)) {
+        d.set(pBF, value);
+        LavSave(d.page == 1);
+    }
 }
 
 // Short value for the Settings page rows
@@ -3816,6 +3838,12 @@ void CTvMenu::ToggleMadVrStats()
     in[3].ki.wVk = VK_CONTROL;
     in[3].ki.dwFlags = KEYEVENTF_KEYUP;
     SendInput(_countof(in), in, sizeof(INPUT));
+}
+
+bool CTvMenu::HaveShaders()
+{
+    const auto& preset = AfxGetAppSettings().m_Shaders.GetCurrentPreset();
+    return !preset.GetPreResize().empty() || !preset.GetPostResize().empty();
 }
 
 // MPC-HC's pixel shaders are in use (pre- or post-resize switch on, and the preset has some)
@@ -5773,6 +5801,9 @@ void CTvMenu::Back()
         return;
     }
     switch (m_page) {
+        case Page::Choices:
+            ShowPage(m_choicePage, m_nChoiceFocus); // to the setting the list was for
+            break;
         case Page::BarAdd:
             ShowPage(Page::Bar, 0); // nothing added: back to editing the bar
             break;
@@ -5985,6 +6016,17 @@ void CTvMenu::BuildRowsContent()
                 Row none;
                 none.text = L"This file has no chapters";
                 m_rows.push_back(none);
+            }
+            break;
+        }
+        case Page::Choices: {
+            for (int i = 0; i < static_cast<int>(m_choices.size()); i++) {
+                Row r;
+                r.kind = RowKind::ChoiceItem;
+                r.data = i;
+                r.text = m_choices[i];
+                r.checked = (i == m_nChoiceCurrent);
+                m_rows.push_back(r);
             }
             break;
         }
@@ -6469,8 +6511,20 @@ void CTvMenu::BuildRowsContent()
             Row shaders;
             shaders.kind = RowKind::ShadersRow;
             shaders.text = L"Pixel shaders";
-            shaders.value.Format(L"%s  %s  %s", kTriLeft, ShadersOn(pMF) ? L"On" : L"Off", kTriRight);
+            if (HaveShaders()) {
+                shaders.toggle = ShadersOn(pMF) ? 1 : 0;
+            } else { // nothing to switch on: say so (shown only)
+                shaders.value = L"None chosen (Play > Shaders)";
+                shaders.faded = true;
+            }
             m_rows.push_back(shaders);
+            if (shaders.toggle == 1 && pMF->m_bTvShadersFailed) {
+                Row note;
+                note.kind = RowKind::Info;
+                note.text.Format(L"%s didn't accept these shaders", RendererName(m_nLoadedRenderer >= 0 ? m_nLoadedRenderer : s.iDSVideoRendererType).GetString());
+                note.skip = true;
+                m_rows.push_back(note);
+            }
             break;
         }
         case Page::Lav: {
@@ -6521,7 +6575,7 @@ void CTvMenu::BuildRowsContent()
                         text = (v >= 0 && v < static_cast<int>(d.names.size())) ? CStringW(d.names[v]) : CStringW(L"?");
                         if (video && wcscmp(d.label, L"Hardware decoder") == 0 && v > 0) {
                             const DWORD support = CComQIPtr<ILAVVideoSettings>(pBF)->CheckHWAccelSupport(static_cast<LAVHWAccel>(v));
-                            text += support == 0 ? L" (not available)" : support == 2 ? L" (in use)" : L"";
+                            text += support == 0 ? L" (not available)" : LavActiveHw(pBF) == v ? L" (in use)" : L"";
                         }
                     } else {
                         text.Format(L"%d%s", v, d.unit);
@@ -7092,11 +7146,108 @@ void CTvMenu::MoveBarItem(int dir)
     Render();
 }
 
-// A row with a value to choose (not a switch): only Left / Right, or a click on its arrows, change it
+// A row with a value to choose (not a switch): Left / Right or a click on its arrows step it, OK lists the values
 bool CTvMenu::IsChoiceRow(const Row& row)
 {
     return row.toggle < 0 && (row.kind == RowKind::Option || row.kind == RowKind::VideoRenderer || row.kind == RowKind::MadVrDevice ||
                               row.kind == RowKind::ArrowRow || row.kind == RowKind::LavSetting);
+}
+
+// Values that are plain numbers with very many steps (outline width, LAV's delay) have no list: Left / Right only
+bool CTvMenu::HasChoiceList(const Row& row)
+{
+    if (!IsChoiceRow(row)) {
+        return false;
+    }
+    switch (row.kind) {
+        case RowKind::Option: {
+            const int n = CTvMode::ChoiceCount(static_cast<TvOpt>(row.data));
+            return n > 1 && n <= 40;
+        }
+        case RowKind::LavSetting:
+            return LavDefs()[row.data].kind == LvKind::Choice;
+        case RowKind::VideoRenderer:
+        case RowKind::MadVrDevice:
+            return true;
+        default:
+            return false;
+    }
+}
+
+void CTvMenu::OpenChoices(const Row& row)
+{
+    m_choices.clear();
+    m_choiceValues.clear();
+    int current = -1; // the value now
+    auto add = [this](int value, const CStringW& text) {
+        m_choiceValues.push_back(value);
+        m_choices.push_back(text);
+    };
+    if (row.kind == RowKind::Option) {
+        const TvOpt opt = static_cast<TvOpt>(row.data);
+        current = CTvMode::Get(opt);
+        for (const auto& c : CTvMode::Choices(opt)) {
+            add(c.first, c.second);
+        }
+    } else if (row.kind == RowKind::LavSetting) {
+        const LavDef& d = LavDefs()[row.data];
+        CComPtr<IBaseFilter> pBF = LavFilter(d.page == 1);
+        if (!pBF || !d.get(pBF, current)) {
+            return;
+        }
+        const int active = wcscmp(d.label, L"Hardware decoder") == 0 ? LavActiveHw(pBF) : -1;
+        for (int i = 0; i < static_cast<int>(d.names.size()); i++) {
+            add(i, CStringW(d.names[i]) + (i == active ? L" (in use)" : L""));
+        }
+    } else if (row.kind == RowKind::VideoRenderer) {
+        current = AfxGetAppSettings().iDSVideoRendererType;
+        for (int id : kRenderers) {
+            add(id, RendererName(id));
+        }
+    } else if (row.kind == RowKind::MadVrDevice) {
+        const auto list = MadVrDeviceList();
+        for (int i = 0; i < static_cast<int>(list.size()); i++) {
+            if (list[i].first == m_strMadVrDevice) {
+                current = i;
+            }
+            add(i, list[i].second + (list[i].first == m_strMadVrDeviceActive ? L" (in use)" : L""));
+        }
+    }
+    if (m_choices.empty()) {
+        return;
+    }
+    const auto it = std::find(m_choiceValues.begin(), m_choiceValues.end(), current);
+    m_nChoiceCurrent = it == m_choiceValues.end() ? -1 : static_cast<int>(it - m_choiceValues.begin());
+    m_choiceRow = row;
+    m_choicePage = m_page;
+    m_nChoiceFocus = m_nFocus;
+    ShowPage(Page::Choices, -1); // opens on the current value
+}
+
+void CTvMenu::PickChoice(int index)
+{
+    if (index >= 0 && index < static_cast<int>(m_choiceValues.size()) && index != m_nChoiceCurrent) {
+        const int value = m_choiceValues[index];
+        if (m_choiceRow.kind == RowKind::Option) {
+            const TvOpt opt = static_cast<TvOpt>(m_choiceRow.data);
+            CTvMode::Set(opt, value);
+            if (opt == TvOpt::OverlayMode) {
+                SwitchOverlay(); // takes effect right away
+            }
+        } else if (m_choiceRow.kind == RowKind::LavSetting) {
+            LavSet(m_choiceRow.data, value);
+        } else if (m_choiceRow.kind == RowKind::VideoRenderer) {
+            auto& s = AfxGetAppSettings();
+            s.iDSVideoRendererType = value;
+            s.SaveSettings();
+        } else if (m_choiceRow.kind == RowKind::MadVrDevice) {
+            const auto list = MadVrDeviceList();
+            if (value < static_cast<int>(list.size())) {
+                m_strMadVrDeviceOverride = (list[value].first == m_strMadVrDeviceActive) ? CStringW() : list[value].first;
+            }
+        }
+    }
+    Back();
 }
 
 void CTvMenu::Activate()
@@ -7109,7 +7260,12 @@ void CTvMenu::Activate()
         return; // faded: only applies while another setting is on, so it can't be changed
     }
     if (IsChoiceRow(row)) {
-        Render(); // OK or a click on the row only selects it, so a value never changes by accident
+        // OK or a click on the row never changes the value by itself: it opens the list of values
+        if (HasChoiceList(row)) {
+            OpenChoices(row);
+        } else {
+            Render();
+        }
         return;
     }
     if (row.toggle >= 0) {
@@ -7151,7 +7307,10 @@ void CTvMenu::Activate()
         case RowKind::VideoRenderer:
         case RowKind::MadVrDevice:
         case RowKind::ArrowRow:
-            break; // choices: Left / Right (IsChoiceRow)
+            break; // handled above (IsChoiceRow)
+        case RowKind::ChoiceItem:
+            PickChoice(row.data);
+            break;
         case RowKind::ShadersRow:
             AdjustRow(+1); // on / off
             break;
@@ -8481,7 +8640,7 @@ int CTvMenu::MaxRows() const
                        m_page == Page::BackupRestore) ? unit * 8 / 10 : 0; // as RenderPanel
     int bandTop = 0, bandBottom = 0;
     SettingsBand(outH, bandTop, bandBottom);
-    const int avail = (m_page == Page::SubStyle) ? outH * 62 / 100 : bandBottom - bandTop;
+    const int avail = OnSubStylePage() ? outH * 62 / 100 : bandBottom - bandTop;
     return std::max(4, (avail - 2 * pad - unit - hintH - helpH) / unit);
 }
 
@@ -8660,7 +8819,7 @@ void CTvMenu::RenderPanel()
     if (settingsBand) {
         SettingsBand(outH, bandTop, bandBottom);
     }
-    const int panelY = (m_page == Page::SubStyle) ? outH * 4 / 100
+    const int panelY = OnSubStylePage()      ? outH * 4 / 100
                        : compact                  ? outH * 3 / 100
                        : settingsBand             ? bandTop + std::max(0, (bandBottom - bandTop - panelH) / 2)
                                                   : (outH - panelH) / 2;
@@ -8770,7 +8929,8 @@ void CTvMenu::RenderPanel()
     m_hitTags.clear();
 
     // Title, with a marker when rows are hidden above
-    LPCWSTR title = TvText(m_page == Page::Main ? L"Settings"
+    LPCWSTR title = m_page == Page::Choices ? static_cast<LPCWSTR>(m_choiceRow.text)
+                    : TvText(m_page == Page::Main ? L"Settings"
                     : m_page == Page::Options ? L"TV options"
                     : m_page == Page::OptionsSection ? kOptionSections[std::clamp(m_nSection, 0, static_cast<int>(_countof(kOptionSections)) - 1)].heading
                     : m_page == Page::SubStyle ? L"Subtitle style"
@@ -9360,7 +9520,8 @@ void CTvMenu::RenderPanel()
         hint.Format(L"%s next setting   OK %s   Back full list", kArrowUpDown,
                     m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
     } else if (m_nFocus < count && IsChoiceRow(m_rows[m_nFocus]) && m_nListenKey < 0 && m_nKeyEditRow < 0 && m_nMovingItem < 0) {
-        hint.Format(L"%s move   %s%s change   Back return", kArrowUpDown, kTriLeft, kTriRight);
+        hint.Format(L"%s move   %s%s change   %sBack return", kArrowUpDown, kTriLeft, kTriRight,
+                    HasChoiceList(m_rows[m_nFocus]) ? L"OK list   " : L"");
     } else if (m_page == Page::MadVR && m_nFocus < count) {
         hint.Format(L"%s move   %sOK %s   Back return", kArrowUpDown,
                     m_bTwoColumns ? (CStringW(kTriLeft) + kTriRight + L" column   ").GetString() : L"",
@@ -9385,7 +9546,8 @@ void CTvMenu::RenderPanel()
                (m_page == Page::Lav && m_nFocus < count && m_rows[m_nFocus].kind == RowKind::LavSetting)) {
         hint.Format(L"%s move   %s%s change   Back return", kArrowUpDown, kTriLeft, kTriRight);
     } else {
-        hint.Format(L"%s move   OK select   Back return", kArrowUpDown);
+        hint.Format(L"%s move   OK %s   Back return", kArrowUpDown,
+                    m_nFocus < count && m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
     }
     if (helpH > 0 && m_nFocus >= 0 && m_nFocus < count) {
         // What the focused option does (TV options pages)
@@ -10071,14 +10233,22 @@ void CTvMenu::RenderBar(bool preview)
     }
 }
 
+const CTvMenu::Row* CTvMenu::PreviewRow() const
+{
+    if (m_page == Page::Choices) {
+        return m_choicePage == Page::OptionsSection ? &m_choiceRow : nullptr;
+    }
+    return (m_page == Page::OptionsSection && m_nFocus >= 0 && m_nFocus < static_cast<int>(m_rows.size())) ? &m_rows[m_nFocus] : nullptr;
+}
+
 // The focused TV option is about how a selected bar button looks: the preview shows one selected
 bool CTvMenu::PreviewShowsSelection() const
 {
-    if (!m_bOpen || m_page != Page::OptionsSection || m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size()) ||
-        m_rows[m_nFocus].kind != RowKind::Option) {
+    const Row* row = PreviewRow();
+    if (!m_bOpen || !row || row->kind != RowKind::Option) {
         return false;
     }
-    const int opt = m_rows[m_nFocus].data;
+    const int opt = row->data;
     return opt == static_cast<int>(TvOpt::ButtonLabels) || opt == static_cast<int>(TvOpt::BarIconBrightness) ||
            opt == static_cast<int>(TvOpt::BarIconOpacity);
 }
@@ -10088,7 +10258,7 @@ void CTvMenu::UpdateBarPreview()
     // While an option that changes the bottom bar is focused (or the colour picker is open),
     // the bar is shown under the list so each step is visible; likewise a sample subtitle for
     // "Subtitle opacity". Removed as soon as the focus moves on or the page closes.
-    const Row* row = (m_page == Page::OptionsSection && m_nFocus >= 0 && m_nFocus < static_cast<int>(m_rows.size())) ? &m_rows[m_nFocus] : nullptr;
+    const Row* row = PreviewRow();
     const int opt = (row && row->kind == RowKind::Option) ? row->data : -1;
     static const TvOpt barOptions[] = {
         TvOpt::BarSizePct, TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BackgroundColour, TvOpt::AccentColour,
@@ -10103,7 +10273,7 @@ void CTvMenu::UpdateBarPreview()
         wantBar = wantBar || opt == static_cast<int>(o);
     }
     wantBar = wantBar && m_bOpen;
-    const bool wantSub = m_bOpen && (m_page == Page::SubStyle || subPicker); // sample subtitle for the whole page
+    const bool wantSub = m_bOpen && (OnSubStylePage() || subPicker); // sample subtitle for the whole page
 
     // Fades in when wanted and out when not (OnTick steps m_fPreviewFade towards the target)
     m_fPreviewTarget = wantBar ? 1.0f : 0.0f;

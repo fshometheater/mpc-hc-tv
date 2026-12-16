@@ -87,12 +87,14 @@ private:
                       MadVR, Lav, Video, Advanced, Chapters, Pause, Scopes,
                       Quit,     // Quit: Back with nothing open (exit, fullscreen, restart)
                       BarAdd,   // editing the bar in place: the "+" list (hidden buttons, a separator)
-                      Backup, BackupFiles, BackupRestore }; // Settings > Backup and restore (TvBackup)
+                      Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
+                      Choices }; // OK on a setting with several values: the list of them
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
                p == Page::Chapters ||
-               p == Page::Video || p == Page::Advanced || p == Page::Backup || p == Page::BackupFiles || p == Page::BackupRestore;
+               p == Page::Video || p == Page::Advanced || p == Page::Backup || p == Page::BackupFiles || p == Page::BackupRestore ||
+               p == Page::Choices;
     }
     static bool IsInfoPage(Page p) { return p == Page::VideoInfo || p == Page::AudioInfo; }
 
@@ -147,6 +149,7 @@ private:
         BackupOpenList,// Backup page: restore from a backup (the list, or a file dialog)
         BackupFile,    // backups list: one file (data = index in m_backupList)
         BackupRestoreNow, // Restore page: restore the selected items (OK twice)
+        ChoiceItem,    // Choices list: one value (data = index in m_choices), OK picks it
         BackupKeepDevices, // Restore page, backup from another PC: keep this PC's audio and display devices (on / off)
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
@@ -189,6 +192,7 @@ private:
     int m_nLoadedRenderer = -1; // the renderer the current file was opened with (-1: no file)
     static bool ShadersOn(CMainFrame* pMainFrame);
     static void ToggleShaders(CMainFrame* pMainFrame);
+    static bool HaveShaders(); // MPC-HC's current shader preset has any
     // Back from a page opened inside Audio / Video (LAV, madVR): to that page, which then keeps
     // its own way back (bar or Settings)
     struct Crumb { Page page; int focus; Page parent; };
@@ -236,6 +240,7 @@ private:
     int m_nLavPage = 0; // 0 audio, 1 video
     CComPtr<IBaseFilter> LavFilter(bool video);
     void LavStep(int defIndex, int dir);
+    void LavSet(int defIndex, int value);
     void LavSave(bool video);
     CStringW LavSummary(bool video);
     void LavWindow(bool video);
@@ -418,6 +423,18 @@ private:
     void Move(int delta, bool mayWrap = false); // mayWrap: a fresh Up / Down press (WrapAround option)
     void Activate();
     static bool IsChoiceRow(const Row& row);
+    // OK / a click on a choice row: the list of its values (Choices page). Picking one or Back returns to the row.
+    static bool HasChoiceList(const Row& row);
+    void OpenChoices(const Row& row);
+    void PickChoice(int index);
+    Row m_choiceRow;                     // the setting being chosen
+    Page m_choicePage = Page::None;      // ... its page and row
+    int m_nChoiceFocus = 0;
+    std::vector<CStringW> m_choices;
+    std::vector<int> m_choiceValues;     // what each one stands for (option / LAV value, renderer, device index)
+    int m_nChoiceCurrent = -1;
+    bool OnSubStylePage() const { return m_page == Page::SubStyle || (m_page == Page::Choices && m_choicePage == Page::SubStyle); }
+    const Row* PreviewRow() const;       // the TV option being changed (its row, or the one its list is for), if any
     void Back();
     void Render();
     void RenderPanel();

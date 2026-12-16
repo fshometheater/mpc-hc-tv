@@ -5867,7 +5867,28 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             handledPos = pMsg->lParam;
             handledWParam = pMsg->wParam;
         }
-            if (m_page == Page::MadVR && m_bMadVrCompact && !MadVrAdjusting()) {
+            // An active madVR setting: the wheel changes its value (or step size) only right over it. Anywhere
+            // else it moves through the list, and a value that comes under the mouse that way isn't changed.
+            if (m_page == Page::MadVR && m_nMadVrPart >= 0) {
+                int over = -1;
+                for (const auto& hp : m_hitMadVrParts) {
+                    if (PtInRect(&hp.first, pt)) {
+                        over = (hp.second == kHitTriDown || hp.second == kHitTriUp) ? m_nMadVrPart : hp.second;
+                        break;
+                    }
+                }
+                if ((over == MvPartValue || over == MvPartStep) && GetTickCount64() - m_nWheelMovedAt > 400) {
+                    if (over != m_nMadVrPart) {
+                        m_nMadVrCarry = -1;
+                    }
+                    m_nMadVrPart = over;
+                    m_bMadVrAdjust = true;
+                    MadVrEditStep(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? 1 : -1);
+                    return true;
+                }
+            }
+            m_nWheelMovedAt = GetTickCount64();
+            if (m_page == Page::MadVR && m_bMadVrCompact) {
                 // mini view: the wheel runs through the settings like Up / Down (an active row stops being
                 // active), also right after the mini view was opened from its icon
                 m_nMadVrPart = -1;
@@ -5876,15 +5897,9 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 MoveCompact(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? -1 : 1);
                 return true;
             }
-            if (m_page == Page::MadVR && m_nMadVrPart >= 0) {
-                MadVrEditStep(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? 1 : -1); // editing: the wheel changes the part
-                return true;
-            }
             if (m_page != Page::Bar && m_page != Page::MiniSeek) {
                 const int dir = GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? -1 : 1;
-                if (m_bMadVrCompact && m_page == Page::MadVR) {
-                    MoveCompact(dir); // the mini view steps through its one list
-                } else if (IsInfoPage(m_page)) {
+                if (IsInfoPage(m_page)) {
                     Move(dir * 3); // info panels scroll by line
                 } else {
                     // lists: the wheel scrolls the page, 2 lines per notch (finer wheels in proportion), gliding
@@ -11100,6 +11115,9 @@ void CTvMenu::SetScrollTarget(float target, bool follow)
     const int oldFocus = m_nFocus;
     KeepFocusInView(); // only moves when the highlighted row scrolled out of view
     if (m_nFocus != oldFocus) {
+        m_nMadVrPart = -1; // a madVR setting being changed scrolled away: done with it
+        m_bMadVrAdjust = false;
+        m_nMadVrCarry = -1;
         m_rowFade.valid = false; // no crossfade from a row that is no longer there
     }
     StartTick();

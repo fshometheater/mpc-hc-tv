@@ -353,6 +353,7 @@ private:
     float m_fSliderHot = 0.0f;           // knob grows under the mouse
     bool m_bSliderMoving = false, m_bSliderHover = false;
     ULONGLONG m_nSliderStepAt = 0;
+    ULONGLONG m_nWheelMovedAt = 0;       // last wheel notch that moved through a list
     int m_nDragSlider = -1;              // setting being dragged, -1 = none
     bool m_bSliderCapture = false;       // the mouse is captured for it (until the button is let go)
     int m_nDragSliderX = 0;

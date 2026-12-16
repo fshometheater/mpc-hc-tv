@@ -3368,6 +3368,136 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
     }
 }
 
+int CTvMenu::SliderIndex() const
+{
+    if (m_page != Page::MadVR || m_nMadVrPart < 0 || m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size())) {
+        return -1;
+    }
+    const auto parts = MadVrParts(m_nFocus);
+    if (std::find(parts.begin(), parts.end(), MvPartStep) == parts.end()) { // only numbers have a step size
+        return -1;
+    }
+    const Row& r = m_rows[m_nFocus];
+    return r.data2 >= 0 ? r.data2 : r.data;
+}
+
+// Very wide ranges (nits up to 10000) give the low end more room: that's where the values in use are
+static bool SliderCurved(const MadVrSettingDef& d)
+{
+    return d.maxV - d.minV >= 2000;
+}
+
+float CTvMenu::SliderPos(int index, int value)
+{
+    const MadVrSettingDef& d = MadVrDefs()[index];
+    const float f = std::clamp((value - d.minV) / static_cast<float>(std::max(1, d.maxV - d.minV)), 0.0f, 1.0f);
+    return SliderCurved(d) ? std::sqrt(f) : f;
+}
+
+int CTvMenu::SliderValue(int index, float pos)
+{
+    const MadVrSettingDef& d = MadVrDefs()[index];
+    pos = std::clamp(pos, 0.0f, 1.0f);
+    if (pos <= 0.0f || pos >= 1.0f) {
+        return pos <= 0.0f ? d.minV : d.maxV; // the ends are reachable whatever the step
+    }
+    const float v = d.minV + (SliderCurved(d) ? pos * pos : pos) * (d.maxV - d.minV);
+    const int picked = MadVrStepFor(index);
+    const int step = std::max(1, picked > 0 ? picked : v >= d.bigFrom ? d.bigStep : d.step);
+    return std::clamp(static_cast<int>(std::lround(v / step)) * step, d.minV, d.maxV);
+}
+
+// Over the bar: the bottom edge of the row, and a little above it where no value or icon is
+bool CTvMenu::HitSlider(POINT pt) const
+{
+    const RECT& s = m_hitSlider;
+    const int h = s.bottom - s.top;
+    if (h <= 0 || pt.x < s.left - h / 4 || pt.x > s.right + h / 4 || pt.y > s.bottom + h / 16 || pt.y < s.top + h * 2 / 3) {
+        return false;
+    }
+    if (pt.y >= s.bottom - h / 8) {
+        return true;
+    }
+    return std::none_of(m_hitMadVrParts.begin(), m_hitMadVrParts.end(), [&](const auto& hp) { return PtInRect(&hp.first, pt); });
+}
+
+void CTvMenu::DragSlider(int x, bool force)
+{
+    const int index = m_nDragSlider;
+    if (index < 0 || index != SliderIndex() || IsRectEmpty(&m_hitSlider)) {
+        m_nDragSlider = -1; // the row changed meanwhile (a key)
+        m_bDragSliderPending = false;
+        return;
+    }
+    m_nDragSliderX = x;
+    const ULONGLONG now = GetTickCount64();
+    if (!force && now - m_nDragSliderAt < 33) {
+        m_bDragSliderPending = true; // the tick catches up
+        return;
+    }
+    m_bDragSliderPending = false;
+    const int value = SliderValue(index, (x - m_hitSlider.left) / static_cast<float>(m_hitSlider.right - m_hitSlider.left));
+    CStringW cur;
+    CComQIPtr<IMadVRSettings> s(m_pMadVr);
+    if (s && MadVrGet(index, cur) && _wtoi(cur) != value) {
+        m_nDragSliderAt = now;
+        s->SettingsSetInteger(MadVrPath(index), value); // applied right away, as Left / Right
+        RebuildKeepingMadVrFocus(m_rows[m_nFocus].data);
+    }
+}
+
+void CTvMenu::DrawSlider(const RECT& row, COLORREF rowBg, int pad, int panelX, int panelY)
+{
+    const int index = SliderIndex();
+    CStringW cur;
+    if (index < 0 || !MadVrGet(index, cur)) {
+        m_nSliderShown = -1;
+        return;
+    }
+    const float target = SliderPos(index, _wtoi(cur));
+    const float anim = CTvMode::AnimScale();
+    const ULONGLONG now = GetTickCount64();
+    if (index != m_nSliderShown) { // another setting: its bar fades in, the knob in place
+        m_nSliderShown = index;
+        m_fSliderPos = target;
+        m_fSliderShow = m_fSliderHot = 0.0f;
+        m_bSliderMoving = false;
+    }
+    const float ms = m_bSliderMoving ? static_cast<float>(std::min<ULONGLONG>(now - m_nSliderStepAt, 50)) : 0.0f;
+    const float step = anim <= 0.0f ? 1.0f : 1.0f - std::exp(-ms / (40.0f * anim));
+    m_nSliderStepAt = now;
+    m_bSliderMoving = false;
+    auto ease = [&](float& v, float to, float close) {
+        v += (to - v) * step;
+        if (std::abs(to - v) < close) {
+            v = to;
+        } else {
+            m_bSliderMoving = true;
+        }
+    };
+    ease(m_fSliderPos, target, 0.0005f);
+    ease(m_fSliderShow, 1.0f, 0.01f);
+    ease(m_fSliderHot, (m_bSliderHover || m_nDragSlider >= 0) ? 1.0f : 0.0f, 0.01f);
+    if (m_bSliderMoving) {
+        m_bDirty = true; // next frame
+    }
+
+    CDibCanvas& canvas = *g_content[SlotPanel]; // what RenderPanel draws on
+    const float h = static_cast<float>(row.bottom - row.top);
+    const float x0 = static_cast<float>(row.left + pad), x1 = static_cast<float>(row.right - pad);
+    const float cy = row.bottom - h * 0.075f, x = x0 + (x1 - x0) * m_fSliderPos;
+    const float half = std::max(1.0f, h * (0.032f + 0.012f * m_fSliderHot));
+    auto bar = [&](float l, float r, COLORREF c) {
+        if (r - l > 0.5f) {
+            canvas.FillRoundPolyAA({ { l, cy - half }, { r, cy - half }, { r, cy + half }, { l, cy + half } }, half, Mix(rowBg, c, m_fSliderShow));
+        }
+    };
+    bar(x0, x1, Mix(rowBg, kTextColor, 0.28f));
+    bar(x0, x, kTextColor);
+    canvas.FillCircleAA(x, cy, h * (0.095f + 0.045f * m_fSliderHot), Mix(rowBg, kTextColor, m_fSliderShow));
+    m_hitSlider = { panelX + static_cast<LONG>(x0), panelY + row.top, panelX + static_cast<LONG>(x1), panelY + row.bottom };
+}
+
 // Left / Right in a two-column page: the nearest row of the other column
 void CTvMenu::MoveColumn(int dir)
 {
@@ -5217,6 +5347,21 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
     // The button-up that belongs to a press we handled must not reach MPC-HC either
     // (its click-to-pause and context menu act on button-up).
     if (msg == WM_LBUTTONUP) {
+        if (m_bSliderCapture) { // also when a key ended the drag meanwhile
+            m_bSliderCapture = false;
+            if (::GetCapture() == pMsg->hwnd) {
+                ::ReleaseCapture();
+            }
+        }
+        if (m_nDragSlider >= 0) {
+            if (m_bDragSliderPending) {
+                DragSlider(m_nDragSliderX, true);
+            }
+            m_nDragSlider = -1;
+            m_bSwallowLUp = false;
+            RequestRender();
+            return true;
+        }
         if (m_nDragPicker >= 0) {
             m_nDragPicker = -1;
             m_bSwallowLUp = false;
@@ -5270,7 +5415,7 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             }
             return false;
         }
-        if (!moved && !m_bDragSeek && !m_bDragScroll && m_nDragPicker < 0) {
+        if (!moved && !m_bDragSeek && !m_bDragScroll && m_nDragPicker < 0 && m_nDragSlider < 0) {
             return false;
         }
         m_nLastInput = GetTickCount64();
@@ -5289,6 +5434,10 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
         }
         if (m_nDragPicker >= 0) {
             PickerSetFromX(m_nDragPicker, pt.x); // dragging along a colour bar
+            return false;
+        }
+        if (m_nDragSlider >= 0) {
+            DragSlider(pt.x, false); // dragging a madVR number's slider
             return false;
         }
         if (m_page == Page::ColourPicker) {
@@ -5360,6 +5509,14 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                             break;
                         }
                     }
+                }
+                const bool overSlider = SliderIndex() >= 0 && HitSlider(pt);
+                if (overSlider) {
+                    hover = 0;
+                }
+                if (overSlider != m_bSliderHover) {
+                    m_bSliderHover = overSlider;
+                    redraw = true;
                 }
                 if (hover != m_nRowArrowHover) {
                     m_nRowArrowHover = hover;
@@ -5498,7 +5655,18 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             }
             // Lists: click a row = select it, click outside = Back. On a row with "< value >",
             // the left / right arrow areas step the value back / forward like Left / Right.
-            if (inside) {
+            if (inside && SliderIndex() >= 0 && HitSlider(pt)) {
+                // a madVR number's slider: goes there and follows the drag (captured, as the seek row)
+                m_nMadVrPart = MvPartValue;
+                m_bMadVrAdjust = true;
+                m_nMadVrCarry = -1;
+                m_nCarouselShow = 0;
+                m_nDragSlider = SliderIndex();
+                m_bSliderCapture = true;
+                ::SetCapture(pMsg->hwnd);
+                DragSlider(pt.x, true);
+                Render();
+            } else if (inside) {
                 const int row = HitRow(pt);
                 if (row >= 0 && MadVrClick(row, pt)) {
                     // madVR row: handled (start editing / pick a part / mini view)
@@ -5646,10 +5814,12 @@ void CTvMenu::RemoveNow()
 {
     StopTick();
     m_bOpen = false;
-    if (m_bDragSeek && m_pMainFrame && m_pMainFrame->m_pVideoWnd && ::GetCapture() == m_pMainFrame->m_pVideoWnd->m_hWnd) {
+    if ((m_bDragSeek || m_bSliderCapture) && m_pMainFrame && m_pMainFrame->m_pVideoWnd && ::GetCapture() == m_pMainFrame->m_pVideoWnd->m_hWnd) {
         ::ReleaseCapture(); // closed in the middle of a seek drag
     }
     m_bDragSeek = false;
+    m_nDragSlider = -1;
+    m_bSliderCapture = false;
     m_bPausedForDrag = false;
     m_rtHover = -1;
     m_nArrowHover = 0;
@@ -5697,6 +5867,8 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_fCarouselSlide = 0.0f;
     m_bModeTagArmed = false;
     m_bTagsReady = false;
+    m_nDragSlider = -1;
+    m_bSliderHover = false;
     m_page = page;
     if (page != Page::Scopes) {
         CTvScopes::Stop(); // the scopes only measure while their page is open
@@ -8119,6 +8291,9 @@ void CTvMenu::OnTick()
     if (!m_bOpen) {
         return;
     }
+    if (m_nDragSlider >= 0 && m_bDragSliderPending) {
+        DragSlider(m_nDragSliderX, false);
+    }
     // The scrollbar's timed display (~0.9 s after a scroll) just ended: one redraw starts its fade-out
     if (m_fScroll > 0.0f && !m_bMouseRightEdge && m_nScrollShownAt != 0 && tickNow - m_nScrollShownAt >= 900) {
         m_bDirty = true;
@@ -9046,6 +9221,10 @@ void CTvMenu::RenderPanel()
     HGDIOBJ oldFont = SelectObject(hdc, fontTitle);
     m_hitMadVrParts.clear();
     m_hitTags.clear();
+    m_hitSlider = {};
+    if (m_nMadVrPart < 0) {
+        m_nSliderShown = -1;
+    }
 
     // Title, with a marker when rows are hidden above
     LPCWSTR title = m_page == Page::Choices ? static_cast<LPCWSTR>(m_choiceRow.text)
@@ -9308,6 +9487,9 @@ void CTvMenu::RenderPanel()
             }
             RECT rLabel = { r.left + pad, r.top, std::max<int>(r.left + pad, x - pad), r.bottom };
             DrawLine(hdc, fontRow, fadeBack(kTextColor, row.faded), row.text, rLabel, DT_LEFT);
+            if (editing) {
+                DrawSlider(r, rowBg, pad, panelX, panelY);
+            }
             continue;
         }
 

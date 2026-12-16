@@ -329,6 +329,26 @@ private:
     CStringW MadVrValueText(int index);
     void StepMadVrSetting(int index, int dir, int multiplier = 1);
     void ToggleMadVrStats();
+    // The slider along the bottom of an active madVR number: where its value is in the range. Dragging or
+    // clicking it goes to that spot, in steps of the picked step size.
+    int SliderIndex() const;             // the focused row's setting if it shows a slider, else -1
+    static float SliderPos(int index, int value);     // 0..1 along the bar
+    static int SliderValue(int index, float pos);     // the (stepped) value there
+    void DrawSlider(const RECT& row, COLORREF rowBg, int pad, int panelX, int panelY);
+    bool HitSlider(POINT pt) const;
+    void DragSlider(int x, bool force);  // sets the value under the mouse, at most ~30 times a second
+    RECT m_hitSlider = {};               // the bar (x) and the row (y), output coordinates; empty = none
+    int m_nSliderShown = -1;             // the setting the bar was last drawn for
+    float m_fSliderPos = 0.0f;           // where the knob is drawn: glides to the value
+    float m_fSliderShow = 0.0f;          // fades in
+    float m_fSliderHot = 0.0f;           // knob grows under the mouse
+    bool m_bSliderMoving = false, m_bSliderHover = false;
+    ULONGLONG m_nSliderStepAt = 0;
+    int m_nDragSlider = -1;              // setting being dragged, -1 = none
+    bool m_bSliderCapture = false;       // the mouse is captured for it (until the button is let go)
+    int m_nDragSliderX = 0;
+    ULONGLONG m_nDragSliderAt = 0;       // last value set
+    bool m_bDragSliderPending = false;   // the mouse went on since
     static std::vector<BarButton> VisibleButtons(); // left to right
 
     // Bar layout ("Bar buttons" submenu): order and on/off per button. Transport buttons

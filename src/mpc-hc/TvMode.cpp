@@ -909,6 +909,18 @@ int CTvMode::ChoiceCount(TvOpt opt)
     return static_cast<int>(Def(opt).choices.size());
 }
 
+bool CTvMode::IsRange(TvOpt opt)
+{
+    const OptionDef& d = Def(opt);
+    return (d.fmt == Fmt::Percent || d.fmt == Fmt::Hundredths || d.fmt == Fmt::Tenths || d.fmt == Fmt::Pixels || d.fmt == Fmt::Ms) &&
+           d.choices.size() >= 6;
+}
+
+std::vector<int> CTvMode::ChoiceValues(TvOpt opt)
+{
+    return Def(opt).choices;
+}
+
 COLORREF CTvMode::Hsl(int hue, int sat, int light)
 {
     // HSL (degrees, percent, percent) -> RGB

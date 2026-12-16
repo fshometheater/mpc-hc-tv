@@ -3220,8 +3220,38 @@ void CTvMenu::StartMadVrEdit()
     }
     m_nMadVrPart = DefaultMadVrPart(parts);
     m_bMadVrAdjust = false; // active; OK on the value starts changing it
+    m_nCarouselShow = 0;
     m_rowFade.valid = false;
     Render();
+}
+
+// Up / Down went on to another row: a picked value (or step size) stays picked there, and stays being
+// changed if it was. A row without one (a plain switch, an on / off + value that's off) is only
+// highlighted, so nothing is flipped by accident; the next row with a value takes it up again.
+void CTvMenu::CarryMadVrPart()
+{
+    if (m_page != Page::MadVR) {
+        return;
+    }
+    if (m_nMadVrPart >= 0) {
+        m_nMadVrCarry = (m_nMadVrPart == MvPartValue || m_nMadVrPart == MvPartStep) ? m_nMadVrPart : -1;
+        m_bMadVrCarryAdjust = m_bMadVrAdjust;
+        m_rowFade.valid = false;
+    }
+    m_nMadVrPart = -1;
+    m_bMadVrAdjust = false;
+    if (m_nMadVrCarry < 0 || m_rows[m_nFocus].kind != RowKind::MadVrSetting || m_rows[m_nFocus].toggle >= 0) {
+        return;
+    }
+    const auto parts = MadVrParts(m_nFocus);
+    for (int want : { m_nMadVrCarry, static_cast<int>(MvPartValue) }) { // no step size there: its value
+        if (std::find(parts.begin(), parts.end(), want) != parts.end()) {
+            m_nMadVrPart = want;
+            m_bMadVrAdjust = m_bMadVrCarryAdjust;
+            m_rowFade.valid = false;
+            return;
+        }
+    }
 }
 
 // An on / off + value row (e.g. "Sharpen edges  0.6  [switch]"): OK (while editing) or a click on the
@@ -3265,6 +3295,7 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
     if (m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size())) {
         return;
     }
+    m_nCarouselShow = 0; // mini view: the neighbours fold away while a value changes
     const Row r = m_rows[m_nFocus]; // copy: rebuilt below
     const int valueIndex = r.data2 >= 0 ? r.data2 : r.data;
     if (m_nMadVrPart == MvPartToggle) {
@@ -3372,6 +3403,7 @@ void CTvMenu::MoveCompact(int dir)
     const int next = CompactNeighbour(m_nFocus, dir);
     if (next >= 0) {
         m_nFocus = next;
+        CarryMadVrPart();
         ScrollFocusIntoView(); // where it is when the full list comes back
         if (m_fCarousel > 0.0f && CTvMode::AnimScale() > 0.0f) {
             // roll: everything starts one place back and eases to rest (only while the others show)
@@ -3385,7 +3417,7 @@ void CTvMenu::MoveCompact(int dir)
 
 bool CTvMenu::CarouselWanted(ULONGLONG now) const
 {
-    return m_bMadVrCompact && m_page == Page::MadVR && m_nMadVrPart < 0 && m_nCarouselShow != 0 &&
+    return m_bMadVrCompact && m_page == Page::MadVR && m_nCarouselShow != 0 &&
            now - m_nCarouselShow < 2000;
 }
 
@@ -3420,6 +3452,8 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
     if (m_page != Page::MadVR || row < 0 || row >= static_cast<int>(m_rows.size()) || m_rows[row].kind != RowKind::MadVrSetting) {
         return false;
     }
+    m_nMadVrCarry = -1;
+    m_nCarouselShow = 0;
     for (const auto& hp : m_hitMadVrParts) {
         // the switch of an on / off + value row: a click flips it (focused, editing or not)
         if (hp.second >= kHitSwitchBase && hp.second < kHitValueBase && PtInRect(&hp.first, pt)) {
@@ -3591,8 +3625,15 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
     }
     // A setting row: OK makes it active (Left / Right then pick its part: value, switch, step size,
     // mini-view icon); OK on the value or step size changes it with Left / Right, OK on the switch flips
-    // it, OK on the icon switches the view. Up / Down always go on to the next setting.
+    // it, OK on the icon switches the view. Up / Down always go on to the next setting; a picked value
+    // stays picked there (CarryMadVrPart), any other key ends that.
     const bool active = m_nMadVrPart >= 0 && m_rows[m_nFocus].kind == RowKind::MadVrSetting;
+    if (vk != VK_UP && vk != VK_DOWN) {
+        m_nMadVrCarry = -1;
+        if (active) {
+            m_nCarouselShow = 0;
+        }
+    }
     if (!active) {
         m_nMadVrPart = -1;
         m_bMadVrAdjust = false;
@@ -3622,10 +3663,7 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
     switch (vk) {
         case VK_UP:
         case VK_DOWN:
-            // always on to the next setting; the row stops being active
-            m_nMadVrPart = -1;
-            m_bMadVrAdjust = false;
-            m_rowFade.valid = false;
+            // always on to the next setting (CarryMadVrPart: what stays picked there)
             if (m_bMadVrCompact) {
                 MoveCompact(vk == VK_DOWN ? 1 : -1);
                 return true;
@@ -5278,6 +5316,7 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 const int row = HitRow(pt);
                 if (row >= 0 && row != m_nFocus && m_nMovingItem < 0 && m_nMadVrPart < 0) { // not while a bar button is picked up / a madVR row is edited
                     m_nFocus = row;
+                    m_nMadVrCarry = -1;
                     redraw = true;
                 }
                 const int hover = RowArrowAt(row, pt);
@@ -5474,6 +5513,7 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 // mini view: the wheel runs through the settings like Up / Down (an active row stops being
                 // active), also right after the mini view was opened from its icon
                 m_nMadVrPart = -1;
+                m_nMadVrCarry = -1;
                 m_bMadVrAdjust = false;
                 MoveCompact(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? -1 : 1);
                 return true;
@@ -5609,6 +5649,7 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_fMorph = 1.0f;
     m_bMadVrCompact = false;
     m_nMadVrPart = -1;
+    m_nMadVrCarry = -1;
     m_bMadVrAdjust = false;
     m_nCarouselShow = 0;
     m_fCarousel = 0.0f;
@@ -6748,6 +6789,7 @@ void CTvMenu::Move(int delta, bool mayWrap)
         focus = target;
     }
     m_nFocus = focus;
+    CarryMadVrPart(); // madVR pages: a value being changed stays so on the next row
     // Keep the focused line (and a heading directly above it) in view; scrolling is by line,
     // which is the row index for one column and the line within its column for two
     const int line = m_rows[m_nFocus].line;

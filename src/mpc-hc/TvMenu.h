@@ -243,6 +243,9 @@ private:
     int m_nMadVrPart = -1;        // a madVR row is active: its picked part (MvPart), -1 = none
     bool m_bMadVrAdjust = false;  // ... and that part (value or step size) is being changed with Left / Right
     bool MadVrAdjusting() const { return m_bMadVrAdjust && m_nMadVrPart >= 0; }
+    int m_nMadVrCarry = -1;           // the part Up / Down take along to the next rows, -1 = none
+    bool m_bMadVrCarryAdjust = false; // ... and whether it was being changed
+    void CarryMadVrPart();
     // Mini view: Up / Down run through the settings as one list (left column, then the right one), and
     // the settings above and below show for a moment (dimmed, smaller), then fold away
     void MoveCompact(int dir);

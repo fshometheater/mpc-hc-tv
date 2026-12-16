@@ -128,7 +128,7 @@ private:
         MadVrAction,   // madVR panel: a button (data = MadVrActionId)
         MadVrModeTags, // madVR display modes: one line of mode tags (data = first mode, data2 = count)
         OpenLav,       // Settings: LAV Audio (data 0) / LAV Video (data 1) page
-        LavSetting,    // LAV page: one setting (data = index in the LAV table), Left/Right or OK change it
+        LavSetting,    // LAV page: one setting (data = index in the LAV table), Left/Right change it, OK flips an on / off
         LavAction,     // LAV page: open LAV's own settings window (data 0 audio, 1 video)
         OpenMadVr,     // Settings / Video: the madVR panel
         VideoRenderer, // Video: MPC-HC's video renderer (Left/Right; applies from the next file)
@@ -417,6 +417,7 @@ private:
     int MaxRows() const;   // rows shown at once: 8, or about 80 % of the screen height for TV options
     void Move(int delta, bool mayWrap = false); // mayWrap: a fresh Up / Down press (WrapAround option)
     void Activate();
+    static bool IsChoiceRow(const Row& row);
     void Back();
     void Render();
     void RenderPanel();

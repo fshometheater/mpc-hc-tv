@@ -5324,7 +5324,15 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                     m_nMadVrCarry = -1;
                     redraw = true;
                 }
-                const int hover = RowArrowAt(row, pt);
+                int hover = RowArrowAt(row, pt);
+                if (m_page == Page::MadVR && MadVrAdjusting()) {
+                    for (const auto& hp : m_hitMadVrParts) { // the arrows of the value being changed
+                        if ((hp.second == kHitTriDown || hp.second == kHitTriUp) && PtInRect(&hp.first, pt)) {
+                            hover = (m_nFocus + 1) * 2 + (hp.second == kHitTriUp ? 1 : 0);
+                            break;
+                        }
+                    }
+                }
                 if (hover != m_nRowArrowHover) {
                     m_nRowArrowHover = hover;
                     redraw = true;
@@ -7084,6 +7092,13 @@ void CTvMenu::MoveBarItem(int dir)
     Render();
 }
 
+// A row with a value to choose (not a switch): only Left / Right, or a click on its arrows, change it
+bool CTvMenu::IsChoiceRow(const Row& row)
+{
+    return row.toggle < 0 && (row.kind == RowKind::Option || row.kind == RowKind::VideoRenderer || row.kind == RowKind::MadVrDevice ||
+                              row.kind == RowKind::ArrowRow || row.kind == RowKind::LavSetting);
+}
+
 void CTvMenu::Activate()
 {
     if (m_rows.empty()) {
@@ -7092,6 +7107,10 @@ void CTvMenu::Activate()
     const Row row = m_rows[m_nFocus]; // copy: the handlers below rebuild m_rows
     if (row.faded && IsSettingRow(row.kind)) {
         return; // faded: only applies while another setting is on, so it can't be changed
+    }
+    if (IsChoiceRow(row)) {
+        Render(); // OK or a click on the row only selects it, so a value never changes by accident
+        return;
     }
     if (row.toggle >= 0) {
         m_nToggleAnimKey = ToggleKey(row); // the switch slides to its new side
@@ -7130,15 +7149,14 @@ void CTvMenu::Activate()
             OpenChild(Page::MadVR, 1); // row 0 = which display
             break;
         case RowKind::VideoRenderer:
-            AdjustRow(+1);
-            break;
-        case RowKind::ShadersRow:
         case RowKind::MadVrDevice:
         case RowKind::ArrowRow:
-            AdjustRow(+1);
+            break; // choices: Left / Right (IsChoiceRow)
+        case RowKind::ShadersRow:
+            AdjustRow(+1); // on / off
             break;
         case RowKind::LavSetting:
-            LavStep(row.data, +1); // OK: on / off, or the next choice
+            LavStep(row.data, +1); // OK flips an on / off
             break;
         case RowKind::LavAction:
             LavWindow(row.data == 1);
@@ -7207,7 +7225,7 @@ void CTvMenu::Activate()
             ShowPage(Page::ColourPicker, 0);
             break;
         case RowKind::Option:
-            CTvMode::Step(static_cast<TvOpt>(row.data), +1); // OK also steps forward
+            CTvMode::Step(static_cast<TvOpt>(row.data), +1); // OK flips an on / off
             if (row.data == static_cast<int>(TvOpt::OverlayMode)) {
                 SwitchOverlay();
             }
@@ -8931,7 +8949,7 @@ void CTvMenu::RenderPanel()
             auto fadeBack = [&](COLORREF c, bool faded) { return faded ? Mix(c, rowBg, 0.75f) : c; };
             int x = r.right - pad;
             const int chipPad = pad / 2;
-            const int triGap = pad / 3;
+            const int triGap = pad * 3 / 4; // room between the arrows and the value
             // An on / off + value row: its on / off is a switch between the value and the mini-view
             // icon ("0.6  [switch]"); OK while editing or a click flips it
             const bool paired = row.data2 >= 0 && !row.prefix.IsEmpty();
@@ -9008,6 +9026,17 @@ void CTvMenu::RenderPanel()
                     RECT rText = { rDown.right + triGap, rc.top, rUp.left - triGap, rc.bottom };
                     DrawLine(hdc, f, c, s, rText, DT_CENTER);
                     if (arrows) {
+                        // under the mouse its end of the chip lights up (fades in and out)
+                        auto light = [&](int id, float l, float rgt) {
+                            const float amount = id == m_nRowArrowHover ? arrowT : id == arrowPrev ? 1.0f - arrowT : 0.0f;
+                            if (amount > 0.0f) {
+                                const float top = rc.top + 3.0f, bot = rc.bottom - 2.0f;
+                                canvas.FillRoundPolyAA({ { l, top }, { rgt, top }, { rgt, bot }, { l, bot } }, (bot - top) * 0.3f,
+                                                       Mix(Mix(rowBg, kPanelColor, 0.3f), kTextColor, 0.3f * amount));
+                            }
+                        };
+                        light((i + 1) * 2, rc.left + 3.0f, rText.left - triGap / 3.0f);
+                        light((i + 1) * 2 + 1, rText.right + triGap / 3.0f, rc.right - 2.0f);
                         DrawLine(hdc, fontHint, c, kTriLeft, rDown, DT_CENTER);
                         DrawLine(hdc, fontHint, c, kTriRight, rUp, DT_CENTER);
                         // mouse: the triangles change the value (a bit wider than drawn), tested first
@@ -9330,6 +9359,8 @@ void CTvMenu::RenderPanel()
     } else if (compact) {
         hint.Format(L"%s next setting   OK %s   Back full list", kArrowUpDown,
                     m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
+    } else if (m_nFocus < count && IsChoiceRow(m_rows[m_nFocus]) && m_nListenKey < 0 && m_nKeyEditRow < 0 && m_nMovingItem < 0) {
+        hint.Format(L"%s move   %s%s change   Back return", kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_page == Page::MadVR && m_nFocus < count) {
         hint.Format(L"%s move   %sOK %s   Back return", kArrowUpDown,
                     m_bTwoColumns ? (CStringW(kTriLeft) + kTriRight + L" column   ").GetString() : L"",

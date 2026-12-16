@@ -93,6 +93,8 @@ and web interface are unchanged.
   shows a **slider** along its row: drag or click it with the mouse, in steps of the Step chip. In the **mini view**, Up / Down run
   through all settings as one list, and the two settings above and below show for a moment, rolling
   along with each move.
+- **Reset a madVR page**: the last row of HDR, Image enhancements, Upscaling refinement, Trade quality, Calibration
+  and Properties puts that page back to madVR's defaults (OK twice), with Undo until you leave the page.
 - **madVR build detection**: the madVR pages recognise which madVR is installed (the 0.92.17 release or
   test build 210) and show that build's own settings; madVR panel > Tools > *madVR build* sets it by hand.
 - **LAV pages**: bitstreaming, DRC, output formats, hardware decoding, RGB levels, deinterlacing.

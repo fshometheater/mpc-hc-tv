@@ -128,6 +128,7 @@ private:
         MadVrStats,    // madVR panel: statistics on / off (Ctrl+J)
         MadVrOpenSub,  // madVR panel: open a submenu (data = submenu)
         MadVrAction,   // madVR panel: a button (data = MadVrActionId)
+        MadVrReset,    // madVR submenus: this page back to madVR's defaults (OK twice), then undo
         MadVrModeTags, // madVR display modes: one line of mode tags (data = first mode, data2 = count)
         OpenLav,       // Settings: LAV Audio (data 0) / LAV Video (data 1) page
         LavSetting,    // LAV page: one setting (data = index in the LAV table), Left/Right change it, OK flips an on / off
@@ -328,6 +329,13 @@ private:
     static CStringW MadVrLabel(int index);
     CStringW MadVrValueText(int index);
     void StepMadVrSetting(int index, int dir, int multiplier = 1);
+    // "Reset this page": every setting of the submenu to madVR's default; the values before it are kept for
+    // Undo until the page is left
+    std::vector<std::pair<int, CStringW>> MadVrChangedFromDefault(int sub); // setting, its default
+    void MadVrSetRaw(int index, const CStringW& raw);
+    void MadVrResetPage();
+    std::vector<std::pair<int, CStringW>> m_madVrUndo; // setting, value before the reset
+    CStringW m_strMadVrReset;                          // the row's text once it was pressed
     void ToggleMadVrStats();
     // The slider along the bottom of an active madVR number: where its value is in the range. Dragging or
     // clicking it goes to that spot, in steps of the picked step size.
@@ -335,9 +343,10 @@ private:
     static float SliderPos(int index, int value);     // 0..1 along the bar
     static int SliderValue(int index, float pos);     // the (stepped) value there
     void DrawSlider(const RECT& row, COLORREF rowBg, int pad, int panelX, int panelY);
+    static int SliderDrop(int rowH) { return rowH / 4; } // how far the row's highlight reaches down for it
     bool HitSlider(POINT pt) const;
     void DragSlider(int x, bool force);  // sets the value under the mouse, at most ~30 times a second
-    RECT m_hitSlider = {};               // the bar (x) and the row (y), output coordinates; empty = none
+    RECT m_hitSlider = {};               // the bar (x) and where it can be grabbed (y), output coordinates; empty = none
     int m_nSliderShown = -1;             // the setting the bar was last drawn for
     float m_fSliderPos = 0.0f;           // where the knob is drawn: glides to the value
     float m_fSliderShow = 0.0f;          // fades in

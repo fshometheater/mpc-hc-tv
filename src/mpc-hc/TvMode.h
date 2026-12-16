@@ -160,6 +160,8 @@ public:
     static void Set(TvOpt opt, int value);    // one of its choices
     static std::vector<std::pair<int, CStringW>> Choices(TvOpt opt); // what can be picked: value, text
     static int ChoiceCount(TvOpt opt);
+    static bool IsRange(TvOpt opt);           // a number with many steps (sizes, opacity, outline ...): a slider
+    static std::vector<int> ChoiceValues(TvOpt opt);
     static CStringW Label(TvOpt opt);
     static bool IsOnOff(TvOpt opt);           // a plain on / off option (drawn as a switch)
     static CStringW ValueText(TvOpt opt);

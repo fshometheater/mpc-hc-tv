@@ -339,11 +339,19 @@ private:
     void ToggleMadVrStats();
     // The slider along the bottom of an active madVR number: where its value is in the range. Dragging or
     // clicking it goes to that spot, in steps of the picked step size.
-    int SliderIndex() const;             // the focused row's setting if it shows a slider, else -1
+    int SliderIndex() const;             // the focused madVR row's setting if it shows a slider, else -1
+    // Any slider: a madVR setting (its index), a TV option (kSliderOpt + TvOpt) or a LAV number (kSliderLav + its
+    // index); -1 = the focused row has none. TV options and LAV show it whenever the row is focused.
+    static constexpr int kSliderOpt = 100000, kSliderLav = 200000;
+    int SliderKey() const;
+    float SliderPosFor(int key);
+    bool SliderSetFrom(int key, float pos); // true: the value changed
+    static bool IsRangeRow(const Row& row);
+    int m_nDragX0 = 0, m_nDragX1 = 0;    // the bar's ends when the drag started (the panel may change size meanwhile)
     static float SliderPos(int index, int value);     // 0..1 along the bar
     static int SliderValue(int index, float pos);     // the (stepped) value there
     void DrawSlider(const RECT& row, COLORREF rowBg, int pad, int panelX, int panelY);
-    static int SliderDrop(int rowH) { return rowH / 4; } // how far the row's highlight reaches down for it
+    static int SliderDrop(int rowH) { return rowH / 6; } // how far the row's highlight reaches down for it
     bool HitSlider(POINT pt) const;
     void DragSlider(int x, bool force);  // sets the value under the mouse, at most ~30 times a second
     RECT m_hitSlider = {};               // the bar (x) and where it can be grabbed (y), output coordinates; empty = none

@@ -5696,6 +5696,7 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_fCarousel = 0.0f;
     m_fCarouselSlide = 0.0f;
     m_bModeTagArmed = false;
+    m_bTagsReady = false;
     m_page = page;
     if (page != Page::Scopes) {
         CTvScopes::Stop(); // the scopes only measure while their page is open
@@ -6374,7 +6375,7 @@ void CTvMenu::BuildRowsContent()
                 head.text.Format(L"In madVR: %d mode%s%s", static_cast<int>(m_madVrModes.size()), m_madVrModes.size() == 1 ? L"" : L"s",
                                  m_madVrModes.empty() ? L" (no switching)" : L"");
                 m_rows.push_back(head);
-                const int perLine = 6;
+                const int perLine = kTagsPerLine;
                 for (int k = 0; k < static_cast<int>(m_madVrModes.size()); k += perLine) {
                     Row t;
                     t.kind = RowKind::MadVrModeTags;
@@ -8662,6 +8663,92 @@ void CTvMenu::SettingsBand(int outH, int& top, int& bottom) const
     bottom = std::max(top + outH / 3, outH - BarHeightAt(outH) - outH * 2 / 100);
 }
 
+// Display mode tags: brings m_tagAnims in line with madVR's list (new, removed, moved to another line) and
+// moves their fades on by the time since the last frame. Where they stand on the line is eased while drawing.
+void CTvMenu::StepModeTags()
+{
+    const float anim = CTvMode::AnimScale();
+    const bool snap = !m_bTagsReady || anim <= 0.0f;
+    const ULONGLONG now = GetTickCount64();
+    // nothing moved until now: this frame still shows the old state, the next ones move
+    const float ms = m_bTagsMoving ? static_cast<float>(std::min<ULONGLONG>(now - m_nTagStepAt, 50)) : 0.0f;
+    m_nTagStepAt = now;
+    m_fTagStep = snap ? 1.0f : 1.0f - std::exp(-ms / (55.0f * anim));
+    m_bTagsMoving = false;
+
+    const int total = static_cast<int>(m_madVrModes.size());
+    const int pickedLine = (m_nFocus >= 0 && m_nFocus < static_cast<int>(m_rows.size()) && m_rows[m_nFocus].kind == RowKind::MadVrModeTags)
+                           ? m_rows[m_nFocus].data / kTagsPerLine : -1;
+    std::vector<TagAnim> old;
+    old.swap(m_tagAnims);
+    std::vector<TagAnim> going;
+    int added = 0;
+    for (int t = 0; t < total; t++) {
+        TagAnim a;
+        const auto it = std::find_if(old.begin(), old.end(), [&](const TagAnim& o) { return !o.gone && o.mode == m_madVrModes[t]; });
+        const int line = t / kTagsPerLine;
+        if (it != old.end()) {
+            a = *it;
+            old.erase(it);
+            if (a.line != line) {
+                TagAnim leaving = a; // fades out where it was
+                leaving.gone = true;
+                leaving.wait = 0.0f;
+                going.push_back(leaving);
+                a.show = 0.0f;
+                a.wait = 90.0f * anim; // the others make room first
+                a.placed = false;
+            }
+        } else {
+            a.mode = m_madVrModes[t];
+            a.wait = std::min(added++, 20) * 18.0f * anim;
+        }
+        a.line = line;
+        m_tagAnims.push_back(a);
+    }
+    int removed = 0;
+    for (TagAnim& o : old) {
+        if (!o.gone) {
+            o.gone = true;
+            o.wait = std::min(removed++, 20) * 18.0f * anim;
+        }
+        going.push_back(o);
+    }
+    if (!snap) {
+        m_tagAnims.insert(m_tagAnims.end(), going.begin(), going.end());
+    }
+
+    auto ease = [&](float& v, float target) {
+        v += (target - v) * m_fTagStep;
+        if (std::abs(target - v) < 0.01f) {
+            v = target;
+        } else {
+            m_bTagsMoving = true;
+        }
+    };
+    for (int k = 0; k < static_cast<int>(m_tagAnims.size()); k++) {
+        TagAnim& a = m_tagAnims[k];
+        const float target = a.gone ? 0.0f : 1.0f;
+        if (snap) {
+            a.show = target;
+            a.wait = 0.0f;
+        } else if (a.wait > 0.0f) {
+            a.wait = std::max(0.0f, a.wait - ms);
+            m_bTagsMoving = true;
+        } else if (a.show != target) {
+            const float step = ms / (170.0f * anim);
+            a.show = a.gone ? std::max(0.0f, a.show - step) : std::min(1.0f, a.show + step);
+            m_bTagsMoving = true;
+        }
+        if (!a.gone) { // a removed tag keeps its colours while it goes
+            const bool picked = a.line == pickedLine && k == m_nModeTag;
+            ease(a.pick, picked ? 1.0f : 0.0f);
+            ease(a.arm, picked && m_bModeTagArmed ? 1.0f : 0.0f);
+        }
+    }
+    m_tagAnims.erase(std::remove_if(m_tagAnims.begin(), m_tagAnims.end(), [](const TagAnim& a) { return a.gone && a.show <= 0.0f; }), m_tagAnims.end());
+}
+
 void CTvMenu::RenderPanel()
 {
     m_outRect = GetOutputRect(m_pOsd);
@@ -8800,7 +8887,39 @@ void CTvMenu::RenderPanel()
             focusDy = static_cast<int>(std::lround(carE * carAt(carTop, carSlide)));
         }
     }
-    const int listH = visible * rowH + 2 * carH;
+    int listH = visible * rowH + 2 * carH;
+    // Display modes: the tags (StepModeTags), and the list's height easing to the number of lines. It
+    // shrinks once the removed tags on the lines that go are gone.
+    const bool modeTags = m_page == Page::MadVR && m_nMadVrSub == MvModes;
+    int tagLine0 = 0; // the first tag line: right below the last heading
+    if (modeTags) {
+        StepModeTags();
+        for (const Row& rr : m_rows) {
+            if (rr.kind == RowKind::Heading) {
+                tagLine0 = rr.line + 1;
+            }
+        }
+        int lines = visible;
+        for (const TagAnim& a : m_tagAnims) {
+            lines = std::max(lines, std::min(tagLine0 + a.line + 1 - first, MaxRows()));
+        }
+        const float target = static_cast<float>(lines * rowH);
+        if (!m_bTagsReady || m_nTagFontH != fontH) {
+            m_fTagListH = target;
+            for (TagAnim& a : m_tagAnims) {
+                a.placed = false;
+            }
+        }
+        m_fTagListH += (target - m_fTagListH) * m_fTagStep;
+        if (std::abs(target - m_fTagListH) < 1.0f) {
+            m_fTagListH = target;
+        } else {
+            m_bTagsMoving = true;
+        }
+        listH = static_cast<int>(std::lround(m_fTagListH));
+        m_nTagFontH = fontH;
+        m_bTagsReady = true;
+    }
     // TV options pages: one line explaining the focused option, between the list and the key hints
     const bool hasHelp = (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Backup ||
                           m_page == Page::BackupRestore) && !compact;
@@ -9060,38 +9179,7 @@ void CTvMenu::RenderPanel()
         }
 
         if (row.kind == RowKind::MadVrModeTags) {
-            // One line of display-mode tags; the picked one in the accent colour, with an x when
-            // OK would remove it
-            int x = r.left + pad / 2;
-            const int tagH = rowH * 3 / 4;
-            const int top = r.top + (rowH - tagH) / 2;
-            for (int t = row.data; t < row.data + row.data2 && t < static_cast<int>(m_madVrModes.size()); t++) {
-                const auto& m = m_madVrModes[t];
-                const CStringW s = MadVrModeName(m[0], m[1], m[2], m[3] != 0);
-                const bool picked = focused && t == m_nModeTag;
-                const bool armed = picked && m_bModeTagArmed;
-                const int textW = TextWidth(hdc, fontRow, s);
-                const int xW = armed ? TextWidth(hdc, fontHint, kIconRemove) + pad / 2 : 0;
-                RECT rc = { x, top, x + textW + pad * 2 + xW, top + tagH };
-                if (rc.right > r.right) {
-                    break;
-                }
-                const COLORREF bg = armed ? RGB(176, 58, 58) : picked ? kFocusColor : Mix(kPanelColor, kTextColor, 0.12f);
-                canvas.FillRoundPolyAA({ { static_cast<float>(rc.left), static_cast<float>(rc.top) },
-                                         { static_cast<float>(rc.right + 1), static_cast<float>(rc.top) },
-                                         { static_cast<float>(rc.right + 1), static_cast<float>(rc.bottom + 1) },
-                                         { static_cast<float>(rc.left), static_cast<float>(rc.bottom + 1) } },
-                                       tagH * 7 / 20.0f, bg); // anti-aliased (RoundRect took the diameter)
-                RECT rText = { rc.left + pad, rc.top, rc.left + pad + textW, rc.bottom };
-                DrawLine(hdc, fontRow, picked ? kTextColor : kDimTextColor, s, rText, DT_LEFT);
-                if (armed) {
-                    RECT rX = { rText.right + pad / 2, rc.top, rc.right - pad, rc.bottom };
-                    DrawLine(hdc, fontHint, kTextColor, kIconRemove, rX, DT_CENTER);
-                }
-                m_hitTags.push_back({ RECT { panelX + rc.left, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, t });
-                x = rc.right + pad / 2;
-            }
-            continue;
+            continue; // drawn below, all lines together
         }
 
         if (m_page == Page::MadVR && row.kind == RowKind::MadVrSetting && row.toggle < 0) { // plain on / off: the switch below
@@ -9416,8 +9504,83 @@ void CTvMenu::RenderPanel()
         }
     }
 
+    if (modeTags) {
+        // Display-mode tags: the picked one in the accent colour; red with an x when OK would remove it.
+        // Those on their way out first, so the others slide in over them.
+        const int tagH = rowH * 3 / 4;
+        const int xW = TextWidth(hdc, fontHint, kIconRemove) + pad / 2;
+        const int live = static_cast<int>(m_madVrModes.size());
+        const int lineLeft = pad + pad / 2, lineRight = pad + colW;
+        auto drawTag = [&](const TagAnim& a, int t, float x) {
+            const int y = listTop + (tagLine0 + a.line - first) * rowH - offPx;
+            if (y + rowH <= listTop || y >= listBottom) {
+                return;
+            }
+            const CStringW s = MadVrModeName(a.mode[0], a.mode[1], a.mode[2], a.mode[3] != 0);
+            const int textW = TextWidth(hdc, fontRow, s);
+            const int left = static_cast<int>(std::lround(x)), top = y + (rowH - tagH) / 2;
+            const RECT rc = { left, top, left + textW + pad * 2 + static_cast<int>(std::lround(xW * a.arm)), top + tagH };
+            if (rc.right > lineRight) {
+                return;
+            }
+            if (t >= 0) {
+                m_hitTags.push_back({ RECT { panelX + rc.left, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, t });
+            }
+            const float show = a.show * a.show * (3.0f - 2.0f * a.show); // smoothstep
+            if (show <= 0.0f) {
+                return;
+            }
+            const COLORREF bg = Mix(Mix(Mix(kPanelColor, kTextColor, 0.12f), kFocusColor, a.pick), RGB(176, 58, 58), a.arm);
+            const float in = (1.0f - show) * tagH * 0.2f; // a little smaller while it comes or goes
+            const float l = rc.left + in, tp = rc.top + in, r = rc.right + 1 - in, b = rc.bottom + 1 - in;
+            canvas.FillRoundPolyAA({ { l, tp }, { r, tp }, { r, b }, { l, b } }, (b - tp) * 7 / 20.0f, Mix(kPanelColor, bg, show));
+            RECT rText = { rc.left + pad, rc.top, rc.left + pad + textW, rc.bottom };
+            DrawLine(hdc, fontRow, Mix(kPanelColor, Mix(kDimTextColor, kTextColor, a.pick), show), s, rText, DT_LEFT);
+            if (a.arm > 0.5f) { // once the tag has grown enough to hold it
+                RECT rX = { rText.right + pad / 2, rc.top, rText.right + xW, rc.bottom };
+                DrawLine(hdc, fontHint, Mix(kPanelColor, Mix(bg, kTextColor, (a.arm - 0.5f) * 2.0f), show), kIconRemove, rX, DT_CENTER);
+            }
+        };
+        for (int k = live; k < static_cast<int>(m_tagAnims.size()); k++) {
+            drawTag(m_tagAnims[k], -1, lineLeft + m_tagAnims[k].x);
+        }
+        int line = -1;
+        float x = 0.0f, grown = 0.0f; // place on the line; room taken by an x before it
+        std::vector<float> at;
+        for (int k = 0; k < live && k < static_cast<int>(m_tagAnims.size()); k++) {
+            TagAnim& a = m_tagAnims[k];
+            if (a.line != line) {
+                line = a.line;
+                x = grown = 0.0f;
+            }
+            if (!a.placed) {
+                a.x = x;
+                a.placed = true;
+            }
+            a.x += (x - a.x) * m_fTagStep;
+            if (std::abs(x - a.x) < 0.5f) {
+                a.x = x;
+            } else {
+                m_bTagsMoving = true;
+            }
+            at.push_back(lineLeft + a.x + grown);
+            x += TextWidth(hdc, fontRow, MadVrModeName(a.mode[0], a.mode[1], a.mode[2], a.mode[3] != 0)) + pad * 2 + pad / 2;
+            grown += xW * a.arm;
+        }
+        for (const bool full : { false, true }) { // those still appearing go under their neighbours
+            for (int k = 0; k < static_cast<int>(at.size()); k++) {
+                if ((m_tagAnims[k].show >= 1.0f) == full) {
+                    drawTag(m_tagAnims[k], k, at[k]);
+                }
+            }
+        }
+        if (m_bTagsMoving) {
+            m_bDirty = true; // next frame
+        }
+    }
+
     // Gliding: rows half out of the list area are covered again by the title and footer bands
-    if (offPx > 0) {
+    if (offPx > 0 || (modeTags && listH < visible * rowH)) {
         RECT rTop = { 0, 0, panelW, listTop };
         RECT rBottom = { 0, listBottom, panelW, panelH };
         FillSolid(hdc, rTop, kPanelColor);
@@ -9433,7 +9596,7 @@ void CTvMenu::RenderPanel()
         const int w = std::max(4, pad / 2);
         const int x = panelW - pad / 2 - w / 2 - 1;
         const int top = pad + titleH;
-        const int h = visible * rowH;
+        const int h = std::min(visible * rowH, listH);
         const int thumbH = std::max(w * 3, h * visible / lineCount);
         // Mouse control (output coordinates), wider than the bar so it's easy to grab
         m_hitScrollTrack = { panelX + x - pad, panelY + top, panelX + panelW, panelY + top + h };

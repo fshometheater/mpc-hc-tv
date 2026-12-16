@@ -285,6 +285,29 @@ private:
     int m_nModeTag = 0;
     bool m_bModeTagArmed = false;
     std::vector<std::pair<RECT, int>> m_hitTags;
+    // How the tags are drawn right now: they ease towards m_madVrModes / the picked tag. A removed tag
+    // stays (gone) until it has faded out; one that changes line fades out there and in at its new place.
+    static constexpr int kTagsPerLine = 6;
+    struct TagAnim {
+        std::array<INT32, 4> mode = {};
+        int line = 0;
+        float x = 0.0f;        // from the left end of its line
+        bool placed = false;   // x is valid (else it starts right at its place)
+        float show = 0.0f;     // 0 hidden .. 1 fully there
+        float pick = 0.0f;     // highlight
+        float arm = 0.0f;      // red, with the x (OK removes it)
+        float wait = 0.0f;     // ms before it starts to appear / go (many at once follow each other)
+        bool gone = false;
+    };
+    std::vector<TagAnim> m_tagAnims; // the live ones in m_madVrModes' order, then those fading out
+    bool m_bTagsReady = false;       // false: the page just opened, everything in place at once
+    bool m_bTagsMoving = false;
+    ULONGLONG m_nTagStepAt = 0;
+    float m_fTagStep = 1.0f;         // this frame's easing step (0..1)
+    float m_fTagListH = 0.0f;        // the list's height follows the number of lines
+    int m_nTagFontH = 0;
+    void StepModeTags();
+
     std::vector<std::array<INT32, 4>> MadVrModesList();
     bool MadVrSetModes(std::vector<std::array<INT32, 4>> list);
     std::vector<std::array<INT32, 4>> MadVrModesFor(int action);

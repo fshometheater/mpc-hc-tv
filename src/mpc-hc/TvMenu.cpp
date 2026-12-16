@@ -3227,14 +3227,17 @@ void CTvMenu::StartMadVrEdit()
 
 // Up / Down went on to another row: a picked value (or step size) stays picked there, and stays being
 // changed if it was. A row without one (a plain switch, an on / off + value that's off) is only
-// highlighted, so nothing is flipped by accident; the next row with a value takes it up again.
+// highlighted, so nothing is flipped by accident; the next row with a value takes it up again. On a
+// value without a step size the value stands in for it; the next row that has one is back on the step.
 void CTvMenu::CarryMadVrPart()
 {
     if (m_page != Page::MadVR) {
         return;
     }
     if (m_nMadVrPart >= 0) {
-        m_nMadVrCarry = (m_nMadVrPart == MvPartValue || m_nMadVrPart == MvPartStep) ? m_nMadVrPart : -1;
+        if (m_nMadVrCarry != MvPartStep || m_nMadVrPart != MvPartValue) { // else: the value only stands in for the step size
+            m_nMadVrCarry = (m_nMadVrPart == MvPartValue || m_nMadVrPart == MvPartStep) ? m_nMadVrPart : -1;
+        }
         m_bMadVrCarryAdjust = m_bMadVrAdjust;
         m_rowFade.valid = false;
     }
@@ -3626,10 +3629,12 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
     // A setting row: OK makes it active (Left / Right then pick its part: value, switch, step size,
     // mini-view icon); OK on the value or step size changes it with Left / Right, OK on the switch flips
     // it, OK on the icon switches the view. Up / Down always go on to the next setting; a picked value
-    // stays picked there (CarryMadVrPart), any other key ends that.
+    // stays picked there (CarryMadVrPart) until another part is picked or changing it ends.
     const bool active = m_nMadVrPart >= 0 && m_rows[m_nFocus].kind == RowKind::MadVrSetting;
     if (vk != VK_UP && vk != VK_DOWN) {
-        m_nMadVrCarry = -1;
+        if (!(active && m_bMadVrAdjust && (vk == VK_LEFT || vk == VK_RIGHT))) {
+            m_nMadVrCarry = -1;
+        }
         if (active) {
             m_nCarouselShow = 0;
         }

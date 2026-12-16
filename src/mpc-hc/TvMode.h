@@ -157,6 +157,9 @@ public:
     static int Get(TvOpt opt);
     static bool IsOn(TvOpt opt) { return Get(opt) != 0; }
     static void Step(TvOpt opt, int dir);     // next / previous choice (wraps)
+    static void Set(TvOpt opt, int value);    // one of its choices
+    static std::vector<std::pair<int, CStringW>> Choices(TvOpt opt); // what can be picked: value, text
+    static int ChoiceCount(TvOpt opt);
     static CStringW Label(TvOpt opt);
     static bool IsOnOff(TvOpt opt);           // a plain on / off option (drawn as a switch)
     static CStringW ValueText(TvOpt opt);

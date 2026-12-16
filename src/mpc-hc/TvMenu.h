@@ -87,12 +87,14 @@ private:
                       MadVR, Lav, Video, Advanced, Chapters, Pause, Scopes,
                       Quit,     // Quit: Back with nothing open (exit, fullscreen, restart)
                       BarAdd,   // editing the bar in place: the "+" list (hidden buttons, a separator)
-                      Backup, BackupFiles, BackupRestore }; // Settings > Backup and restore (TvBackup)
+                      Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
+                      Choices }; // OK on a setting with several values: the list of them
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
                p == Page::Chapters ||
-               p == Page::Video || p == Page::Advanced || p == Page::Backup || p == Page::BackupFiles || p == Page::BackupRestore;
+               p == Page::Video || p == Page::Advanced || p == Page::Backup || p == Page::BackupFiles || p == Page::BackupRestore ||
+               p == Page::Choices;
     }
     static bool IsInfoPage(Page p) { return p == Page::VideoInfo || p == Page::AudioInfo; }
 
@@ -128,7 +130,7 @@ private:
         MadVrAction,   // madVR panel: a button (data = MadVrActionId)
         MadVrModeTags, // madVR display modes: one line of mode tags (data = first mode, data2 = count)
         OpenLav,       // Settings: LAV Audio (data 0) / LAV Video (data 1) page
-        LavSetting,    // LAV page: one setting (data = index in the LAV table), Left/Right or OK change it
+        LavSetting,    // LAV page: one setting (data = index in the LAV table), Left/Right change it, OK flips an on / off
         LavAction,     // LAV page: open LAV's own settings window (data 0 audio, 1 video)
         OpenMadVr,     // Settings / Video: the madVR panel
         VideoRenderer, // Video: MPC-HC's video renderer (Left/Right; applies from the next file)
@@ -147,6 +149,7 @@ private:
         BackupOpenList,// Backup page: restore from a backup (the list, or a file dialog)
         BackupFile,    // backups list: one file (data = index in m_backupList)
         BackupRestoreNow, // Restore page: restore the selected items (OK twice)
+        ChoiceItem,    // Choices list: one value (data = index in m_choices), OK picks it
         BackupKeepDevices, // Restore page, backup from another PC: keep this PC's audio and display devices (on / off)
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
@@ -189,6 +192,7 @@ private:
     int m_nLoadedRenderer = -1; // the renderer the current file was opened with (-1: no file)
     static bool ShadersOn(CMainFrame* pMainFrame);
     static void ToggleShaders(CMainFrame* pMainFrame);
+    static bool HaveShaders(); // MPC-HC's current shader preset has any
     // Back from a page opened inside Audio / Video (LAV, madVR): to that page, which then keeps
     // its own way back (bar or Settings)
     struct Crumb { Page page; int focus; Page parent; };
@@ -236,6 +240,7 @@ private:
     int m_nLavPage = 0; // 0 audio, 1 video
     CComPtr<IBaseFilter> LavFilter(bool video);
     void LavStep(int defIndex, int dir);
+    void LavSet(int defIndex, int value);
     void LavSave(bool video);
     CStringW LavSummary(bool video);
     void LavWindow(bool video);
@@ -243,6 +248,9 @@ private:
     int m_nMadVrPart = -1;        // a madVR row is active: its picked part (MvPart), -1 = none
     bool m_bMadVrAdjust = false;  // ... and that part (value or step size) is being changed with Left / Right
     bool MadVrAdjusting() const { return m_bMadVrAdjust && m_nMadVrPart >= 0; }
+    int m_nMadVrCarry = -1;           // the part Up / Down take along to the next rows, -1 = none
+    bool m_bMadVrCarryAdjust = false; // ... and whether it was being changed
+    void CarryMadVrPart();
     // Mini view: Up / Down run through the settings as one list (left column, then the right one), and
     // the settings above and below show for a moment (dimmed, smaller), then fold away
     void MoveCompact(int dir);
@@ -277,6 +285,29 @@ private:
     int m_nModeTag = 0;
     bool m_bModeTagArmed = false;
     std::vector<std::pair<RECT, int>> m_hitTags;
+    // How the tags are drawn right now: they ease towards m_madVrModes / the picked tag. A removed tag
+    // stays (gone) until it has faded out; one that changes line fades out there and in at its new place.
+    static constexpr int kTagsPerLine = 6;
+    struct TagAnim {
+        std::array<INT32, 4> mode = {};
+        int line = 0;
+        float x = 0.0f;        // from the left end of its line
+        bool placed = false;   // x is valid (else it starts right at its place)
+        float show = 0.0f;     // 0 hidden .. 1 fully there
+        float pick = 0.0f;     // highlight
+        float arm = 0.0f;      // red, with the x (OK removes it)
+        float wait = 0.0f;     // ms before it starts to appear / go (many at once follow each other)
+        bool gone = false;
+    };
+    std::vector<TagAnim> m_tagAnims; // the live ones in m_madVrModes' order, then those fading out
+    bool m_bTagsReady = false;       // false: the page just opened, everything in place at once
+    bool m_bTagsMoving = false;
+    ULONGLONG m_nTagStepAt = 0;
+    float m_fTagStep = 1.0f;         // this frame's easing step (0..1)
+    float m_fTagListH = 0.0f;        // the list's height follows the number of lines
+    int m_nTagFontH = 0;
+    void StepModeTags();
+
     std::vector<std::array<INT32, 4>> MadVrModesList();
     bool MadVrSetModes(std::vector<std::array<INT32, 4>> list);
     std::vector<std::array<INT32, 4>> MadVrModesFor(int action);
@@ -414,6 +445,19 @@ private:
     int MaxRows() const;   // rows shown at once: 8, or about 80 % of the screen height for TV options
     void Move(int delta, bool mayWrap = false); // mayWrap: a fresh Up / Down press (WrapAround option)
     void Activate();
+    static bool IsChoiceRow(const Row& row);
+    // OK / a click on a choice row: the list of its values (Choices page). Picking one or Back returns to the row.
+    static bool HasChoiceList(const Row& row);
+    void OpenChoices(const Row& row);
+    void PickChoice(int index);
+    Row m_choiceRow;                     // the setting being chosen
+    Page m_choicePage = Page::None;      // ... its page and row
+    int m_nChoiceFocus = 0;
+    std::vector<CStringW> m_choices;
+    std::vector<int> m_choiceValues;     // what each one stands for (option / LAV value, renderer, device index)
+    int m_nChoiceCurrent = -1;
+    bool OnSubStylePage() const { return m_page == Page::SubStyle || (m_page == Page::Choices && m_choicePage == Page::SubStyle); }
+    const Row* PreviewRow() const;       // the TV option being changed (its row, or the one its list is for), if any
     void Back();
     void Render();
     void RenderPanel();

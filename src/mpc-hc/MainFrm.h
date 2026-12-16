@@ -903,6 +903,7 @@ public:
 	
 	bool m_bToggleShader;
 	bool m_bToggleShaderScreenSpace;
+	bool m_bTvShadersFailed = false; // TV MODE: the renderer refused the shaders (shown on the Video page)
 	std::list<ShaderC> m_ShaderCache;
 	ShaderC* GetShader(CString path, bool bD3D11);
 	bool SaveShaderFile(ShaderC* shader);

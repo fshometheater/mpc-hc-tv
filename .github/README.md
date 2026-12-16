@@ -78,6 +78,8 @@ and web interface are unchanged.
 ### Video, madVR and LAV
 - **Video page**: video renderer, madVR settings, LAV Video, pixel shaders. After changing the
   renderer, "Restart playback to apply" reopens the file at the same place with the same tracks.
+- **Lists of values**: OK (or a click) on a setting with several values, such as the renderer, a colour or a
+  font, opens them as a list with the current one marked; Left / Right still step through them in place.
 - **madVR panel**: picture (HDR, scaling refinement, smooth motion, trade quality for performance),
   display (calibration, display modes, frame rate matching) and tools, edited live with a mini view so
   the picture stays visible. **Every change applies instantly**: there's no Apply button like in madVR's own
@@ -85,7 +87,7 @@ and web interface are unchanged.
   click flips them); options with an on / off and a value keep both on one row (the value dimmed while off).
   **Keys:** OK makes a setting active and Left / Right pick its part (mini-view icon, step size, value,
   switch); OK on the value changes it with Left / Right, OK on the switch flips it, OK on the icon switches
-  the mini view. Up / Down always go on to the next setting. A number's **Step** chip (hold to run through the sizes) picks how far each
+  the mini view. Up / Down always go on to the next setting, where the same part stays picked (a value being changed stays so). A number's **Step** chip (hold to run through the sizes) picks how far each
   press moves it (auto, 1, 2, 5 ... 100; remembered per setting), and the option *Faster when holding
   Left / Right* (Appearance, off by default) speeds up a held key. In the **mini view**, Up / Down run
   through all settings as one list, and the two settings above and below show for a moment, rolling

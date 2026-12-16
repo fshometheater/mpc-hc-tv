@@ -873,18 +873,40 @@ void CTvMode::Step(TvOpt opt, int dir)
             pos = (pos + (dir >= 0 ? 1 : -1) + n) % n;
         }
     }
+    Set(opt, d.choices[pos]);
+}
+
+void CTvMode::Set(TvOpt opt, int value)
+{
     if (IsSubtitleStyleOpt(opt)) {
-        SubStyleSet(opt, d.choices[pos]);
+        SubStyleSet(opt, value);
         return;
     }
     if (int* jump = JumpDistance(opt)) {
-        *jump = d.choices[pos]; // used by MPC-HC's next jump; saved with its settings
+        *jump = value; // used by MPC-HC's next jump; saved with its settings
         return;
     }
-    if (PlayerSetting(opt, nullptr, &d.choices[pos])) {
+    if (PlayerSetting(opt, nullptr, &value)) {
         return; // MPC-HC's own setting: used from the next file on, saved with its settings
     }
-    SetInt(d.key, d.choices[pos]);
+    SetInt(Def(opt).key, value);
+}
+
+std::vector<std::pair<int, CStringW>> CTvMode::Choices(TvOpt opt)
+{
+    std::vector<std::pair<int, CStringW>> out;
+    for (int v : Def(opt).choices) {
+        if ((opt == TvOpt::FontFace && !IsFontInstalled(kFonts[v])) || (opt == TvOpt::SubFont && !IsFontInstalled(kSubFonts[v]))) {
+            continue; // fonts this PC doesn't have (Segoe UI Variable on Windows 10)
+        }
+        out.push_back({ v, ValueTextFor(opt, v) });
+    }
+    return out;
+}
+
+int CTvMode::ChoiceCount(TvOpt opt)
+{
+    return static_cast<int>(Def(opt).choices.size());
 }
 
 COLORREF CTvMode::Hsl(int hue, int sat, int light)

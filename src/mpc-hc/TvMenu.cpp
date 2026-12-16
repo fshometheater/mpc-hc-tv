@@ -3225,8 +3225,8 @@ void CTvMenu::StartMadVrEdit()
     Render();
 }
 
-// Up / Down went on to another row: a picked value (or step size) stays picked there, and stays being
-// changed if it was. A row without one (a plain switch, an on / off + value that's off) is only
+// Up / Down went on to another row: a picked value, step size or mini-view icon stays picked there, and
+// a value or step size stays being changed if it was. A row without one (a plain switch, an on / off + value that's off) is only
 // highlighted, so nothing is flipped by accident; the next row with a value takes it up again. On a
 // value without a step size the value stands in for it; the next row that has one is back on the step.
 void CTvMenu::CarryMadVrPart()
@@ -3236,7 +3236,7 @@ void CTvMenu::CarryMadVrPart()
     }
     if (m_nMadVrPart >= 0) {
         if (m_nMadVrCarry != MvPartStep || m_nMadVrPart != MvPartValue) { // else: the value only stands in for the step size
-            m_nMadVrCarry = (m_nMadVrPart == MvPartValue || m_nMadVrPart == MvPartStep) ? m_nMadVrPart : -1;
+            m_nMadVrCarry = (m_nMadVrPart != MvPartToggle) ? m_nMadVrPart : -1;
         }
         m_bMadVrCarryAdjust = m_bMadVrAdjust;
         m_rowFade.valid = false;

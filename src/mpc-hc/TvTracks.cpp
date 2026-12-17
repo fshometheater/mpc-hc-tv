@@ -174,18 +174,18 @@ namespace
         bool isDefault = false, isForced = false;
         NameFlags(clean, isDefault, isForced);
 
-        CStringW title = !lang.IsEmpty() ? lang : clean;
+        CStringW title = !lang.IsEmpty() ? CStringW(TvText(lang)) : clean; // the language's name in the interface language
         if (title.IsEmpty()) {
-            title.Format(L"Track %d", index + 1);
+            title.Format(TvFmt(L"Track %d"), index + 1);
         }
         if (!format.IsEmpty()) {
             title += L" - " + format;
         }
         if (isForced) {
-            title += L" - Forced";
+            title += CStringW(L" - ") + TvText(L"Forced");
         }
         if (isDefault) {
-            title += L" - Default";
+            title += CStringW(L" - ") + TvText(L"Default");
         }
         t.title = title;
 
@@ -248,7 +248,7 @@ bool CTvTracks::GetSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& track
     int idx = 0;
     // Where each track comes from, on its second line: in the file, or a separate subtitle file
     auto withSource = [](TvTrack t, bool external) {
-        const CStringW source = external ? L"External file" : L"Embedded";
+        const CStringW source = TvText(external ? L"External file" : L"Embedded");
         t.detail = t.detail.IsEmpty() ? source : source + L"  -  " + t.detail;
         t.external = external;
         return t;
@@ -370,7 +370,7 @@ CStringW CTvTracks::CurrentSubtitleSummary(CMainFrame* pMainFrame)
     std::vector<TvTrack> tracks;
     bool on = false;
     if (!GetSubtitles(pMainFrame, tracks, on)) {
-        return L"Not available";
+        return TvText(L"Not available");
     }
     if (!on) {
         return TvText(L"Off");

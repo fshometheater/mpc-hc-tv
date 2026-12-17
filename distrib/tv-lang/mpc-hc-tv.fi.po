@@ -1,0 +1,2803 @@
+# MPC-HC TV: TV Mode's texts in Finnish
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
+# This file is distributed under the same license as the MPC-HC package.
+msgid ""
+msgstr ""
+"Project-Id-Version: MPC-HC TV\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Couldn't write the backup file"
+msgstr "Varmuuskopiotiedostoa ei voitu kirjoittaa"
+
+msgid "Nothing to back up"
+msgstr "Ei mitään varmuuskopioitavaa"
+
+#, c-format
+msgid "Saved to %s"
+msgstr "Tallennettu: %s"
+
+#, c-format
+msgid "not available: %s"
+msgstr "ei saatavilla: %s"
+
+msgid "Couldn't prepare the restore"
+msgstr "Palautusta ei voitu valmistella"
+
+msgid "madVR restored"
+msgstr "madVR palautettu"
+
+msgid "madVR couldn't be restored"
+msgstr "madVR:ää ei voitu palauttaa"
+
+msgid "copy the shader files into the player's Shaders folder"
+msgstr "kopioi varjostintiedostot soittimen Shaders-kansioon"
+
+msgid "Already as in the backup"
+msgstr "Jo samoin kuin varmuuskopiossa"
+
+msgid "Nothing selected to restore"
+msgstr "Mitään ei ole valittu palautettavaksi"
+
+msgid "TV Mode"
+msgstr "TV-tila"
+
+msgid "Keys and remote"
+msgstr "Näppäimet ja kaukosäädin"
+
+msgid "MPC-HC settings"
+msgstr "MPC-HC:n asetukset"
+
+msgid "MPC-HC shader files"
+msgstr "MPC-HC:n varjostintiedostot"
+
+msgid "MPC-HC recent files, resume and window positions"
+msgstr "MPC-HC: viimeisimmät tiedostot, jatkaminen ja ikkunoiden sijainnit"
+
+msgid "LAV Audio decoder settings"
+msgstr "LAV Audio -dekooderin asetukset"
+
+msgid "LAV Video decoder settings (hardware decoding, output formats)"
+msgstr "LAV Video -dekooderin asetukset (laitteistodekoodaus, lähtömuodot)"
+
+msgid "Preferred audio and subtitle languages, which subtitles are picked"
+msgstr "Ensisijaiset ääni- ja tekstityskielet, mitkä tekstitykset valitaan"
+
+msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
+msgstr "Kaikki madVR:n asetukset (jokainen näyttö ja profiili) ja niiden käyttämät tiedostot (3DLUT:t, kalibrointitiedostot)"
+
+msgid "TV Mode's look, control bar, menus and behaviour"
+msgstr "TV-tilan ulkoasu, ohjauspalkki, valikot ja toiminta"
+
+msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
+msgstr "MPC-HC:n näppäimet ja hiiri, TV-tilan kaukosäädinnäppäimet ja nuolitoiminnot"
+
+msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
+msgstr "Kaikki muut MPC-HC:n asetukset, suodattimet ja käytössä olevat varjostimet (tekstitysten latauksen kirjautumiset, verkkokäyttöliittymä ja lataaja säilyvät tämän tietokoneen omina)"
+
+msgid "The shader files in the player's Shaders folders"
+msgstr "Varjostintiedostot soittimen Shaders-kansioissa"
+
+msgid "Recent files, resume positions, window and panel positions"
+msgstr "Viimeisimmät tiedostot, jatkokohdat, ikkunoiden ja paneelien sijainnit"
+
+msgid "Format"
+msgstr "Muoto"
+
+msgid "Settings"
+msgstr "Asetukset"
+
+msgid "Shaders"
+msgstr "Varjostimet"
+
+#, c-format
+msgid "%d part"
+msgstr "Osia: %d"
+
+#, c-format
+msgid "%d parts"
+msgstr "Osia: %d"
+
+#, c-format
+msgid "%d file"
+msgstr "Tiedostoja: %d"
+
+#, c-format
+msgid "%d files"
+msgstr "Tiedostoja: %d"
+
+#, c-format
+msgid "%d file left out (too big for one backup)"
+msgstr "Pois jätettyjä tiedostoja (liian suuria yhteen varmuuskopioon): %d"
+
+#, c-format
+msgid "%d files left out (too big for one backup)"
+msgstr "Pois jätettyjä tiedostoja (liian suuria yhteen varmuuskopioon): %d"
+
+msgid "Not an MPC-HC TV backup"
+msgstr "Ei ole MPC-HC TV -varmuuskopio"
+
+msgid "madVR files"
+msgstr "madVR-tiedostot"
+
+msgid "Shader files"
+msgstr "Varjostintiedostot"
+
+#, c-format
+msgid "%d file put back"
+msgstr "Takaisin palautettuja tiedostoja: %d"
+
+#, c-format
+msgid "%d files put back"
+msgstr "Takaisin palautettuja tiedostoja: %d"
+
+#, c-format
+msgid "%d file saved in Documents\\MPC-HC TV instead"
+msgstr "Tiedostoja tallennettu sen sijaan kansioon Tiedostot\\MPC-HC TV: %d"
+
+#, c-format
+msgid "%d files saved in Documents\\MPC-HC TV instead"
+msgstr "Tiedostoja tallennettu sen sijaan kansioon Tiedostot\\MPC-HC TV: %d"
+
+#, c-format
+msgid "%d part restored when the player restarts"
+msgstr "Soittimen uudelleenkäynnistyksessä palautettavia osia: %d"
+
+#, c-format
+msgid "%d parts restored when the player restarts"
+msgstr "Soittimen uudelleenkäynnistyksessä palautettavia osia: %d"
+
+#, c-format
+msgid "%d setting left out for safety"
+msgstr "Turvallisuussyistä pois jätettyjä asetuksia: %d"
+
+#, c-format
+msgid "%d settings left out for safety"
+msgstr "Turvallisuussyistä pois jätettyjä asetuksia: %d"
+
+#, c-format
+msgid "%d file left out for safety"
+msgstr "Turvallisuussyistä pois jätettyjä tiedostoja: %d"
+
+#, c-format
+msgid "%d files left out for safety"
+msgstr "Turvallisuussyistä pois jätettyjä tiedostoja: %d"
+
+#, c-format
+msgid "MediaInfo: no network access for %s"
+msgstr "MediaInfo: ei verkkoyhteyttä kohteeseen %s"
+
+#, c-format
+msgid "MediaInfo could not read the stream %s"
+msgstr "MediaInfo ei voinut lukea virtaa %s"
+
+#, c-format
+msgid "MediaInfo could not read %s"
+msgstr "MediaInfo ei voinut lukea kohdetta %s"
+
+#, c-format
+msgid "Format %u"
+msgstr "Muoto %u"
+
+#, c-format
+msgid "Colorimetry %u"
+msgstr "Kolorimetria %u"
+
+#, c-format
+msgid "Other (%d)"
+msgstr "Muu (%d)"
+
+msgid "Bitstream to receiver"
+msgstr "Bittivirta vastaanottimeen"
+
+#, c-format
+msgid "%.0f nits (as reported by the display)"
+msgstr "%.0f nitiä (näytön ilmoittama)"
+
+#, c-format
+msgid "Bitstreaming %s (passthrough to the receiver)"
+msgstr "Bittivirta %s (läpivienti vastaanottimeen)"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Audio"
+msgstr "Ääni"
+
+msgid "Full"
+msgstr "Täysi"
+
+msgid "Limited"
+msgstr "Rajattu"
+
+msgid "SDR gamma"
+msgstr "SDR-gamma"
+
+msgid "PQ (HDR10)"
+msgstr "PQ (HDR10)"
+
+msgid "sRGB (SDR)"
+msgstr "sRGB (SDR)"
+
+msgid "RESOLUTION"
+msgstr "RESOLUUTIO"
+
+msgid "CODEC"
+msgstr "KOODEKKI"
+
+msgid "COLOUR"
+msgstr "VÄRI"
+
+msgid "CHROMA"
+msgstr "KROMA"
+
+msgid "FRAME RATE"
+msgstr "KUVATAAJUUS"
+
+msgid "BIT RATE"
+msgstr "BITTINOPEUS"
+
+msgid "DISPLAY"
+msgstr "NÄYTTÖ"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "OUTPUT"
+msgstr "LÄHTÖ"
+
+msgid "COLOUR SPACE"
+msgstr "VÄRIAVARUUS"
+
+msgid "SIGNAL"
+msgstr "SIGNAALI"
+
+msgid "DECODER"
+msgstr "DEKOODERI"
+
+msgid "LANGUAGE"
+msgstr "KIELI"
+
+msgid "CHANNELS"
+msgstr "KANAVAT"
+
+msgid "SAMPLE RATE"
+msgstr "NÄYTTEENOTTOTAAJUUS"
+
+msgid "DECODING"
+msgstr "DEKOODAUS"
+
+msgid "None (bitstreaming)"
+msgstr "Ei mitään (bittivirta)"
+
+msgid "Lossless"
+msgstr "Häviötön"
+
+msgid "Duration"
+msgstr "Kesto"
+
+msgid "Basic"
+msgstr "Perus"
+
+msgid "Extended"
+msgstr "Laajennettu"
+
+msgid "Nightmare"
+msgstr "Painajainen"
+
+msgid "Mode"
+msgstr "Tila"
+
+msgid "HDR (madVR sends PQ)"
+msgstr "HDR (madVR lähettää PQ:n)"
+
+msgid "Bit depth"
+msgstr "Bittisyvyys"
+
+msgid "Signal format"
+msgstr "Signaalin muoto"
+
+msgid "Signal bit depth"
+msgstr "Signaalin bittisyvyys"
+
+msgid "Signal range"
+msgstr "Signaalin alue"
+
+msgid "Colorimetry"
+msgstr "Kolorimetria"
+
+msgid "Not reported (needs an NVIDIA GPU)"
+msgstr "Ei ilmoitettu (vaatii NVIDIA-näytönohjaimen)"
+
+msgid "Peak brightness"
+msgstr "Huippukirkkaus"
+
+msgid "Playback"
+msgstr "Toisto"
+
+msgid "Decoded size"
+msgstr "Dekoodattu koko"
+
+msgid "Frame rate (output)"
+msgstr "Kuvataajuus (lähtö)"
+
+msgid "(not LAV Audio)"
+msgstr "(ei LAV Audio)"
+
+msgid "Title"
+msgstr "Nimi"
+
+msgid "Status"
+msgstr "Tila"
+
+msgid "Reading media info..."
+msgstr "Luetaan mediatietoja..."
+
+msgid "No video stream"
+msgstr "Ei videovirtaa"
+
+msgid "Colour primaries"
+msgstr "Päävärit"
+
+msgid "Transfer"
+msgstr "Siirto"
+
+msgid "Matrix"
+msgstr "Matriisi"
+
+msgid "Colour range"
+msgstr "Värialue"
+
+msgid "Mastering primaries"
+msgstr "Masteroinnin päävärit"
+
+msgid "Mastering luminance"
+msgstr "Masteroinnin luminanssi"
+
+msgid "Scan type"
+msgstr "Pyyhkäisytapa"
+
+msgid "Aspect ratio"
+msgstr "Kuvasuhde"
+
+msgid "Stream size"
+msgstr "Virran koko"
+
+msgid "Container"
+msgstr "Säiliö"
+
+msgid "File size"
+msgstr "Tiedoston koko"
+
+msgid "Overall bit rate"
+msgstr "Kokonaisbittinopeus"
+
+msgid "Video (MediaInfo, complete)"
+msgstr "Video (MediaInfo, täydellinen)"
+
+msgid "General (MediaInfo, complete)"
+msgstr "Yleiset (MediaInfo, täydellinen)"
+
+msgid "No audio stream"
+msgstr "Ei äänivirtaa"
+
+msgid "Compression"
+msgstr "Pakkaus"
+
+msgid "Delay to video"
+msgstr "Viive suhteessa videoon"
+
+msgid "Default"
+msgstr "Oletus"
+
+msgid "Forced"
+msgstr "Pakotettu"
+
+msgid "Audio (MediaInfo, complete)"
+msgstr "Ääni (MediaInfo, täydellinen)"
+
+msgid "Not installed"
+msgstr "Ei asennettu"
+
+msgid "set to: test build"
+msgstr "asetettu: testiversio"
+
+msgid "set to: release"
+msgstr "asetettu: julkaisu"
+
+#, c-format
+msgid "Auto: %s"
+msgstr "Auto: %s"
+
+msgid "Auto (madVR not found)"
+msgstr "Auto (madVR:ää ei löytynyt)"
+
+msgid "Release"
+msgstr "Julkaisu"
+
+msgid "Test build"
+msgstr "Testiversio"
+
+#, c-format
+msgid "Key 0x%02X"
+msgstr "Näppäin 0x%02X"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Päättyy %s"
+
+msgid "Subtitles"
+msgstr "Tekstitykset"
+
+msgid "Separator"
+msgstr "Erotin"
+
+msgid "Chapters"
+msgstr "Kappaleet"
+
+#, c-format
+msgid "Step %.*f"
+msgstr "Askel %.*f"
+
+#, c-format
+msgid "Step %d"
+msgstr "Askel %d"
+
+msgid "madVR didn't take the change - nothing was removed"
+msgstr "madVR ei hyväksynyt muutosta - mitään ei poistettu"
+
+#, c-format
+msgid "Press OK again to reset %d setting"
+msgstr "Paina OK uudelleen palauttaaksesi asetukset (%d)"
+
+#, c-format
+msgid "Press OK again to reset %d settings"
+msgstr "Paina OK uudelleen palauttaaksesi asetukset (%d)"
+
+msgid "Already in madVR's list"
+msgstr "On jo madVR:n luettelossa"
+
+#, c-format
+msgid "madVR display modes: %d"
+msgstr "madVR:n näyttötilat: %d"
+
+msgid "madVR didn't take the list - nothing was changed"
+msgstr "madVR ei hyväksynyt luetteloa - mitään ei muutettu"
+
+#, c-format
+msgid "madVR display modes set: %s"
+msgstr "madVR:n näyttötilat asetettu: %s"
+
+msgid "madVR didn't take the list - set it in madVR's window"
+msgstr "madVR ei hyväksynyt luetteloa - aseta se madVR:n ikkunassa"
+
+msgid "madVR's folder wasn't found"
+msgstr "madVR:n kansiota ei löytynyt"
+
+msgid "madVR's settings window couldn't be opened"
+msgstr "madVR:n asetusikkunaa ei voitu avata"
+
+#, c-format
+msgid "Hold %s"
+msgstr "Pidä %s"
+
+msgid "Exit"
+msgstr "Lopeta"
+
+#, c-format
+msgid "Chapter %d"
+msgstr "Kappale %d"
+
+#, c-format
+msgid "%s with %s"
+msgstr "%s, %s"
+
+#, c-format
+msgid "%s (installed: %s)"
+msgstr "%s (asennettu: %s)"
+
+#, c-format
+msgid "No backups in %s"
+msgstr "Ei varmuuskopioita kohteessa %s"
+
+msgid "Off"
+msgstr "Pois"
+
+#, c-format
+msgid "In madVR: %d modes (no switching)"
+msgstr "madVR:ssä tiloja: %d (ei vaihtoa)"
+
+#, c-format
+msgid "In madVR: %d mode"
+msgstr "madVR:ssä tiloja: %d"
+
+#, c-format
+msgid "In madVR: %d modes"
+msgstr "madVR:ssä tiloja: %d"
+
+#, c-format
+msgid "%d on"
+msgstr "Päällä: %d"
+
+msgid "(not in use)"
+msgstr "(ei käytössä)"
+
+#, c-format
+msgid "Now playing with %s"
+msgstr "Toistetaan: %s"
+
+#, c-format
+msgid "%s didn't accept these shaders"
+msgstr "%s ei hyväksynyt näitä varjostimia"
+
+msgid "(not available)"
+msgstr "(ei saatavilla)"
+
+msgid "(in use)"
+msgstr "(käytössä)"
+
+msgid "No shaders in the current shader preset (Play > Shaders)"
+msgstr "Nykyisessä varjostinesiasetuksessa ei ole varjostimia (Toisto > Varjostimet)"
+
+#, c-format
+msgid "%s%s pick   %s move   OK remove...   Back return"
+msgstr "%s%s valitse   %s siirrä   OK poista...   Takaisin sulje"
+
+#, c-format
+msgid "%s%s %s   OK done   %s next setting"
+msgstr "%s%s %s   OK valmis   %s seuraava asetus"
+
+msgid "step size"
+msgstr "askeleen koko"
+
+msgid "change"
+msgstr "muuta"
+
+#, c-format
+msgid "OK %s   %s%s pick   %s next setting   Back done"
+msgstr "OK %s   %s%s valitse   %s seuraava asetus   Takaisin valmis"
+
+msgid "on / off"
+msgstr "päälle / pois"
+
+msgid "full list"
+msgstr "koko luettelo"
+
+msgid "mini view"
+msgstr "pikkunäkymä"
+
+#, c-format
+msgid "%s next setting   OK %s   Back full list"
+msgstr "%s seuraava asetus   OK %s   Takaisin koko luettelo"
+
+msgid "select"
+msgstr "valitse"
+
+#, c-format
+msgid "%s move   %s%s change   OK list   Back return"
+msgstr "%s siirrä   %s%s muuta   OK luettelo   Takaisin sulje"
+
+#, c-format
+msgid "%s move   %s%s change   Back return"
+msgstr "%s siirrä   %s%s muuta   Takaisin sulje"
+
+#, c-format
+msgid "%s move   %s%s column   OK %s   Back return"
+msgstr "%s siirrä   %s%s sarake   OK %s   Takaisin sulje"
+
+#, c-format
+msgid "%s move   OK %s   Back return"
+msgstr "%s siirrä   OK %s   Takaisin sulje"
+
+#, c-format
+msgid "%s move   %s%s change   OK open   Back return"
+msgstr "%s siirrä   %s%s muuta   OK avaa   Takaisin sulje"
+
+#, c-format
+msgid "%s%s pick   OK remove   Back done"
+msgstr "%s%s valitse   OK poista   Takaisin valmis"
+
+#, c-format
+msgid "%s%s choose   OK do it   Back cancel"
+msgstr "%s%s valitse   OK suorita   Takaisin peruuta"
+
+#, c-format
+msgid "%s move   OK choices   Back return"
+msgstr "%s siirrä   OK vaihtoehdot   Takaisin sulje"
+
+#, c-format
+msgid "%s move button   OK drop"
+msgstr "%s siirrä painiketta   OK pudota"
+
+#, c-format
+msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
+msgstr "%s siirrä   %s%s näytä / piilota   OK nosta järjestääksesi   Takaisin sulje"
+
+#, c-format
+msgid "%s move   OK on / off   %s%s value   Back return"
+msgstr "%s siirrä   OK päälle / pois   %s%s arvo   Takaisin sulje"
+
+#, c-format
+msgid "Back %d s"
+msgstr "%d s taakse"
+
+#, c-format
+msgid "Forward %d s"
+msgstr "%d s eteen"
+
+msgid "Pause"
+msgstr "Tauko"
+
+msgid "Play"
+msgstr "Toista"
+
+#, c-format
+msgid "%s   %s%s move   OK put down"
+msgstr "%s   %s%s siirrä   OK pudota"
+
+#, c-format
+msgid "%s   OK move   %s remove   Back done"
+msgstr "%s   OK siirrä   %s poista   Takaisin valmis"
+
+#, c-format
+msgid "%s   OK move   Back done"
+msgstr "%s   OK siirrä   Takaisin valmis"
+
+#, c-format
+msgid "%s scroll   %s%s level   OK %s   Back return"
+msgstr "%s vieritä   %s%s taso   OK %s   Takaisin sulje"
+
+#, c-format
+msgid "%s%s level   OK %s   Back return"
+msgstr "%s%s taso   OK %s   Takaisin sulje"
+
+#, c-format
+msgid "%s choose   %s%s adjust   Back done"
+msgstr "%s valitse   %s%s säädä   Takaisin valmis"
+
+msgid "PAUSED"
+msgstr "TAUOLLA"
+
+#, c-format
+msgid "Backed up at %s"
+msgstr "Varmuuskopioitu %s"
+
+#, c-format
+msgid "Not an MPC-HC TV backup: %s"
+msgstr "Ei ole MPC-HC TV -varmuuskopio: %s"
+
+msgid "EVR (custom presenter)"
+msgstr "EVR (mukautettu esittäjä)"
+
+msgid "Other (Options > Output)"
+msgstr "Muu (Asetukset > Lähtö)"
+
+msgid "TV menu"
+msgstr "TV-valikko"
+
+msgid "Show the control bar"
+msgstr "Näytä ohjauspalkki"
+
+msgid "Audio list"
+msgstr "Ääniraitaluettelo"
+
+msgid "Subtitles list"
+msgstr "Tekstitysluettelo"
+
+msgid "Back (extra key)"
+msgstr "Takaisin (lisänäppäin)"
+
+msgid "OK (extra key)"
+msgstr "OK (lisänäppäin)"
+
+msgid "TV Mode on / off"
+msgstr "TV-tila päälle / pois"
+
+msgid "Play / pause"
+msgstr "Toista / tauko"
+
+msgid "Stop"
+msgstr "Pysäytä"
+
+msgid "Next chapter / file"
+msgstr "Seuraava kappale / tiedosto"
+
+msgid "Previous chapter / file"
+msgstr "Edellinen kappale / tiedosto"
+
+msgid "Next frame"
+msgstr "Seuraava kuva"
+
+msgid "Previous frame"
+msgstr "Edellinen kuva"
+
+msgid "Faster"
+msgstr "Nopeammin"
+
+msgid "Slower"
+msgstr "Hitaammin"
+
+msgid "Normal speed"
+msgstr "Normaali nopeus"
+
+msgid "A-B repeat"
+msgstr "A-B-toisto"
+
+msgid "Jumps"
+msgstr "Hypyt"
+
+msgid "Small jump forward"
+msgstr "Pieni hyppy eteen"
+
+msgid "Small jump back"
+msgstr "Pieni hyppy taakse"
+
+msgid "Medium jump forward"
+msgstr "Keskikokoinen hyppy eteen"
+
+msgid "Medium jump back"
+msgstr "Keskikokoinen hyppy taakse"
+
+msgid "Big jump forward"
+msgstr "Iso hyppy eteen"
+
+msgid "Big jump back"
+msgstr "Iso hyppy taakse"
+
+msgid "Volume up"
+msgstr "Äänenvoimakkuus ylös"
+
+msgid "Volume down"
+msgstr "Äänenvoimakkuus alas"
+
+msgid "Mute"
+msgstr "Mykistä"
+
+msgid "Next audio track"
+msgstr "Seuraava ääniraita"
+
+msgid "Previous audio track"
+msgstr "Edellinen ääniraita"
+
+msgid "Subtitles on / off"
+msgstr "Tekstitykset päälle / pois"
+
+msgid "Next subtitle track"
+msgstr "Seuraava tekstitysraita"
+
+msgid "Previous subtitle track"
+msgstr "Edellinen tekstitysraita"
+
+msgid "Subtitle delay +"
+msgstr "Tekstitysviive +"
+
+msgid "Subtitle delay -"
+msgstr "Tekstitysviive -"
+
+msgid "Picture"
+msgstr "Kuva"
+
+msgid "Fullscreen"
+msgstr "Koko näyttö"
+
+msgid "Next aspect ratio"
+msgstr "Seuraava kuvasuhde"
+
+msgid "Zoom: normal"
+msgstr "Zoomaus: normaali"
+
+msgid "Zoom: touch window from inside"
+msgstr "Zoomaus: kosketa ikkunaa sisältä"
+
+msgid "Zoom: touch window from outside"
+msgstr "Zoomaus: kosketa ikkunaa ulkoa"
+
+msgid "Player"
+msgstr "Soitin"
+
+msgid "Show the time (MPC-HC message)"
+msgstr "Näytä aika (MPC-HC:n viesti)"
+
+msgid "Show the file name (MPC-HC message)"
+msgstr "Näytä tiedostonimi (MPC-HC:n viesti)"
+
+msgid "Close the file"
+msgstr "Sulje tiedosto"
+
+msgid "Exit the player"
+msgstr "Lopeta soitin"
+
+msgid "Not set"
+msgstr "Ei asetettu"
+
+msgid "Appearance"
+msgstr "Ulkoasu"
+
+msgid "Look"
+msgstr "Tyyli"
+
+msgid "Menus"
+msgstr "Valikot"
+
+msgid "Motion and drawing"
+msgstr "Liike ja piirto"
+
+msgid "Control bar"
+msgstr "Ohjauspalkki"
+
+msgid "When it shows"
+msgstr "Milloin se näkyy"
+
+msgid "What's on it"
+msgstr "Mitä siinä on"
+
+msgid "Button actions"
+msgstr "Painikkeiden toiminnot"
+
+msgid "Starting"
+msgstr "Käynnistys"
+
+msgid "When paused"
+msgstr "Tauolla"
+
+msgid "At the end of a file"
+msgstr "Tiedoston lopussa"
+
+msgid "Keys"
+msgstr "Näppäimet"
+
+msgid "Jellyfin / Emby / Plex streams"
+msgstr "Jellyfin- / Emby- / Plex-virrat"
+
+msgid "Seeking"
+msgstr "Siirtyminen"
+
+msgid "Left / Right"
+msgstr "Vasen / Oikea"
+
+msgid "Jump distances (keys)"
+msgstr "Hyppyjen pituudet (näppäimet)"
+
+msgid "Audio and subtitles"
+msgstr "Ääni ja tekstitykset"
+
+msgid "Button / key mapping"
+msgstr "Painikkeiden / näppäinten määritys"
+
+msgid "Colour of the highlight, the seek line and the focus circle"
+msgstr "Korostuksen, siirtymäpalkin ja kohdistusympyrän väri"
+
+msgid "Darker or lighter version of the accent colour"
+msgstr "Korostusvärin tummempi tai vaaleampi versio"
+
+msgid "Font of all TV menus, the bar and the info panels"
+msgstr "Kaikkien TV-valikoiden, palkin ja tietopaneelien fontti"
+
+msgid "How much of the picture shows through the menus (text stays solid)"
+msgstr "Kuinka paljon kuvaa näkyy valikoiden läpi (teksti pysyy peittävänä)"
+
+msgid "How much of the picture shows through the control bar (text stays solid)"
+msgstr "Kuinka paljon kuvaa näkyy ohjauspalkin läpi (teksti pysyy peittävänä)"
+
+msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgstr "Väri valikoiden ja palkin takana; Mukautettu käyttää alla olevaa väriä"
+
+msgid "Dims the bar's icons; the selected button stays bright (shown below)"
+msgstr "Himmentää palkin kuvakkeita; valittu painike pysyy kirkkaana (näytetään alla)"
+
+msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
+msgstr "Tekee palkin kuvakkeista läpikuultavia; valittu painike pysyy peittävänä (näytetään alla)"
+
+msgid "Size of the menus and lists"
+msgstr "Valikoiden ja luetteloiden koko"
+
+msgid "Size of the control bar (shown below while this is selected)"
+msgstr "Ohjauspalkin koko (näytetään alla, kun tämä on valittuna)"
+
+msgid "The line of key hints at the bottom of the menus"
+msgstr "Näppäinvihjeiden rivi valikoiden alareunassa"
+
+msgid "Close a menu on its own after this long without a key"
+msgstr "Sulje valikko itsestään, kun näppäintä ei ole painettu näin pitkään aikaan"
+
+msgid "Up on the first row goes to the last, Down on the last to the first"
+msgstr "Ylös ensimmäisellä rivillä siirtää viimeiseen, alas viimeisellä ensimmäiseen"
+
+msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
+msgstr "Myös näppäintä pidettäessä: luettelo jatkaa kiertoa eikä pysähdy loppuun"
+
+msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
+msgstr "Vasemman / oikean pitäminen madVR-arvossa muuttaa sitä sitä nopeammin, mitä pidempään pidät"
+
+msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
+msgstr "Kello, \"Päättyy\" ja taukonäyttö: Windowsin muoto, 24 tunnin tai 12 tunnin kello"
+
+msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
+msgstr "Mitä soitin näyttää ilman tiedostoa: MPC-HC:n logon, MPC-HC TV:n logon tai ei mitään (musta)"
+
+msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgstr "Mitä madVR:ää madVR-sivut koskevat; Auto tunnistaa sen madVR:n tiedostosta"
+
+msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
+msgstr "Pois: varmuuskopiot menevät kansioon Tiedostot\\MPC-HC TV\\Backups ja palautus luettelee ne. Päällä: tiedostoikkuna joka kerta"
+
+msgid "Fades, slides and glides; Off makes every change instant"
+msgstr "Häivytykset, liu'ut ja siirtymät; Pois tekee jokaisesta muutoksesta välittömän"
+
+msgid "The playhead dot glides to its new place; off for slower PCs"
+msgstr "Toistokohdan piste liukuu uuteen paikkaansa; pois hitaammilla tietokoneilla"
+
+msgid "Own window works with any renderer; inside madVR for HDR passthrough"
+msgstr "Oma ikkuna toimii kaikilla renderöijillä; madVR:n sisällä HDR-läpivientiä varten"
+
+msgid "Show the bar when a file starts playing"
+msgstr "Näytä palkki, kun tiedoston toisto alkaa"
+
+msgid "Show the bar while paused"
+msgstr "Näytä palkki tauolla"
+
+msgid "A card with the title, time and end time after a while paused"
+msgstr "Kortti, jossa nimi, aika ja päättymisaika, kun tauko on kestänyt hetken"
+
+msgid "How long paused (without a key) before the pause screen shows"
+msgstr "Kuinka kauan tauolla (ilman näppäintä) ennen taukonäyttöä"
+
+msgid "Moving the mouse over the picture shows the bar"
+msgstr "Hiiren liikuttaminen kuvan päällä näyttää palkin"
+
+msgid "Hide the bar after this long without a key while playing"
+msgstr "Piilota palkki toiston aikana, kun näppäintä ei ole painettu näin pitkään aikaan"
+
+msgid "Right of the seek line: the length, or the time left"
+msgstr "Siirtymäpalkin oikealla puolella: pituus tai jäljellä oleva aika"
+
+msgid "The current time on the bar"
+msgstr "Nykyinen kellonaika palkissa"
+
+msgid "When the file will end, on the bar"
+msgstr "Milloin tiedosto päättyy, palkissa"
+
+msgid "The name of the selected button, under it"
+msgstr "Valitun painikkeen nimi sen alla"
+
+msgid "Holding OK on the bar opens a page; a short OK acts when let go"
+msgstr "OK:n pitäminen palkissa avaa sivun; lyhyt OK toimii, kun se vapautetaan"
+
+msgid "What Back / Esc does when no menu or bar is showing"
+msgstr "Mitä Takaisin / Esc tekee, kun valikkoa tai palkkia ei näytetä"
+
+msgid "Started without a file: carry on with the last one if it was stopped part-way"
+msgstr "Käynnistetty ilman tiedostoa: jatka viimeisintä, jos se pysäytettiin kesken"
+
+msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
+msgstr "MPC-HC jatkaa siitä, mihin tiedosto pysäytettiin (pois, jos mediapalvelin hoitaa jatkamisen)"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
+msgstr "Jellyfin- / Emby- / Plex-virtaa toistettaessa palvelin näyttää sen toistettavana ja tallentaa kohdan"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
+msgstr "Jellyfin- / Emby- / Plex-virtaa toistettaessa aloita siitä, mihin se viimeksi pysäytettiin"
+
+msgid "Files open in fullscreen"
+msgstr "Tiedostot avautuvat koko näytössä"
+
+msgid "Back to the window when a file has played to the end"
+msgstr "Palaa ikkunaan, kun tiedosto on toistettu loppuun"
+
+msgid "What happens when a file has played to the end"
+msgstr "Mitä tapahtuu, kun tiedosto on toistettu loppuun"
+
+msgid "How far the skip back button goes"
+msgstr "Kuinka pitkälle taaksepäin hyppäävä painike hyppää"
+
+msgid "How far the skip forward button goes"
+msgstr "Kuinka pitkälle eteenpäin hyppäävä painike hyppää"
+
+msgid "What Left / Right show while seeking during playback"
+msgstr "Mitä vasen / oikea näyttävät siirryttäessä toiston aikana"
+
+msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
+msgstr "Hyppää, kun lopetat painamisen, jokaisella painalluksella tai vain OK:lla (Takaisin peruuttaa)"
+
+msgid "How far one Left / Right press moves"
+msgstr "Kuinka pitkälle yksi vasemman / oikean painallus siirtää"
+
+msgid "Holding Left / Right moves faster the longer it's held"
+msgstr "Vasemman / oikean pitäminen siirtää sitä nopeammin, mitä pidempään pidät"
+
+msgid "Holding Left / Right glides the preview; off for slower PCs"
+msgstr "Vasemman / oikean pitäminen liu'uttaa esikatselua; pois hitaammilla tietokoneilla"
+
+msgid "A press landing within 5 s of the next chapter stops on it"
+msgstr "Painallus, joka osuu 5 s:n sisään seuraavasta kappaleesta, pysähtyy siihen"
+
+msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
+msgstr "MPC-HC:n omat hypyt näppäimille, jotka on asetettu kohdassa Painikkeiden / näppäinten määritys"
+
+msgid "How much one Left / Right press changes the audio delay"
+msgstr "Kuinka paljon yksi vasemman / oikean painallus muuttaa ääniviivettä"
+
+msgid "How much one Left / Right press changes the subtitle delay"
+msgstr "Kuinka paljon yksi vasemman / oikean painallus muuttaa tekstitysviivettä"
+
+msgid "Font of the subtitles"
+msgstr "Tekstitysten fontti"
+
+msgid "Size of the subtitles"
+msgstr "Tekstitysten koko"
+
+msgid "Colour of the subtitle text"
+msgstr "Tekstitysten tekstin väri"
+
+msgid "How solid the subtitle text is"
+msgstr "Tekstitysten tekstin peittävyys"
+
+msgid "An outline around the letters, or a box behind them"
+msgstr "Ääriviiva kirjainten ympärillä tai laatikko niiden takana"
+
+msgid "Thickness of the outline (or the box's padding)"
+msgstr "Ääriviivan paksuus (tai laatikon reunus)"
+
+msgid "How solid the outline or box is"
+msgstr "Ääriviivan tai laatikon peittävyys"
+
+msgid "Distance of the shadow; 0 = no shadow"
+msgstr "Varjon etäisyys; 0 = ei varjoa"
+
+msgid "How solid the shadow is"
+msgstr "Varjon peittävyys"
+
+msgid "Distance of the subtitles from the bottom"
+msgstr "Tekstitysten etäisyys alareunasta"
+
+msgid "Place subtitles in the window or on the picture"
+msgstr "Sijoita tekstitykset ikkunaan tai kuvan päälle"
+
+msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgstr "Tekstitykset, joilla on omat fontit ja värit, käyttävät sen sijaan tätä tyyliä (kyltit menettävät ulkoasunsa)"
+
+msgid "Text"
+msgstr "Teksti"
+
+msgid "Border"
+msgstr "Reunus"
+
+msgid "Position"
+msgstr "Sijainti"
+
+msgid "Styled subtitles"
+msgstr "Muotoillut tekstitykset"
+
+msgid "Not available"
+msgstr "Ei saatavilla"
+
+msgid "Previous"
+msgstr "Edellinen"
+
+msgid "Skip back"
+msgstr "Hyppää taakse"
+
+msgid "Skip forward"
+msgstr "Hyppää eteen"
+
+msgid "Next"
+msgstr "Seuraava"
+
+msgid "Info"
+msgstr "Tiedot"
+
+msgid "Audio info"
+msgstr "Äänen tiedot"
+
+msgid "Volume"
+msgstr "Äänenvoimakkuus"
+
+msgid "Power menu"
+msgstr "Virtavalikko"
+
+msgid "Frame matching"
+msgstr "Taajuuden sovitus"
+
+msgid "Let madVR decide"
+msgstr "Anna madVR:n päättää"
+
+msgid "Passthrough to display"
+msgstr "Läpivienti näytölle"
+
+msgid "Tone map (pixel shaders)"
+msgstr "Sävykartoitus (pikselivarjostimet)"
+
+msgid "Tone map (external 3DLUT)"
+msgstr "Sävykartoitus (ulkoinen 3DLUT)"
+
+msgid "Send HDR metadata to the display"
+msgstr "Lähetä HDR-metatiedot näytölle"
+
+msgid "Tone mapping"
+msgstr "Sävykartoitus"
+
+msgid "Display peak luminance"
+msgstr "Näytön huippuluminanssi"
+
+msgid "Tone mapping curve"
+msgstr "Sävykartoituskäyrä"
+
+msgid "Arve custom curve"
+msgstr "Arven mukautettu käyrä"
+
+msgid "Custom curve peak nits"
+msgstr "Mukautetun käyrän huippunitit"
+
+msgid "Custom curve diffuse white"
+msgstr "Mukautetun käyrän diffuusi valkoinen"
+
+msgid "Measure each frame's peak luminance"
+msgstr "Mittaa jokaisen kuvan huippuluminanssi"
+
+msgid "10,000 nits"
+msgstr "10 000 nitiä"
+
+msgid "static metadata"
+msgstr "staattiset metatiedot"
+
+msgid "measured peak"
+msgstr "mitattu huippu"
+
+msgid "Desaturation"
+msgstr "Desaturaatio"
+
+msgid "Limit gamut"
+msgstr "Rajoita värialaa"
+
+msgid "Global desaturation"
+msgstr "Yleinen desaturaatio"
+
+msgid "(recommended)"
+msgstr "(suositus)"
+
+msgid "Highlight saturation"
+msgstr "Kohokohtien kylläisyys"
+
+msgid "Color tweaks for fire & explosions"
+msgstr "Värisäädöt tulelle ja räjähdyksille"
+
+msgid "high strength"
+msgstr "suuri voimakkuus"
+
+msgid "Highlight recovery"
+msgstr "Kohokohtien palautus"
+
+msgid "very high"
+msgstr "erittäin korkea"
+
+msgid "are you nuts!?"
+msgstr "oletko hullu!?"
+
+msgid "Highlight recovery strength"
+msgstr "Kohokohtien palautuksen voimakkuus"
+
+msgid "Contrast recovery"
+msgstr "Kontrastin palautus"
+
+msgid "Shadow recovery"
+msgstr "Varjojen palautus"
+
+msgid "Dynamic clipping"
+msgstr "Dynaaminen leikkaus"
+
+msgid "Dynamic clipping value"
+msgstr "Dynaamisen leikkauksen arvo"
+
+msgid "Clip at 4000 nits"
+msgstr "Leikkaa 4000 nitissä"
+
+msgid "Use \"Stim\" lum method"
+msgstr "Käytä \"Stim\"-luminanssimenetelmää"
+
+msgid "Output video in HDR format"
+msgstr "Lähetä video HDR-muodossa"
+
+msgid "Scene detection"
+msgstr "Kohtausten tunnistus"
+
+msgid "No scene change if APL within"
+msgstr "Ei kohtauksen vaihtoa, jos APL pysyy rajoissa"
+
+msgid "Adjust scene cut for APL"
+msgstr "Sovita kohtausleikkaus APL:n mukaan"
+
+msgid "No brightening"
+msgstr "Ei kirkastusta"
+
+msgid "No darkening"
+msgstr "Ei tummennusta"
+
+msgid "Flicker protection"
+msgstr "Välkynnänesto"
+
+msgid "Flicker protection time"
+msgstr "Välkynnäneston aika"
+
+msgid "Shadow recovery only if % of pixels"
+msgstr "Varjojen palautus vain, jos % pikseleistä"
+
+msgid "Curve"
+msgstr "Käyrä"
+
+msgid "TM curve"
+msgstr "TM-käyrä"
+
+msgid "Punch"
+msgstr "Punch"
+
+msgid "Use custom TM curves"
+msgstr "Käytä mukautettuja TM-käyriä"
+
+msgid "Brightness adjustment speed"
+msgstr "Kirkkauden säädön nopeus"
+
+msgid "No difference"
+msgstr "Ei eroa"
+
+msgid "20% difference"
+msgstr "20 % ero"
+
+msgid "50% difference"
+msgstr "50 % ero"
+
+msgid "100% difference"
+msgstr "100 % ero"
+
+msgid "200% difference"
+msgstr "200 % ero"
+
+msgid "400% difference"
+msgstr "400 % ero"
+
+msgid "800% difference"
+msgstr "800 % ero"
+
+msgid "Flicker risk multiplier"
+msgstr "Välkyntäriskin kerroin"
+
+msgid "Dynamic"
+msgstr "Dynaaminen"
+
+msgid "Dynamic target nits"
+msgstr "Dynaamiset kohdenitit"
+
+msgid "Dynamic target nits value"
+msgstr "Dynaamisten kohdenitien arvo"
+
+msgid "Don't add peak nits"
+msgstr "Älä lisää huippunitejä"
+
+msgid "No compression limit"
+msgstr "Ei pakkausrajaa"
+
+msgid "Detail threshold"
+msgstr "Yksityiskohtien kynnys"
+
+msgid "Sky strength"
+msgstr "Taivaan voimakkuus"
+
+msgid "Sky max width"
+msgstr "Taivaan enimmäisleveys"
+
+msgid "Sky hill height min"
+msgstr "Taivaan kumpujen vähimmäiskorkeus"
+
+msgid "Sky hill height max"
+msgstr "Taivaan kumpujen enimmäiskorkeus"
+
+msgid "Calibration"
+msgstr "Kalibrointi"
+
+msgid "disable calibration controls for this display"
+msgstr "poista tämän näytön kalibrointiasetukset käytöstä"
+
+msgid "Disabled"
+msgstr "Ei käytössä"
+
+msgid "this display is already calibrated"
+msgstr "tämä näyttö on jo kalibroitu"
+
+msgid "Already calibrated"
+msgstr "Jo kalibroitu"
+
+msgid "calibrate this display by using yCMS"
+msgstr "kalibroi tämä näyttö yCMS:llä"
+
+msgid "calibrate this display by using an external 3dlut file"
+msgstr "kalibroi tämä näyttö ulkoisella 3DLUT-tiedostolla"
+
+msgid "External 3DLUT"
+msgstr "Ulkoinen 3DLUT"
+
+msgid "Disable GPU gamma ramps"
+msgstr "Poista näytönohjaimen gammaramppien käyttö"
+
+msgid "Primaries / gamut"
+msgstr "Päävärit / väriala"
+
+msgid "BT.709 (HD)"
+msgstr "BT.709 (HD)"
+
+msgid "BT.601 (SD)"
+msgstr "BT.601 (SD)"
+
+msgid "BT.2020 (UHD)"
+msgstr "BT.2020 (UHD)"
+
+msgid "something else"
+msgstr "jotain muuta"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Transfer function / gamma"
+msgstr "Siirtofunktio / gamma"
+
+msgid "pure power curve"
+msgstr "puhdas potenssikäyrä"
+
+msgid "BT.709/601 curve"
+msgstr "BT.709/601-käyrä"
+
+msgid "Gamma value"
+msgstr "Gamma-arvo"
+
+msgid "Report BT.2020 to display (Nvidia)"
+msgstr "Ilmoita näytölle BT.2020 (Nvidia)"
+
+msgid "RGB output levels"
+msgstr "RGB-lähtötasot"
+
+msgid "PC Levels"
+msgstr "PC-tasot"
+
+msgid "PC levels (0-255)"
+msgstr "PC-tasot (0-255)"
+
+msgid "TV Levels"
+msgstr "TV-tasot"
+
+msgid "TV levels (16-235)"
+msgstr "TV-tasot (16-235)"
+
+msgid "Custom"
+msgstr "Mukautettu"
+
+msgid "Custom black"
+msgstr "Mukautettu musta"
+
+msgid "Custom white"
+msgstr "Mukautettu valkoinen"
+
+msgid "Native display bitdepth"
+msgstr "Näytön alkuperäinen bittisyvyys"
+
+msgid "3 bit"
+msgstr "3 bittiä"
+
+msgid "4 bit"
+msgstr "4 bittiä"
+
+msgid "5 bit"
+msgstr "5 bittiä"
+
+msgid "6 bit"
+msgstr "6 bittiä"
+
+msgid "7 bit"
+msgstr "7 bittiä"
+
+msgid "8 bit"
+msgstr "8 bittiä"
+
+msgid "9 bit"
+msgstr "9 bittiä"
+
+msgid "10 bit or higher"
+msgstr "10 bittiä tai enemmän"
+
+msgid "3D format"
+msgstr "3D-muoto"
+
+msgid "line alternative"
+msgstr "rivit vuorotellen"
+
+msgid "column alternative"
+msgstr "sarakkeet vuorotellen"
+
+msgid "Swap left / right eye"
+msgstr "Vaihda vasen / oikea silmä"
+
+msgid "Smooth motion"
+msgstr "Tasainen liike"
+
+msgid "Use it"
+msgstr "Käytä"
+
+msgid "Only if there would be judder"
+msgstr "Vain jos kuva nykisi"
+
+msgid "Always"
+msgstr "Aina"
+
+msgid "Sharpen edges"
+msgstr "Terävöitä reunat"
+
+msgid "Sharpen edges strength"
+msgstr "Reunojen terävöinnin voimakkuus"
+
+msgid "Crispen edges"
+msgstr "Korosta reunoja"
+
+msgid "Crispen edges strength"
+msgstr "Reunojen korostuksen voimakkuus"
+
+msgid "Crispen edges in linear light"
+msgstr "Korosta reunoja lineaarisessa valossa"
+
+msgid "Thin edges"
+msgstr "Ohenna reunoja"
+
+msgid "Thin edges strength"
+msgstr "Reunojen ohennuksen voimakkuus"
+
+msgid "Enhance detail"
+msgstr "Korosta yksityiskohtia"
+
+msgid "Enhance detail strength"
+msgstr "Yksityiskohtien korostuksen voimakkuus"
+
+msgid "Anti-bloating filter"
+msgstr "Anti-bloating-suodatin"
+
+msgid "Anti-bloating strength"
+msgstr "Anti-bloating-voimakkuus"
+
+msgid "Anti-ringing filter"
+msgstr "Anti-ringing-suodatin"
+
+msgid "Soften edges"
+msgstr "Pehmennä reunoja"
+
+msgid "Soften edges strength"
+msgstr "Reunojen pehmennyksen voimakkuus"
+
+msgid "Add grain"
+msgstr "Lisää rakeisuutta"
+
+msgid "Add grain strength"
+msgstr "Rakeisuuden voimakkuus"
+
+msgid "Refine only once after upscaling"
+msgstr "Hienosäädä vain kerran skaalauksen jälkeen"
+
+msgid "Optimize subtitles for performance instead of quality"
+msgstr "Optimoi tekstitykset suorituskyvyn eikä laadun mukaan"
+
+msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
+msgstr "Käytä DXVA-kromaskaalausta natiivissa DXVA-dekoodauksessa"
+
+msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
+msgstr "Käytä DXVA-kromaskaalausta DXVA-lomituksen poistossa"
+
+msgid "Don't use linear light for dithering"
+msgstr "Älä käytä lineaarista valoa ditheröintiin"
+
+msgid "Don't analyze gradient angles for debanding"
+msgstr "Älä analysoi liukuvärien kulmia debandingissa"
+
+msgid "Don't rerender frames when fade in / out is detected"
+msgstr "Älä renderöi kuvia uudelleen, kun häivytys havaitaan"
+
+msgid "Scale chroma separately, if it saves performance"
+msgstr "Skaalaa kroma erikseen, jos se säästää suorituskykyä"
+
+msgid "Compromise on HDR tone & gamut mapping accuracy"
+msgstr "Tingi HDR-sävy- ja värialakartoituksen tarkkuudesta"
+
+msgid "Compromise on HDR luminance channel quality"
+msgstr "Tingi HDR-luminanssikanavan laadusta"
+
+msgid "Don't measure HDR frame peak luminance"
+msgstr "Älä mittaa HDR-kuvien huippuluminanssia"
+
+msgid "Lose BTB and WTW if it improves performance"
+msgstr "Menetä BTB ja WTW, jos se parantaa suorituskykyä"
+
+msgid "Don't use linear light for smooth motion frame blending"
+msgstr "Älä käytä lineaarista valoa tasaisen liikkeen kuvien sekoitukseen"
+
+msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgstr "Käytä 10-bittistä kromapuskuria 16-bittisen sijaan"
+
+msgid "Use 10-bit image buffer instead of 16-bit"
+msgstr "Käytä 10-bittistä kuvapuskuria 16-bittisen sijaan"
+
+msgid "Run custom pixel shaders in video levels instead of PC levels"
+msgstr "Suorita mukautetut pikselivarjostimet videotasoilla PC-tasojen sijaan"
+
+msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgstr "Tallenna mukautettujen pikselivarjostimien tulokset 16-bittiseen puskuriin 32-bittisen sijaan"
+
+msgid "Should not be used"
+msgstr "Ei pitäisi käyttää"
+
+msgid "Use half frame rate for DXVA deinterlacing"
+msgstr "Käytä puolta kuvataajuutta DXVA-lomituksen poistossa"
+
+msgid "Trust DXVA color & levels conversion"
+msgstr "Luota DXVA:n väri- ja tasomuunnokseen"
+
+msgid "madVR  HDR"
+msgstr "madVR  HDR"
+
+msgid "madVR  Calibration"
+msgstr "madVR  Kalibrointi"
+
+msgid "madVR  Properties"
+msgstr "madVR  Ominaisuudet"
+
+msgid "madVR  Smooth motion"
+msgstr "madVR  Tasainen liike"
+
+msgid "madVR  Upscaling refinement"
+msgstr "madVR  Skaalauksen hienosäätö"
+
+msgid "madVR  Image enhancements"
+msgstr "madVR  Kuvanparannukset"
+
+msgid "madVR  Display modes"
+msgstr "madVR  Näyttötilat"
+
+msgid "madVR  Trade quality for performance"
+msgstr "madVR  Laatu vastaan suorituskyky"
+
+msgid "madVR settings"
+msgstr "madVR:n asetukset"
+
+msgid "Several madVR devices match this display"
+msgstr "Useampi madVR-laite vastaa tätä näyttöä"
+
+msgid "Can't read this display's EDID"
+msgstr "Tämän näytön EDID-tietoja ei voi lukea"
+
+msgid "This display isn't in madVR's devices yet"
+msgstr "Tätä näyttöä ei ole vielä madVR:n laitteissa"
+
+msgid "On"
+msgstr "Päällä"
+
+msgid "Step auto"
+msgstr "Askel auto"
+
+msgid "Bitstreaming (S/PDIF, HDMI)"
+msgstr "Bittivirta (S/PDIF, HDMI)"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC3)"
+msgstr "Dolby Digital Plus (E-AC3)"
+
+msgid "Fallback to PCM if not supported"
+msgstr "Käytä PCM:ää, jos ei tuettu"
+
+msgid "Dynamic range compression"
+msgstr "Dynamiikan pakkaus"
+
+msgid "DRC (AC-3, E-AC3)"
+msgstr "DRC (AC-3, E-AC3)"
+
+msgid "DRC level"
+msgstr "DRC-taso"
+
+msgid "Options"
+msgstr "Asetukset"
+
+msgid "Auto A/V sync correction"
+msgstr "Automaattinen A/V-synkronoinnin korjaus"
+
+msgid "Standard channel layouts"
+msgstr "Vakiokanavajärjestykset"
+
+msgid "Expand mono to stereo"
+msgstr "Laajenna mono stereoksi"
+
+msgid "Expand 6.1 to 7.1"
+msgstr "Laajenna 6.1 muotoon 7.1"
+
+msgid "Legacy 5.1 layout"
+msgstr "Vanha 5.1-järjestys"
+
+msgid "Audio delay"
+msgstr "Ääniviive"
+
+msgid "Delay"
+msgstr "Viive"
+
+msgid "Output formats"
+msgstr "Lähtömuodot"
+
+msgid "16-bit integer"
+msgstr "16-bittinen kokonaisluku"
+
+msgid "24-bit integer"
+msgstr "24-bittinen kokonaisluku"
+
+msgid "32-bit integer"
+msgstr "32-bittinen kokonaisluku"
+
+msgid "8-bit integer"
+msgstr "8-bittinen kokonaisluku"
+
+msgid "32-bit floating point"
+msgstr "32-bittinen liukuluku"
+
+msgid "Dithering for 16-bit output"
+msgstr "Ditheröinti 16-bittiselle lähdölle"
+
+msgid "Hardware decoding"
+msgstr "Laitteistodekoodaus"
+
+msgid "Hardware decoder"
+msgstr "Laitteistodekooderi"
+
+msgid "None"
+msgstr "Ei mitään"
+
+msgid "Use hardware for"
+msgstr "Käytä laitteistoa kohteille"
+
+msgid "HD (up to 1080p)"
+msgstr "HD (enintään 1080p)"
+
+msgid "UHD (4K)"
+msgstr "UHD (4K)"
+
+msgid "Auto (same as input)"
+msgstr "Auto (kuten tulo)"
+
+msgid "Limited (16-235)"
+msgstr "Rajattu (16-235)"
+
+msgid "Full (0-255)"
+msgstr "Täysi (0-255)"
+
+msgid "Dithering"
+msgstr "Ditheröinti"
+
+msgid "Ordered"
+msgstr "Järjestetty"
+
+msgid "Random"
+msgstr "Satunnainen"
+
+msgid "Deinterlacing"
+msgstr "Lomituksen poisto"
+
+msgid "Deinterlacing mode"
+msgstr "Lomituksen poiston tila"
+
+msgid "Aggressive"
+msgstr "Aggressiivinen"
+
+msgid "Force"
+msgstr "Pakota"
+
+msgid "not in use"
+msgstr "ei käytössä"
+
+msgid "Software"
+msgstr "Ohjelmisto"
+
+msgid "Full range"
+msgstr "Täysi alue"
+
+msgid "Decoding everything"
+msgstr "Kaikki dekoodataan"
+
+msgid "The previous values are back"
+msgstr "Aiemmat arvot palautettu"
+
+msgid "Already at madVR's defaults"
+msgstr "Jo madVR:n oletusarvoissa"
+
+msgid "Reset done: OK to undo"
+msgstr "Palautettu: OK kumoaa"
+
+msgid "Left"
+msgstr "Vasen"
+
+msgid "Right"
+msgstr "Oikea"
+
+msgid "Up"
+msgstr "Ylös"
+
+msgid "Down"
+msgstr "Alas"
+
+msgid "OK is used by the menus"
+msgstr "Valikot käyttävät OK:ta"
+
+msgid "Use a single key (no Ctrl / Shift / Alt)"
+msgstr "Käytä yhtä näppäintä (ilman Ctrl / Vaihto / Alt)"
+
+msgid "Arrows are used by the menus here"
+msgstr "Valikot käyttävät täällä nuolia"
+
+msgid "Nothing"
+msgstr "Ei mitään"
+
+msgid "MPC-HC's own key"
+msgstr "MPC-HC:n oma näppäin"
+
+msgid "Seek back"
+msgstr "Siirry taaksepäin"
+
+msgid "Seek forward"
+msgstr "Siirry eteenpäin"
+
+msgid "Chapters list"
+msgstr "Kappaleluettelo"
+
+msgid "TV options"
+msgstr "TV-asetukset"
+
+msgid "Press OK again to reset all TV options"
+msgstr "Paina OK uudelleen palauttaaksesi kaikki TV-asetukset"
+
+msgid "Reset TV options to defaults"
+msgstr "Palauta TV-asetusten oletukset"
+
+msgid "Other options"
+msgstr "Muut asetukset"
+
+msgid "Advanced (mouse)"
+msgstr "Lisäasetukset (hiiri)"
+
+msgid "Backup and restore"
+msgstr "Varmuuskopiointi ja palautus"
+
+msgid "Switch to Desktop Mode"
+msgstr "Vaihda työpöytätilaan"
+
+msgid "Exit fullscreen"
+msgstr "Poistu koko näytöstä"
+
+msgid "Enter fullscreen"
+msgstr "Koko näyttö"
+
+msgid "Restart player"
+msgstr "Käynnistä soitin uudelleen"
+
+msgid "This file has no chapters"
+msgstr "Tässä tiedostossa ei ole kappaleita"
+
+msgid "Backup"
+msgstr "Varmuuskopio"
+
+msgid "Made"
+msgstr "Luotu"
+
+msgid "Made on another PC"
+msgstr "Luotu toisella tietokoneella"
+
+msgid "madVR in the backup"
+msgstr "madVR varmuuskopiossa"
+
+msgid "Restore"
+msgstr "Palauta"
+
+msgid "Back up"
+msgstr "Varmuuskopioi"
+
+msgid "Not in this backup"
+msgstr "Ei tässä varmuuskopiossa"
+
+msgid "madVR not found"
+msgstr "madVR:ää ei löytynyt"
+
+msgid "No shader files"
+msgstr "Ei varjostintiedostoja"
+
+msgid "Nothing saved yet"
+msgstr "Mitään ei ole vielä tallennettu"
+
+msgid "Defaults, nothing to back up"
+msgstr "Oletusarvot, ei mitään varmuuskopioitavaa"
+
+msgid "Keep this PC's audio and display devices"
+msgstr "Säilytä tämän tietokoneen ääni- ja näyttölaitteet"
+
+msgid "This backup is from another PC: its audio output and display devices may not be here."
+msgstr "Tämä varmuuskopio on toiselta tietokoneelta: sen äänilähtöä ja näyttölaitteita ei ehkä ole täällä."
+
+msgid "madVR's display settings belong to its displays"
+msgstr "madVR:n näyttöasetukset kuuluvat sen näytöille"
+
+msgid "Restart the player now to finish"
+msgstr "Käynnistä soitin nyt uudelleen viimeistelläksesi"
+
+msgid "Press OK again to restore"
+msgstr "Paina OK uudelleen palauttaaksesi"
+
+msgid "Restore selected items"
+msgstr "Palauta valitut"
+
+msgid "madVR and files at once; the rest when the player restarts"
+msgstr "madVR ja tiedostot heti; loput soittimen uudelleenkäynnistyksessä"
+
+msgid "Back up selected items"
+msgstr "Varmuuskopioi valitut"
+
+msgid "Saves one backup file with the selected items"
+msgstr "Tallentaa yhden varmuuskopiotiedoston valituista"
+
+msgid "Restore from a backup"
+msgstr "Palauta varmuuskopiosta"
+
+msgid "Pick a backup, then which of its parts to restore"
+msgstr "Valitse varmuuskopio ja sitten sen palautettavat osat"
+
+msgid "Folder"
+msgstr "Kansio"
+
+msgid "MPC-HC options"
+msgstr "MPC-HC:n asetukset"
+
+msgid "madVR settings window"
+msgstr "madVR:n asetusikkuna"
+
+msgid "LAV Video settings window"
+msgstr "LAV Videon asetusikkuna"
+
+msgid "LAV Audio settings window"
+msgstr "LAV Audion asetusikkuna"
+
+msgid "Audio decoder (LAV)"
+msgstr "Äänidekooderi (LAV)"
+
+msgid "No audio tracks to choose from"
+msgstr "Ei valittavia ääniraitoja"
+
+msgid "Subtitle style"
+msgstr "Tekstitysten tyyli"
+
+msgid "Subtitle delay"
+msgstr "Tekstitysviive"
+
+msgid "Subtitles can't be switched here"
+msgstr "Tekstityksiä ei voi vaihtaa tässä"
+
+msgid "Needs MPC-HC's own subtitle renderer (Output = madVR)"
+msgstr "Vaatii MPC-HC:n oman tekstitysrenderöijän (Lähtö = madVR)"
+
+msgid "Add 2160p (4K) modes"
+msgstr "Lisää 2160p-tilat (4K)"
+
+msgid "Add 1440p modes"
+msgstr "Lisää 1440p-tilat"
+
+msgid "Add 1080p modes"
+msgstr "Lisää 1080p-tilat"
+
+msgid "Add current resolution"
+msgstr "Lisää nykyinen resoluutio"
+
+msgid "Add current mode only"
+msgstr "Lisää vain nykyinen tila"
+
+msgid "not offered by this display"
+msgstr "tämä näyttö ei tarjoa"
+
+msgid "Clear list"
+msgstr "Tyhjennä luettelo"
+
+msgid "Reset this page to madVR's defaults"
+msgstr "Palauta tämä sivu madVR:n oletusarvoihin"
+
+msgid "Image enhancements"
+msgstr "Kuvanparannukset"
+
+msgid "Upscaling refinement"
+msgstr "Skaalauksen hienosäätö"
+
+msgid "Trade quality for performance"
+msgstr "Laatu vastaan suorituskyky"
+
+msgid "Display in use"
+msgstr "Käytössä oleva näyttö"
+
+msgid "madVR settings not available"
+msgstr "madVR:n asetukset eivät ole saatavilla"
+
+msgid "Properties"
+msgstr "Ominaisuudet"
+
+msgid "Display modes"
+msgstr "Näyttötilat"
+
+msgid "none (no switching)"
+msgstr "ei mitään (ei vaihtoa)"
+
+msgid "Tools"
+msgstr "Työkalut"
+
+msgid "Statistics (Ctrl+J)"
+msgstr "Tilastot (Ctrl+J)"
+
+msgid "madVR settings window (mouse)"
+msgstr "madVR:n asetusikkuna (hiiri)"
+
+msgid "Video renderer"
+msgstr "Videorenderöijä"
+
+msgid "Restart playback to apply"
+msgstr "Käynnistä toisto uudelleen ottaaksesi käyttöön"
+
+msgid "Reopens this file at the same place with the new renderer"
+msgstr "Avaa tämän tiedoston uudelleen samasta kohdasta uudella renderöijällä"
+
+msgid "Renderer changes apply from the next file"
+msgstr "Renderöijän vaihto tulee voimaan seuraavasta tiedostosta"
+
+msgid "Video decoder (LAV)"
+msgstr "Videodekooderi (LAV)"
+
+msgid "Pixel shaders"
+msgstr "Pikselivarjostimet"
+
+msgid "None chosen (Play > Shaders)"
+msgstr "Ei valittu (Toisto > Varjostimet)"
+
+msgid "LAV Video isn't playing anything"
+msgstr "LAV Video ei toista mitään"
+
+msgid "LAV Audio isn't playing anything"
+msgstr "LAV Audio ei toista mitään"
+
+msgid "start a file to change these"
+msgstr "käynnistä tiedosto muuttaaksesi näitä"
+
+msgid "Some changes apply from the next file"
+msgstr "Jotkin muutokset tulevat voimaan seuraavasta tiedostosta"
+
+msgid "LAV Video settings window (mouse)"
+msgstr "LAV Videon asetusikkuna (hiiri)"
+
+msgid "LAV Audio settings window (mouse)"
+msgstr "LAV Audion asetusikkuna (hiiri)"
+
+msgid "Font, size, colour, border and position of the subtitles"
+msgstr "Tekstitysten fontti, koko, väri, reunus ja sijainti"
+
+msgid "Right away (nothing is shown)"
+msgstr "Heti (mitään ei näytetä)"
+
+msgid "Custom text colour"
+msgstr "Mukautettu tekstin väri"
+
+msgid "Custom background colour"
+msgstr "Mukautettu taustaväri"
+
+msgid "Custom colour"
+msgstr "Mukautettu väri"
+
+msgid "Buttons"
+msgstr "Painikkeet"
+
+msgid "Edit the bar in place"
+msgstr "Muokkaa palkkia paikallaan"
+
+msgid "Moving: Up / Down, OK to drop"
+msgstr "Siirretään: Ylös / Alas, OK pudottaa"
+
+msgid "Always shown"
+msgstr "Näytetään aina"
+
+msgid "Add a separator"
+msgstr "Lisää erotin"
+
+msgid "Press the key to hold..."
+msgstr "Paina pidettävää näppäintä..."
+
+msgid "Press a key..."
+msgstr "Paina näppäintä..."
+
+msgid "OK: set a key, edit the keys or clear"
+msgstr "OK: aseta näppäin, muokkaa näppäimiä tai tyhjennä"
+
+msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
+msgstr "OK: aseta näppäin, aseta pitkä painallus (0,6 s), muokkaa näppäimiä tai tyhjennä. Nuolet ja pitkät painallukset toimivat vain, kun palkki ja valikot ovat piilossa"
+
+msgid "Press OK again to reset the subtitle style"
+msgstr "Paina OK uudelleen palauttaaksesi tekstitysten tyylin"
+
+msgid "Reset subtitle style to defaults"
+msgstr "Palauta tekstitysten tyylin oletus"
+
+msgid "LAV Video decoder"
+msgstr "LAV Video -dekooderi"
+
+msgid "LAV Audio decoder"
+msgstr "LAV Audio -dekooderi"
+
+msgid "Add to the bar"
+msgstr "Lisää palkkiin"
+
+msgid "Set"
+msgstr "Aseta"
+
+msgid "Set hold"
+msgstr "Aseta pitkä painallus"
+
+msgid "Edit"
+msgstr "Muokkaa"
+
+msgid "Clear"
+msgstr "Tyhjennä"
+
+msgid "OK remove this mode   Back keep it"
+msgstr "OK poista tämä tila   Takaisin säilytä"
+
+msgid "Press the key to use   Back cancel"
+msgstr "Paina käytettävää näppäintä   Takaisin peruuta"
+
+msgid "Pick your own subtitle colour"
+msgstr "Valitse oma tekstitysväri"
+
+msgid "Pick your own background colour"
+msgstr "Valitse oma taustaväri"
+
+msgid "Pick your own accent colour"
+msgstr "Valitse oma korostusväri"
+
+msgid "Left / Right show or hide it; OK picks it up to move it"
+msgstr "Vasen / Oikea näyttää tai piilottaa sen; OK nostaa sen siirrettäväksi"
+
+msgid "Adds a divider line to the bar; place it with Up / Down"
+msgstr "Lisää palkkiin erotinviivan; sijoita se Ylös / Alas"
+
+msgid "Shows the bar: pick, move, remove and add buttons right on it"
+msgstr "Näyttää palkin: valitse, siirrä, poista ja lisää painikkeita suoraan siinä"
+
+msgid "Adds it at the end of its side of the bar"
+msgstr "Lisää sen palkin oman puolen loppuun"
+
+msgid "OK, then press the key to use; Delete clears it"
+msgstr "OK, paina sitten käytettävää näppäintä; Delete tyhjentää sen"
+
+msgid "Back to this build's subtitle look"
+msgstr "Takaisin tämän version tekstitysulkoasuun"
+
+msgid "Volume (muted)"
+msgstr "Äänenvoimakkuus (mykistetty)"
+
+msgid "Shaders: on"
+msgstr "Varjostimet: päällä"
+
+msgid "Shaders: off"
+msgstr "Varjostimet: pois"
+
+msgid "Add a button or separator   OK open   Back done"
+msgstr "Lisää painike tai erotin   OK avaa   Takaisin valmis"
+
+msgid "This is how your subtitles look"
+msgstr "Tältä tekstityksesi näyttävät"
+
+msgid "TRACK"
+msgstr "RAITA"
+
+msgid "SOURCE"
+msgstr "LÄHDE"
+
+msgid "Custom subtitle colour"
+msgstr "Mukautettu tekstitysväri"
+
+msgid "Custom accent colour"
+msgstr "Mukautettu korostusväri"
+
+msgid "Hue"
+msgstr "Sävy"
+
+msgid "Saturation"
+msgstr "Kylläisyys"
+
+msgid "Lightness"
+msgstr "Vaaleus"
+
+msgid "A restore is waiting for the player to restart"
+msgstr "Palautus odottaa soittimen uudelleenkäynnistystä"
+
+msgid "Not backed up"
+msgstr "Ei varmuuskopioitu"
+
+msgid "T&V Mode"
+msgstr "T&V-tila"
+
+msgid "&TV"
+msgstr "&TV"
+
+msgid "TV M&inimal"
+msgstr "TV m&inimaalinen"
+
+msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
+msgstr "Tervetuloa MPC-HC TV:hen.\n\nOtetaanko suositellut TV-asetukset käyttöön?\n\nNe ottavat käyttöön TV-tilan TV-asettelulla, koko näytön avattaessa, tumman teeman, TV-logon ja TV-tekstitystyylin, poistavat MPC-HC:n omat näyttöviestit, muistavat tiedostojen kohdat ja jatkavat käynnistettäessä viimeisintä keskeneräistä tiedostoa (sama kuin asennusohjelman \"Ota suositellut TV-asetukset käyttöön\").\n\nTämä kopio tallentaa asetuksensa samaan paikkaan kuin jokainen tämän tietokoneen MPC-HC, joten nykyiset MPC-HC-asetuksesi voivat korvautua.\n\nKyllä: ota ne käyttöön nyt.   Ei: säilytä nykyiset asetukset (TV-tilan voi ottaa käyttöön myöhemmin kohdasta Näytä > TV-tila)."
+
+msgid "(default)"
+msgstr "(oletus)"
+
+msgid "Blue"
+msgstr "Sininen"
+
+msgid "Cyan"
+msgstr "Syaani"
+
+msgid "Teal"
+msgstr "Sinivihreä"
+
+msgid "Green"
+msgstr "Vihreä"
+
+msgid "Purple"
+msgstr "Violetti"
+
+msgid "Pink"
+msgstr "Vaaleanpunainen"
+
+msgid "Red"
+msgstr "Punainen"
+
+msgid "Orange"
+msgstr "Oranssi"
+
+msgid "Amber"
+msgstr "Meripihka"
+
+msgid "Grey"
+msgstr "Harmaa"
+
+msgid "Charcoal"
+msgstr "Hiilenharmaa"
+
+msgid "Black"
+msgstr "Musta"
+
+msgid "Graphite"
+msgstr "Grafiitti"
+
+msgid "Midnight blue"
+msgstr "Keskiyönsininen"
+
+msgid "Slate"
+msgstr "Liuske"
+
+msgid "Forest"
+msgstr "Metsä"
+
+msgid "Aubergine"
+msgstr "Munakoiso"
+
+msgid "Espresso"
+msgstr "Espresso"
+
+msgid "White"
+msgstr "Valkoinen"
+
+msgid "Light grey"
+msgstr "Vaaleanharmaa"
+
+msgid "Yellow"
+msgstr "Keltainen"
+
+msgid "Pale yellow"
+msgstr "Vaaleankeltainen"
+
+msgid "Outline"
+msgstr "Ääriviiva"
+
+msgid "Opaque box"
+msgstr "Peittävä laatikko"
+
+msgid "Window"
+msgstr "Ikkuna"
+
+msgid "Fast"
+msgstr "Nopea"
+
+msgid "Normal"
+msgstr "Normaali"
+
+msgid "Slow"
+msgstr "Hidas"
+
+msgid "Fastest"
+msgstr "Nopein"
+
+msgid "Slowest"
+msgstr "Hitain"
+
+msgid "Inside madVR (best for HDR passthrough)"
+msgstr "madVR:n sisällä (paras HDR-läpivientiin)"
+
+msgid "Own window (smoothest, any renderer)"
+msgstr "Oma ikkuna (sujuvin, mikä tahansa renderöijä)"
+
+msgid "Remaining"
+msgstr "Jäljellä"
+
+msgid "Time only"
+msgstr "Vain aika"
+
+msgid "After a short pause"
+msgstr "Lyhyen tauon jälkeen"
+
+msgid "Right away"
+msgstr "Heti"
+
+msgid "After OK"
+msgstr "OK:n jälkeen"
+
+msgid "Opens Info"
+msgstr "Avaa Tiedot"
+
+msgid "Opens Settings"
+msgstr "Avaa Asetukset"
+
+msgid "Opens the power menu"
+msgstr "Avaa virtavalikon"
+
+msgid "Exits fullscreen"
+msgstr "Poistuu koko näytöstä"
+
+msgid "Exits the player"
+msgstr "Lopettaa soittimen"
+
+msgid "Windows setting"
+msgstr "Windowsin asetus"
+
+msgid "Do nothing"
+msgstr "Älä tee mitään"
+
+msgid "Play the next file in the folder"
+msgstr "Toista kansion seuraava tiedosto"
+
+msgid "Go back to the start"
+msgstr "Palaa alkuun"
+
+msgid "Turn the display off"
+msgstr "Sammuta näyttö"
+
+msgid "Show controls when playback starts"
+msgstr "Näytä ohjaimet toiston alkaessa"
+
+msgid "Show controls when paused"
+msgstr "Näytä ohjaimet tauolla"
+
+msgid "When seeking, show"
+msgstr "Siirryttäessä näytä"
+
+msgid "Show controls on mouse move"
+msgstr "Näytä ohjaimet hiiren liikkuessa"
+
+msgid "madVR stats button (Ctrl+J)"
+msgstr "madVR-tilastopainike (Ctrl+J)"
+
+msgid "Video info button"
+msgstr "Videotietopainike"
+
+msgid "Audio info button"
+msgstr "Äänitietopainike"
+
+msgid "Hide controls after"
+msgstr "Piilota ohjaimet ajan jälkeen"
+
+msgid "Close menus after"
+msgstr "Sulje valikot ajan jälkeen"
+
+msgid "Skip back button"
+msgstr "Taakse hyppäävä painike"
+
+msgid "Skip forward button"
+msgstr "Eteen hyppäävä painike"
+
+msgid "Seek step (Left/Right)"
+msgstr "Siirtymäaskel (Vasen/Oikea)"
+
+msgid "Seeking speed-up when holding"
+msgstr "Kiihdytys pidettäessä"
+
+msgid "Subtitle delay step"
+msgstr "Tekstitysviiveen askel"
+
+msgid "Audio delay step"
+msgstr "Ääniviiveen askel"
+
+msgid "Menu size"
+msgstr "Valikon koko"
+
+msgid "Control bar size"
+msgstr "Ohjauspalkin koko"
+
+msgid "Text opacity"
+msgstr "Tekstin peittävyys"
+
+msgid "Accent colour"
+msgstr "Korostusväri"
+
+msgid "Accent brightness"
+msgstr "Korostuksen kirkkaus"
+
+msgid "Font"
+msgstr "Fontti"
+
+msgid "Menu background opacity"
+msgstr "Valikon taustan peittävyys"
+
+msgid "Animations"
+msgstr "Animaatiot"
+
+msgid "Key hints"
+msgstr "Näppäinvihjeet"
+
+msgid "Time right of the seek line"
+msgstr "Aika siirtymäpalkin oikealla puolella"
+
+msgid "Clock on the bar"
+msgstr "Kello palkissa"
+
+msgid "\"Ends at\" on the bar"
+msgstr "\"Päättyy\" palkissa"
+
+msgid "Jump when seeking"
+msgstr "Hyppy siirryttäessä"
+
+msgid "Button name under the selected button"
+msgstr "Painikkeen nimi valitun painikkeen alla"
+
+msgid "Draw the TV overlay"
+msgstr "Piirrä TV-peite"
+
+msgid "Smooth playhead"
+msgstr "Sujuva toistokohta"
+
+msgid "Smooth seeking when holding"
+msgstr "Sujuva siirtyminen pidettäessä"
+
+msgid "Pause screen after"
+msgstr "Taukonäyttö ajan jälkeen"
+
+msgid "Hold OK on the bar"
+msgstr "Pidä OK palkissa"
+
+msgid "Seeking stops at chapters"
+msgstr "Siirtyminen pysähtyy kappaleisiin"
+
+msgid "Pause screen"
+msgstr "Taukonäyttö"
+
+msgid "Wrap around at the ends"
+msgstr "Kierrä päissä"
+
+msgid "Keep going round while held"
+msgstr "Jatka kiertoa pidettäessä"
+
+msgid "Control bar opacity"
+msgstr "Ohjauspalkin peittävyys"
+
+msgid "Background colour"
+msgstr "Taustaväri"
+
+msgid "Control bar icon brightness"
+msgstr "Palkin kuvakkeiden kirkkaus"
+
+msgid "Control bar icon opacity"
+msgstr "Palkin kuvakkeiden peittävyys"
+
+msgid "Back with nothing open"
+msgstr "Takaisin, kun mitään ei ole auki"
+
+msgid "Resume the last file on start"
+msgstr "Jatka viimeisintä tiedostoa käynnistettäessä"
+
+msgid "Faster when holding Left / Right"
+msgstr "Nopeammin pidettäessä Vasen / Oikea"
+
+msgid "Clock"
+msgstr "Kello"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "madVR build"
+msgstr "madVR-versio"
+
+msgid "Choose the file each time"
+msgstr "Valitse tiedosto joka kerta"
+
+msgid "Report playback to the server"
+msgstr "Ilmoita toisto palvelimelle"
+
+msgid "Resume where the server says"
+msgstr "Jatka palvelimen ilmoittamasta kohdasta"
+
+msgid "Small jump"
+msgstr "Pieni hyppy"
+
+msgid "Medium jump"
+msgstr "Keskikokoinen hyppy"
+
+msgid "Big jump"
+msgstr "Iso hyppy"
+
+msgid "Size"
+msgstr "Koko"
+
+msgid "Text colour"
+msgstr "Tekstin väri"
+
+msgid "Border style"
+msgstr "Reunuksen tyyli"
+
+msgid "Outline width"
+msgstr "Ääriviivan leveys"
+
+msgid "Outline / box opacity"
+msgstr "Ääriviivan / laatikon peittävyys"
+
+msgid "Shadow"
+msgstr "Varjo"
+
+msgid "Shadow opacity"
+msgstr "Varjon peittävyys"
+
+msgid "Distance from bottom"
+msgstr "Etäisyys alareunasta"
+
+msgid "Position relative to"
+msgstr "Sijainti suhteessa"
+
+msgid "Open files in fullscreen"
+msgstr "Avaa tiedostot koko näytössä"
+
+msgid "Remember file position"
+msgstr "Muista tiedoston kohta"
+
+msgid "Leave fullscreen at the end"
+msgstr "Poistu koko näytöstä lopussa"
+
+msgid "After playback"
+msgstr "Toiston jälkeen"
+
+msgid "Override styles"
+msgstr "Ohita tyylit"
+
+msgid "Never"
+msgstr "Ei koskaan"
+
+#, c-format
+msgid "Track %d"
+msgstr "Raita %d"
+
+msgid "External file"
+msgstr "Ulkoinen tiedosto"
+
+msgid "Embedded"
+msgstr "Upotettu"
+
+msgid "English"
+msgstr "Englanti"
+
+msgid "Japanese"
+msgstr "Japani"
+
+msgid "German"
+msgstr "Saksa"
+
+msgid "French"
+msgstr "Ranska"
+
+msgid "Spanish"
+msgstr "Espanja"
+
+msgid "Italian"
+msgstr "Italia"
+
+msgid "Chinese (Simplified)"
+msgstr "Kiina (yksinkertaistettu)"
+
+msgid "Chinese (Traditional)"
+msgstr "Kiina (perinteinen)"
+
+msgid "Chinese"
+msgstr "Kiina"
+
+msgid "Korean"
+msgstr "Korea"
+
+msgid "Russian"
+msgstr "Venäjä"
+
+msgid "Portuguese"
+msgstr "Portugali"
+
+msgid "Dutch"
+msgstr "Hollanti"
+
+msgid "Swedish"
+msgstr "Ruotsi"
+
+msgid "Norwegian Bokmål"
+msgstr "Norja (bokmål)"
+
+msgid "Norwegian"
+msgstr "Norja"
+
+msgid "Danish"
+msgstr "Tanska"
+
+msgid "Finnish"
+msgstr "Suomi"
+
+msgid "Polish"
+msgstr "Puola"
+
+msgid "Czech"
+msgstr "Tšekki"
+
+msgid "Hungarian"
+msgstr "Unkari"
+
+msgid "Turkish"
+msgstr "Turkki"
+
+msgid "Greek"
+msgstr "Kreikka"
+
+msgid "Hebrew"
+msgstr "Heprea"
+
+msgid "Arabic"
+msgstr "Arabia"
+
+msgid "Hindi"
+msgstr "Hindi"
+
+msgid "Thai"
+msgstr "Thai"
+
+msgid "Vietnamese"
+msgstr "Vietnam"
+
+msgid "Indonesian"
+msgstr "Indonesia"
+
+msgid "Malay"
+msgstr "Malaiji"
+
+msgid "Ukrainian"
+msgstr "Ukraina"
+
+msgid "Romanian"
+msgstr "Romania"
+
+msgid "Bulgarian"
+msgstr "Bulgaria"
+
+msgid "Croatian"
+msgstr "Kroatia"
+
+msgid "Serbian (Latin)"
+msgstr "Serbia (latinalainen)"
+
+msgid "Serbian (Cyrillic)"
+msgstr "Serbia (kyrillinen)"
+
+msgid "Serbian"
+msgstr "Serbia"
+
+msgid "Slovak"
+msgstr "Slovakki"
+
+msgid "Slovenian"
+msgstr "Sloveeni"
+
+msgid "Lithuanian"
+msgstr "Liettua"
+
+msgid "Latvian"
+msgstr "Latvia"
+
+msgid "Estonian"
+msgstr "Viro"
+
+msgid "Icelandic"
+msgstr "Islanti"
+
+msgid "Catalan"
+msgstr "Katalaani"
+
+msgid "Basque"
+msgstr "Baski"
+
+msgid "Galician"
+msgstr "Galicia"
+
+msgid "Persian"
+msgstr "Persia"
+
+msgid "Tamil"
+msgstr "Tamili"
+
+msgid "Telugu"
+msgstr "Telugu"
+
+msgid "Bangla"
+msgstr "Bengali"
+
+msgid "Filipino"
+msgstr "Filipino"
+
+msgid "Urdu"
+msgstr "Urdu"
+
+msgid "Irish"
+msgstr "Iiri"
+
+msgid "Welsh"
+msgstr "Kymri"
+
+msgid "Albanian"
+msgstr "Albania"
+
+msgid "Macedonian"
+msgstr "Makedonia"
+
+msgid "Bosnian (Latin)"
+msgstr "Bosnia (latinalainen)"
+
+msgid "Georgian"
+msgstr "Georgia"
+
+msgid "Armenian"
+msgstr "Armenia"
+
+msgid "Kazakh"
+msgstr "Kazakki"
+
+msgid "Belarusian"
+msgstr "Valkovenäjä"
+
+msgid "Maltese"
+msgstr "Malta"
+
+msgid "Afrikaans"
+msgstr "Afrikaans"
+
+msgid "Malayalam"
+msgstr "Malajalam"
+
+msgid "Kannada"
+msgstr "Kannada"
+
+msgid "Marathi"
+msgstr "Marathi"
+
+msgid "Gujarati"
+msgstr "Gudžarati"
+
+msgid "Punjabi"
+msgstr "Pandžabi"
+
+msgid "Nepali"
+msgstr "Nepali"
+
+msgid "Sinhala"
+msgstr "Sinhala"
+
+msgid "Khmer"
+msgstr "Khmer"
+
+msgid "Lao"
+msgstr "Lao"
+
+msgid "Burmese"
+msgstr "Burma"
+
+msgid "Mongolian"
+msgstr "Mongoli"
+
+msgid "Tatar"
+msgstr "Tataari"
+
+msgid "Latin"
+msgstr "Latina"
+
+msgid "balanced"
+msgstr "tasapainoinen"
+
+msgid "low"
+msgstr "matala"
+
+msgid "medium"
+msgstr "keskitaso"
+
+msgid "high"
+msgstr "korkea"
+
+msgid "extreme"
+msgstr "äärimmäinen"
+
+msgid "insane"
+msgstr "järjetön"
+
+msgid "... or nits"
+msgstr "... tai nitit"
+
+msgid "... are below"
+msgstr "... ovat alle"
+
+msgid "side-by-side"
+msgstr "vierekkäin"
+
+msgid "top-and-bottom"
+msgstr "päällekkäin"
+
+msgid "... or if refresh is a multiple of the frame rate"
+msgstr "... tai jos virkistystaajuus on kuvataajuuden monikerta"
+
+msgid "Shown"
+msgstr "Näytetään"
+
+msgid "Hidden"
+msgstr "Piilotettu"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (mukautettu esittäjä)"
+
+msgid "Display"
+msgstr "Näyttö"
+
+msgid "Output"
+msgstr "Lähtö"
+
+msgid "Signal"
+msgstr "Signaali"
+
+msgid "Decoder"
+msgstr "Dekooderi"
+
+msgid "Codec"
+msgstr "Koodekki"
+
+msgid "Chroma"
+msgstr "Kroma"
+
+msgid "Bit rate"
+msgstr "Bittinopeus"
+
+msgid "Colour space"
+msgstr "Väriavaruus"
+
+msgid "disabled"
+msgstr "ei käytössä"
+
+msgid "off"
+msgstr "pois"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "ei mitään"
+
+msgid "Frame rate"
+msgstr "Kuvataajuus"

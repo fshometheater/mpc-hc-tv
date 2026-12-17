@@ -1,0 +1,2803 @@
+# MPC-HC TV: TV Mode's texts in Slovak
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
+# This file is distributed under the same license as the MPC-HC package.
+msgid ""
+msgstr ""
+"Project-Id-Version: MPC-HC TV\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Couldn't write the backup file"
+msgstr "Súbor zálohy sa nepodarilo zapísať"
+
+msgid "Nothing to back up"
+msgstr "Nie je čo zálohovať"
+
+#, c-format
+msgid "Saved to %s"
+msgstr "Uložené do %s"
+
+#, c-format
+msgid "not available: %s"
+msgstr "nedostupné: %s"
+
+msgid "Couldn't prepare the restore"
+msgstr "Obnovenie sa nepodarilo pripraviť"
+
+msgid "madVR restored"
+msgstr "madVR obnovený"
+
+msgid "madVR couldn't be restored"
+msgstr "madVR sa nepodarilo obnoviť"
+
+msgid "copy the shader files into the player's Shaders folder"
+msgstr "skopírujte súbory shaderov do priečinka Shaders prehrávača"
+
+msgid "Already as in the backup"
+msgstr "Už rovnaké ako v zálohe"
+
+msgid "Nothing selected to restore"
+msgstr "Nič nie je vybrané na obnovenie"
+
+msgid "TV Mode"
+msgstr "Režim TV"
+
+msgid "Keys and remote"
+msgstr "Klávesy a diaľkový ovládač"
+
+msgid "MPC-HC settings"
+msgstr "Nastavenia MPC-HC"
+
+msgid "MPC-HC shader files"
+msgstr "Súbory shaderov MPC-HC"
+
+msgid "MPC-HC recent files, resume and window positions"
+msgstr "MPC-HC: nedávne súbory, pokračovanie a umiestnenie okien"
+
+msgid "LAV Audio decoder settings"
+msgstr "Nastavenia dekodéra LAV Audio"
+
+msgid "LAV Video decoder settings (hardware decoding, output formats)"
+msgstr "Nastavenia dekodéra LAV Video (hardvérové dekódovanie, výstupné formáty)"
+
+msgid "Preferred audio and subtitle languages, which subtitles are picked"
+msgstr "Uprednostňované jazyky zvuku a titulkov, ktoré titulky sa vyberú"
+
+msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
+msgstr "Všetky nastavenia madVR (každý displej a profil) a súbory, ktoré používajú (3DLUT, kalibračné súbory)"
+
+msgid "TV Mode's look, control bar, menus and behaviour"
+msgstr "Vzhľad, ovládacia lišta, ponuky a správanie režimu TV"
+
+msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
+msgstr "Klávesy a myš MPC-HC, tlačidlá ovládača a akcie šípok režimu TV"
+
+msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
+msgstr "Všetky ostatné možnosti MPC-HC, filtre a používané shadery (prihlásenia na sťahovanie titulkov, webové rozhranie a sťahovač zostávajú z tohto PC)"
+
+msgid "The shader files in the player's Shaders folders"
+msgstr "Súbory shaderov v priečinkoch Shaders prehrávača"
+
+msgid "Recent files, resume positions, window and panel positions"
+msgstr "Nedávne súbory, pozície pokračovania, umiestnenie okien a panelov"
+
+msgid "Format"
+msgstr "Formát"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "Shaders"
+msgstr "Shadery"
+
+#, c-format
+msgid "%d part"
+msgstr "Časti: %d"
+
+#, c-format
+msgid "%d parts"
+msgstr "Časti: %d"
+
+#, c-format
+msgid "%d file"
+msgstr "Súbory: %d"
+
+#, c-format
+msgid "%d files"
+msgstr "Súbory: %d"
+
+#, c-format
+msgid "%d file left out (too big for one backup)"
+msgstr "Vynechané súbory (príliš veľké na jednu zálohu): %d"
+
+#, c-format
+msgid "%d files left out (too big for one backup)"
+msgstr "Vynechané súbory (príliš veľké na jednu zálohu): %d"
+
+msgid "Not an MPC-HC TV backup"
+msgstr "Toto nie je záloha MPC-HC TV"
+
+msgid "madVR files"
+msgstr "Súbory madVR"
+
+msgid "Shader files"
+msgstr "Súbory shaderov"
+
+#, c-format
+msgid "%d file put back"
+msgstr "Vrátené súbory: %d"
+
+#, c-format
+msgid "%d files put back"
+msgstr "Vrátené súbory: %d"
+
+#, c-format
+msgid "%d file saved in Documents\\MPC-HC TV instead"
+msgstr "Súbory uložené namiesto toho do Dokumenty\\MPC-HC TV: %d"
+
+#, c-format
+msgid "%d files saved in Documents\\MPC-HC TV instead"
+msgstr "Súbory uložené namiesto toho do Dokumenty\\MPC-HC TV: %d"
+
+#, c-format
+msgid "%d part restored when the player restarts"
+msgstr "Časti obnovené pri reštarte prehrávača: %d"
+
+#, c-format
+msgid "%d parts restored when the player restarts"
+msgstr "Časti obnovené pri reštarte prehrávača: %d"
+
+#, c-format
+msgid "%d setting left out for safety"
+msgstr "Nastavenia vynechané z bezpečnostných dôvodov: %d"
+
+#, c-format
+msgid "%d settings left out for safety"
+msgstr "Nastavenia vynechané z bezpečnostných dôvodov: %d"
+
+#, c-format
+msgid "%d file left out for safety"
+msgstr "Súbory vynechané z bezpečnostných dôvodov: %d"
+
+#, c-format
+msgid "%d files left out for safety"
+msgstr "Súbory vynechané z bezpečnostných dôvodov: %d"
+
+#, c-format
+msgid "MediaInfo: no network access for %s"
+msgstr "MediaInfo: žiadny prístup k sieti pre %s"
+
+#, c-format
+msgid "MediaInfo could not read the stream %s"
+msgstr "MediaInfo nemohol prečítať stream %s"
+
+#, c-format
+msgid "MediaInfo could not read %s"
+msgstr "MediaInfo nemohol prečítať %s"
+
+#, c-format
+msgid "Format %u"
+msgstr "Formát %u"
+
+#, c-format
+msgid "Colorimetry %u"
+msgstr "Kolorimetria %u"
+
+#, c-format
+msgid "Other (%d)"
+msgstr "Iné (%d)"
+
+msgid "Bitstream to receiver"
+msgstr "Bitstream do receivera"
+
+#, c-format
+msgid "%.0f nits (as reported by the display)"
+msgstr "%.0f nitov (podľa displeja)"
+
+#, c-format
+msgid "Bitstreaming %s (passthrough to the receiver)"
+msgstr "Bitstreaming %s (priechod do receivera)"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Audio"
+msgstr "Zvuk"
+
+msgid "Full"
+msgstr "Plný"
+
+msgid "Limited"
+msgstr "Obmedzený"
+
+msgid "SDR gamma"
+msgstr "Gama SDR"
+
+msgid "PQ (HDR10)"
+msgstr "PQ (HDR10)"
+
+msgid "sRGB (SDR)"
+msgstr "sRGB (SDR)"
+
+msgid "RESOLUTION"
+msgstr "ROZLÍŠENIE"
+
+msgid "CODEC"
+msgstr "KODEK"
+
+msgid "COLOUR"
+msgstr "FARBA"
+
+msgid "CHROMA"
+msgstr "CHROMA"
+
+msgid "FRAME RATE"
+msgstr "SNÍMKOVÁ FREKVENCIA"
+
+msgid "BIT RATE"
+msgstr "DÁTOVÝ TOK"
+
+msgid "DISPLAY"
+msgstr "DISPLEJ"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "OUTPUT"
+msgstr "VÝSTUP"
+
+msgid "COLOUR SPACE"
+msgstr "FAREBNÝ PRIESTOR"
+
+msgid "SIGNAL"
+msgstr "SIGNÁL"
+
+msgid "DECODER"
+msgstr "DEKODÉR"
+
+msgid "LANGUAGE"
+msgstr "JAZYK"
+
+msgid "CHANNELS"
+msgstr "KANÁLY"
+
+msgid "SAMPLE RATE"
+msgstr "VZORKOVACIA FREKVENCIA"
+
+msgid "DECODING"
+msgstr "DEKÓDOVANIE"
+
+msgid "None (bitstreaming)"
+msgstr "Žiadne (bitstreaming)"
+
+msgid "Lossless"
+msgstr "Bezstratový"
+
+msgid "Duration"
+msgstr "Dĺžka"
+
+msgid "Basic"
+msgstr "Základná"
+
+msgid "Extended"
+msgstr "Rozšírená"
+
+msgid "Nightmare"
+msgstr "Nočná mora"
+
+msgid "Mode"
+msgstr "Režim"
+
+msgid "HDR (madVR sends PQ)"
+msgstr "HDR (madVR posiela PQ)"
+
+msgid "Bit depth"
+msgstr "Bitová hĺbka"
+
+msgid "Signal format"
+msgstr "Formát signálu"
+
+msgid "Signal bit depth"
+msgstr "Bitová hĺbka signálu"
+
+msgid "Signal range"
+msgstr "Rozsah signálu"
+
+msgid "Colorimetry"
+msgstr "Kolorimetria"
+
+msgid "Not reported (needs an NVIDIA GPU)"
+msgstr "Nehlásené (vyžaduje GPU NVIDIA)"
+
+msgid "Peak brightness"
+msgstr "Špičkový jas"
+
+msgid "Playback"
+msgstr "Prehrávanie"
+
+msgid "Decoded size"
+msgstr "Dekódovaná veľkosť"
+
+msgid "Frame rate (output)"
+msgstr "Snímková frekvencia (výstup)"
+
+msgid "(not LAV Audio)"
+msgstr "(nie je LAV Audio)"
+
+msgid "Title"
+msgstr "Názov"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Reading media info..."
+msgstr "Načítavajú sa informácie o médiu..."
+
+msgid "No video stream"
+msgstr "Žiadny stream videa"
+
+msgid "Colour primaries"
+msgstr "Primárne farby"
+
+msgid "Transfer"
+msgstr "Prenos"
+
+msgid "Matrix"
+msgstr "Matica"
+
+msgid "Colour range"
+msgstr "Farebný rozsah"
+
+msgid "Mastering primaries"
+msgstr "Primárne farby masteringu"
+
+msgid "Mastering luminance"
+msgstr "Jas masteringu"
+
+msgid "Scan type"
+msgstr "Typ snímania"
+
+msgid "Aspect ratio"
+msgstr "Pomer strán"
+
+msgid "Stream size"
+msgstr "Veľkosť streamu"
+
+msgid "Container"
+msgstr "Kontajner"
+
+msgid "File size"
+msgstr "Veľkosť súboru"
+
+msgid "Overall bit rate"
+msgstr "Celkový dátový tok"
+
+msgid "Video (MediaInfo, complete)"
+msgstr "Video (MediaInfo, úplné)"
+
+msgid "General (MediaInfo, complete)"
+msgstr "Všeobecné (MediaInfo, úplné)"
+
+msgid "No audio stream"
+msgstr "Žiadny stream zvuku"
+
+msgid "Compression"
+msgstr "Kompresia"
+
+msgid "Delay to video"
+msgstr "Oneskorenie voči videu"
+
+msgid "Default"
+msgstr "Predvolené"
+
+msgid "Forced"
+msgstr "Vynútené"
+
+msgid "Audio (MediaInfo, complete)"
+msgstr "Zvuk (MediaInfo, úplné)"
+
+msgid "Not installed"
+msgstr "Nenainštalované"
+
+msgid "set to: test build"
+msgstr "nastavené: testovacia zostava"
+
+msgid "set to: release"
+msgstr "nastavené: vydanie"
+
+#, c-format
+msgid "Auto: %s"
+msgstr "Auto: %s"
+
+msgid "Auto (madVR not found)"
+msgstr "Auto (madVR sa nenašiel)"
+
+msgid "Release"
+msgstr "Vydanie"
+
+msgid "Test build"
+msgstr "Testovacia zostava"
+
+#, c-format
+msgid "Key 0x%02X"
+msgstr "Kláves 0x%02X"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Koniec o %s"
+
+msgid "Subtitles"
+msgstr "Titulky"
+
+msgid "Separator"
+msgstr "Oddeľovač"
+
+msgid "Chapters"
+msgstr "Kapitoly"
+
+#, c-format
+msgid "Step %.*f"
+msgstr "Krok %.*f"
+
+#, c-format
+msgid "Step %d"
+msgstr "Krok %d"
+
+msgid "madVR didn't take the change - nothing was removed"
+msgstr "madVR zmenu neprijal - nič nebolo odstránené"
+
+#, c-format
+msgid "Press OK again to reset %d setting"
+msgstr "Stlačte znova OK na obnovenie nastavení (%d)"
+
+#, c-format
+msgid "Press OK again to reset %d settings"
+msgstr "Stlačte znova OK na obnovenie nastavení (%d)"
+
+msgid "Already in madVR's list"
+msgstr "Už je v zozname madVR"
+
+#, c-format
+msgid "madVR display modes: %d"
+msgstr "Režimy zobrazenia madVR: %d"
+
+msgid "madVR didn't take the list - nothing was changed"
+msgstr "madVR zoznam neprijal - nič sa nezmenilo"
+
+#, c-format
+msgid "madVR display modes set: %s"
+msgstr "Režimy zobrazenia madVR nastavené: %s"
+
+msgid "madVR didn't take the list - set it in madVR's window"
+msgstr "madVR zoznam neprijal - nastavte ho v okne madVR"
+
+msgid "madVR's folder wasn't found"
+msgstr "Priečinok madVR sa nenašiel"
+
+msgid "madVR's settings window couldn't be opened"
+msgstr "Okno nastavení madVR sa nepodarilo otvoriť"
+
+#, c-format
+msgid "Hold %s"
+msgstr "Podržať %s"
+
+msgid "Exit"
+msgstr "Koniec"
+
+#, c-format
+msgid "Chapter %d"
+msgstr "Kapitola %d"
+
+#, c-format
+msgid "%s with %s"
+msgstr "%s, %s"
+
+#, c-format
+msgid "%s (installed: %s)"
+msgstr "%s (nainštalované: %s)"
+
+#, c-format
+msgid "No backups in %s"
+msgstr "Žiadne zálohy v %s"
+
+msgid "Off"
+msgstr "Vyp."
+
+#, c-format
+msgid "In madVR: %d modes (no switching)"
+msgstr "V madVR režimov: %d (bez prepínania)"
+
+#, c-format
+msgid "In madVR: %d mode"
+msgstr "V madVR režimov: %d"
+
+#, c-format
+msgid "In madVR: %d modes"
+msgstr "V madVR režimov: %d"
+
+#, c-format
+msgid "%d on"
+msgstr "Zapnuté: %d"
+
+msgid "(not in use)"
+msgstr "(nepoužíva sa)"
+
+#, c-format
+msgid "Now playing with %s"
+msgstr "Prehráva sa cez %s"
+
+#, c-format
+msgid "%s didn't accept these shaders"
+msgstr "%s tieto shadery neprijal"
+
+msgid "(not available)"
+msgstr "(nedostupné)"
+
+msgid "(in use)"
+msgstr "(používa sa)"
+
+msgid "No shaders in the current shader preset (Play > Shaders)"
+msgstr "V aktuálnej sade shaderov nie sú žiadne shadery (Prehrávanie > Shadery)"
+
+#, c-format
+msgid "%s%s pick   %s move   OK remove...   Back return"
+msgstr "%s%s výber   %s posun   OK odstrániť...   Späť zavrieť"
+
+#, c-format
+msgid "%s%s %s   OK done   %s next setting"
+msgstr "%s%s %s   OK hotovo   %s ďalšie nastavenie"
+
+msgid "step size"
+msgstr "veľkosť kroku"
+
+msgid "change"
+msgstr "zmeniť"
+
+#, c-format
+msgid "OK %s   %s%s pick   %s next setting   Back done"
+msgstr "OK %s   %s%s výber   %s ďalšie nastavenie   Späť hotovo"
+
+msgid "on / off"
+msgstr "zap. / vyp."
+
+msgid "full list"
+msgstr "celý zoznam"
+
+msgid "mini view"
+msgstr "mini zobrazenie"
+
+#, c-format
+msgid "%s next setting   OK %s   Back full list"
+msgstr "%s ďalšie nastavenie   OK %s   Späť celý zoznam"
+
+msgid "select"
+msgstr "vybrať"
+
+#, c-format
+msgid "%s move   %s%s change   OK list   Back return"
+msgstr "%s posun   %s%s zmeniť   OK zoznam   Späť zavrieť"
+
+#, c-format
+msgid "%s move   %s%s change   Back return"
+msgstr "%s posun   %s%s zmeniť   Späť zavrieť"
+
+#, c-format
+msgid "%s move   %s%s column   OK %s   Back return"
+msgstr "%s posun   %s%s stĺpec   OK %s   Späť zavrieť"
+
+#, c-format
+msgid "%s move   OK %s   Back return"
+msgstr "%s posun   OK %s   Späť zavrieť"
+
+#, c-format
+msgid "%s move   %s%s change   OK open   Back return"
+msgstr "%s posun   %s%s zmeniť   OK otvoriť   Späť zavrieť"
+
+#, c-format
+msgid "%s%s pick   OK remove   Back done"
+msgstr "%s%s výber   OK odstrániť   Späť hotovo"
+
+#, c-format
+msgid "%s%s choose   OK do it   Back cancel"
+msgstr "%s%s výber   OK vykonať   Späť zrušiť"
+
+#, c-format
+msgid "%s move   OK choices   Back return"
+msgstr "%s posun   OK voľby   Späť zavrieť"
+
+#, c-format
+msgid "%s move button   OK drop"
+msgstr "%s posunúť tlačidlo   OK pustiť"
+
+#, c-format
+msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
+msgstr "%s posun   %s%s zobraziť / skryť   OK vziať a preradiť   Späť zavrieť"
+
+#, c-format
+msgid "%s move   OK on / off   %s%s value   Back return"
+msgstr "%s posun   OK zap. / vyp.   %s%s hodnota   Späť zavrieť"
+
+#, c-format
+msgid "Back %d s"
+msgstr "Späť o %d s"
+
+#, c-format
+msgid "Forward %d s"
+msgstr "Dopredu o %d s"
+
+msgid "Pause"
+msgstr "Pozastaviť"
+
+msgid "Play"
+msgstr "Prehrať"
+
+#, c-format
+msgid "%s   %s%s move   OK put down"
+msgstr "%s   %s%s posunúť   OK pustiť"
+
+#, c-format
+msgid "%s   OK move   %s remove   Back done"
+msgstr "%s   OK posunúť   %s odstrániť   Späť hotovo"
+
+#, c-format
+msgid "%s   OK move   Back done"
+msgstr "%s   OK posunúť   Späť hotovo"
+
+#, c-format
+msgid "%s scroll   %s%s level   OK %s   Back return"
+msgstr "%s posúvanie   %s%s úroveň   OK %s   Späť zavrieť"
+
+#, c-format
+msgid "%s%s level   OK %s   Back return"
+msgstr "%s%s úroveň   OK %s   Späť zavrieť"
+
+#, c-format
+msgid "%s choose   %s%s adjust   Back done"
+msgstr "%s výber   %s%s upraviť   Späť hotovo"
+
+msgid "PAUSED"
+msgstr "POZASTAVENÉ"
+
+#, c-format
+msgid "Backed up at %s"
+msgstr "Zálohované o %s"
+
+#, c-format
+msgid "Not an MPC-HC TV backup: %s"
+msgstr "Toto nie je záloha MPC-HC TV: %s"
+
+msgid "EVR (custom presenter)"
+msgstr "EVR (vlastný prezentér)"
+
+msgid "Other (Options > Output)"
+msgstr "Iný (Možnosti > Výstup)"
+
+msgid "TV menu"
+msgstr "Ponuka TV"
+
+msgid "Show the control bar"
+msgstr "Zobraziť ovládaciu lištu"
+
+msgid "Audio list"
+msgstr "Zoznam zvukových stôp"
+
+msgid "Subtitles list"
+msgstr "Zoznam titulkov"
+
+msgid "Back (extra key)"
+msgstr "Späť (ďalší kláves)"
+
+msgid "OK (extra key)"
+msgstr "OK (ďalší kláves)"
+
+msgid "TV Mode on / off"
+msgstr "Režim TV zap. / vyp."
+
+msgid "Play / pause"
+msgstr "Prehrať / pozastaviť"
+
+msgid "Stop"
+msgstr "Zastaviť"
+
+msgid "Next chapter / file"
+msgstr "Ďalšia kapitola / súbor"
+
+msgid "Previous chapter / file"
+msgstr "Predchádzajúca kapitola / súbor"
+
+msgid "Next frame"
+msgstr "Ďalšia snímka"
+
+msgid "Previous frame"
+msgstr "Predchádzajúca snímka"
+
+msgid "Faster"
+msgstr "Rýchlejšie"
+
+msgid "Slower"
+msgstr "Pomalšie"
+
+msgid "Normal speed"
+msgstr "Normálna rýchlosť"
+
+msgid "A-B repeat"
+msgstr "Opakovanie A-B"
+
+msgid "Jumps"
+msgstr "Skoky"
+
+msgid "Small jump forward"
+msgstr "Malý skok dopredu"
+
+msgid "Small jump back"
+msgstr "Malý skok späť"
+
+msgid "Medium jump forward"
+msgstr "Stredný skok dopredu"
+
+msgid "Medium jump back"
+msgstr "Stredný skok späť"
+
+msgid "Big jump forward"
+msgstr "Veľký skok dopredu"
+
+msgid "Big jump back"
+msgstr "Veľký skok späť"
+
+msgid "Volume up"
+msgstr "Zosilniť"
+
+msgid "Volume down"
+msgstr "Zoslabiť"
+
+msgid "Mute"
+msgstr "Stlmiť"
+
+msgid "Next audio track"
+msgstr "Ďalšia zvuková stopa"
+
+msgid "Previous audio track"
+msgstr "Predchádzajúca zvuková stopa"
+
+msgid "Subtitles on / off"
+msgstr "Titulky zap. / vyp."
+
+msgid "Next subtitle track"
+msgstr "Ďalšie titulky"
+
+msgid "Previous subtitle track"
+msgstr "Predchádzajúce titulky"
+
+msgid "Subtitle delay +"
+msgstr "Oneskorenie titulkov +"
+
+msgid "Subtitle delay -"
+msgstr "Oneskorenie titulkov -"
+
+msgid "Picture"
+msgstr "Obraz"
+
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+msgid "Next aspect ratio"
+msgstr "Ďalší pomer strán"
+
+msgid "Zoom: normal"
+msgstr "Zväčšenie: normálne"
+
+msgid "Zoom: touch window from inside"
+msgstr "Zväčšenie: dotknúť sa okna zvnútra"
+
+msgid "Zoom: touch window from outside"
+msgstr "Zväčšenie: dotknúť sa okna zvonka"
+
+msgid "Player"
+msgstr "Prehrávač"
+
+msgid "Show the time (MPC-HC message)"
+msgstr "Zobraziť čas (správa MPC-HC)"
+
+msgid "Show the file name (MPC-HC message)"
+msgstr "Zobraziť názov súboru (správa MPC-HC)"
+
+msgid "Close the file"
+msgstr "Zavrieť súbor"
+
+msgid "Exit the player"
+msgstr "Ukončiť prehrávač"
+
+msgid "Not set"
+msgstr "Nenastavené"
+
+msgid "Appearance"
+msgstr "Vzhľad"
+
+msgid "Look"
+msgstr "Štýl"
+
+msgid "Menus"
+msgstr "Ponuky"
+
+msgid "Motion and drawing"
+msgstr "Pohyb a vykresľovanie"
+
+msgid "Control bar"
+msgstr "Ovládacia lišta"
+
+msgid "When it shows"
+msgstr "Kedy sa zobrazí"
+
+msgid "What's on it"
+msgstr "Čo na nej je"
+
+msgid "Button actions"
+msgstr "Akcie tlačidiel"
+
+msgid "Starting"
+msgstr "Spustenie"
+
+msgid "When paused"
+msgstr "Pri pozastavení"
+
+msgid "At the end of a file"
+msgstr "Na konci súboru"
+
+msgid "Keys"
+msgstr "Klávesy"
+
+msgid "Jellyfin / Emby / Plex streams"
+msgstr "Streamy Jellyfin / Emby / Plex"
+
+msgid "Seeking"
+msgstr "Posúvanie"
+
+msgid "Left / Right"
+msgstr "Vľavo / Vpravo"
+
+msgid "Jump distances (keys)"
+msgstr "Dĺžky skokov (klávesy)"
+
+msgid "Audio and subtitles"
+msgstr "Zvuk a titulky"
+
+msgid "Button / key mapping"
+msgstr "Priradenie tlačidiel / klávesov"
+
+msgid "Colour of the highlight, the seek line and the focus circle"
+msgstr "Farba zvýraznenia, posuvníka a krúžku zamerania"
+
+msgid "Darker or lighter version of the accent colour"
+msgstr "Tmavšia alebo svetlejšia verzia farby zvýraznenia"
+
+msgid "Font of all TV menus, the bar and the info panels"
+msgstr "Písmo všetkých ponúk TV, lišty a informačných panelov"
+
+msgid "How much of the picture shows through the menus (text stays solid)"
+msgstr "Ako veľmi obraz presvitá ponukami (text zostáva plný)"
+
+msgid "How much of the picture shows through the control bar (text stays solid)"
+msgstr "Ako veľmi obraz presvitá ovládacou lištou (text zostáva plný)"
+
+msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgstr "Farba za ponukami a lištou; Vlastná použije farbu nižšie"
+
+msgid "Dims the bar's icons; the selected button stays bright (shown below)"
+msgstr "Stlmí ikony lišty; vybrané tlačidlo zostane jasné (zobrazené nižšie)"
+
+msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
+msgstr "Spriehľadní ikony lišty; vybrané tlačidlo zostane plné (zobrazené nižšie)"
+
+msgid "Size of the menus and lists"
+msgstr "Veľkosť ponúk a zoznamov"
+
+msgid "Size of the control bar (shown below while this is selected)"
+msgstr "Veľkosť ovládacej lišty (zobrazená nižšie, kým je toto vybrané)"
+
+msgid "The line of key hints at the bottom of the menus"
+msgstr "Riadok nápovedy klávesov dole v ponukách"
+
+msgid "Close a menu on its own after this long without a key"
+msgstr "Zavrieť ponuku samo po tomto čase bez stlačenia klávesu"
+
+msgid "Up on the first row goes to the last, Down on the last to the first"
+msgstr "Nahor na prvom riadku prejde na posledný, nadol na poslednom na prvý"
+
+msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
+msgstr "Aj pri držaní klávesu: zoznam pokračuje dokola namiesto zastavenia na konci"
+
+msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
+msgstr "Držanie Vľavo / Vpravo na hodnote madVR ju mení tým rýchlejšie, čím dlhšie držíte"
+
+msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
+msgstr "Hodiny, „Koniec o“ a obrazovka pozastavenia: formát Windows, 24-hodinový alebo 12-hodinový"
+
+msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
+msgstr "Čo prehrávač zobrazí bez súboru: logo MPC-HC, logo MPC-HC TV alebo nič (čierna)"
+
+msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgstr "Pre ktorý madVR sú stránky madVR; Auto ho rozpozná podľa súboru madVR"
+
+msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
+msgstr "Vyp.: zálohy idú do Dokumenty\\MPC-HC TV\\Backups a obnovenie ich vypíše. Zap.: zakaždým okno súboru"
+
+msgid "Fades, slides and glides; Off makes every change instant"
+msgstr "Prelínania, posuny a plynulé prechody; Vyp. urobí každú zmenu okamžitou"
+
+msgid "The playhead dot glides to its new place; off for slower PCs"
+msgstr "Bod prehrávania plynulo prejde na nové miesto; na pomalších PC vypnite"
+
+msgid "Own window works with any renderer; inside madVR for HDR passthrough"
+msgstr "Vlastné okno funguje s každým rendererom; vnútri madVR pre priechod HDR"
+
+msgid "Show the bar when a file starts playing"
+msgstr "Zobraziť lištu pri spustení súboru"
+
+msgid "Show the bar while paused"
+msgstr "Zobraziť lištu pri pozastavení"
+
+msgid "A card with the title, time and end time after a while paused"
+msgstr "Karta s názvom, časom a časom konca po chvíli pozastavenia"
+
+msgid "How long paused (without a key) before the pause screen shows"
+msgstr "Ako dlho pozastavené (bez klávesu), kým sa zobrazí obrazovka pozastavenia"
+
+msgid "Moving the mouse over the picture shows the bar"
+msgstr "Pohyb myši nad obrazom zobrazí lištu"
+
+msgid "Hide the bar after this long without a key while playing"
+msgstr "Skryť lištu pri prehrávaní po tomto čase bez klávesu"
+
+msgid "Right of the seek line: the length, or the time left"
+msgstr "Vpravo od posuvníka: dĺžka alebo zostávajúci čas"
+
+msgid "The current time on the bar"
+msgstr "Aktuálny čas na lište"
+
+msgid "When the file will end, on the bar"
+msgstr "Kedy súbor skončí, na lište"
+
+msgid "The name of the selected button, under it"
+msgstr "Názov vybraného tlačidla pod ním"
+
+msgid "Holding OK on the bar opens a page; a short OK acts when let go"
+msgstr "Držanie OK na lište otvorí stránku; krátke OK zapôsobí po uvoľnení"
+
+msgid "What Back / Esc does when no menu or bar is showing"
+msgstr "Čo robí Späť / Esc, keď nie je zobrazená ponuka ani lišta"
+
+msgid "Started without a file: carry on with the last one if it was stopped part-way"
+msgstr "Spustené bez súboru: pokračovať posledným, ak bol zastavený v polovici"
+
+msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
+msgstr "MPC-HC pokračuje tam, kde bol súbor zastavený (vyp., ak pokračovanie riadi mediálny server)"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
+msgstr "Pri prehrávaní streamu Jellyfin / Emby / Plex ho server zobrazí ako prehrávaný a uchová pozíciu"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
+msgstr "Pri prehrávaní streamu Jellyfin / Emby / Plex začať tam, kde bol naposledy zastavený"
+
+msgid "Files open in fullscreen"
+msgstr "Súbory sa otvárajú na celej obrazovke"
+
+msgid "Back to the window when a file has played to the end"
+msgstr "Vrátiť sa do okna, keď súbor dohrá do konca"
+
+msgid "What happens when a file has played to the end"
+msgstr "Čo sa stane, keď súbor dohrá do konca"
+
+msgid "How far the skip back button goes"
+msgstr "Ako ďaleko skáče tlačidlo skoku späť"
+
+msgid "How far the skip forward button goes"
+msgstr "Ako ďaleko skáče tlačidlo skoku dopredu"
+
+msgid "What Left / Right show while seeking during playback"
+msgstr "Čo Vľavo / Vpravo zobrazia pri posúvaní počas prehrávania"
+
+msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
+msgstr "Skočiť po uvoľnení, pri každom stlačení, alebo len po OK (Späť zruší)"
+
+msgid "How far one Left / Right press moves"
+msgstr "Ako ďaleko posunie jedno stlačenie Vľavo / Vpravo"
+
+msgid "Holding Left / Right moves faster the longer it's held"
+msgstr "Držanie Vľavo / Vpravo posúva tým rýchlejšie, čím dlhšie držíte"
+
+msgid "Holding Left / Right glides the preview; off for slower PCs"
+msgstr "Držanie Vľavo / Vpravo plynulo posúva náhľad; na pomalších PC vypnite"
+
+msgid "A press landing within 5 s of the next chapter stops on it"
+msgstr "Stlačenie, ktoré skončí do 5 s pred ďalšou kapitolou, sa na nej zastaví"
+
+msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
+msgstr "Vlastné skoky MPC-HC pre klávesy nastavené v Priradení tlačidiel / klávesov"
+
+msgid "How much one Left / Right press changes the audio delay"
+msgstr "O koľko jedno stlačenie Vľavo / Vpravo zmení oneskorenie zvuku"
+
+msgid "How much one Left / Right press changes the subtitle delay"
+msgstr "O koľko jedno stlačenie Vľavo / Vpravo zmení oneskorenie titulkov"
+
+msgid "Font of the subtitles"
+msgstr "Písmo titulkov"
+
+msgid "Size of the subtitles"
+msgstr "Veľkosť titulkov"
+
+msgid "Colour of the subtitle text"
+msgstr "Farba textu titulkov"
+
+msgid "How solid the subtitle text is"
+msgstr "Krytie textu titulkov"
+
+msgid "An outline around the letters, or a box behind them"
+msgstr "Obrys okolo písmen alebo rámček za nimi"
+
+msgid "Thickness of the outline (or the box's padding)"
+msgstr "Hrúbka obrysu (alebo okraj rámčeka)"
+
+msgid "How solid the outline or box is"
+msgstr "Krytie obrysu alebo rámčeka"
+
+msgid "Distance of the shadow; 0 = no shadow"
+msgstr "Vzdialenosť tieňa; 0 = bez tieňa"
+
+msgid "How solid the shadow is"
+msgstr "Krytie tieňa"
+
+msgid "Distance of the subtitles from the bottom"
+msgstr "Vzdialenosť titulkov od spodného okraja"
+
+msgid "Place subtitles in the window or on the picture"
+msgstr "Umiestniť titulky do okna alebo na obraz"
+
+msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgstr "Titulky s vlastnými písmami a farbami použijú namiesto toho tento štýl (nápisy stratia svoj vzhľad)"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Border"
+msgstr "Okraj"
+
+msgid "Position"
+msgstr "Pozícia"
+
+msgid "Styled subtitles"
+msgstr "Štýlované titulky"
+
+msgid "Not available"
+msgstr "Nedostupné"
+
+msgid "Previous"
+msgstr "Predchádzajúci"
+
+msgid "Skip back"
+msgstr "Skok späť"
+
+msgid "Skip forward"
+msgstr "Skok dopredu"
+
+msgid "Next"
+msgstr "Ďalší"
+
+msgid "Info"
+msgstr "Informácie"
+
+msgid "Audio info"
+msgstr "Informácie o zvuku"
+
+msgid "Volume"
+msgstr "Hlasitosť"
+
+msgid "Power menu"
+msgstr "Ponuka napájania"
+
+msgid "Frame matching"
+msgstr "Prispôsobenie frekvencie"
+
+msgid "Let madVR decide"
+msgstr "Nechať rozhodnúť madVR"
+
+msgid "Passthrough to display"
+msgstr "Priechod do displeja"
+
+msgid "Tone map (pixel shaders)"
+msgstr "Mapovanie tónov (pixel shadery)"
+
+msgid "Tone map (external 3DLUT)"
+msgstr "Mapovanie tónov (externý 3DLUT)"
+
+msgid "Send HDR metadata to the display"
+msgstr "Posielať metadáta HDR do displeja"
+
+msgid "Tone mapping"
+msgstr "Mapovanie tónov"
+
+msgid "Display peak luminance"
+msgstr "Špičkový jas displeja"
+
+msgid "Tone mapping curve"
+msgstr "Krivka mapovania tónov"
+
+msgid "Arve custom curve"
+msgstr "Vlastná krivka Arve"
+
+msgid "Custom curve peak nits"
+msgstr "Špičkové nity vlastnej krivky"
+
+msgid "Custom curve diffuse white"
+msgstr "Difúzna biela vlastnej krivky"
+
+msgid "Measure each frame's peak luminance"
+msgstr "Merať špičkový jas každej snímky"
+
+msgid "10,000 nits"
+msgstr "10 000 nitov"
+
+msgid "static metadata"
+msgstr "statické metadáta"
+
+msgid "measured peak"
+msgstr "nameraná špička"
+
+msgid "Desaturation"
+msgstr "Desaturácia"
+
+msgid "Limit gamut"
+msgstr "Obmedziť gamut"
+
+msgid "Global desaturation"
+msgstr "Globálna desaturácia"
+
+msgid "(recommended)"
+msgstr "(odporúčané)"
+
+msgid "Highlight saturation"
+msgstr "Sýtosť svetiel"
+
+msgid "Color tweaks for fire & explosions"
+msgstr "Úpravy farieb pre oheň a výbuchy"
+
+msgid "high strength"
+msgstr "vysoká sila"
+
+msgid "Highlight recovery"
+msgstr "Obnova svetiel"
+
+msgid "very high"
+msgstr "veľmi vysoká"
+
+msgid "are you nuts!?"
+msgstr "zbláznili ste sa!?"
+
+msgid "Highlight recovery strength"
+msgstr "Sila obnovy svetiel"
+
+msgid "Contrast recovery"
+msgstr "Obnova kontrastu"
+
+msgid "Shadow recovery"
+msgstr "Obnova tieňov"
+
+msgid "Dynamic clipping"
+msgstr "Dynamické orezanie"
+
+msgid "Dynamic clipping value"
+msgstr "Hodnota dynamického orezania"
+
+msgid "Clip at 4000 nits"
+msgstr "Orezať na 4000 nitoch"
+
+msgid "Use \"Stim\" lum method"
+msgstr "Použiť metódu jasu „Stim“"
+
+msgid "Output video in HDR format"
+msgstr "Vysielať video vo formáte HDR"
+
+msgid "Scene detection"
+msgstr "Detekcia scén"
+
+msgid "No scene change if APL within"
+msgstr "Žiadna zmena scény, ak je APL v rozmedzí"
+
+msgid "Adjust scene cut for APL"
+msgstr "Prispôsobiť strih scény podľa APL"
+
+msgid "No brightening"
+msgstr "Bez zosvetlenia"
+
+msgid "No darkening"
+msgstr "Bez stmavenia"
+
+msgid "Flicker protection"
+msgstr "Ochrana proti blikaniu"
+
+msgid "Flicker protection time"
+msgstr "Doba ochrany proti blikaniu"
+
+msgid "Shadow recovery only if % of pixels"
+msgstr "Obnova tieňov, len ak % pixelov"
+
+msgid "Curve"
+msgstr "Krivka"
+
+msgid "TM curve"
+msgstr "Krivka TM"
+
+msgid "Punch"
+msgstr "Punch"
+
+msgid "Use custom TM curves"
+msgstr "Použiť vlastné krivky TM"
+
+msgid "Brightness adjustment speed"
+msgstr "Rýchlosť úpravy jasu"
+
+msgid "No difference"
+msgstr "Bez rozdielu"
+
+msgid "20% difference"
+msgstr "Rozdiel 20 %"
+
+msgid "50% difference"
+msgstr "Rozdiel 50 %"
+
+msgid "100% difference"
+msgstr "Rozdiel 100 %"
+
+msgid "200% difference"
+msgstr "Rozdiel 200 %"
+
+msgid "400% difference"
+msgstr "Rozdiel 400 %"
+
+msgid "800% difference"
+msgstr "Rozdiel 800 %"
+
+msgid "Flicker risk multiplier"
+msgstr "Násobiteľ rizika blikania"
+
+msgid "Dynamic"
+msgstr "Dynamický"
+
+msgid "Dynamic target nits"
+msgstr "Dynamické cieľové nity"
+
+msgid "Dynamic target nits value"
+msgstr "Hodnota dynamických cieľových nitov"
+
+msgid "Don't add peak nits"
+msgstr "Nepripočítavať špičkové nity"
+
+msgid "No compression limit"
+msgstr "Bez limitu kompresie"
+
+msgid "Detail threshold"
+msgstr "Prah detailov"
+
+msgid "Sky strength"
+msgstr "Sila oblohy"
+
+msgid "Sky max width"
+msgstr "Max. šírka oblohy"
+
+msgid "Sky hill height min"
+msgstr "Min. výška kopcov oblohy"
+
+msgid "Sky hill height max"
+msgstr "Max. výška kopcov oblohy"
+
+msgid "Calibration"
+msgstr "Kalibrácia"
+
+msgid "disable calibration controls for this display"
+msgstr "vypnúť nastavenia kalibrácie pre tento displej"
+
+msgid "Disabled"
+msgstr "Vypnuté"
+
+msgid "this display is already calibrated"
+msgstr "tento displej je už nakalibrovaný"
+
+msgid "Already calibrated"
+msgstr "Už nakalibrované"
+
+msgid "calibrate this display by using yCMS"
+msgstr "kalibrovať tento displej pomocou yCMS"
+
+msgid "calibrate this display by using an external 3dlut file"
+msgstr "kalibrovať tento displej externým súborom 3DLUT"
+
+msgid "External 3DLUT"
+msgstr "Externý 3DLUT"
+
+msgid "Disable GPU gamma ramps"
+msgstr "Vypnúť gama rampy GPU"
+
+msgid "Primaries / gamut"
+msgstr "Primárne farby / gamut"
+
+msgid "BT.709 (HD)"
+msgstr "BT.709 (HD)"
+
+msgid "BT.601 (SD)"
+msgstr "BT.601 (SD)"
+
+msgid "BT.2020 (UHD)"
+msgstr "BT.2020 (UHD)"
+
+msgid "something else"
+msgstr "niečo iné"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Transfer function / gamma"
+msgstr "Prenosová funkcia / gama"
+
+msgid "pure power curve"
+msgstr "čistá mocninová krivka"
+
+msgid "BT.709/601 curve"
+msgstr "krivka BT.709/601"
+
+msgid "Gamma value"
+msgstr "Hodnota gama"
+
+msgid "Report BT.2020 to display (Nvidia)"
+msgstr "Hlásiť displeju BT.2020 (Nvidia)"
+
+msgid "RGB output levels"
+msgstr "Výstupné úrovne RGB"
+
+msgid "PC Levels"
+msgstr "Úrovne PC"
+
+msgid "PC levels (0-255)"
+msgstr "Úrovne PC (0-255)"
+
+msgid "TV Levels"
+msgstr "Úrovne TV"
+
+msgid "TV levels (16-235)"
+msgstr "Úrovne TV (16-235)"
+
+msgid "Custom"
+msgstr "Vlastná"
+
+msgid "Custom black"
+msgstr "Vlastná čierna"
+
+msgid "Custom white"
+msgstr "Vlastná biela"
+
+msgid "Native display bitdepth"
+msgstr "Natívna bitová hĺbka displeja"
+
+msgid "3 bit"
+msgstr "3 bity"
+
+msgid "4 bit"
+msgstr "4 bity"
+
+msgid "5 bit"
+msgstr "5 bitov"
+
+msgid "6 bit"
+msgstr "6 bitov"
+
+msgid "7 bit"
+msgstr "7 bitov"
+
+msgid "8 bit"
+msgstr "8 bitov"
+
+msgid "9 bit"
+msgstr "9 bitov"
+
+msgid "10 bit or higher"
+msgstr "10 bitov alebo viac"
+
+msgid "3D format"
+msgstr "Formát 3D"
+
+msgid "line alternative"
+msgstr "striedanie riadkov"
+
+msgid "column alternative"
+msgstr "striedanie stĺpcov"
+
+msgid "Swap left / right eye"
+msgstr "Vymeniť ľavé / pravé oko"
+
+msgid "Smooth motion"
+msgstr "Plynulý pohyb"
+
+msgid "Use it"
+msgstr "Použiť"
+
+msgid "Only if there would be judder"
+msgstr "Len ak by obraz trhal"
+
+msgid "Always"
+msgstr "Vždy"
+
+msgid "Sharpen edges"
+msgstr "Zaostrenie hrán"
+
+msgid "Sharpen edges strength"
+msgstr "Sila zaostrenia hrán"
+
+msgid "Crispen edges"
+msgstr "Zvýraznenie hrán"
+
+msgid "Crispen edges strength"
+msgstr "Sila zvýraznenia hrán"
+
+msgid "Crispen edges in linear light"
+msgstr "Zvýraznenie hrán v lineárnom svetle"
+
+msgid "Thin edges"
+msgstr "Stenčenie hrán"
+
+msgid "Thin edges strength"
+msgstr "Sila stenčenia hrán"
+
+msgid "Enhance detail"
+msgstr "Zvýraznenie detailov"
+
+msgid "Enhance detail strength"
+msgstr "Sila zvýraznenia detailov"
+
+msgid "Anti-bloating filter"
+msgstr "Filter anti-bloating"
+
+msgid "Anti-bloating strength"
+msgstr "Sila anti-bloating"
+
+msgid "Anti-ringing filter"
+msgstr "Filter anti-ringing"
+
+msgid "Soften edges"
+msgstr "Zmäkčenie hrán"
+
+msgid "Soften edges strength"
+msgstr "Sila zmäkčenia hrán"
+
+msgid "Add grain"
+msgstr "Pridať zrno"
+
+msgid "Add grain strength"
+msgstr "Sila zrna"
+
+msgid "Refine only once after upscaling"
+msgstr "Vylepšiť len raz po zväčšení"
+
+msgid "Optimize subtitles for performance instead of quality"
+msgstr "Optimalizovať titulky pre výkon namiesto kvality"
+
+msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
+msgstr "Použiť zväčšenie chroma DXVA pri natívnom dekódovaní DXVA"
+
+msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
+msgstr "Použiť zväčšenie chroma DXVA pri odstraňovaní prekladania DXVA"
+
+msgid "Don't use linear light for dithering"
+msgstr "Nepoužívať lineárne svetlo pre dithering"
+
+msgid "Don't analyze gradient angles for debanding"
+msgstr "Neanalyzovať uhly prechodov pri debandingu"
+
+msgid "Don't rerender frames when fade in / out is detected"
+msgstr "Nevykresľovať znova snímky pri zistenom prelínaní"
+
+msgid "Scale chroma separately, if it saves performance"
+msgstr "Škálovať chroma zvlášť, ak to šetrí výkon"
+
+msgid "Compromise on HDR tone & gamut mapping accuracy"
+msgstr "Kompromis v presnosti mapovania tónov a gamutu HDR"
+
+msgid "Compromise on HDR luminance channel quality"
+msgstr "Kompromis v kvalite kanála jasu HDR"
+
+msgid "Don't measure HDR frame peak luminance"
+msgstr "Nemerať špičkový jas snímok HDR"
+
+msgid "Lose BTB and WTW if it improves performance"
+msgstr "Stratiť BTB a WTW, ak to zlepší výkon"
+
+msgid "Don't use linear light for smooth motion frame blending"
+msgstr "Nepoužívať lineárne svetlo pre prelínanie snímok plynulého pohybu"
+
+msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgstr "Použiť 10-bitový buffer chroma namiesto 16-bitového"
+
+msgid "Use 10-bit image buffer instead of 16-bit"
+msgstr "Použiť 10-bitový buffer obrazu namiesto 16-bitového"
+
+msgid "Run custom pixel shaders in video levels instead of PC levels"
+msgstr "Spúšťať vlastné pixel shadery v úrovniach videa namiesto PC"
+
+msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgstr "Ukladať výsledky vlastných pixel shaderov do 16-bitového buffera namiesto 32-bitového"
+
+msgid "Should not be used"
+msgstr "Nemalo by sa používať"
+
+msgid "Use half frame rate for DXVA deinterlacing"
+msgstr "Polovičná snímková frekvencia pre odstraňovanie prekladania DXVA"
+
+msgid "Trust DXVA color & levels conversion"
+msgstr "Dôverovať prevodu farieb a úrovní DXVA"
+
+msgid "madVR  HDR"
+msgstr "madVR  HDR"
+
+msgid "madVR  Calibration"
+msgstr "madVR  Kalibrácia"
+
+msgid "madVR  Properties"
+msgstr "madVR  Vlastnosti"
+
+msgid "madVR  Smooth motion"
+msgstr "madVR  Plynulý pohyb"
+
+msgid "madVR  Upscaling refinement"
+msgstr "madVR  Vylepšenie pri zväčšení"
+
+msgid "madVR  Image enhancements"
+msgstr "madVR  Vylepšenie obrazu"
+
+msgid "madVR  Display modes"
+msgstr "madVR  Režimy zobrazenia"
+
+msgid "madVR  Trade quality for performance"
+msgstr "madVR  Kvalita za výkon"
+
+msgid "madVR settings"
+msgstr "Nastavenia madVR"
+
+msgid "Several madVR devices match this display"
+msgstr "Tomuto displeju zodpovedá viac zariadení madVR"
+
+msgid "Can't read this display's EDID"
+msgstr "EDID tohto displeja sa nedá prečítať"
+
+msgid "This display isn't in madVR's devices yet"
+msgstr "Tento displej ešte nie je v zariadeniach madVR"
+
+msgid "On"
+msgstr "Zap."
+
+msgid "Step auto"
+msgstr "Krok auto"
+
+msgid "Bitstreaming (S/PDIF, HDMI)"
+msgstr "Bitstreaming (S/PDIF, HDMI)"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC3)"
+msgstr "Dolby Digital Plus (E-AC3)"
+
+msgid "Fallback to PCM if not supported"
+msgstr "Prejsť na PCM, ak nie je podporované"
+
+msgid "Dynamic range compression"
+msgstr "Kompresia dynamického rozsahu"
+
+msgid "DRC (AC-3, E-AC3)"
+msgstr "DRC (AC-3, E-AC3)"
+
+msgid "DRC level"
+msgstr "Úroveň DRC"
+
+msgid "Options"
+msgstr "Možnosti"
+
+msgid "Auto A/V sync correction"
+msgstr "Automatická korekcia synchronizácie A/V"
+
+msgid "Standard channel layouts"
+msgstr "Štandardné rozloženia kanálov"
+
+msgid "Expand mono to stereo"
+msgstr "Rozšíriť mono na stereo"
+
+msgid "Expand 6.1 to 7.1"
+msgstr "Rozšíriť 6.1 na 7.1"
+
+msgid "Legacy 5.1 layout"
+msgstr "Staré rozloženie 5.1"
+
+msgid "Audio delay"
+msgstr "Oneskorenie zvuku"
+
+msgid "Delay"
+msgstr "Oneskorenie"
+
+msgid "Output formats"
+msgstr "Výstupné formáty"
+
+msgid "16-bit integer"
+msgstr "16-bitové celé číslo"
+
+msgid "24-bit integer"
+msgstr "24-bitové celé číslo"
+
+msgid "32-bit integer"
+msgstr "32-bitové celé číslo"
+
+msgid "8-bit integer"
+msgstr "8-bitové celé číslo"
+
+msgid "32-bit floating point"
+msgstr "32-bitová pohyblivá čiarka"
+
+msgid "Dithering for 16-bit output"
+msgstr "Dithering pre 16-bitový výstup"
+
+msgid "Hardware decoding"
+msgstr "Hardvérové dekódovanie"
+
+msgid "Hardware decoder"
+msgstr "Hardvérový dekodér"
+
+msgid "None"
+msgstr "Žiadny"
+
+msgid "Use hardware for"
+msgstr "Použiť hardvér pre"
+
+msgid "HD (up to 1080p)"
+msgstr "HD (do 1080p)"
+
+msgid "UHD (4K)"
+msgstr "UHD (4K)"
+
+msgid "Auto (same as input)"
+msgstr "Auto (ako vstup)"
+
+msgid "Limited (16-235)"
+msgstr "Obmedzený (16-235)"
+
+msgid "Full (0-255)"
+msgstr "Plný (0-255)"
+
+msgid "Dithering"
+msgstr "Dithering"
+
+msgid "Ordered"
+msgstr "Usporiadaný"
+
+msgid "Random"
+msgstr "Náhodný"
+
+msgid "Deinterlacing"
+msgstr "Odstránenie prekladania"
+
+msgid "Deinterlacing mode"
+msgstr "Režim odstránenia prekladania"
+
+msgid "Aggressive"
+msgstr "Agresívny"
+
+msgid "Force"
+msgstr "Vynútiť"
+
+msgid "not in use"
+msgstr "nepoužíva sa"
+
+msgid "Software"
+msgstr "Softvérový"
+
+msgid "Full range"
+msgstr "Plný rozsah"
+
+msgid "Decoding everything"
+msgstr "Dekóduje sa všetko"
+
+msgid "The previous values are back"
+msgstr "Predchádzajúce hodnoty sú späť"
+
+msgid "Already at madVR's defaults"
+msgstr "Už na predvolených hodnotách madVR"
+
+msgid "Reset done: OK to undo"
+msgstr "Obnovené: OK na vrátenie"
+
+msgid "Left"
+msgstr "Vľavo"
+
+msgid "Right"
+msgstr "Vpravo"
+
+msgid "Up"
+msgstr "Nahor"
+
+msgid "Down"
+msgstr "Nadol"
+
+msgid "OK is used by the menus"
+msgstr "OK používajú ponuky"
+
+msgid "Use a single key (no Ctrl / Shift / Alt)"
+msgstr "Použite jediný kláves (bez Ctrl / Shift / Alt)"
+
+msgid "Arrows are used by the menus here"
+msgstr "Šípky tu používajú ponuky"
+
+msgid "Nothing"
+msgstr "Nič"
+
+msgid "MPC-HC's own key"
+msgstr "Vlastný kláves MPC-HC"
+
+msgid "Seek back"
+msgstr "Posunúť späť"
+
+msgid "Seek forward"
+msgstr "Posunúť dopredu"
+
+msgid "Chapters list"
+msgstr "Zoznam kapitol"
+
+msgid "TV options"
+msgstr "Možnosti TV"
+
+msgid "Press OK again to reset all TV options"
+msgstr "Stlačte znova OK na obnovenie všetkých možností TV"
+
+msgid "Reset TV options to defaults"
+msgstr "Obnoviť predvolené možnosti TV"
+
+msgid "Other options"
+msgstr "Ďalšie možnosti"
+
+msgid "Advanced (mouse)"
+msgstr "Rozšírené (myš)"
+
+msgid "Backup and restore"
+msgstr "Záloha a obnovenie"
+
+msgid "Switch to Desktop Mode"
+msgstr "Prepnúť do režimu pracovnej plochy"
+
+msgid "Exit fullscreen"
+msgstr "Ukončiť celú obrazovku"
+
+msgid "Enter fullscreen"
+msgstr "Celá obrazovka"
+
+msgid "Restart player"
+msgstr "Reštartovať prehrávač"
+
+msgid "This file has no chapters"
+msgstr "Tento súbor nemá kapitoly"
+
+msgid "Backup"
+msgstr "Záloha"
+
+msgid "Made"
+msgstr "Vytvorené"
+
+msgid "Made on another PC"
+msgstr "Vytvorené na inom PC"
+
+msgid "madVR in the backup"
+msgstr "madVR v zálohe"
+
+msgid "Restore"
+msgstr "Obnoviť"
+
+msgid "Back up"
+msgstr "Zálohovať"
+
+msgid "Not in this backup"
+msgstr "Nie je v tejto zálohe"
+
+msgid "madVR not found"
+msgstr "madVR sa nenašiel"
+
+msgid "No shader files"
+msgstr "Žiadne súbory shaderov"
+
+msgid "Nothing saved yet"
+msgstr "Zatiaľ nič neuložené"
+
+msgid "Defaults, nothing to back up"
+msgstr "Predvolené hodnoty, nie je čo zálohovať"
+
+msgid "Keep this PC's audio and display devices"
+msgstr "Ponechať zvukové a zobrazovacie zariadenia tohto PC"
+
+msgid "This backup is from another PC: its audio output and display devices may not be here."
+msgstr "Táto záloha je z iného PC: jeho zvukový výstup a displeje tu nemusia byť."
+
+msgid "madVR's display settings belong to its displays"
+msgstr "Nastavenia zobrazenia madVR patria k jeho displejom"
+
+msgid "Restart the player now to finish"
+msgstr "Dokončite reštartovaním prehrávača"
+
+msgid "Press OK again to restore"
+msgstr "Stlačte znova OK na obnovenie"
+
+msgid "Restore selected items"
+msgstr "Obnoviť vybrané"
+
+msgid "madVR and files at once; the rest when the player restarts"
+msgstr "madVR a súbory hneď; zvyšok pri reštarte prehrávača"
+
+msgid "Back up selected items"
+msgstr "Zálohovať vybrané"
+
+msgid "Saves one backup file with the selected items"
+msgstr "Uloží jeden súbor zálohy s vybranými položkami"
+
+msgid "Restore from a backup"
+msgstr "Obnoviť zo zálohy"
+
+msgid "Pick a backup, then which of its parts to restore"
+msgstr "Vyberte zálohu a potom ktoré jej časti obnoviť"
+
+msgid "Folder"
+msgstr "Priečinok"
+
+msgid "MPC-HC options"
+msgstr "Možnosti MPC-HC"
+
+msgid "madVR settings window"
+msgstr "Okno nastavení madVR"
+
+msgid "LAV Video settings window"
+msgstr "Okno nastavení LAV Video"
+
+msgid "LAV Audio settings window"
+msgstr "Okno nastavení LAV Audio"
+
+msgid "Audio decoder (LAV)"
+msgstr "Dekodér zvuku (LAV)"
+
+msgid "No audio tracks to choose from"
+msgstr "Žiadne zvukové stopy na výber"
+
+msgid "Subtitle style"
+msgstr "Štýl titulkov"
+
+msgid "Subtitle delay"
+msgstr "Oneskorenie titulkov"
+
+msgid "Subtitles can't be switched here"
+msgstr "Titulky tu nemožno prepnúť"
+
+msgid "Needs MPC-HC's own subtitle renderer (Output = madVR)"
+msgstr "Vyžaduje vlastný renderer titulkov MPC-HC (Výstup = madVR)"
+
+msgid "Add 2160p (4K) modes"
+msgstr "Pridať režimy 2160p (4K)"
+
+msgid "Add 1440p modes"
+msgstr "Pridať režimy 1440p"
+
+msgid "Add 1080p modes"
+msgstr "Pridať režimy 1080p"
+
+msgid "Add current resolution"
+msgstr "Pridať aktuálne rozlíšenie"
+
+msgid "Add current mode only"
+msgstr "Pridať len aktuálny režim"
+
+msgid "not offered by this display"
+msgstr "tento displej neponúka"
+
+msgid "Clear list"
+msgstr "Vymazať zoznam"
+
+msgid "Reset this page to madVR's defaults"
+msgstr "Obnoviť túto stránku na predvolené hodnoty madVR"
+
+msgid "Image enhancements"
+msgstr "Vylepšenie obrazu"
+
+msgid "Upscaling refinement"
+msgstr "Vylepšenie pri zväčšení"
+
+msgid "Trade quality for performance"
+msgstr "Kvalita za výkon"
+
+msgid "Display in use"
+msgstr "Používaný displej"
+
+msgid "madVR settings not available"
+msgstr "Nastavenia madVR nedostupné"
+
+msgid "Properties"
+msgstr "Vlastnosti"
+
+msgid "Display modes"
+msgstr "Režimy zobrazenia"
+
+msgid "none (no switching)"
+msgstr "žiadne (bez prepínania)"
+
+msgid "Tools"
+msgstr "Nástroje"
+
+msgid "Statistics (Ctrl+J)"
+msgstr "Štatistiky (Ctrl+J)"
+
+msgid "madVR settings window (mouse)"
+msgstr "Okno nastavení madVR (myš)"
+
+msgid "Video renderer"
+msgstr "Renderer videa"
+
+msgid "Restart playback to apply"
+msgstr "Na použitie reštartovať prehrávanie"
+
+msgid "Reopens this file at the same place with the new renderer"
+msgstr "Otvorí tento súbor znova na rovnakom mieste s novým rendererom"
+
+msgid "Renderer changes apply from the next file"
+msgstr "Zmeny renderera platia od ďalšieho súboru"
+
+msgid "Video decoder (LAV)"
+msgstr "Dekodér videa (LAV)"
+
+msgid "Pixel shaders"
+msgstr "Pixel shadery"
+
+msgid "None chosen (Play > Shaders)"
+msgstr "Nič nevybrané (Prehrávanie > Shadery)"
+
+msgid "LAV Video isn't playing anything"
+msgstr "LAV Video nič neprehráva"
+
+msgid "LAV Audio isn't playing anything"
+msgstr "LAV Audio nič neprehráva"
+
+msgid "start a file to change these"
+msgstr "na zmenu spustite súbor"
+
+msgid "Some changes apply from the next file"
+msgstr "Niektoré zmeny platia od ďalšieho súboru"
+
+msgid "LAV Video settings window (mouse)"
+msgstr "Okno nastavení LAV Video (myš)"
+
+msgid "LAV Audio settings window (mouse)"
+msgstr "Okno nastavení LAV Audio (myš)"
+
+msgid "Font, size, colour, border and position of the subtitles"
+msgstr "Písmo, veľkosť, farba, okraj a pozícia titulkov"
+
+msgid "Right away (nothing is shown)"
+msgstr "Hneď (nič sa nezobrazí)"
+
+msgid "Custom text colour"
+msgstr "Vlastná farba textu"
+
+msgid "Custom background colour"
+msgstr "Vlastná farba pozadia"
+
+msgid "Custom colour"
+msgstr "Vlastná farba"
+
+msgid "Buttons"
+msgstr "Tlačidlá"
+
+msgid "Edit the bar in place"
+msgstr "Upraviť lištu na mieste"
+
+msgid "Moving: Up / Down, OK to drop"
+msgstr "Posúvanie: Nahor / Nadol, OK pustiť"
+
+msgid "Always shown"
+msgstr "Vždy zobrazené"
+
+msgid "Add a separator"
+msgstr "Pridať oddeľovač"
+
+msgid "Press the key to hold..."
+msgstr "Stlačte kláves na podržanie..."
+
+msgid "Press a key..."
+msgstr "Stlačte kláves..."
+
+msgid "OK: set a key, edit the keys or clear"
+msgstr "OK: nastaviť kláves, upraviť klávesy alebo vymazať"
+
+msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
+msgstr "OK: nastaviť kláves, nastaviť podržanie (0,6 s), upraviť klávesy alebo vymazať. Šípky a podržania fungujú, len keď sú lišta a ponuky skryté"
+
+msgid "Press OK again to reset the subtitle style"
+msgstr "Stlačte znova OK na obnovenie štýlu titulkov"
+
+msgid "Reset subtitle style to defaults"
+msgstr "Obnoviť predvolený štýl titulkov"
+
+msgid "LAV Video decoder"
+msgstr "Dekodér LAV Video"
+
+msgid "LAV Audio decoder"
+msgstr "Dekodér LAV Audio"
+
+msgid "Add to the bar"
+msgstr "Pridať na lištu"
+
+msgid "Set"
+msgstr "Nastaviť"
+
+msgid "Set hold"
+msgstr "Nastaviť podržanie"
+
+msgid "Edit"
+msgstr "Upraviť"
+
+msgid "Clear"
+msgstr "Vymazať"
+
+msgid "OK remove this mode   Back keep it"
+msgstr "OK odstrániť tento režim   Späť ponechať"
+
+msgid "Press the key to use   Back cancel"
+msgstr "Stlačte kláves, ktorý chcete použiť   Späť zrušiť"
+
+msgid "Pick your own subtitle colour"
+msgstr "Vybrať vlastnú farbu titulkov"
+
+msgid "Pick your own background colour"
+msgstr "Vybrať vlastnú farbu pozadia"
+
+msgid "Pick your own accent colour"
+msgstr "Vybrať vlastnú farbu zvýraznenia"
+
+msgid "Left / Right show or hide it; OK picks it up to move it"
+msgstr "Vľavo / Vpravo ho zobrazí alebo skryje; OK ho vezme na posunutie"
+
+msgid "Adds a divider line to the bar; place it with Up / Down"
+msgstr "Pridá na lištu deliacu čiaru; umiestnite ju tlačidlami Nahor / Nadol"
+
+msgid "Shows the bar: pick, move, remove and add buttons right on it"
+msgstr "Zobrazí lištu: vyberajte, posúvajte, odstraňujte a pridávajte tlačidlá priamo na nej"
+
+msgid "Adds it at the end of its side of the bar"
+msgstr "Pridá ho na koniec jeho strany lišty"
+
+msgid "OK, then press the key to use; Delete clears it"
+msgstr "OK, potom stlačte kláves, ktorý chcete použiť; Delete ho vymaže"
+
+msgid "Back to this build's subtitle look"
+msgstr "Späť k vzhľadu titulkov tejto zostavy"
+
+msgid "Volume (muted)"
+msgstr "Hlasitosť (stlmené)"
+
+msgid "Shaders: on"
+msgstr "Shadery: zap."
+
+msgid "Shaders: off"
+msgstr "Shadery: vyp."
+
+msgid "Add a button or separator   OK open   Back done"
+msgstr "Pridať tlačidlo alebo oddeľovač   OK otvoriť   Späť hotovo"
+
+msgid "This is how your subtitles look"
+msgstr "Takto vyzerajú vaše titulky"
+
+msgid "TRACK"
+msgstr "STOPA"
+
+msgid "SOURCE"
+msgstr "ZDROJ"
+
+msgid "Custom subtitle colour"
+msgstr "Vlastná farba titulkov"
+
+msgid "Custom accent colour"
+msgstr "Vlastná farba zvýraznenia"
+
+msgid "Hue"
+msgstr "Odtieň"
+
+msgid "Saturation"
+msgstr "Sýtosť"
+
+msgid "Lightness"
+msgstr "Svetlosť"
+
+msgid "A restore is waiting for the player to restart"
+msgstr "Obnovenie čaká na reštart prehrávača"
+
+msgid "Not backed up"
+msgstr "Nezálohované"
+
+msgid "T&V Mode"
+msgstr "Režim T&V"
+
+msgid "&TV"
+msgstr "&TV"
+
+msgid "TV M&inimal"
+msgstr "TV m&inimálny"
+
+msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
+msgstr "Vitajte v MPC-HC TV.\n\nPoužiť odporúčané nastavenia TV?\n\nZapnú režim TV s rozložením TV, celú obrazovku pri otvorení, tmavý motív, logo TV a štýl titulkov TV, vypnú vlastné správy MPC-HC na obrazovke, budú si pamätať pozície súborov a pri spustení budú pokračovať posledným nedokončeným súborom (rovnako ako „Použiť odporúčané nastavenia TV“ v inštalátore).\n\nTáto kópia ukladá nastavenia tam, kde každý MPC-HC na tomto PC, takže môže prepísať vaše existujúce možnosti MPC-HC.\n\nÁno: použiť hneď.   Nie: ponechať súčasné nastavenia (režim TV sa dá zapnúť neskôr v Zobraziť > Režim TV)."
+
+msgid "(default)"
+msgstr "(predvolené)"
+
+msgid "Blue"
+msgstr "Modrá"
+
+msgid "Cyan"
+msgstr "Azúrová"
+
+msgid "Teal"
+msgstr "Modrozelená"
+
+msgid "Green"
+msgstr "Zelená"
+
+msgid "Purple"
+msgstr "Fialová"
+
+msgid "Pink"
+msgstr "Ružová"
+
+msgid "Red"
+msgstr "Červená"
+
+msgid "Orange"
+msgstr "Oranžová"
+
+msgid "Amber"
+msgstr "Jantárová"
+
+msgid "Grey"
+msgstr "Sivá"
+
+msgid "Charcoal"
+msgstr "Antracitová"
+
+msgid "Black"
+msgstr "Čierna"
+
+msgid "Graphite"
+msgstr "Grafitová"
+
+msgid "Midnight blue"
+msgstr "Polnočná modrá"
+
+msgid "Slate"
+msgstr "Bridlicová"
+
+msgid "Forest"
+msgstr "Lesná"
+
+msgid "Aubergine"
+msgstr "Baklažánová"
+
+msgid "Espresso"
+msgstr "Espresso"
+
+msgid "White"
+msgstr "Biela"
+
+msgid "Light grey"
+msgstr "Svetlosivá"
+
+msgid "Yellow"
+msgstr "Žltá"
+
+msgid "Pale yellow"
+msgstr "Svetložltá"
+
+msgid "Outline"
+msgstr "Obrys"
+
+msgid "Opaque box"
+msgstr "Nepriehľadný rámček"
+
+msgid "Window"
+msgstr "Okno"
+
+msgid "Fast"
+msgstr "Rýchlo"
+
+msgid "Normal"
+msgstr "Normálne"
+
+msgid "Slow"
+msgstr "Pomaly"
+
+msgid "Fastest"
+msgstr "Najrýchlejšie"
+
+msgid "Slowest"
+msgstr "Najpomalšie"
+
+msgid "Inside madVR (best for HDR passthrough)"
+msgstr "Vnútri madVR (najlepšie pre priechod HDR)"
+
+msgid "Own window (smoothest, any renderer)"
+msgstr "Vlastné okno (najplynulejšie, akýkoľvek renderer)"
+
+msgid "Remaining"
+msgstr "Zostáva"
+
+msgid "Time only"
+msgstr "Len čas"
+
+msgid "After a short pause"
+msgstr "Po krátkej pauze"
+
+msgid "Right away"
+msgstr "Hneď"
+
+msgid "After OK"
+msgstr "Po OK"
+
+msgid "Opens Info"
+msgstr "Otvorí Informácie"
+
+msgid "Opens Settings"
+msgstr "Otvorí Nastavenia"
+
+msgid "Opens the power menu"
+msgstr "Otvorí ponuku napájania"
+
+msgid "Exits fullscreen"
+msgstr "Ukončí celú obrazovku"
+
+msgid "Exits the player"
+msgstr "Ukončí prehrávač"
+
+msgid "Windows setting"
+msgstr "Nastavenie Windows"
+
+msgid "Do nothing"
+msgstr "Nič nerobiť"
+
+msgid "Play the next file in the folder"
+msgstr "Prehrať ďalší súbor v priečinku"
+
+msgid "Go back to the start"
+msgstr "Späť na začiatok"
+
+msgid "Turn the display off"
+msgstr "Vypnúť displej"
+
+msgid "Show controls when playback starts"
+msgstr "Zobraziť ovládanie na začiatku prehrávania"
+
+msgid "Show controls when paused"
+msgstr "Zobraziť ovládanie pri pozastavení"
+
+msgid "When seeking, show"
+msgstr "Pri posúvaní zobraziť"
+
+msgid "Show controls on mouse move"
+msgstr "Zobraziť ovládanie pri pohybe myši"
+
+msgid "madVR stats button (Ctrl+J)"
+msgstr "Tlačidlo štatistík madVR (Ctrl+J)"
+
+msgid "Video info button"
+msgstr "Tlačidlo informácií o videu"
+
+msgid "Audio info button"
+msgstr "Tlačidlo informácií o zvuku"
+
+msgid "Hide controls after"
+msgstr "Skryť ovládanie po"
+
+msgid "Close menus after"
+msgstr "Zavrieť ponuky po"
+
+msgid "Skip back button"
+msgstr "Tlačidlo skoku späť"
+
+msgid "Skip forward button"
+msgstr "Tlačidlo skoku dopredu"
+
+msgid "Seek step (Left/Right)"
+msgstr "Krok posúvania (Vľavo/Vpravo)"
+
+msgid "Seeking speed-up when holding"
+msgstr "Zrýchlenie pri držaní"
+
+msgid "Subtitle delay step"
+msgstr "Krok oneskorenia titulkov"
+
+msgid "Audio delay step"
+msgstr "Krok oneskorenia zvuku"
+
+msgid "Menu size"
+msgstr "Veľkosť ponúk"
+
+msgid "Control bar size"
+msgstr "Veľkosť ovládacej lišty"
+
+msgid "Text opacity"
+msgstr "Krytie textu"
+
+msgid "Accent colour"
+msgstr "Farba zvýraznenia"
+
+msgid "Accent brightness"
+msgstr "Jas zvýraznenia"
+
+msgid "Font"
+msgstr "Písmo"
+
+msgid "Menu background opacity"
+msgstr "Krytie pozadia ponúk"
+
+msgid "Animations"
+msgstr "Animácie"
+
+msgid "Key hints"
+msgstr "Nápoveda klávesov"
+
+msgid "Time right of the seek line"
+msgstr "Čas vpravo od posuvníka"
+
+msgid "Clock on the bar"
+msgstr "Hodiny na lište"
+
+msgid "\"Ends at\" on the bar"
+msgstr "„Koniec o“ na lište"
+
+msgid "Jump when seeking"
+msgstr "Skok pri posúvaní"
+
+msgid "Button name under the selected button"
+msgstr "Názov pod vybraným tlačidlom"
+
+msgid "Draw the TV overlay"
+msgstr "Kresliť prekrytie TV"
+
+msgid "Smooth playhead"
+msgstr "Plynulý bod prehrávania"
+
+msgid "Smooth seeking when holding"
+msgstr "Plynulé posúvanie pri držaní"
+
+msgid "Pause screen after"
+msgstr "Obrazovka pozastavenia po"
+
+msgid "Hold OK on the bar"
+msgstr "Držať OK na lište"
+
+msgid "Seeking stops at chapters"
+msgstr "Posúvanie sa zastaví na kapitolách"
+
+msgid "Pause screen"
+msgstr "Obrazovka pozastavenia"
+
+msgid "Wrap around at the ends"
+msgstr "Na koncoch pokračovať dokola"
+
+msgid "Keep going round while held"
+msgstr "Pri držaní pokračovať dokola"
+
+msgid "Control bar opacity"
+msgstr "Krytie ovládacej lišty"
+
+msgid "Background colour"
+msgstr "Farba pozadia"
+
+msgid "Control bar icon brightness"
+msgstr "Jas ikon lišty"
+
+msgid "Control bar icon opacity"
+msgstr "Krytie ikon lišty"
+
+msgid "Back with nothing open"
+msgstr "Späť, keď nie je nič otvorené"
+
+msgid "Resume the last file on start"
+msgstr "Pokračovať posledným súborom pri spustení"
+
+msgid "Faster when holding Left / Right"
+msgstr "Rýchlejšie pri držaní Vľavo / Vpravo"
+
+msgid "Clock"
+msgstr "Hodiny"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "madVR build"
+msgstr "Zostava madVR"
+
+msgid "Choose the file each time"
+msgstr "Vyberať súbor zakaždým"
+
+msgid "Report playback to the server"
+msgstr "Hlásiť prehrávanie serveru"
+
+msgid "Resume where the server says"
+msgstr "Pokračovať tam, kde určí server"
+
+msgid "Small jump"
+msgstr "Malý skok"
+
+msgid "Medium jump"
+msgstr "Stredný skok"
+
+msgid "Big jump"
+msgstr "Veľký skok"
+
+msgid "Size"
+msgstr "Veľkosť"
+
+msgid "Text colour"
+msgstr "Farba textu"
+
+msgid "Border style"
+msgstr "Štýl okraja"
+
+msgid "Outline width"
+msgstr "Šírka obrysu"
+
+msgid "Outline / box opacity"
+msgstr "Krytie obrysu / rámčeka"
+
+msgid "Shadow"
+msgstr "Tieň"
+
+msgid "Shadow opacity"
+msgstr "Krytie tieňa"
+
+msgid "Distance from bottom"
+msgstr "Vzdialenosť od spodku"
+
+msgid "Position relative to"
+msgstr "Pozícia vzhľadom na"
+
+msgid "Open files in fullscreen"
+msgstr "Otvárať súbory na celej obrazovke"
+
+msgid "Remember file position"
+msgstr "Pamätať si pozíciu súboru"
+
+msgid "Leave fullscreen at the end"
+msgstr "Na konci ukončiť celú obrazovku"
+
+msgid "After playback"
+msgstr "Po prehratí"
+
+msgid "Override styles"
+msgstr "Prepísať štýly"
+
+msgid "Never"
+msgstr "Nikdy"
+
+#, c-format
+msgid "Track %d"
+msgstr "Stopa %d"
+
+msgid "External file"
+msgstr "Externý súbor"
+
+msgid "Embedded"
+msgstr "Vložené"
+
+msgid "English"
+msgstr "Angličtina"
+
+msgid "Japanese"
+msgstr "Japončina"
+
+msgid "German"
+msgstr "Nemčina"
+
+msgid "French"
+msgstr "Francúzština"
+
+msgid "Spanish"
+msgstr "Španielčina"
+
+msgid "Italian"
+msgstr "Taliančina"
+
+msgid "Chinese (Simplified)"
+msgstr "Čínština (zjednodušená)"
+
+msgid "Chinese (Traditional)"
+msgstr "Čínština (tradičná)"
+
+msgid "Chinese"
+msgstr "Čínština"
+
+msgid "Korean"
+msgstr "Kórejčina"
+
+msgid "Russian"
+msgstr "Ruština"
+
+msgid "Portuguese"
+msgstr "Portugalčina"
+
+msgid "Dutch"
+msgstr "Holandčina"
+
+msgid "Swedish"
+msgstr "Švédčina"
+
+msgid "Norwegian Bokmål"
+msgstr "Nórčina (bokmål)"
+
+msgid "Norwegian"
+msgstr "Nórčina"
+
+msgid "Danish"
+msgstr "Dánčina"
+
+msgid "Finnish"
+msgstr "Fínčina"
+
+msgid "Polish"
+msgstr "Poľština"
+
+msgid "Czech"
+msgstr "Čeština"
+
+msgid "Hungarian"
+msgstr "Maďarčina"
+
+msgid "Turkish"
+msgstr "Turečtina"
+
+msgid "Greek"
+msgstr "Gréčtina"
+
+msgid "Hebrew"
+msgstr "Hebrejčina"
+
+msgid "Arabic"
+msgstr "Arabčina"
+
+msgid "Hindi"
+msgstr "Hindčina"
+
+msgid "Thai"
+msgstr "Thajčina"
+
+msgid "Vietnamese"
+msgstr "Vietnamčina"
+
+msgid "Indonesian"
+msgstr "Indonézština"
+
+msgid "Malay"
+msgstr "Malajčina"
+
+msgid "Ukrainian"
+msgstr "Ukrajinčina"
+
+msgid "Romanian"
+msgstr "Rumunčina"
+
+msgid "Bulgarian"
+msgstr "Bulharčina"
+
+msgid "Croatian"
+msgstr "Chorvátčina"
+
+msgid "Serbian (Latin)"
+msgstr "Srbčina (latinka)"
+
+msgid "Serbian (Cyrillic)"
+msgstr "Srbčina (cyrilika)"
+
+msgid "Serbian"
+msgstr "Srbčina"
+
+msgid "Slovak"
+msgstr "Slovenčina"
+
+msgid "Slovenian"
+msgstr "Slovinčina"
+
+msgid "Lithuanian"
+msgstr "Litovčina"
+
+msgid "Latvian"
+msgstr "Lotyština"
+
+msgid "Estonian"
+msgstr "Estónčina"
+
+msgid "Icelandic"
+msgstr "Islandčina"
+
+msgid "Catalan"
+msgstr "Katalánčina"
+
+msgid "Basque"
+msgstr "Baskičtina"
+
+msgid "Galician"
+msgstr "Galícijčina"
+
+msgid "Persian"
+msgstr "Perzština"
+
+msgid "Tamil"
+msgstr "Tamilčina"
+
+msgid "Telugu"
+msgstr "Telugčina"
+
+msgid "Bangla"
+msgstr "Bengálčina"
+
+msgid "Filipino"
+msgstr "Filipínčina"
+
+msgid "Urdu"
+msgstr "Urdčina"
+
+msgid "Irish"
+msgstr "Írčina"
+
+msgid "Welsh"
+msgstr "Waleština"
+
+msgid "Albanian"
+msgstr "Albánčina"
+
+msgid "Macedonian"
+msgstr "Macedónčina"
+
+msgid "Bosnian (Latin)"
+msgstr "Bosniačtina (latinka)"
+
+msgid "Georgian"
+msgstr "Gruzínčina"
+
+msgid "Armenian"
+msgstr "Arménčina"
+
+msgid "Kazakh"
+msgstr "Kazaština"
+
+msgid "Belarusian"
+msgstr "Bieloruština"
+
+msgid "Maltese"
+msgstr "Maltčina"
+
+msgid "Afrikaans"
+msgstr "Afrikánčina"
+
+msgid "Malayalam"
+msgstr "Malajálamčina"
+
+msgid "Kannada"
+msgstr "Kannadčina"
+
+msgid "Marathi"
+msgstr "Maráthčina"
+
+msgid "Gujarati"
+msgstr "Gudžarátčina"
+
+msgid "Punjabi"
+msgstr "Pandžábčina"
+
+msgid "Nepali"
+msgstr "Nepálčina"
+
+msgid "Sinhala"
+msgstr "Sinhalčina"
+
+msgid "Khmer"
+msgstr "Khmérčina"
+
+msgid "Lao"
+msgstr "Laoština"
+
+msgid "Burmese"
+msgstr "Barmčina"
+
+msgid "Mongolian"
+msgstr "Mongolčina"
+
+msgid "Tatar"
+msgstr "Tatárčina"
+
+msgid "Latin"
+msgstr "Latinčina"
+
+msgid "balanced"
+msgstr "vyvážený"
+
+msgid "low"
+msgstr "nízky"
+
+msgid "medium"
+msgstr "stredný"
+
+msgid "high"
+msgstr "vysoký"
+
+msgid "extreme"
+msgstr "extrémny"
+
+msgid "insane"
+msgstr "šialený"
+
+msgid "... or nits"
+msgstr "... alebo nity"
+
+msgid "... are below"
+msgstr "... sú pod"
+
+msgid "side-by-side"
+msgstr "vedľa seba"
+
+msgid "top-and-bottom"
+msgstr "nad sebou"
+
+msgid "... or if refresh is a multiple of the frame rate"
+msgstr "... alebo ak je obnovovacia frekvencia násobkom snímkovej frekvencie"
+
+msgid "Shown"
+msgstr "Zobrazené"
+
+msgid "Hidden"
+msgstr "Skryté"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (vlastný prezentér)"
+
+msgid "Display"
+msgstr "Displej"
+
+msgid "Output"
+msgstr "Výstup"
+
+msgid "Signal"
+msgstr "Signál"
+
+msgid "Decoder"
+msgstr "Dekodér"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Chroma"
+msgstr "Chroma"
+
+msgid "Bit rate"
+msgstr "Dátový tok"
+
+msgid "Colour space"
+msgstr "Farebný priestor"
+
+msgid "disabled"
+msgstr "vypnuté"
+
+msgid "off"
+msgstr "vyp."
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "žiadny"
+
+msgid "Frame rate"
+msgstr "Snímková frekvencia"

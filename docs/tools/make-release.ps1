@@ -47,6 +47,9 @@ foreach ($d in @('Lang', $lav, 'MPCVR', 'Shaders', 'Shaders11', 'Toolbars')) {
     if (-not (Test-Path -LiteralPath $src)) { throw "missing folder: $src" }
     Copy-Item -LiteralPath $src -Destination $stage -Recurse
 }
+# TV Mode's own translations (distrib\tv-lang), next to the player's language files
+Get-ChildItem -LiteralPath (Join-Path $root 'distrib\tv-lang') -Filter 'mpc-hc-tv.*.po' |
+    ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $stage 'Lang') -Force }
 Get-ChildItem -LiteralPath $stage -Recurse -File | Where-Object { $_.Extension -in '.pdb', '.lib', '.exp' } |
     ForEach-Object { [IO.File]::Delete($_.FullName) }
 $zip = Join-Path $OutDir "$name.zip"

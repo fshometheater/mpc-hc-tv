@@ -1,0 +1,2803 @@
+# MPC-HC TV: TV Mode's texts in Lithuanian
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
+# This file is distributed under the same license as the MPC-HC package.
+msgid ""
+msgstr ""
+"Project-Id-Version: MPC-HC TV\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Couldn't write the backup file"
+msgstr "Nepavyko įrašyti atsarginės kopijos failo"
+
+msgid "Nothing to back up"
+msgstr "Nėra ką išsaugoti"
+
+#, c-format
+msgid "Saved to %s"
+msgstr "Išsaugota į %s"
+
+#, c-format
+msgid "not available: %s"
+msgstr "nepasiekiama: %s"
+
+msgid "Couldn't prepare the restore"
+msgstr "Nepavyko paruošti atkūrimo"
+
+msgid "madVR restored"
+msgstr "madVR atkurtas"
+
+msgid "madVR couldn't be restored"
+msgstr "Nepavyko atkurti madVR"
+
+msgid "copy the shader files into the player's Shaders folder"
+msgstr "nukopijuokite šešėliavimo failus į grotuvo aplanką Shaders"
+
+msgid "Already as in the backup"
+msgstr "Jau taip, kaip atsarginėje kopijoje"
+
+msgid "Nothing selected to restore"
+msgstr "Nieko nepasirinkta atkurti"
+
+msgid "TV Mode"
+msgstr "TV režimas"
+
+msgid "Keys and remote"
+msgstr "Klavišai ir nuotolinis valdymas"
+
+msgid "MPC-HC settings"
+msgstr "MPC-HC nustatymai"
+
+msgid "MPC-HC shader files"
+msgstr "MPC-HC šešėliavimo failai"
+
+msgid "MPC-HC recent files, resume and window positions"
+msgstr "MPC-HC: naujausi failai, tęsimas ir langų padėtys"
+
+msgid "LAV Audio decoder settings"
+msgstr "LAV Audio dekoderio nustatymai"
+
+msgid "LAV Video decoder settings (hardware decoding, output formats)"
+msgstr "LAV Video dekoderio nustatymai (aparatinis dekodavimas, išvesties formatai)"
+
+msgid "Preferred audio and subtitle languages, which subtitles are picked"
+msgstr "Pageidaujamos garso ir subtitrų kalbos, kurie subtitrai parenkami"
+
+msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
+msgstr "Visi madVR nustatymai (kiekvienas ekranas ir profilis) ir jų naudojami failai (3DLUT, kalibravimo failai)"
+
+msgid "TV Mode's look, control bar, menus and behaviour"
+msgstr "TV režimo išvaizda, valdymo juosta, meniu ir elgsena"
+
+msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
+msgstr "MPC-HC klavišai ir pelė, TV režimo pulto klavišai ir rodyklių veiksmai"
+
+msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
+msgstr "Visos kitos MPC-HC parinktys, filtrai ir naudojami šešėliavimai (subtitrų atsisiuntimo prisijungimai, žiniatinklio sąsaja ir atsisiuntimo programa lieka šio kompiuterio)"
+
+msgid "The shader files in the player's Shaders folders"
+msgstr "Šešėliavimo failai grotuvo aplankuose Shaders"
+
+msgid "Recent files, resume positions, window and panel positions"
+msgstr "Naujausi failai, tęsimo padėtys, langų ir skydelių padėtys"
+
+msgid "Format"
+msgstr "Formatas"
+
+msgid "Settings"
+msgstr "Nustatymai"
+
+msgid "Shaders"
+msgstr "Šešėliavimai"
+
+#, c-format
+msgid "%d part"
+msgstr "Dalių: %d"
+
+#, c-format
+msgid "%d parts"
+msgstr "Dalių: %d"
+
+#, c-format
+msgid "%d file"
+msgstr "Failų: %d"
+
+#, c-format
+msgid "%d files"
+msgstr "Failų: %d"
+
+#, c-format
+msgid "%d file left out (too big for one backup)"
+msgstr "Praleista failų (per dideli vienai kopijai): %d"
+
+#, c-format
+msgid "%d files left out (too big for one backup)"
+msgstr "Praleista failų (per dideli vienai kopijai): %d"
+
+msgid "Not an MPC-HC TV backup"
+msgstr "Tai ne MPC-HC TV atsarginė kopija"
+
+msgid "madVR files"
+msgstr "madVR failai"
+
+msgid "Shader files"
+msgstr "Šešėliavimo failai"
+
+#, c-format
+msgid "%d file put back"
+msgstr "Grąžinta failų: %d"
+
+#, c-format
+msgid "%d files put back"
+msgstr "Grąžinta failų: %d"
+
+#, c-format
+msgid "%d file saved in Documents\\MPC-HC TV instead"
+msgstr "Vietoj to į Dokumentai\\MPC-HC TV įrašyta failų: %d"
+
+#, c-format
+msgid "%d files saved in Documents\\MPC-HC TV instead"
+msgstr "Vietoj to į Dokumentai\\MPC-HC TV įrašyta failų: %d"
+
+#, c-format
+msgid "%d part restored when the player restarts"
+msgstr "Dalių, atkuriamų paleidus grotuvą iš naujo: %d"
+
+#, c-format
+msgid "%d parts restored when the player restarts"
+msgstr "Dalių, atkuriamų paleidus grotuvą iš naujo: %d"
+
+#, c-format
+msgid "%d setting left out for safety"
+msgstr "Saugumo sumetimais praleista nustatymų: %d"
+
+#, c-format
+msgid "%d settings left out for safety"
+msgstr "Saugumo sumetimais praleista nustatymų: %d"
+
+#, c-format
+msgid "%d file left out for safety"
+msgstr "Saugumo sumetimais praleista failų: %d"
+
+#, c-format
+msgid "%d files left out for safety"
+msgstr "Saugumo sumetimais praleista failų: %d"
+
+#, c-format
+msgid "MediaInfo: no network access for %s"
+msgstr "MediaInfo: nėra tinklo prieigos prie %s"
+
+#, c-format
+msgid "MediaInfo could not read the stream %s"
+msgstr "MediaInfo nepavyko nuskaityti srauto %s"
+
+#, c-format
+msgid "MediaInfo could not read %s"
+msgstr "MediaInfo nepavyko nuskaityti %s"
+
+#, c-format
+msgid "Format %u"
+msgstr "Formatas %u"
+
+#, c-format
+msgid "Colorimetry %u"
+msgstr "Kolorimetrija %u"
+
+#, c-format
+msgid "Other (%d)"
+msgstr "Kita (%d)"
+
+msgid "Bitstream to receiver"
+msgstr "Bitstream į imtuvą"
+
+#, c-format
+msgid "%.0f nits (as reported by the display)"
+msgstr "%.0f nitų (pagal ekraną)"
+
+#, c-format
+msgid "Bitstreaming %s (passthrough to the receiver)"
+msgstr "Bitstreaming %s (perdavimas į imtuvą)"
+
+msgid "Video"
+msgstr "Vaizdas"
+
+msgid "Audio"
+msgstr "Garsas"
+
+msgid "Full"
+msgstr "Pilnas"
+
+msgid "Limited"
+msgstr "Ribotas"
+
+msgid "SDR gamma"
+msgstr "SDR gama"
+
+msgid "PQ (HDR10)"
+msgstr "PQ (HDR10)"
+
+msgid "sRGB (SDR)"
+msgstr "sRGB (SDR)"
+
+msgid "RESOLUTION"
+msgstr "RAIŠKA"
+
+msgid "CODEC"
+msgstr "KODEKAS"
+
+msgid "COLOUR"
+msgstr "SPALVA"
+
+msgid "CHROMA"
+msgstr "CHROMA"
+
+msgid "FRAME RATE"
+msgstr "KADRŲ DAŽNIS"
+
+msgid "BIT RATE"
+msgstr "SPARTA"
+
+msgid "DISPLAY"
+msgstr "EKRANAS"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "OUTPUT"
+msgstr "IŠVESTIS"
+
+msgid "COLOUR SPACE"
+msgstr "SPALVŲ ERDVĖ"
+
+msgid "SIGNAL"
+msgstr "SIGNALAS"
+
+msgid "DECODER"
+msgstr "DEKODERIS"
+
+msgid "LANGUAGE"
+msgstr "KALBA"
+
+msgid "CHANNELS"
+msgstr "KANALAI"
+
+msgid "SAMPLE RATE"
+msgstr "DISKRETIZAVIMO DAŽNIS"
+
+msgid "DECODING"
+msgstr "DEKODAVIMAS"
+
+msgid "None (bitstreaming)"
+msgstr "Nėra (bitstreaming)"
+
+msgid "Lossless"
+msgstr "Be nuostolių"
+
+msgid "Duration"
+msgstr "Trukmė"
+
+msgid "Basic"
+msgstr "Pagrindinis"
+
+msgid "Extended"
+msgstr "Išplėstinis"
+
+msgid "Nightmare"
+msgstr "Košmaras"
+
+msgid "Mode"
+msgstr "Režimas"
+
+msgid "HDR (madVR sends PQ)"
+msgstr "HDR (madVR siunčia PQ)"
+
+msgid "Bit depth"
+msgstr "Bitų gylis"
+
+msgid "Signal format"
+msgstr "Signalo formatas"
+
+msgid "Signal bit depth"
+msgstr "Signalo bitų gylis"
+
+msgid "Signal range"
+msgstr "Signalo diapazonas"
+
+msgid "Colorimetry"
+msgstr "Kolorimetrija"
+
+msgid "Not reported (needs an NVIDIA GPU)"
+msgstr "Nepranešama (reikia NVIDIA GPU)"
+
+msgid "Peak brightness"
+msgstr "Didžiausias ryškumas"
+
+msgid "Playback"
+msgstr "Atkūrimas"
+
+msgid "Decoded size"
+msgstr "Dekoduotas dydis"
+
+msgid "Frame rate (output)"
+msgstr "Kadrų dažnis (išvestis)"
+
+msgid "(not LAV Audio)"
+msgstr "(ne LAV Audio)"
+
+msgid "Title"
+msgstr "Pavadinimas"
+
+msgid "Status"
+msgstr "Būsena"
+
+msgid "Reading media info..."
+msgstr "Skaitoma informacija apie mediją..."
+
+msgid "No video stream"
+msgstr "Nėra vaizdo srauto"
+
+msgid "Colour primaries"
+msgstr "Pirminės spalvos"
+
+msgid "Transfer"
+msgstr "Perdavimas"
+
+msgid "Matrix"
+msgstr "Matrica"
+
+msgid "Colour range"
+msgstr "Spalvų diapazonas"
+
+msgid "Mastering primaries"
+msgstr "Masteringo pirminės spalvos"
+
+msgid "Mastering luminance"
+msgstr "Masteringo skaistis"
+
+msgid "Scan type"
+msgstr "Skleidimo tipas"
+
+msgid "Aspect ratio"
+msgstr "Kraštinių santykis"
+
+msgid "Stream size"
+msgstr "Srauto dydis"
+
+msgid "Container"
+msgstr "Konteineris"
+
+msgid "File size"
+msgstr "Failo dydis"
+
+msgid "Overall bit rate"
+msgstr "Bendra sparta"
+
+msgid "Video (MediaInfo, complete)"
+msgstr "Vaizdas (MediaInfo, visa)"
+
+msgid "General (MediaInfo, complete)"
+msgstr "Bendra (MediaInfo, visa)"
+
+msgid "No audio stream"
+msgstr "Nėra garso srauto"
+
+msgid "Compression"
+msgstr "Glaudinimas"
+
+msgid "Delay to video"
+msgstr "Vėlinimas vaizdo atžvilgiu"
+
+msgid "Default"
+msgstr "Numatytasis"
+
+msgid "Forced"
+msgstr "Priverstinis"
+
+msgid "Audio (MediaInfo, complete)"
+msgstr "Garsas (MediaInfo, visa)"
+
+msgid "Not installed"
+msgstr "Neįdiegta"
+
+msgid "set to: test build"
+msgstr "nustatyta: bandomoji versija"
+
+msgid "set to: release"
+msgstr "nustatyta: leidimas"
+
+#, c-format
+msgid "Auto: %s"
+msgstr "Automatiškai: %s"
+
+msgid "Auto (madVR not found)"
+msgstr "Automatiškai (madVR nerastas)"
+
+msgid "Release"
+msgstr "Leidimas"
+
+msgid "Test build"
+msgstr "Bandomoji versija"
+
+#, c-format
+msgid "Key 0x%02X"
+msgstr "Klavišas 0x%02X"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Baigsis %s"
+
+msgid "Subtitles"
+msgstr "Subtitrai"
+
+msgid "Separator"
+msgstr "Skirtukas"
+
+msgid "Chapters"
+msgstr "Skyriai"
+
+#, c-format
+msgid "Step %.*f"
+msgstr "Žingsnis %.*f"
+
+#, c-format
+msgid "Step %d"
+msgstr "Žingsnis %d"
+
+msgid "madVR didn't take the change - nothing was removed"
+msgstr "madVR nepriėmė pakeitimo - nieko nepašalinta"
+
+#, c-format
+msgid "Press OK again to reset %d setting"
+msgstr "Dar kartą paspauskite OK, kad atkurtumėte nustatymus (%d)"
+
+#, c-format
+msgid "Press OK again to reset %d settings"
+msgstr "Dar kartą paspauskite OK, kad atkurtumėte nustatymus (%d)"
+
+msgid "Already in madVR's list"
+msgstr "Jau yra madVR sąraše"
+
+#, c-format
+msgid "madVR display modes: %d"
+msgstr "madVR rodymo režimai: %d"
+
+msgid "madVR didn't take the list - nothing was changed"
+msgstr "madVR nepriėmė sąrašo - niekas nepakeista"
+
+#, c-format
+msgid "madVR display modes set: %s"
+msgstr "madVR rodymo režimai nustatyti: %s"
+
+msgid "madVR didn't take the list - set it in madVR's window"
+msgstr "madVR nepriėmė sąrašo - nustatykite jį madVR lange"
+
+msgid "madVR's folder wasn't found"
+msgstr "madVR aplankas nerastas"
+
+msgid "madVR's settings window couldn't be opened"
+msgstr "Nepavyko atidaryti madVR nustatymų lango"
+
+#, c-format
+msgid "Hold %s"
+msgstr "Laikyti %s"
+
+msgid "Exit"
+msgstr "Išeiti"
+
+#, c-format
+msgid "Chapter %d"
+msgstr "%d skyrius"
+
+#, c-format
+msgid "%s with %s"
+msgstr "%s, %s"
+
+#, c-format
+msgid "%s (installed: %s)"
+msgstr "%s (įdiegta: %s)"
+
+#, c-format
+msgid "No backups in %s"
+msgstr "Nėra atsarginių kopijų aplanke %s"
+
+msgid "Off"
+msgstr "Išjungta"
+
+#, c-format
+msgid "In madVR: %d modes (no switching)"
+msgstr "madVR režimų: %d (be perjungimo)"
+
+#, c-format
+msgid "In madVR: %d mode"
+msgstr "madVR režimų: %d"
+
+#, c-format
+msgid "In madVR: %d modes"
+msgstr "madVR režimų: %d"
+
+#, c-format
+msgid "%d on"
+msgstr "Įjungta: %d"
+
+msgid "(not in use)"
+msgstr "(nenaudojamas)"
+
+#, c-format
+msgid "Now playing with %s"
+msgstr "Atkuriama per %s"
+
+#, c-format
+msgid "%s didn't accept these shaders"
+msgstr "%s nepriėmė šių šešėliavimų"
+
+msgid "(not available)"
+msgstr "(nepasiekiama)"
+
+msgid "(in use)"
+msgstr "(naudojamas)"
+
+msgid "No shaders in the current shader preset (Play > Shaders)"
+msgstr "Dabartiniame šešėliavimų rinkinyje nėra šešėliavimų (Atkūrimas > Šešėliavimai)"
+
+#, c-format
+msgid "%s%s pick   %s move   OK remove...   Back return"
+msgstr "%s%s pasirinkti   %s perkelti   OK šalinti...   Atgal uždaryti"
+
+#, c-format
+msgid "%s%s %s   OK done   %s next setting"
+msgstr "%s%s %s   OK baigta   %s kitas nustatymas"
+
+msgid "step size"
+msgstr "žingsnio dydis"
+
+msgid "change"
+msgstr "keisti"
+
+#, c-format
+msgid "OK %s   %s%s pick   %s next setting   Back done"
+msgstr "OK %s   %s%s pasirinkti   %s kitas nustatymas   Atgal baigta"
+
+msgid "on / off"
+msgstr "įjungti / išjungti"
+
+msgid "full list"
+msgstr "visas sąrašas"
+
+msgid "mini view"
+msgstr "mažas vaizdas"
+
+#, c-format
+msgid "%s next setting   OK %s   Back full list"
+msgstr "%s kitas nustatymas   OK %s   Atgal visas sąrašas"
+
+msgid "select"
+msgstr "pasirinkti"
+
+#, c-format
+msgid "%s move   %s%s change   OK list   Back return"
+msgstr "%s perkelti   %s%s keisti   OK sąrašas   Atgal uždaryti"
+
+#, c-format
+msgid "%s move   %s%s change   Back return"
+msgstr "%s perkelti   %s%s keisti   Atgal uždaryti"
+
+#, c-format
+msgid "%s move   %s%s column   OK %s   Back return"
+msgstr "%s perkelti   %s%s stulpelis   OK %s   Atgal uždaryti"
+
+#, c-format
+msgid "%s move   OK %s   Back return"
+msgstr "%s perkelti   OK %s   Atgal uždaryti"
+
+#, c-format
+msgid "%s move   %s%s change   OK open   Back return"
+msgstr "%s perkelti   %s%s keisti   OK atidaryti   Atgal uždaryti"
+
+#, c-format
+msgid "%s%s pick   OK remove   Back done"
+msgstr "%s%s pasirinkti   OK šalinti   Atgal baigta"
+
+#, c-format
+msgid "%s%s choose   OK do it   Back cancel"
+msgstr "%s%s pasirinkti   OK vykdyti   Atgal atšaukti"
+
+#, c-format
+msgid "%s move   OK choices   Back return"
+msgstr "%s perkelti   OK pasirinkimai   Atgal uždaryti"
+
+#, c-format
+msgid "%s move button   OK drop"
+msgstr "%s perkelti mygtuką   OK padėti"
+
+#, c-format
+msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
+msgstr "%s perkelti   %s%s rodyti / slėpti   OK paimti pertvarkyti   Atgal uždaryti"
+
+#, c-format
+msgid "%s move   OK on / off   %s%s value   Back return"
+msgstr "%s perkelti   OK įjungti / išjungti   %s%s reikšmė   Atgal uždaryti"
+
+#, c-format
+msgid "Back %d s"
+msgstr "Atgal %d s"
+
+#, c-format
+msgid "Forward %d s"
+msgstr "Pirmyn %d s"
+
+msgid "Pause"
+msgstr "Pristabdyti"
+
+msgid "Play"
+msgstr "Leisti"
+
+#, c-format
+msgid "%s   %s%s move   OK put down"
+msgstr "%s   %s%s perkelti   OK padėti"
+
+#, c-format
+msgid "%s   OK move   %s remove   Back done"
+msgstr "%s   OK perkelti   %s šalinti   Atgal baigta"
+
+#, c-format
+msgid "%s   OK move   Back done"
+msgstr "%s   OK perkelti   Atgal baigta"
+
+#, c-format
+msgid "%s scroll   %s%s level   OK %s   Back return"
+msgstr "%s slinkti   %s%s lygis   OK %s   Atgal uždaryti"
+
+#, c-format
+msgid "%s%s level   OK %s   Back return"
+msgstr "%s%s lygis   OK %s   Atgal uždaryti"
+
+#, c-format
+msgid "%s choose   %s%s adjust   Back done"
+msgstr "%s pasirinkti   %s%s reguliuoti   Atgal baigta"
+
+msgid "PAUSED"
+msgstr "PRISTABDYTA"
+
+#, c-format
+msgid "Backed up at %s"
+msgstr "Kopija sukurta %s"
+
+#, c-format
+msgid "Not an MPC-HC TV backup: %s"
+msgstr "Tai ne MPC-HC TV atsarginė kopija: %s"
+
+msgid "EVR (custom presenter)"
+msgstr "EVR (pasirinktinis pateikėjas)"
+
+msgid "Other (Options > Output)"
+msgstr "Kitas (Parinktys > Išvestis)"
+
+msgid "TV menu"
+msgstr "TV meniu"
+
+msgid "Show the control bar"
+msgstr "Rodyti valdymo juostą"
+
+msgid "Audio list"
+msgstr "Garso sąrašas"
+
+msgid "Subtitles list"
+msgstr "Subtitrų sąrašas"
+
+msgid "Back (extra key)"
+msgstr "Atgal (papildomas klavišas)"
+
+msgid "OK (extra key)"
+msgstr "OK (papildomas klavišas)"
+
+msgid "TV Mode on / off"
+msgstr "TV režimas įjungtas / išjungtas"
+
+msgid "Play / pause"
+msgstr "Leisti / pristabdyti"
+
+msgid "Stop"
+msgstr "Stabdyti"
+
+msgid "Next chapter / file"
+msgstr "Kitas skyrius / failas"
+
+msgid "Previous chapter / file"
+msgstr "Ankstesnis skyrius / failas"
+
+msgid "Next frame"
+msgstr "Kitas kadras"
+
+msgid "Previous frame"
+msgstr "Ankstesnis kadras"
+
+msgid "Faster"
+msgstr "Greičiau"
+
+msgid "Slower"
+msgstr "Lėčiau"
+
+msgid "Normal speed"
+msgstr "Įprastas greitis"
+
+msgid "A-B repeat"
+msgstr "A-B kartojimas"
+
+msgid "Jumps"
+msgstr "Šuoliai"
+
+msgid "Small jump forward"
+msgstr "Mažas šuolis pirmyn"
+
+msgid "Small jump back"
+msgstr "Mažas šuolis atgal"
+
+msgid "Medium jump forward"
+msgstr "Vidutinis šuolis pirmyn"
+
+msgid "Medium jump back"
+msgstr "Vidutinis šuolis atgal"
+
+msgid "Big jump forward"
+msgstr "Didelis šuolis pirmyn"
+
+msgid "Big jump back"
+msgstr "Didelis šuolis atgal"
+
+msgid "Volume up"
+msgstr "Garsiau"
+
+msgid "Volume down"
+msgstr "Tyliau"
+
+msgid "Mute"
+msgstr "Nutildyti"
+
+msgid "Next audio track"
+msgstr "Kitas garso takelis"
+
+msgid "Previous audio track"
+msgstr "Ankstesnis garso takelis"
+
+msgid "Subtitles on / off"
+msgstr "Subtitrai įjungti / išjungti"
+
+msgid "Next subtitle track"
+msgstr "Kitas subtitrų takelis"
+
+msgid "Previous subtitle track"
+msgstr "Ankstesnis subtitrų takelis"
+
+msgid "Subtitle delay +"
+msgstr "Subtitrų vėlinimas +"
+
+msgid "Subtitle delay -"
+msgstr "Subtitrų vėlinimas -"
+
+msgid "Picture"
+msgstr "Vaizdas"
+
+msgid "Fullscreen"
+msgstr "Visas ekranas"
+
+msgid "Next aspect ratio"
+msgstr "Kitas kraštinių santykis"
+
+msgid "Zoom: normal"
+msgstr "Mastelis: įprastas"
+
+msgid "Zoom: touch window from inside"
+msgstr "Mastelis: liesti langą iš vidaus"
+
+msgid "Zoom: touch window from outside"
+msgstr "Mastelis: liesti langą iš išorės"
+
+msgid "Player"
+msgstr "Grotuvas"
+
+msgid "Show the time (MPC-HC message)"
+msgstr "Rodyti laiką (MPC-HC pranešimas)"
+
+msgid "Show the file name (MPC-HC message)"
+msgstr "Rodyti failo pavadinimą (MPC-HC pranešimas)"
+
+msgid "Close the file"
+msgstr "Uždaryti failą"
+
+msgid "Exit the player"
+msgstr "Išeiti iš grotuvo"
+
+msgid "Not set"
+msgstr "Nenustatyta"
+
+msgid "Appearance"
+msgstr "Išvaizda"
+
+msgid "Look"
+msgstr "Stilius"
+
+msgid "Menus"
+msgstr "Meniu"
+
+msgid "Motion and drawing"
+msgstr "Judesys ir piešimas"
+
+msgid "Control bar"
+msgstr "Valdymo juosta"
+
+msgid "When it shows"
+msgstr "Kada ji rodoma"
+
+msgid "What's on it"
+msgstr "Kas joje yra"
+
+msgid "Button actions"
+msgstr "Mygtukų veiksmai"
+
+msgid "Starting"
+msgstr "Paleidimas"
+
+msgid "When paused"
+msgstr "Pristabdžius"
+
+msgid "At the end of a file"
+msgstr "Failo pabaigoje"
+
+msgid "Keys"
+msgstr "Klavišai"
+
+msgid "Jellyfin / Emby / Plex streams"
+msgstr "Jellyfin / Emby / Plex srautai"
+
+msgid "Seeking"
+msgstr "Persukimas"
+
+msgid "Left / Right"
+msgstr "Kairėn / Dešinėn"
+
+msgid "Jump distances (keys)"
+msgstr "Šuolių atstumai (klavišai)"
+
+msgid "Audio and subtitles"
+msgstr "Garsas ir subtitrai"
+
+msgid "Button / key mapping"
+msgstr "Mygtukų / klavišų priskyrimas"
+
+msgid "Colour of the highlight, the seek line and the focus circle"
+msgstr "Paryškinimo, persukimo linijos ir fokuso apskritimo spalva"
+
+msgid "Darker or lighter version of the accent colour"
+msgstr "Tamsesnė ar šviesesnė akcento spalvos versija"
+
+msgid "Font of all TV menus, the bar and the info panels"
+msgstr "Visų TV meniu, juostos ir informacijos skydelių šriftas"
+
+msgid "How much of the picture shows through the menus (text stays solid)"
+msgstr "Kiek vaizdo matosi pro meniu (tekstas lieka vientisas)"
+
+msgid "How much of the picture shows through the control bar (text stays solid)"
+msgstr "Kiek vaizdo matosi pro valdymo juostą (tekstas lieka vientisas)"
+
+msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgstr "Spalva už meniu ir juostos; Pasirinktinė naudoja žemiau esančią spalvą"
+
+msgid "Dims the bar's icons; the selected button stays bright (shown below)"
+msgstr "Pritemdo juostos piktogramas; pasirinktas mygtukas lieka ryškus (rodoma žemiau)"
+
+msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
+msgstr "Padaro juostos piktogramas permatomas; pasirinktas mygtukas lieka vientisas (rodoma žemiau)"
+
+msgid "Size of the menus and lists"
+msgstr "Meniu ir sąrašų dydis"
+
+msgid "Size of the control bar (shown below while this is selected)"
+msgstr "Valdymo juostos dydis (rodoma žemiau, kol tai pasirinkta)"
+
+msgid "The line of key hints at the bottom of the menus"
+msgstr "Klavišų užuominų eilutė meniu apačioje"
+
+msgid "Close a menu on its own after this long without a key"
+msgstr "Uždaryti meniu savaime po tiek laiko be klavišo paspaudimo"
+
+msgid "Up on the first row goes to the last, Down on the last to the first"
+msgstr "Aukštyn pirmoje eilutėje pereina į paskutinę, žemyn paskutinėje - į pirmą"
+
+msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
+msgstr "Ir laikant klavišą: sąrašas sukasi ratu, užuot sustojęs pabaigoje"
+
+msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
+msgstr "Laikant Kairėn / Dešinėn ant madVR reikšmės, ji keičiasi tuo greičiau, kuo ilgiau laikoma"
+
+msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
+msgstr "Laikrodis, „Baigsis“ ir pauzės ekranas: Windows formatas, 24 val. arba 12 val."
+
+msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
+msgstr "Ką grotuvas rodo be failo: MPC-HC logotipą, MPC-HC TV logotipą arba nieko (juoda)"
+
+msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgstr "Kuriam madVR skirti madVR puslapiai; Automatiškai atpažįsta pagal madVR failą"
+
+msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
+msgstr "Išjungta: kopijos dedamos į Dokumentai\\MPC-HC TV\\Backups, atkūrimas jas išvardija. Įjungta: kaskart failo langas"
+
+msgid "Fades, slides and glides; Off makes every change instant"
+msgstr "Blukimai, slinkimai ir perėjimai; Išjungta padaro kiekvieną pakeitimą akimirksniu"
+
+msgid "The playhead dot glides to its new place; off for slower PCs"
+msgstr "Atkūrimo taškas nuslysta į naują vietą; lėtesniuose kompiuteriuose išjunkite"
+
+msgid "Own window works with any renderer; inside madVR for HDR passthrough"
+msgstr "Atskiras langas veikia su bet kuriuo atvaizdavimu; madVR viduje - HDR perdavimui"
+
+msgid "Show the bar when a file starts playing"
+msgstr "Rodyti juostą, kai failas pradedamas leisti"
+
+msgid "Show the bar while paused"
+msgstr "Rodyti juostą pristabdžius"
+
+msgid "A card with the title, time and end time after a while paused"
+msgstr "Kortelė su pavadinimu, laiku ir pabaigos laiku po kurio laiko pauzės"
+
+msgid "How long paused (without a key) before the pause screen shows"
+msgstr "Kiek laiko pristabdyta (be klavišo), kol rodomas pauzės ekranas"
+
+msgid "Moving the mouse over the picture shows the bar"
+msgstr "Pelės judesys virš vaizdo parodo juostą"
+
+msgid "Hide the bar after this long without a key while playing"
+msgstr "Slėpti juostą leidžiant po tiek laiko be klavišo"
+
+msgid "Right of the seek line: the length, or the time left"
+msgstr "Dešinėje persukimo linijos: trukmė arba likęs laikas"
+
+msgid "The current time on the bar"
+msgstr "Dabartinis laikas juostoje"
+
+msgid "When the file will end, on the bar"
+msgstr "Kada failas baigsis, juostoje"
+
+msgid "The name of the selected button, under it"
+msgstr "Pasirinkto mygtuko pavadinimas po juo"
+
+msgid "Holding OK on the bar opens a page; a short OK acts when let go"
+msgstr "Laikant OK juostoje atidaromas puslapis; trumpas OK veikia atleidus"
+
+msgid "What Back / Esc does when no menu or bar is showing"
+msgstr "Ką daro Atgal / Esc, kai nerodomas joks meniu ar juosta"
+
+msgid "Started without a file: carry on with the last one if it was stopped part-way"
+msgstr "Paleista be failo: tęsti paskutinį, jei jis buvo sustabdytas per vidurį"
+
+msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
+msgstr "MPC-HC tęsia ten, kur failas buvo sustabdytas (išjungta, jei tęsimą tvarko medijos serveris)"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
+msgstr "Leidžiant Jellyfin / Emby / Plex srautą serveris rodo jį kaip leidžiamą ir išsaugo padėtį"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
+msgstr "Leidžiant Jellyfin / Emby / Plex srautą pradėti ten, kur jis paskutinį kartą sustabdytas"
+
+msgid "Files open in fullscreen"
+msgstr "Failai atidaromi visame ekrane"
+
+msgid "Back to the window when a file has played to the end"
+msgstr "Grįžti į langą, kai failas sugrotas iki galo"
+
+msgid "What happens when a file has played to the end"
+msgstr "Kas nutinka, kai failas sugrotas iki galo"
+
+msgid "How far the skip back button goes"
+msgstr "Kiek toli šokteli šuolio atgal mygtukas"
+
+msgid "How far the skip forward button goes"
+msgstr "Kiek toli šokteli šuolio pirmyn mygtukas"
+
+msgid "What Left / Right show while seeking during playback"
+msgstr "Ką Kairėn / Dešinėn rodo persukant leidimo metu"
+
+msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
+msgstr "Šokti, kai nustojate spausti, kiekvieną kartą paspaudus arba tik paspaudus OK (Atgal atšaukia)"
+
+msgid "How far one Left / Right press moves"
+msgstr "Kiek toli perkelia vienas Kairėn / Dešinėn paspaudimas"
+
+msgid "Holding Left / Right moves faster the longer it's held"
+msgstr "Laikant Kairėn / Dešinėn persukama tuo greičiau, kuo ilgiau laikoma"
+
+msgid "Holding Left / Right glides the preview; off for slower PCs"
+msgstr "Laikant Kairėn / Dešinėn peržiūra slysta; lėtesniuose kompiuteriuose išjunkite"
+
+msgid "A press landing within 5 s of the next chapter stops on it"
+msgstr "Paspaudimas, patenkantis į 5 s iki kito skyriaus, sustoja ties juo"
+
+msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
+msgstr "Paties MPC-HC šuoliai klavišams, nustatytiems Mygtukų / klavišų priskyrime"
+
+msgid "How much one Left / Right press changes the audio delay"
+msgstr "Kiek vienas Kairėn / Dešinėn paspaudimas keičia garso vėlinimą"
+
+msgid "How much one Left / Right press changes the subtitle delay"
+msgstr "Kiek vienas Kairėn / Dešinėn paspaudimas keičia subtitrų vėlinimą"
+
+msgid "Font of the subtitles"
+msgstr "Subtitrų šriftas"
+
+msgid "Size of the subtitles"
+msgstr "Subtitrų dydis"
+
+msgid "Colour of the subtitle text"
+msgstr "Subtitrų teksto spalva"
+
+msgid "How solid the subtitle text is"
+msgstr "Subtitrų teksto neskaidrumas"
+
+msgid "An outline around the letters, or a box behind them"
+msgstr "Kontūras aplink raides arba dėžutė už jų"
+
+msgid "Thickness of the outline (or the box's padding)"
+msgstr "Kontūro storis (arba dėžutės paraštė)"
+
+msgid "How solid the outline or box is"
+msgstr "Kontūro ar dėžutės neskaidrumas"
+
+msgid "Distance of the shadow; 0 = no shadow"
+msgstr "Šešėlio atstumas; 0 = be šešėlio"
+
+msgid "How solid the shadow is"
+msgstr "Šešėlio neskaidrumas"
+
+msgid "Distance of the subtitles from the bottom"
+msgstr "Subtitrų atstumas nuo apačios"
+
+msgid "Place subtitles in the window or on the picture"
+msgstr "Dėti subtitrus lange arba ant vaizdo"
+
+msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgstr "Subtitrai su savais šriftais ir spalvomis vietoj to naudoja šį stilių (užrašai praranda išvaizdą)"
+
+msgid "Text"
+msgstr "Tekstas"
+
+msgid "Border"
+msgstr "Kraštinė"
+
+msgid "Position"
+msgstr "Padėtis"
+
+msgid "Styled subtitles"
+msgstr "Stilizuoti subtitrai"
+
+msgid "Not available"
+msgstr "Nepasiekiama"
+
+msgid "Previous"
+msgstr "Ankstesnis"
+
+msgid "Skip back"
+msgstr "Šuolis atgal"
+
+msgid "Skip forward"
+msgstr "Šuolis pirmyn"
+
+msgid "Next"
+msgstr "Kitas"
+
+msgid "Info"
+msgstr "Informacija"
+
+msgid "Audio info"
+msgstr "Garso informacija"
+
+msgid "Volume"
+msgstr "Garsumas"
+
+msgid "Power menu"
+msgstr "Maitinimo meniu"
+
+msgid "Frame matching"
+msgstr "Kadrų dažnio derinimas"
+
+msgid "Let madVR decide"
+msgstr "Tegul nusprendžia madVR"
+
+msgid "Passthrough to display"
+msgstr "Perdavimas į ekraną"
+
+msgid "Tone map (pixel shaders)"
+msgstr "Tonų atvaizdavimas (pikselių šešėliavimai)"
+
+msgid "Tone map (external 3DLUT)"
+msgstr "Tonų atvaizdavimas (išorinis 3DLUT)"
+
+msgid "Send HDR metadata to the display"
+msgstr "Siųsti HDR metaduomenis į ekraną"
+
+msgid "Tone mapping"
+msgstr "Tonų atvaizdavimas"
+
+msgid "Display peak luminance"
+msgstr "Didžiausias ekrano skaistis"
+
+msgid "Tone mapping curve"
+msgstr "Tonų atvaizdavimo kreivė"
+
+msgid "Arve custom curve"
+msgstr "Arve pasirinktinė kreivė"
+
+msgid "Custom curve peak nits"
+msgstr "Pasirinktinės kreivės didžiausi nitai"
+
+msgid "Custom curve diffuse white"
+msgstr "Pasirinktinės kreivės išsklaidyta balta"
+
+msgid "Measure each frame's peak luminance"
+msgstr "Matuoti kiekvieno kadro didžiausią skaistį"
+
+msgid "10,000 nits"
+msgstr "10 000 nitų"
+
+msgid "static metadata"
+msgstr "statiniai metaduomenys"
+
+msgid "measured peak"
+msgstr "išmatuota smailė"
+
+msgid "Desaturation"
+msgstr "Desatūracija"
+
+msgid "Limit gamut"
+msgstr "Riboti spalvų gamą"
+
+msgid "Global desaturation"
+msgstr "Bendra desatūracija"
+
+msgid "(recommended)"
+msgstr "(rekomenduojama)"
+
+msgid "Highlight saturation"
+msgstr "Šviesių vietų sodrumas"
+
+msgid "Color tweaks for fire & explosions"
+msgstr "Spalvų pataisymai ugniai ir sprogimams"
+
+msgid "high strength"
+msgstr "didelis stiprumas"
+
+msgid "Highlight recovery"
+msgstr "Šviesių vietų atkūrimas"
+
+msgid "very high"
+msgstr "labai didelis"
+
+msgid "are you nuts!?"
+msgstr "ar išprotėjote!?"
+
+msgid "Highlight recovery strength"
+msgstr "Šviesių vietų atkūrimo stiprumas"
+
+msgid "Contrast recovery"
+msgstr "Kontrasto atkūrimas"
+
+msgid "Shadow recovery"
+msgstr "Šešėlių atkūrimas"
+
+msgid "Dynamic clipping"
+msgstr "Dinaminis apkarpymas"
+
+msgid "Dynamic clipping value"
+msgstr "Dinaminio apkarpymo reikšmė"
+
+msgid "Clip at 4000 nits"
+msgstr "Apkarpyti ties 4000 nitų"
+
+msgid "Use \"Stim\" lum method"
+msgstr "Naudoti „Stim“ skaisčio metodą"
+
+msgid "Output video in HDR format"
+msgstr "Išvesti vaizdą HDR formatu"
+
+msgid "Scene detection"
+msgstr "Scenų aptikimas"
+
+msgid "No scene change if APL within"
+msgstr "Jokio scenos keitimo, jei APL ribose"
+
+msgid "Adjust scene cut for APL"
+msgstr "Derinti scenos kirpimą pagal APL"
+
+msgid "No brightening"
+msgstr "Be pašviesinimo"
+
+msgid "No darkening"
+msgstr "Be patamsinimo"
+
+msgid "Flicker protection"
+msgstr "Mirgėjimo apsauga"
+
+msgid "Flicker protection time"
+msgstr "Mirgėjimo apsaugos laikas"
+
+msgid "Shadow recovery only if % of pixels"
+msgstr "Šešėlių atkūrimas tik jei % pikselių"
+
+msgid "Curve"
+msgstr "Kreivė"
+
+msgid "TM curve"
+msgstr "TM kreivė"
+
+msgid "Punch"
+msgstr "Punch"
+
+msgid "Use custom TM curves"
+msgstr "Naudoti pasirinktines TM kreives"
+
+msgid "Brightness adjustment speed"
+msgstr "Ryškumo derinimo greitis"
+
+msgid "No difference"
+msgstr "Jokio skirtumo"
+
+msgid "20% difference"
+msgstr "20% skirtumas"
+
+msgid "50% difference"
+msgstr "50% skirtumas"
+
+msgid "100% difference"
+msgstr "100% skirtumas"
+
+msgid "200% difference"
+msgstr "200% skirtumas"
+
+msgid "400% difference"
+msgstr "400% skirtumas"
+
+msgid "800% difference"
+msgstr "800% skirtumas"
+
+msgid "Flicker risk multiplier"
+msgstr "Mirgėjimo rizikos daugiklis"
+
+msgid "Dynamic"
+msgstr "Dinaminis"
+
+msgid "Dynamic target nits"
+msgstr "Dinaminiai tiksliniai nitai"
+
+msgid "Dynamic target nits value"
+msgstr "Dinaminių tikslinių nitų reikšmė"
+
+msgid "Don't add peak nits"
+msgstr "Nepridėti didžiausių nitų"
+
+msgid "No compression limit"
+msgstr "Be glaudinimo ribos"
+
+msgid "Detail threshold"
+msgstr "Detalių slenkstis"
+
+msgid "Sky strength"
+msgstr "Dangaus stiprumas"
+
+msgid "Sky max width"
+msgstr "Didžiausias dangaus plotis"
+
+msgid "Sky hill height min"
+msgstr "Mažiausias dangaus kalvų aukštis"
+
+msgid "Sky hill height max"
+msgstr "Didžiausias dangaus kalvų aukštis"
+
+msgid "Calibration"
+msgstr "Kalibravimas"
+
+msgid "disable calibration controls for this display"
+msgstr "išjungti šio ekrano kalibravimo nustatymus"
+
+msgid "Disabled"
+msgstr "Išjungta"
+
+msgid "this display is already calibrated"
+msgstr "šis ekranas jau sukalibruotas"
+
+msgid "Already calibrated"
+msgstr "Jau sukalibruota"
+
+msgid "calibrate this display by using yCMS"
+msgstr "kalibruoti šį ekraną naudojant yCMS"
+
+msgid "calibrate this display by using an external 3dlut file"
+msgstr "kalibruoti šį ekraną išoriniu 3DLUT failu"
+
+msgid "External 3DLUT"
+msgstr "Išorinis 3DLUT"
+
+msgid "Disable GPU gamma ramps"
+msgstr "Išjungti GPU gamos rampas"
+
+msgid "Primaries / gamut"
+msgstr "Pirminės spalvos / gama"
+
+msgid "BT.709 (HD)"
+msgstr "BT.709 (HD)"
+
+msgid "BT.601 (SD)"
+msgstr "BT.601 (SD)"
+
+msgid "BT.2020 (UHD)"
+msgstr "BT.2020 (UHD)"
+
+msgid "something else"
+msgstr "kažkas kita"
+
+msgid "Auto"
+msgstr "Automatiškai"
+
+msgid "Transfer function / gamma"
+msgstr "Perdavimo funkcija / gama"
+
+msgid "pure power curve"
+msgstr "gryna laipsninė kreivė"
+
+msgid "BT.709/601 curve"
+msgstr "BT.709/601 kreivė"
+
+msgid "Gamma value"
+msgstr "Gamos reikšmė"
+
+msgid "Report BT.2020 to display (Nvidia)"
+msgstr "Pranešti ekranui BT.2020 (Nvidia)"
+
+msgid "RGB output levels"
+msgstr "RGB išvesties lygiai"
+
+msgid "PC Levels"
+msgstr "Kompiuterio lygiai"
+
+msgid "PC levels (0-255)"
+msgstr "Kompiuterio lygiai (0-255)"
+
+msgid "TV Levels"
+msgstr "TV lygiai"
+
+msgid "TV levels (16-235)"
+msgstr "TV lygiai (16-235)"
+
+msgid "Custom"
+msgstr "Pasirinktinė"
+
+msgid "Custom black"
+msgstr "Pasirinktinė juoda"
+
+msgid "Custom white"
+msgstr "Pasirinktinė balta"
+
+msgid "Native display bitdepth"
+msgstr "Savasis ekrano bitų gylis"
+
+msgid "3 bit"
+msgstr "3 bitai"
+
+msgid "4 bit"
+msgstr "4 bitai"
+
+msgid "5 bit"
+msgstr "5 bitai"
+
+msgid "6 bit"
+msgstr "6 bitai"
+
+msgid "7 bit"
+msgstr "7 bitai"
+
+msgid "8 bit"
+msgstr "8 bitai"
+
+msgid "9 bit"
+msgstr "9 bitai"
+
+msgid "10 bit or higher"
+msgstr "10 bitų ar daugiau"
+
+msgid "3D format"
+msgstr "3D formatas"
+
+msgid "line alternative"
+msgstr "pakaitomis eilutėmis"
+
+msgid "column alternative"
+msgstr "pakaitomis stulpeliais"
+
+msgid "Swap left / right eye"
+msgstr "Sukeisti kairę / dešinę akį"
+
+msgid "Smooth motion"
+msgstr "Sklandus judesys"
+
+msgid "Use it"
+msgstr "Naudoti"
+
+msgid "Only if there would be judder"
+msgstr "Tik jei trūkčiotų"
+
+msgid "Always"
+msgstr "Visada"
+
+msgid "Sharpen edges"
+msgstr "Ryškinti kraštus"
+
+msgid "Sharpen edges strength"
+msgstr "Kraštų ryškinimo stiprumas"
+
+msgid "Crispen edges"
+msgstr "Paryškinti kraštus"
+
+msgid "Crispen edges strength"
+msgstr "Kraštų paryškinimo stiprumas"
+
+msgid "Crispen edges in linear light"
+msgstr "Paryškinti kraštus linijinėje šviesoje"
+
+msgid "Thin edges"
+msgstr "Ploninti kraštus"
+
+msgid "Thin edges strength"
+msgstr "Kraštų plonimo stiprumas"
+
+msgid "Enhance detail"
+msgstr "Stiprinti detales"
+
+msgid "Enhance detail strength"
+msgstr "Detalių stiprinimo stiprumas"
+
+msgid "Anti-bloating filter"
+msgstr "Anti-bloating filtras"
+
+msgid "Anti-bloating strength"
+msgstr "Anti-bloating stiprumas"
+
+msgid "Anti-ringing filter"
+msgstr "Anti-ringing filtras"
+
+msgid "Soften edges"
+msgstr "Švelninti kraštus"
+
+msgid "Soften edges strength"
+msgstr "Kraštų švelninimo stiprumas"
+
+msgid "Add grain"
+msgstr "Pridėti grūdėtumo"
+
+msgid "Add grain strength"
+msgstr "Grūdėtumo stiprumas"
+
+msgid "Refine only once after upscaling"
+msgstr "Tobulinti tik kartą po padidinimo"
+
+msgid "Optimize subtitles for performance instead of quality"
+msgstr "Optimizuoti subtitrus našumui, o ne kokybei"
+
+msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
+msgstr "Naudoti DXVA chroma didinimą natūralaus DXVA dekodavimo metu"
+
+msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
+msgstr "Naudoti DXVA chroma didinimą DXVA pynimo šalinimo metu"
+
+msgid "Don't use linear light for dithering"
+msgstr "Nenaudoti linijinės šviesos ditheringui"
+
+msgid "Don't analyze gradient angles for debanding"
+msgstr "Neanalizuoti gradientų kampų debandingo metu"
+
+msgid "Don't rerender frames when fade in / out is detected"
+msgstr "Iš naujo neatvaizduoti kadrų, kai aptiktas blukimas"
+
+msgid "Scale chroma separately, if it saves performance"
+msgstr "Mastelinti chroma atskirai, jei tai taupo našumą"
+
+msgid "Compromise on HDR tone & gamut mapping accuracy"
+msgstr "Kompromisas dėl HDR tonų ir gamos atvaizdavimo tikslumo"
+
+msgid "Compromise on HDR luminance channel quality"
+msgstr "Kompromisas dėl HDR skaisčio kanalo kokybės"
+
+msgid "Don't measure HDR frame peak luminance"
+msgstr "Nematuoti HDR kadrų didžiausio skaisčio"
+
+msgid "Lose BTB and WTW if it improves performance"
+msgstr "Prarasti BTB ir WTW, jei tai pagerina našumą"
+
+msgid "Don't use linear light for smooth motion frame blending"
+msgstr "Nenaudoti linijinės šviesos sklandaus judesio kadrų maišymui"
+
+msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgstr "Naudoti 10 bitų chroma buferį vietoj 16 bitų"
+
+msgid "Use 10-bit image buffer instead of 16-bit"
+msgstr "Naudoti 10 bitų vaizdo buferį vietoj 16 bitų"
+
+msgid "Run custom pixel shaders in video levels instead of PC levels"
+msgstr "Vykdyti pasirinktinius pikselių šešėliavimus vaizdo lygiais vietoj kompiuterio lygių"
+
+msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgstr "Saugoti pasirinktinių pikselių šešėliavimų rezultatus 16 bitų buferyje vietoj 32 bitų"
+
+msgid "Should not be used"
+msgstr "Neturėtų būti naudojama"
+
+msgid "Use half frame rate for DXVA deinterlacing"
+msgstr "Naudoti pusę kadrų dažnio DXVA pynimo šalinimui"
+
+msgid "Trust DXVA color & levels conversion"
+msgstr "Pasitikėti DXVA spalvų ir lygių konvertavimu"
+
+msgid "madVR  HDR"
+msgstr "madVR  HDR"
+
+msgid "madVR  Calibration"
+msgstr "madVR  Kalibravimas"
+
+msgid "madVR  Properties"
+msgstr "madVR  Ypatybės"
+
+msgid "madVR  Smooth motion"
+msgstr "madVR  Sklandus judesys"
+
+msgid "madVR  Upscaling refinement"
+msgstr "madVR  Didinimo tobulinimas"
+
+msgid "madVR  Image enhancements"
+msgstr "madVR  Vaizdo patobulinimai"
+
+msgid "madVR  Display modes"
+msgstr "madVR  Rodymo režimai"
+
+msgid "madVR  Trade quality for performance"
+msgstr "madVR  Kokybė dėl našumo"
+
+msgid "madVR settings"
+msgstr "madVR nustatymai"
+
+msgid "Several madVR devices match this display"
+msgstr "Šį ekraną atitinka keli madVR įrenginiai"
+
+msgid "Can't read this display's EDID"
+msgstr "Nepavyksta nuskaityti šio ekrano EDID"
+
+msgid "This display isn't in madVR's devices yet"
+msgstr "Šio ekrano dar nėra madVR įrenginiuose"
+
+msgid "On"
+msgstr "Įjungta"
+
+msgid "Step auto"
+msgstr "Žingsnis automatiškai"
+
+msgid "Bitstreaming (S/PDIF, HDMI)"
+msgstr "Bitstreaming (S/PDIF, HDMI)"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC3)"
+msgstr "Dolby Digital Plus (E-AC3)"
+
+msgid "Fallback to PCM if not supported"
+msgstr "Pereiti į PCM, jei nepalaikoma"
+
+msgid "Dynamic range compression"
+msgstr "Dinaminio diapazono glaudinimas"
+
+msgid "DRC (AC-3, E-AC3)"
+msgstr "DRC (AC-3, E-AC3)"
+
+msgid "DRC level"
+msgstr "DRC lygis"
+
+msgid "Options"
+msgstr "Parinktys"
+
+msgid "Auto A/V sync correction"
+msgstr "Automatinis A/V sinchronizavimo taisymas"
+
+msgid "Standard channel layouts"
+msgstr "Standartiniai kanalų išdėstymai"
+
+msgid "Expand mono to stereo"
+msgstr "Išplėsti mono į stereo"
+
+msgid "Expand 6.1 to 7.1"
+msgstr "Išplėsti 6.1 į 7.1"
+
+msgid "Legacy 5.1 layout"
+msgstr "Senas 5.1 išdėstymas"
+
+msgid "Audio delay"
+msgstr "Garso vėlinimas"
+
+msgid "Delay"
+msgstr "Vėlinimas"
+
+msgid "Output formats"
+msgstr "Išvesties formatai"
+
+msgid "16-bit integer"
+msgstr "16 bitų sveikasis skaičius"
+
+msgid "24-bit integer"
+msgstr "24 bitų sveikasis skaičius"
+
+msgid "32-bit integer"
+msgstr "32 bitų sveikasis skaičius"
+
+msgid "8-bit integer"
+msgstr "8 bitų sveikasis skaičius"
+
+msgid "32-bit floating point"
+msgstr "32 bitų slankusis kablelis"
+
+msgid "Dithering for 16-bit output"
+msgstr "Ditheringas 16 bitų išvesčiai"
+
+msgid "Hardware decoding"
+msgstr "Aparatinis dekodavimas"
+
+msgid "Hardware decoder"
+msgstr "Aparatinis dekoderis"
+
+msgid "None"
+msgstr "Nėra"
+
+msgid "Use hardware for"
+msgstr "Naudoti aparatinę įrangą"
+
+msgid "HD (up to 1080p)"
+msgstr "HD (iki 1080p)"
+
+msgid "UHD (4K)"
+msgstr "UHD (4K)"
+
+msgid "Auto (same as input)"
+msgstr "Automatiškai (kaip įvestis)"
+
+msgid "Limited (16-235)"
+msgstr "Ribotas (16-235)"
+
+msgid "Full (0-255)"
+msgstr "Pilnas (0-255)"
+
+msgid "Dithering"
+msgstr "Ditheringas"
+
+msgid "Ordered"
+msgstr "Tvarkingas"
+
+msgid "Random"
+msgstr "Atsitiktinis"
+
+msgid "Deinterlacing"
+msgstr "Pynimo šalinimas"
+
+msgid "Deinterlacing mode"
+msgstr "Pynimo šalinimo režimas"
+
+msgid "Aggressive"
+msgstr "Agresyvus"
+
+msgid "Force"
+msgstr "Priverstinai"
+
+msgid "not in use"
+msgstr "nenaudojamas"
+
+msgid "Software"
+msgstr "Programinis"
+
+msgid "Full range"
+msgstr "Visas diapazonas"
+
+msgid "Decoding everything"
+msgstr "Dekoduojama viskas"
+
+msgid "The previous values are back"
+msgstr "Ankstesnės reikšmės grąžintos"
+
+msgid "Already at madVR's defaults"
+msgstr "Jau numatytosios madVR reikšmės"
+
+msgid "Reset done: OK to undo"
+msgstr "Atkurta: OK, kad atšauktumėte"
+
+msgid "Left"
+msgstr "Kairėn"
+
+msgid "Right"
+msgstr "Dešinėn"
+
+msgid "Up"
+msgstr "Aukštyn"
+
+msgid "Down"
+msgstr "Žemyn"
+
+msgid "OK is used by the menus"
+msgstr "OK naudoja meniu"
+
+msgid "Use a single key (no Ctrl / Shift / Alt)"
+msgstr "Naudokite vieną klavišą (be Ctrl / Shift / Alt)"
+
+msgid "Arrows are used by the menus here"
+msgstr "Rodykles čia naudoja meniu"
+
+msgid "Nothing"
+msgstr "Nieko"
+
+msgid "MPC-HC's own key"
+msgstr "Paties MPC-HC klavišas"
+
+msgid "Seek back"
+msgstr "Persukti atgal"
+
+msgid "Seek forward"
+msgstr "Persukti pirmyn"
+
+msgid "Chapters list"
+msgstr "Skyrių sąrašas"
+
+msgid "TV options"
+msgstr "TV parinktys"
+
+msgid "Press OK again to reset all TV options"
+msgstr "Dar kartą paspauskite OK, kad atkurtumėte visas TV parinktis"
+
+msgid "Reset TV options to defaults"
+msgstr "Atkurti numatytąsias TV parinktis"
+
+msgid "Other options"
+msgstr "Kitos parinktys"
+
+msgid "Advanced (mouse)"
+msgstr "Išplėstinės (pelė)"
+
+msgid "Backup and restore"
+msgstr "Atsarginė kopija ir atkūrimas"
+
+msgid "Switch to Desktop Mode"
+msgstr "Perjungti į darbalaukio režimą"
+
+msgid "Exit fullscreen"
+msgstr "Išeiti iš viso ekrano"
+
+msgid "Enter fullscreen"
+msgstr "Visas ekranas"
+
+msgid "Restart player"
+msgstr "Paleisti grotuvą iš naujo"
+
+msgid "This file has no chapters"
+msgstr "Šis failas neturi skyrių"
+
+msgid "Backup"
+msgstr "Atsarginė kopija"
+
+msgid "Made"
+msgstr "Sukurta"
+
+msgid "Made on another PC"
+msgstr "Sukurta kitame kompiuteryje"
+
+msgid "madVR in the backup"
+msgstr "madVR kopijoje"
+
+msgid "Restore"
+msgstr "Atkurti"
+
+msgid "Back up"
+msgstr "Kurti kopiją"
+
+msgid "Not in this backup"
+msgstr "Nėra šioje kopijoje"
+
+msgid "madVR not found"
+msgstr "madVR nerastas"
+
+msgid "No shader files"
+msgstr "Nėra šešėliavimo failų"
+
+msgid "Nothing saved yet"
+msgstr "Kol kas nieko neišsaugota"
+
+msgid "Defaults, nothing to back up"
+msgstr "Numatytosios reikšmės, nėra ką išsaugoti"
+
+msgid "Keep this PC's audio and display devices"
+msgstr "Palikti šio kompiuterio garso ir ekrano įrenginius"
+
+msgid "This backup is from another PC: its audio output and display devices may not be here."
+msgstr "Ši kopija iš kito kompiuterio: jo garso išvesties ir ekranų čia gali nebūti."
+
+msgid "madVR's display settings belong to its displays"
+msgstr "madVR ekrano nustatymai priklauso jo ekranams"
+
+msgid "Restart the player now to finish"
+msgstr "Paleiskite grotuvą iš naujo dabar, kad baigtumėte"
+
+msgid "Press OK again to restore"
+msgstr "Dar kartą paspauskite OK atkūrimui"
+
+msgid "Restore selected items"
+msgstr "Atkurti pasirinktus"
+
+msgid "madVR and files at once; the rest when the player restarts"
+msgstr "madVR ir failai iškart; kita - paleidus grotuvą iš naujo"
+
+msgid "Back up selected items"
+msgstr "Kopijuoti pasirinktus"
+
+msgid "Saves one backup file with the selected items"
+msgstr "Įrašo vieną kopijos failą su pasirinktais"
+
+msgid "Restore from a backup"
+msgstr "Atkurti iš atsarginės kopijos"
+
+msgid "Pick a backup, then which of its parts to restore"
+msgstr "Pasirinkite kopiją, tada kurias jos dalis atkurti"
+
+msgid "Folder"
+msgstr "Aplankas"
+
+msgid "MPC-HC options"
+msgstr "MPC-HC parinktys"
+
+msgid "madVR settings window"
+msgstr "madVR nustatymų langas"
+
+msgid "LAV Video settings window"
+msgstr "LAV Video nustatymų langas"
+
+msgid "LAV Audio settings window"
+msgstr "LAV Audio nustatymų langas"
+
+msgid "Audio decoder (LAV)"
+msgstr "Garso dekoderis (LAV)"
+
+msgid "No audio tracks to choose from"
+msgstr "Nėra garso takelių pasirinkti"
+
+msgid "Subtitle style"
+msgstr "Subtitrų stilius"
+
+msgid "Subtitle delay"
+msgstr "Subtitrų vėlinimas"
+
+msgid "Subtitles can't be switched here"
+msgstr "Subtitrų čia perjungti negalima"
+
+msgid "Needs MPC-HC's own subtitle renderer (Output = madVR)"
+msgstr "Reikia paties MPC-HC subtitrų atvaizdavimo (Išvestis = madVR)"
+
+msgid "Add 2160p (4K) modes"
+msgstr "Pridėti 2160p (4K) režimus"
+
+msgid "Add 1440p modes"
+msgstr "Pridėti 1440p režimus"
+
+msgid "Add 1080p modes"
+msgstr "Pridėti 1080p režimus"
+
+msgid "Add current resolution"
+msgstr "Pridėti dabartinę raišką"
+
+msgid "Add current mode only"
+msgstr "Pridėti tik dabartinį režimą"
+
+msgid "not offered by this display"
+msgstr "šis ekranas nesiūlo"
+
+msgid "Clear list"
+msgstr "Išvalyti sąrašą"
+
+msgid "Reset this page to madVR's defaults"
+msgstr "Atkurti šio puslapio numatytąsias madVR reikšmes"
+
+msgid "Image enhancements"
+msgstr "Vaizdo patobulinimai"
+
+msgid "Upscaling refinement"
+msgstr "Didinimo tobulinimas"
+
+msgid "Trade quality for performance"
+msgstr "Kokybė dėl našumo"
+
+msgid "Display in use"
+msgstr "Naudojamas ekranas"
+
+msgid "madVR settings not available"
+msgstr "madVR nustatymai nepasiekiami"
+
+msgid "Properties"
+msgstr "Ypatybės"
+
+msgid "Display modes"
+msgstr "Rodymo režimai"
+
+msgid "none (no switching)"
+msgstr "nėra (be perjungimo)"
+
+msgid "Tools"
+msgstr "Įrankiai"
+
+msgid "Statistics (Ctrl+J)"
+msgstr "Statistika (Ctrl+J)"
+
+msgid "madVR settings window (mouse)"
+msgstr "madVR nustatymų langas (pelė)"
+
+msgid "Video renderer"
+msgstr "Vaizdo atvaizdavimas"
+
+msgid "Restart playback to apply"
+msgstr "Paleisti atkūrimą iš naujo, kad būtų pritaikyta"
+
+msgid "Reopens this file at the same place with the new renderer"
+msgstr "Iš naujo atidaro šį failą toje pačioje vietoje su nauju atvaizdavimu"
+
+msgid "Renderer changes apply from the next file"
+msgstr "Atvaizdavimo pakeitimai galioja nuo kito failo"
+
+msgid "Video decoder (LAV)"
+msgstr "Vaizdo dekoderis (LAV)"
+
+msgid "Pixel shaders"
+msgstr "Pikselių šešėliavimai"
+
+msgid "None chosen (Play > Shaders)"
+msgstr "Nepasirinkta (Atkūrimas > Šešėliavimai)"
+
+msgid "LAV Video isn't playing anything"
+msgstr "LAV Video nieko neleidžia"
+
+msgid "LAV Audio isn't playing anything"
+msgstr "LAV Audio nieko neleidžia"
+
+msgid "start a file to change these"
+msgstr "paleiskite failą, kad pakeistumėte"
+
+msgid "Some changes apply from the next file"
+msgstr "Kai kurie pakeitimai galioja nuo kito failo"
+
+msgid "LAV Video settings window (mouse)"
+msgstr "LAV Video nustatymų langas (pelė)"
+
+msgid "LAV Audio settings window (mouse)"
+msgstr "LAV Audio nustatymų langas (pelė)"
+
+msgid "Font, size, colour, border and position of the subtitles"
+msgstr "Subtitrų šriftas, dydis, spalva, kraštinė ir padėtis"
+
+msgid "Right away (nothing is shown)"
+msgstr "Iškart (nieko nerodoma)"
+
+msgid "Custom text colour"
+msgstr "Pasirinktinė teksto spalva"
+
+msgid "Custom background colour"
+msgstr "Pasirinktinė fono spalva"
+
+msgid "Custom colour"
+msgstr "Pasirinktinė spalva"
+
+msgid "Buttons"
+msgstr "Mygtukai"
+
+msgid "Edit the bar in place"
+msgstr "Redaguoti juostą vietoje"
+
+msgid "Moving: Up / Down, OK to drop"
+msgstr "Perkeliama: Aukštyn / Žemyn, OK padėti"
+
+msgid "Always shown"
+msgstr "Visada rodoma"
+
+msgid "Add a separator"
+msgstr "Pridėti skirtuką"
+
+msgid "Press the key to hold..."
+msgstr "Paspauskite klavišą laikymui..."
+
+msgid "Press a key..."
+msgstr "Paspauskite klavišą..."
+
+msgid "OK: set a key, edit the keys or clear"
+msgstr "OK: nustatyti klavišą, redaguoti klavišus arba išvalyti"
+
+msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
+msgstr "OK: nustatyti klavišą, nustatyti laikymą (0,6 s), redaguoti klavišus arba išvalyti. Rodyklės ir laikymai veikia tik kai juosta ir meniu paslėpti"
+
+msgid "Press OK again to reset the subtitle style"
+msgstr "Dar kartą paspauskite OK, kad atkurtumėte subtitrų stilių"
+
+msgid "Reset subtitle style to defaults"
+msgstr "Atkurti numatytąjį subtitrų stilių"
+
+msgid "LAV Video decoder"
+msgstr "LAV Video dekoderis"
+
+msgid "LAV Audio decoder"
+msgstr "LAV Audio dekoderis"
+
+msgid "Add to the bar"
+msgstr "Pridėti į juostą"
+
+msgid "Set"
+msgstr "Nustatyti"
+
+msgid "Set hold"
+msgstr "Nustatyti laikymą"
+
+msgid "Edit"
+msgstr "Redaguoti"
+
+msgid "Clear"
+msgstr "Išvalyti"
+
+msgid "OK remove this mode   Back keep it"
+msgstr "OK pašalinti šį režimą   Atgal palikti"
+
+msgid "Press the key to use   Back cancel"
+msgstr "Paspauskite norimą klavišą   Atgal atšaukti"
+
+msgid "Pick your own subtitle colour"
+msgstr "Pasirinkite savo subtitrų spalvą"
+
+msgid "Pick your own background colour"
+msgstr "Pasirinkite savo fono spalvą"
+
+msgid "Pick your own accent colour"
+msgstr "Pasirinkite savo akcento spalvą"
+
+msgid "Left / Right show or hide it; OK picks it up to move it"
+msgstr "Kairėn / Dešinėn rodo arba slepia; OK paima perkelti"
+
+msgid "Adds a divider line to the bar; place it with Up / Down"
+msgstr "Prideda skiriamąją liniją į juostą; padėkite ją Aukštyn / Žemyn"
+
+msgid "Shows the bar: pick, move, remove and add buttons right on it"
+msgstr "Parodo juostą: rinkitės, perkelkite, šalinkite ir pridėkite mygtukus tiesiai joje"
+
+msgid "Adds it at the end of its side of the bar"
+msgstr "Prideda jį jo juostos pusės pabaigoje"
+
+msgid "OK, then press the key to use; Delete clears it"
+msgstr "OK, tada paspauskite norimą klavišą; Delete jį išvalo"
+
+msgid "Back to this build's subtitle look"
+msgstr "Grįžti prie šios versijos subtitrų išvaizdos"
+
+msgid "Volume (muted)"
+msgstr "Garsumas (nutildyta)"
+
+msgid "Shaders: on"
+msgstr "Šešėliavimai: įjungti"
+
+msgid "Shaders: off"
+msgstr "Šešėliavimai: išjungti"
+
+msgid "Add a button or separator   OK open   Back done"
+msgstr "Pridėti mygtuką ar skirtuką   OK atidaryti   Atgal baigta"
+
+msgid "This is how your subtitles look"
+msgstr "Taip atrodo jūsų subtitrai"
+
+msgid "TRACK"
+msgstr "TAKELIS"
+
+msgid "SOURCE"
+msgstr "ŠALTINIS"
+
+msgid "Custom subtitle colour"
+msgstr "Pasirinktinė subtitrų spalva"
+
+msgid "Custom accent colour"
+msgstr "Pasirinktinė akcento spalva"
+
+msgid "Hue"
+msgstr "Atspalvis"
+
+msgid "Saturation"
+msgstr "Sodrumas"
+
+msgid "Lightness"
+msgstr "Šviesumas"
+
+msgid "A restore is waiting for the player to restart"
+msgstr "Atkūrimas laukia, kol grotuvas bus paleistas iš naujo"
+
+msgid "Not backed up"
+msgstr "Nėra kopijos"
+
+msgid "T&V Mode"
+msgstr "T&V režimas"
+
+msgid "&TV"
+msgstr "&TV"
+
+msgid "TV M&inimal"
+msgstr "TV m&inimalus"
+
+msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
+msgstr "Sveiki atvykę į MPC-HC TV.\n\nTaikyti rekomenduojamus TV nustatymus?\n\nJie įjungia TV režimą su TV išdėstymu, visą ekraną atidarant, tamsią temą, TV logotipą ir TV subtitrų stilių, išjungia MPC-HC ekrano pranešimus, įsimena failų padėtis ir paleidžiant tęsia paskutinį nebaigtą failą (taip pat kaip diegimo programos „Taikyti rekomenduojamus TV nustatymus“).\n\nŠi kopija saugo nustatymus ten pat, kur kiekvienas MPC-HC šiame kompiuteryje, todėl dabartinės MPC-HC parinktys gali būti perrašytos.\n\nTaip: taikyti dabar.   Ne: palikti dabartinius nustatymus (TV režimą galima įjungti vėliau Rodinys > TV režimas)."
+
+msgid "(default)"
+msgstr "(numatytasis)"
+
+msgid "Blue"
+msgstr "Mėlyna"
+
+msgid "Cyan"
+msgstr "Žydra"
+
+msgid "Teal"
+msgstr "Žalsvai mėlyna"
+
+msgid "Green"
+msgstr "Žalia"
+
+msgid "Purple"
+msgstr "Violetinė"
+
+msgid "Pink"
+msgstr "Rožinė"
+
+msgid "Red"
+msgstr "Raudona"
+
+msgid "Orange"
+msgstr "Oranžinė"
+
+msgid "Amber"
+msgstr "Gintarinė"
+
+msgid "Grey"
+msgstr "Pilka"
+
+msgid "Charcoal"
+msgstr "Anglies"
+
+msgid "Black"
+msgstr "Juoda"
+
+msgid "Graphite"
+msgstr "Grafito"
+
+msgid "Midnight blue"
+msgstr "Vidurnakčio mėlyna"
+
+msgid "Slate"
+msgstr "Skalūno"
+
+msgid "Forest"
+msgstr "Miško"
+
+msgid "Aubergine"
+msgstr "Baklažano"
+
+msgid "Espresso"
+msgstr "Espreso"
+
+msgid "White"
+msgstr "Balta"
+
+msgid "Light grey"
+msgstr "Šviesiai pilka"
+
+msgid "Yellow"
+msgstr "Geltona"
+
+msgid "Pale yellow"
+msgstr "Blyškiai geltona"
+
+msgid "Outline"
+msgstr "Kontūras"
+
+msgid "Opaque box"
+msgstr "Neskaidri dėžutė"
+
+msgid "Window"
+msgstr "Langas"
+
+msgid "Fast"
+msgstr "Greitai"
+
+msgid "Normal"
+msgstr "Įprastai"
+
+msgid "Slow"
+msgstr "Lėtai"
+
+msgid "Fastest"
+msgstr "Greičiausiai"
+
+msgid "Slowest"
+msgstr "Lėčiausiai"
+
+msgid "Inside madVR (best for HDR passthrough)"
+msgstr "madVR viduje (geriausia HDR perdavimui)"
+
+msgid "Own window (smoothest, any renderer)"
+msgstr "Atskiras langas (sklandžiausia, bet koks atvaizdavimas)"
+
+msgid "Remaining"
+msgstr "Liko"
+
+msgid "Time only"
+msgstr "Tik laikas"
+
+msgid "After a short pause"
+msgstr "Po trumpos pauzės"
+
+msgid "Right away"
+msgstr "Iškart"
+
+msgid "After OK"
+msgstr "Po OK"
+
+msgid "Opens Info"
+msgstr "Atidaro Informaciją"
+
+msgid "Opens Settings"
+msgstr "Atidaro Nustatymus"
+
+msgid "Opens the power menu"
+msgstr "Atidaro maitinimo meniu"
+
+msgid "Exits fullscreen"
+msgstr "Išeina iš viso ekrano"
+
+msgid "Exits the player"
+msgstr "Išeina iš grotuvo"
+
+msgid "Windows setting"
+msgstr "Windows nustatymas"
+
+msgid "Do nothing"
+msgstr "Nieko nedaryti"
+
+msgid "Play the next file in the folder"
+msgstr "Leisti kitą aplanko failą"
+
+msgid "Go back to the start"
+msgstr "Grįžti į pradžią"
+
+msgid "Turn the display off"
+msgstr "Išjungti ekraną"
+
+msgid "Show controls when playback starts"
+msgstr "Rodyti valdiklius pradedant leisti"
+
+msgid "Show controls when paused"
+msgstr "Rodyti valdiklius pristabdžius"
+
+msgid "When seeking, show"
+msgstr "Persukant rodyti"
+
+msgid "Show controls on mouse move"
+msgstr "Rodyti valdiklius judinant pelę"
+
+msgid "madVR stats button (Ctrl+J)"
+msgstr "madVR statistikos mygtukas (Ctrl+J)"
+
+msgid "Video info button"
+msgstr "Vaizdo informacijos mygtukas"
+
+msgid "Audio info button"
+msgstr "Garso informacijos mygtukas"
+
+msgid "Hide controls after"
+msgstr "Slėpti valdiklius po"
+
+msgid "Close menus after"
+msgstr "Uždaryti meniu po"
+
+msgid "Skip back button"
+msgstr "Šuolio atgal mygtukas"
+
+msgid "Skip forward button"
+msgstr "Šuolio pirmyn mygtukas"
+
+msgid "Seek step (Left/Right)"
+msgstr "Persukimo žingsnis (Kairėn/Dešinėn)"
+
+msgid "Seeking speed-up when holding"
+msgstr "Greitėjimas laikant"
+
+msgid "Subtitle delay step"
+msgstr "Subtitrų vėlinimo žingsnis"
+
+msgid "Audio delay step"
+msgstr "Garso vėlinimo žingsnis"
+
+msgid "Menu size"
+msgstr "Meniu dydis"
+
+msgid "Control bar size"
+msgstr "Valdymo juostos dydis"
+
+msgid "Text opacity"
+msgstr "Teksto neskaidrumas"
+
+msgid "Accent colour"
+msgstr "Akcento spalva"
+
+msgid "Accent brightness"
+msgstr "Akcento ryškumas"
+
+msgid "Font"
+msgstr "Šriftas"
+
+msgid "Menu background opacity"
+msgstr "Meniu fono neskaidrumas"
+
+msgid "Animations"
+msgstr "Animacijos"
+
+msgid "Key hints"
+msgstr "Klavišų užuominos"
+
+msgid "Time right of the seek line"
+msgstr "Laikas dešinėje persukimo linijos"
+
+msgid "Clock on the bar"
+msgstr "Laikrodis juostoje"
+
+msgid "\"Ends at\" on the bar"
+msgstr "„Baigsis“ juostoje"
+
+msgid "Jump when seeking"
+msgstr "Šuolis persukant"
+
+msgid "Button name under the selected button"
+msgstr "Pavadinimas po pasirinktu mygtuku"
+
+msgid "Draw the TV overlay"
+msgstr "Piešti TV sluoksnį"
+
+msgid "Smooth playhead"
+msgstr "Sklandus atkūrimo taškas"
+
+msgid "Smooth seeking when holding"
+msgstr "Sklandus persukimas laikant"
+
+msgid "Pause screen after"
+msgstr "Pauzės ekranas po"
+
+msgid "Hold OK on the bar"
+msgstr "Laikyti OK juostoje"
+
+msgid "Seeking stops at chapters"
+msgstr "Persukimas sustoja ties skyriais"
+
+msgid "Pause screen"
+msgstr "Pauzės ekranas"
+
+msgid "Wrap around at the ends"
+msgstr "Ratu ties galais"
+
+msgid "Keep going round while held"
+msgstr "Tęsti ratu laikant"
+
+msgid "Control bar opacity"
+msgstr "Valdymo juostos neskaidrumas"
+
+msgid "Background colour"
+msgstr "Fono spalva"
+
+msgid "Control bar icon brightness"
+msgstr "Juostos piktogramų ryškumas"
+
+msgid "Control bar icon opacity"
+msgstr "Juostos piktogramų neskaidrumas"
+
+msgid "Back with nothing open"
+msgstr "Atgal, kai niekas neatidaryta"
+
+msgid "Resume the last file on start"
+msgstr "Paleidžiant tęsti paskutinį failą"
+
+msgid "Faster when holding Left / Right"
+msgstr "Greičiau laikant Kairėn / Dešinėn"
+
+msgid "Clock"
+msgstr "Laikrodis"
+
+msgid "Logo"
+msgstr "Logotipas"
+
+msgid "madVR build"
+msgstr "madVR versija"
+
+msgid "Choose the file each time"
+msgstr "Kaskart pasirinkti failą"
+
+msgid "Report playback to the server"
+msgstr "Pranešti serveriui apie atkūrimą"
+
+msgid "Resume where the server says"
+msgstr "Tęsti ten, kur nurodo serveris"
+
+msgid "Small jump"
+msgstr "Mažas šuolis"
+
+msgid "Medium jump"
+msgstr "Vidutinis šuolis"
+
+msgid "Big jump"
+msgstr "Didelis šuolis"
+
+msgid "Size"
+msgstr "Dydis"
+
+msgid "Text colour"
+msgstr "Teksto spalva"
+
+msgid "Border style"
+msgstr "Kraštinės stilius"
+
+msgid "Outline width"
+msgstr "Kontūro plotis"
+
+msgid "Outline / box opacity"
+msgstr "Kontūro / dėžutės neskaidrumas"
+
+msgid "Shadow"
+msgstr "Šešėlis"
+
+msgid "Shadow opacity"
+msgstr "Šešėlio neskaidrumas"
+
+msgid "Distance from bottom"
+msgstr "Atstumas nuo apačios"
+
+msgid "Position relative to"
+msgstr "Padėtis pagal"
+
+msgid "Open files in fullscreen"
+msgstr "Atidaryti failus visame ekrane"
+
+msgid "Remember file position"
+msgstr "Įsiminti failo padėtį"
+
+msgid "Leave fullscreen at the end"
+msgstr "Pabaigoje išeiti iš viso ekrano"
+
+msgid "After playback"
+msgstr "Po atkūrimo"
+
+msgid "Override styles"
+msgstr "Perrašyti stilius"
+
+msgid "Never"
+msgstr "Niekada"
+
+#, c-format
+msgid "Track %d"
+msgstr "Takelis %d"
+
+msgid "External file"
+msgstr "Išorinis failas"
+
+msgid "Embedded"
+msgstr "Įterptas"
+
+msgid "English"
+msgstr "Anglų"
+
+msgid "Japanese"
+msgstr "Japonų"
+
+msgid "German"
+msgstr "Vokiečių"
+
+msgid "French"
+msgstr "Prancūzų"
+
+msgid "Spanish"
+msgstr "Ispanų"
+
+msgid "Italian"
+msgstr "Italų"
+
+msgid "Chinese (Simplified)"
+msgstr "Kinų (supaprastinta)"
+
+msgid "Chinese (Traditional)"
+msgstr "Kinų (tradicinė)"
+
+msgid "Chinese"
+msgstr "Kinų"
+
+msgid "Korean"
+msgstr "Korėjiečių"
+
+msgid "Russian"
+msgstr "Rusų"
+
+msgid "Portuguese"
+msgstr "Portugalų"
+
+msgid "Dutch"
+msgstr "Olandų"
+
+msgid "Swedish"
+msgstr "Švedų"
+
+msgid "Norwegian Bokmål"
+msgstr "Norvegų (bokmål)"
+
+msgid "Norwegian"
+msgstr "Norvegų"
+
+msgid "Danish"
+msgstr "Danų"
+
+msgid "Finnish"
+msgstr "Suomių"
+
+msgid "Polish"
+msgstr "Lenkų"
+
+msgid "Czech"
+msgstr "Čekų"
+
+msgid "Hungarian"
+msgstr "Vengrų"
+
+msgid "Turkish"
+msgstr "Turkų"
+
+msgid "Greek"
+msgstr "Graikų"
+
+msgid "Hebrew"
+msgstr "Hebrajų"
+
+msgid "Arabic"
+msgstr "Arabų"
+
+msgid "Hindi"
+msgstr "Hindi"
+
+msgid "Thai"
+msgstr "Tajų"
+
+msgid "Vietnamese"
+msgstr "Vietnamiečių"
+
+msgid "Indonesian"
+msgstr "Indoneziečių"
+
+msgid "Malay"
+msgstr "Malajų"
+
+msgid "Ukrainian"
+msgstr "Ukrainiečių"
+
+msgid "Romanian"
+msgstr "Rumunų"
+
+msgid "Bulgarian"
+msgstr "Bulgarų"
+
+msgid "Croatian"
+msgstr "Kroatų"
+
+msgid "Serbian (Latin)"
+msgstr "Serbų (lotyniška)"
+
+msgid "Serbian (Cyrillic)"
+msgstr "Serbų (kirilica)"
+
+msgid "Serbian"
+msgstr "Serbų"
+
+msgid "Slovak"
+msgstr "Slovakų"
+
+msgid "Slovenian"
+msgstr "Slovėnų"
+
+msgid "Lithuanian"
+msgstr "Lietuvių"
+
+msgid "Latvian"
+msgstr "Latvių"
+
+msgid "Estonian"
+msgstr "Estų"
+
+msgid "Icelandic"
+msgstr "Islandų"
+
+msgid "Catalan"
+msgstr "Katalonų"
+
+msgid "Basque"
+msgstr "Baskų"
+
+msgid "Galician"
+msgstr "Galisų"
+
+msgid "Persian"
+msgstr "Persų"
+
+msgid "Tamil"
+msgstr "Tamilų"
+
+msgid "Telugu"
+msgstr "Telugų"
+
+msgid "Bangla"
+msgstr "Bengalų"
+
+msgid "Filipino"
+msgstr "Filipiniečių"
+
+msgid "Urdu"
+msgstr "Urdu"
+
+msgid "Irish"
+msgstr "Airių"
+
+msgid "Welsh"
+msgstr "Valų"
+
+msgid "Albanian"
+msgstr "Albanų"
+
+msgid "Macedonian"
+msgstr "Makedonų"
+
+msgid "Bosnian (Latin)"
+msgstr "Bosnių (lotyniška)"
+
+msgid "Georgian"
+msgstr "Gruzinų"
+
+msgid "Armenian"
+msgstr "Armėnų"
+
+msgid "Kazakh"
+msgstr "Kazachų"
+
+msgid "Belarusian"
+msgstr "Baltarusių"
+
+msgid "Maltese"
+msgstr "Maltiečių"
+
+msgid "Afrikaans"
+msgstr "Afrikanų"
+
+msgid "Malayalam"
+msgstr "Malajalių"
+
+msgid "Kannada"
+msgstr "Kanadų"
+
+msgid "Marathi"
+msgstr "Marathų"
+
+msgid "Gujarati"
+msgstr "Gudžaratų"
+
+msgid "Punjabi"
+msgstr "Pendžabų"
+
+msgid "Nepali"
+msgstr "Nepaliečių"
+
+msgid "Sinhala"
+msgstr "Sinhalų"
+
+msgid "Khmer"
+msgstr "Khmerų"
+
+msgid "Lao"
+msgstr "Laosiečių"
+
+msgid "Burmese"
+msgstr "Birmiečių"
+
+msgid "Mongolian"
+msgstr "Mongolų"
+
+msgid "Tatar"
+msgstr "Totorių"
+
+msgid "Latin"
+msgstr "Lotynų"
+
+msgid "balanced"
+msgstr "subalansuotas"
+
+msgid "low"
+msgstr "žemas"
+
+msgid "medium"
+msgstr "vidutinis"
+
+msgid "high"
+msgstr "aukštas"
+
+msgid "extreme"
+msgstr "ekstremalus"
+
+msgid "insane"
+msgstr "beprotiškas"
+
+msgid "... or nits"
+msgstr "... arba nitai"
+
+msgid "... are below"
+msgstr "... yra žemiau"
+
+msgid "side-by-side"
+msgstr "šalia vienas kito"
+
+msgid "top-and-bottom"
+msgstr "viršus ir apačia"
+
+msgid "... or if refresh is a multiple of the frame rate"
+msgstr "... arba jei atnaujinimo dažnis yra kadrų dažnio kartotinis"
+
+msgid "Shown"
+msgstr "Rodoma"
+
+msgid "Hidden"
+msgstr "Paslėpta"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (pasirinktinis pateikėjas)"
+
+msgid "Display"
+msgstr "Ekranas"
+
+msgid "Output"
+msgstr "Išvestis"
+
+msgid "Signal"
+msgstr "Signalas"
+
+msgid "Decoder"
+msgstr "Dekoderis"
+
+msgid "Codec"
+msgstr "Kodekas"
+
+msgid "Chroma"
+msgstr "Chroma"
+
+msgid "Bit rate"
+msgstr "Sparta"
+
+msgid "Colour space"
+msgstr "Spalvų erdvė"
+
+msgid "disabled"
+msgstr "išjungta"
+
+msgid "off"
+msgstr "išjungta"
+
+msgid "auto"
+msgstr "automatiškai"
+
+msgid "none"
+msgstr "nėra"
+
+msgid "Frame rate"
+msgstr "Kadrų dažnis"

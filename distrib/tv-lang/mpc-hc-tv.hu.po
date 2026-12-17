@@ -1,0 +1,2803 @@
+# MPC-HC TV: TV Mode's texts in Hungarian
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
+# This file is distributed under the same license as the MPC-HC package.
+msgid ""
+msgstr ""
+"Project-Id-Version: MPC-HC TV\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Couldn't write the backup file"
+msgstr "A biztonsági mentés fájlja nem írható"
+
+msgid "Nothing to back up"
+msgstr "Nincs mit menteni"
+
+#, c-format
+msgid "Saved to %s"
+msgstr "Mentve ide: %s"
+
+#, c-format
+msgid "not available: %s"
+msgstr "nem érhető el: %s"
+
+msgid "Couldn't prepare the restore"
+msgstr "A visszaállítás nem készíthető elő"
+
+msgid "madVR restored"
+msgstr "madVR visszaállítva"
+
+msgid "madVR couldn't be restored"
+msgstr "A madVR nem állítható vissza"
+
+msgid "copy the shader files into the player's Shaders folder"
+msgstr "másolja a shaderfájlokat a lejátszó Shaders mappájába"
+
+msgid "Already as in the backup"
+msgstr "Már olyan, mint a mentésben"
+
+msgid "Nothing selected to restore"
+msgstr "Nincs kijelölve semmi a visszaállításhoz"
+
+msgid "TV Mode"
+msgstr "TV mód"
+
+msgid "Keys and remote"
+msgstr "Billentyűk és távirányító"
+
+msgid "MPC-HC settings"
+msgstr "MPC-HC beállítások"
+
+msgid "MPC-HC shader files"
+msgstr "MPC-HC shaderfájlok"
+
+msgid "MPC-HC recent files, resume and window positions"
+msgstr "MPC-HC: legutóbbi fájlok, folytatás és ablakpozíciók"
+
+msgid "LAV Audio decoder settings"
+msgstr "A LAV Audio dekóder beállításai"
+
+msgid "LAV Video decoder settings (hardware decoding, output formats)"
+msgstr "A LAV Video dekóder beállításai (hardveres dekódolás, kimeneti formátumok)"
+
+msgid "Preferred audio and subtitle languages, which subtitles are picked"
+msgstr "Előnyben részesített hang- és feliratnyelvek, mely feliratok legyenek kiválasztva"
+
+msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
+msgstr "Minden madVR-beállítás (minden kijelző és profil) és az általuk használt fájlok (3DLUT-ok, kalibrációs fájlok)"
+
+msgid "TV Mode's look, control bar, menus and behaviour"
+msgstr "A TV mód megjelenése, vezérlősávja, menüi és viselkedése"
+
+msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
+msgstr "Az MPC-HC billentyűi és egere, a TV mód távirányító-billentyűi és nyílművelete"
+
+msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
+msgstr "Az MPC-HC összes többi beállítása, szűrői és használt shaderei (a feliratletöltés bejelentkezései, a webes felület és a letöltő ennek a gépnek a sajátja marad)"
+
+msgid "The shader files in the player's Shaders folders"
+msgstr "A lejátszó Shaders mappáiban lévő shaderfájlok"
+
+msgid "Recent files, resume positions, window and panel positions"
+msgstr "Legutóbbi fájlok, folytatási pozíciók, ablak- és panelpozíciók"
+
+msgid "Format"
+msgstr "Formátum"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Shaders"
+msgstr "Shaderek"
+
+#, c-format
+msgid "%d part"
+msgstr "Részek: %d"
+
+#, c-format
+msgid "%d parts"
+msgstr "Részek: %d"
+
+#, c-format
+msgid "%d file"
+msgstr "Fájlok: %d"
+
+#, c-format
+msgid "%d files"
+msgstr "Fájlok: %d"
+
+#, c-format
+msgid "%d file left out (too big for one backup)"
+msgstr "Kihagyott fájlok (túl nagyok egy mentéshez): %d"
+
+#, c-format
+msgid "%d files left out (too big for one backup)"
+msgstr "Kihagyott fájlok (túl nagyok egy mentéshez): %d"
+
+msgid "Not an MPC-HC TV backup"
+msgstr "Nem MPC-HC TV mentés"
+
+msgid "madVR files"
+msgstr "madVR-fájlok"
+
+msgid "Shader files"
+msgstr "Shaderfájlok"
+
+#, c-format
+msgid "%d file put back"
+msgstr "Visszatett fájlok: %d"
+
+#, c-format
+msgid "%d files put back"
+msgstr "Visszatett fájlok: %d"
+
+#, c-format
+msgid "%d file saved in Documents\\MPC-HC TV instead"
+msgstr "Helyette a Dokumentumok\\MPC-HC TV mappába mentett fájlok: %d"
+
+#, c-format
+msgid "%d files saved in Documents\\MPC-HC TV instead"
+msgstr "Helyette a Dokumentumok\\MPC-HC TV mappába mentett fájlok: %d"
+
+#, c-format
+msgid "%d part restored when the player restarts"
+msgstr "A lejátszó újraindításakor visszaállított részek: %d"
+
+#, c-format
+msgid "%d parts restored when the player restarts"
+msgstr "A lejátszó újraindításakor visszaállított részek: %d"
+
+#, c-format
+msgid "%d setting left out for safety"
+msgstr "Biztonsági okból kihagyott beállítások: %d"
+
+#, c-format
+msgid "%d settings left out for safety"
+msgstr "Biztonsági okból kihagyott beállítások: %d"
+
+#, c-format
+msgid "%d file left out for safety"
+msgstr "Biztonsági okból kihagyott fájlok: %d"
+
+#, c-format
+msgid "%d files left out for safety"
+msgstr "Biztonsági okból kihagyott fájlok: %d"
+
+#, c-format
+msgid "MediaInfo: no network access for %s"
+msgstr "MediaInfo: nincs hálózati hozzáférés ehhez: %s"
+
+#, c-format
+msgid "MediaInfo could not read the stream %s"
+msgstr "A MediaInfo nem tudta olvasni a streamet: %s"
+
+#, c-format
+msgid "MediaInfo could not read %s"
+msgstr "A MediaInfo nem tudta olvasni: %s"
+
+#, c-format
+msgid "Format %u"
+msgstr "Formátum %u"
+
+#, c-format
+msgid "Colorimetry %u"
+msgstr "Kolorimetria %u"
+
+#, c-format
+msgid "Other (%d)"
+msgstr "Egyéb (%d)"
+
+msgid "Bitstream to receiver"
+msgstr "Bitstream az erősítőre"
+
+#, c-format
+msgid "%.0f nits (as reported by the display)"
+msgstr "%.0f nit (a kijelző szerint)"
+
+#, c-format
+msgid "Bitstreaming %s (passthrough to the receiver)"
+msgstr "Bitstream %s (átadás az erősítőnek)"
+
+msgid "Video"
+msgstr "Videó"
+
+msgid "Audio"
+msgstr "Hang"
+
+msgid "Full"
+msgstr "Teljes"
+
+msgid "Limited"
+msgstr "Korlátozott"
+
+msgid "SDR gamma"
+msgstr "SDR gamma"
+
+msgid "PQ (HDR10)"
+msgstr "PQ (HDR10)"
+
+msgid "sRGB (SDR)"
+msgstr "sRGB (SDR)"
+
+msgid "RESOLUTION"
+msgstr "FELBONTÁS"
+
+msgid "CODEC"
+msgstr "KODEK"
+
+msgid "COLOUR"
+msgstr "SZÍN"
+
+msgid "CHROMA"
+msgstr "KROMA"
+
+msgid "FRAME RATE"
+msgstr "KÉPKOCKASEBESSÉG"
+
+msgid "BIT RATE"
+msgstr "BITRÁTA"
+
+msgid "DISPLAY"
+msgstr "KIJELZŐ"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "OUTPUT"
+msgstr "KIMENET"
+
+msgid "COLOUR SPACE"
+msgstr "SZÍNTÉR"
+
+msgid "SIGNAL"
+msgstr "JEL"
+
+msgid "DECODER"
+msgstr "DEKÓDER"
+
+msgid "LANGUAGE"
+msgstr "NYELV"
+
+msgid "CHANNELS"
+msgstr "CSATORNÁK"
+
+msgid "SAMPLE RATE"
+msgstr "MINTAVÉTELEZÉS"
+
+msgid "DECODING"
+msgstr "DEKÓDOLÁS"
+
+msgid "None (bitstreaming)"
+msgstr "Nincs (bitstream)"
+
+msgid "Lossless"
+msgstr "Veszteségmentes"
+
+msgid "Duration"
+msgstr "Időtartam"
+
+msgid "Basic"
+msgstr "Alap"
+
+msgid "Extended"
+msgstr "Bővített"
+
+msgid "Nightmare"
+msgstr "Rémálom"
+
+msgid "Mode"
+msgstr "Mód"
+
+msgid "HDR (madVR sends PQ)"
+msgstr "HDR (a madVR PQ-t küld)"
+
+msgid "Bit depth"
+msgstr "Bitmélység"
+
+msgid "Signal format"
+msgstr "Jelformátum"
+
+msgid "Signal bit depth"
+msgstr "A jel bitmélysége"
+
+msgid "Signal range"
+msgstr "A jel tartománya"
+
+msgid "Colorimetry"
+msgstr "Kolorimetria"
+
+msgid "Not reported (needs an NVIDIA GPU)"
+msgstr "Nincs jelentve (NVIDIA GPU szükséges)"
+
+msgid "Peak brightness"
+msgstr "Csúcsfényerő"
+
+msgid "Playback"
+msgstr "Lejátszás"
+
+msgid "Decoded size"
+msgstr "Dekódolt méret"
+
+msgid "Frame rate (output)"
+msgstr "Képkockasebesség (kimenet)"
+
+msgid "(not LAV Audio)"
+msgstr "(nem LAV Audio)"
+
+msgid "Title"
+msgstr "Cím"
+
+msgid "Status"
+msgstr "Állapot"
+
+msgid "Reading media info..."
+msgstr "Médiainformáció olvasása..."
+
+msgid "No video stream"
+msgstr "Nincs videostream"
+
+msgid "Colour primaries"
+msgstr "Alapszínek"
+
+msgid "Transfer"
+msgstr "Átvitel"
+
+msgid "Matrix"
+msgstr "Mátrix"
+
+msgid "Colour range"
+msgstr "Színtartomány"
+
+msgid "Mastering primaries"
+msgstr "A mastering alapszínei"
+
+msgid "Mastering luminance"
+msgstr "A mastering fénysűrűsége"
+
+msgid "Scan type"
+msgstr "Letapogatás típusa"
+
+msgid "Aspect ratio"
+msgstr "Képarány"
+
+msgid "Stream size"
+msgstr "Stream mérete"
+
+msgid "Container"
+msgstr "Konténer"
+
+msgid "File size"
+msgstr "Fájlméret"
+
+msgid "Overall bit rate"
+msgstr "Teljes bitráta"
+
+msgid "Video (MediaInfo, complete)"
+msgstr "Videó (MediaInfo, teljes)"
+
+msgid "General (MediaInfo, complete)"
+msgstr "Általános (MediaInfo, teljes)"
+
+msgid "No audio stream"
+msgstr "Nincs hangstream"
+
+msgid "Compression"
+msgstr "Tömörítés"
+
+msgid "Delay to video"
+msgstr "Késés a videóhoz képest"
+
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgid "Forced"
+msgstr "Kényszerített"
+
+msgid "Audio (MediaInfo, complete)"
+msgstr "Hang (MediaInfo, teljes)"
+
+msgid "Not installed"
+msgstr "Nincs telepítve"
+
+msgid "set to: test build"
+msgstr "beállítva: tesztverzió"
+
+msgid "set to: release"
+msgstr "beállítva: kiadás"
+
+#, c-format
+msgid "Auto: %s"
+msgstr "Auto: %s"
+
+msgid "Auto (madVR not found)"
+msgstr "Auto (a madVR nem található)"
+
+msgid "Release"
+msgstr "Kiadás"
+
+msgid "Test build"
+msgstr "Tesztverzió"
+
+#, c-format
+msgid "Key 0x%02X"
+msgstr "Billentyű 0x%02X"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Vége: %s"
+
+msgid "Subtitles"
+msgstr "Feliratok"
+
+msgid "Separator"
+msgstr "Elválasztó"
+
+msgid "Chapters"
+msgstr "Fejezetek"
+
+#, c-format
+msgid "Step %.*f"
+msgstr "Lépés %.*f"
+
+#, c-format
+msgid "Step %d"
+msgstr "Lépés %d"
+
+msgid "madVR didn't take the change - nothing was removed"
+msgstr "A madVR nem fogadta el a módosítást - semmi sem lett eltávolítva"
+
+#, c-format
+msgid "Press OK again to reset %d setting"
+msgstr "Nyomja meg újra az OK-t a beállítások visszaállításához (%d)"
+
+#, c-format
+msgid "Press OK again to reset %d settings"
+msgstr "Nyomja meg újra az OK-t a beállítások visszaállításához (%d)"
+
+msgid "Already in madVR's list"
+msgstr "Már a madVR listájában van"
+
+#, c-format
+msgid "madVR display modes: %d"
+msgstr "madVR megjelenítési módok: %d"
+
+msgid "madVR didn't take the list - nothing was changed"
+msgstr "A madVR nem fogadta el a listát - semmi sem változott"
+
+#, c-format
+msgid "madVR display modes set: %s"
+msgstr "madVR megjelenítési módok beállítva: %s"
+
+msgid "madVR didn't take the list - set it in madVR's window"
+msgstr "A madVR nem fogadta el a listát - állítsa be a madVR ablakában"
+
+msgid "madVR's folder wasn't found"
+msgstr "A madVR mappája nem található"
+
+msgid "madVR's settings window couldn't be opened"
+msgstr "A madVR beállítási ablaka nem nyitható meg"
+
+#, c-format
+msgid "Hold %s"
+msgstr "%s nyomva tartása"
+
+msgid "Exit"
+msgstr "Kilépés"
+
+#, c-format
+msgid "Chapter %d"
+msgstr "%d. fejezet"
+
+#, c-format
+msgid "%s with %s"
+msgstr "%s, %s"
+
+#, c-format
+msgid "%s (installed: %s)"
+msgstr "%s (telepítve: %s)"
+
+#, c-format
+msgid "No backups in %s"
+msgstr "Nincs mentés itt: %s"
+
+msgid "Off"
+msgstr "Ki"
+
+#, c-format
+msgid "In madVR: %d modes (no switching)"
+msgstr "A madVR-ben módok: %d (nincs váltás)"
+
+#, c-format
+msgid "In madVR: %d mode"
+msgstr "A madVR-ben módok: %d"
+
+#, c-format
+msgid "In madVR: %d modes"
+msgstr "A madVR-ben módok: %d"
+
+#, c-format
+msgid "%d on"
+msgstr "Bekapcsolva: %d"
+
+msgid "(not in use)"
+msgstr "(nincs használatban)"
+
+#, c-format
+msgid "Now playing with %s"
+msgstr "Lejátszás ezzel: %s"
+
+#, c-format
+msgid "%s didn't accept these shaders"
+msgstr "%s nem fogadta el ezeket a shadereket"
+
+msgid "(not available)"
+msgstr "(nem érhető el)"
+
+msgid "(in use)"
+msgstr "(használatban)"
+
+msgid "No shaders in the current shader preset (Play > Shaders)"
+msgstr "Az aktuális shader-előbeállításban nincsenek shaderek (Lejátszás > Shaderek)"
+
+#, c-format
+msgid "%s%s pick   %s move   OK remove...   Back return"
+msgstr "%s%s választás   %s mozgatás   OK eltávolítás...   Vissza bezárás"
+
+#, c-format
+msgid "%s%s %s   OK done   %s next setting"
+msgstr "%s%s %s   OK kész   %s következő beállítás"
+
+msgid "step size"
+msgstr "lépésköz"
+
+msgid "change"
+msgstr "módosítás"
+
+#, c-format
+msgid "OK %s   %s%s pick   %s next setting   Back done"
+msgstr "OK %s   %s%s választás   %s következő beállítás   Vissza kész"
+
+msgid "on / off"
+msgstr "be / ki"
+
+msgid "full list"
+msgstr "teljes lista"
+
+msgid "mini view"
+msgstr "mini nézet"
+
+#, c-format
+msgid "%s next setting   OK %s   Back full list"
+msgstr "%s következő beállítás   OK %s   Vissza teljes lista"
+
+msgid "select"
+msgstr "kiválasztás"
+
+#, c-format
+msgid "%s move   %s%s change   OK list   Back return"
+msgstr "%s mozgatás   %s%s módosítás   OK lista   Vissza bezárás"
+
+#, c-format
+msgid "%s move   %s%s change   Back return"
+msgstr "%s mozgatás   %s%s módosítás   Vissza bezárás"
+
+#, c-format
+msgid "%s move   %s%s column   OK %s   Back return"
+msgstr "%s mozgatás   %s%s oszlop   OK %s   Vissza bezárás"
+
+#, c-format
+msgid "%s move   OK %s   Back return"
+msgstr "%s mozgatás   OK %s   Vissza bezárás"
+
+#, c-format
+msgid "%s move   %s%s change   OK open   Back return"
+msgstr "%s mozgatás   %s%s módosítás   OK megnyitás   Vissza bezárás"
+
+#, c-format
+msgid "%s%s pick   OK remove   Back done"
+msgstr "%s%s választás   OK eltávolítás   Vissza kész"
+
+#, c-format
+msgid "%s%s choose   OK do it   Back cancel"
+msgstr "%s%s választás   OK végrehajtás   Vissza mégse"
+
+#, c-format
+msgid "%s move   OK choices   Back return"
+msgstr "%s mozgatás   OK lehetőségek   Vissza bezárás"
+
+#, c-format
+msgid "%s move button   OK drop"
+msgstr "%s gomb mozgatása   OK lerakás"
+
+#, c-format
+msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
+msgstr "%s mozgatás   %s%s megjelenítés / elrejtés   OK felvétel átrendezéshez   Vissza bezárás"
+
+#, c-format
+msgid "%s move   OK on / off   %s%s value   Back return"
+msgstr "%s mozgatás   OK be / ki   %s%s érték   Vissza bezárás"
+
+#, c-format
+msgid "Back %d s"
+msgstr "%d mp vissza"
+
+#, c-format
+msgid "Forward %d s"
+msgstr "%d mp előre"
+
+msgid "Pause"
+msgstr "Szünet"
+
+msgid "Play"
+msgstr "Lejátszás"
+
+#, c-format
+msgid "%s   %s%s move   OK put down"
+msgstr "%s   %s%s mozgatás   OK lerakás"
+
+#, c-format
+msgid "%s   OK move   %s remove   Back done"
+msgstr "%s   OK mozgatás   %s eltávolítás   Vissza kész"
+
+#, c-format
+msgid "%s   OK move   Back done"
+msgstr "%s   OK mozgatás   Vissza kész"
+
+#, c-format
+msgid "%s scroll   %s%s level   OK %s   Back return"
+msgstr "%s görgetés   %s%s szint   OK %s   Vissza bezárás"
+
+#, c-format
+msgid "%s%s level   OK %s   Back return"
+msgstr "%s%s szint   OK %s   Vissza bezárás"
+
+#, c-format
+msgid "%s choose   %s%s adjust   Back done"
+msgstr "%s választás   %s%s állítás   Vissza kész"
+
+msgid "PAUSED"
+msgstr "SZÜNETEL"
+
+#, c-format
+msgid "Backed up at %s"
+msgstr "Mentve: %s"
+
+#, c-format
+msgid "Not an MPC-HC TV backup: %s"
+msgstr "Nem MPC-HC TV mentés: %s"
+
+msgid "EVR (custom presenter)"
+msgstr "EVR (egyéni megjelenítő)"
+
+msgid "Other (Options > Output)"
+msgstr "Egyéb (Beállítások > Kimenet)"
+
+msgid "TV menu"
+msgstr "TV menü"
+
+msgid "Show the control bar"
+msgstr "Vezérlősáv megjelenítése"
+
+msgid "Audio list"
+msgstr "Hanglista"
+
+msgid "Subtitles list"
+msgstr "Feliratlista"
+
+msgid "Back (extra key)"
+msgstr "Vissza (extra billentyű)"
+
+msgid "OK (extra key)"
+msgstr "OK (extra billentyű)"
+
+msgid "TV Mode on / off"
+msgstr "TV mód be / ki"
+
+msgid "Play / pause"
+msgstr "Lejátszás / szünet"
+
+msgid "Stop"
+msgstr "Leállítás"
+
+msgid "Next chapter / file"
+msgstr "Következő fejezet / fájl"
+
+msgid "Previous chapter / file"
+msgstr "Előző fejezet / fájl"
+
+msgid "Next frame"
+msgstr "Következő képkocka"
+
+msgid "Previous frame"
+msgstr "Előző képkocka"
+
+msgid "Faster"
+msgstr "Gyorsabban"
+
+msgid "Slower"
+msgstr "Lassabban"
+
+msgid "Normal speed"
+msgstr "Normál sebesség"
+
+msgid "A-B repeat"
+msgstr "A-B ismétlés"
+
+msgid "Jumps"
+msgstr "Ugrások"
+
+msgid "Small jump forward"
+msgstr "Kis ugrás előre"
+
+msgid "Small jump back"
+msgstr "Kis ugrás vissza"
+
+msgid "Medium jump forward"
+msgstr "Közepes ugrás előre"
+
+msgid "Medium jump back"
+msgstr "Közepes ugrás vissza"
+
+msgid "Big jump forward"
+msgstr "Nagy ugrás előre"
+
+msgid "Big jump back"
+msgstr "Nagy ugrás vissza"
+
+msgid "Volume up"
+msgstr "Hangerő fel"
+
+msgid "Volume down"
+msgstr "Hangerő le"
+
+msgid "Mute"
+msgstr "Némítás"
+
+msgid "Next audio track"
+msgstr "Következő hangsáv"
+
+msgid "Previous audio track"
+msgstr "Előző hangsáv"
+
+msgid "Subtitles on / off"
+msgstr "Feliratok be / ki"
+
+msgid "Next subtitle track"
+msgstr "Következő feliratsáv"
+
+msgid "Previous subtitle track"
+msgstr "Előző feliratsáv"
+
+msgid "Subtitle delay +"
+msgstr "Felirat késleltetése +"
+
+msgid "Subtitle delay -"
+msgstr "Felirat késleltetése -"
+
+msgid "Picture"
+msgstr "Kép"
+
+msgid "Fullscreen"
+msgstr "Teljes képernyő"
+
+msgid "Next aspect ratio"
+msgstr "Következő képarány"
+
+msgid "Zoom: normal"
+msgstr "Nagyítás: normál"
+
+msgid "Zoom: touch window from inside"
+msgstr "Nagyítás: ablak érintése belülről"
+
+msgid "Zoom: touch window from outside"
+msgstr "Nagyítás: ablak érintése kívülről"
+
+msgid "Player"
+msgstr "Lejátszó"
+
+msgid "Show the time (MPC-HC message)"
+msgstr "Idő megjelenítése (MPC-HC üzenet)"
+
+msgid "Show the file name (MPC-HC message)"
+msgstr "Fájlnév megjelenítése (MPC-HC üzenet)"
+
+msgid "Close the file"
+msgstr "Fájl bezárása"
+
+msgid "Exit the player"
+msgstr "Kilépés a lejátszóból"
+
+msgid "Not set"
+msgstr "Nincs beállítva"
+
+msgid "Appearance"
+msgstr "Megjelenés"
+
+msgid "Look"
+msgstr "Stílus"
+
+msgid "Menus"
+msgstr "Menük"
+
+msgid "Motion and drawing"
+msgstr "Mozgás és rajzolás"
+
+msgid "Control bar"
+msgstr "Vezérlősáv"
+
+msgid "When it shows"
+msgstr "Mikor jelenik meg"
+
+msgid "What's on it"
+msgstr "Mi van rajta"
+
+msgid "Button actions"
+msgstr "Gombműveletek"
+
+msgid "Starting"
+msgstr "Indítás"
+
+msgid "When paused"
+msgstr "Szüneteltetéskor"
+
+msgid "At the end of a file"
+msgstr "A fájl végén"
+
+msgid "Keys"
+msgstr "Billentyűk"
+
+msgid "Jellyfin / Emby / Plex streams"
+msgstr "Jellyfin / Emby / Plex streamek"
+
+msgid "Seeking"
+msgstr "Tekerés"
+
+msgid "Left / Right"
+msgstr "Balra / Jobbra"
+
+msgid "Jump distances (keys)"
+msgstr "Ugrások hossza (billentyűk)"
+
+msgid "Audio and subtitles"
+msgstr "Hang és feliratok"
+
+msgid "Button / key mapping"
+msgstr "Gombok / billentyűk hozzárendelése"
+
+msgid "Colour of the highlight, the seek line and the focus circle"
+msgstr "A kiemelés, a tekerősáv és a fókuszkör színe"
+
+msgid "Darker or lighter version of the accent colour"
+msgstr "A kiemelőszín sötétebb vagy világosabb változata"
+
+msgid "Font of all TV menus, the bar and the info panels"
+msgstr "Minden TV menü, a sáv és az infópanelek betűtípusa"
+
+msgid "How much of the picture shows through the menus (text stays solid)"
+msgstr "Mennyire látszik át a kép a menükön (a szöveg teli marad)"
+
+msgid "How much of the picture shows through the control bar (text stays solid)"
+msgstr "Mennyire látszik át a kép a vezérlősávon (a szöveg teli marad)"
+
+msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgstr "A menük és a sáv mögötti szín; az Egyéni az alábbi színt használja"
+
+msgid "Dims the bar's icons; the selected button stays bright (shown below)"
+msgstr "Halványítja a sáv ikonjait; a kijelölt gomb fényes marad (lent látható)"
+
+msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
+msgstr "Áttetszővé teszi a sáv ikonjait; a kijelölt gomb teli marad (lent látható)"
+
+msgid "Size of the menus and lists"
+msgstr "A menük és listák mérete"
+
+msgid "Size of the control bar (shown below while this is selected)"
+msgstr "A vezérlősáv mérete (lent látható, amíg ez ki van jelölve)"
+
+msgid "The line of key hints at the bottom of the menus"
+msgstr "A billentyűtippek sora a menük alján"
+
+msgid "Close a menu on its own after this long without a key"
+msgstr "Menü automatikus bezárása ennyi idő után billentyűnyomás nélkül"
+
+msgid "Up on the first row goes to the last, Down on the last to the first"
+msgstr "Felfelé az első soron az utolsóra ugrik, lefelé az utolsón az elsőre"
+
+msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
+msgstr "Lenyomva tartott billentyűnél is: a lista körbe megy ahelyett, hogy a végén megállna"
+
+msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
+msgstr "A Balra / Jobbra nyomva tartása egy madVR-értéken annál gyorsabban változtat, minél tovább tartja"
+
+msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
+msgstr "Óra, „Vége” és szünetképernyő: Windows formátum, 24 órás vagy 12 órás"
+
+msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
+msgstr "Mit mutat a lejátszó fájl nélkül: az MPC-HC logót, az MPC-HC TV logót vagy semmit (fekete)"
+
+msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgstr "Melyik madVR-hez tartoznak a madVR oldalak; az Auto a madVR fájljából ismeri fel"
+
+msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
+msgstr "Ki: a mentések a Dokumentumok\\MPC-HC TV\\Backups mappába kerülnek, és a visszaállítás listázza őket. Be: minden alkalommal fájlablak"
+
+msgid "Fades, slides and glides; Off makes every change instant"
+msgstr "Áttűnések, csúszások és átmenetek; a Ki minden változást azonnalivá tesz"
+
+msgid "The playhead dot glides to its new place; off for slower PCs"
+msgstr "A lejátszási pont az új helyére csúszik; lassabb gépeken kapcsolja ki"
+
+msgid "Own window works with any renderer; inside madVR for HDR passthrough"
+msgstr "A saját ablak minden megjelenítővel működik; a madVR-en belül HDR-átadáshoz"
+
+msgid "Show the bar when a file starts playing"
+msgstr "A sáv megjelenítése, amikor egy fájl elindul"
+
+msgid "Show the bar while paused"
+msgstr "A sáv megjelenítése szüneteltetéskor"
+
+msgid "A card with the title, time and end time after a while paused"
+msgstr "Kártya címmel, idővel és befejezési idővel egy ideig tartó szünet után"
+
+msgid "How long paused (without a key) before the pause screen shows"
+msgstr "Mennyi ideig legyen szüneteltetve (billentyű nélkül), mielőtt megjelenik a szünetképernyő"
+
+msgid "Moving the mouse over the picture shows the bar"
+msgstr "Az egér mozgatása a kép fölött megjeleníti a sávot"
+
+msgid "Hide the bar after this long without a key while playing"
+msgstr "A sáv elrejtése lejátszás közben ennyi idő után billentyűnyomás nélkül"
+
+msgid "Right of the seek line: the length, or the time left"
+msgstr "A tekerősávtól jobbra: a hossz vagy a hátralévő idő"
+
+msgid "The current time on the bar"
+msgstr "Az aktuális idő a sávon"
+
+msgid "When the file will end, on the bar"
+msgstr "Mikor ér véget a fájl, a sávon"
+
+msgid "The name of the selected button, under it"
+msgstr "A kijelölt gomb neve alatta"
+
+msgid "Holding OK on the bar opens a page; a short OK acts when let go"
+msgstr "Az OK nyomva tartása a sávon megnyit egy oldalt; a rövid OK felengedéskor működik"
+
+msgid "What Back / Esc does when no menu or bar is showing"
+msgstr "Mit tesz a Vissza / Esc, ha nem látszik menü vagy sáv"
+
+msgid "Started without a file: carry on with the last one if it was stopped part-way"
+msgstr "Fájl nélkül indítva: folytatás az utolsóval, ha félúton állt le"
+
+msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
+msgstr "Az MPC-HC ott folytatja, ahol a fájl leállt (ki, ha a folytatást médiaszerver kezeli)"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
+msgstr "Jellyfin / Emby / Plex stream lejátszásakor a szerver lejátszás alattinak mutatja és megjegyzi a pozíciót"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
+msgstr "Jellyfin / Emby / Plex stream lejátszásakor indulás ott, ahol legutóbb leállt"
+
+msgid "Files open in fullscreen"
+msgstr "A fájlok teljes képernyőn nyílnak meg"
+
+msgid "Back to the window when a file has played to the end"
+msgstr "Vissza az ablakba, amikor egy fájl a végéig lejátszódott"
+
+msgid "What happens when a file has played to the end"
+msgstr "Mi történjen, amikor egy fájl a végéig lejátszódott"
+
+msgid "How far the skip back button goes"
+msgstr "Milyen messzire ugrik a visszaugrás gomb"
+
+msgid "How far the skip forward button goes"
+msgstr "Milyen messzire ugrik az előreugrás gomb"
+
+msgid "What Left / Right show while seeking during playback"
+msgstr "Mit mutat a Balra / Jobbra tekeréskor lejátszás közben"
+
+msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
+msgstr "Ugrás, amikor abbahagyja a nyomást, minden nyomásra, vagy csak OK-ra (a Vissza megszakítja)"
+
+msgid "How far one Left / Right press moves"
+msgstr "Milyen messzire visz egy Balra / Jobbra nyomás"
+
+msgid "Holding Left / Right moves faster the longer it's held"
+msgstr "A Balra / Jobbra nyomva tartása annál gyorsabban teker, minél tovább tartja"
+
+msgid "Holding Left / Right glides the preview; off for slower PCs"
+msgstr "A Balra / Jobbra nyomva tartása simán mozgatja az előnézetet; lassabb gépeken kapcsolja ki"
+
+msgid "A press landing within 5 s of the next chapter stops on it"
+msgstr "Egy nyomás, amely a következő fejezet előtti 5 mp-en belül landol, ott megáll"
+
+msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
+msgstr "Az MPC-HC saját ugrásai a Gombok / billentyűk hozzárendelésében beállított billentyűkhöz"
+
+msgid "How much one Left / Right press changes the audio delay"
+msgstr "Mennyit változtat egy Balra / Jobbra nyomás a hang késleltetésén"
+
+msgid "How much one Left / Right press changes the subtitle delay"
+msgstr "Mennyit változtat egy Balra / Jobbra nyomás a felirat késleltetésén"
+
+msgid "Font of the subtitles"
+msgstr "A feliratok betűtípusa"
+
+msgid "Size of the subtitles"
+msgstr "A feliratok mérete"
+
+msgid "Colour of the subtitle text"
+msgstr "A feliratszöveg színe"
+
+msgid "How solid the subtitle text is"
+msgstr "A feliratszöveg fedettsége"
+
+msgid "An outline around the letters, or a box behind them"
+msgstr "Körvonal a betűk körül vagy doboz mögöttük"
+
+msgid "Thickness of the outline (or the box's padding)"
+msgstr "A körvonal vastagsága (vagy a doboz margója)"
+
+msgid "How solid the outline or box is"
+msgstr "A körvonal vagy a doboz fedettsége"
+
+msgid "Distance of the shadow; 0 = no shadow"
+msgstr "Az árnyék távolsága; 0 = nincs árnyék"
+
+msgid "How solid the shadow is"
+msgstr "Az árnyék fedettsége"
+
+msgid "Distance of the subtitles from the bottom"
+msgstr "A feliratok távolsága az aljától"
+
+msgid "Place subtitles in the window or on the picture"
+msgstr "A feliratok elhelyezése az ablakban vagy a képen"
+
+msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgstr "A saját betűtípusú és színű feliratok helyette ezt a stílust használják (a táblák elveszítik a megjelenésüket)"
+
+msgid "Text"
+msgstr "Szöveg"
+
+msgid "Border"
+msgstr "Szegély"
+
+msgid "Position"
+msgstr "Pozíció"
+
+msgid "Styled subtitles"
+msgstr "Stílusos feliratok"
+
+msgid "Not available"
+msgstr "Nem érhető el"
+
+msgid "Previous"
+msgstr "Előző"
+
+msgid "Skip back"
+msgstr "Visszaugrás"
+
+msgid "Skip forward"
+msgstr "Előreugrás"
+
+msgid "Next"
+msgstr "Következő"
+
+msgid "Info"
+msgstr "Infó"
+
+msgid "Audio info"
+msgstr "Hanginfó"
+
+msgid "Volume"
+msgstr "Hangerő"
+
+msgid "Power menu"
+msgstr "Energiaellátás menü"
+
+msgid "Frame matching"
+msgstr "Frekvenciaillesztés"
+
+msgid "Let madVR decide"
+msgstr "Döntsön a madVR"
+
+msgid "Passthrough to display"
+msgstr "Átadás a kijelzőnek"
+
+msgid "Tone map (pixel shaders)"
+msgstr "Tónusleképezés (pixelshaderek)"
+
+msgid "Tone map (external 3DLUT)"
+msgstr "Tónusleképezés (külső 3DLUT)"
+
+msgid "Send HDR metadata to the display"
+msgstr "HDR-metaadatok küldése a kijelzőnek"
+
+msgid "Tone mapping"
+msgstr "Tónusleképezés"
+
+msgid "Display peak luminance"
+msgstr "A kijelző csúcsfénysűrűsége"
+
+msgid "Tone mapping curve"
+msgstr "Tónusleképezési görbe"
+
+msgid "Arve custom curve"
+msgstr "Arve egyéni görbéje"
+
+msgid "Custom curve peak nits"
+msgstr "Az egyéni görbe csúcs-nitje"
+
+msgid "Custom curve diffuse white"
+msgstr "Az egyéni görbe diffúz fehérje"
+
+msgid "Measure each frame's peak luminance"
+msgstr "Minden képkocka csúcsfénysűrűségének mérése"
+
+msgid "10,000 nits"
+msgstr "10 000 nit"
+
+msgid "static metadata"
+msgstr "statikus metaadatok"
+
+msgid "measured peak"
+msgstr "mért csúcs"
+
+msgid "Desaturation"
+msgstr "Telítettségcsökkentés"
+
+msgid "Limit gamut"
+msgstr "Színtér korlátozása"
+
+msgid "Global desaturation"
+msgstr "Globális telítettségcsökkentés"
+
+msgid "(recommended)"
+msgstr "(ajánlott)"
+
+msgid "Highlight saturation"
+msgstr "A csúcsfények telítettsége"
+
+msgid "Color tweaks for fire & explosions"
+msgstr "Színigazítás tűzhöz és robbanásokhoz"
+
+msgid "high strength"
+msgstr "nagy erősség"
+
+msgid "Highlight recovery"
+msgstr "Csúcsfények helyreállítása"
+
+msgid "very high"
+msgstr "nagyon magas"
+
+msgid "are you nuts!?"
+msgstr "megőrült!?"
+
+msgid "Highlight recovery strength"
+msgstr "A csúcsfények helyreállításának erőssége"
+
+msgid "Contrast recovery"
+msgstr "Kontraszt helyreállítása"
+
+msgid "Shadow recovery"
+msgstr "Árnyékok helyreállítása"
+
+msgid "Dynamic clipping"
+msgstr "Dinamikus vágás"
+
+msgid "Dynamic clipping value"
+msgstr "A dinamikus vágás értéke"
+
+msgid "Clip at 4000 nits"
+msgstr "Vágás 4000 nitnél"
+
+msgid "Use \"Stim\" lum method"
+msgstr "A „Stim” fénysűrűség-módszer használata"
+
+msgid "Output video in HDR format"
+msgstr "Videó kimenete HDR formátumban"
+
+msgid "Scene detection"
+msgstr "Jelenetfelismerés"
+
+msgid "No scene change if APL within"
+msgstr "Nincs jelenetváltás, ha az APL ezen belül van"
+
+msgid "Adjust scene cut for APL"
+msgstr "Jelenetvágás igazítása az APL-hez"
+
+msgid "No brightening"
+msgstr "Nincs világosítás"
+
+msgid "No darkening"
+msgstr "Nincs sötétítés"
+
+msgid "Flicker protection"
+msgstr "Villódzásvédelem"
+
+msgid "Flicker protection time"
+msgstr "A villódzásvédelem ideje"
+
+msgid "Shadow recovery only if % of pixels"
+msgstr "Árnyékok helyreállítása csak akkor, ha a pixelek %-a"
+
+msgid "Curve"
+msgstr "Görbe"
+
+msgid "TM curve"
+msgstr "TM-görbe"
+
+msgid "Punch"
+msgstr "Punch"
+
+msgid "Use custom TM curves"
+msgstr "Egyéni TM-görbék használata"
+
+msgid "Brightness adjustment speed"
+msgstr "A fényerő-igazítás sebessége"
+
+msgid "No difference"
+msgstr "Nincs különbség"
+
+msgid "20% difference"
+msgstr "20% különbség"
+
+msgid "50% difference"
+msgstr "50% különbség"
+
+msgid "100% difference"
+msgstr "100% különbség"
+
+msgid "200% difference"
+msgstr "200% különbség"
+
+msgid "400% difference"
+msgstr "400% különbség"
+
+msgid "800% difference"
+msgstr "800% különbség"
+
+msgid "Flicker risk multiplier"
+msgstr "Villódzási kockázat szorzója"
+
+msgid "Dynamic"
+msgstr "Dinamikus"
+
+msgid "Dynamic target nits"
+msgstr "Dinamikus cél-nit"
+
+msgid "Dynamic target nits value"
+msgstr "A dinamikus cél-nit értéke"
+
+msgid "Don't add peak nits"
+msgstr "Ne adja hozzá a csúcs-nitet"
+
+msgid "No compression limit"
+msgstr "Nincs tömörítési korlát"
+
+msgid "Detail threshold"
+msgstr "Részletküszöb"
+
+msgid "Sky strength"
+msgstr "Az ég erőssége"
+
+msgid "Sky max width"
+msgstr "Az ég legnagyobb szélessége"
+
+msgid "Sky hill height min"
+msgstr "Az ég dombjainak min. magassága"
+
+msgid "Sky hill height max"
+msgstr "Az ég dombjainak max. magassága"
+
+msgid "Calibration"
+msgstr "Kalibráció"
+
+msgid "disable calibration controls for this display"
+msgstr "a kalibrációs beállítások kikapcsolása ennél a kijelzőnél"
+
+msgid "Disabled"
+msgstr "Kikapcsolva"
+
+msgid "this display is already calibrated"
+msgstr "ez a kijelző már kalibrálva van"
+
+msgid "Already calibrated"
+msgstr "Már kalibrálva"
+
+msgid "calibrate this display by using yCMS"
+msgstr "a kijelző kalibrálása yCMS-sel"
+
+msgid "calibrate this display by using an external 3dlut file"
+msgstr "a kijelző kalibrálása külső 3DLUT fájllal"
+
+msgid "External 3DLUT"
+msgstr "Külső 3DLUT"
+
+msgid "Disable GPU gamma ramps"
+msgstr "A GPU gammarámpáinak kikapcsolása"
+
+msgid "Primaries / gamut"
+msgstr "Alapszínek / színtér"
+
+msgid "BT.709 (HD)"
+msgstr "BT.709 (HD)"
+
+msgid "BT.601 (SD)"
+msgstr "BT.601 (SD)"
+
+msgid "BT.2020 (UHD)"
+msgstr "BT.2020 (UHD)"
+
+msgid "something else"
+msgstr "valami más"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Transfer function / gamma"
+msgstr "Átviteli függvény / gamma"
+
+msgid "pure power curve"
+msgstr "tiszta hatványgörbe"
+
+msgid "BT.709/601 curve"
+msgstr "BT.709/601 görbe"
+
+msgid "Gamma value"
+msgstr "Gammaérték"
+
+msgid "Report BT.2020 to display (Nvidia)"
+msgstr "BT.2020 jelzése a kijelzőnek (Nvidia)"
+
+msgid "RGB output levels"
+msgstr "RGB kimeneti szintek"
+
+msgid "PC Levels"
+msgstr "PC szintek"
+
+msgid "PC levels (0-255)"
+msgstr "PC szintek (0-255)"
+
+msgid "TV Levels"
+msgstr "TV szintek"
+
+msgid "TV levels (16-235)"
+msgstr "TV szintek (16-235)"
+
+msgid "Custom"
+msgstr "Egyéni"
+
+msgid "Custom black"
+msgstr "Egyéni fekete"
+
+msgid "Custom white"
+msgstr "Egyéni fehér"
+
+msgid "Native display bitdepth"
+msgstr "A kijelző natív bitmélysége"
+
+msgid "3 bit"
+msgstr "3 bit"
+
+msgid "4 bit"
+msgstr "4 bit"
+
+msgid "5 bit"
+msgstr "5 bit"
+
+msgid "6 bit"
+msgstr "6 bit"
+
+msgid "7 bit"
+msgstr "7 bit"
+
+msgid "8 bit"
+msgstr "8 bit"
+
+msgid "9 bit"
+msgstr "9 bit"
+
+msgid "10 bit or higher"
+msgstr "10 bit vagy több"
+
+msgid "3D format"
+msgstr "3D formátum"
+
+msgid "line alternative"
+msgstr "soronként váltakozó"
+
+msgid "column alternative"
+msgstr "oszloponként váltakozó"
+
+msgid "Swap left / right eye"
+msgstr "Bal / jobb szem felcserélése"
+
+msgid "Smooth motion"
+msgstr "Sima mozgás"
+
+msgid "Use it"
+msgstr "Használat"
+
+msgid "Only if there would be judder"
+msgstr "Csak ha akadozna"
+
+msgid "Always"
+msgstr "Mindig"
+
+msgid "Sharpen edges"
+msgstr "Élek élesítése"
+
+msgid "Sharpen edges strength"
+msgstr "Élélesítés erőssége"
+
+msgid "Crispen edges"
+msgstr "Élek kiemelése"
+
+msgid "Crispen edges strength"
+msgstr "Élkiemelés erőssége"
+
+msgid "Crispen edges in linear light"
+msgstr "Élek kiemelése lineáris fényben"
+
+msgid "Thin edges"
+msgstr "Élek vékonyítása"
+
+msgid "Thin edges strength"
+msgstr "Élvékonyítás erőssége"
+
+msgid "Enhance detail"
+msgstr "Részletek erősítése"
+
+msgid "Enhance detail strength"
+msgstr "Részleterősítés erőssége"
+
+msgid "Anti-bloating filter"
+msgstr "Anti-bloating szűrő"
+
+msgid "Anti-bloating strength"
+msgstr "Anti-bloating erőssége"
+
+msgid "Anti-ringing filter"
+msgstr "Anti-ringing szűrő"
+
+msgid "Soften edges"
+msgstr "Élek lágyítása"
+
+msgid "Soften edges strength"
+msgstr "Éllágyítás erőssége"
+
+msgid "Add grain"
+msgstr "Szemcse hozzáadása"
+
+msgid "Add grain strength"
+msgstr "Szemcse erőssége"
+
+msgid "Refine only once after upscaling"
+msgstr "Csak egyszer finomítson a felskálázás után"
+
+msgid "Optimize subtitles for performance instead of quality"
+msgstr "Feliratok optimalizálása teljesítményre minőség helyett"
+
+msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
+msgstr "DXVA kroma-felskálázás natív DXVA dekódoláskor"
+
+msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
+msgstr "DXVA kroma-felskálázás DXVA váltottsoros-megszüntetéskor"
+
+msgid "Don't use linear light for dithering"
+msgstr "Ne használjon lineáris fényt a ditheringhez"
+
+msgid "Don't analyze gradient angles for debanding"
+msgstr "Ne elemezze a színátmenetek szögét a debandingnél"
+
+msgid "Don't rerender frames when fade in / out is detected"
+msgstr "Ne renderelje újra a képkockákat észlelt áttűnéskor"
+
+msgid "Scale chroma separately, if it saves performance"
+msgstr "A kroma külön skálázása, ha teljesítményt takarít meg"
+
+msgid "Compromise on HDR tone & gamut mapping accuracy"
+msgstr "Engedmény a HDR tónus- és színtér-leképezés pontosságából"
+
+msgid "Compromise on HDR luminance channel quality"
+msgstr "Engedmény a HDR fénysűrűség-csatorna minőségéből"
+
+msgid "Don't measure HDR frame peak luminance"
+msgstr "Ne mérje a HDR képkockák csúcsfénysűrűségét"
+
+msgid "Lose BTB and WTW if it improves performance"
+msgstr "BTB és WTW elhagyása, ha javítja a teljesítményt"
+
+msgid "Don't use linear light for smooth motion frame blending"
+msgstr "Ne használjon lineáris fényt a sima mozgás képkocka-keveréséhez"
+
+msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgstr "10 bites kroma-puffer 16 bites helyett"
+
+msgid "Use 10-bit image buffer instead of 16-bit"
+msgstr "10 bites képpuffer 16 bites helyett"
+
+msgid "Run custom pixel shaders in video levels instead of PC levels"
+msgstr "Egyéni pixelshaderek futtatása videoszinteken PC szintek helyett"
+
+msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgstr "Egyéni pixelshaderek eredményeinek tárolása 16 bites pufferben 32 bites helyett"
+
+msgid "Should not be used"
+msgstr "Nem ajánlott használni"
+
+msgid "Use half frame rate for DXVA deinterlacing"
+msgstr "Fél képkockasebesség DXVA váltottsoros-megszüntetéshez"
+
+msgid "Trust DXVA color & levels conversion"
+msgstr "A DXVA szín- és szintkonverziójának megbízása"
+
+msgid "madVR  HDR"
+msgstr "madVR  HDR"
+
+msgid "madVR  Calibration"
+msgstr "madVR  Kalibráció"
+
+msgid "madVR  Properties"
+msgstr "madVR  Tulajdonságok"
+
+msgid "madVR  Smooth motion"
+msgstr "madVR  Sima mozgás"
+
+msgid "madVR  Upscaling refinement"
+msgstr "madVR  Felskálázás finomítása"
+
+msgid "madVR  Image enhancements"
+msgstr "madVR  Képjavítások"
+
+msgid "madVR  Display modes"
+msgstr "madVR  Megjelenítési módok"
+
+msgid "madVR  Trade quality for performance"
+msgstr "madVR  Minőség a teljesítményért"
+
+msgid "madVR settings"
+msgstr "madVR beállítások"
+
+msgid "Several madVR devices match this display"
+msgstr "Több madVR-eszköz illik ehhez a kijelzőhöz"
+
+msgid "Can't read this display's EDID"
+msgstr "A kijelző EDID-je nem olvasható"
+
+msgid "This display isn't in madVR's devices yet"
+msgstr "Ez a kijelző még nincs a madVR eszközei között"
+
+msgid "On"
+msgstr "Be"
+
+msgid "Step auto"
+msgstr "Lépés auto"
+
+msgid "Bitstreaming (S/PDIF, HDMI)"
+msgstr "Bitstream (S/PDIF, HDMI)"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC3)"
+msgstr "Dolby Digital Plus (E-AC3)"
+
+msgid "Fallback to PCM if not supported"
+msgstr "PCM használata, ha nem támogatott"
+
+msgid "Dynamic range compression"
+msgstr "Dinamikatartomány-tömörítés"
+
+msgid "DRC (AC-3, E-AC3)"
+msgstr "DRC (AC-3, E-AC3)"
+
+msgid "DRC level"
+msgstr "DRC szint"
+
+msgid "Options"
+msgstr "Beállítások"
+
+msgid "Auto A/V sync correction"
+msgstr "Automatikus A/V szinkronjavítás"
+
+msgid "Standard channel layouts"
+msgstr "Szabványos csatornaelrendezések"
+
+msgid "Expand mono to stereo"
+msgstr "Monó kiterjesztése sztereóra"
+
+msgid "Expand 6.1 to 7.1"
+msgstr "6.1 kiterjesztése 7.1-re"
+
+msgid "Legacy 5.1 layout"
+msgstr "Régi 5.1 elrendezés"
+
+msgid "Audio delay"
+msgstr "Hang késleltetése"
+
+msgid "Delay"
+msgstr "Késleltetés"
+
+msgid "Output formats"
+msgstr "Kimeneti formátumok"
+
+msgid "16-bit integer"
+msgstr "16 bites egész"
+
+msgid "24-bit integer"
+msgstr "24 bites egész"
+
+msgid "32-bit integer"
+msgstr "32 bites egész"
+
+msgid "8-bit integer"
+msgstr "8 bites egész"
+
+msgid "32-bit floating point"
+msgstr "32 bites lebegőpontos"
+
+msgid "Dithering for 16-bit output"
+msgstr "Dithering 16 bites kimenethez"
+
+msgid "Hardware decoding"
+msgstr "Hardveres dekódolás"
+
+msgid "Hardware decoder"
+msgstr "Hardveres dekóder"
+
+msgid "None"
+msgstr "Nincs"
+
+msgid "Use hardware for"
+msgstr "Hardver használata ehhez"
+
+msgid "HD (up to 1080p)"
+msgstr "HD (1080p-ig)"
+
+msgid "UHD (4K)"
+msgstr "UHD (4K)"
+
+msgid "Auto (same as input)"
+msgstr "Auto (mint a bemenet)"
+
+msgid "Limited (16-235)"
+msgstr "Korlátozott (16-235)"
+
+msgid "Full (0-255)"
+msgstr "Teljes (0-255)"
+
+msgid "Dithering"
+msgstr "Dithering"
+
+msgid "Ordered"
+msgstr "Rendezett"
+
+msgid "Random"
+msgstr "Véletlenszerű"
+
+msgid "Deinterlacing"
+msgstr "Váltottsoros-megszüntetés"
+
+msgid "Deinterlacing mode"
+msgstr "Váltottsoros-megszüntetés módja"
+
+msgid "Aggressive"
+msgstr "Agresszív"
+
+msgid "Force"
+msgstr "Kényszerítés"
+
+msgid "not in use"
+msgstr "nincs használatban"
+
+msgid "Software"
+msgstr "Szoftveres"
+
+msgid "Full range"
+msgstr "Teljes tartomány"
+
+msgid "Decoding everything"
+msgstr "Minden dekódolva"
+
+msgid "The previous values are back"
+msgstr "Az előző értékek visszakerültek"
+
+msgid "Already at madVR's defaults"
+msgstr "Már a madVR alapértékein"
+
+msgid "Reset done: OK to undo"
+msgstr "Visszaállítva: OK a visszavonáshoz"
+
+msgid "Left"
+msgstr "Balra"
+
+msgid "Right"
+msgstr "Jobbra"
+
+msgid "Up"
+msgstr "Fel"
+
+msgid "Down"
+msgstr "Le"
+
+msgid "OK is used by the menus"
+msgstr "Az OK-t a menük használják"
+
+msgid "Use a single key (no Ctrl / Shift / Alt)"
+msgstr "Egyetlen billentyűt használjon (Ctrl / Shift / Alt nélkül)"
+
+msgid "Arrows are used by the menus here"
+msgstr "A nyilakat itt a menük használják"
+
+msgid "Nothing"
+msgstr "Semmi"
+
+msgid "MPC-HC's own key"
+msgstr "Az MPC-HC saját billentyűje"
+
+msgid "Seek back"
+msgstr "Tekerés vissza"
+
+msgid "Seek forward"
+msgstr "Tekerés előre"
+
+msgid "Chapters list"
+msgstr "Fejezetlista"
+
+msgid "TV options"
+msgstr "TV beállítások"
+
+msgid "Press OK again to reset all TV options"
+msgstr "Nyomja meg újra az OK-t az összes TV beállítás visszaállításához"
+
+msgid "Reset TV options to defaults"
+msgstr "TV beállítások visszaállítása alapértelmezettre"
+
+msgid "Other options"
+msgstr "Egyéb beállítások"
+
+msgid "Advanced (mouse)"
+msgstr "Speciális (egér)"
+
+msgid "Backup and restore"
+msgstr "Mentés és visszaállítás"
+
+msgid "Switch to Desktop Mode"
+msgstr "Váltás asztali módra"
+
+msgid "Exit fullscreen"
+msgstr "Kilépés a teljes képernyőből"
+
+msgid "Enter fullscreen"
+msgstr "Teljes képernyő"
+
+msgid "Restart player"
+msgstr "A lejátszó újraindítása"
+
+msgid "This file has no chapters"
+msgstr "Ennek a fájlnak nincsenek fejezetei"
+
+msgid "Backup"
+msgstr "Mentés"
+
+msgid "Made"
+msgstr "Létrehozva"
+
+msgid "Made on another PC"
+msgstr "Másik gépen létrehozva"
+
+msgid "madVR in the backup"
+msgstr "madVR a mentésben"
+
+msgid "Restore"
+msgstr "Visszaállítás"
+
+msgid "Back up"
+msgstr "Mentés készítése"
+
+msgid "Not in this backup"
+msgstr "Nincs ebben a mentésben"
+
+msgid "madVR not found"
+msgstr "A madVR nem található"
+
+msgid "No shader files"
+msgstr "Nincsenek shaderfájlok"
+
+msgid "Nothing saved yet"
+msgstr "Még nincs semmi mentve"
+
+msgid "Defaults, nothing to back up"
+msgstr "Alapértékek, nincs mit menteni"
+
+msgid "Keep this PC's audio and display devices"
+msgstr "Ennek a gépnek a hang- és kijelzőeszközei maradjanak"
+
+msgid "This backup is from another PC: its audio output and display devices may not be here."
+msgstr "Ez a mentés másik gépről származik: annak hangkimenete és kijelzőeszközei lehet, hogy itt nincsenek."
+
+msgid "madVR's display settings belong to its displays"
+msgstr "A madVR megjelenítési beállításai a saját kijelzőihez tartoznak"
+
+msgid "Restart the player now to finish"
+msgstr "A befejezéshez indítsa újra a lejátszót most"
+
+msgid "Press OK again to restore"
+msgstr "Nyomja meg újra az OK-t a visszaállításhoz"
+
+msgid "Restore selected items"
+msgstr "Kijelöltek visszaállítása"
+
+msgid "madVR and files at once; the rest when the player restarts"
+msgstr "madVR és fájlok azonnal; a többi a lejátszó újraindításakor"
+
+msgid "Back up selected items"
+msgstr "Kijelöltek mentése"
+
+msgid "Saves one backup file with the selected items"
+msgstr "Egy mentési fájlt készít a kijelöltekkel"
+
+msgid "Restore from a backup"
+msgstr "Visszaállítás mentésből"
+
+msgid "Pick a backup, then which of its parts to restore"
+msgstr "Válasszon egy mentést, majd azt, hogy mely részeit állítsa vissza"
+
+msgid "Folder"
+msgstr "Mappa"
+
+msgid "MPC-HC options"
+msgstr "MPC-HC beállítások"
+
+msgid "madVR settings window"
+msgstr "madVR beállítási ablak"
+
+msgid "LAV Video settings window"
+msgstr "LAV Video beállítási ablak"
+
+msgid "LAV Audio settings window"
+msgstr "LAV Audio beállítási ablak"
+
+msgid "Audio decoder (LAV)"
+msgstr "Hangdekóder (LAV)"
+
+msgid "No audio tracks to choose from"
+msgstr "Nincs választható hangsáv"
+
+msgid "Subtitle style"
+msgstr "Feliratstílus"
+
+msgid "Subtitle delay"
+msgstr "Felirat késleltetése"
+
+msgid "Subtitles can't be switched here"
+msgstr "A feliratok itt nem válthatók"
+
+msgid "Needs MPC-HC's own subtitle renderer (Output = madVR)"
+msgstr "Az MPC-HC saját feliratmegjelenítője szükséges (Kimenet = madVR)"
+
+msgid "Add 2160p (4K) modes"
+msgstr "2160p (4K) módok hozzáadása"
+
+msgid "Add 1440p modes"
+msgstr "1440p módok hozzáadása"
+
+msgid "Add 1080p modes"
+msgstr "1080p módok hozzáadása"
+
+msgid "Add current resolution"
+msgstr "Aktuális felbontás hozzáadása"
+
+msgid "Add current mode only"
+msgstr "Csak az aktuális mód hozzáadása"
+
+msgid "not offered by this display"
+msgstr "ez a kijelző nem kínálja"
+
+msgid "Clear list"
+msgstr "Lista törlése"
+
+msgid "Reset this page to madVR's defaults"
+msgstr "Az oldal visszaállítása a madVR alapértékeire"
+
+msgid "Image enhancements"
+msgstr "Képjavítások"
+
+msgid "Upscaling refinement"
+msgstr "Felskálázás finomítása"
+
+msgid "Trade quality for performance"
+msgstr "Minőség a teljesítményért"
+
+msgid "Display in use"
+msgstr "Használt kijelző"
+
+msgid "madVR settings not available"
+msgstr "A madVR beállításai nem érhetők el"
+
+msgid "Properties"
+msgstr "Tulajdonságok"
+
+msgid "Display modes"
+msgstr "Megjelenítési módok"
+
+msgid "none (no switching)"
+msgstr "nincs (nincs váltás)"
+
+msgid "Tools"
+msgstr "Eszközök"
+
+msgid "Statistics (Ctrl+J)"
+msgstr "Statisztika (Ctrl+J)"
+
+msgid "madVR settings window (mouse)"
+msgstr "madVR beállítási ablak (egér)"
+
+msgid "Video renderer"
+msgstr "Videómegjelenítő"
+
+msgid "Restart playback to apply"
+msgstr "Lejátszás újraindítása az alkalmazáshoz"
+
+msgid "Reopens this file at the same place with the new renderer"
+msgstr "Újra megnyitja a fájlt ugyanott az új megjelenítővel"
+
+msgid "Renderer changes apply from the next file"
+msgstr "A megjelenítő cseréje a következő fájltól érvényes"
+
+msgid "Video decoder (LAV)"
+msgstr "Videodekóder (LAV)"
+
+msgid "Pixel shaders"
+msgstr "Pixelshaderek"
+
+msgid "None chosen (Play > Shaders)"
+msgstr "Nincs kiválasztva (Lejátszás > Shaderek)"
+
+msgid "LAV Video isn't playing anything"
+msgstr "A LAV Video nem játszik le semmit"
+
+msgid "LAV Audio isn't playing anything"
+msgstr "A LAV Audio nem játszik le semmit"
+
+msgid "start a file to change these"
+msgstr "indítson el egy fájlt a módosításhoz"
+
+msgid "Some changes apply from the next file"
+msgstr "Egyes változások a következő fájltól érvényesek"
+
+msgid "LAV Video settings window (mouse)"
+msgstr "LAV Video beállítási ablak (egér)"
+
+msgid "LAV Audio settings window (mouse)"
+msgstr "LAV Audio beállítási ablak (egér)"
+
+msgid "Font, size, colour, border and position of the subtitles"
+msgstr "A feliratok betűtípusa, mérete, színe, szegélye és pozíciója"
+
+msgid "Right away (nothing is shown)"
+msgstr "Azonnal (semmi sem jelenik meg)"
+
+msgid "Custom text colour"
+msgstr "Egyéni szövegszín"
+
+msgid "Custom background colour"
+msgstr "Egyéni háttérszín"
+
+msgid "Custom colour"
+msgstr "Egyéni szín"
+
+msgid "Buttons"
+msgstr "Gombok"
+
+msgid "Edit the bar in place"
+msgstr "A sáv szerkesztése a helyén"
+
+msgid "Moving: Up / Down, OK to drop"
+msgstr "Mozgatás: Fel / Le, OK a lerakáshoz"
+
+msgid "Always shown"
+msgstr "Mindig látható"
+
+msgid "Add a separator"
+msgstr "Elválasztó hozzáadása"
+
+msgid "Press the key to hold..."
+msgstr "Nyomja meg a nyomva tartandó billentyűt..."
+
+msgid "Press a key..."
+msgstr "Nyomjon meg egy billentyűt..."
+
+msgid "OK: set a key, edit the keys or clear"
+msgstr "OK: billentyű beállítása, billentyűk szerkesztése vagy törlés"
+
+msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
+msgstr "OK: billentyű beállítása, nyomva tartás beállítása (0,6 mp), billentyűk szerkesztése vagy törlés. A nyilak és a nyomva tartások csak rejtett sáv és menük mellett működnek"
+
+msgid "Press OK again to reset the subtitle style"
+msgstr "Nyomja meg újra az OK-t a feliratstílus visszaállításához"
+
+msgid "Reset subtitle style to defaults"
+msgstr "Feliratstílus visszaállítása alapértelmezettre"
+
+msgid "LAV Video decoder"
+msgstr "LAV Video dekóder"
+
+msgid "LAV Audio decoder"
+msgstr "LAV Audio dekóder"
+
+msgid "Add to the bar"
+msgstr "Hozzáadás a sávhoz"
+
+msgid "Set"
+msgstr "Beállítás"
+
+msgid "Set hold"
+msgstr "Nyomva tartás beállítása"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "Clear"
+msgstr "Törlés"
+
+msgid "OK remove this mode   Back keep it"
+msgstr "OK a mód eltávolítása   Vissza megtartás"
+
+msgid "Press the key to use   Back cancel"
+msgstr "Nyomja meg a használni kívánt billentyűt   Vissza mégse"
+
+msgid "Pick your own subtitle colour"
+msgstr "Saját feliratszín választása"
+
+msgid "Pick your own background colour"
+msgstr "Saját háttérszín választása"
+
+msgid "Pick your own accent colour"
+msgstr "Saját kiemelőszín választása"
+
+msgid "Left / Right show or hide it; OK picks it up to move it"
+msgstr "Balra / Jobbra megjeleníti vagy elrejti; OK felveszi mozgatáshoz"
+
+msgid "Adds a divider line to the bar; place it with Up / Down"
+msgstr "Elválasztó vonalat ad a sávhoz; helyezze el Fel / Le gombokkal"
+
+msgid "Shows the bar: pick, move, remove and add buttons right on it"
+msgstr "Megjeleníti a sávot: gombok kiválasztása, mozgatása, eltávolítása és hozzáadása közvetlenül rajta"
+
+msgid "Adds it at the end of its side of the bar"
+msgstr "A sáv saját oldalának végére adja hozzá"
+
+msgid "OK, then press the key to use; Delete clears it"
+msgstr "OK, majd nyomja meg a használni kívánt billentyűt; a Delete törli"
+
+msgid "Back to this build's subtitle look"
+msgstr "Vissza ennek a verziónak a feliratmegjelenéséhez"
+
+msgid "Volume (muted)"
+msgstr "Hangerő (némítva)"
+
+msgid "Shaders: on"
+msgstr "Shaderek: be"
+
+msgid "Shaders: off"
+msgstr "Shaderek: ki"
+
+msgid "Add a button or separator   OK open   Back done"
+msgstr "Gomb vagy elválasztó hozzáadása   OK megnyitás   Vissza kész"
+
+msgid "This is how your subtitles look"
+msgstr "Így néznek ki a feliratai"
+
+msgid "TRACK"
+msgstr "SÁV"
+
+msgid "SOURCE"
+msgstr "FORRÁS"
+
+msgid "Custom subtitle colour"
+msgstr "Egyéni feliratszín"
+
+msgid "Custom accent colour"
+msgstr "Egyéni kiemelőszín"
+
+msgid "Hue"
+msgstr "Árnyalat"
+
+msgid "Saturation"
+msgstr "Telítettség"
+
+msgid "Lightness"
+msgstr "Világosság"
+
+msgid "A restore is waiting for the player to restart"
+msgstr "Egy visszaállítás a lejátszó újraindítására vár"
+
+msgid "Not backed up"
+msgstr "Nincs mentve"
+
+msgid "T&V Mode"
+msgstr "T&V mód"
+
+msgid "&TV"
+msgstr "&TV"
+
+msgid "TV M&inimal"
+msgstr "TV m&inimális"
+
+msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
+msgstr "Üdvözli az MPC-HC TV.\n\nAlkalmazza az ajánlott TV beállításokat?\n\nBekapcsolják a TV módot a TV elrendezéssel, a teljes képernyőt megnyitáskor, a sötét témát, a TV logót és a TV feliratstílust, kikapcsolják az MPC-HC saját képernyőüzeneteit, megjegyzik a fájlpozíciókat, és indításkor folytatják az utolsó befejezetlen fájlt (ugyanaz, mint a telepítő „Ajánlott TV beállítások alkalmazása” lehetősége).\n\nEz a példány ott tárolja a beállításait, ahol a gép minden MPC-HC-je, így felülírhatja a meglévő MPC-HC beállításait.\n\nIgen: alkalmazás most.   Nem: a jelenlegi beállítások megtartása (a TV mód később bekapcsolható: Nézet > TV mód)."
+
+msgid "(default)"
+msgstr "(alapértelmezett)"
+
+msgid "Blue"
+msgstr "Kék"
+
+msgid "Cyan"
+msgstr "Cián"
+
+msgid "Teal"
+msgstr "Kékeszöld"
+
+msgid "Green"
+msgstr "Zöld"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Pink"
+msgstr "Rózsaszín"
+
+msgid "Red"
+msgstr "Piros"
+
+msgid "Orange"
+msgstr "Narancs"
+
+msgid "Amber"
+msgstr "Borostyán"
+
+msgid "Grey"
+msgstr "Szürke"
+
+msgid "Charcoal"
+msgstr "Szénszürke"
+
+msgid "Black"
+msgstr "Fekete"
+
+msgid "Graphite"
+msgstr "Grafit"
+
+msgid "Midnight blue"
+msgstr "Éjkék"
+
+msgid "Slate"
+msgstr "Palaszürke"
+
+msgid "Forest"
+msgstr "Erdőzöld"
+
+msgid "Aubergine"
+msgstr "Padlizsán"
+
+msgid "Espresso"
+msgstr "Eszpresszó"
+
+msgid "White"
+msgstr "Fehér"
+
+msgid "Light grey"
+msgstr "Világosszürke"
+
+msgid "Yellow"
+msgstr "Sárga"
+
+msgid "Pale yellow"
+msgstr "Halványsárga"
+
+msgid "Outline"
+msgstr "Körvonal"
+
+msgid "Opaque box"
+msgstr "Átlátszatlan doboz"
+
+msgid "Window"
+msgstr "Ablak"
+
+msgid "Fast"
+msgstr "Gyors"
+
+msgid "Normal"
+msgstr "Normál"
+
+msgid "Slow"
+msgstr "Lassú"
+
+msgid "Fastest"
+msgstr "Leggyorsabb"
+
+msgid "Slowest"
+msgstr "Leglassabb"
+
+msgid "Inside madVR (best for HDR passthrough)"
+msgstr "A madVR-en belül (HDR-átadáshoz a legjobb)"
+
+msgid "Own window (smoothest, any renderer)"
+msgstr "Saját ablak (a legsimább, bármely megjelenítő)"
+
+msgid "Remaining"
+msgstr "Hátralévő"
+
+msgid "Time only"
+msgstr "Csak az idő"
+
+msgid "After a short pause"
+msgstr "Rövid szünet után"
+
+msgid "Right away"
+msgstr "Azonnal"
+
+msgid "After OK"
+msgstr "OK után"
+
+msgid "Opens Info"
+msgstr "Megnyitja az Infót"
+
+msgid "Opens Settings"
+msgstr "Megnyitja a Beállításokat"
+
+msgid "Opens the power menu"
+msgstr "Megnyitja az energiaellátás menüt"
+
+msgid "Exits fullscreen"
+msgstr "Kilép a teljes képernyőből"
+
+msgid "Exits the player"
+msgstr "Kilép a lejátszóból"
+
+msgid "Windows setting"
+msgstr "Windows beállítás"
+
+msgid "Do nothing"
+msgstr "Ne tegyen semmit"
+
+msgid "Play the next file in the folder"
+msgstr "A mappa következő fájljának lejátszása"
+
+msgid "Go back to the start"
+msgstr "Vissza az elejére"
+
+msgid "Turn the display off"
+msgstr "A kijelző kikapcsolása"
+
+msgid "Show controls when playback starts"
+msgstr "Vezérlők megjelenítése a lejátszás indulásakor"
+
+msgid "Show controls when paused"
+msgstr "Vezérlők megjelenítése szüneteltetéskor"
+
+msgid "When seeking, show"
+msgstr "Tekeréskor megjelenítés"
+
+msgid "Show controls on mouse move"
+msgstr "Vezérlők megjelenítése egérmozgáskor"
+
+msgid "madVR stats button (Ctrl+J)"
+msgstr "madVR statisztika gomb (Ctrl+J)"
+
+msgid "Video info button"
+msgstr "Videóinfó gomb"
+
+msgid "Audio info button"
+msgstr "Hanginfó gomb"
+
+msgid "Hide controls after"
+msgstr "Vezérlők elrejtése ennyi után"
+
+msgid "Close menus after"
+msgstr "Menük bezárása ennyi után"
+
+msgid "Skip back button"
+msgstr "Visszaugrás gomb"
+
+msgid "Skip forward button"
+msgstr "Előreugrás gomb"
+
+msgid "Seek step (Left/Right)"
+msgstr "Tekerési lépés (Balra/Jobbra)"
+
+msgid "Seeking speed-up when holding"
+msgstr "Gyorsítás nyomva tartáskor"
+
+msgid "Subtitle delay step"
+msgstr "Felirat-késleltetés lépése"
+
+msgid "Audio delay step"
+msgstr "Hangkésleltetés lépése"
+
+msgid "Menu size"
+msgstr "Menüméret"
+
+msgid "Control bar size"
+msgstr "A vezérlősáv mérete"
+
+msgid "Text opacity"
+msgstr "Szöveg fedettsége"
+
+msgid "Accent colour"
+msgstr "Kiemelőszín"
+
+msgid "Accent brightness"
+msgstr "A kiemelés fényereje"
+
+msgid "Font"
+msgstr "Betűtípus"
+
+msgid "Menu background opacity"
+msgstr "A menü hátterének fedettsége"
+
+msgid "Animations"
+msgstr "Animációk"
+
+msgid "Key hints"
+msgstr "Billentyűtippek"
+
+msgid "Time right of the seek line"
+msgstr "Idő a tekerősávtól jobbra"
+
+msgid "Clock on the bar"
+msgstr "Óra a sávon"
+
+msgid "\"Ends at\" on the bar"
+msgstr "„Vége” a sávon"
+
+msgid "Jump when seeking"
+msgstr "Ugrás tekeréskor"
+
+msgid "Button name under the selected button"
+msgstr "Gombnév a kijelölt gomb alatt"
+
+msgid "Draw the TV overlay"
+msgstr "TV átfedés rajzolása"
+
+msgid "Smooth playhead"
+msgstr "Sima lejátszási pont"
+
+msgid "Smooth seeking when holding"
+msgstr "Sima tekerés nyomva tartáskor"
+
+msgid "Pause screen after"
+msgstr "Szünetképernyő ennyi után"
+
+msgid "Hold OK on the bar"
+msgstr "OK nyomva tartása a sávon"
+
+msgid "Seeking stops at chapters"
+msgstr "A tekerés megáll a fejezeteknél"
+
+msgid "Pause screen"
+msgstr "Szünetképernyő"
+
+msgid "Wrap around at the ends"
+msgstr "Körbe a végeken"
+
+msgid "Keep going round while held"
+msgstr "Körbe nyomva tartás közben"
+
+msgid "Control bar opacity"
+msgstr "A vezérlősáv fedettsége"
+
+msgid "Background colour"
+msgstr "Háttérszín"
+
+msgid "Control bar icon brightness"
+msgstr "A sáv ikonjainak fényereje"
+
+msgid "Control bar icon opacity"
+msgstr "A sáv ikonjainak fedettsége"
+
+msgid "Back with nothing open"
+msgstr "Vissza, ha semmi sincs megnyitva"
+
+msgid "Resume the last file on start"
+msgstr "Az utolsó fájl folytatása indításkor"
+
+msgid "Faster when holding Left / Right"
+msgstr "Gyorsabban a Balra / Jobbra nyomva tartásakor"
+
+msgid "Clock"
+msgstr "Óra"
+
+msgid "Logo"
+msgstr "Logó"
+
+msgid "madVR build"
+msgstr "madVR verzió"
+
+msgid "Choose the file each time"
+msgstr "Fájl kiválasztása minden alkalommal"
+
+msgid "Report playback to the server"
+msgstr "Lejátszás jelentése a szervernek"
+
+msgid "Resume where the server says"
+msgstr "Folytatás ott, ahol a szerver mondja"
+
+msgid "Small jump"
+msgstr "Kis ugrás"
+
+msgid "Medium jump"
+msgstr "Közepes ugrás"
+
+msgid "Big jump"
+msgstr "Nagy ugrás"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Text colour"
+msgstr "Szövegszín"
+
+msgid "Border style"
+msgstr "Szegélystílus"
+
+msgid "Outline width"
+msgstr "Körvonal szélessége"
+
+msgid "Outline / box opacity"
+msgstr "Körvonal / doboz fedettsége"
+
+msgid "Shadow"
+msgstr "Árnyék"
+
+msgid "Shadow opacity"
+msgstr "Árnyék fedettsége"
+
+msgid "Distance from bottom"
+msgstr "Távolság az aljától"
+
+msgid "Position relative to"
+msgstr "Pozíció ehhez képest"
+
+msgid "Open files in fullscreen"
+msgstr "Fájlok megnyitása teljes képernyőn"
+
+msgid "Remember file position"
+msgstr "Fájlpozíció megjegyzése"
+
+msgid "Leave fullscreen at the end"
+msgstr "Kilépés a teljes képernyőből a végén"
+
+msgid "After playback"
+msgstr "Lejátszás után"
+
+msgid "Override styles"
+msgstr "Stílusok felülírása"
+
+msgid "Never"
+msgstr "Soha"
+
+#, c-format
+msgid "Track %d"
+msgstr "%d. sáv"
+
+msgid "External file"
+msgstr "Külső fájl"
+
+msgid "Embedded"
+msgstr "Beágyazott"
+
+msgid "English"
+msgstr "Angol"
+
+msgid "Japanese"
+msgstr "Japán"
+
+msgid "German"
+msgstr "Német"
+
+msgid "French"
+msgstr "Francia"
+
+msgid "Spanish"
+msgstr "Spanyol"
+
+msgid "Italian"
+msgstr "Olasz"
+
+msgid "Chinese (Simplified)"
+msgstr "Kínai (egyszerűsített)"
+
+msgid "Chinese (Traditional)"
+msgstr "Kínai (hagyományos)"
+
+msgid "Chinese"
+msgstr "Kínai"
+
+msgid "Korean"
+msgstr "Koreai"
+
+msgid "Russian"
+msgstr "Orosz"
+
+msgid "Portuguese"
+msgstr "Portugál"
+
+msgid "Dutch"
+msgstr "Holland"
+
+msgid "Swedish"
+msgstr "Svéd"
+
+msgid "Norwegian Bokmål"
+msgstr "Norvég (bokmål)"
+
+msgid "Norwegian"
+msgstr "Norvég"
+
+msgid "Danish"
+msgstr "Dán"
+
+msgid "Finnish"
+msgstr "Finn"
+
+msgid "Polish"
+msgstr "Lengyel"
+
+msgid "Czech"
+msgstr "Cseh"
+
+msgid "Hungarian"
+msgstr "Magyar"
+
+msgid "Turkish"
+msgstr "Török"
+
+msgid "Greek"
+msgstr "Görög"
+
+msgid "Hebrew"
+msgstr "Héber"
+
+msgid "Arabic"
+msgstr "Arab"
+
+msgid "Hindi"
+msgstr "Hindi"
+
+msgid "Thai"
+msgstr "Thai"
+
+msgid "Vietnamese"
+msgstr "Vietnami"
+
+msgid "Indonesian"
+msgstr "Indonéz"
+
+msgid "Malay"
+msgstr "Maláj"
+
+msgid "Ukrainian"
+msgstr "Ukrán"
+
+msgid "Romanian"
+msgstr "Román"
+
+msgid "Bulgarian"
+msgstr "Bolgár"
+
+msgid "Croatian"
+msgstr "Horvát"
+
+msgid "Serbian (Latin)"
+msgstr "Szerb (latin)"
+
+msgid "Serbian (Cyrillic)"
+msgstr "Szerb (cirill)"
+
+msgid "Serbian"
+msgstr "Szerb"
+
+msgid "Slovak"
+msgstr "Szlovák"
+
+msgid "Slovenian"
+msgstr "Szlovén"
+
+msgid "Lithuanian"
+msgstr "Litván"
+
+msgid "Latvian"
+msgstr "Lett"
+
+msgid "Estonian"
+msgstr "Észt"
+
+msgid "Icelandic"
+msgstr "Izlandi"
+
+msgid "Catalan"
+msgstr "Katalán"
+
+msgid "Basque"
+msgstr "Baszk"
+
+msgid "Galician"
+msgstr "Galíciai"
+
+msgid "Persian"
+msgstr "Perzsa"
+
+msgid "Tamil"
+msgstr "Tamil"
+
+msgid "Telugu"
+msgstr "Telugu"
+
+msgid "Bangla"
+msgstr "Bengáli"
+
+msgid "Filipino"
+msgstr "Filippínó"
+
+msgid "Urdu"
+msgstr "Urdu"
+
+msgid "Irish"
+msgstr "Ír"
+
+msgid "Welsh"
+msgstr "Walesi"
+
+msgid "Albanian"
+msgstr "Albán"
+
+msgid "Macedonian"
+msgstr "Macedón"
+
+msgid "Bosnian (Latin)"
+msgstr "Bosnyák (latin)"
+
+msgid "Georgian"
+msgstr "Grúz"
+
+msgid "Armenian"
+msgstr "Örmény"
+
+msgid "Kazakh"
+msgstr "Kazah"
+
+msgid "Belarusian"
+msgstr "Belarusz"
+
+msgid "Maltese"
+msgstr "Máltai"
+
+msgid "Afrikaans"
+msgstr "Afrikaans"
+
+msgid "Malayalam"
+msgstr "Malajálam"
+
+msgid "Kannada"
+msgstr "Kannada"
+
+msgid "Marathi"
+msgstr "Maráthi"
+
+msgid "Gujarati"
+msgstr "Gudzsaráti"
+
+msgid "Punjabi"
+msgstr "Pandzsábi"
+
+msgid "Nepali"
+msgstr "Nepáli"
+
+msgid "Sinhala"
+msgstr "Szingaléz"
+
+msgid "Khmer"
+msgstr "Khmer"
+
+msgid "Lao"
+msgstr "Lao"
+
+msgid "Burmese"
+msgstr "Burmai"
+
+msgid "Mongolian"
+msgstr "Mongol"
+
+msgid "Tatar"
+msgstr "Tatár"
+
+msgid "Latin"
+msgstr "Latin"
+
+msgid "balanced"
+msgstr "kiegyensúlyozott"
+
+msgid "low"
+msgstr "alacsony"
+
+msgid "medium"
+msgstr "közepes"
+
+msgid "high"
+msgstr "magas"
+
+msgid "extreme"
+msgstr "extrém"
+
+msgid "insane"
+msgstr "őrült"
+
+msgid "... or nits"
+msgstr "... vagy nit"
+
+msgid "... are below"
+msgstr "... alatt vannak"
+
+msgid "side-by-side"
+msgstr "egymás mellett"
+
+msgid "top-and-bottom"
+msgstr "egymás alatt"
+
+msgid "... or if refresh is a multiple of the frame rate"
+msgstr "... vagy ha a frissítési gyakoriság a képkockasebesség többszöröse"
+
+msgid "Shown"
+msgstr "Látható"
+
+msgid "Hidden"
+msgstr "Rejtett"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (egyéni megjelenítő)"
+
+msgid "Display"
+msgstr "Kijelző"
+
+msgid "Output"
+msgstr "Kimenet"
+
+msgid "Signal"
+msgstr "Jel"
+
+msgid "Decoder"
+msgstr "Dekóder"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Chroma"
+msgstr "Kroma"
+
+msgid "Bit rate"
+msgstr "Bitráta"
+
+msgid "Colour space"
+msgstr "Színtér"
+
+msgid "disabled"
+msgstr "kikapcsolva"
+
+msgid "off"
+msgstr "ki"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "nincs"
+
+msgid "Frame rate"
+msgstr "Képkockasebesség"

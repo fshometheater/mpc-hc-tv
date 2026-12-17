@@ -1,0 +1,2803 @@
+# MPC-HC TV: TV Mode's texts in Hebrew
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
+# This file is distributed under the same license as the MPC-HC package.
+msgid ""
+msgstr ""
+"Project-Id-Version: MPC-HC TV\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Couldn't write the backup file"
+msgstr "לא ניתן לכתוב את קובץ הגיבוי"
+
+msgid "Nothing to back up"
+msgstr "אין מה לגבות"
+
+#, c-format
+msgid "Saved to %s"
+msgstr "נשמר ב-%s"
+
+#, c-format
+msgid "not available: %s"
+msgstr "לא זמין: %s"
+
+msgid "Couldn't prepare the restore"
+msgstr "לא ניתן להכין את השחזור"
+
+msgid "madVR restored"
+msgstr "madVR שוחזר"
+
+msgid "madVR couldn't be restored"
+msgstr "לא ניתן לשחזר את madVR"
+
+msgid "copy the shader files into the player's Shaders folder"
+msgstr "העתק את קובצי ההצללה לתיקיית Shaders של הנגן"
+
+msgid "Already as in the backup"
+msgstr "כבר כמו בגיבוי"
+
+msgid "Nothing selected to restore"
+msgstr "לא נבחר דבר לשחזור"
+
+msgid "TV Mode"
+msgstr "מצב טלוויזיה"
+
+msgid "Keys and remote"
+msgstr "מקשים ושלט"
+
+msgid "MPC-HC settings"
+msgstr "הגדרות MPC-HC"
+
+msgid "MPC-HC shader files"
+msgstr "קובצי הצללה של MPC-HC"
+
+msgid "MPC-HC recent files, resume and window positions"
+msgstr "MPC-HC: קבצים אחרונים, המשך צפייה ומיקומי חלונות"
+
+msgid "LAV Audio decoder settings"
+msgstr "הגדרות מפענח LAV Audio"
+
+msgid "LAV Video decoder settings (hardware decoding, output formats)"
+msgstr "הגדרות מפענח LAV Video (פענוח חומרה, תבניות פלט)"
+
+msgid "Preferred audio and subtitle languages, which subtitles are picked"
+msgstr "שפות שמע וכתוביות מועדפות, אילו כתוביות נבחרות"
+
+msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
+msgstr "כל הגדרות madVR (כל מסך ופרופיל) והקבצים שבהם הן משתמשות (3DLUT, קובצי כיול)"
+
+msgid "TV Mode's look, control bar, menus and behaviour"
+msgstr "המראה, סרגל הבקרה, התפריטים וההתנהגות של מצב טלוויזיה"
+
+msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
+msgstr "המקשים והעכבר של MPC-HC, מקשי השלט ופעולות החיצים של מצב טלוויזיה"
+
+msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
+msgstr "כל שאר האפשרויות של MPC-HC, המסננים וההצללות שבשימוש (כניסות להורדת כתוביות, ממשק האינטרנט והמוריד נשארים של מחשב זה)"
+
+msgid "The shader files in the player's Shaders folders"
+msgstr "קובצי ההצללה בתיקיות Shaders של הנגן"
+
+msgid "Recent files, resume positions, window and panel positions"
+msgstr "קבצים אחרונים, מיקומי המשך, מיקומי חלונות ולוחות"
+
+msgid "Format"
+msgstr "תבנית"
+
+msgid "Settings"
+msgstr "הגדרות"
+
+msgid "Shaders"
+msgstr "הצללות"
+
+#, c-format
+msgid "%d part"
+msgstr "חלקים: %d"
+
+#, c-format
+msgid "%d parts"
+msgstr "חלקים: %d"
+
+#, c-format
+msgid "%d file"
+msgstr "קבצים: %d"
+
+#, c-format
+msgid "%d files"
+msgstr "קבצים: %d"
+
+#, c-format
+msgid "%d file left out (too big for one backup)"
+msgstr "קבצים שהושמטו (גדולים מדי לגיבוי אחד): %d"
+
+#, c-format
+msgid "%d files left out (too big for one backup)"
+msgstr "קבצים שהושמטו (גדולים מדי לגיבוי אחד): %d"
+
+msgid "Not an MPC-HC TV backup"
+msgstr "זה לא גיבוי של MPC-HC TV"
+
+msgid "madVR files"
+msgstr "קובצי madVR"
+
+msgid "Shader files"
+msgstr "קובצי הצללה"
+
+#, c-format
+msgid "%d file put back"
+msgstr "קבצים שהוחזרו למקומם: %d"
+
+#, c-format
+msgid "%d files put back"
+msgstr "קבצים שהוחזרו למקומם: %d"
+
+#, c-format
+msgid "%d file saved in Documents\\MPC-HC TV instead"
+msgstr "קבצים שנשמרו במקום זאת במסמכים\\MPC-HC TV: %d"
+
+#, c-format
+msgid "%d files saved in Documents\\MPC-HC TV instead"
+msgstr "קבצים שנשמרו במקום זאת במסמכים\\MPC-HC TV: %d"
+
+#, c-format
+msgid "%d part restored when the player restarts"
+msgstr "חלקים שישוחזרו בהפעלה מחדש של הנגן: %d"
+
+#, c-format
+msgid "%d parts restored when the player restarts"
+msgstr "חלקים שישוחזרו בהפעלה מחדש של הנגן: %d"
+
+#, c-format
+msgid "%d setting left out for safety"
+msgstr "הגדרות שהושמטו מטעמי בטיחות: %d"
+
+#, c-format
+msgid "%d settings left out for safety"
+msgstr "הגדרות שהושמטו מטעמי בטיחות: %d"
+
+#, c-format
+msgid "%d file left out for safety"
+msgstr "קבצים שהושמטו מטעמי בטיחות: %d"
+
+#, c-format
+msgid "%d files left out for safety"
+msgstr "קבצים שהושמטו מטעמי בטיחות: %d"
+
+#, c-format
+msgid "MediaInfo: no network access for %s"
+msgstr "MediaInfo: אין גישת רשת עבור %s"
+
+#, c-format
+msgid "MediaInfo could not read the stream %s"
+msgstr "MediaInfo לא הצליח לקרוא את הזרם %s"
+
+#, c-format
+msgid "MediaInfo could not read %s"
+msgstr "MediaInfo לא הצליח לקרוא את %s"
+
+#, c-format
+msgid "Format %u"
+msgstr "תבנית %u"
+
+#, c-format
+msgid "Colorimetry %u"
+msgstr "קולורימטריה %u"
+
+#, c-format
+msgid "Other (%d)"
+msgstr "אחר (%d)"
+
+msgid "Bitstream to receiver"
+msgstr "העברת זרם למקלט"
+
+#, c-format
+msgid "%.0f nits (as reported by the display)"
+msgstr "%.0f ניט (לפי המסך)"
+
+#, c-format
+msgid "Bitstreaming %s (passthrough to the receiver)"
+msgstr "העברת %s (ישירות למקלט)"
+
+msgid "Video"
+msgstr "וידאו"
+
+msgid "Audio"
+msgstr "שמע"
+
+msgid "Full"
+msgstr "מלא"
+
+msgid "Limited"
+msgstr "מוגבל"
+
+msgid "SDR gamma"
+msgstr "גמה SDR"
+
+msgid "PQ (HDR10)"
+msgstr "PQ (HDR10)"
+
+msgid "sRGB (SDR)"
+msgstr "sRGB (SDR)"
+
+msgid "RESOLUTION"
+msgstr "רזולוציה"
+
+msgid "CODEC"
+msgstr "מקודד"
+
+msgid "COLOUR"
+msgstr "צבע"
+
+msgid "CHROMA"
+msgstr "כרומה"
+
+msgid "FRAME RATE"
+msgstr "קצב פריימים"
+
+msgid "BIT RATE"
+msgstr "קצב סיביות"
+
+msgid "DISPLAY"
+msgstr "מסך"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "OUTPUT"
+msgstr "פלט"
+
+msgid "COLOUR SPACE"
+msgstr "מרחב צבע"
+
+msgid "SIGNAL"
+msgstr "אות"
+
+msgid "DECODER"
+msgstr "מפענח"
+
+msgid "LANGUAGE"
+msgstr "שפה"
+
+msgid "CHANNELS"
+msgstr "ערוצים"
+
+msgid "SAMPLE RATE"
+msgstr "קצב דגימה"
+
+msgid "DECODING"
+msgstr "פענוח"
+
+msgid "None (bitstreaming)"
+msgstr "ללא (העברת זרם)"
+
+msgid "Lossless"
+msgstr "ללא אובדן"
+
+msgid "Duration"
+msgstr "משך"
+
+msgid "Basic"
+msgstr "בסיסי"
+
+msgid "Extended"
+msgstr "מורחב"
+
+msgid "Nightmare"
+msgstr "סיוט"
+
+msgid "Mode"
+msgstr "מצב"
+
+msgid "HDR (madVR sends PQ)"
+msgstr "HDR (madVR שולח PQ)"
+
+msgid "Bit depth"
+msgstr "עומק סיביות"
+
+msgid "Signal format"
+msgstr "תבנית האות"
+
+msgid "Signal bit depth"
+msgstr "עומק סיביות של האות"
+
+msgid "Signal range"
+msgstr "טווח האות"
+
+msgid "Colorimetry"
+msgstr "קולורימטריה"
+
+msgid "Not reported (needs an NVIDIA GPU)"
+msgstr "לא מדווח (נדרש מעבד גרפי של NVIDIA)"
+
+msgid "Peak brightness"
+msgstr "בהירות שיא"
+
+msgid "Playback"
+msgstr "הפעלה"
+
+msgid "Decoded size"
+msgstr "גודל לאחר פענוח"
+
+msgid "Frame rate (output)"
+msgstr "קצב פריימים (פלט)"
+
+msgid "(not LAV Audio)"
+msgstr "(לא LAV Audio)"
+
+msgid "Title"
+msgstr "כותרת"
+
+msgid "Status"
+msgstr "מצב"
+
+msgid "Reading media info..."
+msgstr "קורא מידע מדיה..."
+
+msgid "No video stream"
+msgstr "אין זרם וידאו"
+
+msgid "Colour primaries"
+msgstr "צבעי יסוד"
+
+msgid "Transfer"
+msgstr "העברה"
+
+msgid "Matrix"
+msgstr "מטריצה"
+
+msgid "Colour range"
+msgstr "טווח צבעים"
+
+msgid "Mastering primaries"
+msgstr "צבעי יסוד של המאסטרינג"
+
+msgid "Mastering luminance"
+msgstr "בהירות המאסטרינג"
+
+msgid "Scan type"
+msgstr "סוג סריקה"
+
+msgid "Aspect ratio"
+msgstr "יחס גובה-רוחב"
+
+msgid "Stream size"
+msgstr "גודל הזרם"
+
+msgid "Container"
+msgstr "מכל"
+
+msgid "File size"
+msgstr "גודל הקובץ"
+
+msgid "Overall bit rate"
+msgstr "קצב סיביות כולל"
+
+msgid "Video (MediaInfo, complete)"
+msgstr "וידאו (MediaInfo, מלא)"
+
+msgid "General (MediaInfo, complete)"
+msgstr "כללי (MediaInfo, מלא)"
+
+msgid "No audio stream"
+msgstr "אין זרם שמע"
+
+msgid "Compression"
+msgstr "דחיסה"
+
+msgid "Delay to video"
+msgstr "השהיה ביחס לווידאו"
+
+msgid "Default"
+msgstr "ברירת מחדל"
+
+msgid "Forced"
+msgstr "מאולץ"
+
+msgid "Audio (MediaInfo, complete)"
+msgstr "שמע (MediaInfo, מלא)"
+
+msgid "Not installed"
+msgstr "לא מותקן"
+
+msgid "set to: test build"
+msgstr "מוגדר: גרסת ניסיון"
+
+msgid "set to: release"
+msgstr "מוגדר: גרסה רשמית"
+
+#, c-format
+msgid "Auto: %s"
+msgstr "אוטומטי: %s"
+
+msgid "Auto (madVR not found)"
+msgstr "אוטומטי (madVR לא נמצא)"
+
+msgid "Release"
+msgstr "גרסה רשמית"
+
+msgid "Test build"
+msgstr "גרסת ניסיון"
+
+#, c-format
+msgid "Key 0x%02X"
+msgstr "מקש 0x%02X"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "מסתיים ב-%s"
+
+msgid "Subtitles"
+msgstr "כתוביות"
+
+msgid "Separator"
+msgstr "מפריד"
+
+msgid "Chapters"
+msgstr "פרקים"
+
+#, c-format
+msgid "Step %.*f"
+msgstr "צעד %.*f"
+
+#, c-format
+msgid "Step %d"
+msgstr "צעד %d"
+
+msgid "madVR didn't take the change - nothing was removed"
+msgstr "madVR לא קיבל את השינוי - דבר לא הוסר"
+
+#, c-format
+msgid "Press OK again to reset %d setting"
+msgstr "לחץ שוב על OK לאיפוס הגדרות (%d)"
+
+#, c-format
+msgid "Press OK again to reset %d settings"
+msgstr "לחץ שוב על OK לאיפוס הגדרות (%d)"
+
+msgid "Already in madVR's list"
+msgstr "כבר ברשימה של madVR"
+
+#, c-format
+msgid "madVR display modes: %d"
+msgstr "מצבי תצוגה של madVR: %d"
+
+msgid "madVR didn't take the list - nothing was changed"
+msgstr "madVR לא קיבל את הרשימה - דבר לא השתנה"
+
+#, c-format
+msgid "madVR display modes set: %s"
+msgstr "מצבי תצוגה של madVR הוגדרו: %s"
+
+msgid "madVR didn't take the list - set it in madVR's window"
+msgstr "madVR לא קיבל את הרשימה - הגדר אותה בחלון של madVR"
+
+msgid "madVR's folder wasn't found"
+msgstr "תיקיית madVR לא נמצאה"
+
+msgid "madVR's settings window couldn't be opened"
+msgstr "לא ניתן לפתוח את חלון ההגדרות של madVR"
+
+#, c-format
+msgid "Hold %s"
+msgstr "החזקת %s"
+
+msgid "Exit"
+msgstr "יציאה"
+
+#, c-format
+msgid "Chapter %d"
+msgstr "פרק %d"
+
+#, c-format
+msgid "%s with %s"
+msgstr "%s עם %s"
+
+#, c-format
+msgid "%s (installed: %s)"
+msgstr "%s (מותקן: %s)"
+
+#, c-format
+msgid "No backups in %s"
+msgstr "אין גיבויים ב-%s"
+
+msgid "Off"
+msgstr "כבוי"
+
+#, c-format
+msgid "In madVR: %d modes (no switching)"
+msgstr "ב-madVR מצבים: %d (ללא החלפה)"
+
+#, c-format
+msgid "In madVR: %d mode"
+msgstr "ב-madVR מצבים: %d"
+
+#, c-format
+msgid "In madVR: %d modes"
+msgstr "ב-madVR מצבים: %d"
+
+#, c-format
+msgid "%d on"
+msgstr "פעילים: %d"
+
+msgid "(not in use)"
+msgstr "(לא בשימוש)"
+
+#, c-format
+msgid "Now playing with %s"
+msgstr "מופעל באמצעות %s"
+
+#, c-format
+msgid "%s didn't accept these shaders"
+msgstr "%s לא קיבל את ההצללות האלה"
+
+msgid "(not available)"
+msgstr "(לא זמין)"
+
+msgid "(in use)"
+msgstr "(בשימוש)"
+
+msgid "No shaders in the current shader preset (Play > Shaders)"
+msgstr "אין הצללות בערכת ההצללות הנוכחית (הפעלה > הצללות)"
+
+#, c-format
+msgid "%s%s pick   %s move   OK remove...   Back return"
+msgstr "%s%s בחירה   %s הזזה   OK הסרה...   חזרה סגירה"
+
+#, c-format
+msgid "%s%s %s   OK done   %s next setting"
+msgstr "%s%s %s   OK סיום   %s ההגדרה הבאה"
+
+msgid "step size"
+msgstr "גודל הצעד"
+
+msgid "change"
+msgstr "שינוי"
+
+#, c-format
+msgid "OK %s   %s%s pick   %s next setting   Back done"
+msgstr "OK %s   %s%s בחירה   %s ההגדרה הבאה   חזרה סיום"
+
+msgid "on / off"
+msgstr "הפעלה / כיבוי"
+
+msgid "full list"
+msgstr "רשימה מלאה"
+
+msgid "mini view"
+msgstr "תצוגה מוקטנת"
+
+#, c-format
+msgid "%s next setting   OK %s   Back full list"
+msgstr "%s ההגדרה הבאה   OK %s   חזרה רשימה מלאה"
+
+msgid "select"
+msgstr "בחירה"
+
+#, c-format
+msgid "%s move   %s%s change   OK list   Back return"
+msgstr "%s הזזה   %s%s שינוי   OK רשימה   חזרה סגירה"
+
+#, c-format
+msgid "%s move   %s%s change   Back return"
+msgstr "%s הזזה   %s%s שינוי   חזרה סגירה"
+
+#, c-format
+msgid "%s move   %s%s column   OK %s   Back return"
+msgstr "%s הזזה   %s%s עמודה   OK %s   חזרה סגירה"
+
+#, c-format
+msgid "%s move   OK %s   Back return"
+msgstr "%s הזזה   OK %s   חזרה סגירה"
+
+#, c-format
+msgid "%s move   %s%s change   OK open   Back return"
+msgstr "%s הזזה   %s%s שינוי   OK פתיחה   חזרה סגירה"
+
+#, c-format
+msgid "%s%s pick   OK remove   Back done"
+msgstr "%s%s בחירה   OK הסרה   חזרה סיום"
+
+#, c-format
+msgid "%s%s choose   OK do it   Back cancel"
+msgstr "%s%s בחירה   OK ביצוע   חזרה ביטול"
+
+#, c-format
+msgid "%s move   OK choices   Back return"
+msgstr "%s הזזה   OK אפשרויות   חזרה סגירה"
+
+#, c-format
+msgid "%s move button   OK drop"
+msgstr "%s הזזת לחצן   OK שחרור"
+
+#, c-format
+msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
+msgstr "%s הזזה   %s%s הצגה / הסתרה   OK הרמה לסידור מחדש   חזרה סגירה"
+
+#, c-format
+msgid "%s move   OK on / off   %s%s value   Back return"
+msgstr "%s הזזה   OK הפעלה / כיבוי   %s%s ערך   חזרה סגירה"
+
+#, c-format
+msgid "Back %d s"
+msgstr "אחורה %d ש׳"
+
+#, c-format
+msgid "Forward %d s"
+msgstr "קדימה %d ש׳"
+
+msgid "Pause"
+msgstr "השהיה"
+
+msgid "Play"
+msgstr "הפעלה"
+
+#, c-format
+msgid "%s   %s%s move   OK put down"
+msgstr "%s   %s%s הזזה   OK שחרור"
+
+#, c-format
+msgid "%s   OK move   %s remove   Back done"
+msgstr "%s   OK הזזה   %s הסרה   חזרה סיום"
+
+#, c-format
+msgid "%s   OK move   Back done"
+msgstr "%s   OK הזזה   חזרה סיום"
+
+#, c-format
+msgid "%s scroll   %s%s level   OK %s   Back return"
+msgstr "%s גלילה   %s%s רמה   OK %s   חזרה סגירה"
+
+#, c-format
+msgid "%s%s level   OK %s   Back return"
+msgstr "%s%s רמה   OK %s   חזרה סגירה"
+
+#, c-format
+msgid "%s choose   %s%s adjust   Back done"
+msgstr "%s בחירה   %s%s כוונון   חזרה סיום"
+
+msgid "PAUSED"
+msgstr "מושהה"
+
+#, c-format
+msgid "Backed up at %s"
+msgstr "גובה ב-%s"
+
+#, c-format
+msgid "Not an MPC-HC TV backup: %s"
+msgstr "זה לא גיבוי של MPC-HC TV: %s"
+
+msgid "EVR (custom presenter)"
+msgstr "EVR (מציג מותאם)"
+
+msgid "Other (Options > Output)"
+msgstr "אחר (אפשרויות > פלט)"
+
+msgid "TV menu"
+msgstr "תפריט טלוויזיה"
+
+msgid "Show the control bar"
+msgstr "הצגת סרגל הבקרה"
+
+msgid "Audio list"
+msgstr "רשימת שמע"
+
+msgid "Subtitles list"
+msgstr "רשימת כתוביות"
+
+msgid "Back (extra key)"
+msgstr "חזרה (מקש נוסף)"
+
+msgid "OK (extra key)"
+msgstr "OK (מקש נוסף)"
+
+msgid "TV Mode on / off"
+msgstr "מצב טלוויזיה פועל / כבוי"
+
+msgid "Play / pause"
+msgstr "הפעלה / השהיה"
+
+msgid "Stop"
+msgstr "עצירה"
+
+msgid "Next chapter / file"
+msgstr "הפרק / הקובץ הבא"
+
+msgid "Previous chapter / file"
+msgstr "הפרק / הקובץ הקודם"
+
+msgid "Next frame"
+msgstr "הפריים הבא"
+
+msgid "Previous frame"
+msgstr "הפריים הקודם"
+
+msgid "Faster"
+msgstr "מהר יותר"
+
+msgid "Slower"
+msgstr "לאט יותר"
+
+msgid "Normal speed"
+msgstr "מהירות רגילה"
+
+msgid "A-B repeat"
+msgstr "חזרה A-B"
+
+msgid "Jumps"
+msgstr "קפיצות"
+
+msgid "Small jump forward"
+msgstr "קפיצה קטנה קדימה"
+
+msgid "Small jump back"
+msgstr "קפיצה קטנה אחורה"
+
+msgid "Medium jump forward"
+msgstr "קפיצה בינונית קדימה"
+
+msgid "Medium jump back"
+msgstr "קפיצה בינונית אחורה"
+
+msgid "Big jump forward"
+msgstr "קפיצה גדולה קדימה"
+
+msgid "Big jump back"
+msgstr "קפיצה גדולה אחורה"
+
+msgid "Volume up"
+msgstr "הגברת עוצמה"
+
+msgid "Volume down"
+msgstr "הנמכת עוצמה"
+
+msgid "Mute"
+msgstr "השתקה"
+
+msgid "Next audio track"
+msgstr "רצועת השמע הבאה"
+
+msgid "Previous audio track"
+msgstr "רצועת השמע הקודמת"
+
+msgid "Subtitles on / off"
+msgstr "כתוביות פועלות / כבויות"
+
+msgid "Next subtitle track"
+msgstr "רצועת הכתוביות הבאה"
+
+msgid "Previous subtitle track"
+msgstr "רצועת הכתוביות הקודמת"
+
+msgid "Subtitle delay +"
+msgstr "השהיית כתוביות +"
+
+msgid "Subtitle delay -"
+msgstr "השהיית כתוביות -"
+
+msgid "Picture"
+msgstr "תמונה"
+
+msgid "Fullscreen"
+msgstr "מסך מלא"
+
+msgid "Next aspect ratio"
+msgstr "יחס הגובה-רוחב הבא"
+
+msgid "Zoom: normal"
+msgstr "זום: רגיל"
+
+msgid "Zoom: touch window from inside"
+msgstr "זום: נגיעה בחלון מבפנים"
+
+msgid "Zoom: touch window from outside"
+msgstr "זום: נגיעה בחלון מבחוץ"
+
+msgid "Player"
+msgstr "נגן"
+
+msgid "Show the time (MPC-HC message)"
+msgstr "הצגת השעה (הודעת MPC-HC)"
+
+msgid "Show the file name (MPC-HC message)"
+msgstr "הצגת שם הקובץ (הודעת MPC-HC)"
+
+msgid "Close the file"
+msgstr "סגירת הקובץ"
+
+msgid "Exit the player"
+msgstr "יציאה מהנגן"
+
+msgid "Not set"
+msgstr "לא הוגדר"
+
+msgid "Appearance"
+msgstr "מראה"
+
+msgid "Look"
+msgstr "עיצוב"
+
+msgid "Menus"
+msgstr "תפריטים"
+
+msgid "Motion and drawing"
+msgstr "תנועה וציור"
+
+msgid "Control bar"
+msgstr "סרגל בקרה"
+
+msgid "When it shows"
+msgstr "מתי הוא מופיע"
+
+msgid "What's on it"
+msgstr "מה יש עליו"
+
+msgid "Button actions"
+msgstr "פעולות לחצנים"
+
+msgid "Starting"
+msgstr "הפעלה"
+
+msgid "When paused"
+msgstr "בהשהיה"
+
+msgid "At the end of a file"
+msgstr "בסוף קובץ"
+
+msgid "Keys"
+msgstr "מקשים"
+
+msgid "Jellyfin / Emby / Plex streams"
+msgstr "זרמי Jellyfin / Emby / Plex"
+
+msgid "Seeking"
+msgstr "דילוג"
+
+msgid "Left / Right"
+msgstr "שמאלה / ימינה"
+
+msgid "Jump distances (keys)"
+msgstr "מרחקי קפיצה (מקשים)"
+
+msgid "Audio and subtitles"
+msgstr "שמע וכתוביות"
+
+msgid "Button / key mapping"
+msgstr "מיפוי לחצנים / מקשים"
+
+msgid "Colour of the highlight, the seek line and the focus circle"
+msgstr "צבע ההדגשה, קו הדילוג ועיגול המיקוד"
+
+msgid "Darker or lighter version of the accent colour"
+msgstr "גרסה כהה או בהירה יותר של צבע ההדגשה"
+
+msgid "Font of all TV menus, the bar and the info panels"
+msgstr "הגופן של כל תפריטי הטלוויזיה, הסרגל ולוחות המידע"
+
+msgid "How much of the picture shows through the menus (text stays solid)"
+msgstr "כמה מהתמונה נראה דרך התפריטים (הטקסט נשאר אטום)"
+
+msgid "How much of the picture shows through the control bar (text stays solid)"
+msgstr "כמה מהתמונה נראה דרך סרגל הבקרה (הטקסט נשאר אטום)"
+
+msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgstr "הצבע מאחורי התפריטים והסרגל; מותאם משתמש בצבע שלמטה"
+
+msgid "Dims the bar's icons; the selected button stays bright (shown below)"
+msgstr "מעמעם את סמלי הסרגל; הלחצן הנבחר נשאר בהיר (מוצג למטה)"
+
+msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
+msgstr "הופך את סמלי הסרגל לשקופים; הלחצן הנבחר נשאר אטום (מוצג למטה)"
+
+msgid "Size of the menus and lists"
+msgstr "גודל התפריטים והרשימות"
+
+msgid "Size of the control bar (shown below while this is selected)"
+msgstr "גודל סרגל הבקרה (מוצג למטה כל עוד זה נבחר)"
+
+msgid "The line of key hints at the bottom of the menus"
+msgstr "שורת רמזי המקשים בתחתית התפריטים"
+
+msgid "Close a menu on its own after this long without a key"
+msgstr "סגירת תפריט מעצמו לאחר זמן זה ללא לחיצה"
+
+msgid "Up on the first row goes to the last, Down on the last to the first"
+msgstr "למעלה בשורה הראשונה עובר לאחרונה, למטה באחרונה עובר לראשונה"
+
+msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
+msgstr "גם כשמקש מוחזק: הרשימה ממשיכה במעגל במקום לעצור בסוף"
+
+msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
+msgstr "החזקת שמאלה / ימינה על ערך של madVR משנה אותו מהר יותר ככל שמחזיקים זמן רב יותר"
+
+msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
+msgstr "שעון, \"מסתיים ב\" ומסך השהיה: תבנית Windows, 24 שעות או 12 שעות"
+
+msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
+msgstr "מה הנגן מציג ללא קובץ: הלוגו של MPC-HC, הלוגו של MPC-HC TV או כלום (שחור)"
+
+msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgstr "לאיזה madVR מיועדים דפי madVR; אוטומטי מזהה אותו לפי הקובץ של madVR"
+
+msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
+msgstr "כבוי: גיבויים נשמרים במסמכים\\MPC-HC TV\\Backups והשחזור מציג אותם. פועל: חלון קובץ בכל פעם"
+
+msgid "Fades, slides and glides; Off makes every change instant"
+msgstr "דהיות, החלקות ומעברים; כבוי הופך כל שינוי למיידי"
+
+msgid "The playhead dot glides to its new place; off for slower PCs"
+msgstr "נקודת ההפעלה גולשת למקומה החדש; כבה במחשבים איטיים"
+
+msgid "Own window works with any renderer; inside madVR for HDR passthrough"
+msgstr "חלון נפרד עובד עם כל מעבד תצוגה; בתוך madVR להעברת HDR"
+
+msgid "Show the bar when a file starts playing"
+msgstr "הצגת הסרגל כשקובץ מתחיל להתנגן"
+
+msgid "Show the bar while paused"
+msgstr "הצגת הסרגל בהשהיה"
+
+msgid "A card with the title, time and end time after a while paused"
+msgstr "כרטיס עם הכותרת, השעה ושעת הסיום לאחר השהיה ממושכת"
+
+msgid "How long paused (without a key) before the pause screen shows"
+msgstr "כמה זמן בהשהיה (ללא מקש) לפני שמסך ההשהיה מופיע"
+
+msgid "Moving the mouse over the picture shows the bar"
+msgstr "הזזת העכבר מעל התמונה מציגה את הסרגל"
+
+msgid "Hide the bar after this long without a key while playing"
+msgstr "הסתרת הסרגל בזמן ניגון לאחר זמן זה ללא מקש"
+
+msgid "Right of the seek line: the length, or the time left"
+msgstr "מימין לקו הדילוג: האורך או הזמן שנותר"
+
+msgid "The current time on the bar"
+msgstr "השעה הנוכחית בסרגל"
+
+msgid "When the file will end, on the bar"
+msgstr "מתי הקובץ יסתיים, בסרגל"
+
+msgid "The name of the selected button, under it"
+msgstr "שם הלחצן הנבחר, מתחתיו"
+
+msgid "Holding OK on the bar opens a page; a short OK acts when let go"
+msgstr "החזקת OK בסרגל פותחת דף; OK קצר פועל בשחרור"
+
+msgid "What Back / Esc does when no menu or bar is showing"
+msgstr "מה עושה חזרה / Esc כשלא מוצג תפריט או סרגל"
+
+msgid "Started without a file: carry on with the last one if it was stopped part-way"
+msgstr "הופעל ללא קובץ: המשך עם האחרון אם נעצר באמצע"
+
+msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
+msgstr "MPC-HC ממשיך מהמקום שבו קובץ נעצר (כבוי אם שרת מדיה מנהל את ההמשך)"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
+msgstr "בניגון זרם Jellyfin / Emby / Plex: השרת מציג אותו כמתנגן ושומר את המיקום"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
+msgstr "בניגון זרם Jellyfin / Emby / Plex: התחלה מהמקום שבו נעצר בפעם האחרונה"
+
+msgid "Files open in fullscreen"
+msgstr "קבצים נפתחים במסך מלא"
+
+msgid "Back to the window when a file has played to the end"
+msgstr "חזרה לחלון כשקובץ התנגן עד הסוף"
+
+msgid "What happens when a file has played to the end"
+msgstr "מה קורה כשקובץ התנגן עד הסוף"
+
+msgid "How far the skip back button goes"
+msgstr "כמה רחוק קופץ לחצן הקפיצה אחורה"
+
+msgid "How far the skip forward button goes"
+msgstr "כמה רחוק קופץ לחצן הקפיצה קדימה"
+
+msgid "What Left / Right show while seeking during playback"
+msgstr "מה מציגים שמאלה / ימינה בדילוג בזמן ניגון"
+
+msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
+msgstr "קפיצה כשמפסיקים ללחוץ, בכל לחיצה או רק בלחיצה על OK (חזרה מבטל)"
+
+msgid "How far one Left / Right press moves"
+msgstr "כמה רחוק מזיזה לחיצה אחת על שמאלה / ימינה"
+
+msgid "Holding Left / Right moves faster the longer it's held"
+msgstr "החזקת שמאלה / ימינה מדלגת מהר יותר ככל שמחזיקים זמן רב יותר"
+
+msgid "Holding Left / Right glides the preview; off for slower PCs"
+msgstr "החזקת שמאלה / ימינה מגלישה את התצוגה המקדימה; כבה במחשבים איטיים"
+
+msgid "A press landing within 5 s of the next chapter stops on it"
+msgstr "לחיצה שנוחתת בטווח 5 ש׳ לפני הפרק הבא נעצרת בו"
+
+msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
+msgstr "הקפיצות של MPC-HC עצמו, למקשים שהוגדרו במיפוי לחצנים / מקשים"
+
+msgid "How much one Left / Right press changes the audio delay"
+msgstr "כמה לחיצה אחת על שמאלה / ימינה משנה את השהיית השמע"
+
+msgid "How much one Left / Right press changes the subtitle delay"
+msgstr "כמה לחיצה אחת על שמאלה / ימינה משנה את השהיית הכתוביות"
+
+msgid "Font of the subtitles"
+msgstr "גופן הכתוביות"
+
+msgid "Size of the subtitles"
+msgstr "גודל הכתוביות"
+
+msgid "Colour of the subtitle text"
+msgstr "צבע טקסט הכתוביות"
+
+msgid "How solid the subtitle text is"
+msgstr "אטימות טקסט הכתוביות"
+
+msgid "An outline around the letters, or a box behind them"
+msgstr "קו מתאר סביב האותיות, או תיבה מאחוריהן"
+
+msgid "Thickness of the outline (or the box's padding)"
+msgstr "עובי קו המתאר (או ריפוד התיבה)"
+
+msgid "How solid the outline or box is"
+msgstr "אטימות קו המתאר או התיבה"
+
+msgid "Distance of the shadow; 0 = no shadow"
+msgstr "מרחק הצל; 0 = ללא צל"
+
+msgid "How solid the shadow is"
+msgstr "אטימות הצל"
+
+msgid "Distance of the subtitles from the bottom"
+msgstr "מרחק הכתוביות מהתחתית"
+
+msgid "Place subtitles in the window or on the picture"
+msgstr "מיקום הכתוביות בחלון או על התמונה"
+
+msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgstr "כתוביות עם גופנים וצבעים משלהן ישתמשו בסגנון זה במקום (שלטים מאבדים את מראם)"
+
+msgid "Text"
+msgstr "טקסט"
+
+msgid "Border"
+msgstr "גבול"
+
+msgid "Position"
+msgstr "מיקום"
+
+msgid "Styled subtitles"
+msgstr "כתוביות מעוצבות"
+
+msgid "Not available"
+msgstr "לא זמין"
+
+msgid "Previous"
+msgstr "הקודם"
+
+msgid "Skip back"
+msgstr "קפיצה אחורה"
+
+msgid "Skip forward"
+msgstr "קפיצה קדימה"
+
+msgid "Next"
+msgstr "הבא"
+
+msgid "Info"
+msgstr "מידע"
+
+msgid "Audio info"
+msgstr "מידע שמע"
+
+msgid "Volume"
+msgstr "עוצמת קול"
+
+msgid "Power menu"
+msgstr "תפריט הפעלה"
+
+msgid "Frame matching"
+msgstr "התאמת קצב פריימים"
+
+msgid "Let madVR decide"
+msgstr "לתת ל-madVR להחליט"
+
+msgid "Passthrough to display"
+msgstr "העברה ישירה למסך"
+
+msgid "Tone map (pixel shaders)"
+msgstr "מיפוי גוונים (הצללות פיקסלים)"
+
+msgid "Tone map (external 3DLUT)"
+msgstr "מיפוי גוונים (3DLUT חיצוני)"
+
+msgid "Send HDR metadata to the display"
+msgstr "שליחת מטא-נתוני HDR למסך"
+
+msgid "Tone mapping"
+msgstr "מיפוי גוונים"
+
+msgid "Display peak luminance"
+msgstr "בהירות שיא של המסך"
+
+msgid "Tone mapping curve"
+msgstr "עקומת מיפוי גוונים"
+
+msgid "Arve custom curve"
+msgstr "עקומה מותאמת של Arve"
+
+msgid "Custom curve peak nits"
+msgstr "ניט שיא של העקומה המותאמת"
+
+msgid "Custom curve diffuse white"
+msgstr "לבן מפוזר של העקומה המותאמת"
+
+msgid "Measure each frame's peak luminance"
+msgstr "מדידת בהירות השיא של כל פריים"
+
+msgid "10,000 nits"
+msgstr "10,000 ניט"
+
+msgid "static metadata"
+msgstr "מטא-נתונים סטטיים"
+
+msgid "measured peak"
+msgstr "שיא שנמדד"
+
+msgid "Desaturation"
+msgstr "הפחתת רוויה"
+
+msgid "Limit gamut"
+msgstr "הגבלת סולם הצבעים"
+
+msgid "Global desaturation"
+msgstr "הפחתת רוויה כללית"
+
+msgid "(recommended)"
+msgstr "(מומלץ)"
+
+msgid "Highlight saturation"
+msgstr "רוויית האזורים הבהירים"
+
+msgid "Color tweaks for fire & explosions"
+msgstr "תיקוני צבע לאש ולפיצוצים"
+
+msgid "high strength"
+msgstr "עוצמה גבוהה"
+
+msgid "Highlight recovery"
+msgstr "שחזור אזורים בהירים"
+
+msgid "very high"
+msgstr "גבוה מאוד"
+
+msgid "are you nuts!?"
+msgstr "השתגעת!?"
+
+msgid "Highlight recovery strength"
+msgstr "עוצמת שחזור האזורים הבהירים"
+
+msgid "Contrast recovery"
+msgstr "שחזור ניגודיות"
+
+msgid "Shadow recovery"
+msgstr "שחזור צללים"
+
+msgid "Dynamic clipping"
+msgstr "קיטום דינמי"
+
+msgid "Dynamic clipping value"
+msgstr "ערך הקיטום הדינמי"
+
+msgid "Clip at 4000 nits"
+msgstr "קיטום ב-4000 ניט"
+
+msgid "Use \"Stim\" lum method"
+msgstr "שימוש בשיטת הבהירות \"Stim\""
+
+msgid "Output video in HDR format"
+msgstr "פלט וידאו בתבנית HDR"
+
+msgid "Scene detection"
+msgstr "זיהוי סצנות"
+
+msgid "No scene change if APL within"
+msgstr "ללא החלפת סצנה אם APL בטווח"
+
+msgid "Adjust scene cut for APL"
+msgstr "התאמת חיתוך הסצנה לפי APL"
+
+msgid "No brightening"
+msgstr "ללא הבהרה"
+
+msgid "No darkening"
+msgstr "ללא החשכה"
+
+msgid "Flicker protection"
+msgstr "הגנה מהבהוב"
+
+msgid "Flicker protection time"
+msgstr "זמן הגנה מהבהוב"
+
+msgid "Shadow recovery only if % of pixels"
+msgstr "שחזור צללים רק אם % מהפיקסלים"
+
+msgid "Curve"
+msgstr "עקומה"
+
+msgid "TM curve"
+msgstr "עקומת TM"
+
+msgid "Punch"
+msgstr "Punch"
+
+msgid "Use custom TM curves"
+msgstr "שימוש בעקומות TM מותאמות"
+
+msgid "Brightness adjustment speed"
+msgstr "מהירות התאמת הבהירות"
+
+msgid "No difference"
+msgstr "ללא הבדל"
+
+msgid "20% difference"
+msgstr "הבדל של 20%"
+
+msgid "50% difference"
+msgstr "הבדל של 50%"
+
+msgid "100% difference"
+msgstr "הבדל של 100%"
+
+msgid "200% difference"
+msgstr "הבדל של 200%"
+
+msgid "400% difference"
+msgstr "הבדל של 400%"
+
+msgid "800% difference"
+msgstr "הבדל של 800%"
+
+msgid "Flicker risk multiplier"
+msgstr "מכפיל סיכון ההבהוב"
+
+msgid "Dynamic"
+msgstr "דינמי"
+
+msgid "Dynamic target nits"
+msgstr "ניט יעד דינמי"
+
+msgid "Dynamic target nits value"
+msgstr "ערך ניט היעד הדינמי"
+
+msgid "Don't add peak nits"
+msgstr "לא להוסיף ניט שיא"
+
+msgid "No compression limit"
+msgstr "ללא מגבלת דחיסה"
+
+msgid "Detail threshold"
+msgstr "סף פרטים"
+
+msgid "Sky strength"
+msgstr "עוצמת השמיים"
+
+msgid "Sky max width"
+msgstr "רוחב מרבי של השמיים"
+
+msgid "Sky hill height min"
+msgstr "גובה מזערי של גבעות השמיים"
+
+msgid "Sky hill height max"
+msgstr "גובה מרבי של גבעות השמיים"
+
+msgid "Calibration"
+msgstr "כיול"
+
+msgid "disable calibration controls for this display"
+msgstr "השבתת פקדי הכיול למסך זה"
+
+msgid "Disabled"
+msgstr "מושבת"
+
+msgid "this display is already calibrated"
+msgstr "מסך זה כבר מכויל"
+
+msgid "Already calibrated"
+msgstr "כבר מכויל"
+
+msgid "calibrate this display by using yCMS"
+msgstr "כיול מסך זה באמצעות yCMS"
+
+msgid "calibrate this display by using an external 3dlut file"
+msgstr "כיול מסך זה באמצעות קובץ 3DLUT חיצוני"
+
+msgid "External 3DLUT"
+msgstr "3DLUT חיצוני"
+
+msgid "Disable GPU gamma ramps"
+msgstr "השבתת רמפות הגמה של המעבד הגרפי"
+
+msgid "Primaries / gamut"
+msgstr "צבעי יסוד / סולם צבעים"
+
+msgid "BT.709 (HD)"
+msgstr "BT.709 (HD)"
+
+msgid "BT.601 (SD)"
+msgstr "BT.601 (SD)"
+
+msgid "BT.2020 (UHD)"
+msgstr "BT.2020 (UHD)"
+
+msgid "something else"
+msgstr "משהו אחר"
+
+msgid "Auto"
+msgstr "אוטומטי"
+
+msgid "Transfer function / gamma"
+msgstr "פונקציית העברה / גמה"
+
+msgid "pure power curve"
+msgstr "עקומת חזקה טהורה"
+
+msgid "BT.709/601 curve"
+msgstr "עקומת BT.709/601"
+
+msgid "Gamma value"
+msgstr "ערך גמה"
+
+msgid "Report BT.2020 to display (Nvidia)"
+msgstr "דיווח BT.2020 למסך (Nvidia)"
+
+msgid "RGB output levels"
+msgstr "רמות פלט RGB"
+
+msgid "PC Levels"
+msgstr "רמות מחשב"
+
+msgid "PC levels (0-255)"
+msgstr "רמות מחשב (0-255)"
+
+msgid "TV Levels"
+msgstr "רמות טלוויזיה"
+
+msgid "TV levels (16-235)"
+msgstr "רמות טלוויזיה (16-235)"
+
+msgid "Custom"
+msgstr "מותאם"
+
+msgid "Custom black"
+msgstr "שחור מותאם"
+
+msgid "Custom white"
+msgstr "לבן מותאם"
+
+msgid "Native display bitdepth"
+msgstr "עומק הסיביות המקורי של המסך"
+
+msgid "3 bit"
+msgstr "3 סיביות"
+
+msgid "4 bit"
+msgstr "4 סיביות"
+
+msgid "5 bit"
+msgstr "5 סיביות"
+
+msgid "6 bit"
+msgstr "6 סיביות"
+
+msgid "7 bit"
+msgstr "7 סיביות"
+
+msgid "8 bit"
+msgstr "8 סיביות"
+
+msgid "9 bit"
+msgstr "9 סיביות"
+
+msgid "10 bit or higher"
+msgstr "10 סיביות ומעלה"
+
+msgid "3D format"
+msgstr "תבנית תלת-ממד"
+
+msgid "line alternative"
+msgstr "שורות לסירוגין"
+
+msgid "column alternative"
+msgstr "עמודות לסירוגין"
+
+msgid "Swap left / right eye"
+msgstr "החלפת עין שמאל / ימין"
+
+msgid "Smooth motion"
+msgstr "תנועה חלקה"
+
+msgid "Use it"
+msgstr "להשתמש בה"
+
+msgid "Only if there would be judder"
+msgstr "רק אם יהיו קפיצות"
+
+msgid "Always"
+msgstr "תמיד"
+
+msgid "Sharpen edges"
+msgstr "חידוד קצוות"
+
+msgid "Sharpen edges strength"
+msgstr "עוצמת חידוד הקצוות"
+
+msgid "Crispen edges"
+msgstr "הדגשת קצוות"
+
+msgid "Crispen edges strength"
+msgstr "עוצמת הדגשת הקצוות"
+
+msgid "Crispen edges in linear light"
+msgstr "הדגשת קצוות באור ליניארי"
+
+msgid "Thin edges"
+msgstr "הצרת קצוות"
+
+msgid "Thin edges strength"
+msgstr "עוצמת הצרת הקצוות"
+
+msgid "Enhance detail"
+msgstr "העצמת פרטים"
+
+msgid "Enhance detail strength"
+msgstr "עוצמת העצמת הפרטים"
+
+msgid "Anti-bloating filter"
+msgstr "מסנן anti-bloating"
+
+msgid "Anti-bloating strength"
+msgstr "עוצמת anti-bloating"
+
+msgid "Anti-ringing filter"
+msgstr "מסנן anti-ringing"
+
+msgid "Soften edges"
+msgstr "ריכוך קצוות"
+
+msgid "Soften edges strength"
+msgstr "עוצמת ריכוך הקצוות"
+
+msgid "Add grain"
+msgstr "הוספת גרעיניות"
+
+msgid "Add grain strength"
+msgstr "עוצמת הגרעיניות"
+
+msgid "Refine only once after upscaling"
+msgstr "שיפור פעם אחת בלבד לאחר הגדלה"
+
+msgid "Optimize subtitles for performance instead of quality"
+msgstr "מיטוב כתוביות לביצועים במקום לאיכות"
+
+msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
+msgstr "שימוש בהגדלת כרומה של DXVA בפענוח DXVA מקורי"
+
+msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
+msgstr "שימוש בהגדלת כרומה של DXVA בהסרת שזירה של DXVA"
+
+msgid "Don't use linear light for dithering"
+msgstr "לא להשתמש באור ליניארי לדיתרינג"
+
+msgid "Don't analyze gradient angles for debanding"
+msgstr "לא לנתח זוויות מדרגים בהסרת פסים"
+
+msgid "Don't rerender frames when fade in / out is detected"
+msgstr "לא לעבד מחדש פריימים כשמזוהה דהייה"
+
+msgid "Scale chroma separately, if it saves performance"
+msgstr "שינוי קנה מידה לכרומה בנפרד, אם זה חוסך ביצועים"
+
+msgid "Compromise on HDR tone & gamut mapping accuracy"
+msgstr "פשרה בדיוק מיפוי הגוונים והצבעים של HDR"
+
+msgid "Compromise on HDR luminance channel quality"
+msgstr "פשרה באיכות ערוץ הבהירות של HDR"
+
+msgid "Don't measure HDR frame peak luminance"
+msgstr "לא למדוד את בהירות השיא של פריימי HDR"
+
+msgid "Lose BTB and WTW if it improves performance"
+msgstr "לוותר על BTB ו-WTW אם זה משפר ביצועים"
+
+msgid "Don't use linear light for smooth motion frame blending"
+msgstr "לא להשתמש באור ליניארי לערבוב פריימים בתנועה חלקה"
+
+msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgstr "שימוש במאגר כרומה של 10 סיביות במקום 16"
+
+msgid "Use 10-bit image buffer instead of 16-bit"
+msgstr "שימוש במאגר תמונה של 10 סיביות במקום 16"
+
+msgid "Run custom pixel shaders in video levels instead of PC levels"
+msgstr "הרצת הצללות פיקסלים מותאמות ברמות וידאו במקום רמות מחשב"
+
+msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgstr "שמירת תוצאות הצללות פיקסלים מותאמות במאגר של 16 סיביות במקום 32"
+
+msgid "Should not be used"
+msgstr "לא מומלץ לשימוש"
+
+msgid "Use half frame rate for DXVA deinterlacing"
+msgstr "חצי קצב פריימים להסרת שזירה של DXVA"
+
+msgid "Trust DXVA color & levels conversion"
+msgstr "לסמוך על המרת הצבעים והרמות של DXVA"
+
+msgid "madVR  HDR"
+msgstr "madVR  HDR"
+
+msgid "madVR  Calibration"
+msgstr "madVR  כיול"
+
+msgid "madVR  Properties"
+msgstr "madVR  מאפיינים"
+
+msgid "madVR  Smooth motion"
+msgstr "madVR  תנועה חלקה"
+
+msgid "madVR  Upscaling refinement"
+msgstr "madVR  שיפור הגדלה"
+
+msgid "madVR  Image enhancements"
+msgstr "madVR  שיפורי תמונה"
+
+msgid "madVR  Display modes"
+msgstr "madVR  מצבי תצוגה"
+
+msgid "madVR  Trade quality for performance"
+msgstr "madVR  איכות תמורת ביצועים"
+
+msgid "madVR settings"
+msgstr "הגדרות madVR"
+
+msgid "Several madVR devices match this display"
+msgstr "כמה התקני madVR מתאימים למסך זה"
+
+msgid "Can't read this display's EDID"
+msgstr "לא ניתן לקרוא את ה-EDID של מסך זה"
+
+msgid "This display isn't in madVR's devices yet"
+msgstr "מסך זה עדיין לא בהתקנים של madVR"
+
+msgid "On"
+msgstr "פועל"
+
+msgid "Step auto"
+msgstr "צעד אוטומטי"
+
+msgid "Bitstreaming (S/PDIF, HDMI)"
+msgstr "העברת זרם (S/PDIF, HDMI)"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC3)"
+msgstr "Dolby Digital Plus (E-AC3)"
+
+msgid "Fallback to PCM if not supported"
+msgstr "מעבר ל-PCM אם לא נתמך"
+
+msgid "Dynamic range compression"
+msgstr "דחיסת טווח דינמי"
+
+msgid "DRC (AC-3, E-AC3)"
+msgstr "DRC (AC-3, E-AC3)"
+
+msgid "DRC level"
+msgstr "רמת DRC"
+
+msgid "Options"
+msgstr "אפשרויות"
+
+msgid "Auto A/V sync correction"
+msgstr "תיקון אוטומטי של סנכרון שמע ווידאו"
+
+msgid "Standard channel layouts"
+msgstr "פריסות ערוצים סטנדרטיות"
+
+msgid "Expand mono to stereo"
+msgstr "הרחבת מונו לסטריאו"
+
+msgid "Expand 6.1 to 7.1"
+msgstr "הרחבת 6.1 ל-7.1"
+
+msgid "Legacy 5.1 layout"
+msgstr "פריסת 5.1 ישנה"
+
+msgid "Audio delay"
+msgstr "השהיית שמע"
+
+msgid "Delay"
+msgstr "השהיה"
+
+msgid "Output formats"
+msgstr "תבניות פלט"
+
+msgid "16-bit integer"
+msgstr "מספר שלם 16 סיביות"
+
+msgid "24-bit integer"
+msgstr "מספר שלם 24 סיביות"
+
+msgid "32-bit integer"
+msgstr "מספר שלם 32 סיביות"
+
+msgid "8-bit integer"
+msgstr "מספר שלם 8 סיביות"
+
+msgid "32-bit floating point"
+msgstr "נקודה צפה 32 סיביות"
+
+msgid "Dithering for 16-bit output"
+msgstr "דיתרינג לפלט 16 סיביות"
+
+msgid "Hardware decoding"
+msgstr "פענוח חומרה"
+
+msgid "Hardware decoder"
+msgstr "מפענח חומרה"
+
+msgid "None"
+msgstr "ללא"
+
+msgid "Use hardware for"
+msgstr "שימוש בחומרה עבור"
+
+msgid "HD (up to 1080p)"
+msgstr "HD (עד 1080p)"
+
+msgid "UHD (4K)"
+msgstr "UHD (4K)"
+
+msgid "Auto (same as input)"
+msgstr "אוטומטי (כמו הקלט)"
+
+msgid "Limited (16-235)"
+msgstr "מוגבל (16-235)"
+
+msgid "Full (0-255)"
+msgstr "מלא (0-255)"
+
+msgid "Dithering"
+msgstr "דיתרינג"
+
+msgid "Ordered"
+msgstr "מסודר"
+
+msgid "Random"
+msgstr "אקראי"
+
+msgid "Deinterlacing"
+msgstr "הסרת שזירה"
+
+msgid "Deinterlacing mode"
+msgstr "מצב הסרת שזירה"
+
+msgid "Aggressive"
+msgstr "אגרסיבי"
+
+msgid "Force"
+msgstr "כפייה"
+
+msgid "not in use"
+msgstr "לא בשימוש"
+
+msgid "Software"
+msgstr "תוכנה"
+
+msgid "Full range"
+msgstr "טווח מלא"
+
+msgid "Decoding everything"
+msgstr "הכול מפוענח"
+
+msgid "The previous values are back"
+msgstr "הערכים הקודמים חזרו"
+
+msgid "Already at madVR's defaults"
+msgstr "כבר בברירות המחדל של madVR"
+
+msgid "Reset done: OK to undo"
+msgstr "האיפוס בוצע: OK לביטול"
+
+msgid "Left"
+msgstr "שמאלה"
+
+msgid "Right"
+msgstr "ימינה"
+
+msgid "Up"
+msgstr "למעלה"
+
+msgid "Down"
+msgstr "למטה"
+
+msgid "OK is used by the menus"
+msgstr "OK משמש את התפריטים"
+
+msgid "Use a single key (no Ctrl / Shift / Alt)"
+msgstr "השתמש במקש יחיד (ללא Ctrl / Shift / Alt)"
+
+msgid "Arrows are used by the menus here"
+msgstr "כאן החיצים משמשים את התפריטים"
+
+msgid "Nothing"
+msgstr "כלום"
+
+msgid "MPC-HC's own key"
+msgstr "מקש של MPC-HC עצמו"
+
+msgid "Seek back"
+msgstr "דילוג אחורה"
+
+msgid "Seek forward"
+msgstr "דילוג קדימה"
+
+msgid "Chapters list"
+msgstr "רשימת פרקים"
+
+msgid "TV options"
+msgstr "אפשרויות טלוויזיה"
+
+msgid "Press OK again to reset all TV options"
+msgstr "לחץ שוב על OK לאיפוס כל אפשרויות הטלוויזיה"
+
+msgid "Reset TV options to defaults"
+msgstr "איפוס אפשרויות הטלוויזיה לברירת המחדל"
+
+msgid "Other options"
+msgstr "אפשרויות נוספות"
+
+msgid "Advanced (mouse)"
+msgstr "מתקדם (עכבר)"
+
+msgid "Backup and restore"
+msgstr "גיבוי ושחזור"
+
+msgid "Switch to Desktop Mode"
+msgstr "מעבר למצב שולחן עבודה"
+
+msgid "Exit fullscreen"
+msgstr "יציאה ממסך מלא"
+
+msgid "Enter fullscreen"
+msgstr "מסך מלא"
+
+msgid "Restart player"
+msgstr "הפעלה מחדש של הנגן"
+
+msgid "This file has no chapters"
+msgstr "לקובץ זה אין פרקים"
+
+msgid "Backup"
+msgstr "גיבוי"
+
+msgid "Made"
+msgstr "נוצר"
+
+msgid "Made on another PC"
+msgstr "נוצר במחשב אחר"
+
+msgid "madVR in the backup"
+msgstr "madVR בגיבוי"
+
+msgid "Restore"
+msgstr "שחזור"
+
+msgid "Back up"
+msgstr "גיבוי עכשיו"
+
+msgid "Not in this backup"
+msgstr "לא בגיבוי זה"
+
+msgid "madVR not found"
+msgstr "madVR לא נמצא"
+
+msgid "No shader files"
+msgstr "אין קובצי הצללה"
+
+msgid "Nothing saved yet"
+msgstr "עדיין לא נשמר דבר"
+
+msgid "Defaults, nothing to back up"
+msgstr "ברירות מחדל, אין מה לגבות"
+
+msgid "Keep this PC's audio and display devices"
+msgstr "שמירת התקני השמע והתצוגה של מחשב זה"
+
+msgid "This backup is from another PC: its audio output and display devices may not be here."
+msgstr "גיבוי זה ממחשב אחר: ייתכן שפלט השמע והתקני התצוגה שלו אינם כאן."
+
+msgid "madVR's display settings belong to its displays"
+msgstr "הגדרות התצוגה של madVR שייכות למסכים שלו"
+
+msgid "Restart the player now to finish"
+msgstr "הפעל מחדש את הנגן עכשיו כדי לסיים"
+
+msgid "Press OK again to restore"
+msgstr "לחץ שוב על OK לשחזור"
+
+msgid "Restore selected items"
+msgstr "שחזור הפריטים שנבחרו"
+
+msgid "madVR and files at once; the rest when the player restarts"
+msgstr "madVR והקבצים מיד; השאר בהפעלה מחדש של הנגן"
+
+msgid "Back up selected items"
+msgstr "גיבוי הפריטים שנבחרו"
+
+msgid "Saves one backup file with the selected items"
+msgstr "שומר קובץ גיבוי אחד עם הפריטים שנבחרו"
+
+msgid "Restore from a backup"
+msgstr "שחזור מגיבוי"
+
+msgid "Pick a backup, then which of its parts to restore"
+msgstr "בחר גיבוי, ואז אילו חלקים ממנו לשחזר"
+
+msgid "Folder"
+msgstr "תיקייה"
+
+msgid "MPC-HC options"
+msgstr "אפשרויות MPC-HC"
+
+msgid "madVR settings window"
+msgstr "חלון ההגדרות של madVR"
+
+msgid "LAV Video settings window"
+msgstr "חלון ההגדרות של LAV Video"
+
+msgid "LAV Audio settings window"
+msgstr "חלון ההגדרות של LAV Audio"
+
+msgid "Audio decoder (LAV)"
+msgstr "מפענח שמע (LAV)"
+
+msgid "No audio tracks to choose from"
+msgstr "אין רצועות שמע לבחירה"
+
+msgid "Subtitle style"
+msgstr "סגנון כתוביות"
+
+msgid "Subtitle delay"
+msgstr "השהיית כתוביות"
+
+msgid "Subtitles can't be switched here"
+msgstr "לא ניתן להחליף כתוביות כאן"
+
+msgid "Needs MPC-HC's own subtitle renderer (Output = madVR)"
+msgstr "נדרש מעבד הכתוביות של MPC-HC עצמו (פלט = madVR)"
+
+msgid "Add 2160p (4K) modes"
+msgstr "הוספת מצבי 2160p (4K)"
+
+msgid "Add 1440p modes"
+msgstr "הוספת מצבי 1440p"
+
+msgid "Add 1080p modes"
+msgstr "הוספת מצבי 1080p"
+
+msgid "Add current resolution"
+msgstr "הוספת הרזולוציה הנוכחית"
+
+msgid "Add current mode only"
+msgstr "הוספת המצב הנוכחי בלבד"
+
+msgid "not offered by this display"
+msgstr "לא מוצע על ידי מסך זה"
+
+msgid "Clear list"
+msgstr "ניקוי הרשימה"
+
+msgid "Reset this page to madVR's defaults"
+msgstr "איפוס דף זה לברירות המחדל של madVR"
+
+msgid "Image enhancements"
+msgstr "שיפורי תמונה"
+
+msgid "Upscaling refinement"
+msgstr "שיפור הגדלה"
+
+msgid "Trade quality for performance"
+msgstr "איכות תמורת ביצועים"
+
+msgid "Display in use"
+msgstr "מסך בשימוש"
+
+msgid "madVR settings not available"
+msgstr "הגדרות madVR אינן זמינות"
+
+msgid "Properties"
+msgstr "מאפיינים"
+
+msgid "Display modes"
+msgstr "מצבי תצוגה"
+
+msgid "none (no switching)"
+msgstr "ללא (ללא החלפה)"
+
+msgid "Tools"
+msgstr "כלים"
+
+msgid "Statistics (Ctrl+J)"
+msgstr "סטטיסטיקה (Ctrl+J)"
+
+msgid "madVR settings window (mouse)"
+msgstr "חלון ההגדרות של madVR (עכבר)"
+
+msgid "Video renderer"
+msgstr "מעבד תצוגת וידאו"
+
+msgid "Restart playback to apply"
+msgstr "הפעלה מחדש של הניגון להחלה"
+
+msgid "Reopens this file at the same place with the new renderer"
+msgstr "פותח מחדש קובץ זה באותו מקום עם מעבד התצוגה החדש"
+
+msgid "Renderer changes apply from the next file"
+msgstr "שינויי מעבד התצוגה חלים מהקובץ הבא"
+
+msgid "Video decoder (LAV)"
+msgstr "מפענח וידאו (LAV)"
+
+msgid "Pixel shaders"
+msgstr "הצללות פיקסלים"
+
+msgid "None chosen (Play > Shaders)"
+msgstr "לא נבחר (הפעלה > הצללות)"
+
+msgid "LAV Video isn't playing anything"
+msgstr "LAV Video לא מנגן דבר"
+
+msgid "LAV Audio isn't playing anything"
+msgstr "LAV Audio לא מנגן דבר"
+
+msgid "start a file to change these"
+msgstr "הפעל קובץ כדי לשנות את אלה"
+
+msgid "Some changes apply from the next file"
+msgstr "חלק מהשינויים חלים מהקובץ הבא"
+
+msgid "LAV Video settings window (mouse)"
+msgstr "חלון ההגדרות של LAV Video (עכבר)"
+
+msgid "LAV Audio settings window (mouse)"
+msgstr "חלון ההגדרות של LAV Audio (עכבר)"
+
+msgid "Font, size, colour, border and position of the subtitles"
+msgstr "הגופן, הגודל, הצבע, הגבול והמיקום של הכתוביות"
+
+msgid "Right away (nothing is shown)"
+msgstr "מיד (לא מוצג דבר)"
+
+msgid "Custom text colour"
+msgstr "צבע טקסט מותאם"
+
+msgid "Custom background colour"
+msgstr "צבע רקע מותאם"
+
+msgid "Custom colour"
+msgstr "צבע מותאם"
+
+msgid "Buttons"
+msgstr "לחצנים"
+
+msgid "Edit the bar in place"
+msgstr "עריכת הסרגל במקום"
+
+msgid "Moving: Up / Down, OK to drop"
+msgstr "מזיז: למעלה / למטה, OK לשחרור"
+
+msgid "Always shown"
+msgstr "מוצג תמיד"
+
+msgid "Add a separator"
+msgstr "הוספת מפריד"
+
+msgid "Press the key to hold..."
+msgstr "לחץ על המקש שיש להחזיק..."
+
+msgid "Press a key..."
+msgstr "לחץ על מקש..."
+
+msgid "OK: set a key, edit the keys or clear"
+msgstr "OK: הגדרת מקש, עריכת מקשים או ניקוי"
+
+msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
+msgstr "OK: הגדרת מקש, הגדרת החזקה (0.6 ש׳), עריכת מקשים או ניקוי. חיצים והחזקות פועלים רק כשהסרגל והתפריטים מוסתרים"
+
+msgid "Press OK again to reset the subtitle style"
+msgstr "לחץ שוב על OK לאיפוס סגנון הכתוביות"
+
+msgid "Reset subtitle style to defaults"
+msgstr "איפוס סגנון הכתוביות לברירת המחדל"
+
+msgid "LAV Video decoder"
+msgstr "מפענח LAV Video"
+
+msgid "LAV Audio decoder"
+msgstr "מפענח LAV Audio"
+
+msgid "Add to the bar"
+msgstr "הוספה לסרגל"
+
+msgid "Set"
+msgstr "הגדרה"
+
+msgid "Set hold"
+msgstr "הגדרת החזקה"
+
+msgid "Edit"
+msgstr "עריכה"
+
+msgid "Clear"
+msgstr "ניקוי"
+
+msgid "OK remove this mode   Back keep it"
+msgstr "OK הסרת מצב זה   חזרה שמירה"
+
+msgid "Press the key to use   Back cancel"
+msgstr "לחץ על המקש לשימוש   חזרה ביטול"
+
+msgid "Pick your own subtitle colour"
+msgstr "בחר צבע כתוביות משלך"
+
+msgid "Pick your own background colour"
+msgstr "בחר צבע רקע משלך"
+
+msgid "Pick your own accent colour"
+msgstr "בחר צבע הדגשה משלך"
+
+msgid "Left / Right show or hide it; OK picks it up to move it"
+msgstr "שמאלה / ימינה מציג או מסתיר; OK מרים אותו להזזה"
+
+msgid "Adds a divider line to the bar; place it with Up / Down"
+msgstr "מוסיף קו מפריד לסרגל; מקם אותו עם למעלה / למטה"
+
+msgid "Shows the bar: pick, move, remove and add buttons right on it"
+msgstr "מציג את הסרגל: בחר, הזז, הסר והוסף לחצנים ישירות עליו"
+
+msgid "Adds it at the end of its side of the bar"
+msgstr "מוסיף אותו בסוף הצד שלו בסרגל"
+
+msgid "OK, then press the key to use; Delete clears it"
+msgstr "OK, ואז לחץ על המקש לשימוש; Delete מנקה אותו"
+
+msgid "Back to this build's subtitle look"
+msgstr "חזרה למראה הכתוביות של גרסה זו"
+
+msgid "Volume (muted)"
+msgstr "עוצמת קול (מושתק)"
+
+msgid "Shaders: on"
+msgstr "הצללות: פועל"
+
+msgid "Shaders: off"
+msgstr "הצללות: כבוי"
+
+msgid "Add a button or separator   OK open   Back done"
+msgstr "הוספת לחצן או מפריד   OK פתיחה   חזרה סיום"
+
+msgid "This is how your subtitles look"
+msgstr "כך נראות הכתוביות שלך"
+
+msgid "TRACK"
+msgstr "רצועה"
+
+msgid "SOURCE"
+msgstr "מקור"
+
+msgid "Custom subtitle colour"
+msgstr "צבע כתוביות מותאם"
+
+msgid "Custom accent colour"
+msgstr "צבע הדגשה מותאם"
+
+msgid "Hue"
+msgstr "גוון"
+
+msgid "Saturation"
+msgstr "רוויה"
+
+msgid "Lightness"
+msgstr "בהירות"
+
+msgid "A restore is waiting for the player to restart"
+msgstr "שחזור ממתין להפעלה מחדש של הנגן"
+
+msgid "Not backed up"
+msgstr "לא גובה"
+
+msgid "T&V Mode"
+msgstr "מצב טלוויזיה (&V)"
+
+msgid "&TV"
+msgstr "טלוויזיה (&T)"
+
+msgid "TV M&inimal"
+msgstr "טלוויזיה מינימלי (&I)"
+
+msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
+msgstr "ברוך הבא ל-MPC-HC TV.\n\nלהחיל את הגדרות הטלוויזיה המומלצות?\n\nהן מפעילות את מצב טלוויזיה עם פריסת טלוויזיה, מסך מלא בפתיחה, ערכת נושא כהה, לוגו טלוויזיה וסגנון כתוביות טלוויזיה, מכבות את הודעות המסך של MPC-HC, זוכרות מיקומי קבצים וממשיכות בהפעלה את הקובץ האחרון שלא הסתיים (כמו \"החלת הגדרות הטלוויזיה המומלצות\" בתוכנית ההתקנה).\n\nעותק זה שומר את הגדרותיו היכן שכל MPC-HC במחשב זה שומר, ולכן הוא עלול לדרוס את האפשרויות הקיימות שלך ב-MPC-HC.\n\nכן: להחיל עכשיו.   לא: לשמור את ההגדרות הנוכחיות (אפשר להפעיל את מצב טלוויזיה מאוחר יותר בתצוגה > מצב טלוויזיה)."
+
+msgid "(default)"
+msgstr "(ברירת מחדל)"
+
+msgid "Blue"
+msgstr "כחול"
+
+msgid "Cyan"
+msgstr "ציאן"
+
+msgid "Teal"
+msgstr "כחלחל-ירקרק"
+
+msgid "Green"
+msgstr "ירוק"
+
+msgid "Purple"
+msgstr "סגול"
+
+msgid "Pink"
+msgstr "ורוד"
+
+msgid "Red"
+msgstr "אדום"
+
+msgid "Orange"
+msgstr "כתום"
+
+msgid "Amber"
+msgstr "ענבר"
+
+msgid "Grey"
+msgstr "אפור"
+
+msgid "Charcoal"
+msgstr "פחם"
+
+msgid "Black"
+msgstr "שחור"
+
+msgid "Graphite"
+msgstr "גרפיט"
+
+msgid "Midnight blue"
+msgstr "כחול חצות"
+
+msgid "Slate"
+msgstr "צפחה"
+
+msgid "Forest"
+msgstr "יער"
+
+msgid "Aubergine"
+msgstr "חציל"
+
+msgid "Espresso"
+msgstr "אספרסו"
+
+msgid "White"
+msgstr "לבן"
+
+msgid "Light grey"
+msgstr "אפור בהיר"
+
+msgid "Yellow"
+msgstr "צהוב"
+
+msgid "Pale yellow"
+msgstr "צהוב חיוור"
+
+msgid "Outline"
+msgstr "קו מתאר"
+
+msgid "Opaque box"
+msgstr "תיבה אטומה"
+
+msgid "Window"
+msgstr "חלון"
+
+msgid "Fast"
+msgstr "מהיר"
+
+msgid "Normal"
+msgstr "רגיל"
+
+msgid "Slow"
+msgstr "איטי"
+
+msgid "Fastest"
+msgstr "המהיר ביותר"
+
+msgid "Slowest"
+msgstr "האיטי ביותר"
+
+msgid "Inside madVR (best for HDR passthrough)"
+msgstr "בתוך madVR (הכי טוב להעברת HDR)"
+
+msgid "Own window (smoothest, any renderer)"
+msgstr "חלון נפרד (החלק ביותר, כל מעבד תצוגה)"
+
+msgid "Remaining"
+msgstr "נותר"
+
+msgid "Time only"
+msgstr "שעה בלבד"
+
+msgid "After a short pause"
+msgstr "אחרי עצירה קצרה"
+
+msgid "Right away"
+msgstr "מיד"
+
+msgid "After OK"
+msgstr "אחרי OK"
+
+msgid "Opens Info"
+msgstr "פותח מידע"
+
+msgid "Opens Settings"
+msgstr "פותח הגדרות"
+
+msgid "Opens the power menu"
+msgstr "פותח את תפריט ההפעלה"
+
+msgid "Exits fullscreen"
+msgstr "יוצא ממסך מלא"
+
+msgid "Exits the player"
+msgstr "יוצא מהנגן"
+
+msgid "Windows setting"
+msgstr "הגדרת Windows"
+
+msgid "Do nothing"
+msgstr "לא לעשות דבר"
+
+msgid "Play the next file in the folder"
+msgstr "ניגון הקובץ הבא בתיקייה"
+
+msgid "Go back to the start"
+msgstr "חזרה להתחלה"
+
+msgid "Turn the display off"
+msgstr "כיבוי המסך"
+
+msgid "Show controls when playback starts"
+msgstr "הצגת פקדים בתחילת הניגון"
+
+msgid "Show controls when paused"
+msgstr "הצגת פקדים בהשהיה"
+
+msgid "When seeking, show"
+msgstr "בעת דילוג, הצג"
+
+msgid "Show controls on mouse move"
+msgstr "הצגת פקדים בהזזת העכבר"
+
+msgid "madVR stats button (Ctrl+J)"
+msgstr "לחצן סטטיסטיקה של madVR (Ctrl+J)"
+
+msgid "Video info button"
+msgstr "לחצן מידע וידאו"
+
+msgid "Audio info button"
+msgstr "לחצן מידע שמע"
+
+msgid "Hide controls after"
+msgstr "הסתרת פקדים אחרי"
+
+msgid "Close menus after"
+msgstr "סגירת תפריטים אחרי"
+
+msgid "Skip back button"
+msgstr "לחצן קפיצה אחורה"
+
+msgid "Skip forward button"
+msgstr "לחצן קפיצה קדימה"
+
+msgid "Seek step (Left/Right)"
+msgstr "צעד דילוג (שמאלה/ימינה)"
+
+msgid "Seeking speed-up when holding"
+msgstr "האצה בהחזקה"
+
+msgid "Subtitle delay step"
+msgstr "צעד השהיית כתוביות"
+
+msgid "Audio delay step"
+msgstr "צעד השהיית שמע"
+
+msgid "Menu size"
+msgstr "גודל תפריט"
+
+msgid "Control bar size"
+msgstr "גודל סרגל הבקרה"
+
+msgid "Text opacity"
+msgstr "אטימות טקסט"
+
+msgid "Accent colour"
+msgstr "צבע הדגשה"
+
+msgid "Accent brightness"
+msgstr "בהירות ההדגשה"
+
+msgid "Font"
+msgstr "גופן"
+
+msgid "Menu background opacity"
+msgstr "אטימות רקע התפריט"
+
+msgid "Animations"
+msgstr "הנפשות"
+
+msgid "Key hints"
+msgstr "רמזי מקשים"
+
+msgid "Time right of the seek line"
+msgstr "זמן מימין לקו הדילוג"
+
+msgid "Clock on the bar"
+msgstr "שעון בסרגל"
+
+msgid "\"Ends at\" on the bar"
+msgstr "\"מסתיים ב\" בסרגל"
+
+msgid "Jump when seeking"
+msgstr "קפיצה בעת דילוג"
+
+msgid "Button name under the selected button"
+msgstr "שם הלחצן מתחת ללחצן הנבחר"
+
+msgid "Draw the TV overlay"
+msgstr "ציור שכבת הטלוויזיה"
+
+msgid "Smooth playhead"
+msgstr "נקודת הפעלה חלקה"
+
+msgid "Smooth seeking when holding"
+msgstr "דילוג חלק בהחזקה"
+
+msgid "Pause screen after"
+msgstr "מסך השהיה אחרי"
+
+msgid "Hold OK on the bar"
+msgstr "החזקת OK בסרגל"
+
+msgid "Seeking stops at chapters"
+msgstr "הדילוג נעצר בפרקים"
+
+msgid "Pause screen"
+msgstr "מסך השהיה"
+
+msgid "Wrap around at the ends"
+msgstr "מעבר מעגלי בקצוות"
+
+msgid "Keep going round while held"
+msgstr "המשך מעגלי בהחזקה"
+
+msgid "Control bar opacity"
+msgstr "אטימות סרגל הבקרה"
+
+msgid "Background colour"
+msgstr "צבע רקע"
+
+msgid "Control bar icon brightness"
+msgstr "בהירות סמלי הסרגל"
+
+msgid "Control bar icon opacity"
+msgstr "אטימות סמלי הסרגל"
+
+msgid "Back with nothing open"
+msgstr "חזרה כשדבר אינו פתוח"
+
+msgid "Resume the last file on start"
+msgstr "המשך הקובץ האחרון בהפעלה"
+
+msgid "Faster when holding Left / Right"
+msgstr "מהר יותר בהחזקת שמאלה / ימינה"
+
+msgid "Clock"
+msgstr "שעון"
+
+msgid "Logo"
+msgstr "לוגו"
+
+msgid "madVR build"
+msgstr "גרסת madVR"
+
+msgid "Choose the file each time"
+msgstr "בחירת הקובץ בכל פעם"
+
+msgid "Report playback to the server"
+msgstr "דיווח הניגון לשרת"
+
+msgid "Resume where the server says"
+msgstr "המשך מהמקום שהשרת מציין"
+
+msgid "Small jump"
+msgstr "קפיצה קטנה"
+
+msgid "Medium jump"
+msgstr "קפיצה בינונית"
+
+msgid "Big jump"
+msgstr "קפיצה גדולה"
+
+msgid "Size"
+msgstr "גודל"
+
+msgid "Text colour"
+msgstr "צבע טקסט"
+
+msgid "Border style"
+msgstr "סגנון גבול"
+
+msgid "Outline width"
+msgstr "רוחב קו המתאר"
+
+msgid "Outline / box opacity"
+msgstr "אטימות קו מתאר / תיבה"
+
+msgid "Shadow"
+msgstr "צל"
+
+msgid "Shadow opacity"
+msgstr "אטימות צל"
+
+msgid "Distance from bottom"
+msgstr "מרחק מהתחתית"
+
+msgid "Position relative to"
+msgstr "מיקום ביחס ל"
+
+msgid "Open files in fullscreen"
+msgstr "פתיחת קבצים במסך מלא"
+
+msgid "Remember file position"
+msgstr "זכירת מיקום הקובץ"
+
+msgid "Leave fullscreen at the end"
+msgstr "יציאה ממסך מלא בסוף"
+
+msgid "After playback"
+msgstr "לאחר הניגון"
+
+msgid "Override styles"
+msgstr "דריסת סגנונות"
+
+msgid "Never"
+msgstr "אף פעם"
+
+#, c-format
+msgid "Track %d"
+msgstr "רצועה %d"
+
+msgid "External file"
+msgstr "קובץ חיצוני"
+
+msgid "Embedded"
+msgstr "מוטמע"
+
+msgid "English"
+msgstr "אנגלית"
+
+msgid "Japanese"
+msgstr "יפנית"
+
+msgid "German"
+msgstr "גרמנית"
+
+msgid "French"
+msgstr "צרפתית"
+
+msgid "Spanish"
+msgstr "ספרדית"
+
+msgid "Italian"
+msgstr "איטלקית"
+
+msgid "Chinese (Simplified)"
+msgstr "סינית (פשוטה)"
+
+msgid "Chinese (Traditional)"
+msgstr "סינית (מסורתית)"
+
+msgid "Chinese"
+msgstr "סינית"
+
+msgid "Korean"
+msgstr "קוריאנית"
+
+msgid "Russian"
+msgstr "רוסית"
+
+msgid "Portuguese"
+msgstr "פורטוגזית"
+
+msgid "Dutch"
+msgstr "הולנדית"
+
+msgid "Swedish"
+msgstr "שוודית"
+
+msgid "Norwegian Bokmål"
+msgstr "נורווגית (ספרותית)"
+
+msgid "Norwegian"
+msgstr "נורווגית"
+
+msgid "Danish"
+msgstr "דנית"
+
+msgid "Finnish"
+msgstr "פינית"
+
+msgid "Polish"
+msgstr "פולנית"
+
+msgid "Czech"
+msgstr "צ׳כית"
+
+msgid "Hungarian"
+msgstr "הונגרית"
+
+msgid "Turkish"
+msgstr "טורקית"
+
+msgid "Greek"
+msgstr "יוונית"
+
+msgid "Hebrew"
+msgstr "עברית"
+
+msgid "Arabic"
+msgstr "ערבית"
+
+msgid "Hindi"
+msgstr "הינדי"
+
+msgid "Thai"
+msgstr "תאית"
+
+msgid "Vietnamese"
+msgstr "וייטנאמית"
+
+msgid "Indonesian"
+msgstr "אינדונזית"
+
+msgid "Malay"
+msgstr "מלאית"
+
+msgid "Ukrainian"
+msgstr "אוקראינית"
+
+msgid "Romanian"
+msgstr "רומנית"
+
+msgid "Bulgarian"
+msgstr "בולגרית"
+
+msgid "Croatian"
+msgstr "קרואטית"
+
+msgid "Serbian (Latin)"
+msgstr "סרבית (לטינית)"
+
+msgid "Serbian (Cyrillic)"
+msgstr "סרבית (קירילית)"
+
+msgid "Serbian"
+msgstr "סרבית"
+
+msgid "Slovak"
+msgstr "סלובקית"
+
+msgid "Slovenian"
+msgstr "סלובנית"
+
+msgid "Lithuanian"
+msgstr "ליטאית"
+
+msgid "Latvian"
+msgstr "לטבית"
+
+msgid "Estonian"
+msgstr "אסטונית"
+
+msgid "Icelandic"
+msgstr "איסלנדית"
+
+msgid "Catalan"
+msgstr "קטלאנית"
+
+msgid "Basque"
+msgstr "בסקית"
+
+msgid "Galician"
+msgstr "גליסית"
+
+msgid "Persian"
+msgstr "פרסית"
+
+msgid "Tamil"
+msgstr "טמילית"
+
+msgid "Telugu"
+msgstr "טלוגו"
+
+msgid "Bangla"
+msgstr "בנגלית"
+
+msgid "Filipino"
+msgstr "פיליפינית"
+
+msgid "Urdu"
+msgstr "אורדו"
+
+msgid "Irish"
+msgstr "אירית"
+
+msgid "Welsh"
+msgstr "וולשית"
+
+msgid "Albanian"
+msgstr "אלבנית"
+
+msgid "Macedonian"
+msgstr "מקדונית"
+
+msgid "Bosnian (Latin)"
+msgstr "בוסנית (לטינית)"
+
+msgid "Georgian"
+msgstr "גאורגית"
+
+msgid "Armenian"
+msgstr "ארמנית"
+
+msgid "Kazakh"
+msgstr "קזחית"
+
+msgid "Belarusian"
+msgstr "בלארוסית"
+
+msgid "Maltese"
+msgstr "מלטית"
+
+msgid "Afrikaans"
+msgstr "אפריקאנס"
+
+msgid "Malayalam"
+msgstr "מלאיאלאם"
+
+msgid "Kannada"
+msgstr "קנאדה"
+
+msgid "Marathi"
+msgstr "מראטהי"
+
+msgid "Gujarati"
+msgstr "גוג׳ראטית"
+
+msgid "Punjabi"
+msgstr "פנג׳אבית"
+
+msgid "Nepali"
+msgstr "נפאלית"
+
+msgid "Sinhala"
+msgstr "סינהלית"
+
+msgid "Khmer"
+msgstr "חמרית"
+
+msgid "Lao"
+msgstr "לאית"
+
+msgid "Burmese"
+msgstr "בורמזית"
+
+msgid "Mongolian"
+msgstr "מונגולית"
+
+msgid "Tatar"
+msgstr "טטרית"
+
+msgid "Latin"
+msgstr "לטינית"
+
+msgid "balanced"
+msgstr "מאוזן"
+
+msgid "low"
+msgstr "נמוך"
+
+msgid "medium"
+msgstr "בינוני"
+
+msgid "high"
+msgstr "גבוה"
+
+msgid "extreme"
+msgstr "קיצוני"
+
+msgid "insane"
+msgstr "מטורף"
+
+msgid "... or nits"
+msgstr "... או ניט"
+
+msgid "... are below"
+msgstr "... מתחת"
+
+msgid "side-by-side"
+msgstr "זה לצד זה"
+
+msgid "top-and-bottom"
+msgstr "למעלה ולמטה"
+
+msgid "... or if refresh is a multiple of the frame rate"
+msgstr "... או אם קצב הרענון הוא כפולה של קצב הפריימים"
+
+msgid "Shown"
+msgstr "מוצג"
+
+msgid "Hidden"
+msgstr "מוסתר"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (מציג מותאם)"
+
+msgid "Display"
+msgstr "מסך"
+
+msgid "Output"
+msgstr "פלט"
+
+msgid "Signal"
+msgstr "אות"
+
+msgid "Decoder"
+msgstr "מפענח"
+
+msgid "Codec"
+msgstr "מקודד"
+
+msgid "Chroma"
+msgstr "כרומה"
+
+msgid "Bit rate"
+msgstr "קצב סיביות"
+
+msgid "Colour space"
+msgstr "מרחב צבע"
+
+msgid "disabled"
+msgstr "מושבת"
+
+msgid "off"
+msgstr "כבוי"
+
+msgid "auto"
+msgstr "אוטומטי"
+
+msgid "none"
+msgstr "ללא"
+
+msgid "Frame rate"
+msgstr "קצב פריימים"

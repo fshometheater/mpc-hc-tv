@@ -53,6 +53,8 @@ translations of the **official MPC-HC 2.8.5 release**:
 2. Build the player once (§4), then copy everything from the zip **except `mpc-hc64.exe` / `mpc-hc.exe`**
    into `bin\mpc-hc_x64\` (or `bin\mpc-hc_x86\`): `LAVFilters64\` (`LAVFilters\`), `Lang\`, `MPCVR\`,
    `Shaders\`, `Shaders11\`, `Toolbars\`, `MediaInfo.dll`, `mpciconlib.dll`, `D3DX9_43.dll`, `COPYING.txt`.
+3. Copy `distrib\tv-lang\mpc-hc-tv.*.po` into the same `Lang\` folder: TV Mode's own translations (the installer
+   and `docs\tools\make-release.ps1` do this for you). `docs\tools\tv-lang.ps1 -Check` reports how complete each one is.
 
 ## 4. Build the player
 

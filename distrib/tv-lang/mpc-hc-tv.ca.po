@@ -1,0 +1,2803 @@
+# MPC-HC TV: TV Mode's texts in Catalan
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
+# This file is distributed under the same license as the MPC-HC package.
+msgid ""
+msgstr ""
+"Project-Id-Version: MPC-HC TV\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Couldn't write the backup file"
+msgstr "No s'ha pogut escriure el fitxer de còpia de seguretat"
+
+msgid "Nothing to back up"
+msgstr "No hi ha res per desar"
+
+#, c-format
+msgid "Saved to %s"
+msgstr "Desat a %s"
+
+#, c-format
+msgid "not available: %s"
+msgstr "no disponible: %s"
+
+msgid "Couldn't prepare the restore"
+msgstr "No s'ha pogut preparar la restauració"
+
+msgid "madVR restored"
+msgstr "S'ha restaurat madVR"
+
+msgid "madVR couldn't be restored"
+msgstr "No s'ha pogut restaurar madVR"
+
+msgid "copy the shader files into the player's Shaders folder"
+msgstr "copieu els fitxers d'ombrejadors a la carpeta Shaders del reproductor"
+
+msgid "Already as in the backup"
+msgstr "Ja és com a la còpia de seguretat"
+
+msgid "Nothing selected to restore"
+msgstr "No hi ha res seleccionat per restaurar"
+
+msgid "TV Mode"
+msgstr "Mode TV"
+
+msgid "Keys and remote"
+msgstr "Tecles i comandament"
+
+msgid "MPC-HC settings"
+msgstr "Configuració de MPC-HC"
+
+msgid "MPC-HC shader files"
+msgstr "Fitxers d'ombrejadors de MPC-HC"
+
+msgid "MPC-HC recent files, resume and window positions"
+msgstr "MPC-HC: fitxers recents, represa i posicions de les finestres"
+
+msgid "LAV Audio decoder settings"
+msgstr "Configuració del descodificador LAV Audio"
+
+msgid "LAV Video decoder settings (hardware decoding, output formats)"
+msgstr "Configuració del descodificador LAV Video (descodificació per maquinari, formats de sortida)"
+
+msgid "Preferred audio and subtitle languages, which subtitles are picked"
+msgstr "Idiomes preferits d'àudio i subtítols, quins subtítols es trien"
+
+msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
+msgstr "Tota la configuració de madVR (cada pantalla i perfil) i els fitxers que fa servir (3DLUT, fitxers de calibratge)"
+
+msgid "TV Mode's look, control bar, menus and behaviour"
+msgstr "Aspecte, barra de control, menús i comportament del mode TV"
+
+msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
+msgstr "Tecles i ratolí de MPC-HC, tecles del comandament i accions de les fletxes del mode TV"
+
+msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
+msgstr "Totes les altres opcions de MPC-HC, filtres i ombrejadors en ús (els inicis de sessió de baixada de subtítols, la interfície web i el baixador es mantenen els d'aquest ordinador)"
+
+msgid "The shader files in the player's Shaders folders"
+msgstr "Els fitxers d'ombrejadors de les carpetes Shaders del reproductor"
+
+msgid "Recent files, resume positions, window and panel positions"
+msgstr "Fitxers recents, posicions de represa, posicions de finestres i panells"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Settings"
+msgstr "Configuració"
+
+msgid "Shaders"
+msgstr "Ombrejadors"
+
+#, c-format
+msgid "%d part"
+msgstr "Parts: %d"
+
+#, c-format
+msgid "%d parts"
+msgstr "Parts: %d"
+
+#, c-format
+msgid "%d file"
+msgstr "Fitxers: %d"
+
+#, c-format
+msgid "%d files"
+msgstr "Fitxers: %d"
+
+#, c-format
+msgid "%d file left out (too big for one backup)"
+msgstr "Fitxers omesos (massa grans per a una còpia): %d"
+
+#, c-format
+msgid "%d files left out (too big for one backup)"
+msgstr "Fitxers omesos (massa grans per a una còpia): %d"
+
+msgid "Not an MPC-HC TV backup"
+msgstr "No és una còpia de seguretat de MPC-HC TV"
+
+msgid "madVR files"
+msgstr "Fitxers de madVR"
+
+msgid "Shader files"
+msgstr "Fitxers d'ombrejadors"
+
+#, c-format
+msgid "%d file put back"
+msgstr "Fitxers tornats al seu lloc: %d"
+
+#, c-format
+msgid "%d files put back"
+msgstr "Fitxers tornats al seu lloc: %d"
+
+#, c-format
+msgid "%d file saved in Documents\\MPC-HC TV instead"
+msgstr "Fitxers desats a Documents\\MPC-HC TV en lloc d'això: %d"
+
+#, c-format
+msgid "%d files saved in Documents\\MPC-HC TV instead"
+msgstr "Fitxers desats a Documents\\MPC-HC TV en lloc d'això: %d"
+
+#, c-format
+msgid "%d part restored when the player restarts"
+msgstr "Parts que es restauraran en reiniciar el reproductor: %d"
+
+#, c-format
+msgid "%d parts restored when the player restarts"
+msgstr "Parts que es restauraran en reiniciar el reproductor: %d"
+
+#, c-format
+msgid "%d setting left out for safety"
+msgstr "Paràmetres omesos per seguretat: %d"
+
+#, c-format
+msgid "%d settings left out for safety"
+msgstr "Paràmetres omesos per seguretat: %d"
+
+#, c-format
+msgid "%d file left out for safety"
+msgstr "Fitxers omesos per seguretat: %d"
+
+#, c-format
+msgid "%d files left out for safety"
+msgstr "Fitxers omesos per seguretat: %d"
+
+#, c-format
+msgid "MediaInfo: no network access for %s"
+msgstr "MediaInfo: sense accés a la xarxa per a %s"
+
+#, c-format
+msgid "MediaInfo could not read the stream %s"
+msgstr "MediaInfo no ha pogut llegir el flux %s"
+
+#, c-format
+msgid "MediaInfo could not read %s"
+msgstr "MediaInfo no ha pogut llegir %s"
+
+#, c-format
+msgid "Format %u"
+msgstr "Format %u"
+
+#, c-format
+msgid "Colorimetry %u"
+msgstr "Colorimetria %u"
+
+#, c-format
+msgid "Other (%d)"
+msgstr "Altre (%d)"
+
+msgid "Bitstream to receiver"
+msgstr "Bitstream al receptor"
+
+#, c-format
+msgid "%.0f nits (as reported by the display)"
+msgstr "%.0f nits (segons la pantalla)"
+
+#, c-format
+msgid "Bitstreaming %s (passthrough to the receiver)"
+msgstr "Bitstreaming %s (pas directe al receptor)"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "Audio"
+msgstr "Àudio"
+
+msgid "Full"
+msgstr "Complet"
+
+msgid "Limited"
+msgstr "Limitat"
+
+msgid "SDR gamma"
+msgstr "Gamma SDR"
+
+msgid "PQ (HDR10)"
+msgstr "PQ (HDR10)"
+
+msgid "sRGB (SDR)"
+msgstr "sRGB (SDR)"
+
+msgid "RESOLUTION"
+msgstr "RESOLUCIÓ"
+
+msgid "CODEC"
+msgstr "CÒDEC"
+
+msgid "COLOUR"
+msgstr "COLOR"
+
+msgid "CHROMA"
+msgstr "CROMA"
+
+msgid "FRAME RATE"
+msgstr "FOTOGRAMES PER SEGON"
+
+msgid "BIT RATE"
+msgstr "TAXA DE BITS"
+
+msgid "DISPLAY"
+msgstr "PANTALLA"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "OUTPUT"
+msgstr "SORTIDA"
+
+msgid "COLOUR SPACE"
+msgstr "ESPAI DE COLOR"
+
+msgid "SIGNAL"
+msgstr "SENYAL"
+
+msgid "DECODER"
+msgstr "DESCODIFICADOR"
+
+msgid "LANGUAGE"
+msgstr "IDIOMA"
+
+msgid "CHANNELS"
+msgstr "CANALS"
+
+msgid "SAMPLE RATE"
+msgstr "FREQÜÈNCIA DE MOSTREIG"
+
+msgid "DECODING"
+msgstr "DESCODIFICACIÓ"
+
+msgid "None (bitstreaming)"
+msgstr "Cap (bitstreaming)"
+
+msgid "Lossless"
+msgstr "Sense pèrdua"
+
+msgid "Duration"
+msgstr "Durada"
+
+msgid "Basic"
+msgstr "Bàsic"
+
+msgid "Extended"
+msgstr "Ampliat"
+
+msgid "Nightmare"
+msgstr "Malson"
+
+msgid "Mode"
+msgstr "Mode"
+
+msgid "HDR (madVR sends PQ)"
+msgstr "HDR (madVR envia PQ)"
+
+msgid "Bit depth"
+msgstr "Profunditat de bits"
+
+msgid "Signal format"
+msgstr "Format del senyal"
+
+msgid "Signal bit depth"
+msgstr "Profunditat de bits del senyal"
+
+msgid "Signal range"
+msgstr "Rang del senyal"
+
+msgid "Colorimetry"
+msgstr "Colorimetria"
+
+msgid "Not reported (needs an NVIDIA GPU)"
+msgstr "No informat (cal una GPU NVIDIA)"
+
+msgid "Peak brightness"
+msgstr "Brillantor màxima"
+
+msgid "Playback"
+msgstr "Reproducció"
+
+msgid "Decoded size"
+msgstr "Mida descodificada"
+
+msgid "Frame rate (output)"
+msgstr "Fotogrames per segon (sortida)"
+
+msgid "(not LAV Audio)"
+msgstr "(no és LAV Audio)"
+
+msgid "Title"
+msgstr "Títol"
+
+msgid "Status"
+msgstr "Estat"
+
+msgid "Reading media info..."
+msgstr "S'està llegint la informació del mitjà..."
+
+msgid "No video stream"
+msgstr "Cap flux de vídeo"
+
+msgid "Colour primaries"
+msgstr "Primaris de color"
+
+msgid "Transfer"
+msgstr "Transferència"
+
+msgid "Matrix"
+msgstr "Matriu"
+
+msgid "Colour range"
+msgstr "Rang de color"
+
+msgid "Mastering primaries"
+msgstr "Primaris de la masterització"
+
+msgid "Mastering luminance"
+msgstr "Luminància de la masterització"
+
+msgid "Scan type"
+msgstr "Tipus d'escombratge"
+
+msgid "Aspect ratio"
+msgstr "Relació d'aspecte"
+
+msgid "Stream size"
+msgstr "Mida del flux"
+
+msgid "Container"
+msgstr "Contenidor"
+
+msgid "File size"
+msgstr "Mida del fitxer"
+
+msgid "Overall bit rate"
+msgstr "Taxa de bits total"
+
+msgid "Video (MediaInfo, complete)"
+msgstr "Vídeo (MediaInfo, complet)"
+
+msgid "General (MediaInfo, complete)"
+msgstr "General (MediaInfo, complet)"
+
+msgid "No audio stream"
+msgstr "Cap flux d'àudio"
+
+msgid "Compression"
+msgstr "Compressió"
+
+msgid "Delay to video"
+msgstr "Retard respecte al vídeo"
+
+msgid "Default"
+msgstr "Per defecte"
+
+msgid "Forced"
+msgstr "Forçat"
+
+msgid "Audio (MediaInfo, complete)"
+msgstr "Àudio (MediaInfo, complet)"
+
+msgid "Not installed"
+msgstr "No instal·lat"
+
+msgid "set to: test build"
+msgstr "definit: versió de prova"
+
+msgid "set to: release"
+msgstr "definit: versió estable"
+
+#, c-format
+msgid "Auto: %s"
+msgstr "Automàtic: %s"
+
+msgid "Auto (madVR not found)"
+msgstr "Automàtic (no s'ha trobat madVR)"
+
+msgid "Release"
+msgstr "Versió estable"
+
+msgid "Test build"
+msgstr "Versió de prova"
+
+#, c-format
+msgid "Key 0x%02X"
+msgstr "Tecla 0x%02X"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Acaba a les %s"
+
+msgid "Subtitles"
+msgstr "Subtítols"
+
+msgid "Separator"
+msgstr "Separador"
+
+msgid "Chapters"
+msgstr "Capítols"
+
+#, c-format
+msgid "Step %.*f"
+msgstr "Pas %.*f"
+
+#, c-format
+msgid "Step %d"
+msgstr "Pas %d"
+
+msgid "madVR didn't take the change - nothing was removed"
+msgstr "madVR no ha acceptat el canvi - no s'ha suprimit res"
+
+#, c-format
+msgid "Press OK again to reset %d setting"
+msgstr "Premeu OK de nou per restablir els paràmetres (%d)"
+
+#, c-format
+msgid "Press OK again to reset %d settings"
+msgstr "Premeu OK de nou per restablir els paràmetres (%d)"
+
+msgid "Already in madVR's list"
+msgstr "Ja és a la llista de madVR"
+
+#, c-format
+msgid "madVR display modes: %d"
+msgstr "Modes de pantalla de madVR: %d"
+
+msgid "madVR didn't take the list - nothing was changed"
+msgstr "madVR no ha acceptat la llista - no s'ha canviat res"
+
+#, c-format
+msgid "madVR display modes set: %s"
+msgstr "Modes de pantalla de madVR definits: %s"
+
+msgid "madVR didn't take the list - set it in madVR's window"
+msgstr "madVR no ha acceptat la llista - definiu-la a la finestra de madVR"
+
+msgid "madVR's folder wasn't found"
+msgstr "No s'ha trobat la carpeta de madVR"
+
+msgid "madVR's settings window couldn't be opened"
+msgstr "No s'ha pogut obrir la finestra de configuració de madVR"
+
+#, c-format
+msgid "Hold %s"
+msgstr "Mantenir %s"
+
+msgid "Exit"
+msgstr "Surt"
+
+#, c-format
+msgid "Chapter %d"
+msgstr "Capítol %d"
+
+#, c-format
+msgid "%s with %s"
+msgstr "%s amb %s"
+
+#, c-format
+msgid "%s (installed: %s)"
+msgstr "%s (instal·lat: %s)"
+
+#, c-format
+msgid "No backups in %s"
+msgstr "No hi ha còpies de seguretat a %s"
+
+msgid "Off"
+msgstr "Desactivat"
+
+#, c-format
+msgid "In madVR: %d modes (no switching)"
+msgstr "A madVR: %d modes (sense canvi)"
+
+#, c-format
+msgid "In madVR: %d mode"
+msgstr "A madVR: %d mode"
+
+#, c-format
+msgid "In madVR: %d modes"
+msgstr "A madVR: %d modes"
+
+#, c-format
+msgid "%d on"
+msgstr "%d activats"
+
+msgid "(not in use)"
+msgstr "(no s'utilitza)"
+
+#, c-format
+msgid "Now playing with %s"
+msgstr "S'està reproduint amb %s"
+
+#, c-format
+msgid "%s didn't accept these shaders"
+msgstr "%s no ha acceptat aquests ombrejadors"
+
+msgid "(not available)"
+msgstr "(no disponible)"
+
+msgid "(in use)"
+msgstr "(en ús)"
+
+msgid "No shaders in the current shader preset (Play > Shaders)"
+msgstr "No hi ha ombrejadors al predefinit d'ombrejadors actual (Reprodueix > Ombrejadors)"
+
+#, c-format
+msgid "%s%s pick   %s move   OK remove...   Back return"
+msgstr "%s%s tria   %s mou   OK suprimeix...   Enrere surt"
+
+#, c-format
+msgid "%s%s %s   OK done   %s next setting"
+msgstr "%s%s %s   OK fet   %s paràmetre següent"
+
+msgid "step size"
+msgstr "mida del pas"
+
+msgid "change"
+msgstr "canvia"
+
+#, c-format
+msgid "OK %s   %s%s pick   %s next setting   Back done"
+msgstr "OK %s   %s%s tria   %s paràmetre següent   Enrere fet"
+
+msgid "on / off"
+msgstr "activa / desactiva"
+
+msgid "full list"
+msgstr "llista completa"
+
+msgid "mini view"
+msgstr "vista mini"
+
+#, c-format
+msgid "%s next setting   OK %s   Back full list"
+msgstr "%s paràmetre següent   OK %s   Enrere llista completa"
+
+msgid "select"
+msgstr "selecciona"
+
+#, c-format
+msgid "%s move   %s%s change   OK list   Back return"
+msgstr "%s mou   %s%s canvia   OK llista   Enrere surt"
+
+#, c-format
+msgid "%s move   %s%s change   Back return"
+msgstr "%s mou   %s%s canvia   Enrere surt"
+
+#, c-format
+msgid "%s move   %s%s column   OK %s   Back return"
+msgstr "%s mou   %s%s columna   OK %s   Enrere surt"
+
+#, c-format
+msgid "%s move   OK %s   Back return"
+msgstr "%s mou   OK %s   Enrere surt"
+
+#, c-format
+msgid "%s move   %s%s change   OK open   Back return"
+msgstr "%s mou   %s%s canvia   OK obre   Enrere surt"
+
+#, c-format
+msgid "%s%s pick   OK remove   Back done"
+msgstr "%s%s tria   OK suprimeix   Enrere fet"
+
+#, c-format
+msgid "%s%s choose   OK do it   Back cancel"
+msgstr "%s%s tria   OK executa   Enrere cancel·la"
+
+#, c-format
+msgid "%s move   OK choices   Back return"
+msgstr "%s mou   OK opcions   Enrere surt"
+
+#, c-format
+msgid "%s move button   OK drop"
+msgstr "%s mou el botó   OK deixa"
+
+#, c-format
+msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
+msgstr "%s mou   %s%s mostra / amaga   OK agafa per reordenar   Enrere surt"
+
+#, c-format
+msgid "%s move   OK on / off   %s%s value   Back return"
+msgstr "%s mou   OK activa / desactiva   %s%s valor   Enrere surt"
+
+#, c-format
+msgid "Back %d s"
+msgstr "Enrere %d s"
+
+#, c-format
+msgid "Forward %d s"
+msgstr "Endavant %d s"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Play"
+msgstr "Reprodueix"
+
+#, c-format
+msgid "%s   %s%s move   OK put down"
+msgstr "%s   %s%s mou   OK deixa"
+
+#, c-format
+msgid "%s   OK move   %s remove   Back done"
+msgstr "%s   OK mou   %s suprimeix   Enrere fet"
+
+#, c-format
+msgid "%s   OK move   Back done"
+msgstr "%s   OK mou   Enrere fet"
+
+#, c-format
+msgid "%s scroll   %s%s level   OK %s   Back return"
+msgstr "%s desplaça   %s%s nivell   OK %s   Enrere surt"
+
+#, c-format
+msgid "%s%s level   OK %s   Back return"
+msgstr "%s%s nivell   OK %s   Enrere surt"
+
+#, c-format
+msgid "%s choose   %s%s adjust   Back done"
+msgstr "%s tria   %s%s ajusta   Enrere fet"
+
+msgid "PAUSED"
+msgstr "EN PAUSA"
+
+#, c-format
+msgid "Backed up at %s"
+msgstr "Còpia feta a les %s"
+
+#, c-format
+msgid "Not an MPC-HC TV backup: %s"
+msgstr "No és una còpia de seguretat de MPC-HC TV: %s"
+
+msgid "EVR (custom presenter)"
+msgstr "EVR (presentador personalitzat)"
+
+msgid "Other (Options > Output)"
+msgstr "Altre (Opcions > Sortida)"
+
+msgid "TV menu"
+msgstr "Menú TV"
+
+msgid "Show the control bar"
+msgstr "Mostra la barra de control"
+
+msgid "Audio list"
+msgstr "Llista d'àudio"
+
+msgid "Subtitles list"
+msgstr "Llista de subtítols"
+
+msgid "Back (extra key)"
+msgstr "Enrere (tecla addicional)"
+
+msgid "OK (extra key)"
+msgstr "OK (tecla addicional)"
+
+msgid "TV Mode on / off"
+msgstr "Mode TV activat / desactivat"
+
+msgid "Play / pause"
+msgstr "Reprodueix / pausa"
+
+msgid "Stop"
+msgstr "Atura"
+
+msgid "Next chapter / file"
+msgstr "Capítol / fitxer següent"
+
+msgid "Previous chapter / file"
+msgstr "Capítol / fitxer anterior"
+
+msgid "Next frame"
+msgstr "Fotograma següent"
+
+msgid "Previous frame"
+msgstr "Fotograma anterior"
+
+msgid "Faster"
+msgstr "Més ràpid"
+
+msgid "Slower"
+msgstr "Més lent"
+
+msgid "Normal speed"
+msgstr "Velocitat normal"
+
+msgid "A-B repeat"
+msgstr "Repetició A-B"
+
+msgid "Jumps"
+msgstr "Salts"
+
+msgid "Small jump forward"
+msgstr "Salt curt endavant"
+
+msgid "Small jump back"
+msgstr "Salt curt enrere"
+
+msgid "Medium jump forward"
+msgstr "Salt mitjà endavant"
+
+msgid "Medium jump back"
+msgstr "Salt mitjà enrere"
+
+msgid "Big jump forward"
+msgstr "Salt llarg endavant"
+
+msgid "Big jump back"
+msgstr "Salt llarg enrere"
+
+msgid "Volume up"
+msgstr "Apuja el volum"
+
+msgid "Volume down"
+msgstr "Abaixa el volum"
+
+msgid "Mute"
+msgstr "Silencia"
+
+msgid "Next audio track"
+msgstr "Pista d'àudio següent"
+
+msgid "Previous audio track"
+msgstr "Pista d'àudio anterior"
+
+msgid "Subtitles on / off"
+msgstr "Subtítols activats / desactivats"
+
+msgid "Next subtitle track"
+msgstr "Pista de subtítols següent"
+
+msgid "Previous subtitle track"
+msgstr "Pista de subtítols anterior"
+
+msgid "Subtitle delay +"
+msgstr "Retard dels subtítols +"
+
+msgid "Subtitle delay -"
+msgstr "Retard dels subtítols -"
+
+msgid "Picture"
+msgstr "Imatge"
+
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+msgid "Next aspect ratio"
+msgstr "Relació d'aspecte següent"
+
+msgid "Zoom: normal"
+msgstr "Zoom: normal"
+
+msgid "Zoom: touch window from inside"
+msgstr "Zoom: tocar la finestra per dins"
+
+msgid "Zoom: touch window from outside"
+msgstr "Zoom: tocar la finestra per fora"
+
+msgid "Player"
+msgstr "Reproductor"
+
+msgid "Show the time (MPC-HC message)"
+msgstr "Mostra l'hora (missatge de MPC-HC)"
+
+msgid "Show the file name (MPC-HC message)"
+msgstr "Mostra el nom del fitxer (missatge de MPC-HC)"
+
+msgid "Close the file"
+msgstr "Tanca el fitxer"
+
+msgid "Exit the player"
+msgstr "Surt del reproductor"
+
+msgid "Not set"
+msgstr "Sense definir"
+
+msgid "Appearance"
+msgstr "Aparença"
+
+msgid "Look"
+msgstr "Aspecte"
+
+msgid "Menus"
+msgstr "Menús"
+
+msgid "Motion and drawing"
+msgstr "Moviment i dibuix"
+
+msgid "Control bar"
+msgstr "Barra de control"
+
+msgid "When it shows"
+msgstr "Quan apareix"
+
+msgid "What's on it"
+msgstr "Què hi ha"
+
+msgid "Button actions"
+msgstr "Accions dels botons"
+
+msgid "Starting"
+msgstr "Inici"
+
+msgid "When paused"
+msgstr "En pausa"
+
+msgid "At the end of a file"
+msgstr "Al final d'un fitxer"
+
+msgid "Keys"
+msgstr "Tecles"
+
+msgid "Jellyfin / Emby / Plex streams"
+msgstr "Fluxos de Jellyfin / Emby / Plex"
+
+msgid "Seeking"
+msgstr "Cerca"
+
+msgid "Left / Right"
+msgstr "Esquerra / Dreta"
+
+msgid "Jump distances (keys)"
+msgstr "Distàncies de salt (tecles)"
+
+msgid "Audio and subtitles"
+msgstr "Àudio i subtítols"
+
+msgid "Button / key mapping"
+msgstr "Assignació de botons / tecles"
+
+msgid "Colour of the highlight, the seek line and the focus circle"
+msgstr "Color del ressaltat, de la línia de cerca i del cercle de focus"
+
+msgid "Darker or lighter version of the accent colour"
+msgstr "Versió més fosca o més clara del color d'èmfasi"
+
+msgid "Font of all TV menus, the bar and the info panels"
+msgstr "Tipus de lletra de tots els menús TV, la barra i els panells d'informació"
+
+msgid "How much of the picture shows through the menus (text stays solid)"
+msgstr "Quant de la imatge es veu a través dels menús (el text continua opac)"
+
+msgid "How much of the picture shows through the control bar (text stays solid)"
+msgstr "Quant de la imatge es veu a través de la barra de control (el text continua opac)"
+
+msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgstr "Color darrere dels menús i la barra; Personalitzat fa servir el color de sota"
+
+msgid "Dims the bar's icons; the selected button stays bright (shown below)"
+msgstr "Atenua les icones de la barra; el botó seleccionat continua brillant (es mostra a sota)"
+
+msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
+msgstr "Fa transparents les icones de la barra; el botó seleccionat continua opac (es mostra a sota)"
+
+msgid "Size of the menus and lists"
+msgstr "Mida dels menús i les llistes"
+
+msgid "Size of the control bar (shown below while this is selected)"
+msgstr "Mida de la barra de control (es mostra a sota mentre això està seleccionat)"
+
+msgid "The line of key hints at the bottom of the menus"
+msgstr "La línia d'ajuda de tecles al peu dels menús"
+
+msgid "Close a menu on its own after this long without a key"
+msgstr "Tanca un menú sol després d'aquest temps sense prémer cap tecla"
+
+msgid "Up on the first row goes to the last, Down on the last to the first"
+msgstr "Amunt a la primera fila va a l'última, avall a l'última va a la primera"
+
+msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
+msgstr "També amb una tecla premuda: la llista continua donant voltes en lloc d'aturar-se al final"
+
+msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
+msgstr "Mantenir Esquerra / Dreta sobre un valor de madVR el canvia més de pressa com més es manté"
+
+msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
+msgstr "Rellotge, «Acaba a les» i pantalla de pausa: format de Windows, 24 hores o 12 hores"
+
+msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
+msgstr "Què mostra el reproductor sense fitxer: el logotip de MPC-HC, el de MPC-HC TV o res (negre)"
+
+msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgstr "Per a quin madVR són les pàgines de madVR; Automàtic el reconeix pel fitxer de madVR"
+
+msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
+msgstr "Desactivat: les còpies van a Documents\\MPC-HC TV\\Backups i la restauració les llista. Activat: una finestra de fitxer cada vegada"
+
+msgid "Fades, slides and glides; Off makes every change instant"
+msgstr "Fosos, lliscaments i transicions; Desactivat fa que tot canvi sigui instantani"
+
+msgid "The playhead dot glides to its new place; off for slower PCs"
+msgstr "El punt de reproducció llisca cap al seu nou lloc; desactiveu-ho en ordinadors lents"
+
+msgid "Own window works with any renderer; inside madVR for HDR passthrough"
+msgstr "La finestra pròpia funciona amb qualsevol renderitzador; dins de madVR per al pas directe d'HDR"
+
+msgid "Show the bar when a file starts playing"
+msgstr "Mostra la barra quan comença un fitxer"
+
+msgid "Show the bar while paused"
+msgstr "Mostra la barra en pausa"
+
+msgid "A card with the title, time and end time after a while paused"
+msgstr "Una targeta amb el títol, l'hora i l'hora de final després d'una estona en pausa"
+
+msgid "How long paused (without a key) before the pause screen shows"
+msgstr "Quant de temps en pausa (sense tecles) abans de mostrar la pantalla de pausa"
+
+msgid "Moving the mouse over the picture shows the bar"
+msgstr "Moure el ratolí sobre la imatge mostra la barra"
+
+msgid "Hide the bar after this long without a key while playing"
+msgstr "Amaga la barra durant la reproducció després d'aquest temps sense tecles"
+
+msgid "Right of the seek line: the length, or the time left"
+msgstr "A la dreta de la línia de cerca: la durada o el temps restant"
+
+msgid "The current time on the bar"
+msgstr "L'hora actual a la barra"
+
+msgid "When the file will end, on the bar"
+msgstr "Quan acabarà el fitxer, a la barra"
+
+msgid "The name of the selected button, under it"
+msgstr "El nom del botó seleccionat, a sota"
+
+msgid "Holding OK on the bar opens a page; a short OK acts when let go"
+msgstr "Mantenir OK a la barra obre una pàgina; un OK curt actua en deixar-lo anar"
+
+msgid "What Back / Esc does when no menu or bar is showing"
+msgstr "Què fa Enrere / Esc quan no es mostra cap menú ni la barra"
+
+msgid "Started without a file: carry on with the last one if it was stopped part-way"
+msgstr "Iniciat sense fitxer: continua amb l'últim si es va aturar a mitges"
+
+msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
+msgstr "MPC-HC continua on es va aturar un fitxer (desactivat si un servidor multimèdia gestiona la represa)"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
+msgstr "En reproduir un flux de Jellyfin / Emby / Plex: el servidor el mostra en reproducció i en desa la posició"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
+msgstr "En reproduir un flux de Jellyfin / Emby / Plex: comença on es va aturar l'última vegada"
+
+msgid "Files open in fullscreen"
+msgstr "Els fitxers s'obren a pantalla completa"
+
+msgid "Back to the window when a file has played to the end"
+msgstr "Torna a la finestra quan un fitxer s'ha reproduït fins al final"
+
+msgid "What happens when a file has played to the end"
+msgstr "Què passa quan un fitxer s'ha reproduït fins al final"
+
+msgid "How far the skip back button goes"
+msgstr "Quant salta el botó de salt enrere"
+
+msgid "How far the skip forward button goes"
+msgstr "Quant salta el botó de salt endavant"
+
+msgid "What Left / Right show while seeking during playback"
+msgstr "Què mostren Esquerra / Dreta en cercar durant la reproducció"
+
+msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
+msgstr "Salta quan deixeu de prémer, a cada pulsació o només en prémer OK (Enrere cancel·la)"
+
+msgid "How far one Left / Right press moves"
+msgstr "Quant mou una pulsació d'Esquerra / Dreta"
+
+msgid "Holding Left / Right moves faster the longer it's held"
+msgstr "Mantenir Esquerra / Dreta avança més de pressa com més es manté"
+
+msgid "Holding Left / Right glides the preview; off for slower PCs"
+msgstr "Mantenir Esquerra / Dreta fa lliscar la previsualització; desactiveu-ho en ordinadors lents"
+
+msgid "A press landing within 5 s of the next chapter stops on it"
+msgstr "Una pulsació que cau a menys de 5 s del capítol següent s'hi atura"
+
+msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
+msgstr "Els salts propis de MPC-HC, per a tecles definides a Assignació de botons / tecles"
+
+msgid "How much one Left / Right press changes the audio delay"
+msgstr "Quant canvia el retard d'àudio una pulsació d'Esquerra / Dreta"
+
+msgid "How much one Left / Right press changes the subtitle delay"
+msgstr "Quant canvia el retard dels subtítols una pulsació d'Esquerra / Dreta"
+
+msgid "Font of the subtitles"
+msgstr "Tipus de lletra dels subtítols"
+
+msgid "Size of the subtitles"
+msgstr "Mida dels subtítols"
+
+msgid "Colour of the subtitle text"
+msgstr "Color del text dels subtítols"
+
+msgid "How solid the subtitle text is"
+msgstr "Opacitat del text dels subtítols"
+
+msgid "An outline around the letters, or a box behind them"
+msgstr "Un contorn al voltant de les lletres o un quadre al darrere"
+
+msgid "Thickness of the outline (or the box's padding)"
+msgstr "Gruix del contorn (o marge del quadre)"
+
+msgid "How solid the outline or box is"
+msgstr "Opacitat del contorn o del quadre"
+
+msgid "Distance of the shadow; 0 = no shadow"
+msgstr "Distància de l'ombra; 0 = sense ombra"
+
+msgid "How solid the shadow is"
+msgstr "Opacitat de l'ombra"
+
+msgid "Distance of the subtitles from the bottom"
+msgstr "Distància dels subtítols a la part inferior"
+
+msgid "Place subtitles in the window or on the picture"
+msgstr "Col·loca els subtítols a la finestra o sobre la imatge"
+
+msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgstr "Els subtítols amb tipus de lletra i colors propis fan servir aquest estil (els rètols perden el seu aspecte)"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Border"
+msgstr "Vora"
+
+msgid "Position"
+msgstr "Posició"
+
+msgid "Styled subtitles"
+msgstr "Subtítols amb estil"
+
+msgid "Not available"
+msgstr "No disponible"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Skip back"
+msgstr "Salt enrere"
+
+msgid "Skip forward"
+msgstr "Salt endavant"
+
+msgid "Next"
+msgstr "Següent"
+
+msgid "Info"
+msgstr "Informació"
+
+msgid "Audio info"
+msgstr "Informació d'àudio"
+
+msgid "Volume"
+msgstr "Volum"
+
+msgid "Power menu"
+msgstr "Menú d'energia"
+
+msgid "Frame matching"
+msgstr "Ajust de freqüència"
+
+msgid "Let madVR decide"
+msgstr "Deixa decidir madVR"
+
+msgid "Passthrough to display"
+msgstr "Pas directe a la pantalla"
+
+msgid "Tone map (pixel shaders)"
+msgstr "Mapatge de tons (ombrejadors de píxels)"
+
+msgid "Tone map (external 3DLUT)"
+msgstr "Mapatge de tons (3DLUT extern)"
+
+msgid "Send HDR metadata to the display"
+msgstr "Envia metadades HDR a la pantalla"
+
+msgid "Tone mapping"
+msgstr "Mapatge de tons"
+
+msgid "Display peak luminance"
+msgstr "Luminància màxima de la pantalla"
+
+msgid "Tone mapping curve"
+msgstr "Corba de mapatge de tons"
+
+msgid "Arve custom curve"
+msgstr "Corba personalitzada d'Arve"
+
+msgid "Custom curve peak nits"
+msgstr "Nits màxims de la corba personalitzada"
+
+msgid "Custom curve diffuse white"
+msgstr "Blanc difús de la corba personalitzada"
+
+msgid "Measure each frame's peak luminance"
+msgstr "Mesura la luminància màxima de cada fotograma"
+
+msgid "10,000 nits"
+msgstr "10.000 nits"
+
+msgid "static metadata"
+msgstr "metadades estàtiques"
+
+msgid "measured peak"
+msgstr "pic mesurat"
+
+msgid "Desaturation"
+msgstr "Dessaturació"
+
+msgid "Limit gamut"
+msgstr "Limita la gamma"
+
+msgid "Global desaturation"
+msgstr "Dessaturació global"
+
+msgid "(recommended)"
+msgstr "(recomanat)"
+
+msgid "Highlight saturation"
+msgstr "Saturació de les llums altes"
+
+msgid "Color tweaks for fire & explosions"
+msgstr "Retocs de color per al foc i les explosions"
+
+msgid "high strength"
+msgstr "intensitat alta"
+
+msgid "Highlight recovery"
+msgstr "Recuperació de llums altes"
+
+msgid "very high"
+msgstr "molt alt"
+
+msgid "are you nuts!?"
+msgstr "t'has tornat boig!?"
+
+msgid "Highlight recovery strength"
+msgstr "Intensitat de la recuperació de llums altes"
+
+msgid "Contrast recovery"
+msgstr "Recuperació del contrast"
+
+msgid "Shadow recovery"
+msgstr "Recuperació de les ombres"
+
+msgid "Dynamic clipping"
+msgstr "Retall dinàmic"
+
+msgid "Dynamic clipping value"
+msgstr "Valor del retall dinàmic"
+
+msgid "Clip at 4000 nits"
+msgstr "Retalla a 4000 nits"
+
+msgid "Use \"Stim\" lum method"
+msgstr "Fes servir el mètode de luminància «Stim»"
+
+msgid "Output video in HDR format"
+msgstr "Envia el vídeo en format HDR"
+
+msgid "Scene detection"
+msgstr "Detecció d'escenes"
+
+msgid "No scene change if APL within"
+msgstr "Sense canvi d'escena si l'APL és dins de"
+
+msgid "Adjust scene cut for APL"
+msgstr "Ajusta el tall d'escena segons l'APL"
+
+msgid "No brightening"
+msgstr "Sense aclarir"
+
+msgid "No darkening"
+msgstr "Sense enfosquir"
+
+msgid "Flicker protection"
+msgstr "Protecció contra el parpelleig"
+
+msgid "Flicker protection time"
+msgstr "Temps de protecció contra el parpelleig"
+
+msgid "Shadow recovery only if % of pixels"
+msgstr "Recuperació de les ombres només si el % de píxels"
+
+msgid "Curve"
+msgstr "Corba"
+
+msgid "TM curve"
+msgstr "Corba TM"
+
+msgid "Punch"
+msgstr "Punch"
+
+msgid "Use custom TM curves"
+msgstr "Fes servir corbes TM personalitzades"
+
+msgid "Brightness adjustment speed"
+msgstr "Velocitat d'ajust de la brillantor"
+
+msgid "No difference"
+msgstr "Sense diferència"
+
+msgid "20% difference"
+msgstr "20% de diferència"
+
+msgid "50% difference"
+msgstr "50% de diferència"
+
+msgid "100% difference"
+msgstr "100% de diferència"
+
+msgid "200% difference"
+msgstr "200% de diferència"
+
+msgid "400% difference"
+msgstr "400% de diferència"
+
+msgid "800% difference"
+msgstr "800% de diferència"
+
+msgid "Flicker risk multiplier"
+msgstr "Multiplicador del risc de parpelleig"
+
+msgid "Dynamic"
+msgstr "Dinàmic"
+
+msgid "Dynamic target nits"
+msgstr "Nits objectiu dinàmics"
+
+msgid "Dynamic target nits value"
+msgstr "Valor dels nits objectiu dinàmics"
+
+msgid "Don't add peak nits"
+msgstr "No sumis els nits màxims"
+
+msgid "No compression limit"
+msgstr "Sense límit de compressió"
+
+msgid "Detail threshold"
+msgstr "Llindar de detall"
+
+msgid "Sky strength"
+msgstr "Intensitat del cel"
+
+msgid "Sky max width"
+msgstr "Amplada màxima del cel"
+
+msgid "Sky hill height min"
+msgstr "Alçada mín. dels turons del cel"
+
+msgid "Sky hill height max"
+msgstr "Alçada màx. dels turons del cel"
+
+msgid "Calibration"
+msgstr "Calibratge"
+
+msgid "disable calibration controls for this display"
+msgstr "desactiva els controls de calibratge per a aquesta pantalla"
+
+msgid "Disabled"
+msgstr "Desactivat"
+
+msgid "this display is already calibrated"
+msgstr "aquesta pantalla ja està calibrada"
+
+msgid "Already calibrated"
+msgstr "Ja calibrada"
+
+msgid "calibrate this display by using yCMS"
+msgstr "calibra aquesta pantalla amb yCMS"
+
+msgid "calibrate this display by using an external 3dlut file"
+msgstr "calibra aquesta pantalla amb un fitxer 3DLUT extern"
+
+msgid "External 3DLUT"
+msgstr "3DLUT extern"
+
+msgid "Disable GPU gamma ramps"
+msgstr "Desactiva les rampes de gamma de la GPU"
+
+msgid "Primaries / gamut"
+msgstr "Primaris / gamma de colors"
+
+msgid "BT.709 (HD)"
+msgstr "BT.709 (HD)"
+
+msgid "BT.601 (SD)"
+msgstr "BT.601 (SD)"
+
+msgid "BT.2020 (UHD)"
+msgstr "BT.2020 (UHD)"
+
+msgid "something else"
+msgstr "una altra cosa"
+
+msgid "Auto"
+msgstr "Automàtic"
+
+msgid "Transfer function / gamma"
+msgstr "Funció de transferència / gamma"
+
+msgid "pure power curve"
+msgstr "corba de potència pura"
+
+msgid "BT.709/601 curve"
+msgstr "corba BT.709/601"
+
+msgid "Gamma value"
+msgstr "Valor de gamma"
+
+msgid "Report BT.2020 to display (Nvidia)"
+msgstr "Informa la pantalla de BT.2020 (Nvidia)"
+
+msgid "RGB output levels"
+msgstr "Nivells de sortida RGB"
+
+msgid "PC Levels"
+msgstr "Nivells PC"
+
+msgid "PC levels (0-255)"
+msgstr "Nivells PC (0-255)"
+
+msgid "TV Levels"
+msgstr "Nivells TV"
+
+msgid "TV levels (16-235)"
+msgstr "Nivells TV (16-235)"
+
+msgid "Custom"
+msgstr "Personalitzat"
+
+msgid "Custom black"
+msgstr "Negre personalitzat"
+
+msgid "Custom white"
+msgstr "Blanc personalitzat"
+
+msgid "Native display bitdepth"
+msgstr "Profunditat de bits nativa de la pantalla"
+
+msgid "3 bit"
+msgstr "3 bits"
+
+msgid "4 bit"
+msgstr "4 bits"
+
+msgid "5 bit"
+msgstr "5 bits"
+
+msgid "6 bit"
+msgstr "6 bits"
+
+msgid "7 bit"
+msgstr "7 bits"
+
+msgid "8 bit"
+msgstr "8 bits"
+
+msgid "9 bit"
+msgstr "9 bits"
+
+msgid "10 bit or higher"
+msgstr "10 bits o més"
+
+msgid "3D format"
+msgstr "Format 3D"
+
+msgid "line alternative"
+msgstr "línies alternes"
+
+msgid "column alternative"
+msgstr "columnes alternes"
+
+msgid "Swap left / right eye"
+msgstr "Intercanvia l'ull esquerre / dret"
+
+msgid "Smooth motion"
+msgstr "Moviment suau"
+
+msgid "Use it"
+msgstr "Fes-lo servir"
+
+msgid "Only if there would be judder"
+msgstr "Només si hi hagués estrebades"
+
+msgid "Always"
+msgstr "Sempre"
+
+msgid "Sharpen edges"
+msgstr "Aguditza les vores"
+
+msgid "Sharpen edges strength"
+msgstr "Intensitat de l'agudització de vores"
+
+msgid "Crispen edges"
+msgstr "Perfila les vores"
+
+msgid "Crispen edges strength"
+msgstr "Intensitat del perfilat de vores"
+
+msgid "Crispen edges in linear light"
+msgstr "Perfila les vores en llum lineal"
+
+msgid "Thin edges"
+msgstr "Aprima les vores"
+
+msgid "Thin edges strength"
+msgstr "Intensitat de l'aprimament de vores"
+
+msgid "Enhance detail"
+msgstr "Realça els detalls"
+
+msgid "Enhance detail strength"
+msgstr "Intensitat del realçament de detalls"
+
+msgid "Anti-bloating filter"
+msgstr "Filtre anti-bloating"
+
+msgid "Anti-bloating strength"
+msgstr "Intensitat anti-bloating"
+
+msgid "Anti-ringing filter"
+msgstr "Filtre anti-ringing"
+
+msgid "Soften edges"
+msgstr "Suavitza les vores"
+
+msgid "Soften edges strength"
+msgstr "Intensitat del suavitzat de vores"
+
+msgid "Add grain"
+msgstr "Afegeix gra"
+
+msgid "Add grain strength"
+msgstr "Intensitat del gra"
+
+msgid "Refine only once after upscaling"
+msgstr "Refina només una vegada després de l'escalat"
+
+msgid "Optimize subtitles for performance instead of quality"
+msgstr "Optimitza els subtítols per al rendiment en lloc de la qualitat"
+
+msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
+msgstr "Fes servir l'escalat de croma DXVA en la descodificació DXVA nativa"
+
+msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
+msgstr "Fes servir l'escalat de croma DXVA en el desentrellaçat DXVA"
+
+msgid "Don't use linear light for dithering"
+msgstr "No facis servir llum lineal per al tramat"
+
+msgid "Don't analyze gradient angles for debanding"
+msgstr "No analitzis els angles dels degradats per al debanding"
+
+msgid "Don't rerender frames when fade in / out is detected"
+msgstr "No tornis a renderitzar fotogrames quan es detecta un fos"
+
+msgid "Scale chroma separately, if it saves performance"
+msgstr "Escala la croma per separat si estalvia rendiment"
+
+msgid "Compromise on HDR tone & gamut mapping accuracy"
+msgstr "Cedeix precisió en el mapatge de tons i gamma HDR"
+
+msgid "Compromise on HDR luminance channel quality"
+msgstr "Cedeix qualitat en el canal de luminància HDR"
+
+msgid "Don't measure HDR frame peak luminance"
+msgstr "No mesuris la luminància màxima dels fotogrames HDR"
+
+msgid "Lose BTB and WTW if it improves performance"
+msgstr "Perd BTB i WTW si millora el rendiment"
+
+msgid "Don't use linear light for smooth motion frame blending"
+msgstr "No facis servir llum lineal per barrejar fotogrames en el moviment suau"
+
+msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgstr "Fes servir una memòria intermèdia de croma de 10 bits en lloc de 16 bits"
+
+msgid "Use 10-bit image buffer instead of 16-bit"
+msgstr "Fes servir una memòria intermèdia d'imatge de 10 bits en lloc de 16 bits"
+
+msgid "Run custom pixel shaders in video levels instead of PC levels"
+msgstr "Executa els ombrejadors de píxels personalitzats en nivells de vídeo en lloc de PC"
+
+msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgstr "Desa els resultats dels ombrejadors de píxels personalitzats en una memòria de 16 bits en lloc de 32 bits"
+
+msgid "Should not be used"
+msgstr "No s'hauria de fer servir"
+
+msgid "Use half frame rate for DXVA deinterlacing"
+msgstr "Fes servir la meitat de fotogrames per segon per al desentrellaçat DXVA"
+
+msgid "Trust DXVA color & levels conversion"
+msgstr "Confia en la conversió de colors i nivells de DXVA"
+
+msgid "madVR  HDR"
+msgstr "madVR  HDR"
+
+msgid "madVR  Calibration"
+msgstr "madVR  Calibratge"
+
+msgid "madVR  Properties"
+msgstr "madVR  Propietats"
+
+msgid "madVR  Smooth motion"
+msgstr "madVR  Moviment suau"
+
+msgid "madVR  Upscaling refinement"
+msgstr "madVR  Refinament de l'escalat"
+
+msgid "madVR  Image enhancements"
+msgstr "madVR  Millores d'imatge"
+
+msgid "madVR  Display modes"
+msgstr "madVR  Modes de pantalla"
+
+msgid "madVR  Trade quality for performance"
+msgstr "madVR  Qualitat per rendiment"
+
+msgid "madVR settings"
+msgstr "Configuració de madVR"
+
+msgid "Several madVR devices match this display"
+msgstr "Diversos dispositius de madVR coincideixen amb aquesta pantalla"
+
+msgid "Can't read this display's EDID"
+msgstr "No es pot llegir l'EDID d'aquesta pantalla"
+
+msgid "This display isn't in madVR's devices yet"
+msgstr "Aquesta pantalla encara no és als dispositius de madVR"
+
+msgid "On"
+msgstr "Activat"
+
+msgid "Step auto"
+msgstr "Pas automàtic"
+
+msgid "Bitstreaming (S/PDIF, HDMI)"
+msgstr "Bitstreaming (S/PDIF, HDMI)"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC3)"
+msgstr "Dolby Digital Plus (E-AC3)"
+
+msgid "Fallback to PCM if not supported"
+msgstr "Torna a PCM si no és compatible"
+
+msgid "Dynamic range compression"
+msgstr "Compressió del rang dinàmic"
+
+msgid "DRC (AC-3, E-AC3)"
+msgstr "DRC (AC-3, E-AC3)"
+
+msgid "DRC level"
+msgstr "Nivell de DRC"
+
+msgid "Options"
+msgstr "Opcions"
+
+msgid "Auto A/V sync correction"
+msgstr "Correcció automàtica de la sincronia A/V"
+
+msgid "Standard channel layouts"
+msgstr "Disposicions de canals estàndard"
+
+msgid "Expand mono to stereo"
+msgstr "Amplia el mono a estèreo"
+
+msgid "Expand 6.1 to 7.1"
+msgstr "Amplia el 6.1 a 7.1"
+
+msgid "Legacy 5.1 layout"
+msgstr "Disposició 5.1 antiga"
+
+msgid "Audio delay"
+msgstr "Retard de l'àudio"
+
+msgid "Delay"
+msgstr "Retard"
+
+msgid "Output formats"
+msgstr "Formats de sortida"
+
+msgid "16-bit integer"
+msgstr "Enter de 16 bits"
+
+msgid "24-bit integer"
+msgstr "Enter de 24 bits"
+
+msgid "32-bit integer"
+msgstr "Enter de 32 bits"
+
+msgid "8-bit integer"
+msgstr "Enter de 8 bits"
+
+msgid "32-bit floating point"
+msgstr "Coma flotant de 32 bits"
+
+msgid "Dithering for 16-bit output"
+msgstr "Tramat per a sortida de 16 bits"
+
+msgid "Hardware decoding"
+msgstr "Descodificació per maquinari"
+
+msgid "Hardware decoder"
+msgstr "Descodificador per maquinari"
+
+msgid "None"
+msgstr "Cap"
+
+msgid "Use hardware for"
+msgstr "Fes servir maquinari per a"
+
+msgid "HD (up to 1080p)"
+msgstr "HD (fins a 1080p)"
+
+msgid "UHD (4K)"
+msgstr "UHD (4K)"
+
+msgid "Auto (same as input)"
+msgstr "Automàtic (igual que l'entrada)"
+
+msgid "Limited (16-235)"
+msgstr "Limitat (16-235)"
+
+msgid "Full (0-255)"
+msgstr "Complet (0-255)"
+
+msgid "Dithering"
+msgstr "Tramat"
+
+msgid "Ordered"
+msgstr "Ordenat"
+
+msgid "Random"
+msgstr "Aleatori"
+
+msgid "Deinterlacing"
+msgstr "Desentrellaçat"
+
+msgid "Deinterlacing mode"
+msgstr "Mode de desentrellaçat"
+
+msgid "Aggressive"
+msgstr "Agressiu"
+
+msgid "Force"
+msgstr "Força"
+
+msgid "not in use"
+msgstr "no s'utilitza"
+
+msgid "Software"
+msgstr "Programari"
+
+msgid "Full range"
+msgstr "Rang complet"
+
+msgid "Decoding everything"
+msgstr "Es descodifica tot"
+
+msgid "The previous values are back"
+msgstr "Els valors anteriors han tornat"
+
+msgid "Already at madVR's defaults"
+msgstr "Ja és als valors per defecte de madVR"
+
+msgid "Reset done: OK to undo"
+msgstr "Restablert: OK per desfer"
+
+msgid "Left"
+msgstr "Esquerra"
+
+msgid "Right"
+msgstr "Dreta"
+
+msgid "Up"
+msgstr "Amunt"
+
+msgid "Down"
+msgstr "Avall"
+
+msgid "OK is used by the menus"
+msgstr "Els menús fan servir OK"
+
+msgid "Use a single key (no Ctrl / Shift / Alt)"
+msgstr "Feu servir una sola tecla (sense Ctrl / Maj / Alt)"
+
+msgid "Arrows are used by the menus here"
+msgstr "Aquí els menús fan servir les fletxes"
+
+msgid "Nothing"
+msgstr "Res"
+
+msgid "MPC-HC's own key"
+msgstr "Tecla pròpia de MPC-HC"
+
+msgid "Seek back"
+msgstr "Cerca enrere"
+
+msgid "Seek forward"
+msgstr "Cerca endavant"
+
+msgid "Chapters list"
+msgstr "Llista de capítols"
+
+msgid "TV options"
+msgstr "Opcions TV"
+
+msgid "Press OK again to reset all TV options"
+msgstr "Premeu OK de nou per restablir totes les opcions TV"
+
+msgid "Reset TV options to defaults"
+msgstr "Restableix les opcions TV per defecte"
+
+msgid "Other options"
+msgstr "Altres opcions"
+
+msgid "Advanced (mouse)"
+msgstr "Avançat (ratolí)"
+
+msgid "Backup and restore"
+msgstr "Còpia de seguretat i restauració"
+
+msgid "Switch to Desktop Mode"
+msgstr "Canvia al mode Escriptori"
+
+msgid "Exit fullscreen"
+msgstr "Surt de la pantalla completa"
+
+msgid "Enter fullscreen"
+msgstr "Pantalla completa"
+
+msgid "Restart player"
+msgstr "Reinicia el reproductor"
+
+msgid "This file has no chapters"
+msgstr "Aquest fitxer no té capítols"
+
+msgid "Backup"
+msgstr "Còpia de seguretat"
+
+msgid "Made"
+msgstr "Feta"
+
+msgid "Made on another PC"
+msgstr "Feta en un altre ordinador"
+
+msgid "madVR in the backup"
+msgstr "madVR a la còpia"
+
+msgid "Restore"
+msgstr "Restaura"
+
+msgid "Back up"
+msgstr "Fes una còpia"
+
+msgid "Not in this backup"
+msgstr "No és en aquesta còpia"
+
+msgid "madVR not found"
+msgstr "No s'ha trobat madVR"
+
+msgid "No shader files"
+msgstr "Cap fitxer d'ombrejador"
+
+msgid "Nothing saved yet"
+msgstr "Encara no s'ha desat res"
+
+msgid "Defaults, nothing to back up"
+msgstr "Valors per defecte, no hi ha res per desar"
+
+msgid "Keep this PC's audio and display devices"
+msgstr "Conserva els dispositius d'àudio i de pantalla d'aquest ordinador"
+
+msgid "This backup is from another PC: its audio output and display devices may not be here."
+msgstr "Aquesta còpia és d'un altre ordinador: potser la seva sortida d'àudio i les seves pantalles no hi són aquí."
+
+msgid "madVR's display settings belong to its displays"
+msgstr "La configuració de pantalla de madVR pertany a les seves pantalles"
+
+msgid "Restart the player now to finish"
+msgstr "Reinicieu ara el reproductor per acabar"
+
+msgid "Press OK again to restore"
+msgstr "Premeu OK de nou per restaurar"
+
+msgid "Restore selected items"
+msgstr "Restaura la selecció"
+
+msgid "madVR and files at once; the rest when the player restarts"
+msgstr "madVR i els fitxers ara mateix; la resta en reiniciar el reproductor"
+
+msgid "Back up selected items"
+msgstr "Fes una còpia de la selecció"
+
+msgid "Saves one backup file with the selected items"
+msgstr "Desa un sol fitxer de còpia amb la selecció"
+
+msgid "Restore from a backup"
+msgstr "Restaura des d'una còpia"
+
+msgid "Pick a backup, then which of its parts to restore"
+msgstr "Trieu una còpia i després quines parts voleu restaurar"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "MPC-HC options"
+msgstr "Opcions de MPC-HC"
+
+msgid "madVR settings window"
+msgstr "Finestra de configuració de madVR"
+
+msgid "LAV Video settings window"
+msgstr "Finestra de configuració de LAV Video"
+
+msgid "LAV Audio settings window"
+msgstr "Finestra de configuració de LAV Audio"
+
+msgid "Audio decoder (LAV)"
+msgstr "Descodificador d'àudio (LAV)"
+
+msgid "No audio tracks to choose from"
+msgstr "No hi ha pistes d'àudio per triar"
+
+msgid "Subtitle style"
+msgstr "Estil dels subtítols"
+
+msgid "Subtitle delay"
+msgstr "Retard dels subtítols"
+
+msgid "Subtitles can't be switched here"
+msgstr "Aquí no es poden canviar els subtítols"
+
+msgid "Needs MPC-HC's own subtitle renderer (Output = madVR)"
+msgstr "Cal el renderitzador de subtítols de MPC-HC (Sortida = madVR)"
+
+msgid "Add 2160p (4K) modes"
+msgstr "Afegeix modes 2160p (4K)"
+
+msgid "Add 1440p modes"
+msgstr "Afegeix modes 1440p"
+
+msgid "Add 1080p modes"
+msgstr "Afegeix modes 1080p"
+
+msgid "Add current resolution"
+msgstr "Afegeix la resolució actual"
+
+msgid "Add current mode only"
+msgstr "Afegeix només el mode actual"
+
+msgid "not offered by this display"
+msgstr "aquesta pantalla no l'ofereix"
+
+msgid "Clear list"
+msgstr "Buida la llista"
+
+msgid "Reset this page to madVR's defaults"
+msgstr "Restableix aquesta pàgina als valors de madVR"
+
+msgid "Image enhancements"
+msgstr "Millores d'imatge"
+
+msgid "Upscaling refinement"
+msgstr "Refinament de l'escalat"
+
+msgid "Trade quality for performance"
+msgstr "Qualitat per rendiment"
+
+msgid "Display in use"
+msgstr "Pantalla en ús"
+
+msgid "madVR settings not available"
+msgstr "La configuració de madVR no és disponible"
+
+msgid "Properties"
+msgstr "Propietats"
+
+msgid "Display modes"
+msgstr "Modes de pantalla"
+
+msgid "none (no switching)"
+msgstr "cap (sense canvi)"
+
+msgid "Tools"
+msgstr "Eines"
+
+msgid "Statistics (Ctrl+J)"
+msgstr "Estadístiques (Ctrl+J)"
+
+msgid "madVR settings window (mouse)"
+msgstr "Finestra de configuració de madVR (ratolí)"
+
+msgid "Video renderer"
+msgstr "Renderitzador de vídeo"
+
+msgid "Restart playback to apply"
+msgstr "Reinicia la reproducció per aplicar"
+
+msgid "Reopens this file at the same place with the new renderer"
+msgstr "Torna a obrir aquest fitxer al mateix punt amb el nou renderitzador"
+
+msgid "Renderer changes apply from the next file"
+msgstr "Els canvis de renderitzador s'apliquen a partir del fitxer següent"
+
+msgid "Video decoder (LAV)"
+msgstr "Descodificador de vídeo (LAV)"
+
+msgid "Pixel shaders"
+msgstr "Ombrejadors de píxels"
+
+msgid "None chosen (Play > Shaders)"
+msgstr "Cap triat (Reprodueix > Ombrejadors)"
+
+msgid "LAV Video isn't playing anything"
+msgstr "LAV Video no reprodueix res"
+
+msgid "LAV Audio isn't playing anything"
+msgstr "LAV Audio no reprodueix res"
+
+msgid "start a file to change these"
+msgstr "inicieu un fitxer per canviar-los"
+
+msgid "Some changes apply from the next file"
+msgstr "Alguns canvis s'apliquen a partir del fitxer següent"
+
+msgid "LAV Video settings window (mouse)"
+msgstr "Finestra de configuració de LAV Video (ratolí)"
+
+msgid "LAV Audio settings window (mouse)"
+msgstr "Finestra de configuració de LAV Audio (ratolí)"
+
+msgid "Font, size, colour, border and position of the subtitles"
+msgstr "Tipus de lletra, mida, color, vora i posició dels subtítols"
+
+msgid "Right away (nothing is shown)"
+msgstr "Immediatament (no es mostra res)"
+
+msgid "Custom text colour"
+msgstr "Color de text personalitzat"
+
+msgid "Custom background colour"
+msgstr "Color de fons personalitzat"
+
+msgid "Custom colour"
+msgstr "Color personalitzat"
+
+msgid "Buttons"
+msgstr "Botons"
+
+msgid "Edit the bar in place"
+msgstr "Edita la barra al seu lloc"
+
+msgid "Moving: Up / Down, OK to drop"
+msgstr "Movent: Amunt / Avall, OK per deixar"
+
+msgid "Always shown"
+msgstr "Sempre visible"
+
+msgid "Add a separator"
+msgstr "Afegeix un separador"
+
+msgid "Press the key to hold..."
+msgstr "Premeu la tecla que s'ha de mantenir..."
+
+msgid "Press a key..."
+msgstr "Premeu una tecla..."
+
+msgid "OK: set a key, edit the keys or clear"
+msgstr "OK: defineix una tecla, edita les tecles o esborra"
+
+msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
+msgstr "OK: defineix una tecla, defineix una pulsació llarga (0,6 s), edita les tecles o esborra. Les fletxes i pulsacions llargues només funcionen amb la barra i els menús amagats"
+
+msgid "Press OK again to reset the subtitle style"
+msgstr "Premeu OK de nou per restablir l'estil dels subtítols"
+
+msgid "Reset subtitle style to defaults"
+msgstr "Restableix l'estil dels subtítols per defecte"
+
+msgid "LAV Video decoder"
+msgstr "Descodificador LAV Video"
+
+msgid "LAV Audio decoder"
+msgstr "Descodificador LAV Audio"
+
+msgid "Add to the bar"
+msgstr "Afegeix a la barra"
+
+msgid "Set"
+msgstr "Defineix"
+
+msgid "Set hold"
+msgstr "Defineix pulsació llarga"
+
+msgid "Edit"
+msgstr "Edita"
+
+msgid "Clear"
+msgstr "Esborra"
+
+msgid "OK remove this mode   Back keep it"
+msgstr "OK suprimeix aquest mode   Enrere conserva'l"
+
+msgid "Press the key to use   Back cancel"
+msgstr "Premeu la tecla que voleu fer servir   Enrere cancel·la"
+
+msgid "Pick your own subtitle colour"
+msgstr "Trieu el vostre color de subtítols"
+
+msgid "Pick your own background colour"
+msgstr "Trieu el vostre color de fons"
+
+msgid "Pick your own accent colour"
+msgstr "Trieu el vostre color d'èmfasi"
+
+msgid "Left / Right show or hide it; OK picks it up to move it"
+msgstr "Esquerra / Dreta el mostra o l'amaga; OK l'agafa per moure'l"
+
+msgid "Adds a divider line to the bar; place it with Up / Down"
+msgstr "Afegeix una línia divisòria a la barra; col·loqueu-la amb Amunt / Avall"
+
+msgid "Shows the bar: pick, move, remove and add buttons right on it"
+msgstr "Mostra la barra: trieu, moveu, suprimiu i afegiu botons directament a sobre"
+
+msgid "Adds it at the end of its side of the bar"
+msgstr "L'afegeix al final del seu costat de la barra"
+
+msgid "OK, then press the key to use; Delete clears it"
+msgstr "OK i després premeu la tecla que voleu fer servir; Supr l'esborra"
+
+msgid "Back to this build's subtitle look"
+msgstr "Torna a l'aspecte dels subtítols d'aquesta versió"
+
+msgid "Volume (muted)"
+msgstr "Volum (silenciat)"
+
+msgid "Shaders: on"
+msgstr "Ombrejadors: activats"
+
+msgid "Shaders: off"
+msgstr "Ombrejadors: desactivats"
+
+msgid "Add a button or separator   OK open   Back done"
+msgstr "Afegeix un botó o separador   OK obre   Enrere fet"
+
+msgid "This is how your subtitles look"
+msgstr "Així es veuen els vostres subtítols"
+
+msgid "TRACK"
+msgstr "PISTA"
+
+msgid "SOURCE"
+msgstr "ORIGEN"
+
+msgid "Custom subtitle colour"
+msgstr "Color de subtítols personalitzat"
+
+msgid "Custom accent colour"
+msgstr "Color d'èmfasi personalitzat"
+
+msgid "Hue"
+msgstr "To"
+
+msgid "Saturation"
+msgstr "Saturació"
+
+msgid "Lightness"
+msgstr "Lluminositat"
+
+msgid "A restore is waiting for the player to restart"
+msgstr "Una restauració espera que es reiniciï el reproductor"
+
+msgid "Not backed up"
+msgstr "Sense còpia"
+
+msgid "T&V Mode"
+msgstr "Mode T&V"
+
+msgid "&TV"
+msgstr "&TV"
+
+msgid "TV M&inimal"
+msgstr "TV m&ínim"
+
+msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
+msgstr "Us donem la benvinguda a MPC-HC TV.\n\nVoleu aplicar la configuració TV recomanada?\n\nActiva el mode TV amb la disposició TV, la pantalla completa en obrir, el tema fosc, el logotip TV i l'estil de subtítols TV, desactiva els missatges en pantalla de MPC-HC, recorda la posició dels fitxers i en iniciar continua l'últim fitxer sense acabar (igual que «Aplica la configuració TV recomanada» de l'instal·lador).\n\nAquesta còpia desa la configuració on ho fa cada MPC-HC d'aquest ordinador, de manera que pot sobreescriure les vostres opcions de MPC-HC actuals.\n\nSí: aplica-la ara.   No: conserva la configuració actual (el mode TV es pot activar més tard a Visualitza > Mode TV)."
+
+msgid "(default)"
+msgstr "(per defecte)"
+
+msgid "Blue"
+msgstr "Blau"
+
+msgid "Cyan"
+msgstr "Cian"
+
+msgid "Teal"
+msgstr "Verd blavós"
+
+msgid "Green"
+msgstr "Verd"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Red"
+msgstr "Vermell"
+
+msgid "Orange"
+msgstr "Taronja"
+
+msgid "Amber"
+msgstr "Ambre"
+
+msgid "Grey"
+msgstr "Gris"
+
+msgid "Charcoal"
+msgstr "Carbó"
+
+msgid "Black"
+msgstr "Negre"
+
+msgid "Graphite"
+msgstr "Grafit"
+
+msgid "Midnight blue"
+msgstr "Blau mitjanit"
+
+msgid "Slate"
+msgstr "Pissarra"
+
+msgid "Forest"
+msgstr "Bosc"
+
+msgid "Aubergine"
+msgstr "Albergínia"
+
+msgid "Espresso"
+msgstr "Exprés"
+
+msgid "White"
+msgstr "Blanc"
+
+msgid "Light grey"
+msgstr "Gris clar"
+
+msgid "Yellow"
+msgstr "Groc"
+
+msgid "Pale yellow"
+msgstr "Groc pàl·lid"
+
+msgid "Outline"
+msgstr "Contorn"
+
+msgid "Opaque box"
+msgstr "Quadre opac"
+
+msgid "Window"
+msgstr "Finestra"
+
+msgid "Fast"
+msgstr "Ràpid"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Slow"
+msgstr "Lent"
+
+msgid "Fastest"
+msgstr "El més ràpid"
+
+msgid "Slowest"
+msgstr "El més lent"
+
+msgid "Inside madVR (best for HDR passthrough)"
+msgstr "Dins de madVR (el millor per al pas directe d'HDR)"
+
+msgid "Own window (smoothest, any renderer)"
+msgstr "Finestra pròpia (el més suau, qualsevol renderitzador)"
+
+msgid "Remaining"
+msgstr "Restant"
+
+msgid "Time only"
+msgstr "Només l'hora"
+
+msgid "After a short pause"
+msgstr "Després d'una pausa breu"
+
+msgid "Right away"
+msgstr "Immediatament"
+
+msgid "After OK"
+msgstr "Després d'OK"
+
+msgid "Opens Info"
+msgstr "Obre Informació"
+
+msgid "Opens Settings"
+msgstr "Obre Configuració"
+
+msgid "Opens the power menu"
+msgstr "Obre el menú d'energia"
+
+msgid "Exits fullscreen"
+msgstr "Surt de la pantalla completa"
+
+msgid "Exits the player"
+msgstr "Surt del reproductor"
+
+msgid "Windows setting"
+msgstr "Configuració de Windows"
+
+msgid "Do nothing"
+msgstr "No facis res"
+
+msgid "Play the next file in the folder"
+msgstr "Reprodueix el fitxer següent de la carpeta"
+
+msgid "Go back to the start"
+msgstr "Torna al començament"
+
+msgid "Turn the display off"
+msgstr "Apaga la pantalla"
+
+msgid "Show controls when playback starts"
+msgstr "Mostra els controls en començar la reproducció"
+
+msgid "Show controls when paused"
+msgstr "Mostra els controls en pausa"
+
+msgid "When seeking, show"
+msgstr "En cercar, mostra"
+
+msgid "Show controls on mouse move"
+msgstr "Mostra els controls en moure el ratolí"
+
+msgid "madVR stats button (Ctrl+J)"
+msgstr "Botó d'estadístiques de madVR (Ctrl+J)"
+
+msgid "Video info button"
+msgstr "Botó d'informació de vídeo"
+
+msgid "Audio info button"
+msgstr "Botó d'informació d'àudio"
+
+msgid "Hide controls after"
+msgstr "Amaga els controls després de"
+
+msgid "Close menus after"
+msgstr "Tanca els menús després de"
+
+msgid "Skip back button"
+msgstr "Botó de salt enrere"
+
+msgid "Skip forward button"
+msgstr "Botó de salt endavant"
+
+msgid "Seek step (Left/Right)"
+msgstr "Pas de cerca (Esquerra/Dreta)"
+
+msgid "Seeking speed-up when holding"
+msgstr "Acceleració en mantenir"
+
+msgid "Subtitle delay step"
+msgstr "Pas del retard dels subtítols"
+
+msgid "Audio delay step"
+msgstr "Pas del retard de l'àudio"
+
+msgid "Menu size"
+msgstr "Mida del menú"
+
+msgid "Control bar size"
+msgstr "Mida de la barra de control"
+
+msgid "Text opacity"
+msgstr "Opacitat del text"
+
+msgid "Accent colour"
+msgstr "Color d'èmfasi"
+
+msgid "Accent brightness"
+msgstr "Brillantor de l'èmfasi"
+
+msgid "Font"
+msgstr "Tipus de lletra"
+
+msgid "Menu background opacity"
+msgstr "Opacitat del fons del menú"
+
+msgid "Animations"
+msgstr "Animacions"
+
+msgid "Key hints"
+msgstr "Ajuda de tecles"
+
+msgid "Time right of the seek line"
+msgstr "Temps a la dreta de la línia de cerca"
+
+msgid "Clock on the bar"
+msgstr "Rellotge a la barra"
+
+msgid "\"Ends at\" on the bar"
+msgstr "«Acaba a les» a la barra"
+
+msgid "Jump when seeking"
+msgstr "Salta en cercar"
+
+msgid "Button name under the selected button"
+msgstr "Nom del botó sota el botó seleccionat"
+
+msgid "Draw the TV overlay"
+msgstr "Dibuixa la capa TV"
+
+msgid "Smooth playhead"
+msgstr "Punt de reproducció suau"
+
+msgid "Smooth seeking when holding"
+msgstr "Cerca suau en mantenir"
+
+msgid "Pause screen after"
+msgstr "Pantalla de pausa després de"
+
+msgid "Hold OK on the bar"
+msgstr "Mantén OK a la barra"
+
+msgid "Seeking stops at chapters"
+msgstr "La cerca s'atura als capítols"
+
+msgid "Pause screen"
+msgstr "Pantalla de pausa"
+
+msgid "Wrap around at the ends"
+msgstr "Torna a començar als extrems"
+
+msgid "Keep going round while held"
+msgstr "Continua donant voltes en mantenir"
+
+msgid "Control bar opacity"
+msgstr "Opacitat de la barra de control"
+
+msgid "Background colour"
+msgstr "Color de fons"
+
+msgid "Control bar icon brightness"
+msgstr "Brillantor de les icones de la barra"
+
+msgid "Control bar icon opacity"
+msgstr "Opacitat de les icones de la barra"
+
+msgid "Back with nothing open"
+msgstr "Enrere sense res obert"
+
+msgid "Resume the last file on start"
+msgstr "Reprèn l'últim fitxer en iniciar"
+
+msgid "Faster when holding Left / Right"
+msgstr "Més ràpid en mantenir Esquerra / Dreta"
+
+msgid "Clock"
+msgstr "Rellotge"
+
+msgid "Logo"
+msgstr "Logotip"
+
+msgid "madVR build"
+msgstr "Versió de madVR"
+
+msgid "Choose the file each time"
+msgstr "Tria el fitxer cada vegada"
+
+msgid "Report playback to the server"
+msgstr "Informa el servidor de la reproducció"
+
+msgid "Resume where the server says"
+msgstr "Reprèn on indiqui el servidor"
+
+msgid "Small jump"
+msgstr "Salt curt"
+
+msgid "Medium jump"
+msgstr "Salt mitjà"
+
+msgid "Big jump"
+msgstr "Salt llarg"
+
+msgid "Size"
+msgstr "Mida"
+
+msgid "Text colour"
+msgstr "Color del text"
+
+msgid "Border style"
+msgstr "Estil de la vora"
+
+msgid "Outline width"
+msgstr "Amplada del contorn"
+
+msgid "Outline / box opacity"
+msgstr "Opacitat del contorn / quadre"
+
+msgid "Shadow"
+msgstr "Ombra"
+
+msgid "Shadow opacity"
+msgstr "Opacitat de l'ombra"
+
+msgid "Distance from bottom"
+msgstr "Distància des de baix"
+
+msgid "Position relative to"
+msgstr "Posició relativa a"
+
+msgid "Open files in fullscreen"
+msgstr "Obre els fitxers a pantalla completa"
+
+msgid "Remember file position"
+msgstr "Recorda la posició del fitxer"
+
+msgid "Leave fullscreen at the end"
+msgstr "Surt de la pantalla completa al final"
+
+msgid "After playback"
+msgstr "Després de la reproducció"
+
+msgid "Override styles"
+msgstr "Substitueix els estils"
+
+msgid "Never"
+msgstr "Mai"
+
+#, c-format
+msgid "Track %d"
+msgstr "Pista %d"
+
+msgid "External file"
+msgstr "Fitxer extern"
+
+msgid "Embedded"
+msgstr "Incrustat"
+
+msgid "English"
+msgstr "Anglès"
+
+msgid "Japanese"
+msgstr "Japonès"
+
+msgid "German"
+msgstr "Alemany"
+
+msgid "French"
+msgstr "Francès"
+
+msgid "Spanish"
+msgstr "Castellà"
+
+msgid "Italian"
+msgstr "Italià"
+
+msgid "Chinese (Simplified)"
+msgstr "Xinès (simplificat)"
+
+msgid "Chinese (Traditional)"
+msgstr "Xinès (tradicional)"
+
+msgid "Chinese"
+msgstr "Xinès"
+
+msgid "Korean"
+msgstr "Coreà"
+
+msgid "Russian"
+msgstr "Rus"
+
+msgid "Portuguese"
+msgstr "Portuguès"
+
+msgid "Dutch"
+msgstr "Neerlandès"
+
+msgid "Swedish"
+msgstr "Suec"
+
+msgid "Norwegian Bokmål"
+msgstr "Noruec (bokmål)"
+
+msgid "Norwegian"
+msgstr "Noruec"
+
+msgid "Danish"
+msgstr "Danès"
+
+msgid "Finnish"
+msgstr "Finès"
+
+msgid "Polish"
+msgstr "Polonès"
+
+msgid "Czech"
+msgstr "Txec"
+
+msgid "Hungarian"
+msgstr "Hongarès"
+
+msgid "Turkish"
+msgstr "Turc"
+
+msgid "Greek"
+msgstr "Grec"
+
+msgid "Hebrew"
+msgstr "Hebreu"
+
+msgid "Arabic"
+msgstr "Àrab"
+
+msgid "Hindi"
+msgstr "Hindi"
+
+msgid "Thai"
+msgstr "Tai"
+
+msgid "Vietnamese"
+msgstr "Vietnamita"
+
+msgid "Indonesian"
+msgstr "Indonesi"
+
+msgid "Malay"
+msgstr "Malai"
+
+msgid "Ukrainian"
+msgstr "Ucraïnès"
+
+msgid "Romanian"
+msgstr "Romanès"
+
+msgid "Bulgarian"
+msgstr "Búlgar"
+
+msgid "Croatian"
+msgstr "Croat"
+
+msgid "Serbian (Latin)"
+msgstr "Serbi (llatí)"
+
+msgid "Serbian (Cyrillic)"
+msgstr "Serbi (ciríl·lic)"
+
+msgid "Serbian"
+msgstr "Serbi"
+
+msgid "Slovak"
+msgstr "Eslovac"
+
+msgid "Slovenian"
+msgstr "Eslovè"
+
+msgid "Lithuanian"
+msgstr "Lituà"
+
+msgid "Latvian"
+msgstr "Letó"
+
+msgid "Estonian"
+msgstr "Estonià"
+
+msgid "Icelandic"
+msgstr "Islandès"
+
+msgid "Catalan"
+msgstr "Català"
+
+msgid "Basque"
+msgstr "Basc"
+
+msgid "Galician"
+msgstr "Gallec"
+
+msgid "Persian"
+msgstr "Persa"
+
+msgid "Tamil"
+msgstr "Tàmil"
+
+msgid "Telugu"
+msgstr "Telugu"
+
+msgid "Bangla"
+msgstr "Bengalí"
+
+msgid "Filipino"
+msgstr "Filipí"
+
+msgid "Urdu"
+msgstr "Urdú"
+
+msgid "Irish"
+msgstr "Irlandès"
+
+msgid "Welsh"
+msgstr "Gal·lès"
+
+msgid "Albanian"
+msgstr "Albanès"
+
+msgid "Macedonian"
+msgstr "Macedoni"
+
+msgid "Bosnian (Latin)"
+msgstr "Bosnià (llatí)"
+
+msgid "Georgian"
+msgstr "Georgià"
+
+msgid "Armenian"
+msgstr "Armeni"
+
+msgid "Kazakh"
+msgstr "Kazakh"
+
+msgid "Belarusian"
+msgstr "Belarús"
+
+msgid "Maltese"
+msgstr "Maltès"
+
+msgid "Afrikaans"
+msgstr "Afrikaans"
+
+msgid "Malayalam"
+msgstr "Malaiàlam"
+
+msgid "Kannada"
+msgstr "Kannada"
+
+msgid "Marathi"
+msgstr "Marathi"
+
+msgid "Gujarati"
+msgstr "Gujarati"
+
+msgid "Punjabi"
+msgstr "Panjabi"
+
+msgid "Nepali"
+msgstr "Nepalès"
+
+msgid "Sinhala"
+msgstr "Singalès"
+
+msgid "Khmer"
+msgstr "Khmer"
+
+msgid "Lao"
+msgstr "Laosià"
+
+msgid "Burmese"
+msgstr "Birmà"
+
+msgid "Mongolian"
+msgstr "Mongol"
+
+msgid "Tatar"
+msgstr "Tàtar"
+
+msgid "Latin"
+msgstr "Llatí"
+
+msgid "balanced"
+msgstr "equilibrat"
+
+msgid "low"
+msgstr "baix"
+
+msgid "medium"
+msgstr "mitjà"
+
+msgid "high"
+msgstr "alt"
+
+msgid "extreme"
+msgstr "extrem"
+
+msgid "insane"
+msgstr "demencial"
+
+msgid "... or nits"
+msgstr "... o nits"
+
+msgid "... are below"
+msgstr "... estan per sota de"
+
+msgid "side-by-side"
+msgstr "un al costat de l'altre"
+
+msgid "top-and-bottom"
+msgstr "a dalt i a baix"
+
+msgid "... or if refresh is a multiple of the frame rate"
+msgstr "... o si la freqüència de refresc és un múltiple dels fotogrames per segon"
+
+msgid "Shown"
+msgstr "Visible"
+
+msgid "Hidden"
+msgstr "Amagat"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (presentador personalitzat)"
+
+msgid "Display"
+msgstr "Pantalla"
+
+msgid "Output"
+msgstr "Sortida"
+
+msgid "Signal"
+msgstr "Senyal"
+
+msgid "Decoder"
+msgstr "Descodificador"
+
+msgid "Codec"
+msgstr "Còdec"
+
+msgid "Chroma"
+msgstr "Croma"
+
+msgid "Bit rate"
+msgstr "Taxa de bits"
+
+msgid "Colour space"
+msgstr "Espai de color"
+
+msgid "disabled"
+msgstr "desactivat"
+
+msgid "off"
+msgstr "desactivat"
+
+msgid "auto"
+msgstr "automàtic"
+
+msgid "none"
+msgstr "cap"
+
+msgid "Frame rate"
+msgstr "Fotogrames per segon"

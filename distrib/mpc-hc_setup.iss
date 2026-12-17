@@ -285,6 +285,8 @@ Source: {#bindir}\{#mpchc_exe};                    DestDir: {app};              
 	#if localize == "true"
 Source: {#bindir}\Lang\mpcresources.??.dll;        DestDir: {app}\Lang;             Components: mpcresources; Flags: ignoreversion
 Source: {#bindir}\Lang\mpcresources.??_??.dll;     DestDir: {app}\Lang;             Components: mpcresources; Flags: ignoreversion
+; TV MODE: TV Mode's own texts in each language, next to the player's language files
+Source: tv-lang\mpc-hc-tv.*.po;                    DestDir: {app}\Lang;             Components: mpcresources; Flags: ignoreversion
 	#endif
 Source: {#bindir}\mpciconlib.dll;                  DestDir: {app};                  Components: mpciconlib;   Flags: ignoreversion
 	#ifndef MPCHC_LITE

@@ -2759,3 +2759,45 @@ msgstr "Ikusgai"
 
 msgid "Hidden"
 msgstr "Ezkutatuta"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (aurkezle pertsonalizatua)"
+
+msgid "Display"
+msgstr "Pantaila"
+
+msgid "Output"
+msgstr "Irteera"
+
+msgid "Signal"
+msgstr "Seinalea"
+
+msgid "Decoder"
+msgstr "Deskodetzailea"
+
+msgid "Codec"
+msgstr "Kodeka"
+
+msgid "Chroma"
+msgstr "Kroma"
+
+msgid "Bit rate"
+msgstr "Bit-tasa"
+
+msgid "Colour space"
+msgstr "Kolore-espazioa"
+
+msgid "disabled"
+msgstr "desgaituta"
+
+msgid "off"
+msgstr "desaktibatuta"
+
+msgid "auto"
+msgstr "automatikoa"
+
+msgid "none"
+msgstr "bat ere ez"
+
+msgid "Frame rate"
+msgstr "Fotograma-abiadura"

@@ -2759,3 +2759,45 @@ msgstr "ਦਿਖਾਇਆ"
 
 msgid "Hidden"
 msgstr "ਲੁਕਿਆ"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (ਕਸਟਮ ਪ੍ਰੈਜ਼ੈਂਟਰ)"
+
+msgid "Display"
+msgstr "ਡਿਸਪਲੇ"
+
+msgid "Output"
+msgstr "ਆਉਟਪੁੱਟ"
+
+msgid "Signal"
+msgstr "ਸਿਗਨਲ"
+
+msgid "Decoder"
+msgstr "ਡੀਕੋਡਰ"
+
+msgid "Codec"
+msgstr "ਕੋਡੈਕ"
+
+msgid "Chroma"
+msgstr "ਕ੍ਰੋਮਾ"
+
+msgid "Bit rate"
+msgstr "ਬਿਟਰੇਟ"
+
+msgid "Colour space"
+msgstr "ਰੰਗ ਸਪੇਸ"
+
+msgid "disabled"
+msgstr "ਅਯੋਗ"
+
+msgid "off"
+msgstr "ਬੰਦ"
+
+msgid "auto"
+msgstr "ਆਟੋ"
+
+msgid "none"
+msgstr "ਕੋਈ ਨਹੀਂ"
+
+msgid "Frame rate"
+msgstr "ਫ਼੍ਰੇਮ ਦਰ"

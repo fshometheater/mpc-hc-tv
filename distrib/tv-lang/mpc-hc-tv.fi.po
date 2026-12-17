@@ -2759,3 +2759,45 @@ msgstr "Näytetään"
 
 msgid "Hidden"
 msgstr "Piilotettu"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (mukautettu esittäjä)"
+
+msgid "Display"
+msgstr "Näyttö"
+
+msgid "Output"
+msgstr "Lähtö"
+
+msgid "Signal"
+msgstr "Signaali"
+
+msgid "Decoder"
+msgstr "Dekooderi"
+
+msgid "Codec"
+msgstr "Koodekki"
+
+msgid "Chroma"
+msgstr "Kroma"
+
+msgid "Bit rate"
+msgstr "Bittinopeus"
+
+msgid "Colour space"
+msgstr "Väriavaruus"
+
+msgid "disabled"
+msgstr "ei käytössä"
+
+msgid "off"
+msgstr "pois"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "ei mitään"
+
+msgid "Frame rate"
+msgstr "Kuvataajuus"

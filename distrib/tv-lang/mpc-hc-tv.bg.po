@@ -2229,7 +2229,7 @@ msgid "Inside madVR (best for HDR passthrough)"
 msgstr "В madVR (най-добро за предаване на HDR)"
 
 msgid "Own window (smoothest, any renderer)"
-msgstr "Собствен прозорец (най-плавно, всеки рендерер)"
+msgstr "Собствен прозорец (най-плавно)"
 
 msgid "Remaining"
 msgstr "Оставащо"
@@ -2759,3 +2759,45 @@ msgstr "Показан"
 
 msgid "Hidden"
 msgstr "Скрит"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (персонализиран презентатор)"
+
+msgid "Display"
+msgstr "Дисплей"
+
+msgid "Output"
+msgstr "Изход"
+
+msgid "Signal"
+msgstr "Сигнал"
+
+msgid "Decoder"
+msgstr "Декодер"
+
+msgid "Codec"
+msgstr "Кодек"
+
+msgid "Chroma"
+msgstr "Цветност"
+
+msgid "Bit rate"
+msgstr "Битрейт"
+
+msgid "Colour space"
+msgstr "Цветово пространство"
+
+msgid "disabled"
+msgstr "изключено"
+
+msgid "off"
+msgstr "изкл."
+
+msgid "auto"
+msgstr "авто"
+
+msgid "none"
+msgstr "няма"
+
+msgid "Frame rate"
+msgstr "Кадрова честота"

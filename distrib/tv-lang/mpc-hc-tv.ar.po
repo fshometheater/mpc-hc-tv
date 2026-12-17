@@ -2759,3 +2759,45 @@ msgstr "ظاهر"
 
 msgid "Hidden"
 msgstr "مخفي"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (مقدّم مخصص)"
+
+msgid "Display"
+msgstr "الشاشة"
+
+msgid "Output"
+msgstr "الإخراج"
+
+msgid "Signal"
+msgstr "الإشارة"
+
+msgid "Decoder"
+msgstr "مفكك الترميز"
+
+msgid "Codec"
+msgstr "الترميز"
+
+msgid "Chroma"
+msgstr "الكروما"
+
+msgid "Bit rate"
+msgstr "معدل البت"
+
+msgid "Colour space"
+msgstr "فضاء الألوان"
+
+msgid "disabled"
+msgstr "معطّل"
+
+msgid "off"
+msgstr "إيقاف"
+
+msgid "auto"
+msgstr "تلقائي"
+
+msgid "none"
+msgstr "لا شيء"
+
+msgid "Frame rate"
+msgstr "معدل الإطارات"

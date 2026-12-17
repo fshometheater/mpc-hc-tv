@@ -2759,3 +2759,45 @@ msgstr "Күрсәтелгән"
 
 msgid "Hidden"
 msgstr "Яшерелгән"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (махсус презентер)"
+
+msgid "Display"
+msgstr "Экран"
+
+msgid "Output"
+msgstr "Чыгыш"
+
+msgid "Signal"
+msgstr "Сигнал"
+
+msgid "Decoder"
+msgstr "Декодер"
+
+msgid "Codec"
+msgstr "Кодек"
+
+msgid "Chroma"
+msgstr "Хрома"
+
+msgid "Bit rate"
+msgstr "Битрейт"
+
+msgid "Colour space"
+msgstr "Төс киңлеге"
+
+msgid "disabled"
+msgstr "сүндерелгән"
+
+msgid "off"
+msgstr "сүнек"
+
+msgid "auto"
+msgstr "авто"
+
+msgid "none"
+msgstr "юк"
+
+msgid "Frame rate"
+msgstr "Кадр ешлыгы"

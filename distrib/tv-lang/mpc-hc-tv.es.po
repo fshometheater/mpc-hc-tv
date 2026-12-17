@@ -1,4 +1,4 @@
-# MPC-HC TV: TV Mode's texts
+# MPC-HC TV: TV Mode's texts in Spanish
 # Machine translated: corrections are welcome (an issue or a pull request on the project's page).
 # This file is distributed under the same license as the MPC-HC package.
 msgid ""
@@ -2759,3 +2759,45 @@ msgstr "Visible"
 
 msgid "Hidden"
 msgstr "Oculto"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (presentador personalizado)"
+
+msgid "Display"
+msgstr "Pantalla"
+
+msgid "Output"
+msgstr "Salida"
+
+msgid "Signal"
+msgstr "Señal"
+
+msgid "Decoder"
+msgstr "Decodificador"
+
+msgid "Codec"
+msgstr "Códec"
+
+msgid "Chroma"
+msgstr "Croma"
+
+msgid "Bit rate"
+msgstr "Tasa de bits"
+
+msgid "Colour space"
+msgstr "Espacio de color"
+
+msgid "disabled"
+msgstr "desactivado"
+
+msgid "off"
+msgstr "desactivado"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "ninguno"
+
+msgid "Frame rate"
+msgstr "Fotogramas por segundo"

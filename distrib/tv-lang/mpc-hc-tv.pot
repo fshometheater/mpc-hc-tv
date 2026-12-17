@@ -2757,3 +2757,45 @@ msgstr ""
 
 msgid "Hidden"
 msgstr ""
+
+msgid "EVR (Custom Presenter)"
+msgstr ""
+
+msgid "Display"
+msgstr ""
+
+msgid "Output"
+msgstr ""
+
+msgid "Signal"
+msgstr ""
+
+msgid "Decoder"
+msgstr ""
+
+msgid "Codec"
+msgstr ""
+
+msgid "Chroma"
+msgstr ""
+
+msgid "Bit rate"
+msgstr ""
+
+msgid "Colour space"
+msgstr ""
+
+msgid "disabled"
+msgstr ""
+
+msgid "off"
+msgstr ""
+
+msgid "auto"
+msgstr ""
+
+msgid "none"
+msgstr ""
+
+msgid "Frame rate"
+msgstr ""

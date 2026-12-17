@@ -2759,3 +2759,45 @@ msgstr "Εμφανίζεται"
 
 msgid "Hidden"
 msgstr "Κρυφό"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (προσαρμοσμένος παρουσιαστής)"
+
+msgid "Display"
+msgstr "Οθόνη"
+
+msgid "Output"
+msgstr "Έξοδος"
+
+msgid "Signal"
+msgstr "Σήμα"
+
+msgid "Decoder"
+msgstr "Αποκωδικοποιητής"
+
+msgid "Codec"
+msgstr "Κωδικοποιητής"
+
+msgid "Chroma"
+msgstr "Χρωμικότητα"
+
+msgid "Bit rate"
+msgstr "Ρυθμός bit"
+
+msgid "Colour space"
+msgstr "Χρωματικός χώρος"
+
+msgid "disabled"
+msgstr "ανενεργό"
+
+msgid "off"
+msgstr "ανενεργό"
+
+msgid "auto"
+msgstr "αυτόματο"
+
+msgid "none"
+msgstr "κανένα"
+
+msgid "Frame rate"
+msgstr "Ρυθμός καρέ"

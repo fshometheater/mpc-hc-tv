@@ -2759,3 +2759,45 @@ msgstr "Hiện"
 
 msgid "Hidden"
 msgstr "Ẩn"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (bộ trình bày tùy chỉnh)"
+
+msgid "Display"
+msgstr "Màn hình"
+
+msgid "Output"
+msgstr "Đầu ra"
+
+msgid "Signal"
+msgstr "Tín hiệu"
+
+msgid "Decoder"
+msgstr "Bộ giải mã"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Chroma"
+msgstr "Sắc độ"
+
+msgid "Bit rate"
+msgstr "Bitrate"
+
+msgid "Colour space"
+msgstr "Không gian màu"
+
+msgid "disabled"
+msgstr "đã tắt"
+
+msgid "off"
+msgstr "tắt"
+
+msgid "auto"
+msgstr "tự động"
+
+msgid "none"
+msgstr "không"
+
+msgid "Frame rate"
+msgstr "Tốc độ khung hình"

@@ -2759,3 +2759,45 @@ msgstr "Visas"
 
 msgid "Hidden"
 msgstr "Dold"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (anpassad presentatör)"
+
+msgid "Display"
+msgstr "Skärm"
+
+msgid "Output"
+msgstr "Utdata"
+
+msgid "Signal"
+msgstr "Signal"
+
+msgid "Decoder"
+msgstr "Avkodare"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Chroma"
+msgstr "Kroma"
+
+msgid "Bit rate"
+msgstr "Bithastighet"
+
+msgid "Colour space"
+msgstr "Färgrymd"
+
+msgid "disabled"
+msgstr "inaktiverad"
+
+msgid "off"
+msgstr "av"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "ingen"
+
+msgid "Frame rate"
+msgstr "Bildfrekvens"

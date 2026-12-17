@@ -2759,3 +2759,45 @@ msgstr "Rodoma"
 
 msgid "Hidden"
 msgstr "Paslėpta"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (pasirinktinis pateikėjas)"
+
+msgid "Display"
+msgstr "Ekranas"
+
+msgid "Output"
+msgstr "Išvestis"
+
+msgid "Signal"
+msgstr "Signalas"
+
+msgid "Decoder"
+msgstr "Dekoderis"
+
+msgid "Codec"
+msgstr "Kodekas"
+
+msgid "Chroma"
+msgstr "Chroma"
+
+msgid "Bit rate"
+msgstr "Sparta"
+
+msgid "Colour space"
+msgstr "Spalvų erdvė"
+
+msgid "disabled"
+msgstr "išjungta"
+
+msgid "off"
+msgstr "išjungta"
+
+msgid "auto"
+msgstr "automatiškai"
+
+msgid "none"
+msgstr "nėra"
+
+msgid "Frame rate"
+msgstr "Kadrų dažnis"

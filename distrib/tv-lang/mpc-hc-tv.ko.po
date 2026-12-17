@@ -2759,3 +2759,45 @@ msgstr "표시됨"
 
 msgid "Hidden"
 msgstr "숨김"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (사용자 지정 프레젠터)"
+
+msgid "Display"
+msgstr "디스플레이"
+
+msgid "Output"
+msgstr "출력"
+
+msgid "Signal"
+msgstr "신호"
+
+msgid "Decoder"
+msgstr "디코더"
+
+msgid "Codec"
+msgstr "코덱"
+
+msgid "Chroma"
+msgstr "크로마"
+
+msgid "Bit rate"
+msgstr "비트레이트"
+
+msgid "Colour space"
+msgstr "색 공간"
+
+msgid "disabled"
+msgstr "사용 안 함"
+
+msgid "off"
+msgstr "끔"
+
+msgid "auto"
+msgstr "자동"
+
+msgid "none"
+msgstr "없음"
+
+msgid "Frame rate"
+msgstr "프레임 속도"

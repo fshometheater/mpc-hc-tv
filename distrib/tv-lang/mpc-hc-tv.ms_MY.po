@@ -13,7 +13,7 @@ msgid "Couldn't write the backup file"
 msgstr "Fail sandaran tidak boleh ditulis"
 
 msgid "Nothing to back up"
-msgstr "Tidak ada yang perlu disandarkan"
+msgstr "Tiada apa yang perlu disandarkan"
 
 #, c-format
 msgid "Saved to %s"
@@ -39,7 +39,7 @@ msgid "Already as in the backup"
 msgstr "Sudah sama seperti di sandaran"
 
 msgid "Nothing selected to restore"
-msgstr "Tidak ada yang dipilih untuk dipulihkan"
+msgstr "Tiada apa yang dipilih untuk dipulihkan"
 
 msgid "TV Mode"
 msgstr "Mod TV"
@@ -54,13 +54,13 @@ msgid "MPC-HC shader files"
 msgstr "Fail shader MPC-HC"
 
 msgid "MPC-HC recent files, resume and window positions"
-msgstr "MPC-HC: fail terbaru, lanjutkan main, dan kedudukan tetingkap"
+msgstr "MPC-HC: fail terbaru, sambung main, dan kedudukan tetingkap"
 
 msgid "LAV Audio decoder settings"
-msgstr "Tetapan dekoder LAV Audio"
+msgstr "Tetapan penyahkod LAV Audio"
 
 msgid "LAV Video decoder settings (hardware decoding, output formats)"
-msgstr "Tetapan dekoder LAV Video (dekode perkakasan, format output)"
+msgstr "Tetapan penyahkod LAV Video (penyahkodan perkakasan, format output)"
 
 msgid "Preferred audio and subtitle languages, which subtitles are picked"
 msgstr "Bahasa audio dan subtitel pilihan, subtitel mana yang dipilih"
@@ -69,13 +69,13 @@ msgid "All madVR settings (every display and profile) and the files they use (3D
 msgstr "Semua tetapan madVR (setiap skrin dan profil) dan fail yang digunakan (3DLUT, fail kalibrasi)"
 
 msgid "TV Mode's look, control bar, menus and behaviour"
-msgstr "Tampilan, bar kontrol, menu, dan perilaku Mod TV"
+msgstr "Paparan, bar kawalan, menu, dan perilaku Mod TV"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
 msgstr "Butang dan tetikus MPC-HC, butang remote dan aksi panah Mod TV"
 
 msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
-msgstr "Semua pilihan MPC-HC lainnya, filter, dan shader yang digunakan (login muat turun subtitel, antarmuka web, dan pemuat turun tetap milik PC ini)"
+msgstr "Semua pilihan MPC-HC yang lain, filter, dan shader yang digunakan (login muat turun subtitel, antara muka web, dan pemuat turun kekal milik PC ini)"
 
 msgid "The shader files in the player's Shaders folders"
 msgstr "Fail shader di folder Shaders milik pemain"
@@ -167,11 +167,11 @@ msgstr "%d fail tidak disertakan demi keamanan"
 
 #, c-format
 msgid "MediaInfo: no network access for %s"
-msgstr "MediaInfo: tidak ada akses jaringan untuk %s"
+msgstr "MediaInfo: tiada akses rangkaian untuk %s"
 
 #, c-format
 msgid "MediaInfo could not read the stream %s"
-msgstr "MediaInfo tidak boleh membaca stream %s"
+msgstr "MediaInfo tidak boleh membaca strim %s"
 
 #, c-format
 msgid "MediaInfo could not read %s"
@@ -187,7 +187,7 @@ msgstr "Kolorimetri %u"
 
 #, c-format
 msgid "Other (%d)"
-msgstr "Lainnya (%d)"
+msgstr "Lain-lain (%d)"
 
 msgid "Bitstream to receiver"
 msgstr "Bitstream ke receiver"
@@ -234,13 +234,13 @@ msgid "CHROMA"
 msgstr "KROMA"
 
 msgid "FRAME RATE"
-msgstr "LAJU BINGKAI"
+msgstr "KADAR BINGKAI"
 
 msgid "BIT RATE"
-msgstr "LAJU BIT"
+msgstr "KADAR BIT"
 
 msgid "DISPLAY"
-msgstr "LAYAR"
+msgstr "SKRIN"
 
 msgid "HDR"
 msgstr "HDR"
@@ -252,10 +252,10 @@ msgid "COLOUR SPACE"
 msgstr "RUANG WARNA"
 
 msgid "SIGNAL"
-msgstr "SINYAL"
+msgstr "ISYARAT"
 
 msgid "DECODER"
-msgstr "DEKODER"
+msgstr "PENYAHKOD"
 
 msgid "LANGUAGE"
 msgstr "BAHASA"
@@ -264,13 +264,13 @@ msgid "CHANNELS"
 msgstr "SALURAN"
 
 msgid "SAMPLE RATE"
-msgstr "LAJU SAMPEL"
+msgstr "KADAR SAMPEL"
 
 msgid "DECODING"
-msgstr "DEKODE"
+msgstr "PENYAHKODAN"
 
 msgid "None (bitstreaming)"
-msgstr "Tidak ada (bitstreaming)"
+msgstr "Tiada (bitstreaming)"
 
 msgid "Lossless"
 msgstr "Lossless"
@@ -297,13 +297,13 @@ msgid "Bit depth"
 msgstr "Kedalaman bit"
 
 msgid "Signal format"
-msgstr "Format sinyal"
+msgstr "Format isyarat"
 
 msgid "Signal bit depth"
-msgstr "Kedalaman bit sinyal"
+msgstr "Kedalaman bit isyarat"
 
 msgid "Signal range"
-msgstr "Rentang sinyal"
+msgstr "Julat isyarat"
 
 msgid "Colorimetry"
 msgstr "Kolorimetri"
@@ -318,16 +318,16 @@ msgid "Playback"
 msgstr "Main balik"
 
 msgid "Decoded size"
-msgstr "Ukuran hasil dekode"
+msgstr "Saiz hasil penyahkodan"
 
 msgid "Frame rate (output)"
-msgstr "Laju bingkai (output)"
+msgstr "Kadar bingkai (output)"
 
 msgid "(not LAV Audio)"
 msgstr "(bukan LAV Audio)"
 
 msgid "Title"
-msgstr "Judul"
+msgstr "Tajuk"
 
 msgid "Status"
 msgstr "Status"
@@ -336,7 +336,7 @@ msgid "Reading media info..."
 msgstr "Membaca info media..."
 
 msgid "No video stream"
-msgstr "Tidak ada stream video"
+msgstr "Tiada strim video"
 
 msgid "Colour primaries"
 msgstr "Warna primer"
@@ -348,7 +348,7 @@ msgid "Matrix"
 msgstr "Matriks"
 
 msgid "Colour range"
-msgstr "Rentang warna"
+msgstr "Julat warna"
 
 msgid "Mastering primaries"
 msgstr "Warna primer mastering"
@@ -363,16 +363,16 @@ msgid "Aspect ratio"
 msgstr "Rasio aspek"
 
 msgid "Stream size"
-msgstr "Ukuran stream"
+msgstr "Saiz strim"
 
 msgid "Container"
 msgstr "Kontainer"
 
 msgid "File size"
-msgstr "Ukuran fail"
+msgstr "Saiz fail"
 
 msgid "Overall bit rate"
-msgstr "Laju bit total"
+msgstr "Kadar bit total"
 
 msgid "Video (MediaInfo, complete)"
 msgstr "Video (MediaInfo, lengkap)"
@@ -381,13 +381,13 @@ msgid "General (MediaInfo, complete)"
 msgstr "Umum (MediaInfo, lengkap)"
 
 msgid "No audio stream"
-msgstr "Tidak ada stream audio"
+msgstr "Tiada strim audio"
 
 msgid "Compression"
-msgstr "Kompresi"
+msgstr "Pemampatan"
 
 msgid "Delay to video"
-msgstr "Penundaan terhadap video"
+msgstr "Kelewatan terhadap video"
 
 msgid "Default"
 msgstr "Lalai"
@@ -426,7 +426,7 @@ msgstr "Butang 0x%02X"
 
 #, c-format
 msgid "Ends at %s"
-msgstr "Selesai pukul %s"
+msgstr "Tamat pukul %s"
 
 msgid "Subtitles"
 msgstr "Subtitel"
@@ -446,7 +446,7 @@ msgid "Step %d"
 msgstr "Langkah %d"
 
 msgid "madVR didn't take the change - nothing was removed"
-msgstr "madVR tidak menerima perubahan - tidak ada yang dihapus"
+msgstr "madVR tidak menerima perubahan - tiada apa yang dipadam"
 
 #, c-format
 msgid "Press OK again to reset %d setting"
@@ -457,21 +457,21 @@ msgid "Press OK again to reset %d settings"
 msgstr "Tekan OK lagi untuk mereset %d tetapan"
 
 msgid "Already in madVR's list"
-msgstr "Sudah ada di daftar madVR"
+msgstr "Sudah ada di senarai madVR"
 
 #, c-format
 msgid "madVR display modes: %d"
-msgstr "Mod tampilan madVR: %d"
+msgstr "Mod paparan madVR: %d"
 
 msgid "madVR didn't take the list - nothing was changed"
-msgstr "madVR tidak menerima daftar - tidak ada yang diubah"
+msgstr "madVR tidak menerima senarai - tiada apa yang ditukar"
 
 #, c-format
 msgid "madVR display modes set: %s"
-msgstr "Mod tampilan madVR diatur: %s"
+msgstr "Mod paparan madVR diatur: %s"
 
 msgid "madVR didn't take the list - set it in madVR's window"
-msgstr "madVR tidak menerima daftar - atur di tetingkap madVR"
+msgstr "madVR tidak menerima senarai - atur di tetingkap madVR"
 
 msgid "madVR's folder wasn't found"
 msgstr "Folder madVR tidak ditemukan"
@@ -500,7 +500,7 @@ msgstr "%s (dipasang: %s)"
 
 #, c-format
 msgid "No backups in %s"
-msgstr "Tidak ada sandaran di %s"
+msgstr "Tiada sandaran di %s"
 
 msgid "Off"
 msgstr "Mati"
@@ -539,21 +539,21 @@ msgid "(in use)"
 msgstr "(digunakan)"
 
 msgid "No shaders in the current shader preset (Play > Shaders)"
-msgstr "Tidak ada shader di preset shader semasa (Main > Shader)"
+msgstr "Tiada shader di preset shader semasa (Main > Shader)"
 
 #, c-format
 msgid "%s%s pick   %s move   OK remove...   Back return"
-msgstr "%s%s pilih   %s pindah   OK hapus...   Kembali tutup"
+msgstr "%s%s pilih   %s pindah   OK padam...   Kembali tutup"
 
 #, c-format
 msgid "%s%s %s   OK done   %s next setting"
 msgstr "%s%s %s   OK selesai   %s tetapan berikutnya"
 
 msgid "step size"
-msgstr "ukuran langkah"
+msgstr "saiz langkah"
 
 msgid "change"
-msgstr "ubah"
+msgstr "tukar"
 
 #, c-format
 msgid "OK %s   %s%s pick   %s next setting   Back done"
@@ -563,25 +563,25 @@ msgid "on / off"
 msgstr "hidup / mati"
 
 msgid "full list"
-msgstr "daftar lengkap"
+msgstr "senarai lengkap"
 
 msgid "mini view"
-msgstr "tampilan mini"
+msgstr "paparan mini"
 
 #, c-format
 msgid "%s next setting   OK %s   Back full list"
-msgstr "%s tetapan berikutnya   OK %s   Kembali daftar lengkap"
+msgstr "%s tetapan berikutnya   OK %s   Kembali senarai lengkap"
 
 msgid "select"
 msgstr "pilih"
 
 #, c-format
 msgid "%s move   %s%s change   OK list   Back return"
-msgstr "%s pindah   %s%s ubah   OK daftar   Kembali tutup"
+msgstr "%s pindah   %s%s tukar   OK senarai   Kembali tutup"
 
 #, c-format
 msgid "%s move   %s%s change   Back return"
-msgstr "%s pindah   %s%s ubah   Kembali tutup"
+msgstr "%s pindah   %s%s tukar   Kembali tutup"
 
 #, c-format
 msgid "%s move   %s%s column   OK %s   Back return"
@@ -593,11 +593,11 @@ msgstr "%s pindah   OK %s   Kembali tutup"
 
 #, c-format
 msgid "%s move   %s%s change   OK open   Back return"
-msgstr "%s pindah   %s%s ubah   OK buka   Kembali tutup"
+msgstr "%s pindah   %s%s tukar   OK buka   Kembali tutup"
 
 #, c-format
 msgid "%s%s pick   OK remove   Back done"
-msgstr "%s%s pilih   OK hapus   Kembali selesai"
+msgstr "%s%s pilih   OK padam   Kembali selesai"
 
 #, c-format
 msgid "%s%s choose   OK do it   Back cancel"
@@ -613,7 +613,7 @@ msgstr "%s pindahkan butang   OK lepas"
 
 #, c-format
 msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
-msgstr "%s pindah   %s%s tampilkan / sembunyikan   OK ambil untuk mengurutkan   Kembali tutup"
+msgstr "%s pindah   %s%s paparkan / sembunyikan   OK ambil untuk menyusun   Kembali tutup"
 
 #, c-format
 msgid "%s move   OK on / off   %s%s value   Back return"
@@ -639,7 +639,7 @@ msgstr "%s   %s%s pindahkan   OK lepas"
 
 #, c-format
 msgid "%s   OK move   %s remove   Back done"
-msgstr "%s   OK pindahkan   %s hapus   Kembali selesai"
+msgstr "%s   OK pindahkan   %s padam   Kembali selesai"
 
 #, c-format
 msgid "%s   OK move   Back done"
@@ -672,19 +672,19 @@ msgid "EVR (custom presenter)"
 msgstr "EVR (presenter khusus)"
 
 msgid "Other (Options > Output)"
-msgstr "Lainnya (Pilihan > Output)"
+msgstr "Lain-lain (Pilihan > Output)"
 
 msgid "TV menu"
 msgstr "Menu TV"
 
 msgid "Show the control bar"
-msgstr "Tampilkan bar kontrol"
+msgstr "Paparkan bar kawalan"
 
 msgid "Audio list"
-msgstr "Daftar audio"
+msgstr "Senarai audio"
 
 msgid "Subtitles list"
-msgstr "Daftar subtitel"
+msgstr "Senarai subtitel"
 
 msgid "Back (extra key)"
 msgstr "Kembali (butang tambahan)"
@@ -714,10 +714,10 @@ msgid "Previous frame"
 msgstr "Bingkai sebelumnya"
 
 msgid "Faster"
-msgstr "Lebih cepat"
+msgstr "Lebih pantas"
 
 msgid "Slower"
-msgstr "Lebih lambat"
+msgstr "Lebih perlahan"
 
 msgid "Normal speed"
 msgstr "Kelajuan normal"
@@ -771,10 +771,10 @@ msgid "Previous subtitle track"
 msgstr "Trek subtitel sebelumnya"
 
 msgid "Subtitle delay +"
-msgstr "Penundaan subtitel +"
+msgstr "Kelewatan subtitel +"
 
 msgid "Subtitle delay -"
-msgstr "Penundaan subtitel -"
+msgstr "Kelewatan subtitel -"
 
 msgid "Picture"
 msgstr "Gambar"
@@ -798,10 +798,10 @@ msgid "Player"
 msgstr "Pemain"
 
 msgid "Show the time (MPC-HC message)"
-msgstr "Tampilkan waktu (mesej MPC-HC)"
+msgstr "Paparkan masa (mesej MPC-HC)"
 
 msgid "Show the file name (MPC-HC message)"
-msgstr "Tampilkan nama fail (mesej MPC-HC)"
+msgstr "Paparkan nama fail (mesej MPC-HC)"
 
 msgid "Close the file"
 msgstr "Tutup fail"
@@ -813,7 +813,7 @@ msgid "Not set"
 msgstr "Belum diatur"
 
 msgid "Appearance"
-msgstr "Tampilan"
+msgstr "Rupa"
 
 msgid "Look"
 msgstr "Gaya"
@@ -825,10 +825,10 @@ msgid "Motion and drawing"
 msgstr "Gerak dan gambar"
 
 msgid "Control bar"
-msgstr "Bar kontrol"
+msgstr "Bar kawalan"
 
 msgid "When it shows"
-msgstr "Kapan muncul"
+msgstr "Bila muncul"
 
 msgid "What's on it"
 msgstr "Isinya"
@@ -849,7 +849,7 @@ msgid "Keys"
 msgstr "Butang"
 
 msgid "Jellyfin / Emby / Plex streams"
-msgstr "Stream Jellyfin / Emby / Plex"
+msgstr "Strim Jellyfin / Emby / Plex"
 
 msgid "Seeking"
 msgstr "Mencari"
@@ -876,25 +876,25 @@ msgid "Font of all TV menus, the bar and the info panels"
 msgstr "Fon semua menu TV, bar, dan panel info"
 
 msgid "How much of the picture shows through the menus (text stays solid)"
-msgstr "Seberapa banyak gambar terlihat melalui menu (teks tetap pekat)"
+msgstr "Seberapa banyak gambar kelihatan melalui menu (teks kekal legap)"
 
 msgid "How much of the picture shows through the control bar (text stays solid)"
-msgstr "Seberapa banyak gambar terlihat melalui bar kontrol (teks tetap pekat)"
+msgstr "Seberapa banyak gambar kelihatan melalui bar kawalan (teks kekal legap)"
 
 msgid "Colour behind the menus and the bar; Custom uses the colour below"
-msgstr "Warna di belakang menu dan bar; Kustom memakai warna di bawah"
+msgstr "Warna di belakang menu dan bar; Tersuai menggunakan warna di bawah"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
-msgstr "Meredupkan ikon bar; butang terpilih tetap terang (ditampilkan di bawah)"
+msgstr "Memalapkan ikon bar; butang dipilih kekal terang (dipaparkan di bawah)"
 
 msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
-msgstr "Membuat ikon bar tembus pandang; butang terpilih tetap pekat (ditampilkan di bawah)"
+msgstr "Menjadikan ikon bar lut sinar; butang dipilih kekal legap (dipaparkan di bawah)"
 
 msgid "Size of the menus and lists"
-msgstr "Ukuran menu dan daftar"
+msgstr "Saiz menu dan senarai"
 
 msgid "Size of the control bar (shown below while this is selected)"
-msgstr "Ukuran bar kontrol (ditampilkan di bawah selama ini dipilih)"
+msgstr "Saiz bar kawalan (dipaparkan di bawah selama ini dipilih)"
 
 msgid "The line of key hints at the bottom of the menus"
 msgstr "Baris petunjuk butang di bagian bawah menu"
@@ -906,16 +906,16 @@ msgid "Up on the first row goes to the last, Down on the last to the first"
 msgstr "Atas di baris pertama ke baris terakhir, bawah di baris terakhir ke baris pertama"
 
 msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
-msgstr "Juga semasa butang ditahan: daftar terus bermain alih-alih berhenti di akhir"
+msgstr "Juga semasa butang ditahan: senarai terus bermain alih-alih berhenti di akhir"
 
 msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
-msgstr "Menahan Kiri / Kanan pada nilai madVR mengubahnya makin cepat makin lama ditahan"
+msgstr "Menahan Kiri / Kanan pada nilai madVR mengubahnya makin pantas makin lama ditahan"
 
 msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
-msgstr "Jam, \"Selesai pukul\", dan skrin jeda: format Windows, 24 jam atau 12 jam"
+msgstr "Jam, \"Tamat pukul\", dan skrin jeda: format Windows, 24 jam atau 12 jam"
 
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
-msgstr "Yang ditampilkan pemain tanpa fail: logo MPC-HC, logo MPC-HC TV, atau tidak ada (hitam)"
+msgstr "Yang dipaparkan pemain tanpa fail: logo MPC-HC, logo MPC-HC TV, atau tiada (hitam)"
 
 msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
 msgstr "Untuk madVR mana halaman madVR; Automatik mengenalinya dari fail madVR"
@@ -924,70 +924,70 @@ msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. 
 msgstr "Mati: sandaran masuk ke Documents\\MPC-HC TV\\Backups dan pemulihan mencantumkannya. Hidup: tetingkap fail setiap kali"
 
 msgid "Fades, slides and glides; Off makes every change instant"
-msgstr "Pudar, geser, dan luncur; Mati membuat setiap perubahan instan"
+msgstr "Pudar, gelongsor, dan luncur; Mati menjadikan setiap perubahan serta-merta"
 
 msgid "The playhead dot glides to its new place; off for slower PCs"
-msgstr "Titik main meluncur ke tempat barunya; matikan untuk PC yang lebih lambat"
+msgstr "Titik main meluncur ke tempat barunya; matikan untuk PC yang lebih perlahan"
 
 msgid "Own window works with any renderer; inside madVR for HDR passthrough"
-msgstr "Tetingkap sendiri bekerja dengan renderer apa pun; di dalam madVR untuk passthrough HDR"
+msgstr "Tetingkap sendiri berfungsi dengan renderer apa pun; di dalam madVR untuk passthrough HDR"
 
 msgid "Show the bar when a file starts playing"
-msgstr "Tampilkan bar semasa fail mulai dimain"
+msgstr "Paparkan bar semasa fail mula dimain"
 
 msgid "Show the bar while paused"
-msgstr "Tampilkan bar semasa dijeda"
+msgstr "Paparkan bar semasa dijeda"
 
 msgid "A card with the title, time and end time after a while paused"
-msgstr "Kartu berisi judul, waktu, dan waktu selesai selepas dijeda beberapa saat"
+msgstr "Kad mengandungi tajuk, masa, dan masa tamat selepas dijeda seketika"
 
 msgid "How long paused (without a key) before the pause screen shows"
 msgstr "Berapa lama dijeda (tanpa butang) sebelum skrin jeda muncul"
 
 msgid "Moving the mouse over the picture shows the bar"
-msgstr "Menggerakkan tetikus di atas gambar menampilkan bar"
+msgstr "Menggerakkan tetikus di atas gambar memaparkan bar"
 
 msgid "Hide the bar after this long without a key while playing"
 msgstr "Sembunyikan bar semasa memainkan selepas selama ini tanpa butang"
 
 msgid "Right of the seek line: the length, or the time left"
-msgstr "Di kanan garis pencarian: durasi atau sisa waktu"
+msgstr "Di kanan garis pencarian: tempoh atau baki masa"
 
 msgid "The current time on the bar"
-msgstr "Waktu semasa di bar"
+msgstr "Masa semasa di bar"
 
 msgid "When the file will end, on the bar"
-msgstr "Kapan fail akan selesai, di bar"
+msgstr "Bila fail akan tamat, di bar"
 
 msgid "The name of the selected button, under it"
-msgstr "Nama butang terpilih, di bawahnya"
+msgstr "Nama butang dipilih, di bawahnya"
 
 msgid "Holding OK on the bar opens a page; a short OK acts when let go"
-msgstr "Menahan OK di bar membuka halaman; OK singkat bekerja semasa dilepas"
+msgstr "Menahan OK di bar membuka halaman; OK singkat berfungsi semasa dilepas"
 
 msgid "What Back / Esc does when no menu or bar is showing"
-msgstr "Fungsi Kembali / Esc semasa tidak ada menu atau bar yang tampil"
+msgstr "Fungsi Kembali / Esc semasa tiada menu atau bar yang dipaparkan"
 
 msgid "Started without a file: carry on with the last one if it was stopped part-way"
-msgstr "Dimulai tanpa fail: lanjutkan yang terakhir jika berhenti di tengah"
+msgstr "Dimulakan tanpa fail: sambung yang terakhir jika berhenti di tengah"
 
 msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
 msgstr "MPC-HC melanjutkan dari tempat fail dihentikan (mati jika server media mengurus kelanjutan)"
 
 msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
-msgstr "Semasa memainkan stream Jellyfin / Emby / Plex: server menampilkannya sebagai sedang dimain dan menyimpan kedudukannya"
+msgstr "Semasa memainkan strim Jellyfin / Emby / Plex: server memaparkannya sebagai sedang dimain dan menyimpan kedudukannya"
 
 msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
-msgstr "Semasa memainkan stream Jellyfin / Emby / Plex: mulai dari tempat terakhir dihentikan"
+msgstr "Semasa memainkan strim Jellyfin / Emby / Plex: bermula dari tempat terakhir dihentikan"
 
 msgid "Files open in fullscreen"
 msgstr "Fail dibuka dalam skrin penuh"
 
 msgid "Back to the window when a file has played to the end"
-msgstr "Kembali ke tetingkap semasa fail selesai dimain"
+msgstr "Kembali ke tetingkap semasa fail tamat dimain"
 
 msgid "What happens when a file has played to the end"
-msgstr "Yang terjadi semasa fail selesai dimain"
+msgstr "Yang terjadi semasa fail tamat dimain"
 
 msgid "How far the skip back button goes"
 msgstr "Seberapa jauh butang lompat undur melompat"
@@ -996,7 +996,7 @@ msgid "How far the skip forward button goes"
 msgstr "Seberapa jauh butang lompat maju melompat"
 
 msgid "What Left / Right show while seeking during playback"
-msgstr "Yang ditampilkan Kiri / Kanan semasa mencari ketika memainkan"
+msgstr "Yang dipaparkan Kiri / Kanan semasa mencari semasa memainkan"
 
 msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
 msgstr "Lompat selepas berhenti menekan, pada setiap tekanan, atau hanya semasa OK ditekan (Kembali membatalkan)"
@@ -1005,10 +1005,10 @@ msgid "How far one Left / Right press moves"
 msgstr "Seberapa jauh satu tekanan Kiri / Kanan bergerak"
 
 msgid "Holding Left / Right moves faster the longer it's held"
-msgstr "Menahan Kiri / Kanan bergerak makin cepat makin lama ditahan"
+msgstr "Menahan Kiri / Kanan bergerak makin pantas makin lama ditahan"
 
 msgid "Holding Left / Right glides the preview; off for slower PCs"
-msgstr "Menahan Kiri / Kanan membuat pratinjau meluncur; matikan untuk PC yang lebih lambat"
+msgstr "Menahan Kiri / Kanan menjadikan pratonton meluncur; matikan untuk PC yang lebih perlahan"
 
 msgid "A press landing within 5 s of the next chapter stops on it"
 msgstr "Tekanan yang mendarat dalam 5 s dari bab berikutnya berhenti di sana"
@@ -1017,22 +1017,22 @@ msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
 msgstr "Lompatan milik MPC-HC sendiri, untuk butang yang diatur di Pemetaan butang / kunci"
 
 msgid "How much one Left / Right press changes the audio delay"
-msgstr "Seberapa besar satu tekanan Kiri / Kanan mengubah penundaan audio"
+msgstr "Seberapa besar satu tekanan Kiri / Kanan menukar kelewatan audio"
 
 msgid "How much one Left / Right press changes the subtitle delay"
-msgstr "Seberapa besar satu tekanan Kiri / Kanan mengubah penundaan subtitel"
+msgstr "Seberapa besar satu tekanan Kiri / Kanan menukar kelewatan subtitel"
 
 msgid "Font of the subtitles"
 msgstr "Fon subtitel"
 
 msgid "Size of the subtitles"
-msgstr "Ukuran subtitel"
+msgstr "Saiz subtitel"
 
 msgid "Colour of the subtitle text"
 msgstr "Warna teks subtitel"
 
 msgid "How solid the subtitle text is"
-msgstr "Seberapa pekat teks subtitel"
+msgstr "Seberapa legap teks subtitel"
 
 msgid "An outline around the letters, or a box behind them"
 msgstr "Garis tepi di sekitar huruf, atau kotak di belakangnya"
@@ -1041,13 +1041,13 @@ msgid "Thickness of the outline (or the box's padding)"
 msgstr "Ketebalan garis tepi (atau bantalan kotak)"
 
 msgid "How solid the outline or box is"
-msgstr "Seberapa pekat garis tepi atau kotak"
+msgstr "Seberapa legap garis tepi atau kotak"
 
 msgid "Distance of the shadow; 0 = no shadow"
-msgstr "Jarak bayangan; 0 = tanpa bayangan"
+msgstr "Jarak bayang; 0 = tanpa bayang"
 
 msgid "How solid the shadow is"
-msgstr "Seberapa pekat bayangan"
+msgstr "Seberapa legap bayang"
 
 msgid "Distance of the subtitles from the bottom"
 msgstr "Jarak subtitel dari bawah"
@@ -1056,7 +1056,7 @@ msgid "Place subtitles in the window or on the picture"
 msgstr "Tempatkan subtitel di tetingkap atau di gambar"
 
 msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
-msgstr "Subtitel yang membawa fon dan warnanya sendiri memakai gaya ini sebagai gantinya (papan tulisan kehilangan tampilannya)"
+msgstr "Subtitel yang membawa fon dan warnanya sendiri menggunakan gaya ini sebagai gantinya (papan tulisan kehilangan rupanya)"
 
 msgid "Text"
 msgstr "Teks"
@@ -1098,7 +1098,7 @@ msgid "Power menu"
 msgstr "Menu daya"
 
 msgid "Frame matching"
-msgstr "Penyesuaian laju bingkai"
+msgstr "Penyesuaian kadar bingkai"
 
 msgid "Let madVR decide"
 msgstr "Biarkan madVR memutuskan"
@@ -1122,16 +1122,16 @@ msgid "Display peak luminance"
 msgstr "Luminansi puncak skrin"
 
 msgid "Tone mapping curve"
-msgstr "Kurva tone mapping"
+msgstr "Lengkung tone mapping"
 
 msgid "Arve custom curve"
-msgstr "Kurva kustom Arve"
+msgstr "Lengkung tersuai Arve"
 
 msgid "Custom curve peak nits"
-msgstr "Nit puncak kurva kustom"
+msgstr "Nit puncak lengkung tersuai"
 
 msgid "Custom curve diffuse white"
-msgstr "Putih difus kurva kustom"
+msgstr "Putih resap lengkung tersuai"
 
 msgid "Measure each frame's peak luminance"
 msgstr "Ukur luminansi puncak setiap bingkai"
@@ -1182,13 +1182,13 @@ msgid "Contrast recovery"
 msgstr "Pemulihan kontras"
 
 msgid "Shadow recovery"
-msgstr "Pemulihan bayangan"
+msgstr "Pemulihan bayang"
 
 msgid "Dynamic clipping"
-msgstr "Pemotongan dinamis"
+msgstr "Pemotongan dinamik"
 
 msgid "Dynamic clipping value"
-msgstr "Nilai pemotongan dinamis"
+msgstr "Nilai pemotongan dinamik"
 
 msgid "Clip at 4000 nits"
 msgstr "Potong di 4000 nit"
@@ -1218,22 +1218,22 @@ msgid "Flicker protection"
 msgstr "Perlindungan kedip"
 
 msgid "Flicker protection time"
-msgstr "Waktu perlindungan kedip"
+msgstr "Masa perlindungan kedip"
 
 msgid "Shadow recovery only if % of pixels"
-msgstr "Pemulihan bayangan hanya jika % piksel"
+msgstr "Pemulihan bayang hanya jika % piksel"
 
 msgid "Curve"
-msgstr "Kurva"
+msgstr "Lengkung"
 
 msgid "TM curve"
-msgstr "Kurva TM"
+msgstr "Lengkung TM"
 
 msgid "Punch"
 msgstr "Punch"
 
 msgid "Use custom TM curves"
-msgstr "Gunakan kurva TM kustom"
+msgstr "Gunakan lengkung TM tersuai"
 
 msgid "Brightness adjustment speed"
 msgstr "Kelajuan penyesuaian kecerahan"
@@ -1266,16 +1266,16 @@ msgid "Dynamic"
 msgstr "Dinamis"
 
 msgid "Dynamic target nits"
-msgstr "Nit target dinamis"
+msgstr "Nit target dinamik"
 
 msgid "Dynamic target nits value"
-msgstr "Nilai nit target dinamis"
+msgstr "Nilai nit target dinamik"
 
 msgid "Don't add peak nits"
 msgstr "Jangan tambahkan nit puncak"
 
 msgid "No compression limit"
-msgstr "Tanpa batas kompresi"
+msgstr "Tanpa batas pemampatan"
 
 msgid "Detail threshold"
 msgstr "Ambang detail"
@@ -1296,10 +1296,10 @@ msgid "Calibration"
 msgstr "Kalibrasi"
 
 msgid "disable calibration controls for this display"
-msgstr "nonaktifkan kontrol kalibrasi untuk skrin ini"
+msgstr "lumpuhkan kawalan kalibrasi untuk skrin ini"
 
 msgid "Disabled"
-msgstr "Nonaktif"
+msgstr "Dilumpuhkan"
 
 msgid "this display is already calibrated"
 msgstr "skrin ini sudah dikalibrasi"
@@ -1317,7 +1317,7 @@ msgid "External 3DLUT"
 msgstr "3DLUT eksternal"
 
 msgid "Disable GPU gamma ramps"
-msgstr "Nonaktifkan ramp gamma GPU"
+msgstr "Lumpuhkan ramp gamma GPU"
 
 msgid "Primaries / gamut"
 msgstr "Primer / gamut"
@@ -1332,7 +1332,7 @@ msgid "BT.2020 (UHD)"
 msgstr "BT.2020 (UHD)"
 
 msgid "something else"
-msgstr "lainnya"
+msgstr "sesuatu yang lain"
 
 msgid "Auto"
 msgstr "Automatik"
@@ -1341,10 +1341,10 @@ msgid "Transfer function / gamma"
 msgstr "Fungsi transfer / gamma"
 
 msgid "pure power curve"
-msgstr "kurva pangkat murni"
+msgstr "lengkung pangkat murni"
 
 msgid "BT.709/601 curve"
-msgstr "kurva BT.709/601"
+msgstr "lengkung BT.709/601"
 
 msgid "Gamma value"
 msgstr "Nilai gamma"
@@ -1368,13 +1368,13 @@ msgid "TV levels (16-235)"
 msgstr "Level TV (16-235)"
 
 msgid "Custom"
-msgstr "Kustom"
+msgstr "Tersuai"
 
 msgid "Custom black"
-msgstr "Hitam kustom"
+msgstr "Hitam tersuai"
 
 msgid "Custom white"
-msgstr "Putih kustom"
+msgstr "Putih tersuai"
 
 msgid "Native display bitdepth"
 msgstr "Kedalaman bit asli skrin"
@@ -1482,7 +1482,7 @@ msgid "Optimize subtitles for performance instead of quality"
 msgstr "Optimalkan subtitel untuk prestasi, bukan kualiti"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
-msgstr "Gunakan upscaling kroma DXVA semasa dekode DXVA asli"
+msgstr "Gunakan upscaling kroma DXVA semasa penyahkodan DXVA asli"
 
 msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
 msgstr "Gunakan upscaling kroma DXVA semasa deinterlacing DXVA"
@@ -1500,7 +1500,7 @@ msgid "Scale chroma separately, if it saves performance"
 msgstr "Skalakan kroma terpisah jika menghemat prestasi"
 
 msgid "Compromise on HDR tone & gamut mapping accuracy"
-msgstr "Kompromikan akurasi tone dan gamut mapping HDR"
+msgstr "Kompromikan ketepatan tone dan gamut mapping HDR"
 
 msgid "Compromise on HDR luminance channel quality"
 msgstr "Kompromikan kualiti kanal luminansi HDR"
@@ -1521,16 +1521,16 @@ msgid "Use 10-bit image buffer instead of 16-bit"
 msgstr "Gunakan buffer gambar 10-bit alih-alih 16-bit"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
-msgstr "Jalankan pixel shader kustom dalam level video alih-alih level PC"
+msgstr "Jalankan pixel shader tersuai dalam level video alih-alih level PC"
 
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
-msgstr "Simpan hasil pixel shader kustom dalam buffer 16-bit alih-alih 32-bit"
+msgstr "Simpan hasil pixel shader tersuai dalam buffer 16-bit alih-alih 32-bit"
 
 msgid "Should not be used"
 msgstr "Sebaiknya tidak digunakan"
 
 msgid "Use half frame rate for DXVA deinterlacing"
-msgstr "Gunakan setengah laju bingkai untuk deinterlacing DXVA"
+msgstr "Gunakan separuh kadar bingkai untuk deinterlacing DXVA"
 
 msgid "Trust DXVA color & levels conversion"
 msgstr "Percayai konversi warna dan level DXVA"
@@ -1554,7 +1554,7 @@ msgid "madVR  Image enhancements"
 msgstr "madVR  Peningkatan gambar"
 
 msgid "madVR  Display modes"
-msgstr "madVR  Mod tampilan"
+msgstr "madVR  Mod paparan"
 
 msgid "madVR  Trade quality for performance"
 msgstr "madVR  Kualiti demi prestasi"
@@ -1590,7 +1590,7 @@ msgid "Fallback to PCM if not supported"
 msgstr "Beralih ke PCM jika tidak didukung"
 
 msgid "Dynamic range compression"
-msgstr "Kompresi rentang dinamis"
+msgstr "Pemampatan julat dinamik"
 
 msgid "DRC (AC-3, E-AC3)"
 msgstr "DRC (AC-3, E-AC3)"
@@ -1605,7 +1605,7 @@ msgid "Auto A/V sync correction"
 msgstr "Koreksi sinkronisasi A/V automatik"
 
 msgid "Standard channel layouts"
-msgstr "Tata letak saluran standar"
+msgstr "Susun atur saluran standard"
 
 msgid "Expand mono to stereo"
 msgstr "Perluas mono ke stereo"
@@ -1614,13 +1614,13 @@ msgid "Expand 6.1 to 7.1"
 msgstr "Perluas 6.1 ke 7.1"
 
 msgid "Legacy 5.1 layout"
-msgstr "Tata letak 5.1 lama"
+msgstr "Susun atur 5.1 lama"
 
 msgid "Audio delay"
-msgstr "Penundaan audio"
+msgstr "Kelewatan audio"
 
 msgid "Delay"
-msgstr "Penundaan"
+msgstr "Kelewatan"
 
 msgid "Output formats"
 msgstr "Format output"
@@ -1644,13 +1644,13 @@ msgid "Dithering for 16-bit output"
 msgstr "Dithering untuk output 16-bit"
 
 msgid "Hardware decoding"
-msgstr "Dekode perkakasan"
+msgstr "Penyahkodan perkakasan"
 
 msgid "Hardware decoder"
-msgstr "Dekoder perkakasan"
+msgstr "Penyahkod perkakasan"
 
 msgid "None"
-msgstr "Tidak ada"
+msgstr "Tiada"
 
 msgid "Use hardware for"
 msgstr "Gunakan perkakasan untuk"
@@ -1698,7 +1698,7 @@ msgid "Software"
 msgstr "Perisian"
 
 msgid "Full range"
-msgstr "Rentang penuh"
+msgstr "Julat penuh"
 
 msgid "Decoding everything"
 msgstr "Semua didekode"
@@ -1734,7 +1734,7 @@ msgid "Arrows are used by the menus here"
 msgstr "Panah digunakan oleh menu di sini"
 
 msgid "Nothing"
-msgstr "Tidak ada"
+msgstr "Tiada"
 
 msgid "MPC-HC's own key"
 msgstr "Butang milik MPC-HC"
@@ -1746,7 +1746,7 @@ msgid "Seek forward"
 msgstr "Cari maju"
 
 msgid "Chapters list"
-msgstr "Daftar bab"
+msgstr "Senarai bab"
 
 msgid "TV options"
 msgstr "Pilihan TV"
@@ -1800,28 +1800,28 @@ msgid "Back up"
 msgstr "Sandarkan"
 
 msgid "Not in this backup"
-msgstr "Tidak ada di sandaran ini"
+msgstr "Tiada di sandaran ini"
 
 msgid "madVR not found"
 msgstr "madVR tidak ditemukan"
 
 msgid "No shader files"
-msgstr "Tidak ada fail shader"
+msgstr "Tiada fail shader"
 
 msgid "Nothing saved yet"
 msgstr "Belum ada yang disimpan"
 
 msgid "Defaults, nothing to back up"
-msgstr "Nilai lalai, tidak ada yang perlu disandarkan"
+msgstr "Nilai lalai, tiada apa yang perlu disandarkan"
 
 msgid "Keep this PC's audio and display devices"
 msgstr "Pertahankan peranti audio dan skrin PC ini"
 
 msgid "This backup is from another PC: its audio output and display devices may not be here."
-msgstr "Sandaran ini dari PC lain: output audio dan peranti skrinnya mungkin tidak ada di sini."
+msgstr "Sandaran ini dari PC lain: output audio dan peranti skrinnya mungkin tiada di sini."
 
 msgid "madVR's display settings belong to its displays"
-msgstr "Tetapan tampilan madVR milik skrinnya"
+msgstr "Tetapan paparan madVR milik skrinnya"
 
 msgid "Restart the player now to finish"
 msgstr "Mulakan semula pemain sekarang untuk menyelesaikan"
@@ -1830,16 +1830,16 @@ msgid "Press OK again to restore"
 msgstr "Tekan OK lagi untuk memulihkan"
 
 msgid "Restore selected items"
-msgstr "Pulihkan item terpilih"
+msgstr "Pulihkan item dipilih"
 
 msgid "madVR and files at once; the rest when the player restarts"
 msgstr "madVR dan fail langsung; sisanya semasa pemain dimulakan semula"
 
 msgid "Back up selected items"
-msgstr "Sandarkan item terpilih"
+msgstr "Sandarkan item dipilih"
 
 msgid "Saves one backup file with the selected items"
-msgstr "Menyimpan satu fail sandaran berisi item terpilih"
+msgstr "Menyimpan satu fail sandaran mengandungi item dipilih"
 
 msgid "Restore from a backup"
 msgstr "Pulihkan dari sandaran"
@@ -1863,16 +1863,16 @@ msgid "LAV Audio settings window"
 msgstr "Tetingkap tetapan LAV Audio"
 
 msgid "Audio decoder (LAV)"
-msgstr "Dekoder audio (LAV)"
+msgstr "Penyahkod audio (LAV)"
 
 msgid "No audio tracks to choose from"
-msgstr "Tidak ada trek audio untuk dipilih"
+msgstr "Tiada trek audio untuk dipilih"
 
 msgid "Subtitle style"
 msgstr "Gaya subtitel"
 
 msgid "Subtitle delay"
-msgstr "Penundaan subtitel"
+msgstr "Kelewatan subtitel"
 
 msgid "Subtitles can't be switched here"
 msgstr "Subtitel tidak boleh diganti di sini"
@@ -1899,7 +1899,7 @@ msgid "not offered by this display"
 msgstr "tidak ditawarkan skrin ini"
 
 msgid "Clear list"
-msgstr "Kosongkan daftar"
+msgstr "Kosongkan senarai"
 
 msgid "Reset this page to madVR's defaults"
 msgstr "Reset halaman ini ke nilai lalai madVR"
@@ -1923,10 +1923,10 @@ msgid "Properties"
 msgstr "Properti"
 
 msgid "Display modes"
-msgstr "Mod tampilan"
+msgstr "Mod paparan"
 
 msgid "none (no switching)"
-msgstr "tidak ada (tanpa beralih)"
+msgstr "tiada (tanpa beralih)"
 
 msgid "Tools"
 msgstr "Alat"
@@ -1950,13 +1950,13 @@ msgid "Renderer changes apply from the next file"
 msgstr "Perubahan renderer berlaku mulai fail berikutnya"
 
 msgid "Video decoder (LAV)"
-msgstr "Dekoder video (LAV)"
+msgstr "Penyahkod video (LAV)"
 
 msgid "Pixel shaders"
 msgstr "Pixel shader"
 
 msgid "None chosen (Play > Shaders)"
-msgstr "Tidak ada yang dipilih (Main > Shader)"
+msgstr "Tiada apa yang dipilih (Main > Shader)"
 
 msgid "LAV Video isn't playing anything"
 msgstr "LAV Video tidak memainkan apa pun"
@@ -1965,7 +1965,7 @@ msgid "LAV Audio isn't playing anything"
 msgstr "LAV Audio tidak memainkan apa pun"
 
 msgid "start a file to change these"
-msgstr "mulai fail untuk mengubah ini"
+msgstr "mulakan fail untuk menukar ini"
 
 msgid "Some changes apply from the next file"
 msgstr "Beberapa perubahan berlaku mulai fail berikutnya"
@@ -1977,19 +1977,19 @@ msgid "LAV Audio settings window (mouse)"
 msgstr "Tetingkap tetapan LAV Audio (tetikus)"
 
 msgid "Font, size, colour, border and position of the subtitles"
-msgstr "Fon, ukuran, warna, tepi, dan kedudukan subtitel"
+msgstr "Fon, saiz, warna, tepi, dan kedudukan subtitel"
 
 msgid "Right away (nothing is shown)"
-msgstr "Langsung (tidak ada yang ditampilkan)"
+msgstr "Langsung (tiada apa yang dipaparkan)"
 
 msgid "Custom text colour"
-msgstr "Warna teks kustom"
+msgstr "Warna teks tersuai"
 
 msgid "Custom background colour"
-msgstr "Warna latar kustom"
+msgstr "Warna latar tersuai"
 
 msgid "Custom colour"
-msgstr "Warna kustom"
+msgstr "Warna tersuai"
 
 msgid "Buttons"
 msgstr "Butang"
@@ -2001,7 +2001,7 @@ msgid "Moving: Up / Down, OK to drop"
 msgstr "Memindahkan: Atas / Bawah, OK untuk melepas"
 
 msgid "Always shown"
-msgstr "Selalu tampil"
+msgstr "Selalu dipaparkan"
 
 msgid "Add a separator"
 msgstr "Tambahkan pemisah"
@@ -2013,10 +2013,10 @@ msgid "Press a key..."
 msgstr "Tekan sebuah butang..."
 
 msgid "OK: set a key, edit the keys or clear"
-msgstr "OK: atur butang, edit butang, atau hapus"
+msgstr "OK: atur butang, edit butang, atau padam"
 
 msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
-msgstr "OK: atur butang, atur tahan (0,6 s), edit butang, atau hapus. Panah dan tahan hanya bekerja semasa bar dan menu tersembunyi"
+msgstr "OK: atur butang, atur tahan (0,6 s), edit butang, atau padam. Panah dan tahan hanya berfungsi semasa bar dan menu tersembunyi"
 
 msgid "Press OK again to reset the subtitle style"
 msgstr "Tekan OK lagi untuk mereset gaya subtitel"
@@ -2025,10 +2025,10 @@ msgid "Reset subtitle style to defaults"
 msgstr "Reset gaya subtitel ke lalai"
 
 msgid "LAV Video decoder"
-msgstr "Dekoder LAV Video"
+msgstr "Penyahkod LAV Video"
 
 msgid "LAV Audio decoder"
-msgstr "Dekoder LAV Audio"
+msgstr "Penyahkod LAV Audio"
 
 msgid "Add to the bar"
 msgstr "Tambahkan ke bar"
@@ -2043,10 +2043,10 @@ msgid "Edit"
 msgstr "Edit"
 
 msgid "Clear"
-msgstr "Hapus"
+msgstr "Padam"
 
 msgid "OK remove this mode   Back keep it"
-msgstr "OK hapus mod ini   Kembali simpan"
+msgstr "OK padam mod ini   Kembali simpan"
 
 msgid "Press the key to use   Back cancel"
 msgstr "Tekan butang yang akan digunakan   Kembali batal"
@@ -2061,13 +2061,13 @@ msgid "Pick your own accent colour"
 msgstr "Pilih warna aksen sendiri"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
-msgstr "Kiri / Kanan menampilkan atau menyembunyikannya; OK mengambilnya untuk dipindahkan"
+msgstr "Kiri / Kanan memaparkan atau menyembunyikannya; OK mengambilnya untuk dipindahkan"
 
 msgid "Adds a divider line to the bar; place it with Up / Down"
 msgstr "Menambahkan garis pemisah ke bar; tempatkan dengan Atas / Bawah"
 
 msgid "Shows the bar: pick, move, remove and add buttons right on it"
-msgstr "Menampilkan bar: pilih, pindahkan, hapus, dan tambahkan butang langsung di sana"
+msgstr "Memaparkan bar: pilih, pindahkan, padam, dan tambahkan butang langsung di sana"
 
 msgid "Adds it at the end of its side of the bar"
 msgstr "Menambahkannya di akhir sisinya pada bar"
@@ -2076,7 +2076,7 @@ msgid "OK, then press the key to use; Delete clears it"
 msgstr "OK, lalu tekan butang yang akan digunakan; Delete menghapusnya"
 
 msgid "Back to this build's subtitle look"
-msgstr "Kembali ke tampilan subtitel versi ini"
+msgstr "Kembali ke rupa subtitel versi ini"
 
 msgid "Volume (muted)"
 msgstr "Volume (dibisukan)"
@@ -2091,7 +2091,7 @@ msgid "Add a button or separator   OK open   Back done"
 msgstr "Tambahkan butang atau pemisah   OK buka   Kembali selesai"
 
 msgid "This is how your subtitles look"
-msgstr "Beginilah tampilan subtitel anda"
+msgstr "Beginilah rupa subtitel anda"
 
 msgid "TRACK"
 msgstr "TREK"
@@ -2100,10 +2100,10 @@ msgid "SOURCE"
 msgstr "SUMBER"
 
 msgid "Custom subtitle colour"
-msgstr "Warna subtitel kustom"
+msgstr "Warna subtitel tersuai"
 
 msgid "Custom accent colour"
-msgstr "Warna aksen kustom"
+msgstr "Warna aksen tersuai"
 
 msgid "Hue"
 msgstr "Rona"
@@ -2130,7 +2130,7 @@ msgid "TV M&inimal"
 msgstr "TV M&inimal"
 
 msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
-msgstr "Selamat datang ke MPC-HC TV.\n\nTerapkan tetapan TV yang disyorkan?\n\nTetapan ini menghidupkan Mod TV dengan tata letak TV, skrin penuh semasa membuka, tema gelap, logo TV, dan gaya subtitel TV, mematikan mesej di skrin milik MPC-HC, mengingat kedudukan fail, dan semasa mulai melanjutkan fail terakhir yang belum selesai (sama seperti \"Terapkan tetapan TV yang disyorkan\" di pemasang).\n\nSalinan ini menyimpan tetapannya di tempat yang sama dengan setiap MPC-HC di PC ini, jadi pilihan MPC-HC anda yang ada boleh tertimpa.\n\nYa: terapkan sekarang.   Tidak: pertahankan tetapan semasa (Mod TV boleh dihidupkan nanti di Lihat > Mod TV)."
+msgstr "Selamat datang ke MPC-HC TV.\n\nTerapkan tetapan TV yang disyorkan?\n\nTetapan ini menghidupkan Mod TV dengan susun atur TV, skrin penuh semasa membuka, tema gelap, logo TV, dan gaya subtitel TV, mematikan mesej di skrin milik MPC-HC, mengingat kedudukan fail, dan semasa bermula melanjutkan fail terakhir yang belum tamat (sama seperti \"Terapkan tetapan TV yang disyorkan\" di pemasang).\n\nSalinan ini menyimpan tetapannya di tempat yang sama dengan setiap MPC-HC di PC ini, jadi pilihan MPC-HC anda yang ada boleh tertimpa.\n\nYa: terapkan sekarang.   Tidak: pertahankan tetapan semasa (Mod TV boleh dihidupkan nanti di Lihat > Mod TV)."
 
 msgid "(default)"
 msgstr "(lalai)"
@@ -2205,19 +2205,19 @@ msgid "Outline"
 msgstr "Garis tepi"
 
 msgid "Opaque box"
-msgstr "Kotak pekat"
+msgstr "Kotak legap"
 
 msgid "Window"
 msgstr "Tetingkap"
 
 msgid "Fast"
-msgstr "Cepat"
+msgstr "Pantas"
 
 msgid "Normal"
 msgstr "Normal"
 
 msgid "Slow"
-msgstr "Lambat"
+msgstr "Perlahan"
 
 msgid "Fastest"
 msgstr "Tercepat"
@@ -2232,10 +2232,10 @@ msgid "Own window (smoothest, any renderer)"
 msgstr "Tetingkap sendiri (paling halus, renderer apa pun)"
 
 msgid "Remaining"
-msgstr "Sisa"
+msgstr "Baki"
 
 msgid "Time only"
-msgstr "Hanya waktu"
+msgstr "Hanya masa"
 
 msgid "After a short pause"
 msgstr "Selepas jeda singkat"
@@ -2277,16 +2277,16 @@ msgid "Turn the display off"
 msgstr "Matikan skrin"
 
 msgid "Show controls when playback starts"
-msgstr "Tampilkan kontrol semasa main balik dimulai"
+msgstr "Paparkan kawalan semasa main balik dimulakan"
 
 msgid "Show controls when paused"
-msgstr "Tampilkan kontrol semasa dijeda"
+msgstr "Paparkan kawalan semasa dijeda"
 
 msgid "When seeking, show"
-msgstr "Semasa mencari, tampilkan"
+msgstr "Semasa mencari, paparkan"
 
 msgid "Show controls on mouse move"
-msgstr "Tampilkan kontrol semasa tetikus bergerak"
+msgstr "Paparkan kawalan semasa tetikus bergerak"
 
 msgid "madVR stats button (Ctrl+J)"
 msgstr "Butang statistik madVR (Ctrl+J)"
@@ -2298,7 +2298,7 @@ msgid "Audio info button"
 msgstr "Butang info audio"
 
 msgid "Hide controls after"
-msgstr "Sembunyikan kontrol selepas"
+msgstr "Sembunyikan kawalan selepas"
 
 msgid "Close menus after"
 msgstr "Tutup menu selepas"
@@ -2316,19 +2316,19 @@ msgid "Seeking speed-up when holding"
 msgstr "Percepatan semasa ditahan"
 
 msgid "Subtitle delay step"
-msgstr "Langkah penundaan subtitel"
+msgstr "Langkah kelewatan subtitel"
 
 msgid "Audio delay step"
-msgstr "Langkah penundaan audio"
+msgstr "Langkah kelewatan audio"
 
 msgid "Menu size"
-msgstr "Ukuran menu"
+msgstr "Saiz menu"
 
 msgid "Control bar size"
-msgstr "Ukuran bar kontrol"
+msgstr "Saiz bar kawalan"
 
 msgid "Text opacity"
-msgstr "Kepekatan teks"
+msgstr "Kelegapan teks"
 
 msgid "Accent colour"
 msgstr "Warna aksen"
@@ -2340,7 +2340,7 @@ msgid "Font"
 msgstr "Fon"
 
 msgid "Menu background opacity"
-msgstr "Kepekatan latar menu"
+msgstr "Kelegapan latar menu"
 
 msgid "Animations"
 msgstr "Animasi"
@@ -2349,19 +2349,19 @@ msgid "Key hints"
 msgstr "Petunjuk butang"
 
 msgid "Time right of the seek line"
-msgstr "Waktu di kanan garis pencarian"
+msgstr "Masa di kanan garis pencarian"
 
 msgid "Clock on the bar"
 msgstr "Jam di bar"
 
 msgid "\"Ends at\" on the bar"
-msgstr "\"Selesai pukul\" di bar"
+msgstr "\"Tamat pukul\" di bar"
 
 msgid "Jump when seeking"
 msgstr "Lompat semasa mencari"
 
 msgid "Button name under the selected button"
-msgstr "Nama butang di bawah butang terpilih"
+msgstr "Nama butang di bawah butang dipilih"
 
 msgid "Draw the TV overlay"
 msgstr "Gambar lapisan TV"
@@ -2391,7 +2391,7 @@ msgid "Keep going round while held"
 msgstr "Terus bermain semasa ditahan"
 
 msgid "Control bar opacity"
-msgstr "Kepekatan bar kontrol"
+msgstr "Kelegapan bar kawalan"
 
 msgid "Background colour"
 msgstr "Warna latar"
@@ -2400,16 +2400,16 @@ msgid "Control bar icon brightness"
 msgstr "Kecerahan ikon bar"
 
 msgid "Control bar icon opacity"
-msgstr "Kepekatan ikon bar"
+msgstr "Kelegapan ikon bar"
 
 msgid "Back with nothing open"
-msgstr "Kembali semasa tidak ada yang terbuka"
+msgstr "Kembali semasa tiada apa yang terbuka"
 
 msgid "Resume the last file on start"
-msgstr "Lanjutkan fail terakhir semasa mulai"
+msgstr "Sambung fail terakhir semasa bermula"
 
 msgid "Faster when holding Left / Right"
-msgstr "Lebih cepat semasa menahan Kiri / Kanan"
+msgstr "Lebih pantas semasa menahan Kiri / Kanan"
 
 msgid "Clock"
 msgstr "Jam"
@@ -2427,7 +2427,7 @@ msgid "Report playback to the server"
 msgstr "Laporkan main balik ke server"
 
 msgid "Resume where the server says"
-msgstr "Lanjutkan dari tempat yang disebut server"
+msgstr "Sambung dari tempat yang disebut server"
 
 msgid "Small jump"
 msgstr "Lompatan kecil"
@@ -2439,7 +2439,7 @@ msgid "Big jump"
 msgstr "Lompatan besar"
 
 msgid "Size"
-msgstr "Ukuran"
+msgstr "Saiz"
 
 msgid "Text colour"
 msgstr "Warna teks"
@@ -2451,13 +2451,13 @@ msgid "Outline width"
 msgstr "Lebar garis tepi"
 
 msgid "Outline / box opacity"
-msgstr "Kepekatan garis tepi / kotak"
+msgstr "Kelegapan garis tepi / kotak"
 
 msgid "Shadow"
-msgstr "Bayangan"
+msgstr "Bayang"
 
 msgid "Shadow opacity"
-msgstr "Kepekatan bayangan"
+msgstr "Kelegapan bayang"
 
 msgid "Distance from bottom"
 msgstr "Jarak dari bawah"
@@ -2752,10 +2752,52 @@ msgid "top-and-bottom"
 msgstr "atas dan bawah"
 
 msgid "... or if refresh is a multiple of the frame rate"
-msgstr "... atau jika laju refresh adalah kelipatan laju bingkai"
+msgstr "... atau jika kadar segar semula adalah gandaan kadar bingkai"
 
 msgid "Shown"
-msgstr "Tampil"
+msgstr "Dipaparkan"
 
 msgid "Hidden"
 msgstr "Tersembunyi"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (presenter khusus)"
+
+msgid "Display"
+msgstr "Skrin"
+
+msgid "Output"
+msgstr "Keluaran"
+
+msgid "Signal"
+msgstr "Isyarat"
+
+msgid "Decoder"
+msgstr "Penyahkod"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Chroma"
+msgstr "Kroma"
+
+msgid "Bit rate"
+msgstr "Kadar bit"
+
+msgid "Colour space"
+msgstr "Ruang warna"
+
+msgid "disabled"
+msgstr "dilumpuhkan"
+
+msgid "off"
+msgstr "mati"
+
+msgid "auto"
+msgstr "automatik"
+
+msgid "none"
+msgstr "tiada"
+
+msgid "Frame rate"
+msgstr "Kadar bingkai"

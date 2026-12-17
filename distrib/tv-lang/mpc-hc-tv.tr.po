@@ -2759,3 +2759,45 @@ msgstr "Gösteriliyor"
 
 msgid "Hidden"
 msgstr "Gizli"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (özel sunucu)"
+
+msgid "Display"
+msgstr "Ekran"
+
+msgid "Output"
+msgstr "Çıkış"
+
+msgid "Signal"
+msgstr "Sinyal"
+
+msgid "Decoder"
+msgstr "Kod çözücü"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Chroma"
+msgstr "Kroma"
+
+msgid "Bit rate"
+msgstr "Bit hızı"
+
+msgid "Colour space"
+msgstr "Renk uzayı"
+
+msgid "disabled"
+msgstr "devre dışı"
+
+msgid "off"
+msgstr "kapalı"
+
+msgid "auto"
+msgstr "otomatik"
+
+msgid "none"
+msgstr "yok"
+
+msgid "Frame rate"
+msgstr "Kare hızı"

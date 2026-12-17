@@ -2759,3 +2759,45 @@ msgstr "Показана"
 
 msgid "Hidden"
 msgstr "Скрыта"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (свой презентер)"
+
+msgid "Display"
+msgstr "Дисплей"
+
+msgid "Output"
+msgstr "Вывод"
+
+msgid "Signal"
+msgstr "Сигнал"
+
+msgid "Decoder"
+msgstr "Декодер"
+
+msgid "Codec"
+msgstr "Кодек"
+
+msgid "Chroma"
+msgstr "Цветность"
+
+msgid "Bit rate"
+msgstr "Битрейт"
+
+msgid "Colour space"
+msgstr "Цветовое пространство"
+
+msgid "disabled"
+msgstr "отключено"
+
+msgid "off"
+msgstr "выкл."
+
+msgid "auto"
+msgstr "авто"
+
+msgid "none"
+msgstr "нет"
+
+msgid "Frame rate"
+msgstr "Частота кадров"

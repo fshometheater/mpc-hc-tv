@@ -2759,3 +2759,45 @@ msgstr "Zobrazené"
 
 msgid "Hidden"
 msgstr "Skryté"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (vlastný prezentér)"
+
+msgid "Display"
+msgstr "Displej"
+
+msgid "Output"
+msgstr "Výstup"
+
+msgid "Signal"
+msgstr "Signál"
+
+msgid "Decoder"
+msgstr "Dekodér"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Chroma"
+msgstr "Chroma"
+
+msgid "Bit rate"
+msgstr "Dátový tok"
+
+msgid "Colour space"
+msgstr "Farebný priestor"
+
+msgid "disabled"
+msgstr "vypnuté"
+
+msgid "off"
+msgstr "vyp."
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "žiadny"
+
+msgid "Frame rate"
+msgstr "Snímková frekvencia"

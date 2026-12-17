@@ -2759,3 +2759,45 @@ msgstr "Prikazano"
 
 msgid "Hidden"
 msgstr "Skrito"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (prilagojeni predstavnik)"
+
+msgid "Display"
+msgstr "Zaslon"
+
+msgid "Output"
+msgstr "Izhod"
+
+msgid "Signal"
+msgstr "Signal"
+
+msgid "Decoder"
+msgstr "Dekodirnik"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Chroma"
+msgstr "Kroma"
+
+msgid "Bit rate"
+msgstr "Bitna hitrost"
+
+msgid "Colour space"
+msgstr "Barvni prostor"
+
+msgid "disabled"
+msgstr "onemogočeno"
+
+msgid "off"
+msgstr "izklopljeno"
+
+msgid "auto"
+msgstr "samodejno"
+
+msgid "none"
+msgstr "brez"
+
+msgid "Frame rate"
+msgstr "Hitrost slik"

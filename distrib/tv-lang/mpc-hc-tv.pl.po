@@ -2759,3 +2759,45 @@ msgstr "Widoczny"
 
 msgid "Hidden"
 msgstr "Ukryty"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (własny prezenter)"
+
+msgid "Display"
+msgstr "Ekran"
+
+msgid "Output"
+msgstr "Wyjście"
+
+msgid "Signal"
+msgstr "Sygnał"
+
+msgid "Decoder"
+msgstr "Dekoder"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Chroma"
+msgstr "Chrominancja"
+
+msgid "Bit rate"
+msgstr "Przepływność"
+
+msgid "Colour space"
+msgstr "Przestrzeń barw"
+
+msgid "disabled"
+msgstr "wyłączone"
+
+msgid "off"
+msgstr "wył."
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "brak"
+
+msgid "Frame rate"
+msgstr "Liczba klatek"

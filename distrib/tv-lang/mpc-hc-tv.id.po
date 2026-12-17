@@ -2759,3 +2759,45 @@ msgstr "Tampil"
 
 msgid "Hidden"
 msgstr "Tersembunyi"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (presenter khusus)"
+
+msgid "Display"
+msgstr "Layar"
+
+msgid "Output"
+msgstr "Keluaran"
+
+msgid "Signal"
+msgstr "Sinyal"
+
+msgid "Decoder"
+msgstr "Dekoder"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Chroma"
+msgstr "Kroma"
+
+msgid "Bit rate"
+msgstr "Laju bit"
+
+msgid "Colour space"
+msgstr "Ruang warna"
+
+msgid "disabled"
+msgstr "nonaktif"
+
+msgid "off"
+msgstr "mati"
+
+msgid "auto"
+msgstr "otomatis"
+
+msgid "none"
+msgstr "tidak ada"
+
+msgid "Frame rate"
+msgstr "Laju bingkai"

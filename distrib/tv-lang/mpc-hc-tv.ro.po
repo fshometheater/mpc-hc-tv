@@ -2759,3 +2759,45 @@ msgstr "Afișat"
 
 msgid "Hidden"
 msgstr "Ascuns"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (prezentator personalizat)"
+
+msgid "Display"
+msgstr "Ecran"
+
+msgid "Output"
+msgstr "Ieșire"
+
+msgid "Signal"
+msgstr "Semnal"
+
+msgid "Decoder"
+msgstr "Decodor"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Chroma"
+msgstr "Croma"
+
+msgid "Bit rate"
+msgstr "Rată de biți"
+
+msgid "Colour space"
+msgstr "Spațiu de culoare"
+
+msgid "disabled"
+msgstr "dezactivat"
+
+msgid "off"
+msgstr "dezactivat"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "niciunul"
+
+msgid "Frame rate"
+msgstr "Cadență"

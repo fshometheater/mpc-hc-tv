@@ -2759,3 +2759,45 @@ msgstr "แสดง"
 
 msgid "Hidden"
 msgstr "ซ่อน"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (ตัวนำเสนอแบบกำหนดเอง)"
+
+msgid "Display"
+msgstr "จอแสดงผล"
+
+msgid "Output"
+msgstr "เอาต์พุต"
+
+msgid "Signal"
+msgstr "สัญญาณ"
+
+msgid "Decoder"
+msgstr "ตัวถอดรหัส"
+
+msgid "Codec"
+msgstr "โคเดก"
+
+msgid "Chroma"
+msgstr "โครมา"
+
+msgid "Bit rate"
+msgstr "บิตเรต"
+
+msgid "Colour space"
+msgstr "พื้นที่สี"
+
+msgid "disabled"
+msgstr "ปิดใช้งาน"
+
+msgid "off"
+msgstr "ปิด"
+
+msgid "auto"
+msgstr "อัตโนมัติ"
+
+msgid "none"
+msgstr "ไม่มี"
+
+msgid "Frame rate"
+msgstr "อัตราเฟรม"

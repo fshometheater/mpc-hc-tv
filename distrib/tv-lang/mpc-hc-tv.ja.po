@@ -2759,3 +2759,45 @@ msgstr "表示"
 
 msgid "Hidden"
 msgstr "非表示"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (カスタム プレゼンター)"
+
+msgid "Display"
+msgstr "ディスプレイ"
+
+msgid "Output"
+msgstr "出力"
+
+msgid "Signal"
+msgstr "信号"
+
+msgid "Decoder"
+msgstr "デコーダー"
+
+msgid "Codec"
+msgstr "コーデック"
+
+msgid "Chroma"
+msgstr "クロマ"
+
+msgid "Bit rate"
+msgstr "ビットレート"
+
+msgid "Colour space"
+msgstr "色空間"
+
+msgid "disabled"
+msgstr "無効"
+
+msgid "off"
+msgstr "オフ"
+
+msgid "auto"
+msgstr "自動"
+
+msgid "none"
+msgstr "なし"
+
+msgid "Frame rate"
+msgstr "フレームレート"

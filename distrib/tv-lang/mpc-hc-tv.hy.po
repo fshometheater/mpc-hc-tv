@@ -2759,3 +2759,45 @@ msgstr "Ցուցադրված"
 
 msgid "Hidden"
 msgstr "Թաքցված"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (հատուկ ներկայացուցիչ)"
+
+msgid "Display"
+msgstr "Էկրան"
+
+msgid "Output"
+msgstr "Ելք"
+
+msgid "Signal"
+msgstr "Ազդանշան"
+
+msgid "Decoder"
+msgstr "Ապակոդավորիչ"
+
+msgid "Codec"
+msgstr "Կոդեկ"
+
+msgid "Chroma"
+msgstr "Քրոմա"
+
+msgid "Bit rate"
+msgstr "Բիթային արագություն"
+
+msgid "Colour space"
+msgstr "Գունային տարածություն"
+
+msgid "disabled"
+msgstr "անջատված"
+
+msgid "off"
+msgstr "անջատված"
+
+msgid "auto"
+msgstr "ավտոմատ"
+
+msgid "none"
+msgstr "ոչ մեկը"
+
+msgid "Frame rate"
+msgstr "Կադրերի հաճախականություն"

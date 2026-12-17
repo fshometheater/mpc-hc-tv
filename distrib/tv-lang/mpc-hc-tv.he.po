@@ -2759,3 +2759,45 @@ msgstr "מוצג"
 
 msgid "Hidden"
 msgstr "מוסתר"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (מציג מותאם)"
+
+msgid "Display"
+msgstr "מסך"
+
+msgid "Output"
+msgstr "פלט"
+
+msgid "Signal"
+msgstr "אות"
+
+msgid "Decoder"
+msgstr "מפענח"
+
+msgid "Codec"
+msgstr "מקודד"
+
+msgid "Chroma"
+msgstr "כרומה"
+
+msgid "Bit rate"
+msgstr "קצב סיביות"
+
+msgid "Colour space"
+msgstr "מרחב צבע"
+
+msgid "disabled"
+msgstr "מושבת"
+
+msgid "off"
+msgstr "כבוי"
+
+msgid "auto"
+msgstr "אוטומטי"
+
+msgid "none"
+msgstr "ללא"
+
+msgid "Frame rate"
+msgstr "קצב פריימים"

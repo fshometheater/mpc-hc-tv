@@ -2759,3 +2759,45 @@ msgstr "Látható"
 
 msgid "Hidden"
 msgstr "Rejtett"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (egyéni megjelenítő)"
+
+msgid "Display"
+msgstr "Kijelző"
+
+msgid "Output"
+msgstr "Kimenet"
+
+msgid "Signal"
+msgstr "Jel"
+
+msgid "Decoder"
+msgstr "Dekóder"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Chroma"
+msgstr "Kroma"
+
+msgid "Bit rate"
+msgstr "Bitráta"
+
+msgid "Colour space"
+msgstr "Színtér"
+
+msgid "disabled"
+msgstr "kikapcsolva"
+
+msgid "off"
+msgstr "ki"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "nincs"
+
+msgid "Frame rate"
+msgstr "Képkockasebesség"

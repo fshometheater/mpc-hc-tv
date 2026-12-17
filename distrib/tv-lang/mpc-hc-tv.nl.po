@@ -2759,3 +2759,45 @@ msgstr "Getoond"
 
 msgid "Hidden"
 msgstr "Verborgen"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (aangepaste presenter)"
+
+msgid "Display"
+msgstr "Scherm"
+
+msgid "Output"
+msgstr "Uitvoer"
+
+msgid "Signal"
+msgstr "Signaal"
+
+msgid "Decoder"
+msgstr "Decoder"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Chroma"
+msgstr "Chroma"
+
+msgid "Bit rate"
+msgstr "Bitrate"
+
+msgid "Colour space"
+msgstr "Kleurruimte"
+
+msgid "disabled"
+msgstr "uitgeschakeld"
+
+msgid "off"
+msgstr "uit"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "geen"
+
+msgid "Frame rate"
+msgstr "Beeldfrequentie"

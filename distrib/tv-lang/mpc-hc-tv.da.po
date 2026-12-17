@@ -658,7 +658,7 @@ msgid "%s choose   %s%s adjust   Back done"
 msgstr "%s vælg   %s%s justér   Tilbage færdig"
 
 msgid "PAUSED"
-msgstr "PAUSE"
+msgstr "PAUSET"
 
 #, c-format
 msgid "Backed up at %s"
@@ -2759,3 +2759,45 @@ msgstr "Vises"
 
 msgid "Hidden"
 msgstr "Skjult"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (brugerdefineret præsentation)"
+
+msgid "Display"
+msgstr "Skærm"
+
+msgid "Output"
+msgstr "Output"
+
+msgid "Signal"
+msgstr "Signal"
+
+msgid "Decoder"
+msgstr "Dekoder"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Chroma"
+msgstr "Chroma"
+
+msgid "Bit rate"
+msgstr "Bitrate"
+
+msgid "Colour space"
+msgstr "Farverum"
+
+msgid "disabled"
+msgstr "deaktiveret"
+
+msgid "off"
+msgstr "fra"
+
+msgid "auto"
+msgstr "auto"
+
+msgid "none"
+msgstr "ingen"
+
+msgid "Frame rate"
+msgstr "Billedhastighed"

@@ -1,4 +1,4 @@
-# MPC-HC TV: TV Mode's texts
+# MPC-HC TV: TV Mode's texts in Chinese (Simplified)
 # Machine translated: corrections are welcome (an issue or a pull request on the project's page).
 # This file is distributed under the same license as the MPC-HC package.
 msgid ""
@@ -2759,3 +2759,45 @@ msgstr "显示"
 
 msgid "Hidden"
 msgstr "隐藏"
+
+msgid "EVR (Custom Presenter)"
+msgstr "EVR (自定义呈现器)"
+
+msgid "Display"
+msgstr "显示器"
+
+msgid "Output"
+msgstr "输出"
+
+msgid "Signal"
+msgstr "信号"
+
+msgid "Decoder"
+msgstr "解码器"
+
+msgid "Codec"
+msgstr "编解码器"
+
+msgid "Chroma"
+msgstr "色度"
+
+msgid "Bit rate"
+msgstr "码率"
+
+msgid "Colour space"
+msgstr "色彩空间"
+
+msgid "disabled"
+msgstr "已禁用"
+
+msgid "off"
+msgstr "关"
+
+msgid "auto"
+msgstr "自动"
+
+msgid "none"
+msgstr "无"
+
+msgid "Frame rate"
+msgstr "帧率"

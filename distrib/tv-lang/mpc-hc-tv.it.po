@@ -1,0 +1,2761 @@
+# MPC-HC TV: TV Mode's texts
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
+# This file is distributed under the same license as the MPC-HC package.
+msgid ""
+msgstr ""
+"Project-Id-Version: MPC-HC TV\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Couldn't write the backup file"
+msgstr "Impossibile scrivere il file di backup"
+
+msgid "Nothing to back up"
+msgstr "Niente da salvare"
+
+#, c-format
+msgid "Saved to %s"
+msgstr "Salvato in %s"
+
+#, c-format
+msgid "not available: %s"
+msgstr "non disponibile: %s"
+
+msgid "Couldn't prepare the restore"
+msgstr "Impossibile preparare il ripristino"
+
+msgid "madVR restored"
+msgstr "madVR ripristinato"
+
+msgid "madVR couldn't be restored"
+msgstr "Impossibile ripristinare madVR"
+
+msgid "copy the shader files into the player's Shaders folder"
+msgstr "copia i file degli shader nella cartella Shaders del lettore"
+
+msgid "Already as in the backup"
+msgstr "Già come nel backup"
+
+msgid "Nothing selected to restore"
+msgstr "Niente selezionato da ripristinare"
+
+msgid "TV Mode"
+msgstr "Modalità TV"
+
+msgid "Keys and remote"
+msgstr "Tasti e telecomando"
+
+msgid "MPC-HC settings"
+msgstr "Impostazioni di MPC-HC"
+
+msgid "MPC-HC shader files"
+msgstr "File degli shader di MPC-HC"
+
+msgid "MPC-HC recent files, resume and window positions"
+msgstr "MPC-HC: file recenti, ripresa e posizioni delle finestre"
+
+msgid "LAV Audio decoder settings"
+msgstr "Impostazioni del decoder LAV Audio"
+
+msgid "LAV Video decoder settings (hardware decoding, output formats)"
+msgstr "Impostazioni del decoder LAV Video (decodifica hardware, formati di uscita)"
+
+msgid "Preferred audio and subtitle languages, which subtitles are picked"
+msgstr "Lingue preferite per audio e sottotitoli, quali sottotitoli vengono scelti"
+
+msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
+msgstr "Tutte le impostazioni di madVR (ogni schermo e profilo) e i file che usano (3DLUT, file di calibrazione)"
+
+msgid "TV Mode's look, control bar, menus and behaviour"
+msgstr "Aspetto, barra di controllo, menu e comportamento della modalità TV"
+
+msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
+msgstr "Tasti e mouse di MPC-HC, tasti del telecomando e azioni delle frecce della modalità TV"
+
+msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
+msgstr "Tutte le altre opzioni di MPC-HC, filtri e shader in uso (gli accessi per scaricare sottotitoli, l'interfaccia web e il downloader restano quelli di questo PC)"
+
+msgid "The shader files in the player's Shaders folders"
+msgstr "I file degli shader nelle cartelle Shaders del lettore"
+
+msgid "Recent files, resume positions, window and panel positions"
+msgstr "File recenti, posizioni di ripresa, posizioni di finestre e pannelli"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Shaders"
+msgstr "Shader"
+
+#, c-format
+msgid "%d part"
+msgstr "%d parte"
+
+#, c-format
+msgid "%d parts"
+msgstr "%d parti"
+
+#, c-format
+msgid "%d file"
+msgstr "%d file"
+
+#, c-format
+msgid "%d files"
+msgstr "%d file"
+
+#, c-format
+msgid "%d file left out (too big for one backup)"
+msgstr "%d file escluso (troppo grande per un backup)"
+
+#, c-format
+msgid "%d files left out (too big for one backup)"
+msgstr "%d file esclusi (troppo grandi per un backup)"
+
+msgid "Not an MPC-HC TV backup"
+msgstr "Non è un backup di MPC-HC TV"
+
+msgid "madVR files"
+msgstr "File di madVR"
+
+msgid "Shader files"
+msgstr "File degli shader"
+
+#, c-format
+msgid "%d file put back"
+msgstr "%d file rimesso al suo posto"
+
+#, c-format
+msgid "%d files put back"
+msgstr "%d file rimessi al loro posto"
+
+#, c-format
+msgid "%d file saved in Documents\\MPC-HC TV instead"
+msgstr "%d file salvato invece in Documenti\\MPC-HC TV"
+
+#, c-format
+msgid "%d files saved in Documents\\MPC-HC TV instead"
+msgstr "%d file salvati invece in Documenti\\MPC-HC TV"
+
+#, c-format
+msgid "%d part restored when the player restarts"
+msgstr "%d parte ripristinata al riavvio del lettore"
+
+#, c-format
+msgid "%d parts restored when the player restarts"
+msgstr "%d parti ripristinate al riavvio del lettore"
+
+#, c-format
+msgid "%d setting left out for safety"
+msgstr "%d impostazione esclusa per sicurezza"
+
+#, c-format
+msgid "%d settings left out for safety"
+msgstr "%d impostazioni escluse per sicurezza"
+
+#, c-format
+msgid "%d file left out for safety"
+msgstr "%d file escluso per sicurezza"
+
+#, c-format
+msgid "%d files left out for safety"
+msgstr "%d file esclusi per sicurezza"
+
+#, c-format
+msgid "MediaInfo: no network access for %s"
+msgstr "MediaInfo: nessun accesso di rete per %s"
+
+#, c-format
+msgid "MediaInfo could not read the stream %s"
+msgstr "MediaInfo non è riuscito a leggere il flusso %s"
+
+#, c-format
+msgid "MediaInfo could not read %s"
+msgstr "MediaInfo non è riuscito a leggere %s"
+
+#, c-format
+msgid "Format %u"
+msgstr "Formato %u"
+
+#, c-format
+msgid "Colorimetry %u"
+msgstr "Colorimetria %u"
+
+#, c-format
+msgid "Other (%d)"
+msgstr "Altro (%d)"
+
+msgid "Bitstream to receiver"
+msgstr "Bitstream al ricevitore"
+
+#, c-format
+msgid "%.0f nits (as reported by the display)"
+msgstr "%.0f nit (indicati dallo schermo)"
+
+#, c-format
+msgid "Bitstreaming %s (passthrough to the receiver)"
+msgstr "Bitstreaming %s (passthrough al ricevitore)"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Audio"
+msgstr "Audio"
+
+msgid "Full"
+msgstr "Completa"
+
+msgid "Limited"
+msgstr "Limitata"
+
+msgid "SDR gamma"
+msgstr "Gamma SDR"
+
+msgid "PQ (HDR10)"
+msgstr "PQ (HDR10)"
+
+msgid "sRGB (SDR)"
+msgstr "sRGB (SDR)"
+
+msgid "RESOLUTION"
+msgstr "RISOLUZIONE"
+
+msgid "CODEC"
+msgstr "CODEC"
+
+msgid "COLOUR"
+msgstr "COLORE"
+
+msgid "CHROMA"
+msgstr "CROMA"
+
+msgid "FRAME RATE"
+msgstr "FREQUENZA FOTOGRAMMI"
+
+msgid "BIT RATE"
+msgstr "BITRATE"
+
+msgid "DISPLAY"
+msgstr "SCHERMO"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "OUTPUT"
+msgstr "USCITA"
+
+msgid "COLOUR SPACE"
+msgstr "SPAZIO COLORE"
+
+msgid "SIGNAL"
+msgstr "SEGNALE"
+
+msgid "DECODER"
+msgstr "DECODER"
+
+msgid "LANGUAGE"
+msgstr "LINGUA"
+
+msgid "CHANNELS"
+msgstr "CANALI"
+
+msgid "SAMPLE RATE"
+msgstr "FREQUENZA DI CAMPIONAMENTO"
+
+msgid "DECODING"
+msgstr "DECODIFICA"
+
+msgid "None (bitstreaming)"
+msgstr "Nessuna (bitstreaming)"
+
+msgid "Lossless"
+msgstr "Senza perdita"
+
+msgid "Duration"
+msgstr "Durata"
+
+msgid "Basic"
+msgstr "Base"
+
+msgid "Extended"
+msgstr "Esteso"
+
+msgid "Nightmare"
+msgstr "Incubo"
+
+msgid "Mode"
+msgstr "Modalità"
+
+msgid "HDR (madVR sends PQ)"
+msgstr "HDR (madVR invia PQ)"
+
+msgid "Bit depth"
+msgstr "Profondità di bit"
+
+msgid "Signal format"
+msgstr "Formato del segnale"
+
+msgid "Signal bit depth"
+msgstr "Profondità di bit del segnale"
+
+msgid "Signal range"
+msgstr "Gamma del segnale"
+
+msgid "Colorimetry"
+msgstr "Colorimetria"
+
+msgid "Not reported (needs an NVIDIA GPU)"
+msgstr "Non indicato (richiede una GPU NVIDIA)"
+
+msgid "Peak brightness"
+msgstr "Luminosità di picco"
+
+msgid "Playback"
+msgstr "Riproduzione"
+
+msgid "Decoded size"
+msgstr "Dimensione decodificata"
+
+msgid "Frame rate (output)"
+msgstr "Frequenza fotogrammi (uscita)"
+
+msgid "(not LAV Audio)"
+msgstr "(non LAV Audio)"
+
+msgid "Title"
+msgstr "Titolo"
+
+msgid "Status"
+msgstr "Stato"
+
+msgid "Reading media info..."
+msgstr "Lettura delle informazioni multimediali..."
+
+msgid "No video stream"
+msgstr "Nessun flusso video"
+
+msgid "Colour primaries"
+msgstr "Primari di colore"
+
+msgid "Transfer"
+msgstr "Trasferimento"
+
+msgid "Matrix"
+msgstr "Matrice"
+
+msgid "Colour range"
+msgstr "Gamma dei colori"
+
+msgid "Mastering primaries"
+msgstr "Primari del mastering"
+
+msgid "Mastering luminance"
+msgstr "Luminanza del mastering"
+
+msgid "Scan type"
+msgstr "Tipo di scansione"
+
+msgid "Aspect ratio"
+msgstr "Rapporto d'aspetto"
+
+msgid "Stream size"
+msgstr "Dimensione del flusso"
+
+msgid "Container"
+msgstr "Contenitore"
+
+msgid "File size"
+msgstr "Dimensione del file"
+
+msgid "Overall bit rate"
+msgstr "Bitrate complessivo"
+
+msgid "Video (MediaInfo, complete)"
+msgstr "Video (MediaInfo, completo)"
+
+msgid "General (MediaInfo, complete)"
+msgstr "Generale (MediaInfo, completo)"
+
+msgid "No audio stream"
+msgstr "Nessun flusso audio"
+
+msgid "Compression"
+msgstr "Compressione"
+
+msgid "Delay to video"
+msgstr "Ritardo rispetto al video"
+
+msgid "Default"
+msgstr "Predefinito"
+
+msgid "Forced"
+msgstr "Forzato"
+
+msgid "Audio (MediaInfo, complete)"
+msgstr "Audio (MediaInfo, completo)"
+
+msgid "Not installed"
+msgstr "Non installato"
+
+msgid "set to: test build"
+msgstr "impostato su: versione di prova"
+
+msgid "set to: release"
+msgstr "impostato su: versione stabile"
+
+#, c-format
+msgid "Auto: %s"
+msgstr "Auto: %s"
+
+msgid "Auto (madVR not found)"
+msgstr "Auto (madVR non trovato)"
+
+msgid "Release"
+msgstr "Versione stabile"
+
+msgid "Test build"
+msgstr "Versione di prova"
+
+#, c-format
+msgid "Key 0x%02X"
+msgstr "Tasto 0x%02X"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Finisce alle %s"
+
+msgid "Subtitles"
+msgstr "Sottotitoli"
+
+msgid "Separator"
+msgstr "Separatore"
+
+msgid "Chapters"
+msgstr "Capitoli"
+
+#, c-format
+msgid "Step %.*f"
+msgstr "Passo %.*f"
+
+#, c-format
+msgid "Step %d"
+msgstr "Passo %d"
+
+msgid "madVR didn't take the change - nothing was removed"
+msgstr "madVR non ha accettato la modifica - non è stato rimosso nulla"
+
+#, c-format
+msgid "Press OK again to reset %d setting"
+msgstr "Premi di nuovo OK per ripristinare %d impostazione"
+
+#, c-format
+msgid "Press OK again to reset %d settings"
+msgstr "Premi di nuovo OK per ripristinare %d impostazioni"
+
+msgid "Already in madVR's list"
+msgstr "Già nell'elenco di madVR"
+
+#, c-format
+msgid "madVR display modes: %d"
+msgstr "Modalità di visualizzazione di madVR: %d"
+
+msgid "madVR didn't take the list - nothing was changed"
+msgstr "madVR non ha accettato l'elenco - non è stato cambiato nulla"
+
+#, c-format
+msgid "madVR display modes set: %s"
+msgstr "Modalità di visualizzazione di madVR impostate: %s"
+
+msgid "madVR didn't take the list - set it in madVR's window"
+msgstr "madVR non ha accettato l'elenco - impostalo nella finestra di madVR"
+
+msgid "madVR's folder wasn't found"
+msgstr "La cartella di madVR non è stata trovata"
+
+msgid "madVR's settings window couldn't be opened"
+msgstr "Impossibile aprire la finestra delle impostazioni di madVR"
+
+#, c-format
+msgid "Hold %s"
+msgstr "Tieni premuto %s"
+
+msgid "Exit"
+msgstr "Esci"
+
+#, c-format
+msgid "Chapter %d"
+msgstr "Capitolo %d"
+
+#, c-format
+msgid "%s with %s"
+msgstr "%s con %s"
+
+#, c-format
+msgid "%s (installed: %s)"
+msgstr "%s (installato: %s)"
+
+#, c-format
+msgid "No backups in %s"
+msgstr "Nessun backup in %s"
+
+msgid "Off"
+msgstr "Disattivato"
+
+#, c-format
+msgid "In madVR: %d modes (no switching)"
+msgstr "In madVR: %d modalità (nessun cambio)"
+
+#, c-format
+msgid "In madVR: %d mode"
+msgstr "In madVR: %d modalità"
+
+#, c-format
+msgid "In madVR: %d modes"
+msgstr "In madVR: %d modalità"
+
+#, c-format
+msgid "%d on"
+msgstr "%d attive"
+
+msgid "(not in use)"
+msgstr "(non in uso)"
+
+#, c-format
+msgid "Now playing with %s"
+msgstr "Riproduzione con %s"
+
+#, c-format
+msgid "%s didn't accept these shaders"
+msgstr "%s non ha accettato questi shader"
+
+msgid "(not available)"
+msgstr "(non disponibile)"
+
+msgid "(in use)"
+msgstr "(in uso)"
+
+msgid "No shaders in the current shader preset (Play > Shaders)"
+msgstr "Nessuno shader nel preset di shader attuale (Riproduci > Shader)"
+
+#, c-format
+msgid "%s%s pick   %s move   OK remove...   Back return"
+msgstr "%s%s scegli   %s sposta   OK rimuovi...   Indietro esci"
+
+#, c-format
+msgid "%s%s %s   OK done   %s next setting"
+msgstr "%s%s %s   OK fatto   %s impostazione successiva"
+
+msgid "step size"
+msgstr "dimensione del passo"
+
+msgid "change"
+msgstr "cambia"
+
+#, c-format
+msgid "OK %s   %s%s pick   %s next setting   Back done"
+msgstr "OK %s   %s%s scegli   %s impostazione successiva   Indietro fatto"
+
+msgid "on / off"
+msgstr "attiva / disattiva"
+
+msgid "full list"
+msgstr "elenco completo"
+
+msgid "mini view"
+msgstr "vista ridotta"
+
+#, c-format
+msgid "%s next setting   OK %s   Back full list"
+msgstr "%s impostazione successiva   OK %s   Indietro elenco completo"
+
+msgid "select"
+msgstr "seleziona"
+
+#, c-format
+msgid "%s move   %s%s change   OK list   Back return"
+msgstr "%s sposta   %s%s cambia   OK elenco   Indietro esci"
+
+#, c-format
+msgid "%s move   %s%s change   Back return"
+msgstr "%s sposta   %s%s cambia   Indietro esci"
+
+#, c-format
+msgid "%s move   %s%s column   OK %s   Back return"
+msgstr "%s sposta   %s%s colonna   OK %s   Indietro esci"
+
+#, c-format
+msgid "%s move   OK %s   Back return"
+msgstr "%s sposta   OK %s   Indietro esci"
+
+#, c-format
+msgid "%s move   %s%s change   OK open   Back return"
+msgstr "%s sposta   %s%s cambia   OK apri   Indietro esci"
+
+#, c-format
+msgid "%s%s pick   OK remove   Back done"
+msgstr "%s%s scegli   OK rimuovi   Indietro fatto"
+
+#, c-format
+msgid "%s%s choose   OK do it   Back cancel"
+msgstr "%s%s scegli   OK esegui   Indietro annulla"
+
+#, c-format
+msgid "%s move   OK choices   Back return"
+msgstr "%s sposta   OK scelte   Indietro esci"
+
+#, c-format
+msgid "%s move button   OK drop"
+msgstr "%s sposta il pulsante   OK rilascia"
+
+#, c-format
+msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
+msgstr "%s sposta   %s%s mostra / nascondi   OK prendi per riordinare   Indietro esci"
+
+#, c-format
+msgid "%s move   OK on / off   %s%s value   Back return"
+msgstr "%s sposta   OK attiva / disattiva   %s%s valore   Indietro esci"
+
+#, c-format
+msgid "Back %d s"
+msgstr "Indietro di %d s"
+
+#, c-format
+msgid "Forward %d s"
+msgstr "Avanti di %d s"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Play"
+msgstr "Riproduci"
+
+#, c-format
+msgid "%s   %s%s move   OK put down"
+msgstr "%s   %s%s sposta   OK rilascia"
+
+#, c-format
+msgid "%s   OK move   %s remove   Back done"
+msgstr "%s   OK sposta   %s rimuovi   Indietro fatto"
+
+#, c-format
+msgid "%s   OK move   Back done"
+msgstr "%s   OK sposta   Indietro fatto"
+
+#, c-format
+msgid "%s scroll   %s%s level   OK %s   Back return"
+msgstr "%s scorri   %s%s livello   OK %s   Indietro esci"
+
+#, c-format
+msgid "%s%s level   OK %s   Back return"
+msgstr "%s%s livello   OK %s   Indietro esci"
+
+#, c-format
+msgid "%s choose   %s%s adjust   Back done"
+msgstr "%s scegli   %s%s regola   Indietro fatto"
+
+msgid "PAUSED"
+msgstr "IN PAUSA"
+
+#, c-format
+msgid "Backed up at %s"
+msgstr "Backup eseguito alle %s"
+
+#, c-format
+msgid "Not an MPC-HC TV backup: %s"
+msgstr "Non è un backup di MPC-HC TV: %s"
+
+msgid "EVR (custom presenter)"
+msgstr "EVR (presentatore personalizzato)"
+
+msgid "Other (Options > Output)"
+msgstr "Altro (Opzioni > Uscita)"
+
+msgid "TV menu"
+msgstr "Menu TV"
+
+msgid "Show the control bar"
+msgstr "Mostra la barra di controllo"
+
+msgid "Audio list"
+msgstr "Elenco audio"
+
+msgid "Subtitles list"
+msgstr "Elenco sottotitoli"
+
+msgid "Back (extra key)"
+msgstr "Indietro (tasto extra)"
+
+msgid "OK (extra key)"
+msgstr "OK (tasto extra)"
+
+msgid "TV Mode on / off"
+msgstr "Modalità TV attiva / disattiva"
+
+msgid "Play / pause"
+msgstr "Riproduci / pausa"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Next chapter / file"
+msgstr "Capitolo / file successivo"
+
+msgid "Previous chapter / file"
+msgstr "Capitolo / file precedente"
+
+msgid "Next frame"
+msgstr "Fotogramma successivo"
+
+msgid "Previous frame"
+msgstr "Fotogramma precedente"
+
+msgid "Faster"
+msgstr "Più veloce"
+
+msgid "Slower"
+msgstr "Più lento"
+
+msgid "Normal speed"
+msgstr "Velocità normale"
+
+msgid "A-B repeat"
+msgstr "Ripetizione A-B"
+
+msgid "Jumps"
+msgstr "Salti"
+
+msgid "Small jump forward"
+msgstr "Salto breve in avanti"
+
+msgid "Small jump back"
+msgstr "Salto breve indietro"
+
+msgid "Medium jump forward"
+msgstr "Salto medio in avanti"
+
+msgid "Medium jump back"
+msgstr "Salto medio indietro"
+
+msgid "Big jump forward"
+msgstr "Salto lungo in avanti"
+
+msgid "Big jump back"
+msgstr "Salto lungo indietro"
+
+msgid "Volume up"
+msgstr "Alza volume"
+
+msgid "Volume down"
+msgstr "Abbassa volume"
+
+msgid "Mute"
+msgstr "Muto"
+
+msgid "Next audio track"
+msgstr "Traccia audio successiva"
+
+msgid "Previous audio track"
+msgstr "Traccia audio precedente"
+
+msgid "Subtitles on / off"
+msgstr "Sottotitoli attivi / disattivi"
+
+msgid "Next subtitle track"
+msgstr "Traccia sottotitoli successiva"
+
+msgid "Previous subtitle track"
+msgstr "Traccia sottotitoli precedente"
+
+msgid "Subtitle delay +"
+msgstr "Ritardo sottotitoli +"
+
+msgid "Subtitle delay -"
+msgstr "Ritardo sottotitoli -"
+
+msgid "Picture"
+msgstr "Immagine"
+
+msgid "Fullscreen"
+msgstr "Schermo intero"
+
+msgid "Next aspect ratio"
+msgstr "Rapporto d'aspetto successivo"
+
+msgid "Zoom: normal"
+msgstr "Zoom: normale"
+
+msgid "Zoom: touch window from inside"
+msgstr "Zoom: tocca la finestra dall'interno"
+
+msgid "Zoom: touch window from outside"
+msgstr "Zoom: tocca la finestra dall'esterno"
+
+msgid "Player"
+msgstr "Lettore"
+
+msgid "Show the time (MPC-HC message)"
+msgstr "Mostra l'ora (messaggio di MPC-HC)"
+
+msgid "Show the file name (MPC-HC message)"
+msgstr "Mostra il nome del file (messaggio di MPC-HC)"
+
+msgid "Close the file"
+msgstr "Chiudi il file"
+
+msgid "Exit the player"
+msgstr "Esci dal lettore"
+
+msgid "Not set"
+msgstr "Non assegnato"
+
+msgid "Appearance"
+msgstr "Aspetto"
+
+msgid "Look"
+msgstr "Stile"
+
+msgid "Menus"
+msgstr "Menu"
+
+msgid "Motion and drawing"
+msgstr "Movimento e disegno"
+
+msgid "Control bar"
+msgstr "Barra di controllo"
+
+msgid "When it shows"
+msgstr "Quando appare"
+
+msgid "What's on it"
+msgstr "Cosa contiene"
+
+msgid "Button actions"
+msgstr "Azioni dei pulsanti"
+
+msgid "Starting"
+msgstr "Avvio"
+
+msgid "When paused"
+msgstr "In pausa"
+
+msgid "At the end of a file"
+msgstr "Alla fine di un file"
+
+msgid "Keys"
+msgstr "Tasti"
+
+msgid "Jellyfin / Emby / Plex streams"
+msgstr "Flussi Jellyfin / Emby / Plex"
+
+msgid "Seeking"
+msgstr "Ricerca"
+
+msgid "Left / Right"
+msgstr "Sinistra / Destra"
+
+msgid "Jump distances (keys)"
+msgstr "Distanze dei salti (tasti)"
+
+msgid "Audio and subtitles"
+msgstr "Audio e sottotitoli"
+
+msgid "Button / key mapping"
+msgstr "Assegnazione pulsanti / tasti"
+
+msgid "Colour of the highlight, the seek line and the focus circle"
+msgstr "Colore dell'evidenziazione, della linea di ricerca e del cerchio di focus"
+
+msgid "Darker or lighter version of the accent colour"
+msgstr "Versione più scura o più chiara del colore di accento"
+
+msgid "Font of all TV menus, the bar and the info panels"
+msgstr "Carattere di tutti i menu TV, della barra e dei pannelli informativi"
+
+msgid "How much of the picture shows through the menus (text stays solid)"
+msgstr "Quanto dell'immagine si vede attraverso i menu (il testo resta pieno)"
+
+msgid "How much of the picture shows through the control bar (text stays solid)"
+msgstr "Quanto dell'immagine si vede attraverso la barra di controllo (il testo resta pieno)"
+
+msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgstr "Colore dietro i menu e la barra; Personalizzato usa il colore sotto"
+
+msgid "Dims the bar's icons; the selected button stays bright (shown below)"
+msgstr "Attenua le icone della barra; il pulsante selezionato resta luminoso (mostrato sotto)"
+
+msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
+msgstr "Rende trasparenti le icone della barra; il pulsante selezionato resta pieno (mostrato sotto)"
+
+msgid "Size of the menus and lists"
+msgstr "Dimensione dei menu e degli elenchi"
+
+msgid "Size of the control bar (shown below while this is selected)"
+msgstr "Dimensione della barra di controllo (mostrata sotto finché questa voce è selezionata)"
+
+msgid "The line of key hints at the bottom of the menus"
+msgstr "La riga di suggerimenti dei tasti in fondo ai menu"
+
+msgid "Close a menu on its own after this long without a key"
+msgstr "Chiudi un menu da solo dopo questo tempo senza tasti"
+
+msgid "Up on the first row goes to the last, Down on the last to the first"
+msgstr "Su nella prima riga va all'ultima, Giù nell'ultima va alla prima"
+
+msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
+msgstr "Anche con un tasto premuto: l'elenco continua a girare invece di fermarsi alla fine"
+
+msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
+msgstr "Tenere premuto Sinistra / Destra su un valore di madVR lo cambia tanto più velocemente quanto più a lungo"
+
+msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
+msgstr "Orologio, «Finisce alle» e schermata di pausa: formato di Windows, 24 ore o 12 ore"
+
+msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
+msgstr "Cosa mostra il lettore senza file: il logo di MPC-HC, il logo di MPC-HC TV o niente (nero)"
+
+msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgstr "Per quale madVR sono le pagine di madVR; Auto lo riconosce dal file di madVR"
+
+msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
+msgstr "Disattivato: i backup vanno in Documenti\\MPC-HC TV\\Backups e il ripristino li elenca. Attivato: una finestra di file ogni volta"
+
+msgid "Fades, slides and glides; Off makes every change instant"
+msgstr "Dissolvenze, scorrimenti e transizioni; Disattivato rende ogni cambio immediato"
+
+msgid "The playhead dot glides to its new place; off for slower PCs"
+msgstr "Il punto di riproduzione scivola nella nuova posizione; disattivalo sui PC lenti"
+
+msgid "Own window works with any renderer; inside madVR for HDR passthrough"
+msgstr "La finestra propria funziona con qualsiasi renderer; dentro madVR per il passthrough HDR"
+
+msgid "Show the bar when a file starts playing"
+msgstr "Mostra la barra quando parte un file"
+
+msgid "Show the bar while paused"
+msgstr "Mostra la barra in pausa"
+
+msgid "A card with the title, time and end time after a while paused"
+msgstr "Una scheda con titolo, ora e ora di fine dopo un po' di pausa"
+
+msgid "How long paused (without a key) before the pause screen shows"
+msgstr "Quanto restare in pausa (senza tasti) prima della schermata di pausa"
+
+msgid "Moving the mouse over the picture shows the bar"
+msgstr "Muovere il mouse sull'immagine mostra la barra"
+
+msgid "Hide the bar after this long without a key while playing"
+msgstr "Nascondi la barra dopo questo tempo senza tasti durante la riproduzione"
+
+msgid "Right of the seek line: the length, or the time left"
+msgstr "A destra della linea di ricerca: la durata o il tempo rimanente"
+
+msgid "The current time on the bar"
+msgstr "L'ora attuale sulla barra"
+
+msgid "When the file will end, on the bar"
+msgstr "Quando finirà il file, sulla barra"
+
+msgid "The name of the selected button, under it"
+msgstr "Il nome del pulsante selezionato, sotto di esso"
+
+msgid "Holding OK on the bar opens a page; a short OK acts when let go"
+msgstr "Tenere premuto OK sulla barra apre una pagina; un OK breve agisce al rilascio"
+
+msgid "What Back / Esc does when no menu or bar is showing"
+msgstr "Cosa fa Indietro / Esc quando non è visibile nessun menu né la barra"
+
+msgid "Started without a file: carry on with the last one if it was stopped part-way"
+msgstr "Avviato senza file: continua con l'ultimo se era stato fermato a metà"
+
+msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
+msgstr "MPC-HC riprende dove un file era stato fermato (disattivato se un server multimediale gestisce la ripresa)"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
+msgstr "Riproducendo un flusso Jellyfin / Emby / Plex: il server lo mostra in riproduzione e conserva la posizione"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
+msgstr "Riproducendo un flusso Jellyfin / Emby / Plex: inizia dove era stato fermato l'ultima volta"
+
+msgid "Files open in fullscreen"
+msgstr "I file si aprono a schermo intero"
+
+msgid "Back to the window when a file has played to the end"
+msgstr "Torna alla finestra quando un file è stato riprodotto fino alla fine"
+
+msgid "What happens when a file has played to the end"
+msgstr "Cosa succede quando un file è stato riprodotto fino alla fine"
+
+msgid "How far the skip back button goes"
+msgstr "Di quanto salta il pulsante di salto indietro"
+
+msgid "How far the skip forward button goes"
+msgstr "Di quanto salta il pulsante di salto avanti"
+
+msgid "What Left / Right show while seeking during playback"
+msgstr "Cosa mostrano Sinistra / Destra durante la ricerca in riproduzione"
+
+msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
+msgstr "Salta quando smetti di premere, a ogni pressione o solo premendo OK (Indietro annulla)"
+
+msgid "How far one Left / Right press moves"
+msgstr "Di quanto sposta una pressione di Sinistra / Destra"
+
+msgid "Holding Left / Right moves faster the longer it's held"
+msgstr "Tenere premuto Sinistra / Destra avanza tanto più velocemente quanto più a lungo"
+
+msgid "Holding Left / Right glides the preview; off for slower PCs"
+msgstr "Tenere premuto Sinistra / Destra fa scorrere l'anteprima; disattivalo sui PC lenti"
+
+msgid "A press landing within 5 s of the next chapter stops on it"
+msgstr "Una pressione che arriva entro 5 s dal capitolo successivo si ferma lì"
+
+msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
+msgstr "I salti propri di MPC-HC, per i tasti impostati in Assegnazione pulsanti / tasti"
+
+msgid "How much one Left / Right press changes the audio delay"
+msgstr "Di quanto una pressione di Sinistra / Destra cambia il ritardo audio"
+
+msgid "How much one Left / Right press changes the subtitle delay"
+msgstr "Di quanto una pressione di Sinistra / Destra cambia il ritardo dei sottotitoli"
+
+msgid "Font of the subtitles"
+msgstr "Carattere dei sottotitoli"
+
+msgid "Size of the subtitles"
+msgstr "Dimensione dei sottotitoli"
+
+msgid "Colour of the subtitle text"
+msgstr "Colore del testo dei sottotitoli"
+
+msgid "How solid the subtitle text is"
+msgstr "Opacità del testo dei sottotitoli"
+
+msgid "An outline around the letters, or a box behind them"
+msgstr "Un contorno intorno alle lettere o un riquadro dietro di esse"
+
+msgid "Thickness of the outline (or the box's padding)"
+msgstr "Spessore del contorno (o margine del riquadro)"
+
+msgid "How solid the outline or box is"
+msgstr "Opacità del contorno o del riquadro"
+
+msgid "Distance of the shadow; 0 = no shadow"
+msgstr "Distanza dell'ombra; 0 = nessuna ombra"
+
+msgid "How solid the shadow is"
+msgstr "Opacità dell'ombra"
+
+msgid "Distance of the subtitles from the bottom"
+msgstr "Distanza dei sottotitoli dal fondo"
+
+msgid "Place subtitles in the window or on the picture"
+msgstr "Posiziona i sottotitoli nella finestra o sull'immagine"
+
+msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgstr "I sottotitoli con caratteri e colori propri usano invece questo stile (i cartelli perdono il loro aspetto)"
+
+msgid "Text"
+msgstr "Testo"
+
+msgid "Border"
+msgstr "Bordo"
+
+msgid "Position"
+msgstr "Posizione"
+
+msgid "Styled subtitles"
+msgstr "Sottotitoli con stile"
+
+msgid "Not available"
+msgstr "Non disponibile"
+
+msgid "Previous"
+msgstr "Precedente"
+
+msgid "Skip back"
+msgstr "Salto indietro"
+
+msgid "Skip forward"
+msgstr "Salto avanti"
+
+msgid "Next"
+msgstr "Successivo"
+
+msgid "Info"
+msgstr "Info"
+
+msgid "Audio info"
+msgstr "Info audio"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Power menu"
+msgstr "Menu di spegnimento"
+
+msgid "Frame matching"
+msgstr "Adattamento frequenza"
+
+msgid "Let madVR decide"
+msgstr "Lascia decidere a madVR"
+
+msgid "Passthrough to display"
+msgstr "Passthrough allo schermo"
+
+msgid "Tone map (pixel shaders)"
+msgstr "Tone mapping (pixel shader)"
+
+msgid "Tone map (external 3DLUT)"
+msgstr "Tone mapping (3DLUT esterna)"
+
+msgid "Send HDR metadata to the display"
+msgstr "Invia metadati HDR allo schermo"
+
+msgid "Tone mapping"
+msgstr "Tone mapping"
+
+msgid "Display peak luminance"
+msgstr "Luminanza di picco dello schermo"
+
+msgid "Tone mapping curve"
+msgstr "Curva di tone mapping"
+
+msgid "Arve custom curve"
+msgstr "Curva personalizzata di Arve"
+
+msgid "Custom curve peak nits"
+msgstr "Nit di picco della curva personalizzata"
+
+msgid "Custom curve diffuse white"
+msgstr "Bianco diffuso della curva personalizzata"
+
+msgid "Measure each frame's peak luminance"
+msgstr "Misura la luminanza di picco di ogni fotogramma"
+
+msgid "10,000 nits"
+msgstr "10.000 nit"
+
+msgid "static metadata"
+msgstr "metadati statici"
+
+msgid "measured peak"
+msgstr "picco misurato"
+
+msgid "Desaturation"
+msgstr "Desaturazione"
+
+msgid "Limit gamut"
+msgstr "Limita la gamma"
+
+msgid "Global desaturation"
+msgstr "Desaturazione globale"
+
+msgid "(recommended)"
+msgstr "(consigliato)"
+
+msgid "Highlight saturation"
+msgstr "Saturazione delle alte luci"
+
+msgid "Color tweaks for fire & explosions"
+msgstr "Ritocchi di colore per fuoco ed esplosioni"
+
+msgid "high strength"
+msgstr "intensità alta"
+
+msgid "Highlight recovery"
+msgstr "Recupero delle alte luci"
+
+msgid "very high"
+msgstr "molto alto"
+
+msgid "are you nuts!?"
+msgstr "sei impazzito!?"
+
+msgid "Highlight recovery strength"
+msgstr "Intensità del recupero delle alte luci"
+
+msgid "Contrast recovery"
+msgstr "Recupero del contrasto"
+
+msgid "Shadow recovery"
+msgstr "Recupero delle ombre"
+
+msgid "Dynamic clipping"
+msgstr "Clipping dinamico"
+
+msgid "Dynamic clipping value"
+msgstr "Valore del clipping dinamico"
+
+msgid "Clip at 4000 nits"
+msgstr "Taglia a 4000 nit"
+
+msgid "Use \"Stim\" lum method"
+msgstr "Usa il metodo di luminanza «Stim»"
+
+msgid "Output video in HDR format"
+msgstr "Emetti il video in formato HDR"
+
+msgid "Scene detection"
+msgstr "Rilevamento delle scene"
+
+msgid "No scene change if APL within"
+msgstr "Nessun cambio di scena se l'APL resta entro"
+
+msgid "Adjust scene cut for APL"
+msgstr "Adatta il taglio di scena all'APL"
+
+msgid "No brightening"
+msgstr "Nessuno schiarimento"
+
+msgid "No darkening"
+msgstr "Nessuno scurimento"
+
+msgid "Flicker protection"
+msgstr "Protezione dallo sfarfallio"
+
+msgid "Flicker protection time"
+msgstr "Durata della protezione dallo sfarfallio"
+
+msgid "Shadow recovery only if % of pixels"
+msgstr "Recupero delle ombre solo se la % di pixel"
+
+msgid "Curve"
+msgstr "Curva"
+
+msgid "TM curve"
+msgstr "Curva TM"
+
+msgid "Punch"
+msgstr "Punch"
+
+msgid "Use custom TM curves"
+msgstr "Usa curve TM personalizzate"
+
+msgid "Brightness adjustment speed"
+msgstr "Velocità di regolazione della luminosità"
+
+msgid "No difference"
+msgstr "Nessuna differenza"
+
+msgid "20% difference"
+msgstr "20% di differenza"
+
+msgid "50% difference"
+msgstr "50% di differenza"
+
+msgid "100% difference"
+msgstr "100% di differenza"
+
+msgid "200% difference"
+msgstr "200% di differenza"
+
+msgid "400% difference"
+msgstr "400% di differenza"
+
+msgid "800% difference"
+msgstr "800% di differenza"
+
+msgid "Flicker risk multiplier"
+msgstr "Moltiplicatore del rischio di sfarfallio"
+
+msgid "Dynamic"
+msgstr "Dinamico"
+
+msgid "Dynamic target nits"
+msgstr "Nit obiettivo dinamici"
+
+msgid "Dynamic target nits value"
+msgstr "Valore dei nit obiettivo dinamici"
+
+msgid "Don't add peak nits"
+msgstr "Non aggiungere i nit di picco"
+
+msgid "No compression limit"
+msgstr "Nessun limite di compressione"
+
+msgid "Detail threshold"
+msgstr "Soglia di dettaglio"
+
+msgid "Sky strength"
+msgstr "Intensità del cielo"
+
+msgid "Sky max width"
+msgstr "Larghezza massima del cielo"
+
+msgid "Sky hill height min"
+msgstr "Altezza min. delle colline del cielo"
+
+msgid "Sky hill height max"
+msgstr "Altezza max. delle colline del cielo"
+
+msgid "Calibration"
+msgstr "Calibrazione"
+
+msgid "disable calibration controls for this display"
+msgstr "disattiva i controlli di calibrazione per questo schermo"
+
+msgid "Disabled"
+msgstr "Disattivato"
+
+msgid "this display is already calibrated"
+msgstr "questo schermo è già calibrato"
+
+msgid "Already calibrated"
+msgstr "Già calibrato"
+
+msgid "calibrate this display by using yCMS"
+msgstr "calibra questo schermo con yCMS"
+
+msgid "calibrate this display by using an external 3dlut file"
+msgstr "calibra questo schermo con un file 3DLUT esterno"
+
+msgid "External 3DLUT"
+msgstr "3DLUT esterna"
+
+msgid "Disable GPU gamma ramps"
+msgstr "Disattiva le rampe gamma della GPU"
+
+msgid "Primaries / gamut"
+msgstr "Primari / gamma cromatica"
+
+msgid "BT.709 (HD)"
+msgstr "BT.709 (HD)"
+
+msgid "BT.601 (SD)"
+msgstr "BT.601 (SD)"
+
+msgid "BT.2020 (UHD)"
+msgstr "BT.2020 (UHD)"
+
+msgid "something else"
+msgstr "altro"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Transfer function / gamma"
+msgstr "Funzione di trasferimento / gamma"
+
+msgid "pure power curve"
+msgstr "curva di potenza pura"
+
+msgid "BT.709/601 curve"
+msgstr "curva BT.709/601"
+
+msgid "Gamma value"
+msgstr "Valore gamma"
+
+msgid "Report BT.2020 to display (Nvidia)"
+msgstr "Segnala BT.2020 allo schermo (Nvidia)"
+
+msgid "RGB output levels"
+msgstr "Livelli di uscita RGB"
+
+msgid "PC Levels"
+msgstr "Livelli PC"
+
+msgid "PC levels (0-255)"
+msgstr "Livelli PC (0-255)"
+
+msgid "TV Levels"
+msgstr "Livelli TV"
+
+msgid "TV levels (16-235)"
+msgstr "Livelli TV (16-235)"
+
+msgid "Custom"
+msgstr "Personalizzato"
+
+msgid "Custom black"
+msgstr "Nero personalizzato"
+
+msgid "Custom white"
+msgstr "Bianco personalizzato"
+
+msgid "Native display bitdepth"
+msgstr "Profondità di bit nativa dello schermo"
+
+msgid "3 bit"
+msgstr "3 bit"
+
+msgid "4 bit"
+msgstr "4 bit"
+
+msgid "5 bit"
+msgstr "5 bit"
+
+msgid "6 bit"
+msgstr "6 bit"
+
+msgid "7 bit"
+msgstr "7 bit"
+
+msgid "8 bit"
+msgstr "8 bit"
+
+msgid "9 bit"
+msgstr "9 bit"
+
+msgid "10 bit or higher"
+msgstr "10 bit o più"
+
+msgid "3D format"
+msgstr "Formato 3D"
+
+msgid "line alternative"
+msgstr "righe alternate"
+
+msgid "column alternative"
+msgstr "colonne alternate"
+
+msgid "Swap left / right eye"
+msgstr "Scambia occhio sinistro / destro"
+
+msgid "Smooth motion"
+msgstr "Movimento fluido"
+
+msgid "Use it"
+msgstr "Usalo"
+
+msgid "Only if there would be judder"
+msgstr "Solo se ci sarebbero scatti"
+
+msgid "Always"
+msgstr "Sempre"
+
+msgid "Sharpen edges"
+msgstr "Nitidezza dei bordi"
+
+msgid "Sharpen edges strength"
+msgstr "Intensità della nitidezza dei bordi"
+
+msgid "Crispen edges"
+msgstr "Rifinisci i bordi"
+
+msgid "Crispen edges strength"
+msgstr "Intensità della rifinitura dei bordi"
+
+msgid "Crispen edges in linear light"
+msgstr "Rifinisci i bordi in luce lineare"
+
+msgid "Thin edges"
+msgstr "Assottiglia i bordi"
+
+msgid "Thin edges strength"
+msgstr "Intensità dell'assottigliamento dei bordi"
+
+msgid "Enhance detail"
+msgstr "Migliora i dettagli"
+
+msgid "Enhance detail strength"
+msgstr "Intensità del miglioramento dei dettagli"
+
+msgid "Anti-bloating filter"
+msgstr "Filtro anti-bloating"
+
+msgid "Anti-bloating strength"
+msgstr "Intensità anti-bloating"
+
+msgid "Anti-ringing filter"
+msgstr "Filtro anti-ringing"
+
+msgid "Soften edges"
+msgstr "Ammorbidisci i bordi"
+
+msgid "Soften edges strength"
+msgstr "Intensità dell'ammorbidimento dei bordi"
+
+msgid "Add grain"
+msgstr "Aggiungi grana"
+
+msgid "Add grain strength"
+msgstr "Intensità della grana"
+
+msgid "Refine only once after upscaling"
+msgstr "Rifinisci solo una volta dopo l'upscaling"
+
+msgid "Optimize subtitles for performance instead of quality"
+msgstr "Ottimizza i sottotitoli per le prestazioni invece che per la qualità"
+
+msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
+msgstr "Usa l'upscaling del croma DXVA con la decodifica DXVA nativa"
+
+msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
+msgstr "Usa l'upscaling del croma DXVA con il deinterlacciamento DXVA"
+
+msgid "Don't use linear light for dithering"
+msgstr "Non usare la luce lineare per il dithering"
+
+msgid "Don't analyze gradient angles for debanding"
+msgstr "Non analizzare gli angoli dei gradienti per il debanding"
+
+msgid "Don't rerender frames when fade in / out is detected"
+msgstr "Non ridisegnare i fotogrammi quando viene rilevata una dissolvenza"
+
+msgid "Scale chroma separately, if it saves performance"
+msgstr "Scala il croma separatamente, se fa risparmiare prestazioni"
+
+msgid "Compromise on HDR tone & gamut mapping accuracy"
+msgstr "Compromesso sulla precisione del tone e gamut mapping HDR"
+
+msgid "Compromise on HDR luminance channel quality"
+msgstr "Compromesso sulla qualità del canale di luminanza HDR"
+
+msgid "Don't measure HDR frame peak luminance"
+msgstr "Non misurare la luminanza di picco dei fotogrammi HDR"
+
+msgid "Lose BTB and WTW if it improves performance"
+msgstr "Perdi BTB e WTW se migliora le prestazioni"
+
+msgid "Don't use linear light for smooth motion frame blending"
+msgstr "Non usare la luce lineare per la fusione dei fotogrammi del movimento fluido"
+
+msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgstr "Usa un buffer del croma a 10 bit invece di 16 bit"
+
+msgid "Use 10-bit image buffer instead of 16-bit"
+msgstr "Usa un buffer dell'immagine a 10 bit invece di 16 bit"
+
+msgid "Run custom pixel shaders in video levels instead of PC levels"
+msgstr "Esegui i pixel shader personalizzati in livelli video invece che PC"
+
+msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgstr "Salva i risultati dei pixel shader personalizzati in un buffer a 16 bit invece di 32 bit"
+
+msgid "Should not be used"
+msgstr "Non dovrebbe essere usato"
+
+msgid "Use half frame rate for DXVA deinterlacing"
+msgstr "Usa metà frequenza fotogrammi per il deinterlacciamento DXVA"
+
+msgid "Trust DXVA color & levels conversion"
+msgstr "Fidati della conversione di colore e livelli di DXVA"
+
+msgid "madVR  HDR"
+msgstr "madVR  HDR"
+
+msgid "madVR  Calibration"
+msgstr "madVR  Calibrazione"
+
+msgid "madVR  Properties"
+msgstr "madVR  Proprietà"
+
+msgid "madVR  Smooth motion"
+msgstr "madVR  Movimento fluido"
+
+msgid "madVR  Upscaling refinement"
+msgstr "madVR  Rifinitura dell'upscaling"
+
+msgid "madVR  Image enhancements"
+msgstr "madVR  Miglioramenti dell'immagine"
+
+msgid "madVR  Display modes"
+msgstr "madVR  Modalità di visualizzazione"
+
+msgid "madVR  Trade quality for performance"
+msgstr "madVR  Qualità per prestazioni"
+
+msgid "madVR settings"
+msgstr "Impostazioni di madVR"
+
+msgid "Several madVR devices match this display"
+msgstr "Più dispositivi madVR corrispondono a questo schermo"
+
+msgid "Can't read this display's EDID"
+msgstr "Impossibile leggere l'EDID di questo schermo"
+
+msgid "This display isn't in madVR's devices yet"
+msgstr "Questo schermo non è ancora tra i dispositivi di madVR"
+
+msgid "On"
+msgstr "Attivato"
+
+msgid "Step auto"
+msgstr "Passo auto"
+
+msgid "Bitstreaming (S/PDIF, HDMI)"
+msgstr "Bitstreaming (S/PDIF, HDMI)"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC3)"
+msgstr "Dolby Digital Plus (E-AC3)"
+
+msgid "Fallback to PCM if not supported"
+msgstr "Ripiega su PCM se non supportato"
+
+msgid "Dynamic range compression"
+msgstr "Compressione della gamma dinamica"
+
+msgid "DRC (AC-3, E-AC3)"
+msgstr "DRC (AC-3, E-AC3)"
+
+msgid "DRC level"
+msgstr "Livello DRC"
+
+msgid "Options"
+msgstr "Opzioni"
+
+msgid "Auto A/V sync correction"
+msgstr "Correzione automatica della sincronia A/V"
+
+msgid "Standard channel layouts"
+msgstr "Disposizioni dei canali standard"
+
+msgid "Expand mono to stereo"
+msgstr "Espandi mono in stereo"
+
+msgid "Expand 6.1 to 7.1"
+msgstr "Espandi 6.1 in 7.1"
+
+msgid "Legacy 5.1 layout"
+msgstr "Disposizione 5.1 legacy"
+
+msgid "Audio delay"
+msgstr "Ritardo audio"
+
+msgid "Delay"
+msgstr "Ritardo"
+
+msgid "Output formats"
+msgstr "Formati di uscita"
+
+msgid "16-bit integer"
+msgstr "Intero a 16 bit"
+
+msgid "24-bit integer"
+msgstr "Intero a 24 bit"
+
+msgid "32-bit integer"
+msgstr "Intero a 32 bit"
+
+msgid "8-bit integer"
+msgstr "Intero a 8 bit"
+
+msgid "32-bit floating point"
+msgstr "Virgola mobile a 32 bit"
+
+msgid "Dithering for 16-bit output"
+msgstr "Dithering per uscita a 16 bit"
+
+msgid "Hardware decoding"
+msgstr "Decodifica hardware"
+
+msgid "Hardware decoder"
+msgstr "Decoder hardware"
+
+msgid "None"
+msgstr "Nessuno"
+
+msgid "Use hardware for"
+msgstr "Usa l'hardware per"
+
+msgid "HD (up to 1080p)"
+msgstr "HD (fino a 1080p)"
+
+msgid "UHD (4K)"
+msgstr "UHD (4K)"
+
+msgid "Auto (same as input)"
+msgstr "Auto (come l'ingresso)"
+
+msgid "Limited (16-235)"
+msgstr "Limitata (16-235)"
+
+msgid "Full (0-255)"
+msgstr "Completa (0-255)"
+
+msgid "Dithering"
+msgstr "Dithering"
+
+msgid "Ordered"
+msgstr "Ordinato"
+
+msgid "Random"
+msgstr "Casuale"
+
+msgid "Deinterlacing"
+msgstr "Deinterlacciamento"
+
+msgid "Deinterlacing mode"
+msgstr "Modalità di deinterlacciamento"
+
+msgid "Aggressive"
+msgstr "Aggressivo"
+
+msgid "Force"
+msgstr "Forza"
+
+msgid "not in use"
+msgstr "non in uso"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "Full range"
+msgstr "Gamma completa"
+
+msgid "Decoding everything"
+msgstr "Viene decodificato tutto"
+
+msgid "The previous values are back"
+msgstr "I valori precedenti sono tornati"
+
+msgid "Already at madVR's defaults"
+msgstr "Già ai valori predefiniti di madVR"
+
+msgid "Reset done: OK to undo"
+msgstr "Ripristinato: OK per annullare"
+
+msgid "Left"
+msgstr "Sinistra"
+
+msgid "Right"
+msgstr "Destra"
+
+msgid "Up"
+msgstr "Su"
+
+msgid "Down"
+msgstr "Giù"
+
+msgid "OK is used by the menus"
+msgstr "OK è usato dai menu"
+
+msgid "Use a single key (no Ctrl / Shift / Alt)"
+msgstr "Usa un solo tasto (senza Ctrl / Maiusc / Alt)"
+
+msgid "Arrows are used by the menus here"
+msgstr "Qui le frecce sono usate dai menu"
+
+msgid "Nothing"
+msgstr "Niente"
+
+msgid "MPC-HC's own key"
+msgstr "Tasto proprio di MPC-HC"
+
+msgid "Seek back"
+msgstr "Cerca indietro"
+
+msgid "Seek forward"
+msgstr "Cerca avanti"
+
+msgid "Chapters list"
+msgstr "Elenco capitoli"
+
+msgid "TV options"
+msgstr "Opzioni TV"
+
+msgid "Press OK again to reset all TV options"
+msgstr "Premi di nuovo OK per ripristinare tutte le opzioni TV"
+
+msgid "Reset TV options to defaults"
+msgstr "Ripristina le opzioni TV predefinite"
+
+msgid "Other options"
+msgstr "Altre opzioni"
+
+msgid "Advanced (mouse)"
+msgstr "Avanzate (mouse)"
+
+msgid "Backup and restore"
+msgstr "Backup e ripristino"
+
+msgid "Switch to Desktop Mode"
+msgstr "Passa alla modalità Desktop"
+
+msgid "Exit fullscreen"
+msgstr "Esci da schermo intero"
+
+msgid "Enter fullscreen"
+msgstr "Schermo intero"
+
+msgid "Restart player"
+msgstr "Riavvia il lettore"
+
+msgid "This file has no chapters"
+msgstr "Questo file non ha capitoli"
+
+msgid "Backup"
+msgstr "Backup"
+
+msgid "Made"
+msgstr "Creato"
+
+msgid "Made on another PC"
+msgstr "Creato su un altro PC"
+
+msgid "madVR in the backup"
+msgstr "madVR nel backup"
+
+msgid "Restore"
+msgstr "Ripristina"
+
+msgid "Back up"
+msgstr "Esegui backup"
+
+msgid "Not in this backup"
+msgstr "Non in questo backup"
+
+msgid "madVR not found"
+msgstr "madVR non trovato"
+
+msgid "No shader files"
+msgstr "Nessun file di shader"
+
+msgid "Nothing saved yet"
+msgstr "Ancora nulla di salvato"
+
+msgid "Defaults, nothing to back up"
+msgstr "Valori predefiniti, niente da salvare"
+
+msgid "Keep this PC's audio and display devices"
+msgstr "Mantieni i dispositivi audio e video di questo PC"
+
+msgid "This backup is from another PC: its audio output and display devices may not be here."
+msgstr "Questo backup viene da un altro PC: la sua uscita audio e i suoi schermi potrebbero non esserci qui."
+
+msgid "madVR's display settings belong to its displays"
+msgstr "Le impostazioni di visualizzazione di madVR appartengono ai suoi schermi"
+
+msgid "Restart the player now to finish"
+msgstr "Riavvia ora il lettore per completare"
+
+msgid "Press OK again to restore"
+msgstr "Premi di nuovo OK per ripristinare"
+
+msgid "Restore selected items"
+msgstr "Ripristina gli elementi selezionati"
+
+msgid "madVR and files at once; the rest when the player restarts"
+msgstr "madVR e i file subito; il resto al riavvio del lettore"
+
+msgid "Back up selected items"
+msgstr "Esegui il backup degli elementi selezionati"
+
+msgid "Saves one backup file with the selected items"
+msgstr "Salva un unico file di backup con gli elementi selezionati"
+
+msgid "Restore from a backup"
+msgstr "Ripristina da un backup"
+
+msgid "Pick a backup, then which of its parts to restore"
+msgstr "Scegli un backup, poi quali parti ripristinare"
+
+msgid "Folder"
+msgstr "Cartella"
+
+msgid "MPC-HC options"
+msgstr "Opzioni di MPC-HC"
+
+msgid "madVR settings window"
+msgstr "Finestra delle impostazioni di madVR"
+
+msgid "LAV Video settings window"
+msgstr "Finestra delle impostazioni di LAV Video"
+
+msgid "LAV Audio settings window"
+msgstr "Finestra delle impostazioni di LAV Audio"
+
+msgid "Audio decoder (LAV)"
+msgstr "Decoder audio (LAV)"
+
+msgid "No audio tracks to choose from"
+msgstr "Nessuna traccia audio da scegliere"
+
+msgid "Subtitle style"
+msgstr "Stile dei sottotitoli"
+
+msgid "Subtitle delay"
+msgstr "Ritardo sottotitoli"
+
+msgid "Subtitles can't be switched here"
+msgstr "Qui non si possono cambiare i sottotitoli"
+
+msgid "Needs MPC-HC's own subtitle renderer (Output = madVR)"
+msgstr "Richiede il renderer di sottotitoli di MPC-HC (Uscita = madVR)"
+
+msgid "Add 2160p (4K) modes"
+msgstr "Aggiungi modalità 2160p (4K)"
+
+msgid "Add 1440p modes"
+msgstr "Aggiungi modalità 1440p"
+
+msgid "Add 1080p modes"
+msgstr "Aggiungi modalità 1080p"
+
+msgid "Add current resolution"
+msgstr "Aggiungi la risoluzione attuale"
+
+msgid "Add current mode only"
+msgstr "Aggiungi solo la modalità attuale"
+
+msgid "not offered by this display"
+msgstr "non offerta da questo schermo"
+
+msgid "Clear list"
+msgstr "Svuota l'elenco"
+
+msgid "Reset this page to madVR's defaults"
+msgstr "Riporta questa pagina ai valori predefiniti di madVR"
+
+msgid "Image enhancements"
+msgstr "Miglioramenti dell'immagine"
+
+msgid "Upscaling refinement"
+msgstr "Rifinitura dell'upscaling"
+
+msgid "Trade quality for performance"
+msgstr "Qualità per prestazioni"
+
+msgid "Display in use"
+msgstr "Schermo in uso"
+
+msgid "madVR settings not available"
+msgstr "Impostazioni di madVR non disponibili"
+
+msgid "Properties"
+msgstr "Proprietà"
+
+msgid "Display modes"
+msgstr "Modalità di visualizzazione"
+
+msgid "none (no switching)"
+msgstr "nessuna (nessun cambio)"
+
+msgid "Tools"
+msgstr "Strumenti"
+
+msgid "Statistics (Ctrl+J)"
+msgstr "Statistiche (Ctrl+J)"
+
+msgid "madVR settings window (mouse)"
+msgstr "Finestra delle impostazioni di madVR (mouse)"
+
+msgid "Video renderer"
+msgstr "Renderer video"
+
+msgid "Restart playback to apply"
+msgstr "Riavvia la riproduzione per applicare"
+
+msgid "Reopens this file at the same place with the new renderer"
+msgstr "Riapre questo file nello stesso punto con il nuovo renderer"
+
+msgid "Renderer changes apply from the next file"
+msgstr "I cambi di renderer valgono dal file successivo"
+
+msgid "Video decoder (LAV)"
+msgstr "Decoder video (LAV)"
+
+msgid "Pixel shaders"
+msgstr "Pixel shader"
+
+msgid "None chosen (Play > Shaders)"
+msgstr "Nessuno scelto (Riproduci > Shader)"
+
+msgid "LAV Video isn't playing anything"
+msgstr "LAV Video non sta riproducendo nulla"
+
+msgid "LAV Audio isn't playing anything"
+msgstr "LAV Audio non sta riproducendo nulla"
+
+msgid "start a file to change these"
+msgstr "avvia un file per cambiarli"
+
+msgid "Some changes apply from the next file"
+msgstr "Alcune modifiche valgono dal file successivo"
+
+msgid "LAV Video settings window (mouse)"
+msgstr "Finestra delle impostazioni di LAV Video (mouse)"
+
+msgid "LAV Audio settings window (mouse)"
+msgstr "Finestra delle impostazioni di LAV Audio (mouse)"
+
+msgid "Font, size, colour, border and position of the subtitles"
+msgstr "Carattere, dimensione, colore, bordo e posizione dei sottotitoli"
+
+msgid "Right away (nothing is shown)"
+msgstr "Subito (non viene mostrato nulla)"
+
+msgid "Custom text colour"
+msgstr "Colore del testo personalizzato"
+
+msgid "Custom background colour"
+msgstr "Colore di sfondo personalizzato"
+
+msgid "Custom colour"
+msgstr "Colore personalizzato"
+
+msgid "Buttons"
+msgstr "Pulsanti"
+
+msgid "Edit the bar in place"
+msgstr "Modifica la barra sul posto"
+
+msgid "Moving: Up / Down, OK to drop"
+msgstr "Spostamento: Su / Giù, OK per rilasciare"
+
+msgid "Always shown"
+msgstr "Sempre visibile"
+
+msgid "Add a separator"
+msgstr "Aggiungi un separatore"
+
+msgid "Press the key to hold..."
+msgstr "Premi il tasto da tenere premuto..."
+
+msgid "Press a key..."
+msgstr "Premi un tasto..."
+
+msgid "OK: set a key, edit the keys or clear"
+msgstr "OK: imposta un tasto, modifica i tasti o cancella"
+
+msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
+msgstr "OK: imposta un tasto, imposta una pressione prolungata (0,6 s), modifica i tasti o cancella. Frecce e pressioni prolungate funzionano solo con barra e menu nascosti"
+
+msgid "Press OK again to reset the subtitle style"
+msgstr "Premi di nuovo OK per ripristinare lo stile dei sottotitoli"
+
+msgid "Reset subtitle style to defaults"
+msgstr "Ripristina lo stile dei sottotitoli predefinito"
+
+msgid "LAV Video decoder"
+msgstr "Decoder LAV Video"
+
+msgid "LAV Audio decoder"
+msgstr "Decoder LAV Audio"
+
+msgid "Add to the bar"
+msgstr "Aggiungi alla barra"
+
+msgid "Set"
+msgstr "Imposta"
+
+msgid "Set hold"
+msgstr "Imposta pressione prolungata"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "Clear"
+msgstr "Cancella"
+
+msgid "OK remove this mode   Back keep it"
+msgstr "OK rimuovi questa modalità   Indietro tienila"
+
+msgid "Press the key to use   Back cancel"
+msgstr "Premi il tasto da usare   Indietro annulla"
+
+msgid "Pick your own subtitle colour"
+msgstr "Scegli il tuo colore dei sottotitoli"
+
+msgid "Pick your own background colour"
+msgstr "Scegli il tuo colore di sfondo"
+
+msgid "Pick your own accent colour"
+msgstr "Scegli il tuo colore di accento"
+
+msgid "Left / Right show or hide it; OK picks it up to move it"
+msgstr "Sinistra / Destra lo mostra o nasconde; OK lo prende per spostarlo"
+
+msgid "Adds a divider line to the bar; place it with Up / Down"
+msgstr "Aggiunge una linea divisoria alla barra; posizionala con Su / Giù"
+
+msgid "Shows the bar: pick, move, remove and add buttons right on it"
+msgstr "Mostra la barra: scegli, sposta, rimuovi e aggiungi pulsanti direttamente su di essa"
+
+msgid "Adds it at the end of its side of the bar"
+msgstr "Lo aggiunge alla fine del suo lato della barra"
+
+msgid "OK, then press the key to use; Delete clears it"
+msgstr "OK, poi premi il tasto da usare; Canc lo cancella"
+
+msgid "Back to this build's subtitle look"
+msgstr "Torna all'aspetto dei sottotitoli di questa versione"
+
+msgid "Volume (muted)"
+msgstr "Volume (muto)"
+
+msgid "Shaders: on"
+msgstr "Shader: attivi"
+
+msgid "Shaders: off"
+msgstr "Shader: disattivi"
+
+msgid "Add a button or separator   OK open   Back done"
+msgstr "Aggiungi un pulsante o un separatore   OK apri   Indietro fatto"
+
+msgid "This is how your subtitles look"
+msgstr "Ecco come appaiono i tuoi sottotitoli"
+
+msgid "TRACK"
+msgstr "TRACCIA"
+
+msgid "SOURCE"
+msgstr "SORGENTE"
+
+msgid "Custom subtitle colour"
+msgstr "Colore dei sottotitoli personalizzato"
+
+msgid "Custom accent colour"
+msgstr "Colore di accento personalizzato"
+
+msgid "Hue"
+msgstr "Tonalità"
+
+msgid "Saturation"
+msgstr "Saturazione"
+
+msgid "Lightness"
+msgstr "Luminosità"
+
+msgid "A restore is waiting for the player to restart"
+msgstr "Un ripristino attende il riavvio del lettore"
+
+msgid "Not backed up"
+msgstr "Nessun backup"
+
+msgid "T&V Mode"
+msgstr "Modalità T&V"
+
+msgid "&TV"
+msgstr "&TV"
+
+msgid "TV M&inimal"
+msgstr "TV m&inimale"
+
+msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
+msgstr "Benvenuto in MPC-HC TV.\n\nApplicare le impostazioni TV consigliate?\n\nAttivano la modalità TV con il layout TV, lo schermo intero all'apertura, il tema scuro, il logo TV e lo stile dei sottotitoli TV, disattivano i messaggi a schermo di MPC-HC, ricordano la posizione dei file e riprendono all'avvio l'ultimo file non finito (come «Applica le impostazioni TV consigliate» nel programma di installazione).\n\nQuesta copia salva le impostazioni dove lo fa ogni MPC-HC su questo PC, quindi potrebbe sovrascrivere le tue opzioni MPC-HC esistenti.\n\nSì: applicale ora.   No: mantieni le impostazioni attuali (la modalità TV si può attivare in seguito da Visualizza > Modalità TV)."
+
+msgid "(default)"
+msgstr "(predefinito)"
+
+msgid "Blue"
+msgstr "Blu"
+
+msgid "Cyan"
+msgstr "Ciano"
+
+msgid "Teal"
+msgstr "Verde acqua"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Purple"
+msgstr "Viola"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Red"
+msgstr "Rosso"
+
+msgid "Orange"
+msgstr "Arancione"
+
+msgid "Amber"
+msgstr "Ambra"
+
+msgid "Grey"
+msgstr "Grigio"
+
+msgid "Charcoal"
+msgstr "Antracite"
+
+msgid "Black"
+msgstr "Nero"
+
+msgid "Graphite"
+msgstr "Grafite"
+
+msgid "Midnight blue"
+msgstr "Blu notte"
+
+msgid "Slate"
+msgstr "Ardesia"
+
+msgid "Forest"
+msgstr "Foresta"
+
+msgid "Aubergine"
+msgstr "Melanzana"
+
+msgid "Espresso"
+msgstr "Espresso"
+
+msgid "White"
+msgstr "Bianco"
+
+msgid "Light grey"
+msgstr "Grigio chiaro"
+
+msgid "Yellow"
+msgstr "Giallo"
+
+msgid "Pale yellow"
+msgstr "Giallo pallido"
+
+msgid "Outline"
+msgstr "Contorno"
+
+msgid "Opaque box"
+msgstr "Riquadro opaco"
+
+msgid "Window"
+msgstr "Finestra"
+
+msgid "Fast"
+msgstr "Veloce"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Slow"
+msgstr "Lento"
+
+msgid "Fastest"
+msgstr "Il più veloce"
+
+msgid "Slowest"
+msgstr "Il più lento"
+
+msgid "Inside madVR (best for HDR passthrough)"
+msgstr "Dentro madVR (ideale per il passthrough HDR)"
+
+msgid "Own window (smoothest, any renderer)"
+msgstr "Finestra propria (la più fluida, qualsiasi renderer)"
+
+msgid "Remaining"
+msgstr "Rimanente"
+
+msgid "Time only"
+msgstr "Solo l'ora"
+
+msgid "After a short pause"
+msgstr "Dopo una breve pausa"
+
+msgid "Right away"
+msgstr "Subito"
+
+msgid "After OK"
+msgstr "Dopo OK"
+
+msgid "Opens Info"
+msgstr "Apre Info"
+
+msgid "Opens Settings"
+msgstr "Apre Impostazioni"
+
+msgid "Opens the power menu"
+msgstr "Apre il menu di spegnimento"
+
+msgid "Exits fullscreen"
+msgstr "Esce da schermo intero"
+
+msgid "Exits the player"
+msgstr "Chiude il lettore"
+
+msgid "Windows setting"
+msgstr "Impostazione di Windows"
+
+msgid "Do nothing"
+msgstr "Non fare nulla"
+
+msgid "Play the next file in the folder"
+msgstr "Riproduci il file successivo della cartella"
+
+msgid "Go back to the start"
+msgstr "Torna all'inizio"
+
+msgid "Turn the display off"
+msgstr "Spegni lo schermo"
+
+msgid "Show controls when playback starts"
+msgstr "Mostra i controlli all'avvio della riproduzione"
+
+msgid "Show controls when paused"
+msgstr "Mostra i controlli in pausa"
+
+msgid "When seeking, show"
+msgstr "Durante la ricerca, mostra"
+
+msgid "Show controls on mouse move"
+msgstr "Mostra i controlli al movimento del mouse"
+
+msgid "madVR stats button (Ctrl+J)"
+msgstr "Pulsante statistiche madVR (Ctrl+J)"
+
+msgid "Video info button"
+msgstr "Pulsante info video"
+
+msgid "Audio info button"
+msgstr "Pulsante info audio"
+
+msgid "Hide controls after"
+msgstr "Nascondi i controlli dopo"
+
+msgid "Close menus after"
+msgstr "Chiudi i menu dopo"
+
+msgid "Skip back button"
+msgstr "Pulsante di salto indietro"
+
+msgid "Skip forward button"
+msgstr "Pulsante di salto avanti"
+
+msgid "Seek step (Left/Right)"
+msgstr "Passo di ricerca (Sinistra/Destra)"
+
+msgid "Seeking speed-up when holding"
+msgstr "Accelerazione tenendo premuto"
+
+msgid "Subtitle delay step"
+msgstr "Passo del ritardo sottotitoli"
+
+msgid "Audio delay step"
+msgstr "Passo del ritardo audio"
+
+msgid "Menu size"
+msgstr "Dimensione dei menu"
+
+msgid "Control bar size"
+msgstr "Dimensione della barra di controllo"
+
+msgid "Text opacity"
+msgstr "Opacità del testo"
+
+msgid "Accent colour"
+msgstr "Colore di accento"
+
+msgid "Accent brightness"
+msgstr "Luminosità dell'accento"
+
+msgid "Font"
+msgstr "Carattere"
+
+msgid "Menu background opacity"
+msgstr "Opacità dello sfondo dei menu"
+
+msgid "Animations"
+msgstr "Animazioni"
+
+msgid "Key hints"
+msgstr "Suggerimenti dei tasti"
+
+msgid "Time right of the seek line"
+msgstr "Tempo a destra della linea di ricerca"
+
+msgid "Clock on the bar"
+msgstr "Orologio sulla barra"
+
+msgid "\"Ends at\" on the bar"
+msgstr "«Finisce alle» sulla barra"
+
+msgid "Jump when seeking"
+msgstr "Salta durante la ricerca"
+
+msgid "Button name under the selected button"
+msgstr "Nome del pulsante sotto quello selezionato"
+
+msgid "Draw the TV overlay"
+msgstr "Disegna la sovrapposizione TV"
+
+msgid "Smooth playhead"
+msgstr "Punto di riproduzione fluido"
+
+msgid "Smooth seeking when holding"
+msgstr "Ricerca fluida tenendo premuto"
+
+msgid "Pause screen after"
+msgstr "Schermata di pausa dopo"
+
+msgid "Hold OK on the bar"
+msgstr "Tieni premuto OK sulla barra"
+
+msgid "Seeking stops at chapters"
+msgstr "La ricerca si ferma ai capitoli"
+
+msgid "Pause screen"
+msgstr "Schermata di pausa"
+
+msgid "Wrap around at the ends"
+msgstr "Ricomincia dagli estremi"
+
+msgid "Keep going round while held"
+msgstr "Continua a girare tenendo premuto"
+
+msgid "Control bar opacity"
+msgstr "Opacità della barra di controllo"
+
+msgid "Background colour"
+msgstr "Colore di sfondo"
+
+msgid "Control bar icon brightness"
+msgstr "Luminosità delle icone della barra"
+
+msgid "Control bar icon opacity"
+msgstr "Opacità delle icone della barra"
+
+msgid "Back with nothing open"
+msgstr "Indietro senza nulla di aperto"
+
+msgid "Resume the last file on start"
+msgstr "Riprendi l'ultimo file all'avvio"
+
+msgid "Faster when holding Left / Right"
+msgstr "Più veloce tenendo premuto Sinistra / Destra"
+
+msgid "Clock"
+msgstr "Orologio"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "madVR build"
+msgstr "Versione di madVR"
+
+msgid "Choose the file each time"
+msgstr "Scegli il file ogni volta"
+
+msgid "Report playback to the server"
+msgstr "Segnala la riproduzione al server"
+
+msgid "Resume where the server says"
+msgstr "Riprendi dove indica il server"
+
+msgid "Small jump"
+msgstr "Salto breve"
+
+msgid "Medium jump"
+msgstr "Salto medio"
+
+msgid "Big jump"
+msgstr "Salto lungo"
+
+msgid "Size"
+msgstr "Dimensione"
+
+msgid "Text colour"
+msgstr "Colore del testo"
+
+msgid "Border style"
+msgstr "Stile del bordo"
+
+msgid "Outline width"
+msgstr "Larghezza del contorno"
+
+msgid "Outline / box opacity"
+msgstr "Opacità del contorno / riquadro"
+
+msgid "Shadow"
+msgstr "Ombra"
+
+msgid "Shadow opacity"
+msgstr "Opacità dell'ombra"
+
+msgid "Distance from bottom"
+msgstr "Distanza dal fondo"
+
+msgid "Position relative to"
+msgstr "Posizione rispetto a"
+
+msgid "Open files in fullscreen"
+msgstr "Apri i file a schermo intero"
+
+msgid "Remember file position"
+msgstr "Ricorda la posizione del file"
+
+msgid "Leave fullscreen at the end"
+msgstr "Esci da schermo intero alla fine"
+
+msgid "After playback"
+msgstr "Dopo la riproduzione"
+
+msgid "Override styles"
+msgstr "Sostituisci gli stili"
+
+msgid "Never"
+msgstr "Mai"
+
+#, c-format
+msgid "Track %d"
+msgstr "Traccia %d"
+
+msgid "External file"
+msgstr "File esterno"
+
+msgid "Embedded"
+msgstr "Incorporato"
+
+msgid "English"
+msgstr "Inglese"
+
+msgid "Japanese"
+msgstr "Giapponese"
+
+msgid "German"
+msgstr "Tedesco"
+
+msgid "French"
+msgstr "Francese"
+
+msgid "Spanish"
+msgstr "Spagnolo"
+
+msgid "Italian"
+msgstr "Italiano"
+
+msgid "Chinese (Simplified)"
+msgstr "Cinese (semplificato)"
+
+msgid "Chinese (Traditional)"
+msgstr "Cinese (tradizionale)"
+
+msgid "Chinese"
+msgstr "Cinese"
+
+msgid "Korean"
+msgstr "Coreano"
+
+msgid "Russian"
+msgstr "Russo"
+
+msgid "Portuguese"
+msgstr "Portoghese"
+
+msgid "Dutch"
+msgstr "Olandese"
+
+msgid "Swedish"
+msgstr "Svedese"
+
+msgid "Norwegian Bokmål"
+msgstr "Norvegese (bokmål)"
+
+msgid "Norwegian"
+msgstr "Norvegese"
+
+msgid "Danish"
+msgstr "Danese"
+
+msgid "Finnish"
+msgstr "Finlandese"
+
+msgid "Polish"
+msgstr "Polacco"
+
+msgid "Czech"
+msgstr "Ceco"
+
+msgid "Hungarian"
+msgstr "Ungherese"
+
+msgid "Turkish"
+msgstr "Turco"
+
+msgid "Greek"
+msgstr "Greco"
+
+msgid "Hebrew"
+msgstr "Ebraico"
+
+msgid "Arabic"
+msgstr "Arabo"
+
+msgid "Hindi"
+msgstr "Hindi"
+
+msgid "Thai"
+msgstr "Thailandese"
+
+msgid "Vietnamese"
+msgstr "Vietnamita"
+
+msgid "Indonesian"
+msgstr "Indonesiano"
+
+msgid "Malay"
+msgstr "Malese"
+
+msgid "Ukrainian"
+msgstr "Ucraino"
+
+msgid "Romanian"
+msgstr "Rumeno"
+
+msgid "Bulgarian"
+msgstr "Bulgaro"
+
+msgid "Croatian"
+msgstr "Croato"
+
+msgid "Serbian (Latin)"
+msgstr "Serbo (latino)"
+
+msgid "Serbian (Cyrillic)"
+msgstr "Serbo (cirillico)"
+
+msgid "Serbian"
+msgstr "Serbo"
+
+msgid "Slovak"
+msgstr "Slovacco"
+
+msgid "Slovenian"
+msgstr "Sloveno"
+
+msgid "Lithuanian"
+msgstr "Lituano"
+
+msgid "Latvian"
+msgstr "Lettone"
+
+msgid "Estonian"
+msgstr "Estone"
+
+msgid "Icelandic"
+msgstr "Islandese"
+
+msgid "Catalan"
+msgstr "Catalano"
+
+msgid "Basque"
+msgstr "Basco"
+
+msgid "Galician"
+msgstr "Galiziano"
+
+msgid "Persian"
+msgstr "Persiano"
+
+msgid "Tamil"
+msgstr "Tamil"
+
+msgid "Telugu"
+msgstr "Telugu"
+
+msgid "Bangla"
+msgstr "Bengalese"
+
+msgid "Filipino"
+msgstr "Filippino"
+
+msgid "Urdu"
+msgstr "Urdu"
+
+msgid "Irish"
+msgstr "Irlandese"
+
+msgid "Welsh"
+msgstr "Gallese"
+
+msgid "Albanian"
+msgstr "Albanese"
+
+msgid "Macedonian"
+msgstr "Macedone"
+
+msgid "Bosnian (Latin)"
+msgstr "Bosniaco (latino)"
+
+msgid "Georgian"
+msgstr "Georgiano"
+
+msgid "Armenian"
+msgstr "Armeno"
+
+msgid "Kazakh"
+msgstr "Kazako"
+
+msgid "Belarusian"
+msgstr "Bielorusso"
+
+msgid "Maltese"
+msgstr "Maltese"
+
+msgid "Afrikaans"
+msgstr "Afrikaans"
+
+msgid "Malayalam"
+msgstr "Malayalam"
+
+msgid "Kannada"
+msgstr "Kannada"
+
+msgid "Marathi"
+msgstr "Marathi"
+
+msgid "Gujarati"
+msgstr "Gujarati"
+
+msgid "Punjabi"
+msgstr "Punjabi"
+
+msgid "Nepali"
+msgstr "Nepalese"
+
+msgid "Sinhala"
+msgstr "Singalese"
+
+msgid "Khmer"
+msgstr "Khmer"
+
+msgid "Lao"
+msgstr "Lao"
+
+msgid "Burmese"
+msgstr "Birmano"
+
+msgid "Mongolian"
+msgstr "Mongolo"
+
+msgid "Tatar"
+msgstr "Tataro"
+
+msgid "Latin"
+msgstr "Latino"
+
+msgid "balanced"
+msgstr "bilanciato"
+
+msgid "low"
+msgstr "basso"
+
+msgid "medium"
+msgstr "medio"
+
+msgid "high"
+msgstr "alto"
+
+msgid "extreme"
+msgstr "estremo"
+
+msgid "insane"
+msgstr "folle"
+
+msgid "... or nits"
+msgstr "... o nit"
+
+msgid "... are below"
+msgstr "... sono sotto"
+
+msgid "side-by-side"
+msgstr "affiancato"
+
+msgid "top-and-bottom"
+msgstr "sopra e sotto"
+
+msgid "... or if refresh is a multiple of the frame rate"
+msgstr "... o se la frequenza di aggiornamento è un multiplo della frequenza fotogrammi"
+
+msgid "Shown"
+msgstr "Visibile"
+
+msgid "Hidden"
+msgstr "Nascosto"

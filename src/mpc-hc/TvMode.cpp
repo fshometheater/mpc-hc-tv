@@ -20,6 +20,7 @@
 
 #include "stdafx.h"
 #include "TvMode.h"
+#include "TvLang.h"
 #include "TvMenu.h"
 #include "TvMadVrVersion.h"
 #include "TvPrivacy.h"
@@ -623,7 +624,7 @@ void CTvMode::AddMissingMenuItems(CMenu* pMenu)
     auto has = [pMenu](UINT id) { return pMenu->GetMenuState(id, MF_BYCOMMAND) != static_cast<UINT>(-1); };
     if (has(ID_VIEW_FULLSCREEN) && !has(ID_TV_MODE)) {
         const UINT pos = CMPCThemeMenu::getPosFromID(pMenu, ID_VIEW_FULLSCREEN);
-        if (pMenu->InsertMenu(pos + 1, MF_BYPOSITION | MF_STRING, ID_TV_MODE, L"T&V Mode") && themed) {
+        if (pMenu->InsertMenu(pos + 1, MF_BYPOSITION | MF_STRING, ID_TV_MODE, TvText(L"T&V Mode")) && themed) {
             CMPCThemeMenu::fulfillThemeReqsItem(pMenu, ID_TV_MODE, true);
         }
     }
@@ -634,10 +635,10 @@ void CTvMode::AddMissingMenuItems(CMenu* pMenu)
                 last = std::max(last, CMPCThemeMenu::getPosFromID(pMenu, id));
             }
         }
-        if (pMenu->InsertMenu(last + 1, MF_BYPOSITION | MF_STRING, ID_VIEW_PRESETS_TV, L"&TV") && themed) {
+        if (pMenu->InsertMenu(last + 1, MF_BYPOSITION | MF_STRING, ID_VIEW_PRESETS_TV, TvText(L"&TV")) && themed) {
             CMPCThemeMenu::fulfillThemeReqsItem(pMenu, ID_VIEW_PRESETS_TV, true);
         }
-        if (pMenu->InsertMenu(last + 2, MF_BYPOSITION | MF_STRING, ID_VIEW_PRESETS_TV_MINIMAL, L"TV M&inimal") && themed) {
+        if (pMenu->InsertMenu(last + 2, MF_BYPOSITION | MF_STRING, ID_VIEW_PRESETS_TV_MINIMAL, TvText(L"TV M&inimal")) && themed) {
             CMPCThemeMenu::fulfillThemeReqsItem(pMenu, ID_VIEW_PRESETS_TV_MINIMAL, true);
         }
     }
@@ -664,7 +665,7 @@ void CTvMode::AskRecommendedOnFirstPortableStart()
         return; // installed: the installer had the box
     }
     SetInt(_T("PortableAsked"), 1);
-    const int answer = ::MessageBoxW(nullptr,
+    const int answer = ::MessageBoxW(nullptr, TvText(
         L"Welcome to MPC-HC TV.\n\n"
         L"Apply the recommended TV settings?\n\n"
         L"They turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV "
@@ -672,7 +673,7 @@ void CTvMode::AskRecommendedOnFirstPortableStart()
         L"unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\n"
         L"This copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing "
         L"MPC-HC options.\n\n"
-        L"Yes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode).",
+        L"Yes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."),
         L"MPC-HC TV", MB_YESNO | MB_ICONQUESTION | MB_SETFOREGROUND);
     if (answer == IDYES) {
         SetInt(_T("ApplyRecommended"), 1); // picked up right after, as the installer's request
@@ -1130,8 +1131,9 @@ CStringW CTvMode::ValueTextFor(TvOpt opt, int v)
             }
             break;
     }
+    s = TvText(s); // shown only, so the value in the interface language
     if (v == d.def) {
-        s += L" (default)";
+        s += TvText(L" (default)");
     }
     return s;
 }

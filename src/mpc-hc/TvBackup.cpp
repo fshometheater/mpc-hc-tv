@@ -20,6 +20,7 @@
 
 #include "stdafx.h"
 #include "TvBackup.h"
+#include "TvLang.h"
 #include "TvMadVrVersion.h"
 #include "TvPrivacy.h"
 #include "mplayerc.h"
@@ -1087,19 +1088,27 @@ bool CTvBackup::Export(const CStringW& path, const bool parts[PartCount], IUnkno
     }
     const int slash = path.ReverseFind(L'\\');
     if (!written || !WriteLines(path, lines)) {
-        message = written ? L"Couldn't write the backup file" : L"Nothing to back up";
+        message = TvText(written ? L"Couldn't write the backup file" : L"Nothing to back up");
         return false;
     }
-    message.Format(L"Saved %d part%s", written, written == 1 ? L"" : L"s");
+    // "Saved to <file>; 6 parts; 3 files": one piece per fact, each translated whole
+    auto add = [&message](LPCWSTR one, LPCWSTR many, int n) {
+        CStringW s;
+        s.Format(TvFmt(n == 1 ? one : many), n);
+        message += L"; " + s;
+    };
+    message.Format(TvFmt(L"Saved to %s"), path.Mid(slash + 1).GetString());
+    add(L"%d part", L"%d parts", written);
     if (files) {
-        message.AppendFormat(L" and %d file%s", files, files == 1 ? L"" : L"s");
+        add(L"%d file", L"%d files", files);
     }
-    message += L" to " + path.Mid(slash + 1);
     if (tooBig) {
-        message.AppendFormat(L" (%d file%s left out: too big for one backup)", tooBig, tooBig == 1 ? L"" : L"s");
+        add(L"%d file left out (too big for one backup)", L"%d files left out (too big for one backup)", tooBig);
     }
     if (!skipped.IsEmpty()) {
-        message += L" (not available: " + skipped + L")";
+        CStringW s;
+        s.Format(TvFmt(L"not available: %s"), skipped.GetString());
+        message += L"; " + s;
     }
     return true;
 }
@@ -1363,7 +1372,7 @@ bool CTvBackup::Import(const CStringW& path, const bool parts[PartCount], bool k
         const CStringW stagedPath = StagedPath();
         SHCreateDirectoryExW(nullptr, stagedPath.Left(stagedPath.ReverseFind(L'\\')), nullptr);
         if (!WriteLines(stagedPath, staged)) {
-            message = L"Couldn't prepare the restore";
+            message = TvText(L"Couldn't prepare the restore");
             return false;
         }
         AfxGetProfile().WriteString(kTvSection, kPendingValue, stagedPath);
@@ -1374,41 +1383,38 @@ bool CTvBackup::Import(const CStringW& path, const bool parts[PartCount], bool k
     auto add = [&m](const CStringW& s) {
         m += m.IsEmpty() ? s : L"; " + s;
     };
+    auto addCount = [&add](LPCWSTR one, LPCWSTR many, int n) {
+        CStringW s;
+        s.Format(TvFmt(n == 1 ? one : many), n);
+        add(s);
+    };
     if (madVrDone) {
-        add(L"madVR restored");
+        add(TvText(L"madVR restored"));
     } else if (madVrFailed) {
-        add(L"madVR couldn't be restored");
+        add(TvText(L"madVR couldn't be restored"));
     }
     if (filesPut) {
-        CStringW s;
-        s.Format(L"%d file%s put back", filesPut, filesPut == 1 ? L"" : L"s");
-        add(s);
+        addCount(L"%d file put back", L"%d files put back", filesPut);
     }
     if (filesElsewhere) {
-        CStringW s;
-        s.Format(L"%d file%s saved in Documents\\MPC-HC TV instead%s", filesElsewhere, filesElsewhere == 1 ? L"" : L"s",
-                 shaderFallback.IsEmpty() ? L"" : L" (copy the shader files into the player's Shaders folder)");
-        add(s);
+        addCount(L"%d file saved in Documents\\MPC-HC TV instead", L"%d files saved in Documents\\MPC-HC TV instead", filesElsewhere);
+        if (!shaderFallback.IsEmpty()) {
+            add(TvText(L"copy the shader files into the player's Shaders folder"));
+        }
     }
     if (stagedParts > 0) {
-        CStringW s;
-        s.Format(L"%d part%s restored when the player restarts", stagedParts, stagedParts == 1 ? L"" : L"s");
-        add(s);
+        addCount(L"%d part restored when the player restarts", L"%d parts restored when the player restarts", stagedParts);
     }
-    if (valuesLeftOut || filesLeftOut) {
-        // network locations, access keys, filters that aren't on this PC, unexpected files
-        CStringW s = L"left out for safety:";
-        if (valuesLeftOut) {
-            s.AppendFormat(L" %d setting%s", valuesLeftOut, valuesLeftOut == 1 ? L"" : L"s");
-        }
-        if (filesLeftOut) {
-            s.AppendFormat(L"%s %d file%s", valuesLeftOut ? L"," : L"", filesLeftOut, filesLeftOut == 1 ? L"" : L"s");
-        }
-        add(s);
+    // network locations, access keys, filters that aren't on this PC, unexpected files
+    if (valuesLeftOut) {
+        addCount(L"%d setting left out for safety", L"%d settings left out for safety", valuesLeftOut);
+    }
+    if (filesLeftOut) {
+        addCount(L"%d file left out for safety", L"%d files left out for safety", filesLeftOut);
     }
     const bool any = madVrDone || stagedParts > 0 || filesPut > 0 || filesElsewhere > 0 ||
                      (parts[ShaderFiles] || parts[MadVr]); // files already in place count too
-    message = m.IsEmpty() ? CStringW(any ? L"Already as in the backup" : L"Nothing selected to restore") : m;
+    message = m.IsEmpty() ? CStringW(TvText(any ? L"Already as in the backup" : L"Nothing selected to restore")) : m;
     return any;
 }
 

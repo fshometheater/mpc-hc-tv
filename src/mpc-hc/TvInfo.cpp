@@ -169,7 +169,7 @@ namespace
         constexpr int kMaxRequests = 256;
         HINTERNET net = InternetOpenW(L"MPC-HC TV", INTERNET_OPEN_TYPE_PRECONFIG, nullptr, nullptr, 0);
         if (!net) {
-            error = L"MediaInfo: no network access for " + WithoutQuery(url);
+            error.Format(TvFmt(L"MediaInfo: no network access for %s"), WithoutQuery(url).GetString());
             return false;
         }
         DWORD timeout = 8000;
@@ -216,7 +216,7 @@ namespace
         DWORD got = 0;
         if (!readAt(0, got)) {
             InternetCloseHandle(net);
-            error = L"MediaInfo could not read the stream " + WithoutQuery(url);
+            error.Format(TvFmt(L"MediaInfo could not read the stream %s"), WithoutQuery(url).GetString());
             return false;
         }
         const MediaInfo_int64u size = total ? total : static_cast<MediaInfo_int64u>(-1);
@@ -292,7 +292,11 @@ namespace
             if (web ? !OpenFromWeb(mi, job->path, job->cancel, webError) : mi.Open(std::wstring(job->path.GetString())) == 0) {
                 // with the path, so a launcher's way of passing the file (a URL, a mapped share) is visible;
                 // a web address without its query string (it can carry an access key)
-                job->snap.error = web ? webError : L"MediaInfo could not read " + job->path;
+                if (web) {
+                    job->snap.error = webError;
+                } else {
+                    job->snap.error.Format(TvFmt(L"MediaInfo could not read %s"), job->path.GetString());
+                }
             } else {
                 std::vector<MiStream> general;
                 ReadStreams(mi, MediaInfoDLL::Stream_General, general);
@@ -517,7 +521,7 @@ namespace
             case NV_COLOR_FORMAT_YUV422: s.format = L"YCbCr 4:2:2"; break;
             case NV_COLOR_FORMAT_YUV444: s.format = L"YCbCr 4:4:4"; break;
             case NV_COLOR_FORMAT_YUV420: s.format = L"YCbCr 4:2:0"; break;
-            default: s.format.Format(L"Format %u", cd.data.colorFormat); break;
+            default: s.format.Format(TvFmt(L"Format %u"), cd.data.colorFormat); break;
         }
         switch (cd.data.bpc) {
             case NV_BPC_6: s.bpc = 6; break;
@@ -535,7 +539,7 @@ namespace
             case NV_COLOR_COLORIMETRY_BT2020RGB: s.colorimetry = L"BT.2020 RGB"; break;
             case NV_COLOR_COLORIMETRY_BT2020YCC: s.colorimetry = L"BT.2020 YCC"; break;
             case NV_COLOR_COLORIMETRY_BT2020cYCC: s.colorimetry = L"BT.2020 cYCC"; break;
-            default: s.colorimetry.Format(L"Colorimetry %u", cd.data.colorimetry); break;
+            default: s.colorimetry.Format(TvFmt(L"Colorimetry %u"), cd.data.colorimetry); break;
         }
         return s;
     }
@@ -551,7 +555,7 @@ namespace
                 return L"scRGB (linear)";
             default: {
                 CStringW s;
-                s.Format(L"Other (%d)", static_cast<int>(cs));
+                s.Format(TvFmt(L"Other (%d)"), static_cast<int>(cs));
                 return s;
             }
         }
@@ -715,7 +719,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
         CStringW out = hdrKnown ? CStringW(hdr ? L"HDR" : L"SDR") : CStringW();
         if (d.haveDxgi) {
             CStringW bits;
-            bits.Format(L"%d-bit", d.bitsPerColor);
+            bits.Format(TvFmt(L"%d-bit"), d.bitsPerColor);
             out = out.IsEmpty() ? bits : out + kDot + bits;
         }
         chip(row2, L"OUTPUT", out);
@@ -728,7 +732,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
             CStringW sig = nv.format;
             if (nv.bpc > 0) {
                 CStringW b;
-                b.Format(L"%d-bit", nv.bpc);
+                b.Format(TvFmt(L"%d-bit"), nv.bpc);
                 sig += CStringW(kDot) + b;
             }
             if (!nv.range.IsEmpty()) {
@@ -771,7 +775,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
         const HRESULT hrOut = pLav->GetOutputDetails(&outFmt, &outCh, &outRate, &outMask);
         if (hrOut == S_FALSE) {
             chip(row2, L"DECODING", L"None (bitstreaming)");
-            CStringW o = L"Bitstream to receiver";
+            CStringW o = TvText(L"Bitstream to receiver");
             if (codec && *codec) {
                 o += CStringW(kDot) + BitstreamName(codec);
             }
@@ -925,7 +929,7 @@ void CTvInfo::AddDisplay(CMainFrame* pMainFrame, int level, std::vector<TvInfoLi
     }
     if (d.haveDxgi) {
         CStringW bits;
-        bits.Format(L"%d-bit", d.bitsPerColor);
+        bits.Format(TvFmt(L"%d-bit"), d.bitsPerColor);
         Add(lines, L"Bit depth", bits);
         if (level >= 1) {
             Add(lines, L"Colour space", ColorSpaceName(d.colorSpace));
@@ -938,7 +942,7 @@ void CTvInfo::AddDisplay(CMainFrame* pMainFrame, int level, std::vector<TvInfoLi
             Add(lines, L"Signal format", nv.format);
             if (nv.bpc > 0) {
                 CStringW b;
-                b.Format(L"%d-bit", nv.bpc);
+                b.Format(TvFmt(L"%d-bit"), nv.bpc);
                 Add(lines, L"Signal bit depth", b);
             }
             Add(lines, L"Signal range", nv.range);
@@ -951,7 +955,7 @@ void CTvInfo::AddDisplay(CMainFrame* pMainFrame, int level, std::vector<TvInfoLi
         Add(lines, L"Display", Join(d.friendlyName, d.deviceName.IsEmpty() ? CStringW() : L"(" + d.deviceName + L")"));
         if (d.haveDxgi && d.maxLuminance > 0.0f) {
             CStringW lum;
-            lum.Format(L"%.0f nits (as reported by the display)", d.maxLuminance);
+            lum.Format(TvFmt(L"%.0f nits (as reported by the display)"), d.maxLuminance);
             Add(lines, L"Peak brightness", lum);
         }
     }
@@ -1024,7 +1028,11 @@ void CTvInfo::AddAudioPlayback(CMainFrame* pMainFrame, int level, std::vector<Tv
     const bool haveOutput = hrOut == S_OK;
     if (hrOut == S_FALSE) {
         // LAV returns S_FALSE while it bitstreams
-        Add(lines, L"Output", L"Bitstreaming " + (codec && *codec ? BitstreamName(codec) : CStringW()) + L" (passthrough to the receiver)");
+        {
+            CStringW o;
+            o.Format(TvFmt(L"Bitstreaming %s (passthrough to the receiver)"), codec && *codec ? BitstreamName(codec).GetString() : L"");
+            Add(lines, L"Output", o);
+        }
         return;
     }
     if (haveDecode && codec) {

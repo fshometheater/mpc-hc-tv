@@ -20,9 +20,15 @@
 
 #pragma once
 
-// TV Mode's text in the player's interface language, for the words MPC-HC's own translations
-// already have (its string table, e.g. "Audio", "Subtitles", "Chapters"). Everything else, and
-// every text while the interface is English, comes back unchanged. All-capital texts ("PAUSED",
+// TV Mode's text in the player's interface language. Translations come from
+// Lang\mpc-hc-tv.<language>.po next to the player's own Lang\mpcresources.<language>.dll
+// (keyed by the English text), then from MPC-HC's own string table for the words it already
+// has ("Audio", "Subtitles", "Chapters"...). Anything without a translation, and every text
+// while the interface is English, comes back unchanged. All-capital texts ("PAUSED",
 // "FRAME RATE") come back in capitals. The result stays valid for the life of the program.
 // Safe to call from any thread.
 LPCWSTR TvText(LPCWSTR english);
+
+// The same for a format string ("Chapter %d"): a translation is used only if its % conversions
+// are exactly the English ones, in the same order, so it can't break the Format call.
+LPCWSTR TvFmt(LPCWSTR englishFormat);

@@ -820,7 +820,7 @@ namespace
             return name;
         }
         CStringW s;
-        s.Format(L"Key 0x%02X", vk);
+        s.Format(TvFmt(L"Key 0x%02X"), vk);
         return s;
     }
     const OptionSection kOptionSections[] = {
@@ -986,10 +986,22 @@ namespace
         DeleteObject(br);
     }
 
+    // TV Mode's own English text is drawn (and measured) in the interface language (TvText). Text from the
+    // file or the PC (titles, track and chapter names, file names) is drawn as it is, inside a RawText scope.
+    thread_local bool t_rawText = false;
+    struct RawText {
+        bool old;
+        explicit RawText(bool on) : old(t_rawText) { t_rawText = on || old; }
+        ~RawText() { t_rawText = old; }
+        RawText(const RawText&) = delete;
+        RawText& operator=(const RawText&) = delete;
+    };
+    LPCWSTR TvShown(LPCWSTR text) { return t_rawText ? text : TvText(text); }
+
     void DrawLine(HDC hdc, HFONT font, COLORREF color, LPCWSTR text, RECT r, UINT align) {
         SelectObject(hdc, font);
         SetTextColor(hdc, color);
-        DrawTextW(hdc, text, -1, &r, align | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
+        DrawTextW(hdc, TvShown(text), -1, &r, align | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
     }
 
     // A short text under a 2x2 transform `m` (slanted / flattened letters), with the centre of its ink
@@ -1189,7 +1201,7 @@ namespace
         // so it measured too short and DrawText cut the end off with "...".
         SelectObject(hdc, font);
         RECT r = { 0, 0, 0, 0 };
-        DrawTextW(hdc, text, -1, &r, DT_CALCRECT | DT_SINGLELINE | DT_NOPREFIX);
+        DrawTextW(hdc, TvShown(text), -1, &r, DT_CALCRECT | DT_SINGLELINE | DT_NOPREFIX);
         return r.right - r.left;
     }
 
@@ -1256,7 +1268,11 @@ namespace
             return L"";
         }
         const CStringW time = ClockTime(st);
-        return time.IsEmpty() ? CStringW() : L"Ends at " + time;
+        CStringW s;
+        if (!time.IsEmpty()) {
+            s.Format(TvFmt(L"Ends at %s"), time.GetString());
+        }
+        return s;
     }
 
     // Scale factor from a TvOpt percentage option
@@ -2573,9 +2589,9 @@ CStringW CTvMenu::MadVrStepText(int index, int step)
     const MadVrSettingDef& d = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)];
     CStringW s;
     if (d.div > 1) {
-        s.Format(L"Step %.*f", d.decimals, static_cast<double>(step) / d.div);
+        s.Format(TvFmt(L"Step %.*f"), d.decimals, static_cast<double>(step) / d.div);
     } else {
-        s.Format(L"Step %d", step);
+        s.Format(TvFmt(L"Step %d"), step);
     }
     return s;
 }
@@ -3919,7 +3935,7 @@ bool CTvMenu::HandleModeTagKey(UINT vk, bool isRepeat)
                     list.erase(list.begin() + m_nModeTag);
                     m_bModeTagArmed = false;
                     if (!MadVrSetModes(list)) {
-                        m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, L"madVR didn't take the change - nothing was removed", 3000);
+                        m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, TvText(L"madVR didn't take the change - nothing was removed"), 3000);
                     }
                     BuildRows();
                     if (m_madVrModes.empty()) {
@@ -4112,7 +4128,7 @@ void CTvMenu::MadVrResetPage()
             m_strMadVrReset = L"Already at madVR's defaults";
         } else if (!m_bResetArmed) {
             m_bResetArmed = true;
-            m_strMadVrReset.Format(L"Press OK again to reset %d setting%s", static_cast<int>(changes.size()), changes.size() == 1 ? L"" : L"s");
+            m_strMadVrReset.Format(changes.size() == 1 ? TvFmt(L"Press OK again to reset %d setting") : TvFmt(L"Press OK again to reset %d settings"), static_cast<int>(changes.size()));
         } else {
             m_bResetArmed = false;
             for (const auto& c : changes) {
@@ -4157,15 +4173,15 @@ void CTvMenu::MadVrAction(int action)
             }
         }
         if (list.size() == before && action != MvActionClearModes) {
-            m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, L"Already in madVR's list", 2000);
+            m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, TvText(L"Already in madVR's list"), 2000);
             return;
         }
         const bool ok = MadVrSetModes(list);
         CStringW msg;
         if (ok) {
-            msg.Format(L"madVR display modes: %d", static_cast<int>(list.size()));
+            msg.Format(TvFmt(L"madVR display modes: %d"), static_cast<int>(list.size()));
         } else {
-            msg = L"madVR didn't take the list - nothing was changed";
+            msg = TvText(L"madVR didn't take the list - nothing was changed");
         }
         m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, msg, 3000);
         const int focus = m_nFocus;
@@ -4184,8 +4200,12 @@ void CTvMenu::MadVrAction(int action)
         }
         const bool ok = MadVrWriteDisplayModes(s, MadVrModesAvailableData());
         const CStringW got = MadVrModesInMadVr();
-        const CStringW msg = (ok && got == want) ? L"madVR display modes set: " + got
-                                                 : CStringW(L"madVR didn't take the list - set it in madVR's window");
+        CStringW msg;
+        if (ok && got == want) {
+            msg.Format(TvFmt(L"madVR display modes set: %s"), got.GetString());
+        } else {
+            msg = TvText(L"madVR didn't take the list - set it in madVR's window");
+        }
         m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, msg, 4000);
         BuildRows();
         Render();
@@ -4200,7 +4220,7 @@ void CTvMenu::MadVrAction(int action)
         }
         wchar_t path[MAX_PATH] = L"";
         if (!mod || !GetModuleFileNameW(mod, path, MAX_PATH)) {
-            m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, L"madVR's folder wasn't found", 3000);
+            m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, TvText(L"madVR's folder wasn't found"), 3000);
             return;
         }
         CStringW dir(path);
@@ -4208,7 +4228,7 @@ void CTvMenu::MadVrAction(int action)
         const CStringW exe = dir + L"\\madHcCtrl.exe";
         ForceClose();
         if (reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", exe, L"editLocalSettings", dir, SW_SHOWNORMAL)) <= 32) {
-            m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, L"madVR's settings window couldn't be opened", 3000);
+            m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, TvText(L"madVR's settings window couldn't be opened"), 3000);
         }
     }
 }
@@ -4364,7 +4384,9 @@ std::vector<CTvMenu::KeyBinding> CTvMenu::KeyBindings(int action)
     if (const int hold = HoldCommand(action)) {
         for (const auto& kv : HoldMap()) {
             if (kv.second == hold) {
-                v.push_back({ 2, kv.first, -1, L"Hold " + VirtualKeyName(kv.first) });
+                CStringW hold;
+                hold.Format(TvFmt(L"Hold %s"), VirtualKeyName(kv.first).GetString());
+                v.push_back({ 2, kv.first, -1, hold });
             }
         }
     }
@@ -6461,7 +6483,7 @@ void CTvMenu::BuildRowsContent()
                 r.data = i;
                 r.text = chapters[i].name;
                 if (r.text.IsEmpty()) {
-                    r.text.Format(TvText(L"Chapter %d"), i + 1);
+                    r.text.Format(TvFmt(L"Chapter %d"), i + 1);
                 }
                 r.value = FormatTime(chapters[i].rt);
                 r.checked = (i == current);
@@ -6525,15 +6547,22 @@ void CTvMenu::BuildRowsContent()
             if (restore) {
                 info(L"Backup", m_backupInfo.name);
                 if (!m_backupInfo.created.IsEmpty()) {
-                    info(L"Made", BackupWhen(m_backupInfo.created) + (m_backupInfo.player.IsEmpty() ? CStringW() : L" with " + m_backupInfo.player));
+                    CStringW made = BackupWhen(m_backupInfo.created);
+                    if (!m_backupInfo.player.IsEmpty()) {
+                        made.Format(TvFmt(L"%s with %s"), CStringW(made).GetString(), m_backupInfo.player.GetString());
+                    }
+                    info(L"Made", made);
                 }
                 if (m_backupInfo.otherPc) {
                     info(L"Made on another PC", CStringW());
                 }
                 if (m_backupInfo.has[CTvBackup::MadVr] && !m_backupInfo.madVr.IsEmpty()) {
                     const TvMadVrBuild& now = CTvMadVrVersion::Detect();
-                    info(L"madVR in the backup", m_backupInfo.madVr +
-                         ((now.found && now.name.CompareNoCase(m_backupInfo.madVr) != 0) ? L" (installed: " + now.name + L")" : CStringW()));
+                    CStringW inBackup = m_backupInfo.madVr;
+                    if (now.found && now.name.CompareNoCase(m_backupInfo.madVr) != 0) {
+                        inBackup.Format(TvFmt(L"%s (installed: %s)"), m_backupInfo.madVr.GetString(), now.name.GetString());
+                    }
+                    info(L"madVR in the backup", inBackup);
                 }
                 heading(L"Restore");
             } else {
@@ -6630,7 +6659,7 @@ void CTvMenu::BuildRowsContent()
             if (m_backupList.empty()) {
                 Row none;
                 none.kind = RowKind::Info;
-                none.text = L"No backups in " + CTvBackup::DefaultFolder();
+                none.text.Format(TvFmt(L"No backups in %s"), CTvBackup::DefaultFolder().GetString());
                 m_rows.push_back(none);
                 break;
             }
@@ -6644,7 +6673,7 @@ void CTvMenu::BuildRowsContent()
                 for (bool h : b.has) {
                     n += h ? 1 : 0;
                 }
-                r.value.Format(L"%d part%s", n, n == 1 ? L"" : L"s");
+                r.value.Format(n == 1 ? TvFmt(L"%d part") : TvFmt(L"%d parts"), n);
                 if (b.has[CTvBackup::MadVr] && !b.madVr.IsEmpty()) {
                     r.value += L" \x00B7 madVR " + b.madVr;
                 }
@@ -6826,8 +6855,8 @@ void CTvMenu::BuildRowsContent()
                 m_madVrModes = MadVrModesList();
                 Row head;
                 head.kind = RowKind::Heading;
-                head.text.Format(L"In madVR: %d mode%s%s", static_cast<int>(m_madVrModes.size()), m_madVrModes.size() == 1 ? L"" : L"s",
-                                 m_madVrModes.empty() ? L" (no switching)" : L"");
+                head.text.Format(m_madVrModes.empty() ? TvFmt(L"In madVR: %d modes (no switching)") : m_madVrModes.size() == 1 ? TvFmt(L"In madVR: %d mode")
+                                 : TvFmt(L"In madVR: %d modes"), static_cast<int>(m_madVrModes.size()));
                 m_rows.push_back(head);
                 const int perLine = kTagsPerLine;
                 for (int k = 0; k < static_cast<int>(m_madVrModes.size()); k += perLine) {
@@ -6883,7 +6912,7 @@ void CTvMenu::BuildRowsContent()
                 const int tradeOn = MadVrTradeQualityCount(m_pMadVr);
                 m_rows.back().value = tradeOn < 0 ? CStringW() : tradeOn == 0 ? CStringW(L"None") : [tradeOn] {
                     CStringW v;
-                    v.Format(L"%d on", tradeOn);
+                    v.Format(TvFmt(L"%d on"), tradeOn);
                     return v;
                 }();
             }
@@ -6900,7 +6929,7 @@ void CTvMenu::BuildRowsContent()
                 display.text = L"Display";
                 CStringW name = display.value;
                 if (!m_strMadVrDeviceOverride.IsEmpty() && m_strMadVrDevice != m_strMadVrDeviceActive) {
-                    name += L" (not in use)";
+                    name += TvText(L" (not in use)");
                 }
                 display.value.Format(L"%s  %s  %s", kTriLeft, name.GetString(), kTriRight);
             } else {
@@ -6954,7 +6983,7 @@ void CTvMenu::BuildRowsContent()
                 m_rows.push_back(reopen);
                 Row note;
                 note.kind = RowKind::Info;
-                note.text.Format(L"Now playing with %s", RendererName(m_nLoadedRenderer).GetString());
+                note.text.Format(TvFmt(L"Now playing with %s"), RendererName(m_nLoadedRenderer).GetString());
                 m_rows.push_back(note);
             } else if (!IsMadVrRenderer()) {
                 Row note;
@@ -6987,7 +7016,7 @@ void CTvMenu::BuildRowsContent()
             if (shaders.toggle == 1 && pMF->m_shaders.m_bTvShadersFailed) {
                 Row note;
                 note.kind = RowKind::Info;
-                note.text.Format(L"%s didn't accept these shaders", RendererName(m_nLoadedRenderer >= 0 ? m_nLoadedRenderer : s.iDSVideoRendererType).GetString());
+                note.text.Format(TvFmt(L"%s didn't accept these shaders"), RendererName(m_nLoadedRenderer >= 0 ? m_nLoadedRenderer : s.iDSVideoRendererType).GetString());
                 note.skip = true;
                 m_rows.push_back(note);
             }
@@ -7038,10 +7067,10 @@ void CTvMenu::BuildRowsContent()
                     if (d.kind == LvKind::Bool) {
                         text = v ? L"On" : L"Off";
                     } else if (d.kind == LvKind::Choice) {
-                        text = (v >= 0 && v < static_cast<int>(d.names.size())) ? CStringW(d.names[v]) : CStringW(L"?");
+                        text = (v >= 0 && v < static_cast<int>(d.names.size())) ? CStringW(TvText(d.names[v])) : CStringW(L"?");
                         if (video && wcscmp(d.label, L"Hardware decoder") == 0 && v > 0) {
                             const DWORD support = CComQIPtr<ILAVVideoSettings>(pBF)->CheckHWAccelSupport(static_cast<LAVHWAccel>(v));
-                            text += support == 0 ? L" (not available)" : LavActiveHw(pBF) == v ? L" (in use)" : L"";
+                            text += TvText(support == 0 ? L" (not available)" : LavActiveHw(pBF) == v ? L" (in use)" : L"");
                         }
                     } else {
                         text.Format(L"%d%s", v, d.unit);
@@ -7178,7 +7207,7 @@ void CTvMenu::BuildRowsContent()
                             r.text = CStringW(kArrowUpDown) + L"  " + r.text;
                             r.value = L"Moving: Up / Down, OK to drop";
                         } else if (it.id == BarButton::Separator) {
-                            r.value.Format(L"%s  remove  %s", kTriLeft, kTriRight);
+                            r.value.Format(TvFmt(L"%s  remove  %s"), kTriLeft, kTriRight);
                         } else if (!CanHide(it.id)) {
                             r.value = L"Always shown";
                         } else {
@@ -7664,7 +7693,7 @@ void CTvMenu::OpenChoices(const Row& row)
         }
         const int active = wcscmp(d.label, L"Hardware decoder") == 0 ? LavActiveHw(pBF) : -1;
         for (int i = 0; i < static_cast<int>(d.names.size()); i++) {
-            add(i, CStringW(d.names[i]) + (i == active ? L" (in use)" : L""));
+            add(i, CStringW(TvText(d.names[i])) + (i == active ? TvText(L" (in use)") : L""));
         }
     } else if (row.kind == RowKind::VideoRenderer) {
         current = AfxGetAppSettings().iDSVideoRendererType;
@@ -7677,7 +7706,7 @@ void CTvMenu::OpenChoices(const Row& row)
             if (list[i].first == m_strMadVrDevice) {
                 current = i;
             }
-            add(i, list[i].second + (list[i].first == m_strMadVrDeviceActive ? L" (in use)" : L""));
+            add(i, list[i].second + (list[i].first == m_strMadVrDeviceActive ? TvText(L" (in use)") : L""));
         }
     }
     if (m_choices.empty()) {
@@ -8129,7 +8158,7 @@ void CTvMenu::ToggleShaders(CMainFrame* pMF)
             pMF->SendMessage(WM_COMMAND, ID_POSTSIZE_SHADERS_TOGGLE);
         }
     } else if (!hasPre && !hasPost) {
-        pMF->m_OSD.DisplayMessage(OSD_TOPLEFT, L"No shaders in the current shader preset (Play > Shaders)", 3000);
+        pMF->m_OSD.DisplayMessage(OSD_TOPLEFT, TvText(L"No shaders in the current shader preset (Play > Shaders)"), 3000);
     } else {
         if (hasPre && !pMF->m_shaders.m_bToggleShader) {
             pMF->SendMessage(WM_COMMAND, ID_PRESIZE_SHADERS_TOGGLE);
@@ -9621,6 +9650,8 @@ void CTvMenu::RenderPanel()
         }
         const Row& row = m_rows[i];
         const bool focused = (i == m_nFocus);
+        const RawText raw(row.kind == RowKind::AudioTrack || row.kind == RowKind::SubtitleTrack || row.kind == RowKind::ChapterRow ||
+                          row.kind == RowKind::BackupFile);
 
         if (row.kind == RowKind::Heading) {
             // Section heading: accent-coloured, sitting low in its row, with a thin rule after it
@@ -9887,7 +9918,7 @@ void CTvMenu::RenderPanel()
         }
         if (row.detail.IsEmpty()) {
             RECT rText = { textLeft, r.top, r.right - pad, r.bottom };
-            CStringW text = row.text;
+            CStringW text = TvShown(row.text); // in the interface language before the chevron is added
             if (row.kind == RowKind::OpenAudio || row.kind == RowKind::OpenSubtitles || row.kind == RowKind::OpenOptions ||
                 row.kind == RowKind::OpenPicker || row.kind == RowKind::OpenSubStyle || row.kind == RowKind::OpenSection ||
                 row.kind == RowKind::MadVrOpenSub || row.kind == RowKind::OpenLav || row.kind == RowKind::OpenMadVr ||
@@ -10157,46 +10188,49 @@ void CTvMenu::RenderPanel()
     if (tagRow && m_bModeTagArmed) {
         hint = L"OK remove this mode   Back keep it";
     } else if (tagRow) {
-        hint.Format(L"%s%s pick   %s move   OK remove...   Back return", kTriLeft, kTriRight, kArrowUpDown);
+        hint.Format(TvFmt(L"%s%s pick   %s move   OK remove...   Back return"), kTriLeft, kTriRight, kArrowUpDown);
     } else if (madVrRow && MadVrAdjusting()) {
-        hint.Format(L"%s%s %s   OK done   %s next setting", kTriLeft, kTriRight,
-                    m_nMadVrPart == MvPartStep ? L"step size" : L"change", kArrowUpDown);
+        hint.Format(TvFmt(L"%s%s %s   OK done   %s next setting"), kTriLeft, kTriRight,
+                    TvText(m_nMadVrPart == MvPartStep ? L"step size" : L"change"), kArrowUpDown);
     } else if (madVrRow && m_nMadVrPart >= 0) {
-        hint.Format(L"OK %s   %s%s pick   %s next setting   Back done",
-                    m_nMadVrPart == MvPartToggle ? L"on / off" : m_nMadVrPart == MvPartMini ? (m_bMadVrCompact ? L"full list" : L"mini view") : L"change",
+        hint.Format(TvFmt(L"OK %s   %s%s pick   %s next setting   Back done"),
+                    TvText(m_nMadVrPart == MvPartToggle ? L"on / off" : m_nMadVrPart == MvPartMini ? (m_bMadVrCompact ? L"full list" : L"mini view") : L"change"),
                     kTriLeft, kTriRight, kArrowUpDown);
     } else if (compact) {
-        hint.Format(L"%s next setting   OK %s   Back full list", kArrowUpDown,
-                    m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
+        hint.Format(TvFmt(L"%s next setting   OK %s   Back full list"), kArrowUpDown,
+                    TvText(m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select"));
     } else if (m_nFocus < count && IsChoiceRow(m_rows[m_nFocus]) && m_nListenKey < 0 && m_nKeyEditRow < 0 && m_nMovingItem < 0) {
-        hint.Format(L"%s move   %s%s change   %sBack return", kArrowUpDown, kTriLeft, kTriRight,
-                    HasChoiceList(m_rows[m_nFocus]) ? L"OK list   " : L"");
+        hint.Format(HasChoiceList(m_rows[m_nFocus]) ? TvFmt(L"%s move   %s%s change   OK list   Back return") : TvFmt(L"%s move   %s%s change   Back return"),
+                    kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_page == Page::MadVR && m_nFocus < count) {
-        hint.Format(L"%s move   %sOK %s   Back return", kArrowUpDown,
-                    m_bTwoColumns ? (CStringW(kTriLeft) + kTriRight + L" column   ").GetString() : L"",
-                    madVrRow && m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
+        LPCWSTR what = TvText(madVrRow && m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
+        if (m_bTwoColumns) {
+            hint.Format(TvFmt(L"%s move   %s%s column   OK %s   Back return"), kArrowUpDown, kTriLeft, kTriRight, what);
+        } else {
+            hint.Format(TvFmt(L"%s move   OK %s   Back return"), kArrowUpDown, what);
+        }
     } else if (m_page == Page::Main) {
-        hint.Format(L"%s move   %s%s change   OK open   Back return", kArrowUpDown, kTriLeft, kTriRight);
+        hint.Format(TvFmt(L"%s move   %s%s change   OK open   Back return"), kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_nListenKey >= 0) {
         hint = L"Press the key to use   Back cancel";
     } else if (m_nKeyEditRow >= 0 && m_nKeyTag >= 0) {
-        hint.Format(L"%s%s pick   OK remove   Back done", kTriLeft, kTriRight);
+        hint.Format(TvFmt(L"%s%s pick   OK remove   Back done"), kTriLeft, kTriRight);
     } else if (m_nKeyEditRow >= 0) {
-        hint.Format(L"%s%s choose   OK do it   Back cancel", kTriLeft, kTriRight);
+        hint.Format(TvFmt(L"%s%s choose   OK do it   Back cancel"), kTriLeft, kTriRight);
     } else if (m_nFocus < count && m_rows[m_nFocus].kind == RowKind::KeyRow) {
-        hint.Format(L"%s move   OK choices   Back return", kArrowUpDown);
+        hint.Format(TvFmt(L"%s move   OK choices   Back return"), kArrowUpDown);
     } else if (m_nMovingItem >= 0) {
-        hint.Format(L"%s move button   OK drop", kArrowUpDown);
+        hint.Format(TvFmt(L"%s move button   OK drop"), kArrowUpDown);
     } else if (m_nFocus < count && m_rows[m_nFocus].kind == RowKind::BarItemRow) {
-        hint.Format(L"%s move   %s%s show / hide   OK pick up to reorder   Back return", kArrowUpDown, kTriLeft, kTriRight);
+        hint.Format(TvFmt(L"%s move   %s%s show / hide   OK pick up to reorder   Back return"), kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_nFocus < count && m_rows[m_nFocus].kind == RowKind::MadVrSetting && m_rows[m_nFocus].data2 >= 0) {
-        hint.Format(L"%s move   OK on / off   %s%s value   Back return", kArrowUpDown, kTriLeft, kTriRight);
+        hint.Format(TvFmt(L"%s move   OK on / off   %s%s value   Back return"), kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_page == Page::OptionsSection || m_page == Page::SubStyle || (m_page == Page::MadVR && m_nMadVrSub != MvRoot) ||
                (m_page == Page::Lav && m_nFocus < count && m_rows[m_nFocus].kind == RowKind::LavSetting)) {
-        hint.Format(L"%s move   %s%s change   Back return", kArrowUpDown, kTriLeft, kTriRight);
+        hint.Format(TvFmt(L"%s move   %s%s change   Back return"), kArrowUpDown, kTriLeft, kTriRight);
     } else {
-        hint.Format(L"%s move   OK %s   Back return", kArrowUpDown,
-                    m_nFocus < count && m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select");
+        hint.Format(TvFmt(L"%s move   OK %s   Back return"), kArrowUpDown,
+                    TvText(m_nFocus < count && m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select"));
     }
     if (helpH > 0 && m_nFocus >= 0 && m_nFocus < count) {
         // What the focused option does (TV options pages)
@@ -10442,6 +10476,7 @@ void CTvMenu::RenderBar(bool preview)
             }
         }
         if (cur && !cur->name.IsEmpty()) {
+            const RawText raw(true); // the chapter's own name
             // A little smaller than the times, starting below the focused playhead dot (radius 0.4)
             HFONT fontChapter = MakeFont(unit * 504 / 1000, FW_NORMAL); // 5 % up from 0.48
             const int nameW = std::min(TextWidth(hdc, fontChapter, cur->name) + unit, (x1 - x0));
@@ -10780,8 +10815,8 @@ void CTvMenu::RenderBar(bool preview)
         auto nameOf = [&](BarButton id) -> CStringW {
             CStringW s;
             switch (id) {
-                case BarButton::Back10: s.Format(L"Back %d s", skipBack); break;
-                case BarButton::Fwd30: s.Format(L"Forward %d s", skipFwd); break;
+                case BarButton::Back10: s.Format(TvFmt(L"Back %d s"), skipBack); break;
+                case BarButton::Fwd30: s.Format(TvFmt(L"Forward %d s"), skipFwd); break;
                 case BarButton::PlayPause: s = TvText(playing ? L"Pause" : L"Play"); break;
                 case BarButton::Volume: s = muted ? L"Volume (muted)" : L"Volume"; break;
                 case BarButton::Stats: s = L"madVR"; break;
@@ -10801,11 +10836,11 @@ void CTvMenu::RenderBar(bool preview)
                 const BarButton id = barLayout[editSelLi].id;
                 const CStringW name = BarButtonName(id);
                 if (m_bBarEditCarry) {
-                    label.Format(L"%s   %s%s move   OK put down", name.GetString(), kTriLeft, kTriRight);
+                    label.Format(TvFmt(L"%s   %s%s move   OK put down"), name.GetString(), kTriLeft, kTriRight);
                 } else if (id == BarButton::Separator || CanHide(id)) {
-                    label.Format(L"%s   OK move   %s remove   Back done", name.GetString(), kTriDown);
+                    label.Format(TvFmt(L"%s   OK move   %s remove   Back done"), name.GetString(), kTriDown);
                 } else {
-                    label.Format(L"%s   OK move   Back done", name.GetString()); // always shown
+                    label.Format(TvFmt(L"%s   OK move   Back done"), name.GetString()); // always shown
                 }
             }
         } else if (barRow == 1) {
@@ -11491,6 +11526,7 @@ void CTvMenu::RenderInfo()
         }
         if (subH > 0) {
             RECT rSub = { textX, pad + titleH - pad / 4, rTrack.left - pad, pad + titleH + subH - pad / 4 };
+            const RawText raw(true); // the file's name
             DrawLine(hdc, fontSub, kDimTextColor, m_strInfoFile, rSub, DT_LEFT);
         }
     }
@@ -11562,6 +11598,20 @@ void CTvMenu::RenderInfo()
         const int bodyTop = y;
         RECT rRule = { margin, bodyTop - pad / 2, outW - margin, bodyTop - pad / 2 + std::max(1, u / 40) };
         FillSolid(hdc, rRule, Mix(kPanelColor, kTextColor, 0.14f)); // thin divider under the cards
+        // MediaInfo's complete listing: its values are the file's own text (titles, names), drawn as they are
+        std::vector<char> rawValue(m_info.size(), 0);
+        {
+            bool complete = false;
+            for (size_t k = 0; k < m_info.size(); k++) {
+                if (m_info[k].header) {
+                    complete = m_info[k].name == TvText(L"Video (MediaInfo, complete)") ||
+                               m_info[k].name == TvText(L"Audio (MediaInfo, complete)") ||
+                               m_info[k].name == TvText(L"General (MediaInfo, complete)");
+                } else {
+                    rawValue[k] = complete;
+                }
+            }
+        }
         for (int c = 0; c < static_cast<int>(columns.size()); c++) {
             const int x = margin + c * (colW + colGap);
             const int nameW = colW * 42 / 100;
@@ -11585,6 +11635,7 @@ void CTvMenu::RenderInfo()
                     RECT rName = { x + pad / 2, top, x + nameW, top + lineH };
                     RECT rValue = { x + nameW + pad / 2, top, x + colW, top + lineH };
                     DrawLine(hdc, fontLine, kDimTextColor, line.name, rName, DT_LEFT);
+                    const RawText raw(rawValue[columns[c][r]] != 0);
                     DrawLine(hdc, fontLine, kTextColor, line.value, rValue, DT_LEFT);
                 }
             }
@@ -11614,9 +11665,9 @@ void CTvMenu::RenderInfo()
     // --- Hint
     CStringW hint;
     if (m_nInfoPages > 1) {
-        hint.Format(L"%s scroll   %s%s level   OK %s   Back return", kArrowUpDown, kTriLeft, kTriRight, isAudio ? L"video" : L"audio");
+        hint.Format(TvFmt(L"%s scroll   %s%s level   OK %s   Back return"), kArrowUpDown, kTriLeft, kTriRight, TvText(isAudio ? L"video" : L"audio"));
     } else {
-        hint.Format(L"%s%s level   OK %s   Back return", kTriLeft, kTriRight, isAudio ? L"video" : L"audio");
+        hint.Format(TvFmt(L"%s%s level   OK %s   Back return"), kTriLeft, kTriRight, TvText(isAudio ? L"video" : L"audio"));
     }
     RECT rHint = { margin, y, outW - margin, y + hintH };
     if (showHints) {
@@ -12185,7 +12236,7 @@ void CTvMenu::RenderPicker()
 
     if (showHints) {
         CStringW hint;
-        hint.Format(L"%s choose   %s%s adjust   Back done", kArrowUpDown, kTriLeft, kTriRight);
+        hint.Format(TvFmt(L"%s choose   %s%s adjust   Back done"), kArrowUpDown, kTriLeft, kTriRight);
         RECT rHint = { pad * 2, pad + titleH + 3 * rowH, panelW - pad * 2, panelH - pad };
         DrawLine(hdc, fontHint, kDimTextColor, hint, rHint, DT_LEFT);
     }
@@ -12239,6 +12290,7 @@ void CTvMenu::RenderPauseScreen()
     int titleW = 0, timeW = 0;
     {
         HDC hdcScreen = GetDC(nullptr);
+        const RawText raw(true); // the file's title and the times
         titleW = TextWidth(hdcScreen, fontTitle, title);
         timeW = TextWidth(hdcScreen, fontTime, timeLine);
         SelectObject(hdcScreen, GetStockObject(SYSTEM_FONT));
@@ -12262,7 +12314,10 @@ void CTvMenu::RenderPauseScreen()
     DrawLine(hdc, fontLabel, kFocusColor, TvText(L"PAUSED"), rLabel, DT_LEFT);
     y += labelH;
     RECT rTitle = { x0, y, x1, y + titleH };
-    DrawLine(hdc, fontTitle, kTextColor, title, rTitle, DT_LEFT);
+    {
+        const RawText raw(true);
+        DrawLine(hdc, fontTitle, kTextColor, title, rTitle, DT_LEFT);
+    }
     y += titleH;
     RECT rTime = { x0, y, x1, y + timeH };
     DrawLine(hdc, fontTime, kDimTextColor, timeLine, rTime, DT_LEFT);
@@ -12444,7 +12499,7 @@ void CTvMenu::BackupExport()
     GetLocalTime(&st);
     if (ok) {
         m_nBackupsThisRun++;
-        m_strBackupDone = L"Backed up at " + ClockTime(st, true);
+        m_strBackupDone.Format(TvFmt(L"Backed up at %s"), ClockTime(st, true).GetString());
         if (m_nBackupsThisRun > 1) {
             m_strBackupDone.AppendFormat(L"  \x00B7  #%d", m_nBackupsThisRun);
         }
@@ -12503,7 +12558,7 @@ void CTvMenu::BackupOpenFile(const CStringW& path)
 {
     m_backupInfo = CTvBackup::ReadInfo(path);
     if (!m_backupInfo.valid) {
-        m_strBackupMsg = L"Not an MPC-HC TV backup: " + m_backupInfo.name;
+        m_strBackupMsg.Format(TvFmt(L"Not an MPC-HC TV backup: %s"), m_backupInfo.name.GetString());
         BuildRows();
         Render();
         return;

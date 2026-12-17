@@ -20,6 +20,7 @@
 
 #include "stdafx.h"
 #include "TvMadVrVersion.h"
+#include "TvLang.h"
 #include "TvMode.h"
 #include <bcrypt.h>
 #include <vector>
@@ -201,14 +202,14 @@ CStringW CTvMadVrVersion::Summary()
 {
     const TvMadVrBuild& b = Detect();
     if (!b.found) {
-        return L"Not installed";
+        return TvText(L"Not installed");
     }
     CStringW s = b.name;
     if (!b.note.IsEmpty()) {
         s += L" (" + b.note + L")";
     }
     if (Choice() != 0) {
-        s += Choice() == 2 ? L", set to: test build" : L", set to: release";
+        s += CStringW(L", ") + TvText(Choice() == 2 ? L"set to: test build" : L"set to: release");
     }
     return s;
 }
@@ -222,7 +223,13 @@ CStringW CTvMadVrVersion::ChoiceText(int v)
             return L"Test build";
         default: {
             const TvMadVrBuild& b = Detect();
-            return b.found ? L"Auto: " + b.name : CStringW(L"Auto (madVR not found)");
+            CStringW s;
+            if (b.found) {
+                s.Format(TvFmt(L"Auto: %s"), b.name.GetString());
+            } else {
+                s = TvText(L"Auto (madVR not found)");
+            }
+            return s;
         }
     }
 }

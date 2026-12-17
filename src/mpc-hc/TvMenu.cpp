@@ -998,10 +998,23 @@ namespace
     };
     LPCWSTR TvShown(LPCWSTR text) { return t_rawText ? text : TvText(text); }
 
+    // Text with Hebrew or Arabic letters is read right to left, so mixed text ("(LAV)", a time, a key name)
+    // lands on the correct side of the words around it.
+    UINT RtlReading(LPCWSTR text) {
+        for (; *text; ++text) {
+            const wchar_t c = *text;
+            if ((c >= 0x0590 && c <= 0x08FF) || (c >= 0xFB1D && c <= 0xFDFF) || (c >= 0xFE70 && c <= 0xFEFF)) {
+                return DT_RTLREADING;
+            }
+        }
+        return 0;
+    }
+
     void DrawLine(HDC hdc, HFONT font, COLORREF color, LPCWSTR text, RECT r, UINT align) {
         SelectObject(hdc, font);
         SetTextColor(hdc, color);
-        DrawTextW(hdc, TvShown(text), -1, &r, align | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
+        LPCWSTR shown = TvShown(text);
+        DrawTextW(hdc, shown, -1, &r, align | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS | RtlReading(shown));
     }
 
     // A short text under a 2x2 transform `m` (slanted / flattened letters), with the centre of its ink
@@ -1201,7 +1214,8 @@ namespace
         // so it measured too short and DrawText cut the end off with "...".
         SelectObject(hdc, font);
         RECT r = { 0, 0, 0, 0 };
-        DrawTextW(hdc, TvShown(text), -1, &r, DT_CALCRECT | DT_SINGLELINE | DT_NOPREFIX);
+        LPCWSTR shown = TvShown(text);
+        DrawTextW(hdc, shown, -1, &r, DT_CALCRECT | DT_SINGLELINE | DT_NOPREFIX | RtlReading(shown));
         return r.right - r.left;
     }
 

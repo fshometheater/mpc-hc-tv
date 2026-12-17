@@ -9311,12 +9311,16 @@ void CTvMenu::RenderPanel()
                          : (m_page == Page::OptionsSection || m_page == Page::MadVR || m_page == Page::Backup || m_page == Page::BackupFiles ||
                             m_page == Page::BackupRestore) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle ? 42 : (isMain ? 44 : 50));
     int panelW = std::min(outW - unit, std::max(unit * 12, outW * widthPct / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 120));
-    if (!compact && cols == 1 && (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Lav || m_page == Page::MadVR)) {
+    if (!compact && cols == 1 && (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Lav || m_page == Page::MadVR ||
+                                  m_page == Page::Choices)) {
         // Long labels and values (some languages) widen the page so nothing is cut, up to 80 % of the picture:
         // the widest label plus the widest value each option can take. Measured once per page, size and language.
         static intptr_t s_key[5] = {};
         static int s_need = 0;
-        const intptr_t key[5] = { static_cast<intptr_t>(m_page), m_nSection * 1000 + m_nMadVrSub, fontH, static_cast<intptr_t>(m_rows.size()),
+        const intptr_t which = (m_page == Page::Choices && !m_rows.empty())
+                               ? static_cast<intptr_t>(std::hash<std::wstring>()(std::wstring(m_rows.front().text) + L'\x1' + std::wstring(m_rows.back().text)))
+                               : static_cast<intptr_t>(m_nSection * 1000 + m_nMadVrSub);
+        const intptr_t key[5] = { static_cast<intptr_t>(m_page), which, fontH, static_cast<intptr_t>(m_rows.size()),
                                   reinterpret_cast<intptr_t>(AfxGetResourceHandle()) };
         if (!std::equal(std::begin(key), std::end(key), std::begin(s_key))) {
             std::copy(std::begin(key), std::end(key), std::begin(s_key));
@@ -9339,6 +9343,10 @@ void CTvMenu::RenderPanel()
                             valueW = std::max(valueW, TextWidth(mdc, fRow, t));
                         }
                         valueW += extraW + (rr.data2 >= 0 || rr.toggle >= 0 ? fontH * 2 : 0);
+                    } else if (m_page == Page::Choices && !rr.text.IsEmpty()) {
+                        valueW = pad * 2; // a list of values: each row is one value
+                    } else if (m_page == Page::MadVR && !rr.value.IsEmpty()) {
+                        valueW = TextWidth(mdc, fRow, rr.value) + extraW; // e.g. the display modes in use
                     } else {
                         continue;
                     }
@@ -11704,7 +11712,12 @@ void CTvMenu::RenderInfo()
                 } else {
                     RECT rName = { x + pad / 2, top, x + nameW, top + lineH };
                     RECT rValue = { x + nameW + pad / 2, top, x + colW, top + lineH };
-                    DrawLine(hdc, fontLine, kDimTextColor, line.name, rName, DT_LEFT);
+                    // a name still too long for its column (long languages): smaller, down to about 3/4, before it is cut
+                    HFONT fontName = fontLine;
+                    for (int step = 1; step <= 3 && TextWidth(hdc, fontName, line.name) > rName.right - rName.left; step++) {
+                        fontName = MakeFont(u * 42 / 100 * (100 - step * 9) / 100, FW_NORMAL);
+                    }
+                    DrawLine(hdc, fontName, kDimTextColor, line.name, rName, DT_LEFT);
                     const RawText raw(rawValue[columns[c][r]] != 0);
                     DrawLine(hdc, fontLine, kTextColor, line.value, rValue, DT_LEFT);
                 }

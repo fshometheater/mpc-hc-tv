@@ -504,6 +504,8 @@ private:
     void RenderPicker();
     bool HandlePickerKey(UINT vk, bool isRepeat);
     void PickerAdjust(int row, int delta);  // row 0 hue, 1 saturation, 2 lightness
+    int m_nPickerOld = -1;                  // the colour choice before the picker opened; -1 = keep the custom one
+    void PickerLeave();
     int m_nPickerTarget = 0;                // what the picker edits: 0 custom accent, 1 custom background, 2 subtitle text
     void PickerGet(int& h, int& s, int& l) const;
     void PickerSet(int h, int s, int l);
@@ -526,6 +528,9 @@ private:
     void PressBarButton(BarButton button);
     void Scrub(int dir, bool isRepeat);
     void ApplySeek();
+    void FinishSeek();
+    REFERENCE_TIME JumpBase() const;
+    void RememberJump(REFERENCE_TIME target);
     bool StepGlide();                    // held Left / Right: move the preview by this frame's time
     void ArmPauseTimer(int ms);          // pause screen check in ms (0 = stop)
     static void CALLBACK OnPauseTimer(HWND hWnd, UINT msg, UINT_PTR id, DWORD time);
@@ -655,7 +660,7 @@ private:
     void DragSeekNow(bool force);        // mouse drag: live seek (throttled, key frames like MPC-HC's bar)
     void EndDragSeek();                  // mouse drag released: exact seek, resume if paused for it
     bool m_bPausedForDrag = false;       // MPC-HC's "pause while dragging the seek bar"
-    REFERENCE_TIME m_rtInstantTarget = -1; // last target of an instant seek (positions lag a moment)
+    REFERENCE_TIME m_rtInstantTarget = -1; // last jump's target (positions lag a moment, see JumpBase)
     ULONGLONG m_nInstantAt = 0;
     bool InstantSeek() const;            // TV options: jump at once instead of preview + pause
     bool SeekWaitsForOk() const;         // TV options: the seek preview waits for OK

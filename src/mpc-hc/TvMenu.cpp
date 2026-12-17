@@ -6305,6 +6305,7 @@ void CTvMenu::Back()
         case Page::VideoInfo:
         case Page::AudioInfo:
         case Page::Scopes:
+        case Page::Quit: // from the bar's power button: back to the bar; from Back with nothing open: closes
             if (m_parent == Page::Main) {
                 ShowPage(Page::Main, m_nMainFocus);
             } else if (m_parent == Page::Bar) {

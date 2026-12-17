@@ -1,0 +1,2761 @@
+# MPC-HC TV: TV Mode's texts in Bulgarian
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
+# This file is distributed under the same license as the MPC-HC package.
+msgid ""
+msgstr ""
+"Project-Id-Version: MPC-HC TV\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Couldn't write the backup file"
+msgstr "Файлът с резервното копие не може да бъде записан"
+
+msgid "Nothing to back up"
+msgstr "Няма какво да се архивира"
+
+#, c-format
+msgid "Saved to %s"
+msgstr "Записано в %s"
+
+#, c-format
+msgid "not available: %s"
+msgstr "недостъпно: %s"
+
+msgid "Couldn't prepare the restore"
+msgstr "Възстановяването не може да бъде подготвено"
+
+msgid "madVR restored"
+msgstr "madVR е възстановен"
+
+msgid "madVR couldn't be restored"
+msgstr "madVR не може да бъде възстановен"
+
+msgid "copy the shader files into the player's Shaders folder"
+msgstr "копирайте файловете с шейдъри в папката Shaders на плейъра"
+
+msgid "Already as in the backup"
+msgstr "Вече е като в резервното копие"
+
+msgid "Nothing selected to restore"
+msgstr "Нищо не е избрано за възстановяване"
+
+msgid "TV Mode"
+msgstr "ТВ режим"
+
+msgid "Keys and remote"
+msgstr "Клавиши и дистанционно"
+
+msgid "MPC-HC settings"
+msgstr "Настройки на MPC-HC"
+
+msgid "MPC-HC shader files"
+msgstr "Файлове с шейдъри на MPC-HC"
+
+msgid "MPC-HC recent files, resume and window positions"
+msgstr "MPC-HC: последни файлове, продължаване и позиции на прозорците"
+
+msgid "LAV Audio decoder settings"
+msgstr "Настройки на декодера LAV Audio"
+
+msgid "LAV Video decoder settings (hardware decoding, output formats)"
+msgstr "Настройки на декодера LAV Video (хардуерно декодиране, изходни формати)"
+
+msgid "Preferred audio and subtitle languages, which subtitles are picked"
+msgstr "Предпочитани езици за звук и субтитри, кои субтитри се избират"
+
+msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
+msgstr "Всички настройки на madVR (всеки дисплей и профил) и файловете, които използват (3DLUT, файлове за калибриране)"
+
+msgid "TV Mode's look, control bar, menus and behaviour"
+msgstr "Външен вид, лента за управление, менюта и поведение на ТВ режима"
+
+msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
+msgstr "Клавиши и мишка на MPC-HC, бутони на дистанционното и действия на стрелките в ТВ режима"
+
+msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
+msgstr "Всички други опции на MPC-HC, филтри и използвани шейдъри (входовете за изтегляне на субтитри, уеб интерфейсът и изтеглящият остават тези на този компютър)"
+
+msgid "The shader files in the player's Shaders folders"
+msgstr "Файловете с шейдъри в папките Shaders на плейъра"
+
+msgid "Recent files, resume positions, window and panel positions"
+msgstr "Последни файлове, позиции за продължаване, позиции на прозорци и панели"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Shaders"
+msgstr "Шейдъри"
+
+#, c-format
+msgid "%d part"
+msgstr "Части: %d"
+
+#, c-format
+msgid "%d parts"
+msgstr "Части: %d"
+
+#, c-format
+msgid "%d file"
+msgstr "Файлове: %d"
+
+#, c-format
+msgid "%d files"
+msgstr "Файлове: %d"
+
+#, c-format
+msgid "%d file left out (too big for one backup)"
+msgstr "Пропуснати файлове (твърде големи за едно копие): %d"
+
+#, c-format
+msgid "%d files left out (too big for one backup)"
+msgstr "Пропуснати файлове (твърде големи за едно копие): %d"
+
+msgid "Not an MPC-HC TV backup"
+msgstr "Това не е резервно копие на MPC-HC TV"
+
+msgid "madVR files"
+msgstr "Файлове на madVR"
+
+msgid "Shader files"
+msgstr "Файлове с шейдъри"
+
+#, c-format
+msgid "%d file put back"
+msgstr "Върнати файлове: %d"
+
+#, c-format
+msgid "%d files put back"
+msgstr "Върнати файлове: %d"
+
+#, c-format
+msgid "%d file saved in Documents\\MPC-HC TV instead"
+msgstr "Файлове, записани вместо това в Документи\\MPC-HC TV: %d"
+
+#, c-format
+msgid "%d files saved in Documents\\MPC-HC TV instead"
+msgstr "Файлове, записани вместо това в Документи\\MPC-HC TV: %d"
+
+#, c-format
+msgid "%d part restored when the player restarts"
+msgstr "Части, възстановявани при рестарт на плейъра: %d"
+
+#, c-format
+msgid "%d parts restored when the player restarts"
+msgstr "Части, възстановявани при рестарт на плейъра: %d"
+
+#, c-format
+msgid "%d setting left out for safety"
+msgstr "Пропуснати настройки от съображения за сигурност: %d"
+
+#, c-format
+msgid "%d settings left out for safety"
+msgstr "Пропуснати настройки от съображения за сигурност: %d"
+
+#, c-format
+msgid "%d file left out for safety"
+msgstr "Пропуснати файлове от съображения за сигурност: %d"
+
+#, c-format
+msgid "%d files left out for safety"
+msgstr "Пропуснати файлове от съображения за сигурност: %d"
+
+#, c-format
+msgid "MediaInfo: no network access for %s"
+msgstr "MediaInfo: няма мрежов достъп до %s"
+
+#, c-format
+msgid "MediaInfo could not read the stream %s"
+msgstr "MediaInfo не можа да прочете потока %s"
+
+#, c-format
+msgid "MediaInfo could not read %s"
+msgstr "MediaInfo не можа да прочете %s"
+
+#, c-format
+msgid "Format %u"
+msgstr "Формат %u"
+
+#, c-format
+msgid "Colorimetry %u"
+msgstr "Колориметрия %u"
+
+#, c-format
+msgid "Other (%d)"
+msgstr "Друго (%d)"
+
+msgid "Bitstream to receiver"
+msgstr "Битстрийм към ресийвъра"
+
+#, c-format
+msgid "%.0f nits (as reported by the display)"
+msgstr "%.0f нита (по данни на дисплея)"
+
+#, c-format
+msgid "Bitstreaming %s (passthrough to the receiver)"
+msgstr "Битстрийм %s (предаване към ресийвъра)"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Audio"
+msgstr "Звук"
+
+msgid "Full"
+msgstr "Пълен"
+
+msgid "Limited"
+msgstr "Ограничен"
+
+msgid "SDR gamma"
+msgstr "Гама SDR"
+
+msgid "PQ (HDR10)"
+msgstr "PQ (HDR10)"
+
+msgid "sRGB (SDR)"
+msgstr "sRGB (SDR)"
+
+msgid "RESOLUTION"
+msgstr "РЕЗОЛЮЦИЯ"
+
+msgid "CODEC"
+msgstr "КОДЕК"
+
+msgid "COLOUR"
+msgstr "ЦВЯТ"
+
+msgid "CHROMA"
+msgstr "ЦВЕТНОСТ"
+
+msgid "FRAME RATE"
+msgstr "КАДРОВА ЧЕСТОТА"
+
+msgid "BIT RATE"
+msgstr "БИТРЕЙТ"
+
+msgid "DISPLAY"
+msgstr "ДИСПЛЕЙ"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "OUTPUT"
+msgstr "ИЗХОД"
+
+msgid "COLOUR SPACE"
+msgstr "ЦВЕТОВО ПРОСТРАНСТВО"
+
+msgid "SIGNAL"
+msgstr "СИГНАЛ"
+
+msgid "DECODER"
+msgstr "ДЕКОДЕР"
+
+msgid "LANGUAGE"
+msgstr "ЕЗИК"
+
+msgid "CHANNELS"
+msgstr "КАНАЛИ"
+
+msgid "SAMPLE RATE"
+msgstr "ЧЕСТОТА НА ДИСКРЕТИЗАЦИЯ"
+
+msgid "DECODING"
+msgstr "ДЕКОДИРАНЕ"
+
+msgid "None (bitstreaming)"
+msgstr "Няма (битстрийм)"
+
+msgid "Lossless"
+msgstr "Без загуби"
+
+msgid "Duration"
+msgstr "Продължителност"
+
+msgid "Basic"
+msgstr "Основно"
+
+msgid "Extended"
+msgstr "Разширено"
+
+msgid "Nightmare"
+msgstr "Кошмар"
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "HDR (madVR sends PQ)"
+msgstr "HDR (madVR изпраща PQ)"
+
+msgid "Bit depth"
+msgstr "Битова дълбочина"
+
+msgid "Signal format"
+msgstr "Формат на сигнала"
+
+msgid "Signal bit depth"
+msgstr "Битова дълбочина на сигнала"
+
+msgid "Signal range"
+msgstr "Обхват на сигнала"
+
+msgid "Colorimetry"
+msgstr "Колориметрия"
+
+msgid "Not reported (needs an NVIDIA GPU)"
+msgstr "Не се съобщава (нужна е видеокарта NVIDIA)"
+
+msgid "Peak brightness"
+msgstr "Пикова яркост"
+
+msgid "Playback"
+msgstr "Възпроизвеждане"
+
+msgid "Decoded size"
+msgstr "Декодиран размер"
+
+msgid "Frame rate (output)"
+msgstr "Кадрова честота (изход)"
+
+msgid "(not LAV Audio)"
+msgstr "(не е LAV Audio)"
+
+msgid "Title"
+msgstr "Заглавие"
+
+msgid "Status"
+msgstr "Състояние"
+
+msgid "Reading media info..."
+msgstr "Четене на информацията за медията..."
+
+msgid "No video stream"
+msgstr "Няма видеопоток"
+
+msgid "Colour primaries"
+msgstr "Основни цветове"
+
+msgid "Transfer"
+msgstr "Предавателна функция"
+
+msgid "Matrix"
+msgstr "Матрица"
+
+msgid "Colour range"
+msgstr "Цветови обхват"
+
+msgid "Mastering primaries"
+msgstr "Основни цветове на мастеринга"
+
+msgid "Mastering luminance"
+msgstr "Яркост на мастеринга"
+
+msgid "Scan type"
+msgstr "Тип развивка"
+
+msgid "Aspect ratio"
+msgstr "Пропорции"
+
+msgid "Stream size"
+msgstr "Размер на потока"
+
+msgid "Container"
+msgstr "Контейнер"
+
+msgid "File size"
+msgstr "Размер на файла"
+
+msgid "Overall bit rate"
+msgstr "Общ битрейт"
+
+msgid "Video (MediaInfo, complete)"
+msgstr "Видео (MediaInfo, пълно)"
+
+msgid "General (MediaInfo, complete)"
+msgstr "Общо (MediaInfo, пълно)"
+
+msgid "No audio stream"
+msgstr "Няма аудиопоток"
+
+msgid "Compression"
+msgstr "Компресия"
+
+msgid "Delay to video"
+msgstr "Закъснение спрямо видеото"
+
+msgid "Default"
+msgstr "По подразбиране"
+
+msgid "Forced"
+msgstr "Принудителни"
+
+msgid "Audio (MediaInfo, complete)"
+msgstr "Звук (MediaInfo, пълно)"
+
+msgid "Not installed"
+msgstr "Не е инсталиран"
+
+msgid "set to: test build"
+msgstr "зададено: тестова версия"
+
+msgid "set to: release"
+msgstr "зададено: издание"
+
+#, c-format
+msgid "Auto: %s"
+msgstr "Авто: %s"
+
+msgid "Auto (madVR not found)"
+msgstr "Авто (madVR не е открит)"
+
+msgid "Release"
+msgstr "Издание"
+
+msgid "Test build"
+msgstr "Тестова версия"
+
+#, c-format
+msgid "Key 0x%02X"
+msgstr "Клавиш 0x%02X"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Край в %s"
+
+msgid "Subtitles"
+msgstr "Субтитри"
+
+msgid "Separator"
+msgstr "Разделител"
+
+msgid "Chapters"
+msgstr "Глави"
+
+#, c-format
+msgid "Step %.*f"
+msgstr "Стъпка %.*f"
+
+#, c-format
+msgid "Step %d"
+msgstr "Стъпка %d"
+
+msgid "madVR didn't take the change - nothing was removed"
+msgstr "madVR не прие промяната - нищо не е премахнато"
+
+#, c-format
+msgid "Press OK again to reset %d setting"
+msgstr "Натиснете OK отново, за да нулирате настройките (%d)"
+
+#, c-format
+msgid "Press OK again to reset %d settings"
+msgstr "Натиснете OK отново, за да нулирате настройките (%d)"
+
+msgid "Already in madVR's list"
+msgstr "Вече е в списъка на madVR"
+
+#, c-format
+msgid "madVR display modes: %d"
+msgstr "Режими на дисплея в madVR: %d"
+
+msgid "madVR didn't take the list - nothing was changed"
+msgstr "madVR не прие списъка - нищо не е променено"
+
+#, c-format
+msgid "madVR display modes set: %s"
+msgstr "Режими на дисплея в madVR зададени: %s"
+
+msgid "madVR didn't take the list - set it in madVR's window"
+msgstr "madVR не прие списъка - задайте го в прозореца на madVR"
+
+msgid "madVR's folder wasn't found"
+msgstr "Папката на madVR не е открита"
+
+msgid "madVR's settings window couldn't be opened"
+msgstr "Прозорецът с настройки на madVR не може да се отвори"
+
+#, c-format
+msgid "Hold %s"
+msgstr "Задържане на %s"
+
+msgid "Exit"
+msgstr "Изход"
+
+#, c-format
+msgid "Chapter %d"
+msgstr "Глава %d"
+
+#, c-format
+msgid "%s with %s"
+msgstr "%s, %s"
+
+#, c-format
+msgid "%s (installed: %s)"
+msgstr "%s (инсталиран: %s)"
+
+#, c-format
+msgid "No backups in %s"
+msgstr "Няма резервни копия в %s"
+
+msgid "Off"
+msgstr "Изкл."
+
+#, c-format
+msgid "In madVR: %d modes (no switching)"
+msgstr "В madVR режими: %d (без превключване)"
+
+#, c-format
+msgid "In madVR: %d mode"
+msgstr "В madVR режими: %d"
+
+#, c-format
+msgid "In madVR: %d modes"
+msgstr "В madVR режими: %d"
+
+#, c-format
+msgid "%d on"
+msgstr "Включени: %d"
+
+msgid "(not in use)"
+msgstr "(не се използва)"
+
+#, c-format
+msgid "Now playing with %s"
+msgstr "Възпроизвеждане чрез %s"
+
+#, c-format
+msgid "%s didn't accept these shaders"
+msgstr "%s не прие тези шейдъри"
+
+msgid "(not available)"
+msgstr "(недостъпно)"
+
+msgid "(in use)"
+msgstr "(използва се)"
+
+msgid "No shaders in the current shader preset (Play > Shaders)"
+msgstr "Няма шейдъри в текущия набор от шейдъри (Възпроизвеждане > Шейдъри)"
+
+#, c-format
+msgid "%s%s pick   %s move   OK remove...   Back return"
+msgstr "%s%s избор   %s преместване   OK премахване...   Назад изход"
+
+#, c-format
+msgid "%s%s %s   OK done   %s next setting"
+msgstr "%s%s %s   OK готово   %s следваща настройка"
+
+msgid "step size"
+msgstr "размер на стъпката"
+
+msgid "change"
+msgstr "промяна"
+
+#, c-format
+msgid "OK %s   %s%s pick   %s next setting   Back done"
+msgstr "OK %s   %s%s избор   %s следваща настройка   Назад готово"
+
+msgid "on / off"
+msgstr "вкл. / изкл."
+
+msgid "full list"
+msgstr "целият списък"
+
+msgid "mini view"
+msgstr "мини изглед"
+
+#, c-format
+msgid "%s next setting   OK %s   Back full list"
+msgstr "%s следваща настройка   OK %s   Назад целият списък"
+
+msgid "select"
+msgstr "избор"
+
+#, c-format
+msgid "%s move   %s%s change   OK list   Back return"
+msgstr "%s преместване   %s%s промяна   OK списък   Назад изход"
+
+#, c-format
+msgid "%s move   %s%s change   Back return"
+msgstr "%s преместване   %s%s промяна   Назад изход"
+
+#, c-format
+msgid "%s move   %s%s column   OK %s   Back return"
+msgstr "%s преместване   %s%s колона   OK %s   Назад изход"
+
+#, c-format
+msgid "%s move   OK %s   Back return"
+msgstr "%s преместване   OK %s   Назад изход"
+
+#, c-format
+msgid "%s move   %s%s change   OK open   Back return"
+msgstr "%s преместване   %s%s промяна   OK отваряне   Назад изход"
+
+#, c-format
+msgid "%s%s pick   OK remove   Back done"
+msgstr "%s%s избор   OK премахване   Назад готово"
+
+#, c-format
+msgid "%s%s choose   OK do it   Back cancel"
+msgstr "%s%s избор   OK изпълнение   Назад отказ"
+
+#, c-format
+msgid "%s move   OK choices   Back return"
+msgstr "%s преместване   OK варианти   Назад изход"
+
+#, c-format
+msgid "%s move button   OK drop"
+msgstr "%s преместване на бутона   OK пускане"
+
+#, c-format
+msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
+msgstr "%s преместване   %s%s показване / скриване   OK вземане за пренареждане   Назад изход"
+
+#, c-format
+msgid "%s move   OK on / off   %s%s value   Back return"
+msgstr "%s преместване   OK вкл. / изкл.   %s%s стойност   Назад изход"
+
+#, c-format
+msgid "Back %d s"
+msgstr "Назад %d с"
+
+#, c-format
+msgid "Forward %d s"
+msgstr "Напред %d с"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Play"
+msgstr "Възпроизвеждане"
+
+#, c-format
+msgid "%s   %s%s move   OK put down"
+msgstr "%s   %s%s преместване   OK пускане"
+
+#, c-format
+msgid "%s   OK move   %s remove   Back done"
+msgstr "%s   OK преместване   %s премахване   Назад готово"
+
+#, c-format
+msgid "%s   OK move   Back done"
+msgstr "%s   OK преместване   Назад готово"
+
+#, c-format
+msgid "%s scroll   %s%s level   OK %s   Back return"
+msgstr "%s превъртане   %s%s ниво   OK %s   Назад изход"
+
+#, c-format
+msgid "%s%s level   OK %s   Back return"
+msgstr "%s%s ниво   OK %s   Назад изход"
+
+#, c-format
+msgid "%s choose   %s%s adjust   Back done"
+msgstr "%s избор   %s%s настройка   Назад готово"
+
+msgid "PAUSED"
+msgstr "ПАУЗА"
+
+#, c-format
+msgid "Backed up at %s"
+msgstr "Архивирано в %s"
+
+#, c-format
+msgid "Not an MPC-HC TV backup: %s"
+msgstr "Това не е резервно копие на MPC-HC TV: %s"
+
+msgid "EVR (custom presenter)"
+msgstr "EVR (персонализиран презентатор)"
+
+msgid "Other (Options > Output)"
+msgstr "Друг (Опции > Изход)"
+
+msgid "TV menu"
+msgstr "ТВ меню"
+
+msgid "Show the control bar"
+msgstr "Показване на лентата за управление"
+
+msgid "Audio list"
+msgstr "Списък на аудиото"
+
+msgid "Subtitles list"
+msgstr "Списък на субтитрите"
+
+msgid "Back (extra key)"
+msgstr "Назад (допълнителен клавиш)"
+
+msgid "OK (extra key)"
+msgstr "OK (допълнителен клавиш)"
+
+msgid "TV Mode on / off"
+msgstr "ТВ режим вкл. / изкл."
+
+msgid "Play / pause"
+msgstr "Възпроизвеждане / пауза"
+
+msgid "Stop"
+msgstr "Стоп"
+
+msgid "Next chapter / file"
+msgstr "Следваща глава / файл"
+
+msgid "Previous chapter / file"
+msgstr "Предишна глава / файл"
+
+msgid "Next frame"
+msgstr "Следващ кадър"
+
+msgid "Previous frame"
+msgstr "Предишен кадър"
+
+msgid "Faster"
+msgstr "По-бързо"
+
+msgid "Slower"
+msgstr "По-бавно"
+
+msgid "Normal speed"
+msgstr "Нормална скорост"
+
+msgid "A-B repeat"
+msgstr "Повторение A-B"
+
+msgid "Jumps"
+msgstr "Скокове"
+
+msgid "Small jump forward"
+msgstr "Малък скок напред"
+
+msgid "Small jump back"
+msgstr "Малък скок назад"
+
+msgid "Medium jump forward"
+msgstr "Среден скок напред"
+
+msgid "Medium jump back"
+msgstr "Среден скок назад"
+
+msgid "Big jump forward"
+msgstr "Голям скок напред"
+
+msgid "Big jump back"
+msgstr "Голям скок назад"
+
+msgid "Volume up"
+msgstr "Увеличаване на звука"
+
+msgid "Volume down"
+msgstr "Намаляване на звука"
+
+msgid "Mute"
+msgstr "Без звук"
+
+msgid "Next audio track"
+msgstr "Следваща аудиопътечка"
+
+msgid "Previous audio track"
+msgstr "Предишна аудиопътечка"
+
+msgid "Subtitles on / off"
+msgstr "Субтитри вкл. / изкл."
+
+msgid "Next subtitle track"
+msgstr "Следващи субтитри"
+
+msgid "Previous subtitle track"
+msgstr "Предишни субтитри"
+
+msgid "Subtitle delay +"
+msgstr "Закъснение на субтитрите +"
+
+msgid "Subtitle delay -"
+msgstr "Закъснение на субтитрите -"
+
+msgid "Picture"
+msgstr "Картина"
+
+msgid "Fullscreen"
+msgstr "Цял екран"
+
+msgid "Next aspect ratio"
+msgstr "Следващи пропорции"
+
+msgid "Zoom: normal"
+msgstr "Мащаб: нормален"
+
+msgid "Zoom: touch window from inside"
+msgstr "Мащаб: допир до прозореца отвътре"
+
+msgid "Zoom: touch window from outside"
+msgstr "Мащаб: допир до прозореца отвън"
+
+msgid "Player"
+msgstr "Плейър"
+
+msgid "Show the time (MPC-HC message)"
+msgstr "Показване на часа (съобщение на MPC-HC)"
+
+msgid "Show the file name (MPC-HC message)"
+msgstr "Показване на името на файла (съобщение на MPC-HC)"
+
+msgid "Close the file"
+msgstr "Затваряне на файла"
+
+msgid "Exit the player"
+msgstr "Изход от плейъра"
+
+msgid "Not set"
+msgstr "Не е зададено"
+
+msgid "Appearance"
+msgstr "Външен вид"
+
+msgid "Look"
+msgstr "Стил"
+
+msgid "Menus"
+msgstr "Менюта"
+
+msgid "Motion and drawing"
+msgstr "Движение и изобразяване"
+
+msgid "Control bar"
+msgstr "Лента за управление"
+
+msgid "When it shows"
+msgstr "Кога се появява"
+
+msgid "What's on it"
+msgstr "Какво има на нея"
+
+msgid "Button actions"
+msgstr "Действия на бутоните"
+
+msgid "Starting"
+msgstr "Стартиране"
+
+msgid "When paused"
+msgstr "При пауза"
+
+msgid "At the end of a file"
+msgstr "В края на файл"
+
+msgid "Keys"
+msgstr "Клавиши"
+
+msgid "Jellyfin / Emby / Plex streams"
+msgstr "Потоци на Jellyfin / Emby / Plex"
+
+msgid "Seeking"
+msgstr "Превъртане"
+
+msgid "Left / Right"
+msgstr "Наляво / Надясно"
+
+msgid "Jump distances (keys)"
+msgstr "Дължини на скоковете (клавиши)"
+
+msgid "Audio and subtitles"
+msgstr "Звук и субтитри"
+
+msgid "Button / key mapping"
+msgstr "Присвояване на бутони / клавиши"
+
+msgid "Colour of the highlight, the seek line and the focus circle"
+msgstr "Цвят на маркирането, лентата за превъртане и кръга на фокуса"
+
+msgid "Darker or lighter version of the accent colour"
+msgstr "По-тъмен или по-светъл вариант на акцентния цвят"
+
+msgid "Font of all TV menus, the bar and the info panels"
+msgstr "Шрифт на всички ТВ менюта, лентата и информационните панели"
+
+msgid "How much of the picture shows through the menus (text stays solid)"
+msgstr "Колко от картината прозира през менютата (текстът остава плътен)"
+
+msgid "How much of the picture shows through the control bar (text stays solid)"
+msgstr "Колко от картината прозира през лентата за управление (текстът остава плътен)"
+
+msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgstr "Цвят зад менютата и лентата; Персонализиран използва цвета по-долу"
+
+msgid "Dims the bar's icons; the selected button stays bright (shown below)"
+msgstr "Приглушава иконите на лентата; избраният бутон остава ярък (показано по-долу)"
+
+msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
+msgstr "Прави иконите на лентата прозрачни; избраният бутон остава плътен (показано по-долу)"
+
+msgid "Size of the menus and lists"
+msgstr "Размер на менютата и списъците"
+
+msgid "Size of the control bar (shown below while this is selected)"
+msgstr "Размер на лентата за управление (показана по-долу, докато това е избрано)"
+
+msgid "The line of key hints at the bottom of the menus"
+msgstr "Редът с подсказки за клавишите в долната част на менютата"
+
+msgid "Close a menu on its own after this long without a key"
+msgstr "Затваряне на меню от само себе си след толкова време без натискане"
+
+msgid "Up on the first row goes to the last, Down on the last to the first"
+msgstr "Нагоре на първия ред отива на последния, надолу на последния - на първия"
+
+msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
+msgstr "И при задържан клавиш: списъкът продължава в кръг, вместо да спре в края"
+
+msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
+msgstr "Задържането на Наляво / Надясно върху стойност на madVR я променя толкова по-бързо, колкото по-дълго държите"
+
+msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
+msgstr "Часовник, „Край в“ и екран за пауза: формат на Windows, 24 часа или 12 часа"
+
+msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
+msgstr "Какво показва плейърът без файл: логото на MPC-HC, логото на MPC-HC TV или нищо (черно)"
+
+msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgstr "За кой madVR са страниците на madVR; Авто го разпознава по файла на madVR"
+
+msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
+msgstr "Изкл.: копията отиват в Документи\\MPC-HC TV\\Backups и възстановяването ги изброява. Вкл.: прозорец за файл всеки път"
+
+msgid "Fades, slides and glides; Off makes every change instant"
+msgstr "Затихвания, плъзгания и плавни преходи; Изкл. прави всяка промяна мигновена"
+
+msgid "The playhead dot glides to its new place; off for slower PCs"
+msgstr "Точката на възпроизвеждане се плъзга до новото място; изключете на по-бавни компютри"
+
+msgid "Own window works with any renderer; inside madVR for HDR passthrough"
+msgstr "Собственият прозорец работи с всеки рендерер; в madVR за предаване на HDR"
+
+msgid "Show the bar when a file starts playing"
+msgstr "Показване на лентата при стартиране на файл"
+
+msgid "Show the bar while paused"
+msgstr "Показване на лентата при пауза"
+
+msgid "A card with the title, time and end time after a while paused"
+msgstr "Карта със заглавие, час и час на края след известно време на пауза"
+
+msgid "How long paused (without a key) before the pause screen shows"
+msgstr "Колко дълго на пауза (без клавиш) преди да се появи екранът за пауза"
+
+msgid "Moving the mouse over the picture shows the bar"
+msgstr "Движението на мишката над картината показва лентата"
+
+msgid "Hide the bar after this long without a key while playing"
+msgstr "Скриване на лентата по време на възпроизвеждане след толкова време без клавиш"
+
+msgid "Right of the seek line: the length, or the time left"
+msgstr "Вдясно от лентата за превъртане: продължителността или оставащото време"
+
+msgid "The current time on the bar"
+msgstr "Текущият час на лентата"
+
+msgid "When the file will end, on the bar"
+msgstr "Кога ще свърши файлът, на лентата"
+
+msgid "The name of the selected button, under it"
+msgstr "Името на избрания бутон, под него"
+
+msgid "Holding OK on the bar opens a page; a short OK acts when let go"
+msgstr "Задържането на OK на лентата отваря страница; кратко OK действа при пускане"
+
+msgid "What Back / Esc does when no menu or bar is showing"
+msgstr "Какво прави Назад / Esc, когато не са показани меню или лента"
+
+msgid "Started without a file: carry on with the last one if it was stopped part-way"
+msgstr "Стартиран без файл: продължаване с последния, ако е спрян по средата"
+
+msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
+msgstr "MPC-HC продължава оттам, където файлът е спрян (изкл., ако продължаването се управлява от медиен сървър)"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
+msgstr "При възпроизвеждане на поток от Jellyfin / Emby / Plex сървърът го показва като възпроизвеждан и пази позицията"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
+msgstr "При възпроизвеждане на поток от Jellyfin / Emby / Plex - започване оттам, където е спрян последния път"
+
+msgid "Files open in fullscreen"
+msgstr "Файловете се отварят на цял екран"
+
+msgid "Back to the window when a file has played to the end"
+msgstr "Връщане към прозореца, когато файлът е възпроизведен до края"
+
+msgid "What happens when a file has played to the end"
+msgstr "Какво става, когато файлът е възпроизведен до края"
+
+msgid "How far the skip back button goes"
+msgstr "Колко далеч скача бутонът за скок назад"
+
+msgid "How far the skip forward button goes"
+msgstr "Колко далеч скача бутонът за скок напред"
+
+msgid "What Left / Right show while seeking during playback"
+msgstr "Какво показват Наляво / Надясно при превъртане по време на възпроизвеждане"
+
+msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
+msgstr "Скок, когато спрете да натискате, при всяко натискане или само при OK (Назад отменя)"
+
+msgid "How far one Left / Right press moves"
+msgstr "Колко далеч премества едно натискане на Наляво / Надясно"
+
+msgid "Holding Left / Right moves faster the longer it's held"
+msgstr "Задържането на Наляво / Надясно превърта толкова по-бързо, колкото по-дълго държите"
+
+msgid "Holding Left / Right glides the preview; off for slower PCs"
+msgstr "Задържането на Наляво / Надясно плъзга прегледа; изключете на по-бавни компютри"
+
+msgid "A press landing within 5 s of the next chapter stops on it"
+msgstr "Натискане, попадащо в рамките на 5 с преди следващата глава, спира на нея"
+
+msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
+msgstr "Собствените скокове на MPC-HC за клавиши от Присвояване на бутони / клавиши"
+
+msgid "How much one Left / Right press changes the audio delay"
+msgstr "С колко едно натискане на Наляво / Надясно променя закъснението на звука"
+
+msgid "How much one Left / Right press changes the subtitle delay"
+msgstr "С колко едно натискане на Наляво / Надясно променя закъснението на субтитрите"
+
+msgid "Font of the subtitles"
+msgstr "Шрифт на субтитрите"
+
+msgid "Size of the subtitles"
+msgstr "Размер на субтитрите"
+
+msgid "Colour of the subtitle text"
+msgstr "Цвят на текста на субтитрите"
+
+msgid "How solid the subtitle text is"
+msgstr "Плътност на текста на субтитрите"
+
+msgid "An outline around the letters, or a box behind them"
+msgstr "Контур около буквите или кутия зад тях"
+
+msgid "Thickness of the outline (or the box's padding)"
+msgstr "Дебелина на контура (или отстъп на кутията)"
+
+msgid "How solid the outline or box is"
+msgstr "Плътност на контура или кутията"
+
+msgid "Distance of the shadow; 0 = no shadow"
+msgstr "Отстояние на сянката; 0 = без сянка"
+
+msgid "How solid the shadow is"
+msgstr "Плътност на сянката"
+
+msgid "Distance of the subtitles from the bottom"
+msgstr "Разстояние на субтитрите от долния край"
+
+msgid "Place subtitles in the window or on the picture"
+msgstr "Поставяне на субтитрите в прозореца или върху картината"
+
+msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgstr "Субтитрите със собствени шрифтове и цветове използват вместо това този стил (надписите губят вида си)"
+
+msgid "Text"
+msgstr "Текст"
+
+msgid "Border"
+msgstr "Рамка"
+
+msgid "Position"
+msgstr "Позиция"
+
+msgid "Styled subtitles"
+msgstr "Стилизирани субтитри"
+
+msgid "Not available"
+msgstr "Недостъпно"
+
+msgid "Previous"
+msgstr "Предишен"
+
+msgid "Skip back"
+msgstr "Скок назад"
+
+msgid "Skip forward"
+msgstr "Скок напред"
+
+msgid "Next"
+msgstr "Следващ"
+
+msgid "Info"
+msgstr "Информация"
+
+msgid "Audio info"
+msgstr "Информация за звука"
+
+msgid "Volume"
+msgstr "Сила на звука"
+
+msgid "Power menu"
+msgstr "Меню за захранване"
+
+msgid "Frame matching"
+msgstr "Съгласуване на честотата"
+
+msgid "Let madVR decide"
+msgstr "Нека madVR реши"
+
+msgid "Passthrough to display"
+msgstr "Предаване към дисплея"
+
+msgid "Tone map (pixel shaders)"
+msgstr "Тонално картографиране (пикселни шейдъри)"
+
+msgid "Tone map (external 3DLUT)"
+msgstr "Тонално картографиране (външен 3DLUT)"
+
+msgid "Send HDR metadata to the display"
+msgstr "Изпращане на HDR метаданни към дисплея"
+
+msgid "Tone mapping"
+msgstr "Тонално картографиране"
+
+msgid "Display peak luminance"
+msgstr "Пикова яркост на дисплея"
+
+msgid "Tone mapping curve"
+msgstr "Крива на тонално картографиране"
+
+msgid "Arve custom curve"
+msgstr "Персонализирана крива на Arve"
+
+msgid "Custom curve peak nits"
+msgstr "Пикови нитове на персонализираната крива"
+
+msgid "Custom curve diffuse white"
+msgstr "Дифузно бяло на персонализираната крива"
+
+msgid "Measure each frame's peak luminance"
+msgstr "Измерване на пиковата яркост на всеки кадър"
+
+msgid "10,000 nits"
+msgstr "10 000 нита"
+
+msgid "static metadata"
+msgstr "статични метаданни"
+
+msgid "measured peak"
+msgstr "измерен пик"
+
+msgid "Desaturation"
+msgstr "Обезцветяване"
+
+msgid "Limit gamut"
+msgstr "Ограничаване на гамата"
+
+msgid "Global desaturation"
+msgstr "Общо обезцветяване"
+
+msgid "(recommended)"
+msgstr "(препоръчително)"
+
+msgid "Highlight saturation"
+msgstr "Наситеност на светлините"
+
+msgid "Color tweaks for fire & explosions"
+msgstr "Цветови корекции за огън и експлозии"
+
+msgid "high strength"
+msgstr "висока сила"
+
+msgid "Highlight recovery"
+msgstr "Възстановяване на светлините"
+
+msgid "very high"
+msgstr "много високо"
+
+msgid "are you nuts!?"
+msgstr "луди ли сте!?"
+
+msgid "Highlight recovery strength"
+msgstr "Сила на възстановяването на светлините"
+
+msgid "Contrast recovery"
+msgstr "Възстановяване на контраста"
+
+msgid "Shadow recovery"
+msgstr "Възстановяване на сенките"
+
+msgid "Dynamic clipping"
+msgstr "Динамично отрязване"
+
+msgid "Dynamic clipping value"
+msgstr "Стойност на динамичното отрязване"
+
+msgid "Clip at 4000 nits"
+msgstr "Отрязване при 4000 нита"
+
+msgid "Use \"Stim\" lum method"
+msgstr "Използване на метода за яркост „Stim“"
+
+msgid "Output video in HDR format"
+msgstr "Извеждане на видеото във формат HDR"
+
+msgid "Scene detection"
+msgstr "Разпознаване на сцени"
+
+msgid "No scene change if APL within"
+msgstr "Без смяна на сцена, ако APL е в рамките на"
+
+msgid "Adjust scene cut for APL"
+msgstr "Нагласяне на смяната на сцена според APL"
+
+msgid "No brightening"
+msgstr "Без изсветляване"
+
+msgid "No darkening"
+msgstr "Без затъмняване"
+
+msgid "Flicker protection"
+msgstr "Защита от трептене"
+
+msgid "Flicker protection time"
+msgstr "Време на защитата от трептене"
+
+msgid "Shadow recovery only if % of pixels"
+msgstr "Възстановяване на сенките само ако % от пикселите"
+
+msgid "Curve"
+msgstr "Крива"
+
+msgid "TM curve"
+msgstr "Крива TM"
+
+msgid "Punch"
+msgstr "Punch"
+
+msgid "Use custom TM curves"
+msgstr "Използване на персонализирани криви TM"
+
+msgid "Brightness adjustment speed"
+msgstr "Скорост на настройка на яркостта"
+
+msgid "No difference"
+msgstr "Без разлика"
+
+msgid "20% difference"
+msgstr "Разлика 20%"
+
+msgid "50% difference"
+msgstr "Разлика 50%"
+
+msgid "100% difference"
+msgstr "Разлика 100%"
+
+msgid "200% difference"
+msgstr "Разлика 200%"
+
+msgid "400% difference"
+msgstr "Разлика 400%"
+
+msgid "800% difference"
+msgstr "Разлика 800%"
+
+msgid "Flicker risk multiplier"
+msgstr "Множител на риска от трептене"
+
+msgid "Dynamic"
+msgstr "Динамично"
+
+msgid "Dynamic target nits"
+msgstr "Динамични целеви нитове"
+
+msgid "Dynamic target nits value"
+msgstr "Стойност на динамичните целеви нитове"
+
+msgid "Don't add peak nits"
+msgstr "Без добавяне на пиковите нитове"
+
+msgid "No compression limit"
+msgstr "Без ограничение на компресията"
+
+msgid "Detail threshold"
+msgstr "Праг на детайлите"
+
+msgid "Sky strength"
+msgstr "Сила на небето"
+
+msgid "Sky max width"
+msgstr "Макс. ширина на небето"
+
+msgid "Sky hill height min"
+msgstr "Мин. височина на хълмовете на небето"
+
+msgid "Sky hill height max"
+msgstr "Макс. височина на хълмовете на небето"
+
+msgid "Calibration"
+msgstr "Калибриране"
+
+msgid "disable calibration controls for this display"
+msgstr "изключване на настройките за калибриране за този дисплей"
+
+msgid "Disabled"
+msgstr "Изключено"
+
+msgid "this display is already calibrated"
+msgstr "този дисплей вече е калибриран"
+
+msgid "Already calibrated"
+msgstr "Вече калибриран"
+
+msgid "calibrate this display by using yCMS"
+msgstr "калибриране на този дисплей с yCMS"
+
+msgid "calibrate this display by using an external 3dlut file"
+msgstr "калибриране на този дисплей с външен файл 3DLUT"
+
+msgid "External 3DLUT"
+msgstr "Външен 3DLUT"
+
+msgid "Disable GPU gamma ramps"
+msgstr "Изключване на гама рампите на видеокартата"
+
+msgid "Primaries / gamut"
+msgstr "Основни цветове / гама"
+
+msgid "BT.709 (HD)"
+msgstr "BT.709 (HD)"
+
+msgid "BT.601 (SD)"
+msgstr "BT.601 (SD)"
+
+msgid "BT.2020 (UHD)"
+msgstr "BT.2020 (UHD)"
+
+msgid "something else"
+msgstr "нещо друго"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Transfer function / gamma"
+msgstr "Предавателна функция / гама"
+
+msgid "pure power curve"
+msgstr "чиста степенна крива"
+
+msgid "BT.709/601 curve"
+msgstr "крива BT.709/601"
+
+msgid "Gamma value"
+msgstr "Стойност на гамата"
+
+msgid "Report BT.2020 to display (Nvidia)"
+msgstr "Съобщаване на BT.2020 към дисплея (Nvidia)"
+
+msgid "RGB output levels"
+msgstr "Изходни нива RGB"
+
+msgid "PC Levels"
+msgstr "Нива за компютър"
+
+msgid "PC levels (0-255)"
+msgstr "Нива за компютър (0-255)"
+
+msgid "TV Levels"
+msgstr "Нива за ТВ"
+
+msgid "TV levels (16-235)"
+msgstr "Нива за ТВ (16-235)"
+
+msgid "Custom"
+msgstr "Персонализирано"
+
+msgid "Custom black"
+msgstr "Персонализирано черно"
+
+msgid "Custom white"
+msgstr "Персонализирано бяло"
+
+msgid "Native display bitdepth"
+msgstr "Собствена битова дълбочина на дисплея"
+
+msgid "3 bit"
+msgstr "3 бита"
+
+msgid "4 bit"
+msgstr "4 бита"
+
+msgid "5 bit"
+msgstr "5 бита"
+
+msgid "6 bit"
+msgstr "6 бита"
+
+msgid "7 bit"
+msgstr "7 бита"
+
+msgid "8 bit"
+msgstr "8 бита"
+
+msgid "9 bit"
+msgstr "9 бита"
+
+msgid "10 bit or higher"
+msgstr "10 бита или повече"
+
+msgid "3D format"
+msgstr "Формат 3D"
+
+msgid "line alternative"
+msgstr "редуване по редове"
+
+msgid "column alternative"
+msgstr "редуване по колони"
+
+msgid "Swap left / right eye"
+msgstr "Размяна на ляво / дясно око"
+
+msgid "Smooth motion"
+msgstr "Плавно движение"
+
+msgid "Use it"
+msgstr "Използване"
+
+msgid "Only if there would be judder"
+msgstr "Само ако би имало накъсване"
+
+msgid "Always"
+msgstr "Винаги"
+
+msgid "Sharpen edges"
+msgstr "Изостряне на ръбовете"
+
+msgid "Sharpen edges strength"
+msgstr "Сила на изостряне на ръбовете"
+
+msgid "Crispen edges"
+msgstr "Подчертаване на ръбовете"
+
+msgid "Crispen edges strength"
+msgstr "Сила на подчертаване на ръбовете"
+
+msgid "Crispen edges in linear light"
+msgstr "Подчертаване на ръбовете в линейна светлина"
+
+msgid "Thin edges"
+msgstr "Изтъняване на ръбовете"
+
+msgid "Thin edges strength"
+msgstr "Сила на изтъняване на ръбовете"
+
+msgid "Enhance detail"
+msgstr "Подсилване на детайлите"
+
+msgid "Enhance detail strength"
+msgstr "Сила на подсилване на детайлите"
+
+msgid "Anti-bloating filter"
+msgstr "Филтър anti-bloating"
+
+msgid "Anti-bloating strength"
+msgstr "Сила на anti-bloating"
+
+msgid "Anti-ringing filter"
+msgstr "Филтър anti-ringing"
+
+msgid "Soften edges"
+msgstr "Омекотяване на ръбовете"
+
+msgid "Soften edges strength"
+msgstr "Сила на омекотяване на ръбовете"
+
+msgid "Add grain"
+msgstr "Добавяне на зърно"
+
+msgid "Add grain strength"
+msgstr "Сила на зърното"
+
+msgid "Refine only once after upscaling"
+msgstr "Подобряване само веднъж след увеличаване"
+
+msgid "Optimize subtitles for performance instead of quality"
+msgstr "Оптимизиране на субтитрите за скорост вместо качество"
+
+msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
+msgstr "Увеличаване на цветността с DXVA при родно DXVA декодиране"
+
+msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
+msgstr "Увеличаване на цветността с DXVA при премахване на преплитането с DXVA"
+
+msgid "Don't use linear light for dithering"
+msgstr "Без линейна светлина за дитеринг"
+
+msgid "Don't analyze gradient angles for debanding"
+msgstr "Без анализ на ъглите на преходите при дебандинг"
+
+msgid "Don't rerender frames when fade in / out is detected"
+msgstr "Без повторно изобразяване на кадри при открито затихване"
+
+msgid "Scale chroma separately, if it saves performance"
+msgstr "Отделно мащабиране на цветността, ако спестява ресурси"
+
+msgid "Compromise on HDR tone & gamut mapping accuracy"
+msgstr "Компромис с точността на тоналното и гамното картографиране на HDR"
+
+msgid "Compromise on HDR luminance channel quality"
+msgstr "Компромис с качеството на канала за яркост на HDR"
+
+msgid "Don't measure HDR frame peak luminance"
+msgstr "Без измерване на пиковата яркост на HDR кадрите"
+
+msgid "Lose BTB and WTW if it improves performance"
+msgstr "Загуба на BTB и WTW, ако подобрява скоростта"
+
+msgid "Don't use linear light for smooth motion frame blending"
+msgstr "Без линейна светлина за смесване на кадри при плавно движение"
+
+msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgstr "10-битов буфер за цветност вместо 16-битов"
+
+msgid "Use 10-bit image buffer instead of 16-bit"
+msgstr "10-битов буфер за изображение вместо 16-битов"
+
+msgid "Run custom pixel shaders in video levels instead of PC levels"
+msgstr "Изпълнение на персонализираните пикселни шейдъри във видеонива вместо компютърни"
+
+msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgstr "Съхраняване на резултатите от персонализираните пикселни шейдъри в 16-битов буфер вместо 32-битов"
+
+msgid "Should not be used"
+msgstr "Не трябва да се използва"
+
+msgid "Use half frame rate for DXVA deinterlacing"
+msgstr "Половин кадрова честота при премахване на преплитането с DXVA"
+
+msgid "Trust DXVA color & levels conversion"
+msgstr "Доверие в преобразуването на цветове и нива на DXVA"
+
+msgid "madVR  HDR"
+msgstr "madVR  HDR"
+
+msgid "madVR  Calibration"
+msgstr "madVR  Калибриране"
+
+msgid "madVR  Properties"
+msgstr "madVR  Свойства"
+
+msgid "madVR  Smooth motion"
+msgstr "madVR  Плавно движение"
+
+msgid "madVR  Upscaling refinement"
+msgstr "madVR  Подобряване при увеличаване"
+
+msgid "madVR  Image enhancements"
+msgstr "madVR  Подобрения на образа"
+
+msgid "madVR  Display modes"
+msgstr "madVR  Режими на дисплея"
+
+msgid "madVR  Trade quality for performance"
+msgstr "madVR  Качество срещу скорост"
+
+msgid "madVR settings"
+msgstr "Настройки на madVR"
+
+msgid "Several madVR devices match this display"
+msgstr "Няколко устройства на madVR отговарят на този дисплей"
+
+msgid "Can't read this display's EDID"
+msgstr "EDID на този дисплей не може да бъде прочетен"
+
+msgid "This display isn't in madVR's devices yet"
+msgstr "Този дисплей още не е сред устройствата на madVR"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Step auto"
+msgstr "Стъпка авто"
+
+msgid "Bitstreaming (S/PDIF, HDMI)"
+msgstr "Битстрийм (S/PDIF, HDMI)"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC3)"
+msgstr "Dolby Digital Plus (E-AC3)"
+
+msgid "Fallback to PCM if not supported"
+msgstr "Връщане към PCM, ако не се поддържа"
+
+msgid "Dynamic range compression"
+msgstr "Компресия на динамичния обхват"
+
+msgid "DRC (AC-3, E-AC3)"
+msgstr "DRC (AC-3, E-AC3)"
+
+msgid "DRC level"
+msgstr "Ниво на DRC"
+
+msgid "Options"
+msgstr "Опции"
+
+msgid "Auto A/V sync correction"
+msgstr "Автоматична корекция на синхрона A/V"
+
+msgid "Standard channel layouts"
+msgstr "Стандартни подредби на каналите"
+
+msgid "Expand mono to stereo"
+msgstr "Разширяване на моно до стерео"
+
+msgid "Expand 6.1 to 7.1"
+msgstr "Разширяване на 6.1 до 7.1"
+
+msgid "Legacy 5.1 layout"
+msgstr "Стара подредба 5.1"
+
+msgid "Audio delay"
+msgstr "Закъснение на звука"
+
+msgid "Delay"
+msgstr "Закъснение"
+
+msgid "Output formats"
+msgstr "Изходни формати"
+
+msgid "16-bit integer"
+msgstr "16-битово цяло число"
+
+msgid "24-bit integer"
+msgstr "24-битово цяло число"
+
+msgid "32-bit integer"
+msgstr "32-битово цяло число"
+
+msgid "8-bit integer"
+msgstr "8-битово цяло число"
+
+msgid "32-bit floating point"
+msgstr "32-битово с плаваща запетая"
+
+msgid "Dithering for 16-bit output"
+msgstr "Дитеринг за 16-битов изход"
+
+msgid "Hardware decoding"
+msgstr "Хардуерно декодиране"
+
+msgid "Hardware decoder"
+msgstr "Хардуерен декодер"
+
+msgid "None"
+msgstr "Няма"
+
+msgid "Use hardware for"
+msgstr "Използване на хардуер за"
+
+msgid "HD (up to 1080p)"
+msgstr "HD (до 1080p)"
+
+msgid "UHD (4K)"
+msgstr "UHD (4K)"
+
+msgid "Auto (same as input)"
+msgstr "Авто (като входа)"
+
+msgid "Limited (16-235)"
+msgstr "Ограничен (16-235)"
+
+msgid "Full (0-255)"
+msgstr "Пълен (0-255)"
+
+msgid "Dithering"
+msgstr "Дитеринг"
+
+msgid "Ordered"
+msgstr "Подреден"
+
+msgid "Random"
+msgstr "Случаен"
+
+msgid "Deinterlacing"
+msgstr "Премахване на преплитането"
+
+msgid "Deinterlacing mode"
+msgstr "Режим на премахване на преплитането"
+
+msgid "Aggressive"
+msgstr "Агресивен"
+
+msgid "Force"
+msgstr "Принудително"
+
+msgid "not in use"
+msgstr "не се използва"
+
+msgid "Software"
+msgstr "Софтуерен"
+
+msgid "Full range"
+msgstr "Пълен обхват"
+
+msgid "Decoding everything"
+msgstr "Декодира се всичко"
+
+msgid "The previous values are back"
+msgstr "Предишните стойности са върнати"
+
+msgid "Already at madVR's defaults"
+msgstr "Вече на стойностите по подразбиране на madVR"
+
+msgid "Reset done: OK to undo"
+msgstr "Нулирано: OK за отмяна"
+
+msgid "Left"
+msgstr "Наляво"
+
+msgid "Right"
+msgstr "Надясно"
+
+msgid "Up"
+msgstr "Нагоре"
+
+msgid "Down"
+msgstr "Надолу"
+
+msgid "OK is used by the menus"
+msgstr "OK се използва от менютата"
+
+msgid "Use a single key (no Ctrl / Shift / Alt)"
+msgstr "Използвайте един клавиш (без Ctrl / Shift / Alt)"
+
+msgid "Arrows are used by the menus here"
+msgstr "Тук стрелките се използват от менютата"
+
+msgid "Nothing"
+msgstr "Нищо"
+
+msgid "MPC-HC's own key"
+msgstr "Собствен клавиш на MPC-HC"
+
+msgid "Seek back"
+msgstr "Превъртане назад"
+
+msgid "Seek forward"
+msgstr "Превъртане напред"
+
+msgid "Chapters list"
+msgstr "Списък на главите"
+
+msgid "TV options"
+msgstr "ТВ опции"
+
+msgid "Press OK again to reset all TV options"
+msgstr "Натиснете OK отново, за да нулирате всички ТВ опции"
+
+msgid "Reset TV options to defaults"
+msgstr "Нулиране на ТВ опциите по подразбиране"
+
+msgid "Other options"
+msgstr "Други опции"
+
+msgid "Advanced (mouse)"
+msgstr "Разширени (мишка)"
+
+msgid "Backup and restore"
+msgstr "Архивиране и възстановяване"
+
+msgid "Switch to Desktop Mode"
+msgstr "Превключване към режим на работния плот"
+
+msgid "Exit fullscreen"
+msgstr "Изход от цял екран"
+
+msgid "Enter fullscreen"
+msgstr "Цял екран"
+
+msgid "Restart player"
+msgstr "Рестартиране на плейъра"
+
+msgid "This file has no chapters"
+msgstr "Този файл няма глави"
+
+msgid "Backup"
+msgstr "Резервно копие"
+
+msgid "Made"
+msgstr "Създадено"
+
+msgid "Made on another PC"
+msgstr "Създадено на друг компютър"
+
+msgid "madVR in the backup"
+msgstr "madVR в копието"
+
+msgid "Restore"
+msgstr "Възстановяване"
+
+msgid "Back up"
+msgstr "Архивиране"
+
+msgid "Not in this backup"
+msgstr "Не е в това копие"
+
+msgid "madVR not found"
+msgstr "madVR не е открит"
+
+msgid "No shader files"
+msgstr "Няма файлове с шейдъри"
+
+msgid "Nothing saved yet"
+msgstr "Все още нищо не е записано"
+
+msgid "Defaults, nothing to back up"
+msgstr "Стойности по подразбиране, няма какво да се архивира"
+
+msgid "Keep this PC's audio and display devices"
+msgstr "Запазване на аудио и дисплейните устройства на този компютър"
+
+msgid "This backup is from another PC: its audio output and display devices may not be here."
+msgstr "Това копие е от друг компютър: неговият аудиоизход и дисплейни устройства може да ги няма тук."
+
+msgid "madVR's display settings belong to its displays"
+msgstr "Настройките за дисплея на madVR принадлежат на неговите дисплеи"
+
+msgid "Restart the player now to finish"
+msgstr "Рестартирайте плейъра сега, за да завършите"
+
+msgid "Press OK again to restore"
+msgstr "Натиснете OK отново за възстановяване"
+
+msgid "Restore selected items"
+msgstr "Възстановяване на избраното"
+
+msgid "madVR and files at once; the rest when the player restarts"
+msgstr "madVR и файловете веднага; останалото при рестарт на плейъра"
+
+msgid "Back up selected items"
+msgstr "Архивиране на избраното"
+
+msgid "Saves one backup file with the selected items"
+msgstr "Записва един файл с копие на избраното"
+
+msgid "Restore from a backup"
+msgstr "Възстановяване от резервно копие"
+
+msgid "Pick a backup, then which of its parts to restore"
+msgstr "Изберете копие, след това кои негови части да се възстановят"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "MPC-HC options"
+msgstr "Опции на MPC-HC"
+
+msgid "madVR settings window"
+msgstr "Прозорец с настройки на madVR"
+
+msgid "LAV Video settings window"
+msgstr "Прозорец с настройки на LAV Video"
+
+msgid "LAV Audio settings window"
+msgstr "Прозорец с настройки на LAV Audio"
+
+msgid "Audio decoder (LAV)"
+msgstr "Аудиодекодер (LAV)"
+
+msgid "No audio tracks to choose from"
+msgstr "Няма аудиопътечки за избор"
+
+msgid "Subtitle style"
+msgstr "Стил на субтитрите"
+
+msgid "Subtitle delay"
+msgstr "Закъснение на субтитрите"
+
+msgid "Subtitles can't be switched here"
+msgstr "Субтитрите не могат да се сменят тук"
+
+msgid "Needs MPC-HC's own subtitle renderer (Output = madVR)"
+msgstr "Нужен е собственият рендерер на субтитри на MPC-HC (Изход = madVR)"
+
+msgid "Add 2160p (4K) modes"
+msgstr "Добавяне на режими 2160p (4K)"
+
+msgid "Add 1440p modes"
+msgstr "Добавяне на режими 1440p"
+
+msgid "Add 1080p modes"
+msgstr "Добавяне на режими 1080p"
+
+msgid "Add current resolution"
+msgstr "Добавяне на текущата резолюция"
+
+msgid "Add current mode only"
+msgstr "Добавяне само на текущия режим"
+
+msgid "not offered by this display"
+msgstr "не се предлага от този дисплей"
+
+msgid "Clear list"
+msgstr "Изчистване на списъка"
+
+msgid "Reset this page to madVR's defaults"
+msgstr "Нулиране на тази страница до стойностите на madVR"
+
+msgid "Image enhancements"
+msgstr "Подобрения на образа"
+
+msgid "Upscaling refinement"
+msgstr "Подобряване при увеличаване"
+
+msgid "Trade quality for performance"
+msgstr "Качество срещу скорост"
+
+msgid "Display in use"
+msgstr "Използван дисплей"
+
+msgid "madVR settings not available"
+msgstr "Настройките на madVR не са достъпни"
+
+msgid "Properties"
+msgstr "Свойства"
+
+msgid "Display modes"
+msgstr "Режими на дисплея"
+
+msgid "none (no switching)"
+msgstr "няма (без превключване)"
+
+msgid "Tools"
+msgstr "Инструменти"
+
+msgid "Statistics (Ctrl+J)"
+msgstr "Статистика (Ctrl+J)"
+
+msgid "madVR settings window (mouse)"
+msgstr "Прозорец с настройки на madVR (мишка)"
+
+msgid "Video renderer"
+msgstr "Видеорендерер"
+
+msgid "Restart playback to apply"
+msgstr "Рестартиране на възпроизвеждането за прилагане"
+
+msgid "Reopens this file at the same place with the new renderer"
+msgstr "Отваря отново този файл на същото място с новия рендерер"
+
+msgid "Renderer changes apply from the next file"
+msgstr "Смяната на рендерера важи от следващия файл"
+
+msgid "Video decoder (LAV)"
+msgstr "Видеодекодер (LAV)"
+
+msgid "Pixel shaders"
+msgstr "Пикселни шейдъри"
+
+msgid "None chosen (Play > Shaders)"
+msgstr "Не са избрани (Възпроизвеждане > Шейдъри)"
+
+msgid "LAV Video isn't playing anything"
+msgstr "LAV Video не възпроизвежда нищо"
+
+msgid "LAV Audio isn't playing anything"
+msgstr "LAV Audio не възпроизвежда нищо"
+
+msgid "start a file to change these"
+msgstr "стартирайте файл, за да ги промените"
+
+msgid "Some changes apply from the next file"
+msgstr "Някои промени важат от следващия файл"
+
+msgid "LAV Video settings window (mouse)"
+msgstr "Прозорец с настройки на LAV Video (мишка)"
+
+msgid "LAV Audio settings window (mouse)"
+msgstr "Прозорец с настройки на LAV Audio (мишка)"
+
+msgid "Font, size, colour, border and position of the subtitles"
+msgstr "Шрифт, размер, цвят, рамка и позиция на субтитрите"
+
+msgid "Right away (nothing is shown)"
+msgstr "Веднага (нищо не се показва)"
+
+msgid "Custom text colour"
+msgstr "Персонализиран цвят на текста"
+
+msgid "Custom background colour"
+msgstr "Персонализиран цвят на фона"
+
+msgid "Custom colour"
+msgstr "Персонализиран цвят"
+
+msgid "Buttons"
+msgstr "Бутони"
+
+msgid "Edit the bar in place"
+msgstr "Редактиране на лентата на място"
+
+msgid "Moving: Up / Down, OK to drop"
+msgstr "Преместване: Нагоре / Надолу, OK за пускане"
+
+msgid "Always shown"
+msgstr "Винаги се показва"
+
+msgid "Add a separator"
+msgstr "Добавяне на разделител"
+
+msgid "Press the key to hold..."
+msgstr "Натиснете клавиша за задържане..."
+
+msgid "Press a key..."
+msgstr "Натиснете клавиш..."
+
+msgid "OK: set a key, edit the keys or clear"
+msgstr "OK: задаване на клавиш, редактиране на клавишите или изчистване"
+
+msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
+msgstr "OK: задаване на клавиш, задаване на задържане (0,6 с), редактиране на клавишите или изчистване. Стрелките и задържанията работят само докато лентата и менютата са скрити"
+
+msgid "Press OK again to reset the subtitle style"
+msgstr "Натиснете OK отново, за да нулирате стила на субтитрите"
+
+msgid "Reset subtitle style to defaults"
+msgstr "Нулиране на стила на субтитрите по подразбиране"
+
+msgid "LAV Video decoder"
+msgstr "Декодер LAV Video"
+
+msgid "LAV Audio decoder"
+msgstr "Декодер LAV Audio"
+
+msgid "Add to the bar"
+msgstr "Добавяне към лентата"
+
+msgid "Set"
+msgstr "Задаване"
+
+msgid "Set hold"
+msgstr "Задаване на задържане"
+
+msgid "Edit"
+msgstr "Редактиране"
+
+msgid "Clear"
+msgstr "Изчистване"
+
+msgid "OK remove this mode   Back keep it"
+msgstr "OK премахване на този режим   Назад запазване"
+
+msgid "Press the key to use   Back cancel"
+msgstr "Натиснете клавиша, който да се използва   Назад отказ"
+
+msgid "Pick your own subtitle colour"
+msgstr "Изберете свой цвят на субтитрите"
+
+msgid "Pick your own background colour"
+msgstr "Изберете свой цвят на фона"
+
+msgid "Pick your own accent colour"
+msgstr "Изберете свой акцентен цвят"
+
+msgid "Left / Right show or hide it; OK picks it up to move it"
+msgstr "Наляво / Надясно го показва или скрива; OK го взема за преместване"
+
+msgid "Adds a divider line to the bar; place it with Up / Down"
+msgstr "Добавя разделителна линия към лентата; поставете я с Нагоре / Надолу"
+
+msgid "Shows the bar: pick, move, remove and add buttons right on it"
+msgstr "Показва лентата: избирайте, премествайте, премахвайте и добавяйте бутони направо върху нея"
+
+msgid "Adds it at the end of its side of the bar"
+msgstr "Добавя го в края на неговата страна на лентата"
+
+msgid "OK, then press the key to use; Delete clears it"
+msgstr "OK, след това натиснете клавиша, който да се използва; Delete го изчиства"
+
+msgid "Back to this build's subtitle look"
+msgstr "Връщане към вида на субтитрите на тази версия"
+
+msgid "Volume (muted)"
+msgstr "Сила на звука (без звук)"
+
+msgid "Shaders: on"
+msgstr "Шейдъри: вкл."
+
+msgid "Shaders: off"
+msgstr "Шейдъри: изкл."
+
+msgid "Add a button or separator   OK open   Back done"
+msgstr "Добавяне на бутон или разделител   OK отваряне   Назад готово"
+
+msgid "This is how your subtitles look"
+msgstr "Така изглеждат вашите субтитри"
+
+msgid "TRACK"
+msgstr "ПЪТЕЧКА"
+
+msgid "SOURCE"
+msgstr "ИЗТОЧНИК"
+
+msgid "Custom subtitle colour"
+msgstr "Персонализиран цвят на субтитрите"
+
+msgid "Custom accent colour"
+msgstr "Персонализиран акцентен цвят"
+
+msgid "Hue"
+msgstr "Нюанс"
+
+msgid "Saturation"
+msgstr "Наситеност"
+
+msgid "Lightness"
+msgstr "Светлота"
+
+msgid "A restore is waiting for the player to restart"
+msgstr "Възстановяване чака рестартирането на плейъра"
+
+msgid "Not backed up"
+msgstr "Няма копие"
+
+msgid "T&V Mode"
+msgstr "Т&В режим"
+
+msgid "&TV"
+msgstr "&ТВ"
+
+msgid "TV M&inimal"
+msgstr "ТВ м&инимален"
+
+msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
+msgstr "Добре дошли в MPC-HC TV.\n\nДа се приложат ли препоръчаните ТВ настройки?\n\nТе включват ТВ режима с ТВ оформлението, цял екран при отваряне, тъмната тема, ТВ логото и ТВ стила на субтитрите, изключват екранните съобщения на MPC-HC, запомнят позициите на файловете и при стартиране продължават последния незавършен файл (същото като „Прилагане на препоръчаните ТВ настройки“ в инсталатора).\n\nТова копие пази настройките си там, където и всеки MPC-HC на този компютър, така че текущите ви опции на MPC-HC може да бъдат презаписани.\n\nДа: прилагане сега.   Не: запазване на текущите настройки (ТВ режимът може да се включи по-късно от Изглед > ТВ режим)."
+
+msgid "(default)"
+msgstr "(по подразбиране)"
+
+msgid "Blue"
+msgstr "Синьо"
+
+msgid "Cyan"
+msgstr "Циан"
+
+msgid "Teal"
+msgstr "Синьозелено"
+
+msgid "Green"
+msgstr "Зелено"
+
+msgid "Purple"
+msgstr "Лилаво"
+
+msgid "Pink"
+msgstr "Розово"
+
+msgid "Red"
+msgstr "Червено"
+
+msgid "Orange"
+msgstr "Оранжево"
+
+msgid "Amber"
+msgstr "Кехлибарено"
+
+msgid "Grey"
+msgstr "Сиво"
+
+msgid "Charcoal"
+msgstr "Въглено"
+
+msgid "Black"
+msgstr "Черно"
+
+msgid "Graphite"
+msgstr "Графитено"
+
+msgid "Midnight blue"
+msgstr "Среднощно синьо"
+
+msgid "Slate"
+msgstr "Шистово"
+
+msgid "Forest"
+msgstr "Горско"
+
+msgid "Aubergine"
+msgstr "Патладжаново"
+
+msgid "Espresso"
+msgstr "Еспресо"
+
+msgid "White"
+msgstr "Бяло"
+
+msgid "Light grey"
+msgstr "Светлосиво"
+
+msgid "Yellow"
+msgstr "Жълто"
+
+msgid "Pale yellow"
+msgstr "Бледожълто"
+
+msgid "Outline"
+msgstr "Контур"
+
+msgid "Opaque box"
+msgstr "Плътна кутия"
+
+msgid "Window"
+msgstr "Прозорец"
+
+msgid "Fast"
+msgstr "Бързо"
+
+msgid "Normal"
+msgstr "Нормално"
+
+msgid "Slow"
+msgstr "Бавно"
+
+msgid "Fastest"
+msgstr "Най-бързо"
+
+msgid "Slowest"
+msgstr "Най-бавно"
+
+msgid "Inside madVR (best for HDR passthrough)"
+msgstr "В madVR (най-добро за предаване на HDR)"
+
+msgid "Own window (smoothest, any renderer)"
+msgstr "Собствен прозорец (най-плавно, всеки рендерер)"
+
+msgid "Remaining"
+msgstr "Оставащо"
+
+msgid "Time only"
+msgstr "Само часът"
+
+msgid "After a short pause"
+msgstr "След кратка пауза"
+
+msgid "Right away"
+msgstr "Веднага"
+
+msgid "After OK"
+msgstr "След OK"
+
+msgid "Opens Info"
+msgstr "Отваря Информация"
+
+msgid "Opens Settings"
+msgstr "Отваря Настройки"
+
+msgid "Opens the power menu"
+msgstr "Отваря менюто за захранване"
+
+msgid "Exits fullscreen"
+msgstr "Излиза от цял екран"
+
+msgid "Exits the player"
+msgstr "Затваря плейъра"
+
+msgid "Windows setting"
+msgstr "Настройка на Windows"
+
+msgid "Do nothing"
+msgstr "Нищо"
+
+msgid "Play the next file in the folder"
+msgstr "Възпроизвеждане на следващия файл в папката"
+
+msgid "Go back to the start"
+msgstr "Връщане към началото"
+
+msgid "Turn the display off"
+msgstr "Изключване на дисплея"
+
+msgid "Show controls when playback starts"
+msgstr "Показване на контролите при начало на възпроизвеждането"
+
+msgid "Show controls when paused"
+msgstr "Показване на контролите при пауза"
+
+msgid "When seeking, show"
+msgstr "При превъртане показване"
+
+msgid "Show controls on mouse move"
+msgstr "Показване на контролите при движение на мишката"
+
+msgid "madVR stats button (Ctrl+J)"
+msgstr "Бутон за статистиката на madVR (Ctrl+J)"
+
+msgid "Video info button"
+msgstr "Бутон за информация за видеото"
+
+msgid "Audio info button"
+msgstr "Бутон за информация за звука"
+
+msgid "Hide controls after"
+msgstr "Скриване на контролите след"
+
+msgid "Close menus after"
+msgstr "Затваряне на менютата след"
+
+msgid "Skip back button"
+msgstr "Бутон за скок назад"
+
+msgid "Skip forward button"
+msgstr "Бутон за скок напред"
+
+msgid "Seek step (Left/Right)"
+msgstr "Стъпка на превъртане (Наляво/Надясно)"
+
+msgid "Seeking speed-up when holding"
+msgstr "Ускоряване при задържане"
+
+msgid "Subtitle delay step"
+msgstr "Стъпка на закъснението на субтитрите"
+
+msgid "Audio delay step"
+msgstr "Стъпка на закъснението на звука"
+
+msgid "Menu size"
+msgstr "Размер на менюто"
+
+msgid "Control bar size"
+msgstr "Размер на лентата за управление"
+
+msgid "Text opacity"
+msgstr "Плътност на текста"
+
+msgid "Accent colour"
+msgstr "Акцентен цвят"
+
+msgid "Accent brightness"
+msgstr "Яркост на акцента"
+
+msgid "Font"
+msgstr "Шрифт"
+
+msgid "Menu background opacity"
+msgstr "Плътност на фона на менюто"
+
+msgid "Animations"
+msgstr "Анимации"
+
+msgid "Key hints"
+msgstr "Подсказки за клавишите"
+
+msgid "Time right of the seek line"
+msgstr "Време вдясно от лентата за превъртане"
+
+msgid "Clock on the bar"
+msgstr "Часовник на лентата"
+
+msgid "\"Ends at\" on the bar"
+msgstr "„Край в“ на лентата"
+
+msgid "Jump when seeking"
+msgstr "Скок при превъртане"
+
+msgid "Button name under the selected button"
+msgstr "Име под избрания бутон"
+
+msgid "Draw the TV overlay"
+msgstr "Рисуване на ТВ слоя"
+
+msgid "Smooth playhead"
+msgstr "Плавна точка на възпроизвеждане"
+
+msgid "Smooth seeking when holding"
+msgstr "Плавно превъртане при задържане"
+
+msgid "Pause screen after"
+msgstr "Екран за пауза след"
+
+msgid "Hold OK on the bar"
+msgstr "Задържане на OK на лентата"
+
+msgid "Seeking stops at chapters"
+msgstr "Превъртането спира на главите"
+
+msgid "Pause screen"
+msgstr "Екран за пауза"
+
+msgid "Wrap around at the ends"
+msgstr "Кръгово в краищата"
+
+msgid "Keep going round while held"
+msgstr "Продължаване в кръг при задържане"
+
+msgid "Control bar opacity"
+msgstr "Плътност на лентата за управление"
+
+msgid "Background colour"
+msgstr "Цвят на фона"
+
+msgid "Control bar icon brightness"
+msgstr "Яркост на иконите на лентата"
+
+msgid "Control bar icon opacity"
+msgstr "Плътност на иконите на лентата"
+
+msgid "Back with nothing open"
+msgstr "Назад, когато нищо не е отворено"
+
+msgid "Resume the last file on start"
+msgstr "Продължаване на последния файл при стартиране"
+
+msgid "Faster when holding Left / Right"
+msgstr "По-бързо при задържане на Наляво / Надясно"
+
+msgid "Clock"
+msgstr "Часовник"
+
+msgid "Logo"
+msgstr "Лого"
+
+msgid "madVR build"
+msgstr "Версия на madVR"
+
+msgid "Choose the file each time"
+msgstr "Избор на файла всеки път"
+
+msgid "Report playback to the server"
+msgstr "Съобщаване на възпроизвеждането на сървъра"
+
+msgid "Resume where the server says"
+msgstr "Продължаване оттам, където казва сървърът"
+
+msgid "Small jump"
+msgstr "Малък скок"
+
+msgid "Medium jump"
+msgstr "Среден скок"
+
+msgid "Big jump"
+msgstr "Голям скок"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Text colour"
+msgstr "Цвят на текста"
+
+msgid "Border style"
+msgstr "Стил на рамката"
+
+msgid "Outline width"
+msgstr "Ширина на контура"
+
+msgid "Outline / box opacity"
+msgstr "Плътност на контура / кутията"
+
+msgid "Shadow"
+msgstr "Сянка"
+
+msgid "Shadow opacity"
+msgstr "Плътност на сянката"
+
+msgid "Distance from bottom"
+msgstr "Разстояние отдолу"
+
+msgid "Position relative to"
+msgstr "Позиция спрямо"
+
+msgid "Open files in fullscreen"
+msgstr "Отваряне на файловете на цял екран"
+
+msgid "Remember file position"
+msgstr "Запомняне на позицията във файла"
+
+msgid "Leave fullscreen at the end"
+msgstr "Изход от цял екран в края"
+
+msgid "After playback"
+msgstr "След възпроизвеждане"
+
+msgid "Override styles"
+msgstr "Замяна на стиловете"
+
+msgid "Never"
+msgstr "Никога"
+
+#, c-format
+msgid "Track %d"
+msgstr "Пътечка %d"
+
+msgid "External file"
+msgstr "Външен файл"
+
+msgid "Embedded"
+msgstr "Вградени"
+
+msgid "English"
+msgstr "Английски"
+
+msgid "Japanese"
+msgstr "Японски"
+
+msgid "German"
+msgstr "Немски"
+
+msgid "French"
+msgstr "Френски"
+
+msgid "Spanish"
+msgstr "Испански"
+
+msgid "Italian"
+msgstr "Италиански"
+
+msgid "Chinese (Simplified)"
+msgstr "Китайски (опростен)"
+
+msgid "Chinese (Traditional)"
+msgstr "Китайски (традиционен)"
+
+msgid "Chinese"
+msgstr "Китайски"
+
+msgid "Korean"
+msgstr "Корейски"
+
+msgid "Russian"
+msgstr "Руски"
+
+msgid "Portuguese"
+msgstr "Португалски"
+
+msgid "Dutch"
+msgstr "Нидерландски"
+
+msgid "Swedish"
+msgstr "Шведски"
+
+msgid "Norwegian Bokmål"
+msgstr "Норвежки (букмол)"
+
+msgid "Norwegian"
+msgstr "Норвежки"
+
+msgid "Danish"
+msgstr "Датски"
+
+msgid "Finnish"
+msgstr "Фински"
+
+msgid "Polish"
+msgstr "Полски"
+
+msgid "Czech"
+msgstr "Чешки"
+
+msgid "Hungarian"
+msgstr "Унгарски"
+
+msgid "Turkish"
+msgstr "Турски"
+
+msgid "Greek"
+msgstr "Гръцки"
+
+msgid "Hebrew"
+msgstr "Иврит"
+
+msgid "Arabic"
+msgstr "Арабски"
+
+msgid "Hindi"
+msgstr "Хинди"
+
+msgid "Thai"
+msgstr "Тайски"
+
+msgid "Vietnamese"
+msgstr "Виетнамски"
+
+msgid "Indonesian"
+msgstr "Индонезийски"
+
+msgid "Malay"
+msgstr "Малайски"
+
+msgid "Ukrainian"
+msgstr "Украински"
+
+msgid "Romanian"
+msgstr "Румънски"
+
+msgid "Bulgarian"
+msgstr "Български"
+
+msgid "Croatian"
+msgstr "Хърватски"
+
+msgid "Serbian (Latin)"
+msgstr "Сръбски (латиница)"
+
+msgid "Serbian (Cyrillic)"
+msgstr "Сръбски (кирилица)"
+
+msgid "Serbian"
+msgstr "Сръбски"
+
+msgid "Slovak"
+msgstr "Словашки"
+
+msgid "Slovenian"
+msgstr "Словенски"
+
+msgid "Lithuanian"
+msgstr "Литовски"
+
+msgid "Latvian"
+msgstr "Латвийски"
+
+msgid "Estonian"
+msgstr "Естонски"
+
+msgid "Icelandic"
+msgstr "Исландски"
+
+msgid "Catalan"
+msgstr "Каталонски"
+
+msgid "Basque"
+msgstr "Баски"
+
+msgid "Galician"
+msgstr "Галисийски"
+
+msgid "Persian"
+msgstr "Персийски"
+
+msgid "Tamil"
+msgstr "Тамилски"
+
+msgid "Telugu"
+msgstr "Телугу"
+
+msgid "Bangla"
+msgstr "Бенгалски"
+
+msgid "Filipino"
+msgstr "Филипински"
+
+msgid "Urdu"
+msgstr "Урду"
+
+msgid "Irish"
+msgstr "Ирландски"
+
+msgid "Welsh"
+msgstr "Уелски"
+
+msgid "Albanian"
+msgstr "Албански"
+
+msgid "Macedonian"
+msgstr "Македонски"
+
+msgid "Bosnian (Latin)"
+msgstr "Босненски (латиница)"
+
+msgid "Georgian"
+msgstr "Грузински"
+
+msgid "Armenian"
+msgstr "Арменски"
+
+msgid "Kazakh"
+msgstr "Казахски"
+
+msgid "Belarusian"
+msgstr "Беларуски"
+
+msgid "Maltese"
+msgstr "Малтийски"
+
+msgid "Afrikaans"
+msgstr "Африкаанс"
+
+msgid "Malayalam"
+msgstr "Малаялам"
+
+msgid "Kannada"
+msgstr "Каннада"
+
+msgid "Marathi"
+msgstr "Маратхи"
+
+msgid "Gujarati"
+msgstr "Гуджарати"
+
+msgid "Punjabi"
+msgstr "Панджабски"
+
+msgid "Nepali"
+msgstr "Непалски"
+
+msgid "Sinhala"
+msgstr "Синхалски"
+
+msgid "Khmer"
+msgstr "Кхмерски"
+
+msgid "Lao"
+msgstr "Лаоски"
+
+msgid "Burmese"
+msgstr "Бирмански"
+
+msgid "Mongolian"
+msgstr "Монголски"
+
+msgid "Tatar"
+msgstr "Татарски"
+
+msgid "Latin"
+msgstr "Латински"
+
+msgid "balanced"
+msgstr "балансиран"
+
+msgid "low"
+msgstr "нисък"
+
+msgid "medium"
+msgstr "среден"
+
+msgid "high"
+msgstr "висок"
+
+msgid "extreme"
+msgstr "екстремен"
+
+msgid "insane"
+msgstr "безумен"
+
+msgid "... or nits"
+msgstr "... или нитове"
+
+msgid "... are below"
+msgstr "... са под"
+
+msgid "side-by-side"
+msgstr "един до друг"
+
+msgid "top-and-bottom"
+msgstr "един над друг"
+
+msgid "... or if refresh is a multiple of the frame rate"
+msgstr "... или ако честотата на опресняване е кратна на кадровата честота"
+
+msgid "Shown"
+msgstr "Показан"
+
+msgid "Hidden"
+msgstr "Скрит"

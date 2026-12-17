@@ -1,0 +1,2761 @@
+# MPC-HC TV: TV Mode's texts in Turkish
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
+# This file is distributed under the same license as the MPC-HC package.
+msgid ""
+msgstr ""
+"Project-Id-Version: MPC-HC TV\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Couldn't write the backup file"
+msgstr "Yedek dosyası yazılamadı"
+
+msgid "Nothing to back up"
+msgstr "Yedeklenecek bir şey yok"
+
+#, c-format
+msgid "Saved to %s"
+msgstr "Kaydedildi: %s"
+
+#, c-format
+msgid "not available: %s"
+msgstr "kullanılamıyor: %s"
+
+msgid "Couldn't prepare the restore"
+msgstr "Geri yükleme hazırlanamadı"
+
+msgid "madVR restored"
+msgstr "madVR geri yüklendi"
+
+msgid "madVR couldn't be restored"
+msgstr "madVR geri yüklenemedi"
+
+msgid "copy the shader files into the player's Shaders folder"
+msgstr "gölgelendirici dosyalarını oynatıcının Shaders klasörüne kopyalayın"
+
+msgid "Already as in the backup"
+msgstr "Zaten yedektekiyle aynı"
+
+msgid "Nothing selected to restore"
+msgstr "Geri yüklemek için hiçbir şey seçilmedi"
+
+msgid "TV Mode"
+msgstr "TV Modu"
+
+msgid "Keys and remote"
+msgstr "Tuşlar ve kumanda"
+
+msgid "MPC-HC settings"
+msgstr "MPC-HC ayarları"
+
+msgid "MPC-HC shader files"
+msgstr "MPC-HC gölgelendirici dosyaları"
+
+msgid "MPC-HC recent files, resume and window positions"
+msgstr "MPC-HC: son dosyalar, kaldığı yerden devam ve pencere konumları"
+
+msgid "LAV Audio decoder settings"
+msgstr "LAV Audio kod çözücü ayarları"
+
+msgid "LAV Video decoder settings (hardware decoding, output formats)"
+msgstr "LAV Video kod çözücü ayarları (donanım kod çözme, çıkış biçimleri)"
+
+msgid "Preferred audio and subtitle languages, which subtitles are picked"
+msgstr "Tercih edilen ses ve altyazı dilleri, hangi altyazıların seçildiği"
+
+msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
+msgstr "Tüm madVR ayarları (her ekran ve profil) ve kullandıkları dosyalar (3DLUT'lar, kalibrasyon dosyaları)"
+
+msgid "TV Mode's look, control bar, menus and behaviour"
+msgstr "TV Modunun görünümü, kontrol çubuğu, menüleri ve davranışı"
+
+msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
+msgstr "MPC-HC'nin tuşları ve faresi, TV Modunun kumanda tuşları ve ok eylemleri"
+
+msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
+msgstr "Diğer tüm MPC-HC seçenekleri, filtreler ve kullanılan gölgelendiriciler (altyazı indirme oturumları, web arayüzü ve indirici bu bilgisayarınki olarak kalır)"
+
+msgid "The shader files in the player's Shaders folders"
+msgstr "Oynatıcının Shaders klasörlerindeki gölgelendirici dosyaları"
+
+msgid "Recent files, resume positions, window and panel positions"
+msgstr "Son dosyalar, devam konumları, pencere ve panel konumları"
+
+msgid "Format"
+msgstr "Biçim"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Shaders"
+msgstr "Gölgelendiriciler"
+
+#, c-format
+msgid "%d part"
+msgstr "%d bölüm"
+
+#, c-format
+msgid "%d parts"
+msgstr "%d bölüm"
+
+#, c-format
+msgid "%d file"
+msgstr "%d dosya"
+
+#, c-format
+msgid "%d files"
+msgstr "%d dosya"
+
+#, c-format
+msgid "%d file left out (too big for one backup)"
+msgstr "%d dosya dışarıda bırakıldı (tek yedek için çok büyük)"
+
+#, c-format
+msgid "%d files left out (too big for one backup)"
+msgstr "%d dosya dışarıda bırakıldı (tek yedek için çok büyük)"
+
+msgid "Not an MPC-HC TV backup"
+msgstr "MPC-HC TV yedeği değil"
+
+msgid "madVR files"
+msgstr "madVR dosyaları"
+
+msgid "Shader files"
+msgstr "Gölgelendirici dosyaları"
+
+#, c-format
+msgid "%d file put back"
+msgstr "%d dosya yerine kondu"
+
+#, c-format
+msgid "%d files put back"
+msgstr "%d dosya yerine kondu"
+
+#, c-format
+msgid "%d file saved in Documents\\MPC-HC TV instead"
+msgstr "%d dosya bunun yerine Belgeler\\MPC-HC TV klasörüne kaydedildi"
+
+#, c-format
+msgid "%d files saved in Documents\\MPC-HC TV instead"
+msgstr "%d dosya bunun yerine Belgeler\\MPC-HC TV klasörüne kaydedildi"
+
+#, c-format
+msgid "%d part restored when the player restarts"
+msgstr "%d bölüm oynatıcı yeniden başladığında geri yüklenecek"
+
+#, c-format
+msgid "%d parts restored when the player restarts"
+msgstr "%d bölüm oynatıcı yeniden başladığında geri yüklenecek"
+
+#, c-format
+msgid "%d setting left out for safety"
+msgstr "Güvenlik için %d ayar dışarıda bırakıldı"
+
+#, c-format
+msgid "%d settings left out for safety"
+msgstr "Güvenlik için %d ayar dışarıda bırakıldı"
+
+#, c-format
+msgid "%d file left out for safety"
+msgstr "Güvenlik için %d dosya dışarıda bırakıldı"
+
+#, c-format
+msgid "%d files left out for safety"
+msgstr "Güvenlik için %d dosya dışarıda bırakıldı"
+
+#, c-format
+msgid "MediaInfo: no network access for %s"
+msgstr "MediaInfo: %s için ağ erişimi yok"
+
+#, c-format
+msgid "MediaInfo could not read the stream %s"
+msgstr "MediaInfo akışı okuyamadı: %s"
+
+#, c-format
+msgid "MediaInfo could not read %s"
+msgstr "MediaInfo okuyamadı: %s"
+
+#, c-format
+msgid "Format %u"
+msgstr "Biçim %u"
+
+#, c-format
+msgid "Colorimetry %u"
+msgstr "Renk ölçümü %u"
+
+#, c-format
+msgid "Other (%d)"
+msgstr "Diğer (%d)"
+
+msgid "Bitstream to receiver"
+msgstr "Alıcıya bitstream"
+
+#, c-format
+msgid "%.0f nits (as reported by the display)"
+msgstr "%.0f nit (ekranın bildirdiği)"
+
+#, c-format
+msgid "Bitstreaming %s (passthrough to the receiver)"
+msgstr "Bitstream %s (alıcıya aktarım)"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Audio"
+msgstr "Ses"
+
+msgid "Full"
+msgstr "Tam"
+
+msgid "Limited"
+msgstr "Sınırlı"
+
+msgid "SDR gamma"
+msgstr "SDR gama"
+
+msgid "PQ (HDR10)"
+msgstr "PQ (HDR10)"
+
+msgid "sRGB (SDR)"
+msgstr "sRGB (SDR)"
+
+msgid "RESOLUTION"
+msgstr "ÇÖZÜNÜRLÜK"
+
+msgid "CODEC"
+msgstr "KODEK"
+
+msgid "COLOUR"
+msgstr "RENK"
+
+msgid "CHROMA"
+msgstr "KROMA"
+
+msgid "FRAME RATE"
+msgstr "KARE HIZI"
+
+msgid "BIT RATE"
+msgstr "BİT HIZI"
+
+msgid "DISPLAY"
+msgstr "EKRAN"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "OUTPUT"
+msgstr "ÇIKIŞ"
+
+msgid "COLOUR SPACE"
+msgstr "RENK UZAYI"
+
+msgid "SIGNAL"
+msgstr "SİNYAL"
+
+msgid "DECODER"
+msgstr "KOD ÇÖZÜCÜ"
+
+msgid "LANGUAGE"
+msgstr "DİL"
+
+msgid "CHANNELS"
+msgstr "KANALLAR"
+
+msgid "SAMPLE RATE"
+msgstr "ÖRNEKLEME HIZI"
+
+msgid "DECODING"
+msgstr "KOD ÇÖZME"
+
+msgid "None (bitstreaming)"
+msgstr "Yok (bitstream)"
+
+msgid "Lossless"
+msgstr "Kayıpsız"
+
+msgid "Duration"
+msgstr "Süre"
+
+msgid "Basic"
+msgstr "Temel"
+
+msgid "Extended"
+msgstr "Genişletilmiş"
+
+msgid "Nightmare"
+msgstr "Kâbus"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "HDR (madVR sends PQ)"
+msgstr "HDR (madVR PQ gönderiyor)"
+
+msgid "Bit depth"
+msgstr "Bit derinliği"
+
+msgid "Signal format"
+msgstr "Sinyal biçimi"
+
+msgid "Signal bit depth"
+msgstr "Sinyal bit derinliği"
+
+msgid "Signal range"
+msgstr "Sinyal aralığı"
+
+msgid "Colorimetry"
+msgstr "Renk ölçümü"
+
+msgid "Not reported (needs an NVIDIA GPU)"
+msgstr "Bildirilmiyor (NVIDIA GPU gerekir)"
+
+msgid "Peak brightness"
+msgstr "Tepe parlaklık"
+
+msgid "Playback"
+msgstr "Oynatma"
+
+msgid "Decoded size"
+msgstr "Çözülen boyut"
+
+msgid "Frame rate (output)"
+msgstr "Kare hızı (çıkış)"
+
+msgid "(not LAV Audio)"
+msgstr "(LAV Audio değil)"
+
+msgid "Title"
+msgstr "Başlık"
+
+msgid "Status"
+msgstr "Durum"
+
+msgid "Reading media info..."
+msgstr "Ortam bilgisi okunuyor..."
+
+msgid "No video stream"
+msgstr "Video akışı yok"
+
+msgid "Colour primaries"
+msgstr "Ana renkler"
+
+msgid "Transfer"
+msgstr "Aktarım"
+
+msgid "Matrix"
+msgstr "Matris"
+
+msgid "Colour range"
+msgstr "Renk aralığı"
+
+msgid "Mastering primaries"
+msgstr "Mastering ana renkleri"
+
+msgid "Mastering luminance"
+msgstr "Mastering parlaklığı"
+
+msgid "Scan type"
+msgstr "Tarama türü"
+
+msgid "Aspect ratio"
+msgstr "En boy oranı"
+
+msgid "Stream size"
+msgstr "Akış boyutu"
+
+msgid "Container"
+msgstr "Kapsayıcı"
+
+msgid "File size"
+msgstr "Dosya boyutu"
+
+msgid "Overall bit rate"
+msgstr "Toplam bit hızı"
+
+msgid "Video (MediaInfo, complete)"
+msgstr "Video (MediaInfo, tam)"
+
+msgid "General (MediaInfo, complete)"
+msgstr "Genel (MediaInfo, tam)"
+
+msgid "No audio stream"
+msgstr "Ses akışı yok"
+
+msgid "Compression"
+msgstr "Sıkıştırma"
+
+msgid "Delay to video"
+msgstr "Videoya göre gecikme"
+
+msgid "Default"
+msgstr "Varsayılan"
+
+msgid "Forced"
+msgstr "Zorunlu"
+
+msgid "Audio (MediaInfo, complete)"
+msgstr "Ses (MediaInfo, tam)"
+
+msgid "Not installed"
+msgstr "Yüklü değil"
+
+msgid "set to: test build"
+msgstr "ayarlı: test sürümü"
+
+msgid "set to: release"
+msgstr "ayarlı: kararlı sürüm"
+
+#, c-format
+msgid "Auto: %s"
+msgstr "Otomatik: %s"
+
+msgid "Auto (madVR not found)"
+msgstr "Otomatik (madVR bulunamadı)"
+
+msgid "Release"
+msgstr "Kararlı sürüm"
+
+msgid "Test build"
+msgstr "Test sürümü"
+
+#, c-format
+msgid "Key 0x%02X"
+msgstr "Tuş 0x%02X"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Bitiş %s"
+
+msgid "Subtitles"
+msgstr "Altyazılar"
+
+msgid "Separator"
+msgstr "Ayırıcı"
+
+msgid "Chapters"
+msgstr "Bölümler"
+
+#, c-format
+msgid "Step %.*f"
+msgstr "Adım %.*f"
+
+#, c-format
+msgid "Step %d"
+msgstr "Adım %d"
+
+msgid "madVR didn't take the change - nothing was removed"
+msgstr "madVR değişikliği kabul etmedi - hiçbir şey kaldırılmadı"
+
+#, c-format
+msgid "Press OK again to reset %d setting"
+msgstr "%d ayarı sıfırlamak için tekrar OK'ye basın"
+
+#, c-format
+msgid "Press OK again to reset %d settings"
+msgstr "%d ayarı sıfırlamak için tekrar OK'ye basın"
+
+msgid "Already in madVR's list"
+msgstr "Zaten madVR listesinde"
+
+#, c-format
+msgid "madVR display modes: %d"
+msgstr "madVR ekran modları: %d"
+
+msgid "madVR didn't take the list - nothing was changed"
+msgstr "madVR listeyi kabul etmedi - hiçbir şey değişmedi"
+
+#, c-format
+msgid "madVR display modes set: %s"
+msgstr "madVR ekran modları ayarlandı: %s"
+
+msgid "madVR didn't take the list - set it in madVR's window"
+msgstr "madVR listeyi kabul etmedi - madVR penceresinde ayarlayın"
+
+msgid "madVR's folder wasn't found"
+msgstr "madVR klasörü bulunamadı"
+
+msgid "madVR's settings window couldn't be opened"
+msgstr "madVR ayar penceresi açılamadı"
+
+#, c-format
+msgid "Hold %s"
+msgstr "%s basılı tut"
+
+msgid "Exit"
+msgstr "Çıkış"
+
+#, c-format
+msgid "Chapter %d"
+msgstr "Bölüm %d"
+
+#, c-format
+msgid "%s with %s"
+msgstr "%s, %s"
+
+#, c-format
+msgid "%s (installed: %s)"
+msgstr "%s (yüklü: %s)"
+
+#, c-format
+msgid "No backups in %s"
+msgstr "%s içinde yedek yok"
+
+msgid "Off"
+msgstr "Kapalı"
+
+#, c-format
+msgid "In madVR: %d modes (no switching)"
+msgstr "madVR'de %d mod (geçiş yok)"
+
+#, c-format
+msgid "In madVR: %d mode"
+msgstr "madVR'de %d mod"
+
+#, c-format
+msgid "In madVR: %d modes"
+msgstr "madVR'de %d mod"
+
+#, c-format
+msgid "%d on"
+msgstr "%d açık"
+
+msgid "(not in use)"
+msgstr "(kullanılmıyor)"
+
+#, c-format
+msgid "Now playing with %s"
+msgstr "%s ile oynatılıyor"
+
+#, c-format
+msgid "%s didn't accept these shaders"
+msgstr "%s bu gölgelendiricileri kabul etmedi"
+
+msgid "(not available)"
+msgstr "(kullanılamıyor)"
+
+msgid "(in use)"
+msgstr "(kullanımda)"
+
+msgid "No shaders in the current shader preset (Play > Shaders)"
+msgstr "Geçerli gölgelendirici ön ayarında gölgelendirici yok (Oynat > Gölgelendiriciler)"
+
+#, c-format
+msgid "%s%s pick   %s move   OK remove...   Back return"
+msgstr "%s%s seç   %s taşı   OK kaldır...   Geri kapat"
+
+#, c-format
+msgid "%s%s %s   OK done   %s next setting"
+msgstr "%s%s %s   OK bitti   %s sonraki ayar"
+
+msgid "step size"
+msgstr "adım boyutu"
+
+msgid "change"
+msgstr "değiştir"
+
+#, c-format
+msgid "OK %s   %s%s pick   %s next setting   Back done"
+msgstr "OK %s   %s%s seç   %s sonraki ayar   Geri bitti"
+
+msgid "on / off"
+msgstr "aç / kapat"
+
+msgid "full list"
+msgstr "tam liste"
+
+msgid "mini view"
+msgstr "mini görünüm"
+
+#, c-format
+msgid "%s next setting   OK %s   Back full list"
+msgstr "%s sonraki ayar   OK %s   Geri tam liste"
+
+msgid "select"
+msgstr "seç"
+
+#, c-format
+msgid "%s move   %s%s change   OK list   Back return"
+msgstr "%s taşı   %s%s değiştir   OK liste   Geri kapat"
+
+#, c-format
+msgid "%s move   %s%s change   Back return"
+msgstr "%s taşı   %s%s değiştir   Geri kapat"
+
+#, c-format
+msgid "%s move   %s%s column   OK %s   Back return"
+msgstr "%s taşı   %s%s sütun   OK %s   Geri kapat"
+
+#, c-format
+msgid "%s move   OK %s   Back return"
+msgstr "%s taşı   OK %s   Geri kapat"
+
+#, c-format
+msgid "%s move   %s%s change   OK open   Back return"
+msgstr "%s taşı   %s%s değiştir   OK aç   Geri kapat"
+
+#, c-format
+msgid "%s%s pick   OK remove   Back done"
+msgstr "%s%s seç   OK kaldır   Geri bitti"
+
+#, c-format
+msgid "%s%s choose   OK do it   Back cancel"
+msgstr "%s%s seç   OK uygula   Geri iptal"
+
+#, c-format
+msgid "%s move   OK choices   Back return"
+msgstr "%s taşı   OK seçenekler   Geri kapat"
+
+#, c-format
+msgid "%s move button   OK drop"
+msgstr "%s düğmeyi taşı   OK bırak"
+
+#, c-format
+msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
+msgstr "%s taşı   %s%s göster / gizle   OK sıralamak için al   Geri kapat"
+
+#, c-format
+msgid "%s move   OK on / off   %s%s value   Back return"
+msgstr "%s taşı   OK aç / kapat   %s%s değer   Geri kapat"
+
+#, c-format
+msgid "Back %d s"
+msgstr "%d sn geri"
+
+#, c-format
+msgid "Forward %d s"
+msgstr "%d sn ileri"
+
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Play"
+msgstr "Oynat"
+
+#, c-format
+msgid "%s   %s%s move   OK put down"
+msgstr "%s   %s%s taşı   OK bırak"
+
+#, c-format
+msgid "%s   OK move   %s remove   Back done"
+msgstr "%s   OK taşı   %s kaldır   Geri bitti"
+
+#, c-format
+msgid "%s   OK move   Back done"
+msgstr "%s   OK taşı   Geri bitti"
+
+#, c-format
+msgid "%s scroll   %s%s level   OK %s   Back return"
+msgstr "%s kaydır   %s%s düzey   OK %s   Geri kapat"
+
+#, c-format
+msgid "%s%s level   OK %s   Back return"
+msgstr "%s%s düzey   OK %s   Geri kapat"
+
+#, c-format
+msgid "%s choose   %s%s adjust   Back done"
+msgstr "%s seç   %s%s ayarla   Geri bitti"
+
+msgid "PAUSED"
+msgstr "DURAKLATILDI"
+
+#, c-format
+msgid "Backed up at %s"
+msgstr "Yedeklendi: %s"
+
+#, c-format
+msgid "Not an MPC-HC TV backup: %s"
+msgstr "MPC-HC TV yedeği değil: %s"
+
+msgid "EVR (custom presenter)"
+msgstr "EVR (özel sunucu)"
+
+msgid "Other (Options > Output)"
+msgstr "Diğer (Seçenekler > Çıkış)"
+
+msgid "TV menu"
+msgstr "TV menüsü"
+
+msgid "Show the control bar"
+msgstr "Kontrol çubuğunu göster"
+
+msgid "Audio list"
+msgstr "Ses listesi"
+
+msgid "Subtitles list"
+msgstr "Altyazı listesi"
+
+msgid "Back (extra key)"
+msgstr "Geri (ek tuş)"
+
+msgid "OK (extra key)"
+msgstr "OK (ek tuş)"
+
+msgid "TV Mode on / off"
+msgstr "TV Modu aç / kapat"
+
+msgid "Play / pause"
+msgstr "Oynat / duraklat"
+
+msgid "Stop"
+msgstr "Durdur"
+
+msgid "Next chapter / file"
+msgstr "Sonraki bölüm / dosya"
+
+msgid "Previous chapter / file"
+msgstr "Önceki bölüm / dosya"
+
+msgid "Next frame"
+msgstr "Sonraki kare"
+
+msgid "Previous frame"
+msgstr "Önceki kare"
+
+msgid "Faster"
+msgstr "Daha hızlı"
+
+msgid "Slower"
+msgstr "Daha yavaş"
+
+msgid "Normal speed"
+msgstr "Normal hız"
+
+msgid "A-B repeat"
+msgstr "A-B tekrarı"
+
+msgid "Jumps"
+msgstr "Atlamalar"
+
+msgid "Small jump forward"
+msgstr "Küçük atlama ileri"
+
+msgid "Small jump back"
+msgstr "Küçük atlama geri"
+
+msgid "Medium jump forward"
+msgstr "Orta atlama ileri"
+
+msgid "Medium jump back"
+msgstr "Orta atlama geri"
+
+msgid "Big jump forward"
+msgstr "Büyük atlama ileri"
+
+msgid "Big jump back"
+msgstr "Büyük atlama geri"
+
+msgid "Volume up"
+msgstr "Sesi aç"
+
+msgid "Volume down"
+msgstr "Sesi kıs"
+
+msgid "Mute"
+msgstr "Sessiz"
+
+msgid "Next audio track"
+msgstr "Sonraki ses parçası"
+
+msgid "Previous audio track"
+msgstr "Önceki ses parçası"
+
+msgid "Subtitles on / off"
+msgstr "Altyazılar aç / kapat"
+
+msgid "Next subtitle track"
+msgstr "Sonraki altyazı parçası"
+
+msgid "Previous subtitle track"
+msgstr "Önceki altyazı parçası"
+
+msgid "Subtitle delay +"
+msgstr "Altyazı gecikmesi +"
+
+msgid "Subtitle delay -"
+msgstr "Altyazı gecikmesi -"
+
+msgid "Picture"
+msgstr "Görüntü"
+
+msgid "Fullscreen"
+msgstr "Tam ekran"
+
+msgid "Next aspect ratio"
+msgstr "Sonraki en boy oranı"
+
+msgid "Zoom: normal"
+msgstr "Yakınlaştırma: normal"
+
+msgid "Zoom: touch window from inside"
+msgstr "Yakınlaştırma: pencereye içten değ"
+
+msgid "Zoom: touch window from outside"
+msgstr "Yakınlaştırma: pencereye dıştan değ"
+
+msgid "Player"
+msgstr "Oynatıcı"
+
+msgid "Show the time (MPC-HC message)"
+msgstr "Saati göster (MPC-HC mesajı)"
+
+msgid "Show the file name (MPC-HC message)"
+msgstr "Dosya adını göster (MPC-HC mesajı)"
+
+msgid "Close the file"
+msgstr "Dosyayı kapat"
+
+msgid "Exit the player"
+msgstr "Oynatıcıdan çık"
+
+msgid "Not set"
+msgstr "Ayarlanmadı"
+
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgid "Look"
+msgstr "Stil"
+
+msgid "Menus"
+msgstr "Menüler"
+
+msgid "Motion and drawing"
+msgstr "Hareket ve çizim"
+
+msgid "Control bar"
+msgstr "Kontrol çubuğu"
+
+msgid "When it shows"
+msgstr "Ne zaman görünür"
+
+msgid "What's on it"
+msgstr "Üzerinde ne var"
+
+msgid "Button actions"
+msgstr "Düğme eylemleri"
+
+msgid "Starting"
+msgstr "Başlangıç"
+
+msgid "When paused"
+msgstr "Duraklatıldığında"
+
+msgid "At the end of a file"
+msgstr "Dosyanın sonunda"
+
+msgid "Keys"
+msgstr "Tuşlar"
+
+msgid "Jellyfin / Emby / Plex streams"
+msgstr "Jellyfin / Emby / Plex akışları"
+
+msgid "Seeking"
+msgstr "Arama"
+
+msgid "Left / Right"
+msgstr "Sol / Sağ"
+
+msgid "Jump distances (keys)"
+msgstr "Atlama mesafeleri (tuşlar)"
+
+msgid "Audio and subtitles"
+msgstr "Ses ve altyazılar"
+
+msgid "Button / key mapping"
+msgstr "Düğme / tuş eşleme"
+
+msgid "Colour of the highlight, the seek line and the focus circle"
+msgstr "Vurgunun, arama çizgisinin ve odak dairesinin rengi"
+
+msgid "Darker or lighter version of the accent colour"
+msgstr "Vurgu renginin daha koyu veya açık hâli"
+
+msgid "Font of all TV menus, the bar and the info panels"
+msgstr "Tüm TV menülerinin, çubuğun ve bilgi panellerinin yazı tipi"
+
+msgid "How much of the picture shows through the menus (text stays solid)"
+msgstr "Görüntünün menülerden ne kadar göründüğü (metin opak kalır)"
+
+msgid "How much of the picture shows through the control bar (text stays solid)"
+msgstr "Görüntünün kontrol çubuğundan ne kadar göründüğü (metin opak kalır)"
+
+msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgstr "Menülerin ve çubuğun arkasındaki renk; Özel, aşağıdaki rengi kullanır"
+
+msgid "Dims the bar's icons; the selected button stays bright (shown below)"
+msgstr "Çubuğun simgelerini soluklaştırır; seçili düğme parlak kalır (aşağıda gösterilir)"
+
+msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
+msgstr "Çubuğun simgelerini yarı saydam yapar; seçili düğme opak kalır (aşağıda gösterilir)"
+
+msgid "Size of the menus and lists"
+msgstr "Menülerin ve listelerin boyutu"
+
+msgid "Size of the control bar (shown below while this is selected)"
+msgstr "Kontrol çubuğunun boyutu (bu seçiliyken aşağıda gösterilir)"
+
+msgid "The line of key hints at the bottom of the menus"
+msgstr "Menülerin altındaki tuş ipuçları satırı"
+
+msgid "Close a menu on its own after this long without a key"
+msgstr "Bu kadar süre tuşa basılmazsa menüyü kendiliğinden kapat"
+
+msgid "Up on the first row goes to the last, Down on the last to the first"
+msgstr "İlk satırda yukarı son satıra, son satırda aşağı ilk satıra gider"
+
+msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
+msgstr "Bir tuş basılı tutulduğunda da: liste sonda durmak yerine döner"
+
+msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
+msgstr "Bir madVR değerinde Sol / Sağ basılı tutulduğunda, ne kadar uzun tutulursa o kadar hızlı değişir"
+
+msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
+msgstr "Saat, \"Bitiş\" ve duraklatma ekranı: Windows biçimi, 24 saat veya 12 saat"
+
+msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
+msgstr "Dosya yokken oynatıcının gösterdiği: MPC-HC logosu, MPC-HC TV logosu veya hiçbir şey (siyah)"
+
+msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgstr "madVR sayfalarının hangi madVR için olduğu; Otomatik, madVR dosyasından tanır"
+
+msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
+msgstr "Kapalı: yedekler Belgeler\\MPC-HC TV\\Backups klasörüne gider ve geri yükleme onları listeler. Açık: her seferinde dosya penceresi"
+
+msgid "Fades, slides and glides; Off makes every change instant"
+msgstr "Geçişler, kaymalar ve süzülmeler; Kapalı her değişikliği anında yapar"
+
+msgid "The playhead dot glides to its new place; off for slower PCs"
+msgstr "Oynatma noktası yeni yerine süzülür; yavaş bilgisayarlarda kapatın"
+
+msgid "Own window works with any renderer; inside madVR for HDR passthrough"
+msgstr "Kendi pencere her işleyiciyle çalışır; madVR içi HDR aktarımı içindir"
+
+msgid "Show the bar when a file starts playing"
+msgstr "Bir dosya oynatılmaya başladığında çubuğu göster"
+
+msgid "Show the bar while paused"
+msgstr "Duraklatıldığında çubuğu göster"
+
+msgid "A card with the title, time and end time after a while paused"
+msgstr "Bir süre duraklatıldıktan sonra başlık, saat ve bitiş saatini içeren bir kart"
+
+msgid "How long paused (without a key) before the pause screen shows"
+msgstr "Duraklatma ekranı görünmeden önce ne kadar duraklatılmış (tuş olmadan) kalmalı"
+
+msgid "Moving the mouse over the picture shows the bar"
+msgstr "Fareyi görüntü üzerinde hareket ettirmek çubuğu gösterir"
+
+msgid "Hide the bar after this long without a key while playing"
+msgstr "Oynatma sırasında bu kadar süre tuşa basılmazsa çubuğu gizle"
+
+msgid "Right of the seek line: the length, or the time left"
+msgstr "Arama çizgisinin sağında: uzunluk veya kalan süre"
+
+msgid "The current time on the bar"
+msgstr "Çubukta geçerli saat"
+
+msgid "When the file will end, on the bar"
+msgstr "Dosyanın ne zaman biteceği, çubukta"
+
+msgid "The name of the selected button, under it"
+msgstr "Seçili düğmenin adı, altında"
+
+msgid "Holding OK on the bar opens a page; a short OK acts when let go"
+msgstr "Çubukta OK'yi basılı tutmak bir sayfa açar; kısa OK bırakıldığında çalışır"
+
+msgid "What Back / Esc does when no menu or bar is showing"
+msgstr "Menü veya çubuk görünmüyorken Geri / Esc'nin yaptığı"
+
+msgid "Started without a file: carry on with the last one if it was stopped part-way"
+msgstr "Dosyasız başlatıldı: yarıda durdurulduysa sonuncuyla devam et"
+
+msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
+msgstr "MPC-HC bir dosyanın durdurulduğu yerden devam eder (devamı bir medya sunucusu yönetiyorsa kapalı)"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
+msgstr "Bir Jellyfin / Emby / Plex akışı oynatılırken: sunucu onu oynatılıyor gösterir ve konumu tutar"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
+msgstr "Bir Jellyfin / Emby / Plex akışı oynatılırken: en son durdurulduğu yerden başla"
+
+msgid "Files open in fullscreen"
+msgstr "Dosyalar tam ekranda açılır"
+
+msgid "Back to the window when a file has played to the end"
+msgstr "Bir dosya sonuna kadar oynatıldığında pencereye dön"
+
+msgid "What happens when a file has played to the end"
+msgstr "Bir dosya sonuna kadar oynatıldığında ne olacağı"
+
+msgid "How far the skip back button goes"
+msgstr "Geri atlama düğmesinin ne kadar atladığı"
+
+msgid "How far the skip forward button goes"
+msgstr "İleri atlama düğmesinin ne kadar atladığı"
+
+msgid "What Left / Right show while seeking during playback"
+msgstr "Oynatma sırasında ararken Sol / Sağ'ın gösterdiği"
+
+msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
+msgstr "Basmayı bıraktığınızda, her basışta veya yalnızca OK'ye bastığınızda atla (Geri iptal eder)"
+
+msgid "How far one Left / Right press moves"
+msgstr "Sol / Sağ'a bir basışın ne kadar ilerlettiği"
+
+msgid "Holding Left / Right moves faster the longer it's held"
+msgstr "Sol / Sağ basılı tutulduğunda, ne kadar uzun tutulursa o kadar hızlı ilerler"
+
+msgid "Holding Left / Right glides the preview; off for slower PCs"
+msgstr "Sol / Sağ basılı tutulduğunda önizleme süzülür; yavaş bilgisayarlarda kapatın"
+
+msgid "A press landing within 5 s of the next chapter stops on it"
+msgstr "Sonraki bölüme 5 sn içinde düşen bir basış orada durur"
+
+msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
+msgstr "MPC-HC'nin kendi atlamaları, Düğme / tuş eşlemede ayarlanan tuşlar için"
+
+msgid "How much one Left / Right press changes the audio delay"
+msgstr "Sol / Sağ'a bir basışın ses gecikmesini ne kadar değiştirdiği"
+
+msgid "How much one Left / Right press changes the subtitle delay"
+msgstr "Sol / Sağ'a bir basışın altyazı gecikmesini ne kadar değiştirdiği"
+
+msgid "Font of the subtitles"
+msgstr "Altyazıların yazı tipi"
+
+msgid "Size of the subtitles"
+msgstr "Altyazıların boyutu"
+
+msgid "Colour of the subtitle text"
+msgstr "Altyazı metninin rengi"
+
+msgid "How solid the subtitle text is"
+msgstr "Altyazı metninin opaklığı"
+
+msgid "An outline around the letters, or a box behind them"
+msgstr "Harflerin çevresinde bir dış çizgi veya arkalarında bir kutu"
+
+msgid "Thickness of the outline (or the box's padding)"
+msgstr "Dış çizginin kalınlığı (veya kutunun dolgusu)"
+
+msgid "How solid the outline or box is"
+msgstr "Dış çizginin veya kutunun opaklığı"
+
+msgid "Distance of the shadow; 0 = no shadow"
+msgstr "Gölgenin uzaklığı; 0 = gölge yok"
+
+msgid "How solid the shadow is"
+msgstr "Gölgenin opaklığı"
+
+msgid "Distance of the subtitles from the bottom"
+msgstr "Altyazıların alttan uzaklığı"
+
+msgid "Place subtitles in the window or on the picture"
+msgstr "Altyazıları pencereye veya görüntünün üzerine yerleştir"
+
+msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgstr "Kendi yazı tipleri ve renkleri olan altyazılar bunun yerine bu stili kullanır (tabelalar görünümünü kaybeder)"
+
+msgid "Text"
+msgstr "Metin"
+
+msgid "Border"
+msgstr "Kenarlık"
+
+msgid "Position"
+msgstr "Konum"
+
+msgid "Styled subtitles"
+msgstr "Stilli altyazılar"
+
+msgid "Not available"
+msgstr "Kullanılamıyor"
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "Skip back"
+msgstr "Geri atla"
+
+msgid "Skip forward"
+msgstr "İleri atla"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "Info"
+msgstr "Bilgi"
+
+msgid "Audio info"
+msgstr "Ses bilgisi"
+
+msgid "Volume"
+msgstr "Ses düzeyi"
+
+msgid "Power menu"
+msgstr "Güç menüsü"
+
+msgid "Frame matching"
+msgstr "Kare hızı eşleme"
+
+msgid "Let madVR decide"
+msgstr "madVR karar versin"
+
+msgid "Passthrough to display"
+msgstr "Ekrana aktar"
+
+msgid "Tone map (pixel shaders)"
+msgstr "Ton eşleme (piksel gölgelendiriciler)"
+
+msgid "Tone map (external 3DLUT)"
+msgstr "Ton eşleme (harici 3DLUT)"
+
+msgid "Send HDR metadata to the display"
+msgstr "HDR meta verilerini ekrana gönder"
+
+msgid "Tone mapping"
+msgstr "Ton eşleme"
+
+msgid "Display peak luminance"
+msgstr "Ekranın tepe parlaklığı"
+
+msgid "Tone mapping curve"
+msgstr "Ton eşleme eğrisi"
+
+msgid "Arve custom curve"
+msgstr "Arve özel eğrisi"
+
+msgid "Custom curve peak nits"
+msgstr "Özel eğrinin tepe nit değeri"
+
+msgid "Custom curve diffuse white"
+msgstr "Özel eğrinin dağınık beyazı"
+
+msgid "Measure each frame's peak luminance"
+msgstr "Her karenin tepe parlaklığını ölç"
+
+msgid "10,000 nits"
+msgstr "10.000 nit"
+
+msgid "static metadata"
+msgstr "statik meta veriler"
+
+msgid "measured peak"
+msgstr "ölçülen tepe"
+
+msgid "Desaturation"
+msgstr "Doygunluk azaltma"
+
+msgid "Limit gamut"
+msgstr "Renk gamını sınırla"
+
+msgid "Global desaturation"
+msgstr "Genel doygunluk azaltma"
+
+msgid "(recommended)"
+msgstr "(önerilir)"
+
+msgid "Highlight saturation"
+msgstr "Parlak alanların doygunluğu"
+
+msgid "Color tweaks for fire & explosions"
+msgstr "Ateş ve patlamalar için renk ayarları"
+
+msgid "high strength"
+msgstr "yüksek güç"
+
+msgid "Highlight recovery"
+msgstr "Parlak alanları kurtarma"
+
+msgid "very high"
+msgstr "çok yüksek"
+
+msgid "are you nuts!?"
+msgstr "aklını mı kaçırdın!?"
+
+msgid "Highlight recovery strength"
+msgstr "Parlak alanları kurtarma gücü"
+
+msgid "Contrast recovery"
+msgstr "Kontrast kurtarma"
+
+msgid "Shadow recovery"
+msgstr "Gölge kurtarma"
+
+msgid "Dynamic clipping"
+msgstr "Dinamik kırpma"
+
+msgid "Dynamic clipping value"
+msgstr "Dinamik kırpma değeri"
+
+msgid "Clip at 4000 nits"
+msgstr "4000 nit'te kırp"
+
+msgid "Use \"Stim\" lum method"
+msgstr "\"Stim\" parlaklık yöntemini kullan"
+
+msgid "Output video in HDR format"
+msgstr "Videoyu HDR biçiminde çıkar"
+
+msgid "Scene detection"
+msgstr "Sahne algılama"
+
+msgid "No scene change if APL within"
+msgstr "APL bu aralıktaysa sahne değişimi yok"
+
+msgid "Adjust scene cut for APL"
+msgstr "Sahne kesimini APL'ye göre ayarla"
+
+msgid "No brightening"
+msgstr "Aydınlatma yok"
+
+msgid "No darkening"
+msgstr "Karartma yok"
+
+msgid "Flicker protection"
+msgstr "Titreme koruması"
+
+msgid "Flicker protection time"
+msgstr "Titreme koruması süresi"
+
+msgid "Shadow recovery only if % of pixels"
+msgstr "Gölge kurtarma yalnızca piksellerin %'si"
+
+msgid "Curve"
+msgstr "Eğri"
+
+msgid "TM curve"
+msgstr "TM eğrisi"
+
+msgid "Punch"
+msgstr "Punch"
+
+msgid "Use custom TM curves"
+msgstr "Özel TM eğrilerini kullan"
+
+msgid "Brightness adjustment speed"
+msgstr "Parlaklık ayarlama hızı"
+
+msgid "No difference"
+msgstr "Fark yok"
+
+msgid "20% difference"
+msgstr "%20 fark"
+
+msgid "50% difference"
+msgstr "%50 fark"
+
+msgid "100% difference"
+msgstr "%100 fark"
+
+msgid "200% difference"
+msgstr "%200 fark"
+
+msgid "400% difference"
+msgstr "%400 fark"
+
+msgid "800% difference"
+msgstr "%800 fark"
+
+msgid "Flicker risk multiplier"
+msgstr "Titreme riski çarpanı"
+
+msgid "Dynamic"
+msgstr "Dinamik"
+
+msgid "Dynamic target nits"
+msgstr "Dinamik hedef nit"
+
+msgid "Dynamic target nits value"
+msgstr "Dinamik hedef nit değeri"
+
+msgid "Don't add peak nits"
+msgstr "Tepe nit ekleme"
+
+msgid "No compression limit"
+msgstr "Sıkıştırma sınırı yok"
+
+msgid "Detail threshold"
+msgstr "Ayrıntı eşiği"
+
+msgid "Sky strength"
+msgstr "Gökyüzü gücü"
+
+msgid "Sky max width"
+msgstr "Gökyüzü en fazla genişlik"
+
+msgid "Sky hill height min"
+msgstr "Gökyüzü tepe en az yükseklik"
+
+msgid "Sky hill height max"
+msgstr "Gökyüzü tepe en fazla yükseklik"
+
+msgid "Calibration"
+msgstr "Kalibrasyon"
+
+msgid "disable calibration controls for this display"
+msgstr "bu ekran için kalibrasyon ayarlarını kapat"
+
+msgid "Disabled"
+msgstr "Devre dışı"
+
+msgid "this display is already calibrated"
+msgstr "bu ekran zaten kalibre edildi"
+
+msgid "Already calibrated"
+msgstr "Zaten kalibre edildi"
+
+msgid "calibrate this display by using yCMS"
+msgstr "bu ekranı yCMS ile kalibre et"
+
+msgid "calibrate this display by using an external 3dlut file"
+msgstr "bu ekranı harici bir 3DLUT dosyasıyla kalibre et"
+
+msgid "External 3DLUT"
+msgstr "Harici 3DLUT"
+
+msgid "Disable GPU gamma ramps"
+msgstr "GPU gama rampalarını kapat"
+
+msgid "Primaries / gamut"
+msgstr "Ana renkler / gam"
+
+msgid "BT.709 (HD)"
+msgstr "BT.709 (HD)"
+
+msgid "BT.601 (SD)"
+msgstr "BT.601 (SD)"
+
+msgid "BT.2020 (UHD)"
+msgstr "BT.2020 (UHD)"
+
+msgid "something else"
+msgstr "başka bir şey"
+
+msgid "Auto"
+msgstr "Otomatik"
+
+msgid "Transfer function / gamma"
+msgstr "Aktarım işlevi / gama"
+
+msgid "pure power curve"
+msgstr "saf üs eğrisi"
+
+msgid "BT.709/601 curve"
+msgstr "BT.709/601 eğrisi"
+
+msgid "Gamma value"
+msgstr "Gama değeri"
+
+msgid "Report BT.2020 to display (Nvidia)"
+msgstr "Ekrana BT.2020 bildir (Nvidia)"
+
+msgid "RGB output levels"
+msgstr "RGB çıkış düzeyleri"
+
+msgid "PC Levels"
+msgstr "PC düzeyleri"
+
+msgid "PC levels (0-255)"
+msgstr "PC düzeyleri (0-255)"
+
+msgid "TV Levels"
+msgstr "TV düzeyleri"
+
+msgid "TV levels (16-235)"
+msgstr "TV düzeyleri (16-235)"
+
+msgid "Custom"
+msgstr "Özel"
+
+msgid "Custom black"
+msgstr "Özel siyah"
+
+msgid "Custom white"
+msgstr "Özel beyaz"
+
+msgid "Native display bitdepth"
+msgstr "Ekranın yerel bit derinliği"
+
+msgid "3 bit"
+msgstr "3 bit"
+
+msgid "4 bit"
+msgstr "4 bit"
+
+msgid "5 bit"
+msgstr "5 bit"
+
+msgid "6 bit"
+msgstr "6 bit"
+
+msgid "7 bit"
+msgstr "7 bit"
+
+msgid "8 bit"
+msgstr "8 bit"
+
+msgid "9 bit"
+msgstr "9 bit"
+
+msgid "10 bit or higher"
+msgstr "10 bit veya üstü"
+
+msgid "3D format"
+msgstr "3D biçimi"
+
+msgid "line alternative"
+msgstr "satır dönüşümlü"
+
+msgid "column alternative"
+msgstr "sütun dönüşümlü"
+
+msgid "Swap left / right eye"
+msgstr "Sol / sağ gözü değiştir"
+
+msgid "Smooth motion"
+msgstr "Akıcı hareket"
+
+msgid "Use it"
+msgstr "Kullan"
+
+msgid "Only if there would be judder"
+msgstr "Yalnızca takılma olacaksa"
+
+msgid "Always"
+msgstr "Her zaman"
+
+msgid "Sharpen edges"
+msgstr "Kenarları keskinleştir"
+
+msgid "Sharpen edges strength"
+msgstr "Kenar keskinleştirme gücü"
+
+msgid "Crispen edges"
+msgstr "Kenarları netleştir"
+
+msgid "Crispen edges strength"
+msgstr "Kenar netleştirme gücü"
+
+msgid "Crispen edges in linear light"
+msgstr "Kenarları doğrusal ışıkta netleştir"
+
+msgid "Thin edges"
+msgstr "Kenarları incelt"
+
+msgid "Thin edges strength"
+msgstr "Kenar inceltme gücü"
+
+msgid "Enhance detail"
+msgstr "Ayrıntıları güçlendir"
+
+msgid "Enhance detail strength"
+msgstr "Ayrıntı güçlendirme gücü"
+
+msgid "Anti-bloating filter"
+msgstr "Anti-bloating filtresi"
+
+msgid "Anti-bloating strength"
+msgstr "Anti-bloating gücü"
+
+msgid "Anti-ringing filter"
+msgstr "Anti-ringing filtresi"
+
+msgid "Soften edges"
+msgstr "Kenarları yumuşat"
+
+msgid "Soften edges strength"
+msgstr "Kenar yumuşatma gücü"
+
+msgid "Add grain"
+msgstr "Gren ekle"
+
+msgid "Add grain strength"
+msgstr "Gren gücü"
+
+msgid "Refine only once after upscaling"
+msgstr "Büyütmeden sonra yalnızca bir kez iyileştir"
+
+msgid "Optimize subtitles for performance instead of quality"
+msgstr "Altyazıları kalite yerine performans için iyileştir"
+
+msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
+msgstr "Yerel DXVA kod çözmede DXVA kroma büyütme kullan"
+
+msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
+msgstr "DXVA taramalı görüntü çözmede DXVA kroma büyütme kullan"
+
+msgid "Don't use linear light for dithering"
+msgstr "Titreklik (dithering) için doğrusal ışık kullanma"
+
+msgid "Don't analyze gradient angles for debanding"
+msgstr "Debanding için geçiş açılarını analiz etme"
+
+msgid "Don't rerender frames when fade in / out is detected"
+msgstr "Geçiş algılandığında kareleri yeniden işleme"
+
+msgid "Scale chroma separately, if it saves performance"
+msgstr "Performans kazandırırsa kromayı ayrı ölçekle"
+
+msgid "Compromise on HDR tone & gamut mapping accuracy"
+msgstr "HDR ton ve gam eşleme doğruluğundan ödün ver"
+
+msgid "Compromise on HDR luminance channel quality"
+msgstr "HDR parlaklık kanalı kalitesinden ödün ver"
+
+msgid "Don't measure HDR frame peak luminance"
+msgstr "HDR karelerinin tepe parlaklığını ölçme"
+
+msgid "Lose BTB and WTW if it improves performance"
+msgstr "Performansı artırırsa BTB ve WTW'yi kaybet"
+
+msgid "Don't use linear light for smooth motion frame blending"
+msgstr "Akıcı hareket kare karıştırması için doğrusal ışık kullanma"
+
+msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgstr "16 bit yerine 10 bit kroma arabelleği kullan"
+
+msgid "Use 10-bit image buffer instead of 16-bit"
+msgstr "16 bit yerine 10 bit görüntü arabelleği kullan"
+
+msgid "Run custom pixel shaders in video levels instead of PC levels"
+msgstr "Özel piksel gölgelendiricileri PC düzeyleri yerine video düzeylerinde çalıştır"
+
+msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgstr "Özel piksel gölgelendirici sonuçlarını 32 bit yerine 16 bit arabellekte sakla"
+
+msgid "Should not be used"
+msgstr "Kullanılmamalı"
+
+msgid "Use half frame rate for DXVA deinterlacing"
+msgstr "DXVA taramalı görüntü çözme için yarım kare hızı kullan"
+
+msgid "Trust DXVA color & levels conversion"
+msgstr "DXVA renk ve düzey dönüşümüne güven"
+
+msgid "madVR  HDR"
+msgstr "madVR  HDR"
+
+msgid "madVR  Calibration"
+msgstr "madVR  Kalibrasyon"
+
+msgid "madVR  Properties"
+msgstr "madVR  Özellikler"
+
+msgid "madVR  Smooth motion"
+msgstr "madVR  Akıcı hareket"
+
+msgid "madVR  Upscaling refinement"
+msgstr "madVR  Büyütme iyileştirme"
+
+msgid "madVR  Image enhancements"
+msgstr "madVR  Görüntü iyileştirmeleri"
+
+msgid "madVR  Display modes"
+msgstr "madVR  Ekran modları"
+
+msgid "madVR  Trade quality for performance"
+msgstr "madVR  Performans için kalite"
+
+msgid "madVR settings"
+msgstr "madVR ayarları"
+
+msgid "Several madVR devices match this display"
+msgstr "Bu ekrana birden fazla madVR aygıtı uyuyor"
+
+msgid "Can't read this display's EDID"
+msgstr "Bu ekranın EDID'si okunamıyor"
+
+msgid "This display isn't in madVR's devices yet"
+msgstr "Bu ekran henüz madVR aygıtlarında yok"
+
+msgid "On"
+msgstr "Açık"
+
+msgid "Step auto"
+msgstr "Adım otomatik"
+
+msgid "Bitstreaming (S/PDIF, HDMI)"
+msgstr "Bitstream (S/PDIF, HDMI)"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC3)"
+msgstr "Dolby Digital Plus (E-AC3)"
+
+msgid "Fallback to PCM if not supported"
+msgstr "Desteklenmiyorsa PCM'ye geri dön"
+
+msgid "Dynamic range compression"
+msgstr "Dinamik aralık sıkıştırma"
+
+msgid "DRC (AC-3, E-AC3)"
+msgstr "DRC (AC-3, E-AC3)"
+
+msgid "DRC level"
+msgstr "DRC düzeyi"
+
+msgid "Options"
+msgstr "Seçenekler"
+
+msgid "Auto A/V sync correction"
+msgstr "Otomatik A/V eşitleme düzeltmesi"
+
+msgid "Standard channel layouts"
+msgstr "Standart kanal düzenleri"
+
+msgid "Expand mono to stereo"
+msgstr "Monoyu stereoya genişlet"
+
+msgid "Expand 6.1 to 7.1"
+msgstr "6.1'i 7.1'e genişlet"
+
+msgid "Legacy 5.1 layout"
+msgstr "Eski 5.1 düzeni"
+
+msgid "Audio delay"
+msgstr "Ses gecikmesi"
+
+msgid "Delay"
+msgstr "Gecikme"
+
+msgid "Output formats"
+msgstr "Çıkış biçimleri"
+
+msgid "16-bit integer"
+msgstr "16 bit tamsayı"
+
+msgid "24-bit integer"
+msgstr "24 bit tamsayı"
+
+msgid "32-bit integer"
+msgstr "32 bit tamsayı"
+
+msgid "8-bit integer"
+msgstr "8 bit tamsayı"
+
+msgid "32-bit floating point"
+msgstr "32 bit kayan nokta"
+
+msgid "Dithering for 16-bit output"
+msgstr "16 bit çıkış için titreklik"
+
+msgid "Hardware decoding"
+msgstr "Donanım kod çözme"
+
+msgid "Hardware decoder"
+msgstr "Donanım kod çözücü"
+
+msgid "None"
+msgstr "Yok"
+
+msgid "Use hardware for"
+msgstr "Donanımı şunlar için kullan"
+
+msgid "HD (up to 1080p)"
+msgstr "HD (1080p'ye kadar)"
+
+msgid "UHD (4K)"
+msgstr "UHD (4K)"
+
+msgid "Auto (same as input)"
+msgstr "Otomatik (girişle aynı)"
+
+msgid "Limited (16-235)"
+msgstr "Sınırlı (16-235)"
+
+msgid "Full (0-255)"
+msgstr "Tam (0-255)"
+
+msgid "Dithering"
+msgstr "Titreklik"
+
+msgid "Ordered"
+msgstr "Sıralı"
+
+msgid "Random"
+msgstr "Rastgele"
+
+msgid "Deinterlacing"
+msgstr "Taramalı görüntü çözme"
+
+msgid "Deinterlacing mode"
+msgstr "Taramalı görüntü çözme modu"
+
+msgid "Aggressive"
+msgstr "Agresif"
+
+msgid "Force"
+msgstr "Zorla"
+
+msgid "not in use"
+msgstr "kullanılmıyor"
+
+msgid "Software"
+msgstr "Yazılım"
+
+msgid "Full range"
+msgstr "Tam aralık"
+
+msgid "Decoding everything"
+msgstr "Her şey çözülüyor"
+
+msgid "The previous values are back"
+msgstr "Önceki değerler geri geldi"
+
+msgid "Already at madVR's defaults"
+msgstr "Zaten madVR varsayılanlarında"
+
+msgid "Reset done: OK to undo"
+msgstr "Sıfırlandı: geri almak için OK"
+
+msgid "Left"
+msgstr "Sol"
+
+msgid "Right"
+msgstr "Sağ"
+
+msgid "Up"
+msgstr "Yukarı"
+
+msgid "Down"
+msgstr "Aşağı"
+
+msgid "OK is used by the menus"
+msgstr "OK menüler tarafından kullanılıyor"
+
+msgid "Use a single key (no Ctrl / Shift / Alt)"
+msgstr "Tek bir tuş kullanın (Ctrl / Shift / Alt olmadan)"
+
+msgid "Arrows are used by the menus here"
+msgstr "Oklar burada menüler tarafından kullanılıyor"
+
+msgid "Nothing"
+msgstr "Hiçbir şey"
+
+msgid "MPC-HC's own key"
+msgstr "MPC-HC'nin kendi tuşu"
+
+msgid "Seek back"
+msgstr "Geri ara"
+
+msgid "Seek forward"
+msgstr "İleri ara"
+
+msgid "Chapters list"
+msgstr "Bölüm listesi"
+
+msgid "TV options"
+msgstr "TV seçenekleri"
+
+msgid "Press OK again to reset all TV options"
+msgstr "Tüm TV seçeneklerini sıfırlamak için tekrar OK'ye basın"
+
+msgid "Reset TV options to defaults"
+msgstr "TV seçeneklerini varsayılana sıfırla"
+
+msgid "Other options"
+msgstr "Diğer seçenekler"
+
+msgid "Advanced (mouse)"
+msgstr "Gelişmiş (fare)"
+
+msgid "Backup and restore"
+msgstr "Yedekleme ve geri yükleme"
+
+msgid "Switch to Desktop Mode"
+msgstr "Masaüstü Moduna geç"
+
+msgid "Exit fullscreen"
+msgstr "Tam ekrandan çık"
+
+msgid "Enter fullscreen"
+msgstr "Tam ekrana geç"
+
+msgid "Restart player"
+msgstr "Oynatıcıyı yeniden başlat"
+
+msgid "This file has no chapters"
+msgstr "Bu dosyanın bölümleri yok"
+
+msgid "Backup"
+msgstr "Yedek"
+
+msgid "Made"
+msgstr "Oluşturuldu"
+
+msgid "Made on another PC"
+msgstr "Başka bir bilgisayarda oluşturuldu"
+
+msgid "madVR in the backup"
+msgstr "Yedekteki madVR"
+
+msgid "Restore"
+msgstr "Geri yükle"
+
+msgid "Back up"
+msgstr "Yedekle"
+
+msgid "Not in this backup"
+msgstr "Bu yedekte yok"
+
+msgid "madVR not found"
+msgstr "madVR bulunamadı"
+
+msgid "No shader files"
+msgstr "Gölgelendirici dosyası yok"
+
+msgid "Nothing saved yet"
+msgstr "Henüz bir şey kaydedilmedi"
+
+msgid "Defaults, nothing to back up"
+msgstr "Varsayılanlar, yedeklenecek bir şey yok"
+
+msgid "Keep this PC's audio and display devices"
+msgstr "Bu bilgisayarın ses ve ekran aygıtlarını koru"
+
+msgid "This backup is from another PC: its audio output and display devices may not be here."
+msgstr "Bu yedek başka bir bilgisayardan: ses çıkışı ve ekran aygıtları burada olmayabilir."
+
+msgid "madVR's display settings belong to its displays"
+msgstr "madVR'nin ekran ayarları kendi ekranlarına aittir"
+
+msgid "Restart the player now to finish"
+msgstr "Bitirmek için oynatıcıyı şimdi yeniden başlatın"
+
+msgid "Press OK again to restore"
+msgstr "Geri yüklemek için tekrar OK'ye basın"
+
+msgid "Restore selected items"
+msgstr "Seçilenleri geri yükle"
+
+msgid "madVR and files at once; the rest when the player restarts"
+msgstr "madVR ve dosyalar hemen; geri kalanı oynatıcı yeniden başladığında"
+
+msgid "Back up selected items"
+msgstr "Seçilenleri yedekle"
+
+msgid "Saves one backup file with the selected items"
+msgstr "Seçilenlerle tek bir yedek dosyası kaydeder"
+
+msgid "Restore from a backup"
+msgstr "Bir yedekten geri yükle"
+
+msgid "Pick a backup, then which of its parts to restore"
+msgstr "Bir yedek seçin, sonra hangi bölümlerinin geri yükleneceğini"
+
+msgid "Folder"
+msgstr "Klasör"
+
+msgid "MPC-HC options"
+msgstr "MPC-HC seçenekleri"
+
+msgid "madVR settings window"
+msgstr "madVR ayar penceresi"
+
+msgid "LAV Video settings window"
+msgstr "LAV Video ayar penceresi"
+
+msgid "LAV Audio settings window"
+msgstr "LAV Audio ayar penceresi"
+
+msgid "Audio decoder (LAV)"
+msgstr "Ses kod çözücü (LAV)"
+
+msgid "No audio tracks to choose from"
+msgstr "Seçilecek ses parçası yok"
+
+msgid "Subtitle style"
+msgstr "Altyazı stili"
+
+msgid "Subtitle delay"
+msgstr "Altyazı gecikmesi"
+
+msgid "Subtitles can't be switched here"
+msgstr "Altyazılar burada değiştirilemez"
+
+msgid "Needs MPC-HC's own subtitle renderer (Output = madVR)"
+msgstr "MPC-HC'nin kendi altyazı işleyicisi gerekir (Çıkış = madVR)"
+
+msgid "Add 2160p (4K) modes"
+msgstr "2160p (4K) modlarını ekle"
+
+msgid "Add 1440p modes"
+msgstr "1440p modlarını ekle"
+
+msgid "Add 1080p modes"
+msgstr "1080p modlarını ekle"
+
+msgid "Add current resolution"
+msgstr "Geçerli çözünürlüğü ekle"
+
+msgid "Add current mode only"
+msgstr "Yalnızca geçerli modu ekle"
+
+msgid "not offered by this display"
+msgstr "bu ekran tarafından sunulmuyor"
+
+msgid "Clear list"
+msgstr "Listeyi temizle"
+
+msgid "Reset this page to madVR's defaults"
+msgstr "Bu sayfayı madVR varsayılanlarına sıfırla"
+
+msgid "Image enhancements"
+msgstr "Görüntü iyileştirmeleri"
+
+msgid "Upscaling refinement"
+msgstr "Büyütme iyileştirme"
+
+msgid "Trade quality for performance"
+msgstr "Performans için kalite"
+
+msgid "Display in use"
+msgstr "Kullanılan ekran"
+
+msgid "madVR settings not available"
+msgstr "madVR ayarları kullanılamıyor"
+
+msgid "Properties"
+msgstr "Özellikler"
+
+msgid "Display modes"
+msgstr "Ekran modları"
+
+msgid "none (no switching)"
+msgstr "yok (geçiş yok)"
+
+msgid "Tools"
+msgstr "Araçlar"
+
+msgid "Statistics (Ctrl+J)"
+msgstr "İstatistikler (Ctrl+J)"
+
+msgid "madVR settings window (mouse)"
+msgstr "madVR ayar penceresi (fare)"
+
+msgid "Video renderer"
+msgstr "Video işleyici"
+
+msgid "Restart playback to apply"
+msgstr "Uygulamak için oynatmayı yeniden başlat"
+
+msgid "Reopens this file at the same place with the new renderer"
+msgstr "Bu dosyayı yeni işleyiciyle aynı yerde yeniden açar"
+
+msgid "Renderer changes apply from the next file"
+msgstr "İşleyici değişiklikleri sonraki dosyadan itibaren geçerli"
+
+msgid "Video decoder (LAV)"
+msgstr "Video kod çözücü (LAV)"
+
+msgid "Pixel shaders"
+msgstr "Piksel gölgelendiriciler"
+
+msgid "None chosen (Play > Shaders)"
+msgstr "Hiçbiri seçilmedi (Oynat > Gölgelendiriciler)"
+
+msgid "LAV Video isn't playing anything"
+msgstr "LAV Video hiçbir şey oynatmıyor"
+
+msgid "LAV Audio isn't playing anything"
+msgstr "LAV Audio hiçbir şey oynatmıyor"
+
+msgid "start a file to change these"
+msgstr "bunları değiştirmek için bir dosya başlatın"
+
+msgid "Some changes apply from the next file"
+msgstr "Bazı değişiklikler sonraki dosyadan itibaren geçerli"
+
+msgid "LAV Video settings window (mouse)"
+msgstr "LAV Video ayar penceresi (fare)"
+
+msgid "LAV Audio settings window (mouse)"
+msgstr "LAV Audio ayar penceresi (fare)"
+
+msgid "Font, size, colour, border and position of the subtitles"
+msgstr "Altyazıların yazı tipi, boyutu, rengi, kenarlığı ve konumu"
+
+msgid "Right away (nothing is shown)"
+msgstr "Hemen (hiçbir şey gösterilmez)"
+
+msgid "Custom text colour"
+msgstr "Özel metin rengi"
+
+msgid "Custom background colour"
+msgstr "Özel arka plan rengi"
+
+msgid "Custom colour"
+msgstr "Özel renk"
+
+msgid "Buttons"
+msgstr "Düğmeler"
+
+msgid "Edit the bar in place"
+msgstr "Çubuğu yerinde düzenle"
+
+msgid "Moving: Up / Down, OK to drop"
+msgstr "Taşınıyor: Yukarı / Aşağı, bırakmak için OK"
+
+msgid "Always shown"
+msgstr "Her zaman gösterilir"
+
+msgid "Add a separator"
+msgstr "Ayırıcı ekle"
+
+msgid "Press the key to hold..."
+msgstr "Basılı tutulacak tuşa basın..."
+
+msgid "Press a key..."
+msgstr "Bir tuşa basın..."
+
+msgid "OK: set a key, edit the keys or clear"
+msgstr "OK: tuş ata, tuşları düzenle veya temizle"
+
+msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
+msgstr "OK: tuş ata, basılı tutma ata (0,6 sn), tuşları düzenle veya temizle. Oklar ve basılı tutmalar yalnızca çubuk ve menüler gizliyken çalışır"
+
+msgid "Press OK again to reset the subtitle style"
+msgstr "Altyazı stilini sıfırlamak için tekrar OK'ye basın"
+
+msgid "Reset subtitle style to defaults"
+msgstr "Altyazı stilini varsayılana sıfırla"
+
+msgid "LAV Video decoder"
+msgstr "LAV Video kod çözücü"
+
+msgid "LAV Audio decoder"
+msgstr "LAV Audio kod çözücü"
+
+msgid "Add to the bar"
+msgstr "Çubuğa ekle"
+
+msgid "Set"
+msgstr "Ata"
+
+msgid "Set hold"
+msgstr "Basılı tutma ata"
+
+msgid "Edit"
+msgstr "Düzenle"
+
+msgid "Clear"
+msgstr "Temizle"
+
+msgid "OK remove this mode   Back keep it"
+msgstr "OK bu modu kaldır   Geri tut"
+
+msgid "Press the key to use   Back cancel"
+msgstr "Kullanılacak tuşa basın   Geri iptal"
+
+msgid "Pick your own subtitle colour"
+msgstr "Kendi altyazı renginizi seçin"
+
+msgid "Pick your own background colour"
+msgstr "Kendi arka plan renginizi seçin"
+
+msgid "Pick your own accent colour"
+msgstr "Kendi vurgu renginizi seçin"
+
+msgid "Left / Right show or hide it; OK picks it up to move it"
+msgstr "Sol / Sağ gösterir veya gizler; OK taşımak için alır"
+
+msgid "Adds a divider line to the bar; place it with Up / Down"
+msgstr "Çubuğa bir ayırıcı çizgi ekler; Yukarı / Aşağı ile yerleştirin"
+
+msgid "Shows the bar: pick, move, remove and add buttons right on it"
+msgstr "Çubuğu gösterir: düğmeleri doğrudan üzerinde seçin, taşıyın, kaldırın ve ekleyin"
+
+msgid "Adds it at the end of its side of the bar"
+msgstr "Çubuğun kendi tarafının sonuna ekler"
+
+msgid "OK, then press the key to use; Delete clears it"
+msgstr "OK, ardından kullanılacak tuşa basın; Delete temizler"
+
+msgid "Back to this build's subtitle look"
+msgstr "Bu sürümün altyazı görünümüne dön"
+
+msgid "Volume (muted)"
+msgstr "Ses düzeyi (sessiz)"
+
+msgid "Shaders: on"
+msgstr "Gölgelendiriciler: açık"
+
+msgid "Shaders: off"
+msgstr "Gölgelendiriciler: kapalı"
+
+msgid "Add a button or separator   OK open   Back done"
+msgstr "Düğme veya ayırıcı ekle   OK aç   Geri bitti"
+
+msgid "This is how your subtitles look"
+msgstr "Altyazılarınız böyle görünür"
+
+msgid "TRACK"
+msgstr "PARÇA"
+
+msgid "SOURCE"
+msgstr "KAYNAK"
+
+msgid "Custom subtitle colour"
+msgstr "Özel altyazı rengi"
+
+msgid "Custom accent colour"
+msgstr "Özel vurgu rengi"
+
+msgid "Hue"
+msgstr "Ton"
+
+msgid "Saturation"
+msgstr "Doygunluk"
+
+msgid "Lightness"
+msgstr "Açıklık"
+
+msgid "A restore is waiting for the player to restart"
+msgstr "Bir geri yükleme oynatıcının yeniden başlamasını bekliyor"
+
+msgid "Not backed up"
+msgstr "Yedeklenmedi"
+
+msgid "T&V Mode"
+msgstr "T&V Modu"
+
+msgid "&TV"
+msgstr "&TV"
+
+msgid "TV M&inimal"
+msgstr "TV M&inimal"
+
+msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
+msgstr "MPC-HC TV'ye hoş geldiniz.\n\nÖnerilen TV ayarları uygulansın mı?\n\nBunlar TV Modunu TV düzeniyle, açılışta tam ekranı, koyu temayı, TV logosunu ve TV altyazı stilini açar, MPC-HC'nin kendi ekran mesajlarını kapatır, dosya konumlarını hatırlar ve başlangıçta son bitmemiş dosyaya devam eder (kurulumdaki \"Önerilen TV ayarlarını uygula\" ile aynı).\n\nBu kopya ayarlarını bu bilgisayardaki her MPC-HC'nin sakladığı yerde saklar, bu nedenle mevcut MPC-HC seçenekleriniz üzerine yazılabilir.\n\nEvet: şimdi uygula.   Hayır: geçerli ayarları koru (TV Modu daha sonra Görünüm > TV Modu'ndan açılabilir)."
+
+msgid "(default)"
+msgstr "(varsayılan)"
+
+msgid "Blue"
+msgstr "Mavi"
+
+msgid "Cyan"
+msgstr "Camgöbeği"
+
+msgid "Teal"
+msgstr "Deniz mavisi"
+
+msgid "Green"
+msgstr "Yeşil"
+
+msgid "Purple"
+msgstr "Mor"
+
+msgid "Pink"
+msgstr "Pembe"
+
+msgid "Red"
+msgstr "Kırmızı"
+
+msgid "Orange"
+msgstr "Turuncu"
+
+msgid "Amber"
+msgstr "Kehribar"
+
+msgid "Grey"
+msgstr "Gri"
+
+msgid "Charcoal"
+msgstr "Kömür"
+
+msgid "Black"
+msgstr "Siyah"
+
+msgid "Graphite"
+msgstr "Grafit"
+
+msgid "Midnight blue"
+msgstr "Gece mavisi"
+
+msgid "Slate"
+msgstr "Arduvaz"
+
+msgid "Forest"
+msgstr "Orman"
+
+msgid "Aubergine"
+msgstr "Patlıcan"
+
+msgid "Espresso"
+msgstr "Espresso"
+
+msgid "White"
+msgstr "Beyaz"
+
+msgid "Light grey"
+msgstr "Açık gri"
+
+msgid "Yellow"
+msgstr "Sarı"
+
+msgid "Pale yellow"
+msgstr "Soluk sarı"
+
+msgid "Outline"
+msgstr "Dış çizgi"
+
+msgid "Opaque box"
+msgstr "Opak kutu"
+
+msgid "Window"
+msgstr "Pencere"
+
+msgid "Fast"
+msgstr "Hızlı"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Slow"
+msgstr "Yavaş"
+
+msgid "Fastest"
+msgstr "En hızlı"
+
+msgid "Slowest"
+msgstr "En yavaş"
+
+msgid "Inside madVR (best for HDR passthrough)"
+msgstr "madVR içinde (HDR aktarımı için en iyisi)"
+
+msgid "Own window (smoothest, any renderer)"
+msgstr "Kendi pencere (en akıcı, her işleyici)"
+
+msgid "Remaining"
+msgstr "Kalan"
+
+msgid "Time only"
+msgstr "Yalnızca saat"
+
+msgid "After a short pause"
+msgstr "Kısa bir duraklamadan sonra"
+
+msgid "Right away"
+msgstr "Hemen"
+
+msgid "After OK"
+msgstr "OK'den sonra"
+
+msgid "Opens Info"
+msgstr "Bilgi'yi açar"
+
+msgid "Opens Settings"
+msgstr "Ayarlar'ı açar"
+
+msgid "Opens the power menu"
+msgstr "Güç menüsünü açar"
+
+msgid "Exits fullscreen"
+msgstr "Tam ekrandan çıkar"
+
+msgid "Exits the player"
+msgstr "Oynatıcıdan çıkar"
+
+msgid "Windows setting"
+msgstr "Windows ayarı"
+
+msgid "Do nothing"
+msgstr "Hiçbir şey yapma"
+
+msgid "Play the next file in the folder"
+msgstr "Klasördeki sonraki dosyayı oynat"
+
+msgid "Go back to the start"
+msgstr "Başa dön"
+
+msgid "Turn the display off"
+msgstr "Ekranı kapat"
+
+msgid "Show controls when playback starts"
+msgstr "Oynatma başladığında kontrolleri göster"
+
+msgid "Show controls when paused"
+msgstr "Duraklatıldığında kontrolleri göster"
+
+msgid "When seeking, show"
+msgstr "Ararken göster"
+
+msgid "Show controls on mouse move"
+msgstr "Fare hareketinde kontrolleri göster"
+
+msgid "madVR stats button (Ctrl+J)"
+msgstr "madVR istatistik düğmesi (Ctrl+J)"
+
+msgid "Video info button"
+msgstr "Video bilgisi düğmesi"
+
+msgid "Audio info button"
+msgstr "Ses bilgisi düğmesi"
+
+msgid "Hide controls after"
+msgstr "Kontrolleri şu süreden sonra gizle"
+
+msgid "Close menus after"
+msgstr "Menüleri şu süreden sonra kapat"
+
+msgid "Skip back button"
+msgstr "Geri atlama düğmesi"
+
+msgid "Skip forward button"
+msgstr "İleri atlama düğmesi"
+
+msgid "Seek step (Left/Right)"
+msgstr "Arama adımı (Sol/Sağ)"
+
+msgid "Seeking speed-up when holding"
+msgstr "Basılı tutunca hızlanma"
+
+msgid "Subtitle delay step"
+msgstr "Altyazı gecikmesi adımı"
+
+msgid "Audio delay step"
+msgstr "Ses gecikmesi adımı"
+
+msgid "Menu size"
+msgstr "Menü boyutu"
+
+msgid "Control bar size"
+msgstr "Kontrol çubuğu boyutu"
+
+msgid "Text opacity"
+msgstr "Metin opaklığı"
+
+msgid "Accent colour"
+msgstr "Vurgu rengi"
+
+msgid "Accent brightness"
+msgstr "Vurgu parlaklığı"
+
+msgid "Font"
+msgstr "Yazı tipi"
+
+msgid "Menu background opacity"
+msgstr "Menü arka plan opaklığı"
+
+msgid "Animations"
+msgstr "Animasyonlar"
+
+msgid "Key hints"
+msgstr "Tuş ipuçları"
+
+msgid "Time right of the seek line"
+msgstr "Arama çizgisinin sağındaki süre"
+
+msgid "Clock on the bar"
+msgstr "Çubukta saat"
+
+msgid "\"Ends at\" on the bar"
+msgstr "Çubukta \"Bitiş\""
+
+msgid "Jump when seeking"
+msgstr "Ararken atla"
+
+msgid "Button name under the selected button"
+msgstr "Seçili düğmenin altında düğme adı"
+
+msgid "Draw the TV overlay"
+msgstr "TV katmanını çiz"
+
+msgid "Smooth playhead"
+msgstr "Akıcı oynatma noktası"
+
+msgid "Smooth seeking when holding"
+msgstr "Basılı tutunca akıcı arama"
+
+msgid "Pause screen after"
+msgstr "Duraklatma ekranı süresi"
+
+msgid "Hold OK on the bar"
+msgstr "Çubukta OK'yi basılı tut"
+
+msgid "Seeking stops at chapters"
+msgstr "Arama bölümlerde durur"
+
+msgid "Pause screen"
+msgstr "Duraklatma ekranı"
+
+msgid "Wrap around at the ends"
+msgstr "Uçlarda başa dön"
+
+msgid "Keep going round while held"
+msgstr "Basılı tutunca dönmeye devam et"
+
+msgid "Control bar opacity"
+msgstr "Kontrol çubuğu opaklığı"
+
+msgid "Background colour"
+msgstr "Arka plan rengi"
+
+msgid "Control bar icon brightness"
+msgstr "Çubuk simgelerinin parlaklığı"
+
+msgid "Control bar icon opacity"
+msgstr "Çubuk simgelerinin opaklığı"
+
+msgid "Back with nothing open"
+msgstr "Hiçbir şey açık değilken Geri"
+
+msgid "Resume the last file on start"
+msgstr "Başlangıçta son dosyaya devam et"
+
+msgid "Faster when holding Left / Right"
+msgstr "Sol / Sağ basılı tutunca daha hızlı"
+
+msgid "Clock"
+msgstr "Saat"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "madVR build"
+msgstr "madVR sürümü"
+
+msgid "Choose the file each time"
+msgstr "Dosyayı her seferinde seç"
+
+msgid "Report playback to the server"
+msgstr "Oynatmayı sunucuya bildir"
+
+msgid "Resume where the server says"
+msgstr "Sunucunun söylediği yerden devam et"
+
+msgid "Small jump"
+msgstr "Küçük atlama"
+
+msgid "Medium jump"
+msgstr "Orta atlama"
+
+msgid "Big jump"
+msgstr "Büyük atlama"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Text colour"
+msgstr "Metin rengi"
+
+msgid "Border style"
+msgstr "Kenarlık stili"
+
+msgid "Outline width"
+msgstr "Dış çizgi genişliği"
+
+msgid "Outline / box opacity"
+msgstr "Dış çizgi / kutu opaklığı"
+
+msgid "Shadow"
+msgstr "Gölge"
+
+msgid "Shadow opacity"
+msgstr "Gölge opaklığı"
+
+msgid "Distance from bottom"
+msgstr "Alttan uzaklık"
+
+msgid "Position relative to"
+msgstr "Konumun göreli olduğu"
+
+msgid "Open files in fullscreen"
+msgstr "Dosyaları tam ekranda aç"
+
+msgid "Remember file position"
+msgstr "Dosya konumunu hatırla"
+
+msgid "Leave fullscreen at the end"
+msgstr "Sonunda tam ekrandan çık"
+
+msgid "After playback"
+msgstr "Oynatmadan sonra"
+
+msgid "Override styles"
+msgstr "Stilleri geçersiz kıl"
+
+msgid "Never"
+msgstr "Asla"
+
+#, c-format
+msgid "Track %d"
+msgstr "Parça %d"
+
+msgid "External file"
+msgstr "Harici dosya"
+
+msgid "Embedded"
+msgstr "Gömülü"
+
+msgid "English"
+msgstr "İngilizce"
+
+msgid "Japanese"
+msgstr "Japonca"
+
+msgid "German"
+msgstr "Almanca"
+
+msgid "French"
+msgstr "Fransızca"
+
+msgid "Spanish"
+msgstr "İspanyolca"
+
+msgid "Italian"
+msgstr "İtalyanca"
+
+msgid "Chinese (Simplified)"
+msgstr "Çince (Basitleştirilmiş)"
+
+msgid "Chinese (Traditional)"
+msgstr "Çince (Geleneksel)"
+
+msgid "Chinese"
+msgstr "Çince"
+
+msgid "Korean"
+msgstr "Korece"
+
+msgid "Russian"
+msgstr "Rusça"
+
+msgid "Portuguese"
+msgstr "Portekizce"
+
+msgid "Dutch"
+msgstr "Felemenkçe"
+
+msgid "Swedish"
+msgstr "İsveççe"
+
+msgid "Norwegian Bokmål"
+msgstr "Norveççe (Bokmål)"
+
+msgid "Norwegian"
+msgstr "Norveççe"
+
+msgid "Danish"
+msgstr "Danca"
+
+msgid "Finnish"
+msgstr "Fince"
+
+msgid "Polish"
+msgstr "Lehçe"
+
+msgid "Czech"
+msgstr "Çekçe"
+
+msgid "Hungarian"
+msgstr "Macarca"
+
+msgid "Turkish"
+msgstr "Türkçe"
+
+msgid "Greek"
+msgstr "Yunanca"
+
+msgid "Hebrew"
+msgstr "İbranice"
+
+msgid "Arabic"
+msgstr "Arapça"
+
+msgid "Hindi"
+msgstr "Hintçe"
+
+msgid "Thai"
+msgstr "Tayca"
+
+msgid "Vietnamese"
+msgstr "Vietnamca"
+
+msgid "Indonesian"
+msgstr "Endonezce"
+
+msgid "Malay"
+msgstr "Malayca"
+
+msgid "Ukrainian"
+msgstr "Ukraynaca"
+
+msgid "Romanian"
+msgstr "Rumence"
+
+msgid "Bulgarian"
+msgstr "Bulgarca"
+
+msgid "Croatian"
+msgstr "Hırvatça"
+
+msgid "Serbian (Latin)"
+msgstr "Sırpça (Latin)"
+
+msgid "Serbian (Cyrillic)"
+msgstr "Sırpça (Kiril)"
+
+msgid "Serbian"
+msgstr "Sırpça"
+
+msgid "Slovak"
+msgstr "Slovakça"
+
+msgid "Slovenian"
+msgstr "Slovence"
+
+msgid "Lithuanian"
+msgstr "Litvanca"
+
+msgid "Latvian"
+msgstr "Letonca"
+
+msgid "Estonian"
+msgstr "Estonca"
+
+msgid "Icelandic"
+msgstr "İzlandaca"
+
+msgid "Catalan"
+msgstr "Katalanca"
+
+msgid "Basque"
+msgstr "Baskça"
+
+msgid "Galician"
+msgstr "Galiçyaca"
+
+msgid "Persian"
+msgstr "Farsça"
+
+msgid "Tamil"
+msgstr "Tamilce"
+
+msgid "Telugu"
+msgstr "Telugu dili"
+
+msgid "Bangla"
+msgstr "Bengalce"
+
+msgid "Filipino"
+msgstr "Filipince"
+
+msgid "Urdu"
+msgstr "Urduca"
+
+msgid "Irish"
+msgstr "İrlandaca"
+
+msgid "Welsh"
+msgstr "Galce"
+
+msgid "Albanian"
+msgstr "Arnavutça"
+
+msgid "Macedonian"
+msgstr "Makedonca"
+
+msgid "Bosnian (Latin)"
+msgstr "Boşnakça (Latin)"
+
+msgid "Georgian"
+msgstr "Gürcüce"
+
+msgid "Armenian"
+msgstr "Ermenice"
+
+msgid "Kazakh"
+msgstr "Kazakça"
+
+msgid "Belarusian"
+msgstr "Belarusça"
+
+msgid "Maltese"
+msgstr "Maltaca"
+
+msgid "Afrikaans"
+msgstr "Afrikaanca"
+
+msgid "Malayalam"
+msgstr "Malayalam dili"
+
+msgid "Kannada"
+msgstr "Kannada dili"
+
+msgid "Marathi"
+msgstr "Marathi dili"
+
+msgid "Gujarati"
+msgstr "Guceratça"
+
+msgid "Punjabi"
+msgstr "Pencapça"
+
+msgid "Nepali"
+msgstr "Nepalce"
+
+msgid "Sinhala"
+msgstr "Seylanca"
+
+msgid "Khmer"
+msgstr "Kmerce"
+
+msgid "Lao"
+msgstr "Laoca"
+
+msgid "Burmese"
+msgstr "Birmanca"
+
+msgid "Mongolian"
+msgstr "Moğolca"
+
+msgid "Tatar"
+msgstr "Tatarca"
+
+msgid "Latin"
+msgstr "Latince"
+
+msgid "balanced"
+msgstr "dengeli"
+
+msgid "low"
+msgstr "düşük"
+
+msgid "medium"
+msgstr "orta"
+
+msgid "high"
+msgstr "yüksek"
+
+msgid "extreme"
+msgstr "aşırı"
+
+msgid "insane"
+msgstr "çılgın"
+
+msgid "... or nits"
+msgstr "... veya nit"
+
+msgid "... are below"
+msgstr "... altında"
+
+msgid "side-by-side"
+msgstr "yan yana"
+
+msgid "top-and-bottom"
+msgstr "üst üste"
+
+msgid "... or if refresh is a multiple of the frame rate"
+msgstr "... veya yenileme hızı kare hızının katıysa"
+
+msgid "Shown"
+msgstr "Gösteriliyor"
+
+msgid "Hidden"
+msgstr "Gizli"

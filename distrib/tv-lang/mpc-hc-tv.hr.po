@@ -1,0 +1,2761 @@
+# MPC-HC TV: TV Mode's texts in Croatian
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
+# This file is distributed under the same license as the MPC-HC package.
+msgid ""
+msgstr ""
+"Project-Id-Version: MPC-HC TV\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Couldn't write the backup file"
+msgstr "Datoteka sigurnosne kopije ne može se zapisati"
+
+msgid "Nothing to back up"
+msgstr "Nema ničega za sigurnosnu kopiju"
+
+#, c-format
+msgid "Saved to %s"
+msgstr "Spremljeno u %s"
+
+#, c-format
+msgid "not available: %s"
+msgstr "nije dostupno: %s"
+
+msgid "Couldn't prepare the restore"
+msgstr "Vraćanje se ne može pripremiti"
+
+msgid "madVR restored"
+msgstr "madVR vraćen"
+
+msgid "madVR couldn't be restored"
+msgstr "madVR se ne može vratiti"
+
+msgid "copy the shader files into the player's Shaders folder"
+msgstr "kopirajte datoteke shadera u mapu Shaders playera"
+
+msgid "Already as in the backup"
+msgstr "Već je kao u sigurnosnoj kopiji"
+
+msgid "Nothing selected to restore"
+msgstr "Ništa nije odabrano za vraćanje"
+
+msgid "TV Mode"
+msgstr "TV način"
+
+msgid "Keys and remote"
+msgstr "Tipke i daljinski upravljač"
+
+msgid "MPC-HC settings"
+msgstr "Postavke MPC-HC-a"
+
+msgid "MPC-HC shader files"
+msgstr "Datoteke shadera MPC-HC-a"
+
+msgid "MPC-HC recent files, resume and window positions"
+msgstr "MPC-HC: nedavne datoteke, nastavak i položaji prozora"
+
+msgid "LAV Audio decoder settings"
+msgstr "Postavke dekodera LAV Audio"
+
+msgid "LAV Video decoder settings (hardware decoding, output formats)"
+msgstr "Postavke dekodera LAV Video (hardversko dekodiranje, izlazni formati)"
+
+msgid "Preferred audio and subtitle languages, which subtitles are picked"
+msgstr "Željeni jezici zvuka i titlova, koji se titlovi biraju"
+
+msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
+msgstr "Sve postavke madVR-a (svaki zaslon i profil) i datoteke koje koriste (3DLUT, datoteke kalibracije)"
+
+msgid "TV Mode's look, control bar, menus and behaviour"
+msgstr "Izgled, upravljačka traka, izbornici i ponašanje TV načina"
+
+msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
+msgstr "Tipke i miš MPC-HC-a, tipke daljinskog i radnje strelica TV načina"
+
+msgid "All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)"
+msgstr "Sve ostale postavke MPC-HC-a, filtri i shaderi u upotrebi (prijave za preuzimanje titlova, web-sučelje i preuzimač ostaju s ovog računala)"
+
+msgid "The shader files in the player's Shaders folders"
+msgstr "Datoteke shadera u mapama Shaders playera"
+
+msgid "Recent files, resume positions, window and panel positions"
+msgstr "Nedavne datoteke, položaji nastavka, položaji prozora i ploča"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Settings"
+msgstr "Postavke"
+
+msgid "Shaders"
+msgstr "Shaderi"
+
+#, c-format
+msgid "%d part"
+msgstr "Dijelovi: %d"
+
+#, c-format
+msgid "%d parts"
+msgstr "Dijelovi: %d"
+
+#, c-format
+msgid "%d file"
+msgstr "Datoteke: %d"
+
+#, c-format
+msgid "%d files"
+msgstr "Datoteke: %d"
+
+#, c-format
+msgid "%d file left out (too big for one backup)"
+msgstr "Izostavljene datoteke (prevelike za jednu kopiju): %d"
+
+#, c-format
+msgid "%d files left out (too big for one backup)"
+msgstr "Izostavljene datoteke (prevelike za jednu kopiju): %d"
+
+msgid "Not an MPC-HC TV backup"
+msgstr "Nije sigurnosna kopija MPC-HC TV-a"
+
+msgid "madVR files"
+msgstr "Datoteke madVR-a"
+
+msgid "Shader files"
+msgstr "Datoteke shadera"
+
+#, c-format
+msgid "%d file put back"
+msgstr "Vraćene datoteke: %d"
+
+#, c-format
+msgid "%d files put back"
+msgstr "Vraćene datoteke: %d"
+
+#, c-format
+msgid "%d file saved in Documents\\MPC-HC TV instead"
+msgstr "Datoteke spremljene umjesto toga u Dokumenti\\MPC-HC TV: %d"
+
+#, c-format
+msgid "%d files saved in Documents\\MPC-HC TV instead"
+msgstr "Datoteke spremljene umjesto toga u Dokumenti\\MPC-HC TV: %d"
+
+#, c-format
+msgid "%d part restored when the player restarts"
+msgstr "Dijelovi koji se vraćaju pri ponovnom pokretanju playera: %d"
+
+#, c-format
+msgid "%d parts restored when the player restarts"
+msgstr "Dijelovi koji se vraćaju pri ponovnom pokretanju playera: %d"
+
+#, c-format
+msgid "%d setting left out for safety"
+msgstr "Postavke izostavljene radi sigurnosti: %d"
+
+#, c-format
+msgid "%d settings left out for safety"
+msgstr "Postavke izostavljene radi sigurnosti: %d"
+
+#, c-format
+msgid "%d file left out for safety"
+msgstr "Datoteke izostavljene radi sigurnosti: %d"
+
+#, c-format
+msgid "%d files left out for safety"
+msgstr "Datoteke izostavljene radi sigurnosti: %d"
+
+#, c-format
+msgid "MediaInfo: no network access for %s"
+msgstr "MediaInfo: nema mrežnog pristupa za %s"
+
+#, c-format
+msgid "MediaInfo could not read the stream %s"
+msgstr "MediaInfo nije mogao pročitati tok %s"
+
+#, c-format
+msgid "MediaInfo could not read %s"
+msgstr "MediaInfo nije mogao pročitati %s"
+
+#, c-format
+msgid "Format %u"
+msgstr "Format %u"
+
+#, c-format
+msgid "Colorimetry %u"
+msgstr "Kolorimetrija %u"
+
+#, c-format
+msgid "Other (%d)"
+msgstr "Ostalo (%d)"
+
+msgid "Bitstream to receiver"
+msgstr "Bitstream na prijamnik"
+
+#, c-format
+msgid "%.0f nits (as reported by the display)"
+msgstr "%.0f nita (prema zaslonu)"
+
+#, c-format
+msgid "Bitstreaming %s (passthrough to the receiver)"
+msgstr "Bitstreaming %s (prolaz do prijamnika)"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Audio"
+msgstr "Zvuk"
+
+msgid "Full"
+msgstr "Puni"
+
+msgid "Limited"
+msgstr "Ograničeni"
+
+msgid "SDR gamma"
+msgstr "SDR gama"
+
+msgid "PQ (HDR10)"
+msgstr "PQ (HDR10)"
+
+msgid "sRGB (SDR)"
+msgstr "sRGB (SDR)"
+
+msgid "RESOLUTION"
+msgstr "RAZLUČIVOST"
+
+msgid "CODEC"
+msgstr "KODEK"
+
+msgid "COLOUR"
+msgstr "BOJA"
+
+msgid "CHROMA"
+msgstr "KROMA"
+
+msgid "FRAME RATE"
+msgstr "BRZINA SLIKA"
+
+msgid "BIT RATE"
+msgstr "BRZINA PRIJENOSA"
+
+msgid "DISPLAY"
+msgstr "ZASLON"
+
+msgid "HDR"
+msgstr "HDR"
+
+msgid "OUTPUT"
+msgstr "IZLAZ"
+
+msgid "COLOUR SPACE"
+msgstr "PROSTOR BOJA"
+
+msgid "SIGNAL"
+msgstr "SIGNAL"
+
+msgid "DECODER"
+msgstr "DEKODER"
+
+msgid "LANGUAGE"
+msgstr "JEZIK"
+
+msgid "CHANNELS"
+msgstr "KANALI"
+
+msgid "SAMPLE RATE"
+msgstr "FREKVENCIJA UZORKOVANJA"
+
+msgid "DECODING"
+msgstr "DEKODIRANJE"
+
+msgid "None (bitstreaming)"
+msgstr "Nema (bitstreaming)"
+
+msgid "Lossless"
+msgstr "Bez gubitaka"
+
+msgid "Duration"
+msgstr "Trajanje"
+
+msgid "Basic"
+msgstr "Osnovno"
+
+msgid "Extended"
+msgstr "Prošireno"
+
+msgid "Nightmare"
+msgstr "Noćna mora"
+
+msgid "Mode"
+msgstr "Način"
+
+msgid "HDR (madVR sends PQ)"
+msgstr "HDR (madVR šalje PQ)"
+
+msgid "Bit depth"
+msgstr "Dubina bitova"
+
+msgid "Signal format"
+msgstr "Format signala"
+
+msgid "Signal bit depth"
+msgstr "Dubina bitova signala"
+
+msgid "Signal range"
+msgstr "Raspon signala"
+
+msgid "Colorimetry"
+msgstr "Kolorimetrija"
+
+msgid "Not reported (needs an NVIDIA GPU)"
+msgstr "Nije prijavljeno (potreban je NVIDIA GPU)"
+
+msgid "Peak brightness"
+msgstr "Vršna svjetlina"
+
+msgid "Playback"
+msgstr "Reprodukcija"
+
+msgid "Decoded size"
+msgstr "Dekodirana veličina"
+
+msgid "Frame rate (output)"
+msgstr "Brzina slika (izlaz)"
+
+msgid "(not LAV Audio)"
+msgstr "(nije LAV Audio)"
+
+msgid "Title"
+msgstr "Naslov"
+
+msgid "Status"
+msgstr "Stanje"
+
+msgid "Reading media info..."
+msgstr "Čitanje podataka o mediju..."
+
+msgid "No video stream"
+msgstr "Nema video toka"
+
+msgid "Colour primaries"
+msgstr "Primarne boje"
+
+msgid "Transfer"
+msgstr "Prijenos"
+
+msgid "Matrix"
+msgstr "Matrica"
+
+msgid "Colour range"
+msgstr "Raspon boja"
+
+msgid "Mastering primaries"
+msgstr "Primarne boje masteringa"
+
+msgid "Mastering luminance"
+msgstr "Luminancija masteringa"
+
+msgid "Scan type"
+msgstr "Vrsta skeniranja"
+
+msgid "Aspect ratio"
+msgstr "Omjer slike"
+
+msgid "Stream size"
+msgstr "Veličina toka"
+
+msgid "Container"
+msgstr "Spremnik"
+
+msgid "File size"
+msgstr "Veličina datoteke"
+
+msgid "Overall bit rate"
+msgstr "Ukupna brzina prijenosa"
+
+msgid "Video (MediaInfo, complete)"
+msgstr "Video (MediaInfo, potpuno)"
+
+msgid "General (MediaInfo, complete)"
+msgstr "Općenito (MediaInfo, potpuno)"
+
+msgid "No audio stream"
+msgstr "Nema zvučnog toka"
+
+msgid "Compression"
+msgstr "Kompresija"
+
+msgid "Delay to video"
+msgstr "Kašnjenje u odnosu na video"
+
+msgid "Default"
+msgstr "Zadano"
+
+msgid "Forced"
+msgstr "Prisilni"
+
+msgid "Audio (MediaInfo, complete)"
+msgstr "Zvuk (MediaInfo, potpuno)"
+
+msgid "Not installed"
+msgstr "Nije instalirano"
+
+msgid "set to: test build"
+msgstr "postavljeno: testna verzija"
+
+msgid "set to: release"
+msgstr "postavljeno: izdanje"
+
+#, c-format
+msgid "Auto: %s"
+msgstr "Auto: %s"
+
+msgid "Auto (madVR not found)"
+msgstr "Auto (madVR nije pronađen)"
+
+msgid "Release"
+msgstr "Izdanje"
+
+msgid "Test build"
+msgstr "Testna verzija"
+
+#, c-format
+msgid "Key 0x%02X"
+msgstr "Tipka 0x%02X"
+
+#, c-format
+msgid "Ends at %s"
+msgstr "Završava u %s"
+
+msgid "Subtitles"
+msgstr "Titlovi"
+
+msgid "Separator"
+msgstr "Razdjelnik"
+
+msgid "Chapters"
+msgstr "Poglavlja"
+
+#, c-format
+msgid "Step %.*f"
+msgstr "Korak %.*f"
+
+#, c-format
+msgid "Step %d"
+msgstr "Korak %d"
+
+msgid "madVR didn't take the change - nothing was removed"
+msgstr "madVR nije prihvatio promjenu - ništa nije uklonjeno"
+
+#, c-format
+msgid "Press OK again to reset %d setting"
+msgstr "Ponovno pritisnite OK za vraćanje postavki (%d)"
+
+#, c-format
+msgid "Press OK again to reset %d settings"
+msgstr "Ponovno pritisnite OK za vraćanje postavki (%d)"
+
+msgid "Already in madVR's list"
+msgstr "Već je na popisu madVR-a"
+
+#, c-format
+msgid "madVR display modes: %d"
+msgstr "Načini prikaza madVR-a: %d"
+
+msgid "madVR didn't take the list - nothing was changed"
+msgstr "madVR nije prihvatio popis - ništa nije promijenjeno"
+
+#, c-format
+msgid "madVR display modes set: %s"
+msgstr "Načini prikaza madVR-a postavljeni: %s"
+
+msgid "madVR didn't take the list - set it in madVR's window"
+msgstr "madVR nije prihvatio popis - postavite ga u prozoru madVR-a"
+
+msgid "madVR's folder wasn't found"
+msgstr "Mapa madVR-a nije pronađena"
+
+msgid "madVR's settings window couldn't be opened"
+msgstr "Prozor postavki madVR-a ne može se otvoriti"
+
+#, c-format
+msgid "Hold %s"
+msgstr "Držanje %s"
+
+msgid "Exit"
+msgstr "Izlaz"
+
+#, c-format
+msgid "Chapter %d"
+msgstr "Poglavlje %d"
+
+#, c-format
+msgid "%s with %s"
+msgstr "%s, %s"
+
+#, c-format
+msgid "%s (installed: %s)"
+msgstr "%s (instalirano: %s)"
+
+#, c-format
+msgid "No backups in %s"
+msgstr "Nema sigurnosnih kopija u %s"
+
+msgid "Off"
+msgstr "Isključeno"
+
+#, c-format
+msgid "In madVR: %d modes (no switching)"
+msgstr "U madVR-u načini: %d (bez prebacivanja)"
+
+#, c-format
+msgid "In madVR: %d mode"
+msgstr "U madVR-u načini: %d"
+
+#, c-format
+msgid "In madVR: %d modes"
+msgstr "U madVR-u načini: %d"
+
+#, c-format
+msgid "%d on"
+msgstr "Uključeno: %d"
+
+msgid "(not in use)"
+msgstr "(nije u upotrebi)"
+
+#, c-format
+msgid "Now playing with %s"
+msgstr "Reprodukcija putem %s"
+
+#, c-format
+msgid "%s didn't accept these shaders"
+msgstr "%s nije prihvatio ove shadere"
+
+msgid "(not available)"
+msgstr "(nije dostupno)"
+
+msgid "(in use)"
+msgstr "(u upotrebi)"
+
+msgid "No shaders in the current shader preset (Play > Shaders)"
+msgstr "Nema shadera u trenutačnoj predlošci shadera (Reprodukcija > Shaderi)"
+
+#, c-format
+msgid "%s%s pick   %s move   OK remove...   Back return"
+msgstr "%s%s odabir   %s pomak   OK ukloni...   Natrag zatvori"
+
+#, c-format
+msgid "%s%s %s   OK done   %s next setting"
+msgstr "%s%s %s   OK gotovo   %s sljedeća postavka"
+
+msgid "step size"
+msgstr "veličina koraka"
+
+msgid "change"
+msgstr "promijeni"
+
+#, c-format
+msgid "OK %s   %s%s pick   %s next setting   Back done"
+msgstr "OK %s   %s%s odabir   %s sljedeća postavka   Natrag gotovo"
+
+msgid "on / off"
+msgstr "uklj. / isklj."
+
+msgid "full list"
+msgstr "cijeli popis"
+
+msgid "mini view"
+msgstr "mini prikaz"
+
+#, c-format
+msgid "%s next setting   OK %s   Back full list"
+msgstr "%s sljedeća postavka   OK %s   Natrag cijeli popis"
+
+msgid "select"
+msgstr "odaberi"
+
+#, c-format
+msgid "%s move   %s%s change   OK list   Back return"
+msgstr "%s pomak   %s%s promijeni   OK popis   Natrag zatvori"
+
+#, c-format
+msgid "%s move   %s%s change   Back return"
+msgstr "%s pomak   %s%s promijeni   Natrag zatvori"
+
+#, c-format
+msgid "%s move   %s%s column   OK %s   Back return"
+msgstr "%s pomak   %s%s stupac   OK %s   Natrag zatvori"
+
+#, c-format
+msgid "%s move   OK %s   Back return"
+msgstr "%s pomak   OK %s   Natrag zatvori"
+
+#, c-format
+msgid "%s move   %s%s change   OK open   Back return"
+msgstr "%s pomak   %s%s promijeni   OK otvori   Natrag zatvori"
+
+#, c-format
+msgid "%s%s pick   OK remove   Back done"
+msgstr "%s%s odabir   OK ukloni   Natrag gotovo"
+
+#, c-format
+msgid "%s%s choose   OK do it   Back cancel"
+msgstr "%s%s odabir   OK izvrši   Natrag odustani"
+
+#, c-format
+msgid "%s move   OK choices   Back return"
+msgstr "%s pomak   OK izbori   Natrag zatvori"
+
+#, c-format
+msgid "%s move button   OK drop"
+msgstr "%s pomakni gumb   OK spusti"
+
+#, c-format
+msgid "%s move   %s%s show / hide   OK pick up to reorder   Back return"
+msgstr "%s pomak   %s%s prikaži / sakrij   OK uzmi za preslagivanje   Natrag zatvori"
+
+#, c-format
+msgid "%s move   OK on / off   %s%s value   Back return"
+msgstr "%s pomak   OK uklj. / isklj.   %s%s vrijednost   Natrag zatvori"
+
+#, c-format
+msgid "Back %d s"
+msgstr "Natrag %d s"
+
+#, c-format
+msgid "Forward %d s"
+msgstr "Naprijed %d s"
+
+msgid "Pause"
+msgstr "Pauza"
+
+msgid "Play"
+msgstr "Reproduciraj"
+
+#, c-format
+msgid "%s   %s%s move   OK put down"
+msgstr "%s   %s%s pomakni   OK spusti"
+
+#, c-format
+msgid "%s   OK move   %s remove   Back done"
+msgstr "%s   OK pomakni   %s ukloni   Natrag gotovo"
+
+#, c-format
+msgid "%s   OK move   Back done"
+msgstr "%s   OK pomakni   Natrag gotovo"
+
+#, c-format
+msgid "%s scroll   %s%s level   OK %s   Back return"
+msgstr "%s pomicanje   %s%s razina   OK %s   Natrag zatvori"
+
+#, c-format
+msgid "%s%s level   OK %s   Back return"
+msgstr "%s%s razina   OK %s   Natrag zatvori"
+
+#, c-format
+msgid "%s choose   %s%s adjust   Back done"
+msgstr "%s odabir   %s%s prilagodi   Natrag gotovo"
+
+msgid "PAUSED"
+msgstr "PAUZIRANO"
+
+#, c-format
+msgid "Backed up at %s"
+msgstr "Kopija izrađena u %s"
+
+#, c-format
+msgid "Not an MPC-HC TV backup: %s"
+msgstr "Nije sigurnosna kopija MPC-HC TV-a: %s"
+
+msgid "EVR (custom presenter)"
+msgstr "EVR (prilagođeni prezenter)"
+
+msgid "Other (Options > Output)"
+msgstr "Ostalo (Mogućnosti > Izlaz)"
+
+msgid "TV menu"
+msgstr "TV izbornik"
+
+msgid "Show the control bar"
+msgstr "Prikaži upravljačku traku"
+
+msgid "Audio list"
+msgstr "Popis zvuka"
+
+msgid "Subtitles list"
+msgstr "Popis titlova"
+
+msgid "Back (extra key)"
+msgstr "Natrag (dodatna tipka)"
+
+msgid "OK (extra key)"
+msgstr "OK (dodatna tipka)"
+
+msgid "TV Mode on / off"
+msgstr "TV način uklj. / isklj."
+
+msgid "Play / pause"
+msgstr "Reprodukcija / pauza"
+
+msgid "Stop"
+msgstr "Zaustavi"
+
+msgid "Next chapter / file"
+msgstr "Sljedeće poglavlje / datoteka"
+
+msgid "Previous chapter / file"
+msgstr "Prethodno poglavlje / datoteka"
+
+msgid "Next frame"
+msgstr "Sljedeća slika"
+
+msgid "Previous frame"
+msgstr "Prethodna slika"
+
+msgid "Faster"
+msgstr "Brže"
+
+msgid "Slower"
+msgstr "Sporije"
+
+msgid "Normal speed"
+msgstr "Normalna brzina"
+
+msgid "A-B repeat"
+msgstr "Ponavljanje A-B"
+
+msgid "Jumps"
+msgstr "Skokovi"
+
+msgid "Small jump forward"
+msgstr "Mali skok naprijed"
+
+msgid "Small jump back"
+msgstr "Mali skok natrag"
+
+msgid "Medium jump forward"
+msgstr "Srednji skok naprijed"
+
+msgid "Medium jump back"
+msgstr "Srednji skok natrag"
+
+msgid "Big jump forward"
+msgstr "Veliki skok naprijed"
+
+msgid "Big jump back"
+msgstr "Veliki skok natrag"
+
+msgid "Volume up"
+msgstr "Pojačaj zvuk"
+
+msgid "Volume down"
+msgstr "Utišaj zvuk"
+
+msgid "Mute"
+msgstr "Isključi zvuk"
+
+msgid "Next audio track"
+msgstr "Sljedeći zvučni zapis"
+
+msgid "Previous audio track"
+msgstr "Prethodni zvučni zapis"
+
+msgid "Subtitles on / off"
+msgstr "Titlovi uklj. / isklj."
+
+msgid "Next subtitle track"
+msgstr "Sljedeći titlovi"
+
+msgid "Previous subtitle track"
+msgstr "Prethodni titlovi"
+
+msgid "Subtitle delay +"
+msgstr "Kašnjenje titlova +"
+
+msgid "Subtitle delay -"
+msgstr "Kašnjenje titlova -"
+
+msgid "Picture"
+msgstr "Slika"
+
+msgid "Fullscreen"
+msgstr "Cijeli zaslon"
+
+msgid "Next aspect ratio"
+msgstr "Sljedeći omjer slike"
+
+msgid "Zoom: normal"
+msgstr "Zum: normalno"
+
+msgid "Zoom: touch window from inside"
+msgstr "Zum: dodir prozora iznutra"
+
+msgid "Zoom: touch window from outside"
+msgstr "Zum: dodir prozora izvana"
+
+msgid "Player"
+msgstr "Player"
+
+msgid "Show the time (MPC-HC message)"
+msgstr "Prikaži vrijeme (poruka MPC-HC-a)"
+
+msgid "Show the file name (MPC-HC message)"
+msgstr "Prikaži naziv datoteke (poruka MPC-HC-a)"
+
+msgid "Close the file"
+msgstr "Zatvori datoteku"
+
+msgid "Exit the player"
+msgstr "Izađi iz playera"
+
+msgid "Not set"
+msgstr "Nije postavljeno"
+
+msgid "Appearance"
+msgstr "Izgled"
+
+msgid "Look"
+msgstr "Stil"
+
+msgid "Menus"
+msgstr "Izbornici"
+
+msgid "Motion and drawing"
+msgstr "Kretanje i crtanje"
+
+msgid "Control bar"
+msgstr "Upravljačka traka"
+
+msgid "When it shows"
+msgstr "Kada se pojavljuje"
+
+msgid "What's on it"
+msgstr "Što je na njoj"
+
+msgid "Button actions"
+msgstr "Radnje gumba"
+
+msgid "Starting"
+msgstr "Pokretanje"
+
+msgid "When paused"
+msgstr "Tijekom pauze"
+
+msgid "At the end of a file"
+msgstr "Na kraju datoteke"
+
+msgid "Keys"
+msgstr "Tipke"
+
+msgid "Jellyfin / Emby / Plex streams"
+msgstr "Tokovi Jellyfin / Emby / Plex"
+
+msgid "Seeking"
+msgstr "Premotavanje"
+
+msgid "Left / Right"
+msgstr "Lijevo / Desno"
+
+msgid "Jump distances (keys)"
+msgstr "Duljine skokova (tipke)"
+
+msgid "Audio and subtitles"
+msgstr "Zvuk i titlovi"
+
+msgid "Button / key mapping"
+msgstr "Dodjela gumba / tipki"
+
+msgid "Colour of the highlight, the seek line and the focus circle"
+msgstr "Boja isticanja, linije premotavanja i kruga fokusa"
+
+msgid "Darker or lighter version of the accent colour"
+msgstr "Tamnija ili svjetlija inačica boje isticanja"
+
+msgid "Font of all TV menus, the bar and the info panels"
+msgstr "Font svih TV izbornika, trake i informacijskih ploča"
+
+msgid "How much of the picture shows through the menus (text stays solid)"
+msgstr "Koliko slike se vidi kroz izbornike (tekst ostaje pun)"
+
+msgid "How much of the picture shows through the control bar (text stays solid)"
+msgstr "Koliko slike se vidi kroz upravljačku traku (tekst ostaje pun)"
+
+msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgstr "Boja iza izbornika i trake; Prilagođeno koristi boju ispod"
+
+msgid "Dims the bar's icons; the selected button stays bright (shown below)"
+msgstr "Prigušuje ikone trake; odabrani gumb ostaje svijetao (prikazano ispod)"
+
+msgid "Makes the bar's icons see-through; the selected button stays solid (shown below)"
+msgstr "Čini ikone trake prozirnima; odabrani gumb ostaje pun (prikazano ispod)"
+
+msgid "Size of the menus and lists"
+msgstr "Veličina izbornika i popisa"
+
+msgid "Size of the control bar (shown below while this is selected)"
+msgstr "Veličina upravljačke trake (prikazana ispod dok je ovo odabrano)"
+
+msgid "The line of key hints at the bottom of the menus"
+msgstr "Redak sa savjetima za tipke na dnu izbornika"
+
+msgid "Close a menu on its own after this long without a key"
+msgstr "Sam zatvori izbornik nakon ovoliko vremena bez pritiska tipke"
+
+msgid "Up on the first row goes to the last, Down on the last to the first"
+msgstr "Gore u prvom retku ide na zadnji, dolje u zadnjem na prvi"
+
+msgid "Also while a key is held: the list keeps going round instead of stopping at the end"
+msgstr "I dok se tipka drži: popis nastavlja u krug umjesto da stane na kraju"
+
+msgid "Holding Left / Right on a madVR value changes it faster the longer it's held"
+msgstr "Držanje Lijevo / Desno na vrijednosti madVR-a mijenja je to brže što dulje držite"
+
+msgid "Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour"
+msgstr "Sat, „Završava u” i zaslon pauze: Windowsov format, 24-satni ili 12-satni"
+
+msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
+msgstr "Što player prikazuje bez datoteke: logotip MPC-HC-a, logotip MPC-HC TV-a ili ništa (crno)"
+
+msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgstr "Za koji madVR su stranice madVR-a; Auto ga prepoznaje po datoteci madVR-a"
+
+msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
+msgstr "Isključeno: kopije idu u Dokumenti\\MPC-HC TV\\Backups, a vraćanje ih navodi. Uključeno: prozor datoteke svaki put"
+
+msgid "Fades, slides and glides; Off makes every change instant"
+msgstr "Pretapanja, klizanja i prijelazi; Isključeno čini svaku promjenu trenutačnom"
+
+msgid "The playhead dot glides to its new place; off for slower PCs"
+msgstr "Točka reprodukcije klizi na novo mjesto; isključite na sporijim računalima"
+
+msgid "Own window works with any renderer; inside madVR for HDR passthrough"
+msgstr "Vlastiti prozor radi sa svakim rendererom; unutar madVR-a za prolaz HDR-a"
+
+msgid "Show the bar when a file starts playing"
+msgstr "Prikaži traku kad datoteka počne"
+
+msgid "Show the bar while paused"
+msgstr "Prikaži traku tijekom pauze"
+
+msgid "A card with the title, time and end time after a while paused"
+msgstr "Kartica s naslovom, vremenom i vremenom završetka nakon nekog vremena pauze"
+
+msgid "How long paused (without a key) before the pause screen shows"
+msgstr "Koliko dugo pauzirano (bez tipke) prije prikaza zaslona pauze"
+
+msgid "Moving the mouse over the picture shows the bar"
+msgstr "Pomicanje miša iznad slike prikazuje traku"
+
+msgid "Hide the bar after this long without a key while playing"
+msgstr "Sakrij traku tijekom reprodukcije nakon ovoliko vremena bez tipke"
+
+msgid "Right of the seek line: the length, or the time left"
+msgstr "Desno od linije premotavanja: trajanje ili preostalo vrijeme"
+
+msgid "The current time on the bar"
+msgstr "Trenutačno vrijeme na traci"
+
+msgid "When the file will end, on the bar"
+msgstr "Kada će datoteka završiti, na traci"
+
+msgid "The name of the selected button, under it"
+msgstr "Naziv odabranog gumba, ispod njega"
+
+msgid "Holding OK on the bar opens a page; a short OK acts when let go"
+msgstr "Držanje OK na traci otvara stranicu; kratki OK djeluje pri otpuštanju"
+
+msgid "What Back / Esc does when no menu or bar is showing"
+msgstr "Što radi Natrag / Esc kad nije prikazan izbornik ni traka"
+
+msgid "Started without a file: carry on with the last one if it was stopped part-way"
+msgstr "Pokrenuto bez datoteke: nastavi zadnju ako je zaustavljena na pola"
+
+msgid "MPC-HC carries on where a file was stopped (off if a media server handles resume)"
+msgstr "MPC-HC nastavlja tamo gdje je datoteka zaustavljena (isključeno ako nastavak vodi medijski poslužitelj)"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position"
+msgstr "Pri reprodukciji toka Jellyfin / Emby / Plex poslužitelj ga prikazuje kao reproduciranog i čuva položaj"
+
+msgid "Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time"
+msgstr "Pri reprodukciji toka Jellyfin / Emby / Plex počni tamo gdje je zadnji put zaustavljen"
+
+msgid "Files open in fullscreen"
+msgstr "Datoteke se otvaraju na cijelom zaslonu"
+
+msgid "Back to the window when a file has played to the end"
+msgstr "Natrag u prozor kad se datoteka reproducira do kraja"
+
+msgid "What happens when a file has played to the end"
+msgstr "Što se događa kad se datoteka reproducira do kraja"
+
+msgid "How far the skip back button goes"
+msgstr "Koliko daleko skače gumb za skok natrag"
+
+msgid "How far the skip forward button goes"
+msgstr "Koliko daleko skače gumb za skok naprijed"
+
+msgid "What Left / Right show while seeking during playback"
+msgstr "Što Lijevo / Desno prikazuju pri premotavanju tijekom reprodukcije"
+
+msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
+msgstr "Skoči kad prestanete pritiskati, pri svakom pritisku ili samo pri OK (Natrag poništava)"
+
+msgid "How far one Left / Right press moves"
+msgstr "Koliko daleko pomiče jedan pritisak Lijevo / Desno"
+
+msgid "Holding Left / Right moves faster the longer it's held"
+msgstr "Držanje Lijevo / Desno premotava to brže što dulje držite"
+
+msgid "Holding Left / Right glides the preview; off for slower PCs"
+msgstr "Držanje Lijevo / Desno klizno pomiče pregled; isključite na sporijim računalima"
+
+msgid "A press landing within 5 s of the next chapter stops on it"
+msgstr "Pritisak koji padne unutar 5 s prije sljedećeg poglavlja zaustavlja se na njemu"
+
+msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
+msgstr "Vlastiti skokovi MPC-HC-a za tipke postavljene u Dodjeli gumba / tipki"
+
+msgid "How much one Left / Right press changes the audio delay"
+msgstr "Koliko jedan pritisak Lijevo / Desno mijenja kašnjenje zvuka"
+
+msgid "How much one Left / Right press changes the subtitle delay"
+msgstr "Koliko jedan pritisak Lijevo / Desno mijenja kašnjenje titlova"
+
+msgid "Font of the subtitles"
+msgstr "Font titlova"
+
+msgid "Size of the subtitles"
+msgstr "Veličina titlova"
+
+msgid "Colour of the subtitle text"
+msgstr "Boja teksta titlova"
+
+msgid "How solid the subtitle text is"
+msgstr "Neprozirnost teksta titlova"
+
+msgid "An outline around the letters, or a box behind them"
+msgstr "Obrub oko slova ili okvir iza njih"
+
+msgid "Thickness of the outline (or the box's padding)"
+msgstr "Debljina obruba (ili razmak okvira)"
+
+msgid "How solid the outline or box is"
+msgstr "Neprozirnost obruba ili okvira"
+
+msgid "Distance of the shadow; 0 = no shadow"
+msgstr "Udaljenost sjene; 0 = bez sjene"
+
+msgid "How solid the shadow is"
+msgstr "Neprozirnost sjene"
+
+msgid "Distance of the subtitles from the bottom"
+msgstr "Udaljenost titlova od dna"
+
+msgid "Place subtitles in the window or on the picture"
+msgstr "Smjesti titlove u prozor ili na sliku"
+
+msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgstr "Titlovi s vlastitim fontovima i bojama umjesto toga koriste ovaj stil (natpisi gube izgled)"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Border"
+msgstr "Obrub"
+
+msgid "Position"
+msgstr "Položaj"
+
+msgid "Styled subtitles"
+msgstr "Stilizirani titlovi"
+
+msgid "Not available"
+msgstr "Nije dostupno"
+
+msgid "Previous"
+msgstr "Prethodno"
+
+msgid "Skip back"
+msgstr "Skok natrag"
+
+msgid "Skip forward"
+msgstr "Skok naprijed"
+
+msgid "Next"
+msgstr "Sljedeće"
+
+msgid "Info"
+msgstr "Informacije"
+
+msgid "Audio info"
+msgstr "Informacije o zvuku"
+
+msgid "Volume"
+msgstr "Glasnoća"
+
+msgid "Power menu"
+msgstr "Izbornik napajanja"
+
+msgid "Frame matching"
+msgstr "Usklađivanje frekvencije"
+
+msgid "Let madVR decide"
+msgstr "Neka madVR odluči"
+
+msgid "Passthrough to display"
+msgstr "Prolaz do zaslona"
+
+msgid "Tone map (pixel shaders)"
+msgstr "Tonsko mapiranje (pikselni shaderi)"
+
+msgid "Tone map (external 3DLUT)"
+msgstr "Tonsko mapiranje (vanjski 3DLUT)"
+
+msgid "Send HDR metadata to the display"
+msgstr "Šalji HDR metapodatke zaslonu"
+
+msgid "Tone mapping"
+msgstr "Tonsko mapiranje"
+
+msgid "Display peak luminance"
+msgstr "Vršna luminancija zaslona"
+
+msgid "Tone mapping curve"
+msgstr "Krivulja tonskog mapiranja"
+
+msgid "Arve custom curve"
+msgstr "Prilagođena krivulja Arve"
+
+msgid "Custom curve peak nits"
+msgstr "Vršni nitovi prilagođene krivulje"
+
+msgid "Custom curve diffuse white"
+msgstr "Difuzna bijela prilagođene krivulje"
+
+msgid "Measure each frame's peak luminance"
+msgstr "Mjeri vršnu luminanciju svake slike"
+
+msgid "10,000 nits"
+msgstr "10.000 nita"
+
+msgid "static metadata"
+msgstr "statički metapodaci"
+
+msgid "measured peak"
+msgstr "izmjereni vrh"
+
+msgid "Desaturation"
+msgstr "Desaturacija"
+
+msgid "Limit gamut"
+msgstr "Ograniči gamut"
+
+msgid "Global desaturation"
+msgstr "Globalna desaturacija"
+
+msgid "(recommended)"
+msgstr "(preporučeno)"
+
+msgid "Highlight saturation"
+msgstr "Zasićenost svjetala"
+
+msgid "Color tweaks for fire & explosions"
+msgstr "Prilagodbe boja za vatru i eksplozije"
+
+msgid "high strength"
+msgstr "velika jačina"
+
+msgid "Highlight recovery"
+msgstr "Oporavak svjetala"
+
+msgid "very high"
+msgstr "vrlo visoko"
+
+msgid "are you nuts!?"
+msgstr "jeste li ludi!?"
+
+msgid "Highlight recovery strength"
+msgstr "Jačina oporavka svjetala"
+
+msgid "Contrast recovery"
+msgstr "Oporavak kontrasta"
+
+msgid "Shadow recovery"
+msgstr "Oporavak sjena"
+
+msgid "Dynamic clipping"
+msgstr "Dinamičko odsijecanje"
+
+msgid "Dynamic clipping value"
+msgstr "Vrijednost dinamičkog odsijecanja"
+
+msgid "Clip at 4000 nits"
+msgstr "Odsijeci na 4000 nita"
+
+msgid "Use \"Stim\" lum method"
+msgstr "Koristi metodu luminancije „Stim”"
+
+msgid "Output video in HDR format"
+msgstr "Šalji video u HDR formatu"
+
+msgid "Scene detection"
+msgstr "Otkrivanje scena"
+
+msgid "No scene change if APL within"
+msgstr "Bez promjene scene ako je APL unutar"
+
+msgid "Adjust scene cut for APL"
+msgstr "Prilagodi rez scene prema APL-u"
+
+msgid "No brightening"
+msgstr "Bez posvjetljivanja"
+
+msgid "No darkening"
+msgstr "Bez potamnjivanja"
+
+msgid "Flicker protection"
+msgstr "Zaštita od treperenja"
+
+msgid "Flicker protection time"
+msgstr "Vrijeme zaštite od treperenja"
+
+msgid "Shadow recovery only if % of pixels"
+msgstr "Oporavak sjena samo ako % piksela"
+
+msgid "Curve"
+msgstr "Krivulja"
+
+msgid "TM curve"
+msgstr "TM krivulja"
+
+msgid "Punch"
+msgstr "Punch"
+
+msgid "Use custom TM curves"
+msgstr "Koristi prilagođene TM krivulje"
+
+msgid "Brightness adjustment speed"
+msgstr "Brzina prilagodbe svjetline"
+
+msgid "No difference"
+msgstr "Bez razlike"
+
+msgid "20% difference"
+msgstr "Razlika 20 %"
+
+msgid "50% difference"
+msgstr "Razlika 50 %"
+
+msgid "100% difference"
+msgstr "Razlika 100 %"
+
+msgid "200% difference"
+msgstr "Razlika 200 %"
+
+msgid "400% difference"
+msgstr "Razlika 400 %"
+
+msgid "800% difference"
+msgstr "Razlika 800 %"
+
+msgid "Flicker risk multiplier"
+msgstr "Množitelj rizika treperenja"
+
+msgid "Dynamic"
+msgstr "Dinamično"
+
+msgid "Dynamic target nits"
+msgstr "Dinamični ciljni nitovi"
+
+msgid "Dynamic target nits value"
+msgstr "Vrijednost dinamičnih ciljnih nitova"
+
+msgid "Don't add peak nits"
+msgstr "Ne dodaji vršne nitove"
+
+msgid "No compression limit"
+msgstr "Bez ograničenja kompresije"
+
+msgid "Detail threshold"
+msgstr "Prag detalja"
+
+msgid "Sky strength"
+msgstr "Jačina neba"
+
+msgid "Sky max width"
+msgstr "Najveća širina neba"
+
+msgid "Sky hill height min"
+msgstr "Najmanja visina brda neba"
+
+msgid "Sky hill height max"
+msgstr "Najveća visina brda neba"
+
+msgid "Calibration"
+msgstr "Kalibracija"
+
+msgid "disable calibration controls for this display"
+msgstr "isključi postavke kalibracije za ovaj zaslon"
+
+msgid "Disabled"
+msgstr "Isključeno"
+
+msgid "this display is already calibrated"
+msgstr "ovaj je zaslon već kalibriran"
+
+msgid "Already calibrated"
+msgstr "Već kalibrirano"
+
+msgid "calibrate this display by using yCMS"
+msgstr "kalibriraj ovaj zaslon pomoću yCMS-a"
+
+msgid "calibrate this display by using an external 3dlut file"
+msgstr "kalibriraj ovaj zaslon vanjskom datotekom 3DLUT"
+
+msgid "External 3DLUT"
+msgstr "Vanjski 3DLUT"
+
+msgid "Disable GPU gamma ramps"
+msgstr "Isključi gama rampe GPU-a"
+
+msgid "Primaries / gamut"
+msgstr "Primarne boje / gamut"
+
+msgid "BT.709 (HD)"
+msgstr "BT.709 (HD)"
+
+msgid "BT.601 (SD)"
+msgstr "BT.601 (SD)"
+
+msgid "BT.2020 (UHD)"
+msgstr "BT.2020 (UHD)"
+
+msgid "something else"
+msgstr "nešto drugo"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Transfer function / gamma"
+msgstr "Prijenosna funkcija / gama"
+
+msgid "pure power curve"
+msgstr "čista potencijska krivulja"
+
+msgid "BT.709/601 curve"
+msgstr "krivulja BT.709/601"
+
+msgid "Gamma value"
+msgstr "Vrijednost game"
+
+msgid "Report BT.2020 to display (Nvidia)"
+msgstr "Javi zaslonu BT.2020 (Nvidia)"
+
+msgid "RGB output levels"
+msgstr "Izlazne razine RGB"
+
+msgid "PC Levels"
+msgstr "Razine računala"
+
+msgid "PC levels (0-255)"
+msgstr "Razine računala (0-255)"
+
+msgid "TV Levels"
+msgstr "TV razine"
+
+msgid "TV levels (16-235)"
+msgstr "TV razine (16-235)"
+
+msgid "Custom"
+msgstr "Prilagođeno"
+
+msgid "Custom black"
+msgstr "Prilagođena crna"
+
+msgid "Custom white"
+msgstr "Prilagođena bijela"
+
+msgid "Native display bitdepth"
+msgstr "Izvorna dubina bitova zaslona"
+
+msgid "3 bit"
+msgstr "3 bita"
+
+msgid "4 bit"
+msgstr "4 bita"
+
+msgid "5 bit"
+msgstr "5 bita"
+
+msgid "6 bit"
+msgstr "6 bita"
+
+msgid "7 bit"
+msgstr "7 bita"
+
+msgid "8 bit"
+msgstr "8 bita"
+
+msgid "9 bit"
+msgstr "9 bita"
+
+msgid "10 bit or higher"
+msgstr "10 bita ili više"
+
+msgid "3D format"
+msgstr "3D format"
+
+msgid "line alternative"
+msgstr "izmjenično po redovima"
+
+msgid "column alternative"
+msgstr "izmjenično po stupcima"
+
+msgid "Swap left / right eye"
+msgstr "Zamijeni lijevo / desno oko"
+
+msgid "Smooth motion"
+msgstr "Glatko kretanje"
+
+msgid "Use it"
+msgstr "Koristi"
+
+msgid "Only if there would be judder"
+msgstr "Samo ako bi trzalo"
+
+msgid "Always"
+msgstr "Uvijek"
+
+msgid "Sharpen edges"
+msgstr "Izoštri rubove"
+
+msgid "Sharpen edges strength"
+msgstr "Jačina izoštravanja rubova"
+
+msgid "Crispen edges"
+msgstr "Naglasi rubove"
+
+msgid "Crispen edges strength"
+msgstr "Jačina naglašavanja rubova"
+
+msgid "Crispen edges in linear light"
+msgstr "Naglasi rubove u linearnom svjetlu"
+
+msgid "Thin edges"
+msgstr "Stanji rubove"
+
+msgid "Thin edges strength"
+msgstr "Jačina stanjivanja rubova"
+
+msgid "Enhance detail"
+msgstr "Pojačaj detalje"
+
+msgid "Enhance detail strength"
+msgstr "Jačina pojačavanja detalja"
+
+msgid "Anti-bloating filter"
+msgstr "Filtar anti-bloating"
+
+msgid "Anti-bloating strength"
+msgstr "Jačina anti-bloating"
+
+msgid "Anti-ringing filter"
+msgstr "Filtar anti-ringing"
+
+msgid "Soften edges"
+msgstr "Omekšaj rubove"
+
+msgid "Soften edges strength"
+msgstr "Jačina omekšavanja rubova"
+
+msgid "Add grain"
+msgstr "Dodaj zrno"
+
+msgid "Add grain strength"
+msgstr "Jačina zrna"
+
+msgid "Refine only once after upscaling"
+msgstr "Poboljšaj samo jednom nakon povećanja"
+
+msgid "Optimize subtitles for performance instead of quality"
+msgstr "Optimiziraj titlove za performanse umjesto kvalitete"
+
+msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
+msgstr "Koristi DXVA povećanje krome pri izvornom DXVA dekodiranju"
+
+msgid "Use DXVA chroma upscaling when doing DXVA deinterlacing"
+msgstr "Koristi DXVA povećanje krome pri DXVA uklanjanju preplitanja"
+
+msgid "Don't use linear light for dithering"
+msgstr "Ne koristi linearno svjetlo za dithering"
+
+msgid "Don't analyze gradient angles for debanding"
+msgstr "Ne analiziraj kutove prijelaza pri debandingu"
+
+msgid "Don't rerender frames when fade in / out is detected"
+msgstr "Ne iscrtavaj ponovno slike pri otkrivenom pretapanju"
+
+msgid "Scale chroma separately, if it saves performance"
+msgstr "Skaliraj kromu zasebno ako štedi performanse"
+
+msgid "Compromise on HDR tone & gamut mapping accuracy"
+msgstr "Kompromis u točnosti HDR tonskog i gamut mapiranja"
+
+msgid "Compromise on HDR luminance channel quality"
+msgstr "Kompromis u kvaliteti HDR kanala luminancije"
+
+msgid "Don't measure HDR frame peak luminance"
+msgstr "Ne mjeri vršnu luminanciju HDR slika"
+
+msgid "Lose BTB and WTW if it improves performance"
+msgstr "Izgubi BTB i WTW ako poboljšava performanse"
+
+msgid "Don't use linear light for smooth motion frame blending"
+msgstr "Ne koristi linearno svjetlo za miješanje slika glatkog kretanja"
+
+msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgstr "Koristi 10-bitni međuspremnik krome umjesto 16-bitnog"
+
+msgid "Use 10-bit image buffer instead of 16-bit"
+msgstr "Koristi 10-bitni međuspremnik slike umjesto 16-bitnog"
+
+msgid "Run custom pixel shaders in video levels instead of PC levels"
+msgstr "Pokreći prilagođene pikselne shadere u video razinama umjesto razinama računala"
+
+msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgstr "Spremaj rezultate prilagođenih pikselnih shadera u 16-bitni međuspremnik umjesto 32-bitnog"
+
+msgid "Should not be used"
+msgstr "Ne bi se trebalo koristiti"
+
+msgid "Use half frame rate for DXVA deinterlacing"
+msgstr "Polovična brzina slika za DXVA uklanjanje preplitanja"
+
+msgid "Trust DXVA color & levels conversion"
+msgstr "Vjeruj DXVA pretvorbi boja i razina"
+
+msgid "madVR  HDR"
+msgstr "madVR  HDR"
+
+msgid "madVR  Calibration"
+msgstr "madVR  Kalibracija"
+
+msgid "madVR  Properties"
+msgstr "madVR  Svojstva"
+
+msgid "madVR  Smooth motion"
+msgstr "madVR  Glatko kretanje"
+
+msgid "madVR  Upscaling refinement"
+msgstr "madVR  Poboljšanje pri povećanju"
+
+msgid "madVR  Image enhancements"
+msgstr "madVR  Poboljšanja slike"
+
+msgid "madVR  Display modes"
+msgstr "madVR  Načini prikaza"
+
+msgid "madVR  Trade quality for performance"
+msgstr "madVR  Kvaliteta za performanse"
+
+msgid "madVR settings"
+msgstr "Postavke madVR-a"
+
+msgid "Several madVR devices match this display"
+msgstr "Više uređaja madVR-a odgovara ovom zaslonu"
+
+msgid "Can't read this display's EDID"
+msgstr "EDID ovog zaslona ne može se pročitati"
+
+msgid "This display isn't in madVR's devices yet"
+msgstr "Ovaj zaslon još nije među uređajima madVR-a"
+
+msgid "On"
+msgstr "Uključeno"
+
+msgid "Step auto"
+msgstr "Korak auto"
+
+msgid "Bitstreaming (S/PDIF, HDMI)"
+msgstr "Bitstreaming (S/PDIF, HDMI)"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC3)"
+msgstr "Dolby Digital Plus (E-AC3)"
+
+msgid "Fallback to PCM if not supported"
+msgstr "Prijeđi na PCM ako nije podržano"
+
+msgid "Dynamic range compression"
+msgstr "Kompresija dinamičkog raspona"
+
+msgid "DRC (AC-3, E-AC3)"
+msgstr "DRC (AC-3, E-AC3)"
+
+msgid "DRC level"
+msgstr "Razina DRC-a"
+
+msgid "Options"
+msgstr "Mogućnosti"
+
+msgid "Auto A/V sync correction"
+msgstr "Automatska korekcija A/V sinkronizacije"
+
+msgid "Standard channel layouts"
+msgstr "Standardni rasporedi kanala"
+
+msgid "Expand mono to stereo"
+msgstr "Proširi mono na stereo"
+
+msgid "Expand 6.1 to 7.1"
+msgstr "Proširi 6.1 na 7.1"
+
+msgid "Legacy 5.1 layout"
+msgstr "Stari raspored 5.1"
+
+msgid "Audio delay"
+msgstr "Kašnjenje zvuka"
+
+msgid "Delay"
+msgstr "Kašnjenje"
+
+msgid "Output formats"
+msgstr "Izlazni formati"
+
+msgid "16-bit integer"
+msgstr "16-bitni cijeli broj"
+
+msgid "24-bit integer"
+msgstr "24-bitni cijeli broj"
+
+msgid "32-bit integer"
+msgstr "32-bitni cijeli broj"
+
+msgid "8-bit integer"
+msgstr "8-bitni cijeli broj"
+
+msgid "32-bit floating point"
+msgstr "32-bitni s pomičnim zarezom"
+
+msgid "Dithering for 16-bit output"
+msgstr "Dithering za 16-bitni izlaz"
+
+msgid "Hardware decoding"
+msgstr "Hardversko dekodiranje"
+
+msgid "Hardware decoder"
+msgstr "Hardverski dekoder"
+
+msgid "None"
+msgstr "Nema"
+
+msgid "Use hardware for"
+msgstr "Koristi hardver za"
+
+msgid "HD (up to 1080p)"
+msgstr "HD (do 1080p)"
+
+msgid "UHD (4K)"
+msgstr "UHD (4K)"
+
+msgid "Auto (same as input)"
+msgstr "Auto (kao ulaz)"
+
+msgid "Limited (16-235)"
+msgstr "Ograničeni (16-235)"
+
+msgid "Full (0-255)"
+msgstr "Puni (0-255)"
+
+msgid "Dithering"
+msgstr "Dithering"
+
+msgid "Ordered"
+msgstr "Uređeni"
+
+msgid "Random"
+msgstr "Nasumični"
+
+msgid "Deinterlacing"
+msgstr "Uklanjanje preplitanja"
+
+msgid "Deinterlacing mode"
+msgstr "Način uklanjanja preplitanja"
+
+msgid "Aggressive"
+msgstr "Agresivno"
+
+msgid "Force"
+msgstr "Prisili"
+
+msgid "not in use"
+msgstr "nije u upotrebi"
+
+msgid "Software"
+msgstr "Softverski"
+
+msgid "Full range"
+msgstr "Puni raspon"
+
+msgid "Decoding everything"
+msgstr "Dekodira se sve"
+
+msgid "The previous values are back"
+msgstr "Prethodne vrijednosti su vraćene"
+
+msgid "Already at madVR's defaults"
+msgstr "Već na zadanim vrijednostima madVR-a"
+
+msgid "Reset done: OK to undo"
+msgstr "Vraćeno: OK za poništavanje"
+
+msgid "Left"
+msgstr "Lijevo"
+
+msgid "Right"
+msgstr "Desno"
+
+msgid "Up"
+msgstr "Gore"
+
+msgid "Down"
+msgstr "Dolje"
+
+msgid "OK is used by the menus"
+msgstr "OK koriste izbornici"
+
+msgid "Use a single key (no Ctrl / Shift / Alt)"
+msgstr "Koristite jednu tipku (bez Ctrl / Shift / Alt)"
+
+msgid "Arrows are used by the menus here"
+msgstr "Strelice ovdje koriste izbornici"
+
+msgid "Nothing"
+msgstr "Ništa"
+
+msgid "MPC-HC's own key"
+msgstr "Vlastita tipka MPC-HC-a"
+
+msgid "Seek back"
+msgstr "Premotaj natrag"
+
+msgid "Seek forward"
+msgstr "Premotaj naprijed"
+
+msgid "Chapters list"
+msgstr "Popis poglavlja"
+
+msgid "TV options"
+msgstr "TV mogućnosti"
+
+msgid "Press OK again to reset all TV options"
+msgstr "Ponovno pritisnite OK za vraćanje svih TV mogućnosti"
+
+msgid "Reset TV options to defaults"
+msgstr "Vrati TV mogućnosti na zadano"
+
+msgid "Other options"
+msgstr "Ostale mogućnosti"
+
+msgid "Advanced (mouse)"
+msgstr "Napredno (miš)"
+
+msgid "Backup and restore"
+msgstr "Sigurnosna kopija i vraćanje"
+
+msgid "Switch to Desktop Mode"
+msgstr "Prebaci na način radne površine"
+
+msgid "Exit fullscreen"
+msgstr "Izađi iz cijelog zaslona"
+
+msgid "Enter fullscreen"
+msgstr "Cijeli zaslon"
+
+msgid "Restart player"
+msgstr "Ponovno pokreni player"
+
+msgid "This file has no chapters"
+msgstr "Ova datoteka nema poglavlja"
+
+msgid "Backup"
+msgstr "Sigurnosna kopija"
+
+msgid "Made"
+msgstr "Izrađeno"
+
+msgid "Made on another PC"
+msgstr "Izrađeno na drugom računalu"
+
+msgid "madVR in the backup"
+msgstr "madVR u kopiji"
+
+msgid "Restore"
+msgstr "Vrati"
+
+msgid "Back up"
+msgstr "Izradi kopiju"
+
+msgid "Not in this backup"
+msgstr "Nije u ovoj kopiji"
+
+msgid "madVR not found"
+msgstr "madVR nije pronađen"
+
+msgid "No shader files"
+msgstr "Nema datoteka shadera"
+
+msgid "Nothing saved yet"
+msgstr "Još ništa nije spremljeno"
+
+msgid "Defaults, nothing to back up"
+msgstr "Zadane vrijednosti, nema ničega za kopiju"
+
+msgid "Keep this PC's audio and display devices"
+msgstr "Zadrži zvučne i zaslonske uređaje ovog računala"
+
+msgid "This backup is from another PC: its audio output and display devices may not be here."
+msgstr "Ova je kopija s drugog računala: njegov zvučni izlaz i zasloni možda nisu ovdje."
+
+msgid "madVR's display settings belong to its displays"
+msgstr "Postavke prikaza madVR-a pripadaju njegovim zaslonima"
+
+msgid "Restart the player now to finish"
+msgstr "Ponovno pokrenite player sada za dovršetak"
+
+msgid "Press OK again to restore"
+msgstr "Ponovno pritisnite OK za vraćanje"
+
+msgid "Restore selected items"
+msgstr "Vrati odabrano"
+
+msgid "madVR and files at once; the rest when the player restarts"
+msgstr "madVR i datoteke odmah; ostalo pri ponovnom pokretanju playera"
+
+msgid "Back up selected items"
+msgstr "Kopiraj odabrano"
+
+msgid "Saves one backup file with the selected items"
+msgstr "Sprema jednu datoteku kopije s odabranim"
+
+msgid "Restore from a backup"
+msgstr "Vrati iz sigurnosne kopije"
+
+msgid "Pick a backup, then which of its parts to restore"
+msgstr "Odaberite kopiju, zatim koje njezine dijelove vratiti"
+
+msgid "Folder"
+msgstr "Mapa"
+
+msgid "MPC-HC options"
+msgstr "Mogućnosti MPC-HC-a"
+
+msgid "madVR settings window"
+msgstr "Prozor postavki madVR-a"
+
+msgid "LAV Video settings window"
+msgstr "Prozor postavki LAV Video"
+
+msgid "LAV Audio settings window"
+msgstr "Prozor postavki LAV Audio"
+
+msgid "Audio decoder (LAV)"
+msgstr "Zvučni dekoder (LAV)"
+
+msgid "No audio tracks to choose from"
+msgstr "Nema zvučnih zapisa za odabir"
+
+msgid "Subtitle style"
+msgstr "Stil titlova"
+
+msgid "Subtitle delay"
+msgstr "Kašnjenje titlova"
+
+msgid "Subtitles can't be switched here"
+msgstr "Titlovi se ovdje ne mogu mijenjati"
+
+msgid "Needs MPC-HC's own subtitle renderer (Output = madVR)"
+msgstr "Potreban je vlastiti renderer titlova MPC-HC-a (Izlaz = madVR)"
+
+msgid "Add 2160p (4K) modes"
+msgstr "Dodaj načine 2160p (4K)"
+
+msgid "Add 1440p modes"
+msgstr "Dodaj načine 1440p"
+
+msgid "Add 1080p modes"
+msgstr "Dodaj načine 1080p"
+
+msgid "Add current resolution"
+msgstr "Dodaj trenutačnu razlučivost"
+
+msgid "Add current mode only"
+msgstr "Dodaj samo trenutačni način"
+
+msgid "not offered by this display"
+msgstr "ovaj zaslon ne nudi"
+
+msgid "Clear list"
+msgstr "Očisti popis"
+
+msgid "Reset this page to madVR's defaults"
+msgstr "Vrati ovu stranicu na zadane vrijednosti madVR-a"
+
+msgid "Image enhancements"
+msgstr "Poboljšanja slike"
+
+msgid "Upscaling refinement"
+msgstr "Poboljšanje pri povećanju"
+
+msgid "Trade quality for performance"
+msgstr "Kvaliteta za performanse"
+
+msgid "Display in use"
+msgstr "Zaslon u upotrebi"
+
+msgid "madVR settings not available"
+msgstr "Postavke madVR-a nisu dostupne"
+
+msgid "Properties"
+msgstr "Svojstva"
+
+msgid "Display modes"
+msgstr "Načini prikaza"
+
+msgid "none (no switching)"
+msgstr "nema (bez prebacivanja)"
+
+msgid "Tools"
+msgstr "Alati"
+
+msgid "Statistics (Ctrl+J)"
+msgstr "Statistika (Ctrl+J)"
+
+msgid "madVR settings window (mouse)"
+msgstr "Prozor postavki madVR-a (miš)"
+
+msgid "Video renderer"
+msgstr "Video renderer"
+
+msgid "Restart playback to apply"
+msgstr "Ponovno pokreni reprodukciju za primjenu"
+
+msgid "Reopens this file at the same place with the new renderer"
+msgstr "Ponovno otvara datoteku na istom mjestu s novim rendererom"
+
+msgid "Renderer changes apply from the next file"
+msgstr "Promjene renderera vrijede od sljedeće datoteke"
+
+msgid "Video decoder (LAV)"
+msgstr "Video dekoder (LAV)"
+
+msgid "Pixel shaders"
+msgstr "Pikselni shaderi"
+
+msgid "None chosen (Play > Shaders)"
+msgstr "Ništa odabrano (Reprodukcija > Shaderi)"
+
+msgid "LAV Video isn't playing anything"
+msgstr "LAV Video ništa ne reproducira"
+
+msgid "LAV Audio isn't playing anything"
+msgstr "LAV Audio ništa ne reproducira"
+
+msgid "start a file to change these"
+msgstr "pokrenite datoteku da biste ih promijenili"
+
+msgid "Some changes apply from the next file"
+msgstr "Neke promjene vrijede od sljedeće datoteke"
+
+msgid "LAV Video settings window (mouse)"
+msgstr "Prozor postavki LAV Video (miš)"
+
+msgid "LAV Audio settings window (mouse)"
+msgstr "Prozor postavki LAV Audio (miš)"
+
+msgid "Font, size, colour, border and position of the subtitles"
+msgstr "Font, veličina, boja, obrub i položaj titlova"
+
+msgid "Right away (nothing is shown)"
+msgstr "Odmah (ništa se ne prikazuje)"
+
+msgid "Custom text colour"
+msgstr "Prilagođena boja teksta"
+
+msgid "Custom background colour"
+msgstr "Prilagođena boja pozadine"
+
+msgid "Custom colour"
+msgstr "Prilagođena boja"
+
+msgid "Buttons"
+msgstr "Gumbi"
+
+msgid "Edit the bar in place"
+msgstr "Uredi traku na mjestu"
+
+msgid "Moving: Up / Down, OK to drop"
+msgstr "Pomicanje: Gore / Dolje, OK za spuštanje"
+
+msgid "Always shown"
+msgstr "Uvijek prikazano"
+
+msgid "Add a separator"
+msgstr "Dodaj razdjelnik"
+
+msgid "Press the key to hold..."
+msgstr "Pritisnite tipku za držanje..."
+
+msgid "Press a key..."
+msgstr "Pritisnite tipku..."
+
+msgid "OK: set a key, edit the keys or clear"
+msgstr "OK: postavi tipku, uredi tipke ili očisti"
+
+msgid "OK: set a key, set a hold (0.6 s), edit the keys or clear. Arrows and holds work only while the bar and menus are hidden"
+msgstr "OK: postavi tipku, postavi držanje (0,6 s), uredi tipke ili očisti. Strelice i držanja rade samo dok su traka i izbornici skriveni"
+
+msgid "Press OK again to reset the subtitle style"
+msgstr "Ponovno pritisnite OK za vraćanje stila titlova"
+
+msgid "Reset subtitle style to defaults"
+msgstr "Vrati stil titlova na zadano"
+
+msgid "LAV Video decoder"
+msgstr "Dekoder LAV Video"
+
+msgid "LAV Audio decoder"
+msgstr "Dekoder LAV Audio"
+
+msgid "Add to the bar"
+msgstr "Dodaj na traku"
+
+msgid "Set"
+msgstr "Postavi"
+
+msgid "Set hold"
+msgstr "Postavi držanje"
+
+msgid "Edit"
+msgstr "Uredi"
+
+msgid "Clear"
+msgstr "Očisti"
+
+msgid "OK remove this mode   Back keep it"
+msgstr "OK ukloni ovaj način   Natrag zadrži"
+
+msgid "Press the key to use   Back cancel"
+msgstr "Pritisnite tipku koju želite koristiti   Natrag odustani"
+
+msgid "Pick your own subtitle colour"
+msgstr "Odaberite vlastitu boju titlova"
+
+msgid "Pick your own background colour"
+msgstr "Odaberite vlastitu boju pozadine"
+
+msgid "Pick your own accent colour"
+msgstr "Odaberite vlastitu boju isticanja"
+
+msgid "Left / Right show or hide it; OK picks it up to move it"
+msgstr "Lijevo / Desno ga prikazuje ili skriva; OK ga uzima za pomicanje"
+
+msgid "Adds a divider line to the bar; place it with Up / Down"
+msgstr "Dodaje razdjelnu crtu na traku; postavite je s Gore / Dolje"
+
+msgid "Shows the bar: pick, move, remove and add buttons right on it"
+msgstr "Prikazuje traku: birajte, pomičite, uklanjajte i dodajte gumbe izravno na njoj"
+
+msgid "Adds it at the end of its side of the bar"
+msgstr "Dodaje ga na kraj njegove strane trake"
+
+msgid "OK, then press the key to use; Delete clears it"
+msgstr "OK, zatim pritisnite tipku koju želite koristiti; Delete je briše"
+
+msgid "Back to this build's subtitle look"
+msgstr "Natrag na izgled titlova ove verzije"
+
+msgid "Volume (muted)"
+msgstr "Glasnoća (isključen zvuk)"
+
+msgid "Shaders: on"
+msgstr "Shaderi: uključeni"
+
+msgid "Shaders: off"
+msgstr "Shaderi: isključeni"
+
+msgid "Add a button or separator   OK open   Back done"
+msgstr "Dodaj gumb ili razdjelnik   OK otvori   Natrag gotovo"
+
+msgid "This is how your subtitles look"
+msgstr "Ovako izgledaju vaši titlovi"
+
+msgid "TRACK"
+msgstr "ZAPIS"
+
+msgid "SOURCE"
+msgstr "IZVOR"
+
+msgid "Custom subtitle colour"
+msgstr "Prilagođena boja titlova"
+
+msgid "Custom accent colour"
+msgstr "Prilagođena boja isticanja"
+
+msgid "Hue"
+msgstr "Nijansa"
+
+msgid "Saturation"
+msgstr "Zasićenost"
+
+msgid "Lightness"
+msgstr "Svjetloća"
+
+msgid "A restore is waiting for the player to restart"
+msgstr "Vraćanje čeka ponovno pokretanje playera"
+
+msgid "Not backed up"
+msgstr "Nije kopirano"
+
+msgid "T&V Mode"
+msgstr "T&V način"
+
+msgid "&TV"
+msgstr "&TV"
+
+msgid "TV M&inimal"
+msgstr "TV m&inimalno"
+
+msgid "Welcome to MPC-HC TV.\n\nApply the recommended TV settings?\n\nThey turn on TV Mode with the TV layout, fullscreen on open, the dark theme, the TV logo and the TV subtitle style, turn off MPC-HC's own on-screen messages, remember file positions and resume the last unfinished file on start (the same as the installer's \"Apply recommended TV settings\").\n\nThis copy keeps its settings where every MPC-HC on this PC does, so this may overwrite your existing MPC-HC options.\n\nYes: apply them now.   No: keep the current settings (TV Mode can be turned on later in View > TV Mode)."
+msgstr "Dobro došli u MPC-HC TV.\n\nPrimijeniti preporučene TV postavke?\n\nOne uključuju TV način s TV rasporedom, cijeli zaslon pri otvaranju, tamnu temu, TV logotip i TV stil titlova, isključuju vlastite poruke MPC-HC-a na zaslonu, pamte položaje datoteka i pri pokretanju nastavljaju zadnju nedovršenu datoteku (isto kao „Primijeni preporučene TV postavke” u instalacijskom programu).\n\nOva kopija sprema postavke tamo gdje i svaki MPC-HC na ovom računalu, pa vaše postojeće mogućnosti MPC-HC-a mogu biti prebrisane.\n\nDa: primijeni sada.   Ne: zadrži trenutačne postavke (TV način može se uključiti kasnije u Prikaz > TV način)."
+
+msgid "(default)"
+msgstr "(zadano)"
+
+msgid "Blue"
+msgstr "Plava"
+
+msgid "Cyan"
+msgstr "Cijan"
+
+msgid "Teal"
+msgstr "Plavozelena"
+
+msgid "Green"
+msgstr "Zelena"
+
+msgid "Purple"
+msgstr "Ljubičasta"
+
+msgid "Pink"
+msgstr "Ružičasta"
+
+msgid "Red"
+msgstr "Crvena"
+
+msgid "Orange"
+msgstr "Narančasta"
+
+msgid "Amber"
+msgstr "Jantarna"
+
+msgid "Grey"
+msgstr "Siva"
+
+msgid "Charcoal"
+msgstr "Ugljena"
+
+msgid "Black"
+msgstr "Crna"
+
+msgid "Graphite"
+msgstr "Grafitna"
+
+msgid "Midnight blue"
+msgstr "Ponoćno plava"
+
+msgid "Slate"
+msgstr "Škriljevac"
+
+msgid "Forest"
+msgstr "Šumska"
+
+msgid "Aubergine"
+msgstr "Patlidžan"
+
+msgid "Espresso"
+msgstr "Espresso"
+
+msgid "White"
+msgstr "Bijela"
+
+msgid "Light grey"
+msgstr "Svijetlosiva"
+
+msgid "Yellow"
+msgstr "Žuta"
+
+msgid "Pale yellow"
+msgstr "Blijedožuta"
+
+msgid "Outline"
+msgstr "Obrub"
+
+msgid "Opaque box"
+msgstr "Neprozirni okvir"
+
+msgid "Window"
+msgstr "Prozor"
+
+msgid "Fast"
+msgstr "Brzo"
+
+msgid "Normal"
+msgstr "Normalno"
+
+msgid "Slow"
+msgstr "Sporo"
+
+msgid "Fastest"
+msgstr "Najbrže"
+
+msgid "Slowest"
+msgstr "Najsporije"
+
+msgid "Inside madVR (best for HDR passthrough)"
+msgstr "Unutar madVR-a (najbolje za prolaz HDR-a)"
+
+msgid "Own window (smoothest, any renderer)"
+msgstr "Vlastiti prozor (najglađe, bilo koji renderer)"
+
+msgid "Remaining"
+msgstr "Preostalo"
+
+msgid "Time only"
+msgstr "Samo vrijeme"
+
+msgid "After a short pause"
+msgstr "Nakon kratke pauze"
+
+msgid "Right away"
+msgstr "Odmah"
+
+msgid "After OK"
+msgstr "Nakon OK"
+
+msgid "Opens Info"
+msgstr "Otvara Informacije"
+
+msgid "Opens Settings"
+msgstr "Otvara Postavke"
+
+msgid "Opens the power menu"
+msgstr "Otvara izbornik napajanja"
+
+msgid "Exits fullscreen"
+msgstr "Izlazi iz cijelog zaslona"
+
+msgid "Exits the player"
+msgstr "Zatvara player"
+
+msgid "Windows setting"
+msgstr "Postavka Windowsa"
+
+msgid "Do nothing"
+msgstr "Ne radi ništa"
+
+msgid "Play the next file in the folder"
+msgstr "Reproduciraj sljedeću datoteku u mapi"
+
+msgid "Go back to the start"
+msgstr "Vrati se na početak"
+
+msgid "Turn the display off"
+msgstr "Isključi zaslon"
+
+msgid "Show controls when playback starts"
+msgstr "Prikaži kontrole na početku reprodukcije"
+
+msgid "Show controls when paused"
+msgstr "Prikaži kontrole tijekom pauze"
+
+msgid "When seeking, show"
+msgstr "Pri premotavanju prikaži"
+
+msgid "Show controls on mouse move"
+msgstr "Prikaži kontrole pri pomicanju miša"
+
+msgid "madVR stats button (Ctrl+J)"
+msgstr "Gumb statistike madVR-a (Ctrl+J)"
+
+msgid "Video info button"
+msgstr "Gumb informacija o videu"
+
+msgid "Audio info button"
+msgstr "Gumb informacija o zvuku"
+
+msgid "Hide controls after"
+msgstr "Sakrij kontrole nakon"
+
+msgid "Close menus after"
+msgstr "Zatvori izbornike nakon"
+
+msgid "Skip back button"
+msgstr "Gumb za skok natrag"
+
+msgid "Skip forward button"
+msgstr "Gumb za skok naprijed"
+
+msgid "Seek step (Left/Right)"
+msgstr "Korak premotavanja (Lijevo/Desno)"
+
+msgid "Seeking speed-up when holding"
+msgstr "Ubrzanje pri držanju"
+
+msgid "Subtitle delay step"
+msgstr "Korak kašnjenja titlova"
+
+msgid "Audio delay step"
+msgstr "Korak kašnjenja zvuka"
+
+msgid "Menu size"
+msgstr "Veličina izbornika"
+
+msgid "Control bar size"
+msgstr "Veličina upravljačke trake"
+
+msgid "Text opacity"
+msgstr "Neprozirnost teksta"
+
+msgid "Accent colour"
+msgstr "Boja isticanja"
+
+msgid "Accent brightness"
+msgstr "Svjetlina isticanja"
+
+msgid "Font"
+msgstr "Font"
+
+msgid "Menu background opacity"
+msgstr "Neprozirnost pozadine izbornika"
+
+msgid "Animations"
+msgstr "Animacije"
+
+msgid "Key hints"
+msgstr "Savjeti za tipke"
+
+msgid "Time right of the seek line"
+msgstr "Vrijeme desno od linije premotavanja"
+
+msgid "Clock on the bar"
+msgstr "Sat na traci"
+
+msgid "\"Ends at\" on the bar"
+msgstr "„Završava u” na traci"
+
+msgid "Jump when seeking"
+msgstr "Skok pri premotavanju"
+
+msgid "Button name under the selected button"
+msgstr "Naziv ispod odabranog gumba"
+
+msgid "Draw the TV overlay"
+msgstr "Crtaj TV sloj"
+
+msgid "Smooth playhead"
+msgstr "Glatka točka reprodukcije"
+
+msgid "Smooth seeking when holding"
+msgstr "Glatko premotavanje pri držanju"
+
+msgid "Pause screen after"
+msgstr "Zaslon pauze nakon"
+
+msgid "Hold OK on the bar"
+msgstr "Drži OK na traci"
+
+msgid "Seeking stops at chapters"
+msgstr "Premotavanje staje na poglavljima"
+
+msgid "Pause screen"
+msgstr "Zaslon pauze"
+
+msgid "Wrap around at the ends"
+msgstr "Nastavi ukrug na krajevima"
+
+msgid "Keep going round while held"
+msgstr "Nastavi ukrug pri držanju"
+
+msgid "Control bar opacity"
+msgstr "Neprozirnost upravljačke trake"
+
+msgid "Background colour"
+msgstr "Boja pozadine"
+
+msgid "Control bar icon brightness"
+msgstr "Svjetlina ikona trake"
+
+msgid "Control bar icon opacity"
+msgstr "Neprozirnost ikona trake"
+
+msgid "Back with nothing open"
+msgstr "Natrag kad ništa nije otvoreno"
+
+msgid "Resume the last file on start"
+msgstr "Nastavi zadnju datoteku pri pokretanju"
+
+msgid "Faster when holding Left / Right"
+msgstr "Brže pri držanju Lijevo / Desno"
+
+msgid "Clock"
+msgstr "Sat"
+
+msgid "Logo"
+msgstr "Logotip"
+
+msgid "madVR build"
+msgstr "Verzija madVR-a"
+
+msgid "Choose the file each time"
+msgstr "Odaberi datoteku svaki put"
+
+msgid "Report playback to the server"
+msgstr "Javi reprodukciju poslužitelju"
+
+msgid "Resume where the server says"
+msgstr "Nastavi gdje kaže poslužitelj"
+
+msgid "Small jump"
+msgstr "Mali skok"
+
+msgid "Medium jump"
+msgstr "Srednji skok"
+
+msgid "Big jump"
+msgstr "Veliki skok"
+
+msgid "Size"
+msgstr "Veličina"
+
+msgid "Text colour"
+msgstr "Boja teksta"
+
+msgid "Border style"
+msgstr "Stil obruba"
+
+msgid "Outline width"
+msgstr "Širina obruba"
+
+msgid "Outline / box opacity"
+msgstr "Neprozirnost obruba / okvira"
+
+msgid "Shadow"
+msgstr "Sjena"
+
+msgid "Shadow opacity"
+msgstr "Neprozirnost sjene"
+
+msgid "Distance from bottom"
+msgstr "Udaljenost od dna"
+
+msgid "Position relative to"
+msgstr "Položaj u odnosu na"
+
+msgid "Open files in fullscreen"
+msgstr "Otvaraj datoteke na cijelom zaslonu"
+
+msgid "Remember file position"
+msgstr "Zapamti položaj datoteke"
+
+msgid "Leave fullscreen at the end"
+msgstr "Izađi iz cijelog zaslona na kraju"
+
+msgid "After playback"
+msgstr "Nakon reprodukcije"
+
+msgid "Override styles"
+msgstr "Nadjačaj stilove"
+
+msgid "Never"
+msgstr "Nikad"
+
+#, c-format
+msgid "Track %d"
+msgstr "Zapis %d"
+
+msgid "External file"
+msgstr "Vanjska datoteka"
+
+msgid "Embedded"
+msgstr "Ugrađeni"
+
+msgid "English"
+msgstr "Engleski"
+
+msgid "Japanese"
+msgstr "Japanski"
+
+msgid "German"
+msgstr "Njemački"
+
+msgid "French"
+msgstr "Francuski"
+
+msgid "Spanish"
+msgstr "Španjolski"
+
+msgid "Italian"
+msgstr "Talijanski"
+
+msgid "Chinese (Simplified)"
+msgstr "Kineski (pojednostavljeni)"
+
+msgid "Chinese (Traditional)"
+msgstr "Kineski (tradicionalni)"
+
+msgid "Chinese"
+msgstr "Kineski"
+
+msgid "Korean"
+msgstr "Korejski"
+
+msgid "Russian"
+msgstr "Ruski"
+
+msgid "Portuguese"
+msgstr "Portugalski"
+
+msgid "Dutch"
+msgstr "Nizozemski"
+
+msgid "Swedish"
+msgstr "Švedski"
+
+msgid "Norwegian Bokmål"
+msgstr "Norveški (bokmål)"
+
+msgid "Norwegian"
+msgstr "Norveški"
+
+msgid "Danish"
+msgstr "Danski"
+
+msgid "Finnish"
+msgstr "Finski"
+
+msgid "Polish"
+msgstr "Poljski"
+
+msgid "Czech"
+msgstr "Češki"
+
+msgid "Hungarian"
+msgstr "Mađarski"
+
+msgid "Turkish"
+msgstr "Turski"
+
+msgid "Greek"
+msgstr "Grčki"
+
+msgid "Hebrew"
+msgstr "Hebrejski"
+
+msgid "Arabic"
+msgstr "Arapski"
+
+msgid "Hindi"
+msgstr "Hindski"
+
+msgid "Thai"
+msgstr "Tajlandski"
+
+msgid "Vietnamese"
+msgstr "Vijetnamski"
+
+msgid "Indonesian"
+msgstr "Indonezijski"
+
+msgid "Malay"
+msgstr "Malajski"
+
+msgid "Ukrainian"
+msgstr "Ukrajinski"
+
+msgid "Romanian"
+msgstr "Rumunjski"
+
+msgid "Bulgarian"
+msgstr "Bugarski"
+
+msgid "Croatian"
+msgstr "Hrvatski"
+
+msgid "Serbian (Latin)"
+msgstr "Srpski (latinica)"
+
+msgid "Serbian (Cyrillic)"
+msgstr "Srpski (ćirilica)"
+
+msgid "Serbian"
+msgstr "Srpski"
+
+msgid "Slovak"
+msgstr "Slovački"
+
+msgid "Slovenian"
+msgstr "Slovenski"
+
+msgid "Lithuanian"
+msgstr "Litavski"
+
+msgid "Latvian"
+msgstr "Latvijski"
+
+msgid "Estonian"
+msgstr "Estonski"
+
+msgid "Icelandic"
+msgstr "Islandski"
+
+msgid "Catalan"
+msgstr "Katalonski"
+
+msgid "Basque"
+msgstr "Baskijski"
+
+msgid "Galician"
+msgstr "Galicijski"
+
+msgid "Persian"
+msgstr "Perzijski"
+
+msgid "Tamil"
+msgstr "Tamilski"
+
+msgid "Telugu"
+msgstr "Telugu"
+
+msgid "Bangla"
+msgstr "Bengalski"
+
+msgid "Filipino"
+msgstr "Filipinski"
+
+msgid "Urdu"
+msgstr "Urdski"
+
+msgid "Irish"
+msgstr "Irski"
+
+msgid "Welsh"
+msgstr "Velški"
+
+msgid "Albanian"
+msgstr "Albanski"
+
+msgid "Macedonian"
+msgstr "Makedonski"
+
+msgid "Bosnian (Latin)"
+msgstr "Bosanski (latinica)"
+
+msgid "Georgian"
+msgstr "Gruzijski"
+
+msgid "Armenian"
+msgstr "Armenski"
+
+msgid "Kazakh"
+msgstr "Kazaški"
+
+msgid "Belarusian"
+msgstr "Bjeloruski"
+
+msgid "Maltese"
+msgstr "Malteški"
+
+msgid "Afrikaans"
+msgstr "Afrikaans"
+
+msgid "Malayalam"
+msgstr "Malajalamski"
+
+msgid "Kannada"
+msgstr "Kannada"
+
+msgid "Marathi"
+msgstr "Marathi"
+
+msgid "Gujarati"
+msgstr "Gudžaratski"
+
+msgid "Punjabi"
+msgstr "Pandžapski"
+
+msgid "Nepali"
+msgstr "Nepalski"
+
+msgid "Sinhala"
+msgstr "Sinhaleški"
+
+msgid "Khmer"
+msgstr "Kmerski"
+
+msgid "Lao"
+msgstr "Laoski"
+
+msgid "Burmese"
+msgstr "Burmanski"
+
+msgid "Mongolian"
+msgstr "Mongolski"
+
+msgid "Tatar"
+msgstr "Tatarski"
+
+msgid "Latin"
+msgstr "Latinski"
+
+msgid "balanced"
+msgstr "uravnoteženo"
+
+msgid "low"
+msgstr "nisko"
+
+msgid "medium"
+msgstr "srednje"
+
+msgid "high"
+msgstr "visoko"
+
+msgid "extreme"
+msgstr "ekstremno"
+
+msgid "insane"
+msgstr "suludo"
+
+msgid "... or nits"
+msgstr "... ili nitovi"
+
+msgid "... are below"
+msgstr "... su ispod"
+
+msgid "side-by-side"
+msgstr "jedno uz drugo"
+
+msgid "top-and-bottom"
+msgstr "jedno iznad drugog"
+
+msgid "... or if refresh is a multiple of the frame rate"
+msgstr "... ili ako je frekvencija osvježavanja višekratnik brzine slika"
+
+msgid "Shown"
+msgstr "Prikazano"
+
+msgid "Hidden"
+msgstr "Skriveno"

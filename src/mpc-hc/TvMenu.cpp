@@ -9311,6 +9311,47 @@ void CTvMenu::RenderPanel()
                          : (m_page == Page::OptionsSection || m_page == Page::MadVR || m_page == Page::Backup || m_page == Page::BackupFiles ||
                             m_page == Page::BackupRestore) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle ? 42 : (isMain ? 44 : 50));
     int panelW = std::min(outW - unit, std::max(unit * 12, outW * widthPct / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 120));
+    if (!compact && cols == 1 && (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Lav || m_page == Page::MadVR)) {
+        // Long labels and values (some languages) widen the page so nothing is cut, up to 80 % of the picture:
+        // the widest label plus the widest value each option can take. Measured once per page, size and language.
+        static intptr_t s_key[5] = {};
+        static int s_need = 0;
+        const intptr_t key[5] = { static_cast<intptr_t>(m_page), m_nSection * 1000 + m_nMadVrSub, fontH, static_cast<intptr_t>(m_rows.size()),
+                                  reinterpret_cast<intptr_t>(AfxGetResourceHandle()) };
+        if (!std::equal(std::begin(key), std::end(key), std::begin(s_key))) {
+            std::copy(std::begin(key), std::end(key), std::begin(s_key));
+            s_need = 0;
+            if (HDC mdc = CreateCompatibleDC(nullptr)) {
+                HFONT fRow = MakeFont(fontH, FW_NORMAL);
+                const int extraW = TextWidth(mdc, fRow, kTriLeft) * 2 + TextWidth(mdc, fRow, L"      ") + TextWidth(mdc, fRow, L" (default)");
+                for (const Row& rr : m_rows) {
+                    int valueW = 0;
+                    if (rr.kind == RowKind::Option && rr.toggle < 0) {
+                        for (const CStringW& t : CTvMode::AllValueTexts(static_cast<TvOpt>(rr.data))) {
+                            valueW = std::max(valueW, TextWidth(mdc, fRow, t));
+                        }
+                        valueW += extraW;
+                    } else if (rr.kind == RowKind::Info && !rr.value.IsEmpty()) {
+                        valueW = TextWidth(mdc, fRow, rr.value) + pad * 2;
+                    } else if (rr.kind == RowKind::MadVrSetting) {
+                        const int defIndex = std::clamp(rr.data2 >= 0 ? rr.data2 : rr.data, 0, MadVrSettingCount() - 1);
+                        for (const CStringW& t : MadVrAllValueTexts(MadVrDefs()[defIndex])) {
+                            valueW = std::max(valueW, TextWidth(mdc, fRow, t));
+                        }
+                        valueW += extraW + (rr.data2 >= 0 || rr.toggle >= 0 ? fontH * 2 : 0);
+                    } else {
+                        continue;
+                    }
+                    s_need = std::max(s_need, TextWidth(mdc, fRow, rr.text) + valueW);
+                }
+                ReleaseFont(fRow);
+                DeleteDC(mdc);
+            }
+        }
+        if (s_need > 0) {
+            panelW = std::clamp(s_need + pad * 8 + checkW, panelW, std::max(panelW, outW * 80 / 100));
+        }
+    }
     if (compact) {
         // madVR mini view: as wide as the widest setting of this submenu needs (label, the widest value
         // it can show with its edit arrows, its switch, the mini-view icon) plus some room, so the bar

@@ -77,7 +77,7 @@ function Conversions([string]$s) {
 }
 
 function Write-Po([string]$path, [string]$lang, $template, $old) {
-    $byId = @{}
+    $byId = New-Object Collections.Hashtable ([StringComparer]::Ordinal) # "DISPLAY" and "Display" are two texts
     foreach ($e in $old) { if ($e.id -ne '') { $byId[$e.id] = $e } }
     $header = $old | Where-Object { $_.id -eq '' } | Select-Object -First 1
     $sb = New-Object Text.StringBuilder
@@ -124,7 +124,7 @@ $bad = 0
 foreach ($f in Get-ChildItem -LiteralPath $dir -Filter 'mpc-hc-tv.*.po' | Sort-Object Name) {
     $lang = $f.Name -replace '^mpc-hc-tv\.|\.po$', ''
     $old = Read-Po $f.FullName
-    $byId = @{}
+    $byId = New-Object Collections.Hashtable ([StringComparer]::Ordinal) # "DISPLAY" and "Display" are two texts
     foreach ($e in $old) { if ($e.id -ne '') { $byId[$e.id] = $e } }
     $done = 0
     foreach ($t in $ids) {
@@ -137,7 +137,7 @@ foreach ($f in Get-ChildItem -LiteralPath $dir -Filter 'mpc-hc-tv.*.po' | Sort-O
         }
         if (-not $e.fuzzy) { $done++ }
     }
-    $gone = @($old | Where-Object { $_.id -ne '' -and -not ($ids.id -contains $_.id) }).Count
+    $gone = @($old | Where-Object { $_.id -ne '' -and -not ($ids.id -ccontains $_.id) }).Count
     '{0,-6} {1,5} of {2} translated{3}' -f $lang, $done, $ids.Count, $(if ($gone) { ", $gone no longer used" } else { '' })
     if (-not $Check) { Write-Po $f.FullName $lang $template $old }
 }

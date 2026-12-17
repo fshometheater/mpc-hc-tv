@@ -346,6 +346,28 @@ namespace
         return a + sep + b;
     }
 
+    // LAV Video's active decoder ("dxva2cb direct", "d3d11 native", "avcodec" ...) as people know it
+    CStringW DecoderName(LPCWSTR raw)
+    {
+        if (!raw || !*raw) {
+            return CStringW();
+        }
+        const struct { LPCWSTR code, name; } kNames[] = {
+            { L"dxva2n", L"DXVA2 native" }, { L"dxva2cb direct", L"DXVA2 copy-back (direct)" }, { L"dxva2cb", L"DXVA2 copy-back" },
+            { L"d3d11 native", L"D3D11 native" }, { L"d3d11 cb direct", L"D3D11 copy-back (direct)" }, { L"d3d11 cb", L"D3D11 copy-back" },
+            { L"cuvid", L"NVIDIA CUVID" }, { L"quicksync", L"Intel QuickSync" },
+        };
+        for (const auto& n : kNames) {
+            if (_wcsicmp(raw, n.code) == 0) {
+                return n.name;
+            }
+        }
+        if (_wcsicmp(raw, L"avcodec") == 0) {
+            return CStringW(TvText(L"Software")) + L" (avcodec)";
+        }
+        return raw;
+    }
+
     template <class T>
     CComPtr<T> FindInGraph(IFilterGraph* pGraph)
     {
@@ -742,7 +764,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
         }
         if (CComPtr<ILAVVideoStatus> pLav = FindInGraph<ILAVVideoStatus>(pMainFrame->m_graph.m_pGB)) {
             LPCWSTR dec = pLav->GetActiveDecoderName();
-            chip(row2, L"DECODER", dec ? CStringW(dec) : CStringW());
+            chip(row2, L"DECODER", DecoderName(dec));
         }
         return;
     }
@@ -980,13 +1002,11 @@ void CTvInfo::AddVideoPlayback(CMainFrame* pMainFrame, int level, std::vector<Tv
 {
     Header(lines, L"Playback");
     if (CComPtr<ILAVVideoStatus> pLav = FindInGraph<ILAVVideoStatus>(pMainFrame->m_graph.m_pGB)) {
-        LPCWSTR dec = pLav->GetActiveDecoderName();
-        CStringW decoder = dec ? CStringW(dec) : CStringW();
+        Add(lines, L"Decoder", Join(L"LAV Video", DecoderName(pLav->GetActiveDecoderName()), L": "));
         CComBSTR device;
         if (SUCCEEDED(pLav->GetHWAccelActiveDevice(&device)) && device.Length()) {
-            decoder = Join(decoder, L"(" + CStringW(device) + L")");
+            Add(lines, L"GPU", CStringW(device)); // its own line: "LAV Video: ... (NVIDIA GeForce ...)" didn't fit
         }
-        Add(lines, L"Decoder", Join(L"LAV Video", decoder, L": "));
     }
     if (level >= 1) {
         if (CComPtr<IMadVRInfo> pMvr = FindInGraph<IMadVRInfo>(pMainFrame->m_graph.m_pGB)) {

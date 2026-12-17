@@ -10262,8 +10262,15 @@ void CTvMenu::RenderPanel()
                 default: break;
             }
         }
-        HFONT fontHelp = MakeFont(fontH * 72 / 100, FW_NORMAL);
         RECT rHelp = { pad * 2, pad + titleH + listH, panelW - pad * 2, pad + titleH + listH + helpH };
+        // a help line too long for the panel (long languages) is drawn smaller, down to about 2/3, before it is cut
+        int helpFontH = fontH * 72 / 100;
+        HFONT fontHelp = MakeFont(helpFontH, FW_NORMAL);
+        for (int step = 0; step < 4 && !help.IsEmpty() && TextWidth(hdc, fontHelp, help) > rHelp.right - rHelp.left; step++) {
+            ReleaseFont(fontHelp);
+            helpFontH = helpFontH * 90 / 100;
+            fontHelp = MakeFont(helpFontH, FW_NORMAL);
+        }
         DrawLine(hdc, fontHelp, Mix(kTextColor, kPanelColor, 0.25f), help, rHelp, DT_LEFT);
         ReleaseFont(fontHelp);
     }
@@ -11628,8 +11635,16 @@ void CTvMenu::RenderInfo()
         }
         for (int c = 0; c < static_cast<int>(columns.size()); c++) {
             const int x = margin + c * (colW + colGap);
-            const int nameW = colW * 42 / 100;
             const int end = std::min(static_cast<int>(columns[c].size()), m_nInfoScroll + visibleLines);
+            // name column as wide as this column's longest name (28 to 46 % of the column), the rest for values
+            int widestName = 0;
+            for (int r = m_nInfoScroll; r < end; r++) {
+                const TvInfoLine& line = m_info[columns[c][r]];
+                if (!line.header) {
+                    widestName = std::max(widestName, TextWidth(hdc, fontLine, line.name));
+                }
+            }
+            const int nameW = std::clamp(widestName + pad, colW * 28 / 100, colW * 46 / 100);
             for (int r = m_nInfoScroll; r < end; r++) {
                 const TvInfoLine& line = m_info[columns[c][r]];
                 const int top = bodyTop + (r - m_nInfoScroll) * lineH;

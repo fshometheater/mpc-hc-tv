@@ -3841,6 +3841,15 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
             return true;
         }
     }
+    if (m_bMadVrCompact) {
+        // mini view: only its icon (or Back) goes to the full list; a click elsewhere on the strip just stops
+        // changing the setting, as the first Back does
+        m_nMadVrPart = -1;
+        m_bMadVrAdjust = false;
+        m_rowFade.valid = false;
+        Render();
+        return true;
+    }
     EndMadVrEdit();
     return true;
 }
@@ -5933,7 +5942,7 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                         Activate();
                     }
                 }
-            } else {
+            } else if (!(m_page == Page::MadVR && m_bMadVrCompact)) { // the mini view stays up while watching (its icon leaves it)
                 Back();
             }
             m_bSwallowLUp = true;

@@ -305,6 +305,12 @@ private:
     bool m_bTagsMoving = false;
     ULONGLONG m_nTagStepAt = 0;
     float m_fTagStep = 1.0f;         // this frame's easing step (0..1)
+    // the panel easing to a new size on the same page (RenderPanel)
+    float m_fShownListH = -1.0f, m_fShownPanelW = -1.0f;
+    ULONGLONG m_nPanelEaseAt = 0;
+    bool m_bPanelEasing = false;
+    Page m_easePage = Page::None;
+    int m_nEaseSub = -1;
     float m_fTagListH = 0.0f;        // the list's height follows the number of lines
     int m_nTagFontH = 0;
     void StepModeTags();
@@ -749,12 +755,6 @@ private:
     Page m_lastPanelPage = Page::None;
     int m_lastPanelScroll = -1, m_lastPanelSub = -1, m_lastPanelRows = -1;
     bool m_lastPanelCompact = false;
-    // the panel easing to a new size on the same page (RenderPanel)
-    float m_fShownListH = -1.0f, m_fShownPanelW = -1.0f;
-    ULONGLONG m_nPanelEaseAt = 0;
-    bool m_bPanelEasing = false;
-    Page m_easePage = Page::None;
-    int m_nEaseSub = -1;
     // Transitions: the previous picture fades out (and drifts) while the new one comes in
     Shown m_oldShown;
     float m_fOld = 0.0f, m_fOldStart = 1.0f;

@@ -3688,8 +3688,15 @@ void CTvMenu::DragSlider(int x, bool force)
     }
     m_nDragSliderX = x;
     const ULONGLONG now = GetTickCount64();
-    if (!force && now - m_nDragSliderAt < 33) {
+    // A madVR value is written at most 10 times a second while dragging (each write makes madVR apply and
+    // save its settings, whatever it does with them); TV options and LAV numbers 30 times. The knob follows
+    // the mouse in between (DrawSlider), drawn at most ~30 times a second; the release writes the exact value.
+    const ULONGLONG writeMs = index < kSliderOpt ? 100 : 33;
+    if (!force && now - m_nDragSliderAt < writeMs) {
         m_bDragSliderPending = true; // the tick catches up
+        if (now - m_nLastRender >= 33) {
+            Render();
+        }
         return;
     }
     m_bDragSliderPending = false;
@@ -3708,7 +3715,13 @@ void CTvMenu::DrawSlider(const RECT& row, COLORREF rowBg, int pad, int panelX, i
         m_nSliderShown = -1;
         return;
     }
-    const float target = SliderPosFor(index);
+    // Dragging it: the knob sits under the mouse (no easing, so no extra frames); otherwise it eases to the value
+    const bool dragged = m_nDragSlider == index && m_nDragX1 > m_nDragX0;
+    const float target = dragged ? std::clamp((m_nDragSliderX - m_nDragX0) / static_cast<float>(m_nDragX1 - m_nDragX0), 0.0f, 1.0f)
+                                 : SliderPosFor(index);
+    if (dragged && index == m_nSliderShown) {
+        m_fSliderPos = target;
+    }
     const float anim = CTvMode::AnimScale();
     const ULONGLONG now = GetTickCount64();
     if (index != m_nSliderShown) { // another setting: its bar fades in, the knob in place

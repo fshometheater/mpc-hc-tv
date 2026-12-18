@@ -3993,7 +3993,7 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
     }
     m_nMadVrCarry = -1;
     m_nCarouselShow = 0;
-    // a value that is a list of names (MadVrHasList): a click on it opens the list, as OK does
+    // a value that is a list of names (MadVrHasList): a click makes the row active on it, a click on it then opens the list, as OK does
     auto listOf = [this](int r) {
         if (m_bMadVrCompact || r < 0 || r >= static_cast<int>(m_rows.size())) {
             return false;
@@ -4012,8 +4012,9 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
             m_nFocus = hp.second - kHitValueBase;
             m_nMadVrPart = MvPartValue;
             if (listOf(m_nFocus)) {
-                m_bMadVrAdjust = false;
-                OpenChoices(m_rows[m_nFocus]); // its values to pick from (Back returns to the row, active on its value)
+                m_bMadVrAdjust = false; // a list of names: this click makes the row active on its value, the next one lists
+                m_rowFade.valid = false;
+                Render();
                 return true;
             }
             m_bMadVrAdjust = true;

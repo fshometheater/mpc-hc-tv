@@ -3374,7 +3374,6 @@ void CTvMenu::CarryMadVrPart()
             m_nMadVrCarry = (m_nMadVrPart != MvPartToggle) ? m_nMadVrPart : -1;
         }
         m_bMadVrCarryAdjust = m_bMadVrAdjust;
-        m_rowFade.valid = false;
     }
     m_nMadVrPart = -1;
     m_bMadVrAdjust = false;
@@ -3386,8 +3385,7 @@ void CTvMenu::CarryMadVrPart()
         if (std::find(parts.begin(), parts.end(), want) != parts.end()) {
             m_nMadVrPart = want;
             m_bMadVrAdjust = m_bMadVrCarryAdjust;
-            m_rowFade.valid = false;
-            return;
+            return; // (the two rows crossfade like any move; the slider strip blends with them)
         }
     }
 }
@@ -3479,6 +3477,27 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
         m_nMadVrPart = DefaultMadVrPart(parts);
         Render();
     }
+}
+
+// madVR part glide: how long it takes, and how picked `part` is right now (0..1, eased)
+ULONGLONG CTvMenu::PartAnimMs()
+{
+    return kFocusFadeMs * 4 / 3; // ~200 ms at Normal; 0 with Animations Off
+}
+
+float CTvMenu::PartPick(int part) const
+{
+    if (m_nPartAnimPrev < 0 || PartAnimMs() == 0) {
+        return part == m_nMadVrPart ? 1.0f : 0.0f;
+    }
+    const float t = std::min(1.0f, static_cast<float>(GetTickCount64() - m_nPartAnimStart) / PartAnimMs());
+    const float e = t * t * (3.0f - 2.0f * t); // eased in and out
+    return part == m_nMadVrPart ? e : part == m_nPartAnimPrev ? 1.0f - e : 0.0f;
+}
+
+bool CTvMenu::PartAnimating() const
+{
+    return m_page == Page::MadVR && m_nPartAnimPrev >= 0 && GetTickCount64() - m_nPartAnimStart < PartAnimMs() + 20;
 }
 
 int CTvMenu::SliderIndex() const
@@ -8665,6 +8684,10 @@ void CTvMenu::OnTick()
         StepXfade(); // focus crossfade: only the two rows' overlays
         rendered = true;
     }
+    if (!rendered && PartAnimating()) {
+        Render(); // madVR: a part's chip gliding to another part
+        rendered = true;
+    }
     // Bar preview showing a selected button: Play and Settings take turns
     if (PreviewShowsSelection() && tickNow / 1600 != m_nDemoPhase) {
         m_nDemoPhase = tickNow / 1600;
@@ -9583,6 +9606,50 @@ void CTvMenu::RenderPanel()
     } else if (m_xf.active && !samePicture) {
         CancelXfade();
     }
+    // madVR: another part of the active row picked (value -> step size -> mini-view icon -> switch): the old
+    // part's chip and room shrink while the new one's grow (PartPick, drawn every tick until done)
+    if (m_page == Page::MadVR) {
+        const ULONGLONG nowPart = GetTickCount64();
+        if (m_nFocus == m_nPartAnimRow && m_nMadVrPart >= 0 && m_nPartAnimCur >= 0 && m_nMadVrPart != m_nPartAnimCur && kFocusFadeMs > 0) {
+            m_nPartAnimPrev = m_nPartAnimCur;
+            m_nPartAnimStart = nowPart;
+        } else if (m_nFocus != m_nPartAnimRow || m_nMadVrPart < 0 || nowPart - m_nPartAnimStart >= PartAnimMs()) {
+            m_nPartAnimPrev = -1;
+        }
+        m_nPartAnimRow = m_nFocus;
+        m_nPartAnimCur = m_nMadVrPart;
+    } else {
+        m_nPartAnimPrev = m_nPartAnimCur = m_nPartAnimRow = -1;
+    }
+    // ... and changing it starting / stopping (the arrows appear / go) on the same part: that row crossfades
+    const int partKey = (m_page == Page::MadVR && m_nMadVrPart >= 0) ? (m_nMadVrPart + 1) * 2 + (m_bMadVrAdjust ? 1 : 0) : 0;
+    const bool samePart = partKey / 2 == m_nLastPartKey / 2;
+    if (!fadeRunning && samePart && partKey != m_nLastPartKey && m_nLastPartFocus == m_nFocus && samePicture && m_fFade >= 1.0f && kFocusFadeMs > 0) {
+        const RECT rb = rowRect(m_nFocus);
+        CDibCanvas& keep = Content(SlotXfade, panelW, panelH);
+        if (!IsRectEmpty(&rb) && keep.IsValid()) {
+            CancelXfade();
+            CopyCanvas(*g_content[SlotPanel], keep);
+            m_xf.active = true;
+            m_xf.start = GetTickCount64();
+            m_xf.count = 1;
+            m_xf.rect[0] = rb;
+            if (helpH > 0 || hintH > 0) {
+                m_xf.rect[m_xf.count++] = rFooter; // its help line / key hints change with it
+            }
+        }
+    }
+    m_nLastPartKey = partKey;
+    m_nLastPartFocus = m_nFocus;
+    // On madVR pages the active row's highlight reaches down for its slider: blend that strip too
+    if (m_xf.active && m_page == Page::MadVR) {
+        for (int k = 0; k < m_xf.count; k++) {
+            RECT& xr = m_xf.rect[k];
+            if (xr.bottom != rFooter.bottom || xr.top != rFooter.top) {
+                xr.bottom = std::min<LONG>(panelH, xr.bottom + SliderDrop(rowH) + 2);
+            }
+        }
+    }
     m_lastPanelPage = m_page;
     m_lastPanelScroll = m_nScroll;
     m_lastPanelSub = m_nMadVrSub;
@@ -9779,11 +9846,11 @@ void CTvMenu::RenderPanel()
             auto drawRowSwitch = [&]() {
                 const float cy = (r.top + r.bottom) / 2.0f;
                 const float h = fontH * 0.95f;
-                if (editing && m_nMadVrPart == MvPartToggle) {
-                    // the picked part: the same see-through chip as a picked value, behind the switch
+                if (const float pick = editing ? PartPick(MvPartToggle) : 0.0f; pick > 0.0f) {
+                    // the picked part: the same see-through chip as a picked value, behind the switch (fades with the pick)
                     const float l = x - h * 1.8f - chipPad, rgt = static_cast<float>(x + chipPad);
                     const float t = static_cast<float>(r.top + rowH / 8), b = static_cast<float>(r.bottom - rowH / 8 + 1);
-                    canvas.FillRoundPolyAA({ { l, t }, { rgt, t }, { rgt, b }, { l, b } }, (b - t) * 0.35f, Mix(rowBg, kPanelColor, 0.3f));
+                    canvas.FillRoundPolyAA({ { l, t }, { rgt, t }, { rgt, b }, { l, b } }, (b - t) * 0.35f, Mix(rowBg, Mix(rowBg, kPanelColor, 0.3f), pick));
                 }
                 const float xl = drawSwitch(static_cast<float>(x), cy, row.prefix == L"On", focused, row.faded, ToggleKey(row));
                 m_hitMadVrParts.push_back({ RECT { panelX + static_cast<LONG>(xl) - pad / 2, panelY + static_cast<LONG>(cy - h),
@@ -9809,14 +9876,18 @@ void CTvMenu::RenderPanel()
                                    : part == MvPartStep ? MadVrStepText(valueIndex, MadVrStepFor(valueIndex))
                                    : part == 0          ? row.prefix
                                                         : row.value;
-                const bool picked = editing && part == m_nMadVrPart;
-                // picked: room for the Left / Right arrows from the start, drawn while it's being changed
-                // (OK on it), so nothing moves when changing starts or the value changes
+                // How picked this part is (0..1): 1 for the picked part; while another part is being picked
+                // the old one goes 1 -> 0 and the new one 0 -> 1 (PartPick), so the chip and its room glide over
+                const float pick = editing ? PartPick(part) : 0.0f;
+                const bool picked = pick > 0.0f;
+                // picked: room for the Left / Right arrows (drawn while it's being changed, OK on it), as wide as the
+                // widest value, so nothing moves when changing starts or the value changes
                 const bool reserve = picked && !icon;
-                const bool arrows = reserve && MadVrAdjusting();
+                const bool arrows = reserve && part == m_nMadVrPart && pick >= 1.0f && MadVrAdjusting();
                 const bool faded = row.faded || (part == 1 && row.data2 >= 0 && row.prefix != L"On");
                 const int triW = reserve ? TextWidth(hdc, fontHint, kTriLeft) : 0;
-                int textW = TextWidth(hdc, f, s);
+                const int plainW = TextWidth(hdc, f, s);
+                int textW = plainW;
                 if (reserve) {
                     // as wide as the widest value this setting can show (the value is centred)
                     if (part == MvPartStep) {
@@ -9830,22 +9901,29 @@ void CTvMenu::RenderPanel()
                         }
                     }
                 }
-                const int w = textW + (reserve ? 2 * (triW + triGap) : 0);
+                const int fullW = textW + (reserve ? 2 * (triW + triGap) : 0);
+                const int w = plainW + static_cast<int>(std::lround((fullW - plainW) * pick)); // widens as it's picked
                 RECT rc = { x - w - chipPad * 2, r.top + rowH / 8, x, r.bottom - rowH / 8 };
                 if (picked) {
-                    // 70 % see-through panel colour over the highlight, rounded (anti-aliased)
+                    // 70 % see-through panel colour over the highlight, rounded (anti-aliased); fades in / out with the pick
                     const float rad = (rc.bottom - rc.top) * 0.35f;
                     canvas.FillRoundPolyAA({ { static_cast<float>(rc.left), static_cast<float>(rc.top) },
                                              { static_cast<float>(rc.right + 1), static_cast<float>(rc.top) },
                                              { static_cast<float>(rc.right + 1), static_cast<float>(rc.bottom + 1) },
                                              { static_cast<float>(rc.left), static_cast<float>(rc.bottom + 1) } },
-                                           rad, Mix(rowBg, kPanelColor, 0.3f));
+                                           rad, Mix(rowBg, Mix(rowBg, kPanelColor, 0.3f), pick));
                 }
-                const COLORREF c = fadeBack(picked ? kTextColor : focused ? kFocusDimTextColor : kDimTextColor, faded);
+                const COLORREF c = fadeBack(Mix(focused ? kFocusDimTextColor : kDimTextColor, kTextColor, pick), faded);
                 if (reserve) {
+                    const int inset = chipPad + static_cast<int>(std::lround((triW + triGap) * pick));
                     RECT rDown = { rc.left + chipPad, rc.top, rc.left + chipPad + triW, rc.bottom };
                     RECT rUp = { rc.right - chipPad - triW, rc.top, rc.right - chipPad, rc.bottom };
-                    RECT rText = { rDown.right + triGap, rc.top, rUp.left - triGap, rc.bottom };
+                    RECT rText = { rc.left + inset, rc.top, rc.right - inset, rc.bottom };
+                    if (rText.right - rText.left < plainW + 2) { // mid-glide rounding: never cut the text short
+                        const int mid = (rText.left + rText.right) / 2;
+                        rText.left = mid - (plainW + 2) / 2 - 1;
+                        rText.right = rText.left + plainW + 4;
+                    }
                     DrawLine(hdc, f, c, s, rText, DT_CENTER);
                     if (arrows) {
                         // under the mouse its end of the chip lights up (fades in and out)

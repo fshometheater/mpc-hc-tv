@@ -9491,6 +9491,40 @@ void CTvMenu::RenderPanel()
     const bool hasHelp = (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Backup ||
                           m_page == Page::BackupRestore) && !compact;
     const int helpH = hasHelp ? unit * 8 / 10 : 0;
+    // Same page, new size (rows appear or go, e.g. madVR's HDR mode switched; wider values): the panel eases to its
+    // new height and width (~150 ms at Normal speed) instead of jumping; another page, the mini view or Animations
+    // Off: at once. Rows not in the growing list yet are covered by the footer band below (as while gliding).
+    {
+        const bool samePage = m_page == m_easePage && m_nMadVrSub == m_nEaseSub && !compact && IsBandPage(m_page) && !modeTags;
+        const float anim = CTvMode::AnimScale();
+        const ULONGLONG nowEase = GetTickCount64();
+        if (!samePage || anim <= 0.0f || m_fShownListH < 0.0f) {
+            m_fShownListH = static_cast<float>(listH);
+            m_fShownPanelW = static_cast<float>(panelW);
+            m_bPanelEasing = false;
+        } else {
+            // a resize starting after the panel stood still: one frame's step, not the whole idle time's
+            const float ms = m_bPanelEasing ? static_cast<float>(std::min<ULONGLONG>(nowEase - m_nPanelEaseAt, 50)) : 16.0f;
+            const float step = 1.0f - std::exp(-ms / (30.0f * anim));
+            auto ease = [&](float& v, int to) {
+                v += (to - v) * step;
+                if (std::abs(to - v) < 1.0f) {
+                    v = static_cast<float>(to);
+                } else {
+                    m_bDirty = true; // next frame
+                }
+            };
+            m_bPanelEasing = false;
+            ease(m_fShownListH, listH);
+            ease(m_fShownPanelW, panelW);
+            m_bPanelEasing = m_fShownListH != static_cast<float>(listH) || m_fShownPanelW != static_cast<float>(panelW);
+        }
+        m_nPanelEaseAt = nowEase;
+        m_easePage = m_page;
+        m_nEaseSub = m_nMadVrSub;
+        listH = static_cast<int>(std::lround(m_fShownListH));
+        panelW = static_cast<int>(std::lround(m_fShownPanelW));
+    }
     const int panelH = pad + titleH + listH + helpH + hintH + pad;
     // the help and hint lines change with the focus: they crossfade along with the two rows
     // (kept inside the rounded corners: blending the full width would paint them square)
@@ -10160,7 +10194,7 @@ void CTvMenu::RenderPanel()
     }
 
     // Gliding: rows half out of the list area are covered again by the title and footer bands
-    if (offPx > 0 || (modeTags && listH < visible * rowH)) {
+    if (offPx > 0 || listH < visible * rowH) { // a gliding list, display mode tags easing, the panel growing
         RECT rTop = { 0, 0, panelW, listTop };
         RECT rBottom = { 0, listBottom, panelW, panelH };
         FillSolid(hdc, rTop, kPanelColor);

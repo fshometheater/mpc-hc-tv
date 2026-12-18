@@ -1,8 +1,8 @@
 # Builds the installer's MPC-HC TV pictures from the README logo (docs/screenshots/logo-dark.png):
 #   distrib\WizardImageFile-TV*.bmp       side panel of the first and last pages (164 x 314 at 100 %)
-#   distrib\WizardSmallImageFile-TV*.bmp  top-right corner of the other pages (55 x 58 at 100 %)
 # at 100, 150 and 200 % so they stay sharp on high-DPI screens. Run from the repository root:
 #   powershell -File docs\tools\make-installer-images.ps1
+# The top-right corner picture (WizardSmallImageFile-TV*.bmp) is the program icon, from make-tv-icon.ps1.
 # mpc-hc_setup.iss uses them unless it is built with /DNO_TV_BRANDING (then MPC-HC's own pictures).
 
 Add-Type -AssemblyName System.Drawing
@@ -39,11 +39,6 @@ foreach ($scale in 100, 150, 200) {
     $y = Put $g $text ($w / 2) ($y + 26 * $k) (124 * $k)
     $null = Put $g $pill ($w / 2) ($y + 14 * $k) (50 * $k)
     $g.Dispose(); $bm.Save((Join-Path $root "distrib\WizardImageFile-TV$suffix.bmp"), [Drawing.Imaging.ImageFormat]::Bmp); $bm.Dispose()
-    # Corner image: the TV icon on white (the wizard's header strip is white, like MPC-HC's own image)
-    $w = [int][Math]::Round(55 * $k); $h = [int][Math]::Round(58 * $k)
-    $c = New-Canvas $w $h ([Drawing.Color]::White); $bm = $c[0]; $g = $c[1]
-    $null = Put $g $icon ($w / 2) (8 * $k) (46 * $k)
-    $g.Dispose(); $bm.Save((Join-Path $root "distrib\WizardSmallImageFile-TV$suffix.bmp"), [Drawing.Imaging.ImageFormat]::Bmp); $bm.Dispose()
 }
 $logo.Dispose()
-Get-ChildItem (Join-Path $root 'distrib') -Filter 'Wizard*-TV*.bmp' | ForEach-Object { $_.Name }
+Get-ChildItem (Join-Path $root 'distrib') -Filter 'WizardImageFile-TV*.bmp' | ForEach-Object { $_.Name }

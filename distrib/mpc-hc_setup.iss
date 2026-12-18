@@ -177,11 +177,12 @@ OutputBaseFilename        = {#OutFilename}
 DefaultDirName            = {code:GetInstallFolder}
 LicenseFile               = ..\COPYING.txt
 OutputDir                 = .
-SetupIconFile             = ..\src\mpc-hc\res\icon.ico
 #ifndef NO_TV_BRANDING
+SetupIconFile             = ..\src\mpc-hc\res\icon-tv.ico
 WizardImageFile           = WizardImageFile-TV.bmp,WizardImageFile-TV-150.bmp,WizardImageFile-TV-200.bmp
 WizardSmallImageFile      = WizardSmallImageFile-TV.bmp,WizardSmallImageFile-TV-150.bmp,WizardSmallImageFile-TV-200.bmp
 #else
+SetupIconFile             = ..\src\mpc-hc\res\icon.ico
 WizardImageFile           = WizardImageFile.bmp
 WizardSmallImageFile      = WizardSmallImageFile.bmp
 #endif

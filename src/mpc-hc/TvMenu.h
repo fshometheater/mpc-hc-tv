@@ -275,7 +275,7 @@ private:
     static CStringW MadVrStepText(int index, int step);
     ULONGLONG m_nMadVrHoldStart = 0; // a held Left / Right on a madVR value: since when (hold speed-up)
     ULONGLONG m_nMadVrStepAt = 0;    // ... on the step size: when it last moved (held: one size every 200 ms)
-    void MoveColumn(int dir);
+    void MoveColumn(int dir, bool render = true);
     bool HandleMadVrKey(UINT vk, bool isRepeat);
     bool MadVrClick(int row, POINT pt);
     enum MadVrActionId { MvActionSettingsWindow = 0, MvActionFillModes,
@@ -754,6 +754,14 @@ private:
     Page m_lastPanelPage = Page::None;
     int m_lastPanelScroll = -1, m_lastPanelSub = -1, m_lastPanelRows = -1;
     bool m_lastPanelCompact = false;
+    // madVR chips: the picked part last drawn (row, part) and the one before while its chip shrinks away
+    int m_nPartAnimRow = -1, m_nPartAnimCur = -1, m_nPartAnimPrevRow = -1, m_nPartAnimPrev = -1, m_nPartAnimSub = -1;
+    ULONGLONG m_nPartAnimStart = 0; // 0 = nothing changing
+    static ULONGLONG PartAnimMs();
+    float PartEase() const;
+    float PartPick(int row, int part) const;
+    float RowActive(int row) const;
+    bool PartAnimating() const;
     // Transitions: the previous picture fades out (and drifts) while the new one comes in
     Shown m_oldShown;
     float m_fOld = 0.0f, m_fOldStart = 1.0f;

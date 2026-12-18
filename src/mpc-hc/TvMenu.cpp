@@ -3374,7 +3374,7 @@ void CTvMenu::CarryMadVrPart()
             m_nMadVrCarry = (m_nMadVrPart != MvPartToggle) ? m_nMadVrPart : -1;
         }
         m_bMadVrCarryAdjust = m_bMadVrAdjust;
-        m_rowFade.valid = false;
+        m_rowFade.valid = false; // the chips show the move (PartPick / RowActive), the highlight itself doesn't fade
     }
     m_nMadVrPart = -1;
     m_bMadVrAdjust = false;
@@ -3479,6 +3479,52 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
         m_nMadVrPart = DefaultMadVrPart(parts);
         Render();
     }
+}
+
+// madVR chips: when the picked part changes (another part, another row, a row picked fresh or left) the old
+// chip and its room shrink away while the new one grows, width-wise. How long that takes:
+ULONGLONG CTvMenu::PartAnimMs()
+{
+    return kFocusFadeMs / 3; // ~50 ms at Normal; 0 with Animations Off
+}
+
+// 0..1 into the current change, eased; 1 when nothing is changing
+float CTvMenu::PartEase() const
+{
+    const ULONGLONG ms = PartAnimMs();
+    if (m_nPartAnimStart == 0 || ms == 0) {
+        return 1.0f;
+    }
+    const float t = std::min(1.0f, static_cast<float>(GetTickCount64() - m_nPartAnimStart) / ms);
+    return t * t * (3.0f - 2.0f * t);
+}
+
+// How picked `part` of row `row` is: the new one grows 0 -> 1, the old one shrinks 1 -> 0
+float CTvMenu::PartPick(int row, int part) const
+{
+    const float e = PartEase();
+    if (row == m_nPartAnimRow && part == m_nPartAnimCur && part >= 0) {
+        return e;
+    }
+    if (row == m_nPartAnimPrevRow && part == m_nPartAnimPrev && part >= 0) {
+        return 1.0f - e;
+    }
+    return 0.0f;
+}
+
+// How active row `row` is (its step size and mini-view icon show while active): grows when it becomes the
+// active row, shrinks when it stops being it, stays while another part of it is picked
+float CTvMenu::RowActive(int row) const
+{
+    const bool cur = row == m_nPartAnimRow && m_nPartAnimCur >= 0;
+    const bool prev = row == m_nPartAnimPrevRow && m_nPartAnimPrev >= 0;
+    const float e = PartEase();
+    return cur ? (prev ? 1.0f : e) : prev ? 1.0f - e : 0.0f;
+}
+
+bool CTvMenu::PartAnimating() const
+{
+    return m_page == Page::MadVR && m_nPartAnimStart != 0 && GetTickCount64() - m_nPartAnimStart < PartAnimMs() + 20;
 }
 
 int CTvMenu::SliderIndex() const
@@ -3709,7 +3755,7 @@ void CTvMenu::DrawSlider(const RECT& row, COLORREF rowBg, int pad, int panelX, i
 }
 
 // Left / Right in a two-column page: the nearest row of the other column
-void CTvMenu::MoveColumn(int dir)
+void CTvMenu::MoveColumn(int dir, bool render)
 {
     if (!m_bTwoColumns || m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size())) {
         return;
@@ -3738,7 +3784,9 @@ void CTvMenu::MoveColumn(int dir)
     if (m_nScroll != oldScroll) {
         ShowScrollbar();
     }
-    Render();
+    if (render) {
+        Render();
+    }
 }
 
 // Mini view: the settings as one list - down the left column, then the right one (headings and
@@ -4051,7 +4099,24 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
                 MadVrEditStep(vk == VK_RIGHT ? 1 : -1, isRepeat);
                 return true;
             }
-            const int next = std::clamp(idx + (vk == VK_RIGHT ? 1 : -1), 0, static_cast<int>(parts.size()) - 1);
+            const int dir = vk == VK_RIGHT ? 1 : -1;
+            if ((idx + dir < 0 || idx + dir >= static_cast<int>(parts.size())) && m_bTwoColumns && !m_bMadVrCompact) {
+                // past the last part on that side: on to the other column's row on the same line, still active,
+                // entering on its nearest part (from the left its leftmost, from the right its rightmost); a row
+                // with nothing to pick (a plain switch) is only highlighted, as with Up / Down
+                const int before = m_nFocus;
+                MoveColumn(dir, false); // drawn once below, with the new row's part
+                if (m_nFocus != before) {
+                    const auto there = MadVrParts(m_nFocus);
+                    m_nMadVrPart = there.empty() ? -1 : (dir > 0 ? there.front() : there.back());
+                    m_bMadVrAdjust = false;
+                    m_nMadVrCarry = -1;
+                    m_rowFade.valid = false;
+                }
+                Render();
+                return true;
+            }
+            const int next = std::clamp(idx + dir, 0, static_cast<int>(parts.size()) - 1);
             if (next < static_cast<int>(parts.size()) && parts[next] != m_nMadVrPart) {
                 m_nMadVrPart = parts[next];
                 Render();
@@ -8742,6 +8807,10 @@ void CTvMenu::OnTick()
         StepXfade(); // focus crossfade: only the two rows' overlays
         rendered = true;
     }
+    if (!rendered && PartAnimating()) {
+        Render(); // madVR: a part's chip gliding to another part
+        rendered = true;
+    }
     // Bar preview showing a selected button: Play and Settings take turns
     if (PreviewShowsSelection() && tickNow / 1600 != m_nDemoPhase) {
         m_nDemoPhase = tickNow / 1600;
@@ -9660,6 +9729,30 @@ void CTvMenu::RenderPanel()
     } else if (m_xf.active && !samePicture) {
         CancelXfade();
     }
+    // madVR: the picked part changed (another part, another row, a row picked fresh or left): its chip's width
+    // animates (PartPick / RowActive, drawn every tick until done). A new submenu starts without one.
+    if (m_page == Page::MadVR) {
+        const int curRow = m_nMadVrPart >= 0 ? m_nFocus : -1;
+        const int curPart = m_nMadVrPart >= 0 ? m_nMadVrPart : -1;
+        const ULONGLONG nowPart = GetTickCount64();
+        if (m_nMadVrSub != m_nPartAnimSub) {
+            m_nPartAnimPrev = m_nPartAnimPrevRow = -1;
+            m_nPartAnimStart = 0;
+        } else if (curRow != m_nPartAnimRow || curPart != m_nPartAnimCur) {
+            m_nPartAnimPrevRow = m_nPartAnimRow;
+            m_nPartAnimPrev = m_nPartAnimCur;
+            m_nPartAnimStart = PartAnimMs() > 0 ? nowPart : 0;
+        } else if (m_nPartAnimStart != 0 && nowPart - m_nPartAnimStart >= PartAnimMs()) {
+            m_nPartAnimPrev = m_nPartAnimPrevRow = -1;
+            m_nPartAnimStart = 0;
+        }
+        m_nPartAnimRow = curRow;
+        m_nPartAnimCur = curPart;
+        m_nPartAnimSub = m_nMadVrSub;
+    } else {
+        m_nPartAnimPrev = m_nPartAnimPrevRow = m_nPartAnimCur = m_nPartAnimRow = m_nPartAnimSub = -1;
+        m_nPartAnimStart = 0;
+    }
     m_lastPanelPage = m_page;
     m_lastPanelScroll = m_nScroll;
     m_lastPanelSub = m_nMadVrSub;
@@ -9846,6 +9939,8 @@ void CTvMenu::RenderPanel()
             }
             const COLORREF rowBg = focused ? kFocusColor : kPanelColor;
             auto fadeBack = [&](COLORREF c, bool faded) { return faded ? Mix(c, rowBg, 0.75f) : c; };
+            // how active the row is (0..1): its step size and mini-view icon open / close width-wise with it
+            const float active = RowActive(i);
             int x = r.right - pad;
             const int chipPad = pad / 2;
             const int triGap = pad * 3 / 4; // room between the arrows and the value
@@ -9856,11 +9951,11 @@ void CTvMenu::RenderPanel()
             auto drawRowSwitch = [&]() {
                 const float cy = (r.top + r.bottom) / 2.0f;
                 const float h = fontH * 0.95f;
-                if (editing && m_nMadVrPart == MvPartToggle) {
-                    // the picked part: the same see-through chip as a picked value, behind the switch
+                if (const float pick = PartPick(i, MvPartToggle); pick > 0.0f) {
+                    // the picked part: the same see-through chip as a picked value, behind the switch (fades with the pick)
                     const float l = x - h * 1.8f - chipPad, rgt = static_cast<float>(x + chipPad);
                     const float t = static_cast<float>(r.top + rowH / 8), b = static_cast<float>(r.bottom - rowH / 8 + 1);
-                    canvas.FillRoundPolyAA({ { l, t }, { rgt, t }, { rgt, b }, { l, b } }, (b - t) * 0.35f, Mix(rowBg, kPanelColor, 0.3f));
+                    canvas.FillRoundPolyAA({ { l, t }, { rgt, t }, { rgt, b }, { l, b } }, (b - t) * 0.35f, Mix(rowBg, Mix(rowBg, kPanelColor, 0.3f), pick));
                 }
                 const float xl = drawSwitch(static_cast<float>(x), cy, row.prefix == L"On", focused, row.faded, ToggleKey(row));
                 m_hitMadVrParts.push_back({ RECT { panelX + static_cast<LONG>(xl) - pad / 2, panelY + static_cast<LONG>(cy - h),
@@ -9870,9 +9965,11 @@ void CTvMenu::RenderPanel()
             };
             for (int k = static_cast<int>(parts.size()) - 1; k >= 0; k--) {
                 const int part = parts[k];
-                if ((part == MvPartMini || part == MvPartStep) && !editing) {
-                    continue; // the step size and the mini-view icon only while editing
+                const bool extra = (part == MvPartMini || part == MvPartStep);
+                if (extra && active <= 0.0f) {
+                    continue; // the step size and the mini-view icon only while the row is active (or opening / closing)
                 }
+                const float open = extra ? active : 1.0f; // their width while the row opens / closes
                 if (!switchDrawn && part != MvPartMini && part != MvPartStep) {
                     drawRowSwitch(); // rightmost: the value, step size and mini-view icon to its left
                 }
@@ -9886,14 +9983,19 @@ void CTvMenu::RenderPanel()
                                    : part == MvPartStep ? MadVrStepText(valueIndex, MadVrStepFor(valueIndex))
                                    : part == 0          ? row.prefix
                                                         : row.value;
-                const bool picked = editing && part == m_nMadVrPart;
-                // picked: room for the Left / Right arrows from the start, drawn while it's being changed
-                // (OK on it), so nothing moves when changing starts or the value changes
+                // How picked this part is (0..1): 1 for the picked part; when another part / row is picked, or the
+                // row is picked fresh or left, the old one goes 1 -> 0 and the new one 0 -> 1 (PartPick): the chip
+                // and its room widen / narrow
+                const float pick = PartPick(i, part);
+                const bool picked = pick > 0.0f;
+                // picked: room for the Left / Right arrows (drawn while it's being changed, OK on it), as wide as the
+                // widest value, so nothing moves when changing starts or the value changes
                 const bool reserve = picked && !icon;
-                const bool arrows = reserve && MadVrAdjusting();
+                const bool arrows = reserve && part == m_nMadVrPart && pick >= 1.0f && MadVrAdjusting();
                 const bool faded = row.faded || (part == 1 && row.data2 >= 0 && row.prefix != L"On");
                 const int triW = reserve ? TextWidth(hdc, fontHint, kTriLeft) : 0;
-                int textW = TextWidth(hdc, f, s);
+                const int plainW = TextWidth(hdc, f, s);
+                int textW = plainW;
                 if (reserve) {
                     // as wide as the widest value this setting can show (the value is centred)
                     if (part == MvPartStep) {
@@ -9907,23 +10009,35 @@ void CTvMenu::RenderPanel()
                         }
                     }
                 }
-                const int w = textW + (reserve ? 2 * (triW + triGap) : 0);
-                RECT rc = { x - w - chipPad * 2, r.top + rowH / 8, x, r.bottom - rowH / 8 };
+                const int fullW = textW + (reserve ? 2 * (triW + triGap) : 0);
+                const int w = static_cast<int>(std::lround(plainW * open + (fullW - plainW) * pick)); // widens as it's picked
+                const int sidePad = static_cast<int>(std::lround(chipPad * open));
+                RECT rc = { x - w - sidePad * 2, r.top + rowH / 8, x, r.bottom - rowH / 8 };
                 if (picked) {
-                    // 70 % see-through panel colour over the highlight, rounded (anti-aliased)
+                    // 70 % see-through panel colour over the highlight, rounded (anti-aliased); fades in / out with the pick
                     const float rad = (rc.bottom - rc.top) * 0.35f;
                     canvas.FillRoundPolyAA({ { static_cast<float>(rc.left), static_cast<float>(rc.top) },
                                              { static_cast<float>(rc.right + 1), static_cast<float>(rc.top) },
                                              { static_cast<float>(rc.right + 1), static_cast<float>(rc.bottom + 1) },
                                              { static_cast<float>(rc.left), static_cast<float>(rc.bottom + 1) } },
-                                           rad, Mix(rowBg, kPanelColor, 0.3f));
+                                           rad, Mix(rowBg, Mix(rowBg, kPanelColor, 0.3f), pick));
                 }
-                const COLORREF c = fadeBack(picked ? kTextColor : focused ? kFocusDimTextColor : kDimTextColor, faded);
+                // opening / closing: the text fades faster than the room it gets, and isn't drawn while nearly shut (no overlap)
+                const COLORREF c = Mix(rowBg, fadeBack(Mix(focused ? kFocusDimTextColor : kDimTextColor, kTextColor, pick), faded), open * open);
+                const bool drawText = open >= 0.35f;
                 if (reserve) {
+                    const int inset = chipPad + static_cast<int>(std::lround((triW + triGap) * pick));
                     RECT rDown = { rc.left + chipPad, rc.top, rc.left + chipPad + triW, rc.bottom };
                     RECT rUp = { rc.right - chipPad - triW, rc.top, rc.right - chipPad, rc.bottom };
-                    RECT rText = { rDown.right + triGap, rc.top, rUp.left - triGap, rc.bottom };
-                    DrawLine(hdc, f, c, s, rText, DT_CENTER);
+                    RECT rText = { rc.left + inset, rc.top, rc.right - inset, rc.bottom };
+                    if (rText.right - rText.left < plainW + 2) { // mid-glide rounding: never cut the text short
+                        const int mid = (rText.left + rText.right) / 2;
+                        rText.left = mid - (plainW + 2) / 2 - 1;
+                        rText.right = rText.left + plainW + 4;
+                    }
+                    if (drawText) {
+                        DrawLine(hdc, f, c, s, rText, DT_CENTER);
+                    }
                     if (arrows) {
                         // under the mouse its end of the chip lights up (fades in and out)
                         auto light = [&](int id, float l, float rgt) {
@@ -9944,7 +10058,15 @@ void CTvMenu::RenderPanel()
                                                  { RECT { panelX + rText.right, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, kHitTriUp } });
                     }
                 } else {
-                    DrawLine(hdc, f, c, s, rc, DT_CENTER);
+                    RECT rText = rc;
+                    if (rText.right - rText.left < plainW + 2) { // opening / closing: the text fades, it isn't cut
+                        const int mid = (rText.left + rText.right) / 2;
+                        rText.left = mid - (plainW + 2) / 2 - 1;
+                        rText.right = rText.left + plainW + 4;
+                    }
+                    if (drawText) {
+                        DrawLine(hdc, f, c, s, rText, DT_CENTER);
+                    }
                 }
                 if (editing && std::find(pickable.begin(), pickable.end(), part) != pickable.end()) {
                     m_hitMadVrParts.push_back({ RECT { panelX + rc.left, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, part });
@@ -9952,7 +10074,7 @@ void CTvMenu::RenderPanel()
                     // mouse: a click on the value of a row that isn't active goes straight to changing it
                     m_hitMadVrParts.push_back({ RECT { panelX + rc.left, panelY + rc.top, panelX + rc.right, panelY + rc.bottom }, kHitValueBase + i });
                 }
-                x = rc.left - pad;
+                x = rc.left - static_cast<int>(std::lround(pad * open));
             }
             if (!switchDrawn) {
                 drawRowSwitch(); // off (no value shown): just the switch

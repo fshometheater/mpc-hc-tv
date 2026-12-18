@@ -1761,7 +1761,7 @@ namespace
                 .Help(L"Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrHueShift", L"Color tweaks for fire & explosions",
                          Names({ L"high strength", L"balanced", L"disabled" })))
-                .Help(L"Keeps fire and explosions bright and colourful, at some cost of exact hue"));
+                .Help(L"Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"));
         add(tmOn(MvHead(MvHdr, L"Recovery")));
         // the release calls it "highlight recovery strength" (none ... are you nuts!?), test build 210 "highlight
         // recovery filter"; the same six levels in both
@@ -1779,14 +1779,14 @@ namespace
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrShadowRecovery", L"Shadow recovery",
                          Names({ L"disabled", L"low", L"medium", L"high", L"very high", L"extreme", L"insane" })))
                 .Help(L"Lifts shadow detail that dynamic tone mapping darkens"));
-        add(tmOn(MvBool(MvHdr, L"hdr\\dynShadowBoost", L"Shadow recovery only if % of pixels"))
-                .Help(L"Recovers shadows only in scenes where at least this share of pixels is darker than below"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\dynShadowBoost", L"Shadow recovery only if at least"))
+                .Help(L"Full shadow recovery only when at least this share of the pixels is darker than below"));
         add(MvInt(MvHdr, L"hdr\\dynShadowBoostPercent", L"percent", 0, 100, 1, L" %").Paired());
-        add(MvInt(MvHdr, L"hdr\\dynShadowBoostNits", L"... are below", 0, 100, 1, L" nits").If(L"hdr\\dynShadowBoost", L"true")
-                .Help(L"The brightness those pixels must be below"));
+        add(MvInt(MvHdr, L"hdr\\dynShadowBoostNits", L"... of the pixels are below", 0, 100, 1, L" nits").If(L"hdr\\dynShadowBoost", L"true")
+                .Help(L"How dark those pixels must be"));
         add(tmOn(MvHead(MvHdr, L"Clipping and output")));
         add(tmOn(MvBool(MvHdr, L"hdr\\applyDynamicClipping", L"Dynamic clipping"))
-                .Help(L"Per scene, clips the few brightest highlights so the rest can stay brighter; the value is how much"));
+                .Help(L"Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"));
         add(MvInt(MvHdr, L"hdr\\dynamicRangeRecoveryStrength", L"Dynamic clipping value", 0, 100, 5).Paired());
         add(tmOn(MvBool(MvHdr, L"hdr\\clip4000", L"Clip at 4000 nits"))
                 .Help(L"Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"));
@@ -1795,7 +1795,7 @@ namespace
         add(tmOn(MvBool(MvHdr, L"hdr\\hdrOutputHdr", L"Output video in HDR format"))
                 .Help(L"Sends the tone mapped picture as HDR instead of SDR, for HDR displays"));
         add(tmOn(MvHead(MvHdr, L"Scene detection")));
-        add(tmOn(MvBool(MvHdr, L"hdr\\noSceneChange", L"No scene change if APL within"))
+        add(tmOn(MvBool(MvHdr, L"hdr\\noSceneChange", L"No scene change if APL is within"))
                 .Help(L"Not a new scene when the average brightness stays this close (percent or nits)"));
         add(MvInt(MvHdr, L"hdr\\nscPercent", L"percent", 0, 100, 1, L" %").Paired());
         add(MvInt(MvHdr, L"hdr\\nscNits", L"... or nits", 0, 100, 1, L" nits").If(L"hdr\\noSceneChange", L"true")
@@ -1808,8 +1808,8 @@ namespace
                 .Help(L"In between, measure 1 is weighed against this (x10: 32 means 3.2)"));
         add(tmOn(MvInt(MvHdr, L"hdr\\M2Thresh2New", L"M2 threshold", 0, 1000, 1))
                 .Help(L"In between, measure 2 is weighed against this (x10: 32 means 3.2)"));
-        add(tmOn(MvBool(MvHdr, L"hdr\\adjSceneCutApl", L"Adjust scene cut for APL"))
-                .Help(L"Takes big changes in average brightness into account when finding scene cuts"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\adjSceneCutApl", L"Adjust scene cut detection for APL differences"))
+                .Help(L"Lets differences in average brightness count when finding scene cuts"));
         // right column
         add(tmOn(MvHead(MvHdr, L"Curve")).Col(1));
         add(tmOn(MvIndex(MvHdr, L"hdr\\tmCurve", L"TM curve",
@@ -1823,7 +1823,7 @@ namespace
                 punch.push_back(s);
             }
             add(tmOn(MvIndex(MvHdr, L"hdr\\tmCurvePunch", L"Punch", punch)).Slider().Col(1)
-                    .Help(L"Steepness of the curve: higher = brighter and more contrast, more risk of flicker"));
+                    .Help(L"Steepness of the curve: higher = punchier, with more contrast"));
         }
         add(tmOn(MvBool(MvHdr, L"hdr\\useCustomTmCurves", L"Use custom TM curves")).Col(1)
                 .Help(L"Uses the curves made in madVR's custom curve editor instead"));
@@ -1834,19 +1834,19 @@ namespace
                                        L"200% difference", L"400% difference", L"800% difference" };
         for (int i = 0; i < 7; i++) {
             add(tmOn(MvInt(MvHdr, speedIds[i], speedNames[i], 0, 5000, 5)).Col(1)
-                    .Help(i == 0 ? L"How fast brightness adapts when the new target is about the same (higher = faster)"
-                                 : L"How fast brightness adapts when the new target differs this much (higher = faster)"));
+                    .Help(i == 0 ? L"Adaptation speed when the target nits barely change"
+                                 : L"Adaptation speed when the target nits change by about this much"));
         }
         add(tmOn(MvInt(MvHdr, L"hdr\\flickerRiskMul", L"Flicker risk multiplier", 1, 100, 1)).Col(1)
                 .Help(L"How visible madVR rates a quick brightness change: higher = calmer, slower changes"));
         add(tmOn(MvHead(MvHdr, L"Dynamic")).Col(1));
         add(tmOn(MvBool(MvHdr, L"hdr\\applyTargetNitsSelection", L"Dynamic target nits")).Col(1)
-                .Help(L"Changes the target brightness per scene; the value sets how strongly"));
+                .Help(L"Picks the target nits per scene; a higher value gives more HDR punch"));
         add(MvInt(MvHdr, L"hdr\\dynamicTuning", L"Dynamic target nits value", 0, 500, 5).Paired().Col(1));
         add(tmOn(MvBool(MvHdr, L"hdr\\dontAddPeakNits", L"Don't add peak nits")).Col(1)
                 .Help(L"Leaves the scene's peak out of the dynamic target (a little brighter)"));
         add(tmOn(MvBool(MvHdr, L"hdr\\disableAvgH", L"avgHighlights ceiling", true, true)).Col(1)
-                .Help(L"Limits the dynamic target in scenes with bright highlights; the factor sets the limit"));
+                .Help(L"Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"));
         {
             std::vector<int> v;
             std::vector<CStringW> n;
@@ -1859,7 +1859,7 @@ namespace
             add(MvList(MvHdr, L"hdr\\avgHFactor", L"avgHighlights ceiling value", v, n).Paired().Slider().Col(1));
         }
         add(tmOn(MvInt(MvHdr, L"hdr\\noComprLimit", L"No compression limit", 0, 1000, 5)).Col(1)
-                .Help(L"Pixels darker than this are never compressed"));
+                .Help(L"Brightness below this is never compressed"));
         {
             // madVR stores each as one number, 0 = off: a switch (ours) and the value (1 = 90 % ... 10 = 0 %; 1 ... 20)
             std::vector<int> fallV;
@@ -1905,7 +1905,7 @@ namespace
         add(tmOn(MvBool(MvHdr, L"hdr\\hstmNoDarken", L"No darkening")).Col(1)
                 .Help(L"Undoes overall darkening by HSTM"));
         add(tmOn(MvBool(MvHdr, L"hdr\\flickerProtect", L"Flicker protection")).Col(1)
-                .Help(L"Smooths HSTM over this time against flicker"));
+                .Help(L"Smooths contrast recovery (HSTM) over this time, against flicker"));
         add(MvInt(MvHdr, L"hdr\\flickerProtectMs", L"Flicker protection time", 0, 5000, 50, L" ms").Paired().Col(1));
         // --- Calibration
         add(MvChoice(MvCalibration, L"calibration\\calibrate", L"Calibration",

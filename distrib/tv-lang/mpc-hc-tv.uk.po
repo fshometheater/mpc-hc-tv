@@ -2801,3 +2801,191 @@ msgstr "немає"
 
 msgid "Frame rate"
 msgstr "Частота кадрів"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s змінити   OK список   %s наступне налаштування   Назад готово"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s наступне налаштування   Назад готово"
+
+msgid "list"
+msgstr "список"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Застосовувати тональне відображення HDR для цього дисплея або передавати HDR дисплею без змін"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Наскрізна передача: надсилати дисплею й HDR-метадані фільму"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Справжня пікова яскравість вашого дисплея: головне налаштування тонального відображення"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Як стискаються світлі ділянки вище піку дисплея"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Пікова яскравість, для якої зроблено власну криву"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Яскравість дифузного білого для власної кривої"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Вимірює яскравість кожного кадру, щоб тональне відображення стежило за зображенням"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Скільки насиченості втрачають дуже яскраві кольори, щоб зберегти яскравість"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Тримає кольори в межах того, що може показати дисплей"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Наскільки все зображення втрачає насиченість при тональному відображенні; madVR радить 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Колір у світлих ділянках: більше — зберігається більше; +5 вимикає плавне обмеження охоплення"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Зсуває яскравий червоний / помаранчевий до жовтого, щоб вогонь і вибухи не ставали надто червоними"
+
+msgid "Recovery"
+msgstr "Відновлення"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Повертає дрібні деталі у світлих ділянках, які тональне відображення згладжує"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Скільки цих деталей повертається; зменште, якщо виглядає штучно"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: відновлює локальний контраст і деталі в тінях, втрачені при тональному відображенні (пресети)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Висвітлює деталі в тінях, які затемнює динамічне тональне відображення"
+
+msgid "Shadow recovery only if at least"
+msgstr "Відновлення тіней, лише якщо щонайменше"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Повне відновлення тіней, лише якщо щонайменше ця частка пікселів темніша за значення нижче"
+
+msgid "... of the pixels are below"
+msgstr "... пікселів нижче"
+
+msgid "How dark those pixels must be"
+msgstr "Наскільки темними мають бути ці пікселі"
+
+msgid "Clipping and output"
+msgstr "Відсікання й вивід"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Відсікає крихітну частку найяскравіших пікселів сцени, щоб менше стискати; значення — сила"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Відсікає все вище 4000 ніт (або вище піку мастеринг-дисплея, якщо він вищий)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Інший спосіб оцінити яскравість кожного пікселя: насичені кольори стискаються менше"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Надсилає зображення після тонального відображення як HDR замість SDR, для HDR-дисплеїв"
+
+msgid "No scene change if APL is within"
+msgstr "Немає зміни сцени, якщо APL у межах"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Не нова сцена, доки середня яскравість лишається такою близькою (відсотки або ніти)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Те саме як різниця яскравості в нітах"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Нижче цього зміни сцени ніколи немає (міра зміни сцени 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Вище цього зміна сцени завжди (міра зміни сцени 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Між ними міра 1 порівнюється з цим (x10: 32 означає 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Між ними міра 2 порівнюється з цим (x10: 32 означає 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Враховувати різницю APL під час визначення зміни сцен"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Враховує різницю середньої яскравості під час пошуку зміни сцен"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Форма кривої тонального відображення: кожна стискає світлі ділянки по-своєму"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Крутизна кривої: більше — яскравіше й з більшим контрастом"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Використовує натомість криві з редактора кривих madVR"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Швидкість підлаштування, коли цільові ніти майже не змінюються"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Швидкість підлаштування, коли цільові ніти змінюються приблизно на стільки"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Наскільки помітною madVR вважає швидку зміну яскравості: більше — спокійніші, повільніші зміни"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Вибирає цільові ніти для кожної сцени; більше значення дає більше ефекту HDR"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Не враховує пік сцени в динамічній цілі (трохи яскравіше)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Обмежує динамічну ціль кратним середньої яскравості світлих ділянок (2.00x = удвічі)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Яскравість нижче цього ніколи не стискається"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Яскравіші, стабільніші сцени з яскравим небом (експериментально)"
+
+msgid "FALL highlight mod value"
+msgstr "Значення FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Вважає деталізовані пікселі важливішими за пласкі, як-от небо (експериментально)"
+
+msgid "Detail threshold value"
+msgstr "Значення порогу деталізації"
+
+msgid "Sky"
+msgstr "Небо"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Визначення неба: велике яскраве небо менше затемнює сцену; 0 = вимк."
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Наскільки широкою може бути яскрава ділянка, щоб вважатися небом (більше — сильніше)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Пагорби яскравості нижчі за це не змінюються (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Пагорби між мін. і макс. частково прибираються (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Тримає відновлення контрасту (HSTM) у межах діапазону"
+
+msgid "The top of that range"
+msgstr "Верхня межа цього діапазону"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Скасовує загальне висвітлення від HSTM (може коштувати деталей у тінях)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Скасовує загальне затемнення від HSTM"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Згладжує відновлення контрасту (HSTM) за цей час, проти мерехтіння"

@@ -2801,3 +2801,191 @@ msgstr "κανένα"
 
 msgid "Frame rate"
 msgstr "Ρυθμός καρέ"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s αλλαγή   OK λίστα   %s επόμενη ρύθμιση   Πίσω τέλος"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s επόμενη ρύθμιση   Πίσω τέλος"
+
+msgid "list"
+msgstr "λίστα"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Tone mapping του HDR για αυτή την οθόνη ή μεταβίβασή του στην οθόνη χωρίς αλλαγές"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Μεταβίβαση: αποστολή στην οθόνη και των μεταδεδομένων HDR της ταινίας"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Η πραγματική μέγιστη φωτεινότητα της οθόνης σας: η κύρια ρύθμιση του tone mapping"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Πώς συμπιέζονται τα φωτεινά σημεία πάνω από το μέγιστο της οθόνης"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Η μέγιστη φωτεινότητα για την οποία φτιάχτηκε η προσαρμοσμένη καμπύλη"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Φωτεινότητα του διάχυτου λευκού για την προσαρμοσμένη καμπύλη"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Μετρά τη φωτεινότητα κάθε καρέ, ώστε το tone mapping να ακολουθεί την εικόνα"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Πόσο κορεσμό χάνουν τα πολύ φωτεινά χρώματα για να κρατήσουν τη φωτεινότητά τους"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Κρατά τα χρώματα μέσα σε όσα μπορεί να δείξει η οθόνη"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Πόσο αποκορέννυται όλη η εικόνα στο tone mapping· το madVR προτείνει 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Χρώμα στα φωτεινά σημεία: υψηλότερο κρατά περισσότερο· το +5 απενεργοποιεί την ομαλή αποκοπή της γκάμας"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Μετατοπίζει το φωτεινό κόκκινο / πορτοκαλί προς το κίτρινο, ώστε φωτιές και εκρήξεις να μη γίνονται πολύ κόκκινες"
+
+msgid "Recovery"
+msgstr "Ανάκτηση"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Επαναφέρει λεπτές λεπτομέρειες σε φωτεινές περιοχές που ισοπεδώνει το tone mapping"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Πόση από αυτή τη λεπτομέρεια επιστρέφει· μειώστε το αν φαίνεται τεχνητό"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: επαναφέρει την τοπική αντίθεση και τη λεπτομέρεια σκιών που χάνονται στο tone mapping (προεπιλογές)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Φωτίζει τη λεπτομέρεια σκιών που σκουραίνει το δυναμικό tone mapping"
+
+msgid "Shadow recovery only if at least"
+msgstr "Ανάκτηση σκιών μόνο αν τουλάχιστον"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Πλήρης ανάκτηση σκιών μόνο όταν τουλάχιστον αυτό το μέρος των pixel είναι πιο σκοτεινό από την τιμή παρακάτω"
+
+msgid "... of the pixels are below"
+msgstr "... των pixel είναι κάτω από"
+
+msgid "How dark those pixels must be"
+msgstr "Πόσο σκοτεινά πρέπει να είναι αυτά τα pixel"
+
+msgid "Clipping and output"
+msgstr "Αποκοπή και έξοδος"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Αποκόπτει ένα μικροσκοπικό μέρος των φωτεινότερων pixel μιας σκηνής, ώστε να χρειάζεται λιγότερη συμπίεση· η τιμή είναι η ένταση"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Αποκόπτει ό,τι είναι πάνω από 4000 nits (ή πάνω από το μέγιστο της οθόνης mastering, αν είναι υψηλότερο)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Ένας άλλος τρόπος εκτίμησης της φωτεινότητας κάθε pixel: τα κορεσμένα χρώματα συμπιέζονται λιγότερο"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Στέλνει την εικόνα μετά το tone mapping ως HDR αντί για SDR, για οθόνες HDR"
+
+msgid "No scene change if APL is within"
+msgstr "Χωρίς αλλαγή σκηνής αν το APL είναι εντός"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Όχι νέα σκηνή όσο η μέση φωτεινότητα μένει τόσο κοντά (ποσοστό ή nits)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Το ίδιο ως διαφορά φωτεινότητας σε nits"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Κάτω από αυτό, ποτέ αλλαγή σκηνής (μέτρο αλλαγής σκηνής 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Πάνω από αυτό, πάντα αλλαγή σκηνής (μέτρο αλλαγής σκηνής 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Ενδιάμεσα, το μέτρο 1 συγκρίνεται με αυτό (x10: 32 σημαίνει 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Ενδιάμεσα, το μέτρο 2 συγκρίνεται με αυτό (x10: 32 σημαίνει 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Προσαρμογή ανίχνευσης αλλαγών σκηνής στις διαφορές APL"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Λαμβάνει υπόψη τις διαφορές μέσης φωτεινότητας στην εύρεση αλλαγών σκηνής"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Σχήμα της καμπύλης tone mapping: η καθεμία συμπιέζει διαφορετικά τα φωτεινά σημεία"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Κλίση της καμπύλης: υψηλότερη = πιο δυναμική εικόνα, με περισσότερη αντίθεση"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Χρησιμοποιεί αντί γι' αυτό τις καμπύλες από τον επεξεργαστή καμπυλών του madVR"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Ταχύτητα προσαρμογής όταν τα nits-στόχος σχεδόν δεν αλλάζουν"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Ταχύτητα προσαρμογής όταν τα nits-στόχος αλλάζουν περίπου τόσο"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Πόσο ορατή κρίνει το madVR μια γρήγορη αλλαγή φωτεινότητας: υψηλότερο = πιο ήρεμες, πιο αργές αλλαγές"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Επιλέγει τα nits-στόχο ανά σκηνή· υψηλότερη τιμή δίνει περισσότερη ένταση HDR"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Αφήνει το μέγιστο της σκηνής έξω από τον δυναμικό στόχο (λίγο φωτεινότερο)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Περιορίζει τον δυναμικό στόχο σε πολλαπλάσιο της μέσης φωτεινότητας των φωτεινών σημείων (2.00x = διπλάσιο)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Η φωτεινότητα κάτω από αυτό δεν συμπιέζεται ποτέ"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Φωτεινότερες, πιο σταθερές σκηνές με φωτεινό ουρανό (πειραματικό)"
+
+msgid "FALL highlight mod value"
+msgstr "Τιμή FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Μετρά περισσότερο τα pixel με λεπτομέρεια από τα επίπεδα, όπως ο ουρανός (πειραματικό)"
+
+msgid "Detail threshold value"
+msgstr "Τιμή κατωφλίου λεπτομέρειας"
+
+msgid "Sky"
+msgstr "Ουρανός"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Ανίχνευση ουρανού: μεγάλοι φωτεινοί ουρανοί σκουραίνουν λιγότερο τη σκηνή· 0 = ανενεργό"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Πόσο φαρδιά μπορεί να είναι μια φωτεινή περιοχή για να μετρά ως ουρανός (υψηλότερο = ισχυρότερο)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Οι λόφοι φωτεινότητας χαμηλότεροι από αυτό δεν αγγίζονται (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Οι λόφοι μεταξύ ελάχ. και μέγ. αφαιρούνται εν μέρει (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Κρατά την ανάκτηση αντίθεσης (HSTM) εντός εύρους"
+
+msgid "The top of that range"
+msgstr "Το πάνω όριο αυτού του εύρους"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Αναιρεί τη συνολική φωτεινότερη απόδοση από το HSTM (μπορεί να κοστίσει λεπτομέρεια σκιών)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Αναιρεί το συνολικό σκούρεμα από το HSTM"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Εξομαλύνει την ανάκτηση αντίθεσης (HSTM) σε αυτό το διάστημα, κατά του τρεμοπαίγματος"

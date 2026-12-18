@@ -2801,3 +2801,191 @@ msgstr "bat ere ez"
 
 msgid "Frame rate"
 msgstr "Fotograma-abiadura"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s aldatu   OK zerrenda   %s hurrengo ezarpena   Atzera eginda"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s hurrengo ezarpena   Atzera eginda"
+
+msgid "list"
+msgstr "zerrenda"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Aplikatu tonu-mapaketa HDRari pantaila honetarako, edo pasatu pantailara ukitu gabe"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Zuzeneko pasabidea: bidali pantailara filmaren HDR metadatuak ere"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Zure pantailaren benetako gehieneko distira: tonu-mapaketaren ezarpen nagusia"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Nola konprimitzen diren pantailaren gehienekoaren gainetik dauden argi-guneak"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Kurba pertsonalizatua zein gehieneko distiratarako egina dagoen"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Zuri barreiatuaren distira kurba pertsonalizaturako"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Fotograma bakoitzaren distira neurtzen du, tonu-mapaketak irudiari jarrai diezaion"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Kolore oso distiratsuek zenbat saturazio galtzen duten beren distira mantentzeko"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Koloreak pantailak erakuts dezakeenaren barruan mantentzen ditu"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Irudi osoa zenbat desaturatzen den tonu-mapaketan; madVR-k % 50 gomendatzen du"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Kolorea argi-guneetan: handiagoak gehiago gordetzen du; +5-ek gamaren leuntzea itzaltzen du"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Gorri / laranja distiratsua horirantz mugitzen du, sua eta leherketak gorriegi gera ez daitezen"
+
+msgid "Recovery"
+msgstr "Berreskuratzea"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Tonu-mapaketak berdintzen dituen gune argietako xehetasun finak itzultzen ditu"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Xehetasun horretatik zenbat itzultzen den; jaitsi artifiziala badirudi"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: tonu-mapaketan galdutako tokiko kontrastea eta itzaletako xehetasuna berreskuratzen ditu (aurrezarpenak)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Tonu-mapaketa dinamikoak iluntzen duen itzaletako xehetasuna argitzen du"
+
+msgid "Shadow recovery only if at least"
+msgstr "Itzalen berreskuratzea soilik gutxienez"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Itzalen berreskuratze osoa soilik pixelen zati hau gutxienez beheko balioa baino ilunagoa denean"
+
+msgid "... of the pixels are below"
+msgstr "... pixel honen azpitik daudenean"
+
+msgid "How dark those pixels must be"
+msgstr "Pixel horiek zenbat ilun egon behar duten"
+
+msgid "Clipping and output"
+msgstr "Ebaketa eta irteera"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Eszena bateko pixel distiratsuenen zati txiki-txiki bat ebakitzen du, gutxiago konprimitzeko; balioa haren indarra da"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "4000 nit-etik gorako guztia ebakitzen du (edo masterizazio-pantailaren gehienekotik gorakoa, handiagoa bada)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Pixel bakoitzaren distira neurtzeko beste modu bat: kolore saturatuak gutxiago konprimitzen dira"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Tonu-mapaketa egindako irudia HDR gisa bidaltzen du SDR ordez, HDR pantailetarako"
+
+msgid "No scene change if APL is within"
+msgstr "Eszena-aldaketarik ez APL hau barruan badago"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Ez da eszena berria batez besteko distira hain hurbil mantentzen den bitartean (ehunekoa edo nit)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Gauza bera nit-etako distira-alde gisa"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Honen azpitik, inoiz ez eszena-ebaketa (eszena-aldaketaren 2. neurria)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Honen gainetik, beti eszena-ebaketa (eszena-aldaketaren 1. neurria)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Tartean, 1. neurria honekin alderatzen da (x10: 32 = 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Tartean, 2. neurria honekin alderatzen da (x10: 32 = 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Egokitu eszena-ebaketen detekzioa APL aldeetara"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Batez besteko distiraren aldeak kontuan hartzen ditu eszena-ebaketak bilatzean"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Tonu-mapaketako kurbaren forma: bakoitzak argi-guneak modu desberdinean konprimitzen ditu"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Kurbaren malda: handiagoa = indartsuagoa, kontraste gehiagorekin"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Horren ordez madVR-ren kurba-editorean egindako kurbak erabiltzen ditu"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Egokitze-abiadura helburu-nit-ak ia aldatzen ez direnean"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Egokitze-abiadura helburu-nit-ak gutxi gorabehera hainbeste aldatzen direnean"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "madVR-k distira-aldaketa azkar bat zenbat ikusgai jotzen duen: handiagoa = aldaketa lasaiagoak eta motelagoak"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Helburu-nit-ak eszenaka aukeratzen ditu; balio handiagoak HDR indar gehiago ematen du"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Eszenaren gehienekoa helburu dinamikotik kanpo uzten du (apur bat argiagoa)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Helburu dinamikoa argi-guneen batez besteko distiraren multiplo batera mugatzen du (2.00x = bikoitza)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Honen azpiko distira ez da inoiz konprimitzen"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Eszena argiagoak eta egonkorragoak zeru argiekin (esperimentala)"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod balioa"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Xehetasun handiko pixelak gehiago zenbatzen ditu zerua bezalako gune lauak baino (esperimentala)"
+
+msgid "Detail threshold value"
+msgstr "Xehetasun-atalasearen balioa"
+
+msgid "Sky"
+msgstr "Zerua"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Zeruaren detekzioa: zeru handi eta argiek eszena gutxiago iluntzen dute; 0 = itzalita"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Gune argi batek zenbat zabal izan daitekeen zerutzat hartzeko (handiagoa = indartsuagoa)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Hau baino baxuagoak diren distira-muinoak ez dira ukitzen (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Gutx. eta geh. arteko muinoak partzialki kentzen dira (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Kontrastearen berreskuratzea (HSTM) tarte baten barruan mantentzen du"
+
+msgid "The top of that range"
+msgstr "Tarte horren goiko muga"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "HSTM-k eragindako argitze orokorra desegiten du (itzaletako xehetasuna kos dezake)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "HSTM-k eragindako iluntze orokorra desegiten du"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Kontrastearen berreskuratzea (HSTM) denbora honetan leuntzen du, distiraren aurka"

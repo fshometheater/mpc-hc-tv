@@ -33,7 +33,7 @@ msgid "madVR couldn't be restored"
 msgstr "無法還原 madVR"
 
 msgid "copy the shader files into the player's Shaders folder"
-msgstr "請將著色器檔案復制到播放器的 Shaders 資料夾"
+msgstr "請將著色器檔案複製到播放器的 Shaders 資料夾"
 
 msgid "Already as in the backup"
 msgstr "已與備份相同"
@@ -151,19 +151,19 @@ msgstr "%d 項將在播放器重新啟動時還原"
 
 #, c-format
 msgid "%d setting left out for safety"
-msgstr "出于安全考慮跳過了 %d 項設定"
+msgstr "出於安全考慮跳過了 %d 項設定"
 
 #, c-format
 msgid "%d settings left out for safety"
-msgstr "出于安全考慮跳過了 %d 項設定"
+msgstr "出於安全考慮跳過了 %d 項設定"
 
 #, c-format
 msgid "%d file left out for safety"
-msgstr "出于安全考慮跳過了 %d 個檔案"
+msgstr "出於安全考慮跳過了 %d 個檔案"
 
 #, c-format
 msgid "%d files left out for safety"
-msgstr "出于安全考慮跳過了 %d 個檔案"
+msgstr "出於安全考慮跳過了 %d 個檔案"
 
 #, c-format
 msgid "MediaInfo: no network access for %s"
@@ -303,7 +303,7 @@ msgid "Signal bit depth"
 msgstr "信號位元深度"
 
 msgid "Signal range"
-msgstr "信號范圍"
+msgstr "信號範圍"
 
 msgid "Colorimetry"
 msgstr "色度"
@@ -348,7 +348,7 @@ msgid "Matrix"
 msgstr "矩陣"
 
 msgid "Colour range"
-msgstr "色彩范圍"
+msgstr "色彩範圍"
 
 msgid "Mastering primaries"
 msgstr "母版原色"
@@ -662,14 +662,14 @@ msgstr "已暫停"
 
 #, c-format
 msgid "Backed up at %s"
-msgstr "已于 %s 備份"
+msgstr "已於 %s 備份"
 
 #, c-format
 msgid "Not an MPC-HC TV backup: %s"
 msgstr "不是 MPC-HC TV 備份: %s"
 
 msgid "EVR (custom presenter)"
-msgstr "EVR (自定義呈現器)"
+msgstr "EVR (自訂呈現器)"
 
 msgid "Other (Options > Output)"
 msgstr "其他 (選項 > 輸出)"
@@ -822,7 +822,7 @@ msgid "Menus"
 msgstr "選單"
 
 msgid "Motion and drawing"
-msgstr "動畫和繪制"
+msgstr "動畫和繪製"
 
 msgid "Control bar"
 msgstr "控制列"
@@ -882,7 +882,7 @@ msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "畫面透過控制列顯示的程度 (文字保持不透明)"
 
 msgid "Colour behind the menus and the bar; Custom uses the colour below"
-msgstr "選單和控制列背後的顏色; 自定義使用下面的顏色"
+msgstr "選單和控制列背後的顏色; 自訂使用下面的顏色"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
 msgstr "調暗控制列圖示; 選中的按鈕保持明亮 (下方顯示)"
@@ -930,7 +930,7 @@ msgid "The playhead dot glides to its new place; off for slower PCs"
 msgstr "播放位置點平滑移動到新位置; 較慢的電腦請關閉"
 
 msgid "Own window works with any renderer; inside madVR for HDR passthrough"
-msgstr "獨立視窗適用于任何轉譯器; madVR 內部適合 HDR 直通"
+msgstr "獨立視窗適用於任何轉譯器; madVR 內部適合 HDR 直通"
 
 msgid "Show the bar when a file starts playing"
 msgstr "檔案開始播放時顯示控制列"
@@ -963,7 +963,7 @@ msgid "The name of the selected button, under it"
 msgstr "選中按鈕的名稱, 顯示在按鈕下方"
 
 msgid "Holding OK on the bar opens a page; a short OK acts when let go"
-msgstr "在控制列上按住 OK 開啟頁面; 短按 OK 在松開時執行"
+msgstr "在控制列上按住 OK 開啟頁面; 短按 OK 在鬆開時執行"
 
 msgid "What Back / Esc does when no menu or bar is showing"
 msgstr "沒有顯示選單或控制列時, 返回 / Esc 的作用"
@@ -999,7 +999,7 @@ msgid "What Left / Right show while seeking during playback"
 msgstr "播放中定位時左 / 右顯示的內容"
 
 msgid "Jump once you stop pressing, on every press, or only when you press OK (Back cancels)"
-msgstr "松開時跳轉、每次按下時跳轉, 或僅在按 OK 時跳轉 (返回 取消)"
+msgstr "鬆開時跳轉、每次按下時跳轉, 或僅在按 OK 時跳轉 (返回 取消)"
 
 msgid "How far one Left / Right press moves"
 msgstr "按一次左 / 右移動的距離"
@@ -1014,7 +1014,7 @@ msgid "A press landing within 5 s of the next chapter stops on it"
 msgstr "落在下一章節前 5 秒內的按鍵會停在章節處"
 
 msgid "MPC-HC's own jumps, for keys set in Button / key mapping"
-msgstr "MPC-HC 自己的跳轉, 用于在按鈕 / 按鍵映射中設定的按鍵"
+msgstr "MPC-HC 自己的跳轉, 用於在按鈕 / 按鍵映射中設定的按鍵"
 
 msgid "How much one Left / Right press changes the audio delay"
 msgstr "按一次左 / 右改變音訊延遲的幅度"
@@ -1125,13 +1125,13 @@ msgid "Tone mapping curve"
 msgstr "色調映射曲線"
 
 msgid "Arve custom curve"
-msgstr "Arve 自定義曲線"
+msgstr "Arve 自訂曲線"
 
 msgid "Custom curve peak nits"
-msgstr "自定義曲線峰值尼特"
+msgstr "自訂曲線峰值尼特"
 
 msgid "Custom curve diffuse white"
-msgstr "自定義曲線漫射白"
+msgstr "自訂曲線漫射白"
 
 msgid "Measure each frame's peak luminance"
 msgstr "測量每影格的峰值亮度"
@@ -1203,7 +1203,7 @@ msgid "Scene detection"
 msgstr "場景檢測"
 
 msgid "No scene change if APL within"
-msgstr "APL 在此范圍內時不切換場景"
+msgstr "APL 在此範圍內時不切換場景"
 
 msgid "Adjust scene cut for APL"
 msgstr "根據 APL 調整場景切換"
@@ -1230,10 +1230,10 @@ msgid "TM curve"
 msgstr "TM 曲線"
 
 msgid "Punch"
-msgstr "沖擊力"
+msgstr "衝擊力"
 
 msgid "Use custom TM curves"
-msgstr "使用自定義 TM 曲線"
+msgstr "使用自訂 TM 曲線"
 
 msgid "Brightness adjustment speed"
 msgstr "亮度調整速度"
@@ -1353,28 +1353,28 @@ msgid "Report BT.2020 to display (Nvidia)"
 msgstr "向顯示器報告 BT.2020 (Nvidia)"
 
 msgid "RGB output levels"
-msgstr "RGB 輸出范圍"
+msgstr "RGB 輸出範圍"
 
 msgid "PC Levels"
-msgstr "PC 范圍"
+msgstr "PC 範圍"
 
 msgid "PC levels (0-255)"
-msgstr "PC 范圍 (0-255)"
+msgstr "PC 範圍 (0-255)"
 
 msgid "TV Levels"
-msgstr "電視范圍"
+msgstr "電視範圍"
 
 msgid "TV levels (16-235)"
-msgstr "電視范圍 (16-235)"
+msgstr "電視範圍 (16-235)"
 
 msgid "Custom"
-msgstr "自定義"
+msgstr "自訂"
 
 msgid "Custom black"
-msgstr "自定義黑"
+msgstr "自訂黑"
 
 msgid "Custom white"
-msgstr "自定義白"
+msgstr "自訂白"
 
 msgid "Native display bitdepth"
 msgstr "顯示器原生位元深度"
@@ -1521,10 +1521,10 @@ msgid "Use 10-bit image buffer instead of 16-bit"
 msgstr "使用 10 位元而非 16 位元圖像緩衝"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
-msgstr "以視訊范圍而非 PC 范圍運行自定義像素著色器"
+msgstr "以視訊範圍而非 PC 範圍運行自訂像素著色器"
 
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
-msgstr "將自定義像素著色器結果存入 16 位元而非 32 位元緩衝"
+msgstr "將自訂像素著色器結果存入 16 位元而非 32 位元緩衝"
 
 msgid "Should not be used"
 msgstr "不應使用"
@@ -1533,7 +1533,7 @@ msgid "Use half frame rate for DXVA deinterlacing"
 msgstr "DXVA 去交錯使用一半影格速率"
 
 msgid "Trust DXVA color & levels conversion"
-msgstr "信任 DXVA 色彩和范圍轉換"
+msgstr "信任 DXVA 色彩和範圍轉換"
 
 msgid "madVR  HDR"
 msgstr "madVR  HDR"
@@ -1590,7 +1590,7 @@ msgid "Fallback to PCM if not supported"
 msgstr "不支援時回退到 PCM"
 
 msgid "Dynamic range compression"
-msgstr "動態范圍壓縮"
+msgstr "動態範圍壓縮"
 
 msgid "DRC (AC-3, E-AC3)"
 msgstr "DRC (AC-3, E-AC3)"
@@ -1653,7 +1653,7 @@ msgid "None"
 msgstr "無"
 
 msgid "Use hardware for"
-msgstr "硬體解碼用于"
+msgstr "硬體解碼用於"
 
 msgid "HD (up to 1080p)"
 msgstr "HD (最高 1080p)"
@@ -1698,7 +1698,7 @@ msgid "Software"
 msgstr "軟體"
 
 msgid "Full range"
-msgstr "完整范圍"
+msgstr "完整範圍"
 
 msgid "Decoding everything"
 msgstr "全部解碼"
@@ -1725,13 +1725,13 @@ msgid "Down"
 msgstr "下"
 
 msgid "OK is used by the menus"
-msgstr "OK 用于選單"
+msgstr "OK 用於選單"
 
 msgid "Use a single key (no Ctrl / Shift / Alt)"
 msgstr "請使用單個按鍵 (不帶 Ctrl / Shift / Alt)"
 
 msgid "Arrows are used by the menus here"
-msgstr "此處方向鍵用于選單"
+msgstr "此處方向鍵用於選單"
 
 msgid "Nothing"
 msgstr "無"
@@ -1785,7 +1785,7 @@ msgid "Backup"
 msgstr "備份"
 
 msgid "Made"
-msgstr "創建于"
+msgstr "創建於"
 
 msgid "Made on another PC"
 msgstr "在另一臺電腦上創建"
@@ -1821,7 +1821,7 @@ msgid "This backup is from another PC: its audio output and display devices may 
 msgstr "此備份來自另一臺電腦: 其音訊輸出和顯示設備在這裡可能不存在。"
 
 msgid "madVR's display settings belong to its displays"
-msgstr "madVR 的顯示設定屬于它的顯示器"
+msgstr "madVR 的顯示設定屬於它的顯示器"
 
 msgid "Restart the player now to finish"
 msgstr "立即重新啟動播放器以完成"
@@ -1983,13 +1983,13 @@ msgid "Right away (nothing is shown)"
 msgstr "立即 (不顯示任何內容)"
 
 msgid "Custom text colour"
-msgstr "自定義文字顏色"
+msgstr "自訂文字顏色"
 
 msgid "Custom background colour"
-msgstr "自定義背景顏色"
+msgstr "自訂背景顏色"
 
 msgid "Custom colour"
-msgstr "自定義顏色"
+msgstr "自訂顏色"
 
 msgid "Buttons"
 msgstr "按鈕"
@@ -2100,10 +2100,10 @@ msgid "SOURCE"
 msgstr "來源"
 
 msgid "Custom subtitle colour"
-msgstr "自定義字幕顏色"
+msgstr "自訂字幕顏色"
 
 msgid "Custom accent colour"
-msgstr "自定義強調色"
+msgstr "自訂強調色"
 
 msgid "Hue"
 msgstr "色相"
@@ -2364,7 +2364,7 @@ msgid "Button name under the selected button"
 msgstr "在選中按鈕下方顯示名稱"
 
 msgid "Draw the TV overlay"
-msgstr "繪制電視疊加層"
+msgstr "繪製電視疊加層"
 
 msgid "Smooth playhead"
 msgstr "平滑的播放位置"
@@ -2743,7 +2743,7 @@ msgid "... or nits"
 msgstr "... 或尼特"
 
 msgid "... are below"
-msgstr "... 低于"
+msgstr "... 低於"
 
 msgid "side-by-side"
 msgstr "左右並排"
@@ -2761,7 +2761,7 @@ msgid "Hidden"
 msgstr "隱藏"
 
 msgid "EVR (Custom Presenter)"
-msgstr "EVR (自定義呈現器)"
+msgstr "EVR (自訂呈現器)"
 
 msgid "Display"
 msgstr "顯示器"
@@ -2801,3 +2801,191 @@ msgstr "無"
 
 msgid "Frame rate"
 msgstr "影格速率"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s 更改   OK 清單   %s 下一項設定   返回 完成"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s 下一項設定   返回 完成"
+
+msgid "list"
+msgstr "清單"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "為此顯示器對 HDR 進行色調映射，或原樣傳給顯示器"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "直通：同時把影片的 HDR 中繼資料傳送給顯示器"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "顯示器的實際峰值亮度：色調映射最重要的設定"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "超過顯示器峰值的高光如何壓縮"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "自訂曲線所針對的峰值亮度"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "自訂曲線的漫射白亮度"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "測量每格畫面的亮度，使色調映射跟隨畫面"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "很亮的色彩為保持亮度而損失多少飽和度"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "把色彩保持在顯示器能顯示的範圍內"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "色調映射時整個畫面去飽和的程度；madVR 建議 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "明亮高光中的色彩：越高保留越多；+5 關閉色域滾降"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "把明亮的紅色 / 橙色往黃色偏移，使火焰和爆炸不至於太紅"
+
+msgid "Recovery"
+msgstr "恢復"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "找回被色調映射壓平的明亮區域中的細節"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "這些細節恢復多少；看起來不自然時調低"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM：恢復色調映射中損失的局部對比度和暗部細節（預設）"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "提亮動態色調映射壓暗的暗部細節"
+
+msgid "Shadow recovery only if at least"
+msgstr "暗部恢復僅當至少"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "僅當至少這一比例的像素比下方的值更暗時，才完全恢復暗部"
+
+msgid "... of the pixels are below"
+msgstr "... 的像素低於"
+
+msgid "How dark those pixels must be"
+msgstr "這些像素必須多暗"
+
+msgid "Clipping and output"
+msgstr "裁剪與輸出"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "裁掉場景中最亮像素的極小一部分，以減少壓縮；數值為其強度"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "裁掉 4000 尼特以上的所有部分（若母片顯示器峰值更高，則為其峰值以上）"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "判斷每個像素亮度的另一種方法：飽和色壓縮得較少"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "把色調映射後的畫面以 HDR 而非 SDR 傳送，用於 HDR 顯示器"
+
+msgid "No scene change if APL is within"
+msgstr "APL 在此範圍內時不切換場景"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "平均亮度保持在這麼接近時不算新場景（百分比或尼特）"
+
+msgid "The same as a brightness difference in nits"
+msgstr "同上，以尼特為單位的亮度差"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "低於此值，從不判定為場景切換（場景變化度量 2）"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "高於此值，總是判定為場景切換（場景變化度量 1）"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "介於兩者之間時，度量 1 與此值比較（x10：32 表示 3.2）"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "介於兩者之間時，度量 2 與此值比較（x10：32 表示 3.2）"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "依 APL 差異調整場景切換偵測"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "尋找場景切換時考慮平均亮度的差異"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "色調映射曲線的形狀：每種壓縮高光的方式不同"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "曲線的陡度：越高越有衝擊力，對比度越大"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "改用在 madVR 曲線編輯器中製作的曲線"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "目標尼特幾乎不變時的適應速度"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "目標尼特變化大約這麼多時的適應速度"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "madVR 認為快速亮度變化有多明顯：越高變化越平緩、越慢"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "依場景選擇目標尼特；值越高 HDR 衝擊力越強"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "不把場景峰值計入動態目標（稍亮一些）"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "把動態目標限制為高光平均亮度的倍數（2.00x = 兩倍）"
+
+msgid "Brightness below this is never compressed"
+msgstr "低於此值的亮度從不壓縮"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "有明亮天空的場景更亮、更穩定（實驗性）"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod 值"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "更看重細節豐富的像素，而非天空這類平坦區域（實驗性）"
+
+msgid "Detail threshold value"
+msgstr "細節閾值的值"
+
+msgid "Sky"
+msgstr "天空"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "天空偵測：大片明亮天空使場景變暗得較少；0 = 關"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "明亮區域最寬多少仍算作天空（越高越強）"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "低於此值的亮度山丘不做處理（15 = 1.5x）"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "介於最小和最大之間的山丘被部分移除（30 = 3.0x）"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "把對比度恢復（HSTM）保持在一個範圍內"
+
+msgid "The top of that range"
+msgstr "該範圍的上限"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "撤銷 HSTM 造成的整體提亮（可能損失暗部細節）"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "撤銷 HSTM 造成的整體壓暗"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "在這段時間內平滑對比度恢復（HSTM），防止閃爍"

@@ -2801,3 +2801,191 @@ msgstr "yok"
 
 msgid "Frame rate"
 msgstr "Kare hızı"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s değiştir   OK liste   %s sonraki ayar   Geri bitti"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s sonraki ayar   Geri bitti"
+
+msgid "list"
+msgstr "liste"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "HDR'yi bu ekran için ton eşlemeyle uyarla ya da ekrana olduğu gibi gönder"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Doğrudan geçiş: filmin HDR meta verilerini de ekrana gönder"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Ekranınızın gerçek tepe parlaklığı: ton eşlemenin ana ayarı"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Ekranın tepe değerinin üstündeki parlak alanların nasıl sıkıştırıldığı"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Özel eğrinin yapıldığı tepe parlaklık"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Özel eğri için dağınık beyazın parlaklığı"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Her karenin parlaklığını ölçer, böylece ton eşleme görüntüyü izler"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Çok parlak renklerin parlaklıklarını korumak için ne kadar doygunluk kaybettiği"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Renkleri ekranın gösterebileceği sınırlar içinde tutar"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Ton eşlemede tüm görüntünün doygunluğunun ne kadar azaltıldığı; madVR %50 önerir"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Parlak alanlarda renk: yüksek değer daha çok korur; +5 renk gamı yumuşak kırpmasını kapatır"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Parlak kırmızı / turuncuyu sarıya kaydırır, böylece ateş ve patlamalar fazla kırmızı olmaz"
+
+msgid "Recovery"
+msgstr "Kurtarma"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Ton eşlemenin düzleştirdiği parlak alanlardaki ince ayrıntıları geri getirir"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Bu ayrıntının ne kadarının geri geldiği; yapay görünürse düşürün"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: ton eşlemede kaybolan yerel kontrastı ve gölge ayrıntısını geri getirir (hazır ayarlar)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Dinamik ton eşlemenin kararttığı gölge ayrıntısını aydınlatır"
+
+msgid "Shadow recovery only if at least"
+msgstr "Gölge kurtarma yalnızca en az"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Tam gölge kurtarma yalnızca piksellerin en az bu kadarı aşağıdaki değerden koyu olduğunda"
+
+msgid "... of the pixels are below"
+msgstr "... piksel şunun altındaysa"
+
+msgid "How dark those pixels must be"
+msgstr "Bu piksellerin ne kadar koyu olması gerektiği"
+
+msgid "Clipping and output"
+msgstr "Kırpma ve çıkış"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Bir sahnenin en parlak piksellerinin çok küçük bir kısmını kırpar, böylece daha az sıkıştırılır; değer gücüdür"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "4000 nit üzerindeki her şeyi kırpar (ya da daha yüksekse mastering ekranının tepe değeri üzerini)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Her pikselin parlaklığını değerlendirmenin başka bir yolu: doygun renkler daha az sıkıştırılır"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Ton eşlenmiş görüntüyü SDR yerine HDR olarak gönderir, HDR ekranlar için"
+
+msgid "No scene change if APL is within"
+msgstr "APL bu aralıktaysa sahne değişimi yok"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Ortalama parlaklık bu kadar yakın kaldıkça yeni sahne değil (yüzde ya da nit)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Nit cinsinden parlaklık farkı olarak aynısı"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Bunun altında asla sahne kesimi yok (sahne değişimi ölçüsü 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Bunun üstünde her zaman sahne kesimi (sahne değişimi ölçüsü 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Arada ölçü 1 bununla karşılaştırılır (x10: 32, 3.2 demektir)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Arada ölçü 2 bununla karşılaştırılır (x10: 32, 3.2 demektir)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Sahne kesimi algılamayı APL farklarına göre ayarla"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Sahne kesimleri aranırken ortalama parlaklık farklarını hesaba katar"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Ton eşleme eğrisinin biçimi: her biri parlak alanları farklı sıkıştırır"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Eğrinin dikliği: yüksek = daha vurucu, daha fazla kontrast"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Bunun yerine madVR'nin eğri düzenleyicisinde yapılan eğrileri kullanır"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Hedef nit neredeyse hiç değişmediğinde uyum hızı"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Hedef nit yaklaşık bu kadar değiştiğinde uyum hızı"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "madVR'nin hızlı bir parlaklık değişimini ne kadar görünür saydığı: yüksek = daha sakin, daha yavaş değişimler"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Hedef niti sahne başına seçer; yüksek değer daha fazla HDR etkisi verir"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Sahnenin tepe değerini dinamik hedefin dışında bırakır (biraz daha parlak)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Dinamik hedefi parlak alanların ortalama parlaklığının bir katıyla sınırlar (2.00x = iki katı)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Bunun altındaki parlaklık asla sıkıştırılmaz"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Parlak gökyüzüyle daha parlak, daha dengeli sahneler (deneysel)"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod değeri"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Ayrıntılı pikselleri gökyüzü gibi düz alanlardan daha çok sayar (deneysel)"
+
+msgid "Detail threshold value"
+msgstr "Ayrıntı eşiği değeri"
+
+msgid "Sky"
+msgstr "Gökyüzü"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Gökyüzü algılama: büyük parlak gökyüzleri sahneyi daha az karartır; 0 = kapalı"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Parlak bir alanın gökyüzü sayılması için ne kadar geniş olabileceği (yüksek = daha güçlü)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Bundan alçak parlaklık tepelerine dokunulmaz (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Min. ile maks. arasındaki tepeler kısmen kaldırılır (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Kontrast kurtarmayı (HSTM) bir aralıkta tutar"
+
+msgid "The top of that range"
+msgstr "Bu aralığın üst sınırı"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "HSTM'nin genel aydınlatmasını geri alır (gölge ayrıntısına mal olabilir)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "HSTM'nin genel karartmasını geri alır"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Kontrast kurtarmayı (HSTM) bu süre boyunca yumuşatır, titremeye karşı"

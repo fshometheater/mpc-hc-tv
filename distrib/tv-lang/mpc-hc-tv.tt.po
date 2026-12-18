@@ -2801,3 +2801,191 @@ msgstr "юк"
 
 msgid "Frame rate"
 msgstr "Кадр ешлыгы"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s үзгәртү   OK исемлек   %s киләсе көйләү   Артка әзер"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s киләсе көйләү   Артка әзер"
+
+msgid "list"
+msgstr "исемлек"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Бу экран өчен HDR тон мэппингын ясау яки HDRны экранга үзгәртмичә җибәрү"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Туры тапшыру: экранга фильмның HDR метамәгълүматларын да җибәрү"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Экраныгызның чын иң югары яктылыгы: тон мэппингның төп көйләве"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Экранның иң югары ноктасыннан яктырак урыннар ничек кысыла"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Махсус кәкре ясалган иң югары яктылык"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Махсус кәкре өчен таралган ак төснең яктылыгы"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Һәр кадрның яктылыгын үлчи, тон мэппинг рәсемгә иярсен өчен"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Бик якты төсләр яктылыгын саклау өчен никадәр куелык югалта"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Төсләрне экран күрсәтә алган чикләрдә тота"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Тон мэппингта бөтен рәсемнең төс куелыгы никадәр кими; madVR 50 % тәкъдим итә"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Якты урыннардагы төс: зуррак күбрәк саклый; +5 төс киңлеген йомшак чикләүне сүндерә"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Якты кызыл / кызгылт сарыны сарыга таба күчерә, ут һәм шартлаулар артык кызыл булмасын өчен"
+
+msgid "Recovery"
+msgstr "Торгызу"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Тон мэппинг тигезләгән якты урыннардагы нечкә детальләрне кайтара"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Ул детальләрнең никадәре кайта; ясалма күренсә, киметегез"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: тон мэппингта югалган җирле контрастны һәм күләгәләрдәге детальләрне торгыза (әзер көйләүләр)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Динамик тон мэппинг караңгыландырган күләгә детальләрен яктырта"
+
+msgid "Shadow recovery only if at least"
+msgstr "Күләгәләрне торгызу ким дигәндә"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Күләгәләрне тулы торгызу пиксельләрнең ким дигәндә шушы өлеше түбәндәге кыйммәттән караңгырак булганда гына"
+
+msgid "... of the pixels are below"
+msgstr "... пиксельләр түбәнрәк булганда"
+
+msgid "How dark those pixels must be"
+msgstr "Ул пиксельләр никадәр караңгы булырга тиеш"
+
+msgid "Clipping and output"
+msgstr "Кисү һәм чыгару"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Күренешнең иң якты пиксельләренең бик кечкенә өлешен кисә, кысасы кимрәк булсын өчен; кыйммәт — аның көче"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "4000 ниттан югарыракны кисә (яки мастеринг экранының иң югары ноктасыннан, ул зуррак булса)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Һәр пиксельнең яктылыгын бәяләүнең башка ысулы: куе төсләр азрак кысыла"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Тон мэппингтан соң рәсемне SDR урынына HDR итеп җибәрә, HDR экраннар өчен"
+
+msgid "No scene change if APL is within"
+msgstr "APL чикләрдә булса күренеш алмашынмый"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Уртача яктылык шулкадәр якын калганда яңа күренеш түгел (процент яки нит)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Нитлардагы яктылык аермасы буларак шул ук"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Моннан түбән беркайчан да күренеш кисү юк (күренеш алмашу үлчәве 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Моннан югары һәрвакыт күренеш кисү (күренеш алмашу үлчәве 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Арада 1 нче үлчәү моның белән чагыштырыла (x10: 32 — 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Арада 2 нче үлчәү моның белән чагыштырыла (x10: 32 — 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Күренеш кисүләрен тануны APL аермаларына көйләү"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Күренеш кисүләрен эзләгәндә уртача яктылык аермаларын исәпкә ала"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Тон мэппинг кәкресенең формасы: һәрберсе якты урыннарны төрлечә кыса"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Кәкренең текәлеге: зуррак = көчлерәк, күбрәк контраст белән"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Моның урынына madVR кәкре мөхәррирендә ясалган кәкреләрне куллана"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Максат нитлары чак кына үзгәргәндә җайлашу тизлеге"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Максат нитлары якынча шулкадәр үзгәргәндә җайлашу тизлеге"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "madVR яктылыкның тиз үзгәрешен никадәр күренерлек дип саный: зуррак = тынычрак, әкренрәк үзгәрешләр"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Һәр күренеш өчен максат нитларын сайлый; зуррак кыйммәт күбрәк HDR тәэсире бирә"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Күренешнең иң югары ноктасын динамик максаттан чыгара (бераз яктырак)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Динамик максатны якты урыннарның уртача яктылыгының берничә тапкырына кадәр чикли (2.00x = ике тапкыр)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Моннан түбән яктылык беркайчан да кысылмый"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Якты күкле яктырак, тотрыклырак күренешләр (эксперименталь)"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod кыйммәте"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Детальле пиксельләрне күк кебек тигезләрдән күбрәк исәпли (эксперименталь)"
+
+msgid "Detail threshold value"
+msgstr "Детальләр бусагасы кыйммәте"
+
+msgid "Sky"
+msgstr "Күк"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Күкне тану: зур якты күк күренешне азрак караңгыландыра; 0 = сүндерелгән"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Якты урын күк дип саналсын өчен никадәр киң була ала (зуррак = көчлерәк)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Моннан түбәнрәк яктылык калкулыклары кагылмый (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Мин. һәм макс. арасындагы калкулыклар өлешчә алына (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Контрастны торгызуны (HSTM) билгеле бер аралыкта тота"
+
+msgid "The top of that range"
+msgstr "Ул аралыкның өске чиге"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "HSTM китергән гомуми яктыртуны кире кага (күләгә детальләренә зыян китерергә мөмкин)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "HSTM китергән гомуми караңгылатуны кире кага"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Контрастны торгызуны (HSTM) шушы вакыт эчендә шомарта, җемелдәүгә каршы"

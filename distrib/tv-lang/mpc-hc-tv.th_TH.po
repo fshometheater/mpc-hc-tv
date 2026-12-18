@@ -2801,3 +2801,191 @@ msgstr "ไม่มี"
 
 msgid "Frame rate"
 msgstr "อัตราเฟรม"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s เปลี่ยน   OK รายการ   %s การตั้งค่าถัดไป   ย้อนกลับ เสร็จ"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s การตั้งค่าถัดไป   ย้อนกลับ เสร็จ"
+
+msgid "list"
+msgstr "รายการ"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "แมปโทน HDR สำหรับจอนี้ หรือส่ง HDR ไปยังจอโดยไม่เปลี่ยนแปลง"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "ส่งผ่าน: ส่งเมทาดาทา HDR ของภาพยนตร์ไปยังจอด้วย"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "ความสว่างสูงสุดจริงของจอ: การตั้งค่าหลักของการแมปโทน"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "วิธีบีบอัดส่วนสว่างที่เกินค่าสูงสุดของจอ"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "ความสว่างสูงสุดที่เส้นโค้งกำหนดเองสร้างขึ้นมาใช้"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "ความสว่างของสีขาวกระจายสำหรับเส้นโค้งกำหนดเอง"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "วัดความสว่างของทุกเฟรม เพื่อให้การแมปโทนตามภาพ"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "สีที่สว่างมากเสียความอิ่มตัวไปเท่าใดเพื่อคงความสว่างไว้"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "คุมสีให้อยู่ในขอบเขตที่จอแสดงได้"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "ลดความอิ่มตัวสีของทั้งภาพมากเท่าใดในการแมปโทน; madVR แนะนำ 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "สีในส่วนสว่าง: ค่าสูงเก็บสีได้มากขึ้น; +5 ปิดการตัดขอบขอบเขตสีแบบนุ่ม"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "เลื่อนสีแดง / ส้มสว่างไปทางสีเหลือง เพื่อไม่ให้ไฟและการระเบิดแดงเกินไป"
+
+msgid "Recovery"
+msgstr "การกู้คืน"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "คืนรายละเอียดเล็ก ๆ ในส่วนสว่างที่การแมปโทนทำให้แบนลง"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "คืนรายละเอียดนั้นมากเท่าใด; ลดลงหากดูไม่เป็นธรรมชาติ"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: กู้คืนคอนทราสต์เฉพาะที่และรายละเอียดเงาที่หายไปในการแมปโทน (ค่าที่ตั้งไว้)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "เพิ่มความสว่างให้รายละเอียดเงาที่การแมปโทนแบบไดนามิกทำให้มืดลง"
+
+msgid "Shadow recovery only if at least"
+msgstr "กู้คืนเงาเฉพาะเมื่ออย่างน้อย"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "กู้คืนเงาเต็มที่เฉพาะเมื่อพิกเซลอย่างน้อยสัดส่วนนี้มืดกว่าค่าด้านล่าง"
+
+msgid "... of the pixels are below"
+msgstr "... ของพิกเซลต่ำกว่า"
+
+msgid "How dark those pixels must be"
+msgstr "พิกเซลเหล่านั้นต้องมืดเพียงใด"
+
+msgid "Clipping and output"
+msgstr "การตัดและเอาต์พุต"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "ตัดพิกเซลที่สว่างที่สุดของฉากออกส่วนเล็กน้อย เพื่อให้บีบอัดน้อยลง; ค่าคือความแรง"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "ตัดทุกอย่างที่เกิน 4000 นิต (หรือเกินค่าสูงสุดของจอมาสเตอร์ริงหากสูงกว่า)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "อีกวิธีในการประเมินความสว่างของแต่ละพิกเซล: สีที่อิ่มตัวถูกบีบอัดน้อยลง"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "ส่งภาพหลังแมปโทนเป็น HDR แทน SDR สำหรับจอ HDR"
+
+msgid "No scene change if APL is within"
+msgstr "ไม่เปลี่ยนฉากหาก APL อยู่ภายใน"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "ไม่ถือเป็นฉากใหม่ตราบที่ความสว่างเฉลี่ยยังใกล้เคียงเท่านี้ (เปอร์เซ็นต์หรือนิต)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "เหมือนกัน แต่เป็นความต่างของความสว่างเป็นนิต"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "ต่ำกว่านี้ ไม่ถือเป็นการตัดฉากเลย (ค่าวัดการเปลี่ยนฉาก 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "สูงกว่านี้ ถือเป็นการตัดฉากเสมอ (ค่าวัดการเปลี่ยนฉาก 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "ระหว่างนั้น ค่าวัด 1 จะถูกเทียบกับค่านี้ (x10: 32 หมายถึง 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "ระหว่างนั้น ค่าวัด 2 จะถูกเทียบกับค่านี้ (x10: 32 หมายถึง 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "ปรับการตรวจจับการตัดฉากตามความต่างของ APL"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "นำความต่างของความสว่างเฉลี่ยมาคิดเมื่อหาการตัดฉาก"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "รูปร่างของเส้นโค้งการแมปโทน: แต่ละแบบบีบอัดส่วนสว่างต่างกัน"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "ความชันของเส้นโค้ง: สูงขึ้น = ภาพหนักแน่นขึ้น คอนทราสต์มากขึ้น"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "ใช้เส้นโค้งที่สร้างในตัวแก้ไขเส้นโค้งของ madVR แทน"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "ความเร็วการปรับตัวเมื่อนิตเป้าหมายแทบไม่เปลี่ยน"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "ความเร็วการปรับตัวเมื่อนิตเป้าหมายเปลี่ยนประมาณเท่านี้"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "madVR มองว่าการเปลี่ยนความสว่างอย่างรวดเร็วเห็นได้ชัดเพียงใด: สูงขึ้น = เปลี่ยนนุ่มนวลและช้าลง"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "เลือกนิตเป้าหมายต่อฉาก; ค่าสูงให้ความเป็น HDR มากขึ้น"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "ไม่นำค่าสูงสุดของฉากมารวมในเป้าหมายแบบไดนามิก (สว่างขึ้นเล็กน้อย)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "จำกัดเป้าหมายแบบไดนามิกไว้ที่จำนวนเท่าของความสว่างเฉลี่ยของส่วนสว่าง (2.00x = สองเท่า)"
+
+msgid "Brightness below this is never compressed"
+msgstr "ความสว่างที่ต่ำกว่านี้ไม่ถูกบีบอัดเลย"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "ฉากที่มีท้องฟ้าสว่างจะสว่างและนิ่งขึ้น (ทดลอง)"
+
+msgid "FALL highlight mod value"
+msgstr "ค่า FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "ให้น้ำหนักพิกเซลที่มีรายละเอียดมากกว่าพิกเซลเรียบ ๆ เช่น ท้องฟ้า (ทดลอง)"
+
+msgid "Detail threshold value"
+msgstr "ค่าเกณฑ์รายละเอียด"
+
+msgid "Sky"
+msgstr "ท้องฟ้า"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "การตรวจจับท้องฟ้า: ท้องฟ้ากว้างและสว่างทำให้ฉากมืดลงน้อยกว่า; 0 = ปิด"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "พื้นที่สว่างกว้างได้เท่าใดจึงจะนับเป็นท้องฟ้า (สูงขึ้น = แรงขึ้น)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "เนินความสว่างที่ต่ำกว่านี้จะไม่ถูกแตะต้อง (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "เนินระหว่างค่าต่ำสุดและสูงสุดถูกลบออกบางส่วน (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "คุมการกู้คืนคอนทราสต์ (HSTM) ให้อยู่ในช่วงหนึ่ง"
+
+msgid "The top of that range"
+msgstr "ขอบบนของช่วงนั้น"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "ยกเลิกการทำให้สว่างขึ้นโดยรวมของ HSTM (อาจเสียรายละเอียดเงา)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "ยกเลิกการทำให้มืดลงโดยรวมของ HSTM"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "ทำให้การกู้คืนคอนทราสต์ (HSTM) นุ่มนวลตลอดช่วงเวลานี้ เพื่อป้องกันการกะพริบ"

@@ -2801,3 +2801,191 @@ msgstr "无"
 
 msgid "Frame rate"
 msgstr "帧率"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s 更改   OK 列表   %s 下一项设置   返回 完成"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s 下一项设置   返回 完成"
+
+msgid "list"
+msgstr "列表"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "为此显示器对 HDR 进行色调映射，或原样传给显示器"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "直通：同时把影片的 HDR 元数据发送给显示器"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "显示器的实际峰值亮度：色调映射最重要的设置"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "超过显示器峰值的高光如何压缩"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "自定义曲线所针对的峰值亮度"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "自定义曲线的漫反射白亮度"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "测量每帧的亮度，使色调映射跟随画面"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "很亮的颜色为保持亮度而损失多少饱和度"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "把颜色保持在显示器能显示的范围内"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "色调映射时整个画面去饱和的程度；madVR 推荐 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "明亮高光中的颜色：越高保留越多；+5 关闭色域滚降"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "把明亮的红色 / 橙色向黄色偏移，使火焰和爆炸不至于太红"
+
+msgid "Recovery"
+msgstr "恢复"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "找回被色调映射压平的明亮区域中的细节"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "这些细节恢复多少；看起来不自然时调低"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM：恢复色调映射中损失的局部对比度和暗部细节（预设）"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "提亮动态色调映射压暗的暗部细节"
+
+msgid "Shadow recovery only if at least"
+msgstr "暗部恢复仅当至少"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "仅当至少这一比例的像素比下方的值更暗时，才完全恢复暗部"
+
+msgid "... of the pixels are below"
+msgstr "... 的像素低于"
+
+msgid "How dark those pixels must be"
+msgstr "这些像素必须多暗"
+
+msgid "Clipping and output"
+msgstr "裁剪与输出"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "裁掉场景中最亮像素的极小一部分，以减少压缩；数值为其强度"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "裁掉 4000 尼特以上的所有部分（若母版显示器峰值更高，则为其峰值以上）"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "判断每个像素亮度的另一种方法：饱和色压缩得更少"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "把色调映射后的画面以 HDR 而非 SDR 发送，用于 HDR 显示器"
+
+msgid "No scene change if APL is within"
+msgstr "APL 在此范围内时不切换场景"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "平均亮度保持在这么接近时不算新场景（百分比或尼特）"
+
+msgid "The same as a brightness difference in nits"
+msgstr "同上，以尼特为单位的亮度差"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "低于此值，从不判定为场景切换（场景变化度量 2）"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "高于此值，总是判定为场景切换（场景变化度量 1）"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "介于两者之间时，度量 1 与此值比较（x10：32 表示 3.2）"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "介于两者之间时，度量 2 与此值比较（x10：32 表示 3.2）"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "根据 APL 差异调整场景切换检测"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "查找场景切换时考虑平均亮度的差异"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "色调映射曲线的形状：每种压缩高光的方式不同"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "曲线的陡度：越高越有冲击力，对比度越大"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "改用在 madVR 曲线编辑器中制作的曲线"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "目标尼特几乎不变时的适应速度"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "目标尼特变化大约这么多时的适应速度"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "madVR 认为快速亮度变化有多明显：越高变化越平缓、越慢"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "按场景选择目标尼特；值越高 HDR 冲击力越强"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "不把场景峰值计入动态目标（稍亮一些）"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "把动态目标限制为高光平均亮度的倍数（2.00x = 两倍）"
+
+msgid "Brightness below this is never compressed"
+msgstr "低于此值的亮度从不压缩"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "有明亮天空的场景更亮、更稳定（实验性）"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod 值"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "更看重细节丰富的像素，而非天空这类平坦区域（实验性）"
+
+msgid "Detail threshold value"
+msgstr "细节阈值的值"
+
+msgid "Sky"
+msgstr "天空"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "天空检测：大片明亮天空使场景变暗得更少；0 = 关"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "明亮区域最宽多少仍算作天空（越高越强）"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "低于此值的亮度山丘不做处理（15 = 1.5x）"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "介于最小和最大之间的山丘被部分去除（30 = 3.0x）"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "把对比度恢复（HSTM）保持在一个范围内"
+
+msgid "The top of that range"
+msgstr "该范围的上限"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "撤销 HSTM 造成的整体提亮（可能损失暗部细节）"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "撤销 HSTM 造成的整体压暗"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "在这段时间内平滑对比度恢复（HSTM），防止闪烁"

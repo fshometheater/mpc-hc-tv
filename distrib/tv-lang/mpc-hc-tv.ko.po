@@ -2801,3 +2801,191 @@ msgstr "없음"
 
 msgid "Frame rate"
 msgstr "프레임 속도"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s 변경   OK 목록   %s 다음 설정   뒤로 완료"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s 다음 설정   뒤로 완료"
+
+msgid "list"
+msgstr "목록"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "이 디스플레이에 맞게 HDR을 톤 매핑하거나, 그대로 디스플레이에 전달"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "패스스루: 영화의 HDR 메타데이터도 디스플레이로 보냄"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "디스플레이의 실제 최대 밝기: 톤 매핑의 가장 중요한 설정"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "디스플레이 최대치를 넘는 하이라이트를 압축하는 방식"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "사용자 지정 곡선이 기준으로 삼는 최대 밝기"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "사용자 지정 곡선의 확산 흰색 밝기"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "각 프레임의 밝기를 측정해 톤 매핑이 화면을 따라가게 함"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "아주 밝은 색이 밝기를 유지하려고 잃는 채도의 양"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "색을 디스플레이가 표시할 수 있는 범위 안에 유지"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "톤 매핑에서 화면 전체의 채도를 낮추는 정도. madVR 권장값은 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "밝은 하이라이트의 색: 높을수록 더 많이 유지. +5는 색역 롤오프를 끔"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "밝은 빨강 / 주황을 노랑 쪽으로 옮겨 불과 폭발이 너무 붉지 않게 함"
+
+msgid "Recovery"
+msgstr "복구"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "톤 매핑으로 평평해진 밝은 부분의 세부 묘사를 되살림"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "그 세부 묘사를 얼마나 되살릴지. 부자연스러우면 낮춤"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: 톤 매핑에서 잃은 국부 대비와 그림자 디테일을 복구 (프리셋)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "동적 톤 매핑이 어둡게 만든 그림자 디테일을 밝힘"
+
+msgid "Shadow recovery only if at least"
+msgstr "그림자 복구는 최소한 다음일 때만"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "최소한 이 비율의 픽셀이 아래 값보다 어두울 때만 그림자를 완전히 복구"
+
+msgid "... of the pixels are below"
+msgstr "... 의 픽셀이 다음보다 낮음"
+
+msgid "How dark those pixels must be"
+msgstr "그 픽셀이 얼마나 어두워야 하는지"
+
+msgid "Clipping and output"
+msgstr "클리핑 및 출력"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "장면에서 가장 밝은 픽셀의 아주 작은 부분을 잘라 압축할 양을 줄임. 값은 그 강도"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "4000니트를 넘는 부분을 모두 자름 (마스터링 디스플레이 최대치가 더 높으면 그 이상)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "각 픽셀의 밝기를 판단하는 다른 방법: 채도 높은 색이 덜 압축됨"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "톤 매핑한 화면을 SDR 대신 HDR로 보냄 (HDR 디스플레이용)"
+
+msgid "No scene change if APL is within"
+msgstr "APL이 이 범위 안이면 장면 전환 없음"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "평균 밝기가 이만큼 가까이 유지되는 동안은 새 장면이 아님 (퍼센트 또는 니트)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "같은 내용을 니트 단위 밝기 차이로 지정"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "이보다 낮으면 장면 전환으로 보지 않음 (장면 변화 척도 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "이보다 높으면 항상 장면 전환 (장면 변화 척도 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "그 사이에서는 척도 1을 이 값과 비교 (x10: 32는 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "그 사이에서는 척도 2를 이 값과 비교 (x10: 32는 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "APL 차이에 맞춰 장면 전환 감지 조정"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "장면 전환을 찾을 때 평균 밝기 차이도 반영"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "톤 매핑 곡선의 모양: 곡선마다 하이라이트를 다르게 압축"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "곡선의 기울기: 높을수록 강렬하고 대비가 큼"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "대신 madVR 곡선 편집기에서 만든 곡선을 사용"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "목표 니트가 거의 변하지 않을 때의 적응 속도"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "목표 니트가 대략 이만큼 바뀔 때의 적응 속도"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "빠른 밝기 변화를 madVR이 얼마나 눈에 띈다고 보는지: 높을수록 차분하고 느린 변화"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "장면마다 목표 니트를 고름. 값이 높을수록 HDR 효과가 강함"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "장면의 최대치를 동적 목표에서 제외 (조금 더 밝음)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "동적 목표를 하이라이트 평균 밝기의 배수로 제한 (2.00x = 두 배)"
+
+msgid "Brightness below this is never compressed"
+msgstr "이보다 어두운 부분은 압축하지 않음"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "밝은 하늘이 있는 장면을 더 밝고 안정적으로 (실험적)"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod 값"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "하늘처럼 평평한 픽셀보다 디테일이 많은 픽셀을 더 중시 (실험적)"
+
+msgid "Detail threshold value"
+msgstr "디테일 임계값 값"
+
+msgid "Sky"
+msgstr "하늘"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "하늘 감지: 크고 밝은 하늘이 장면을 덜 어둡게 함. 0 = 끔"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "하늘로 볼 밝은 영역의 최대 너비 (높을수록 강함)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "이보다 낮은 밝기 언덕은 건드리지 않음 (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "최소와 최대 사이의 언덕을 일부 제거 (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "대비 복구(HSTM)를 일정 범위 안에 유지"
+
+msgid "The top of that range"
+msgstr "그 범위의 상한"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "HSTM에 의한 전체 밝아짐을 되돌림 (그림자 디테일이 줄 수 있음)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "HSTM에 의한 전체 어두워짐을 되돌림"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "대비 복구(HSTM)를 이 시간 동안 부드럽게 하여 깜박임을 방지"

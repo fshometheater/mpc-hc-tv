@@ -2801,3 +2801,191 @@ msgstr "ללא"
 
 msgid "Frame rate"
 msgstr "קצב פריימים"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s שינוי   OK רשימה   %s ההגדרה הבאה   חזרה סיום"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s ההגדרה הבאה   חזרה סיום"
+
+msgid "list"
+msgstr "רשימה"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "מיפוי גוונים של HDR למסך הזה, או העברת ה-HDR למסך ללא שינוי"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "העברה ישירה: שליחת המטא-נתונים של ה-HDR של הסרט גם למסך"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "בהירות השיא האמיתית של המסך שלך: ההגדרה העיקרית של מיפוי הגוונים"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "איך נדחסים אזורים בהירים שמעל שיא המסך"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "בהירות השיא שעבורה נבנתה העקומה המותאמת"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "בהירות הלבן המפוזר עבור העקומה המותאמת"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "מודד את הבהירות של כל פריים, כדי שמיפוי הגוונים יעקוב אחרי התמונה"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "כמה רוויה צבעים בהירים מאוד מאבדים כדי לשמור על הבהירות שלהם"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "שומר את הצבעים בתוך מה שהמסך יכול להציג"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "כמה כל התמונה מאבדת רוויה במיפוי הגוונים; madVR ממליץ על 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "צבע באזורים בהירים: ערך גבוה שומר יותר; +5 מכבה את הקיטום הרך של מרחב הצבע"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "מסיט אדום / כתום בהיר לכיוון צהוב, כדי שאש ופיצוצים לא ייראו אדומים מדי"
+
+msgid "Recovery"
+msgstr "שחזור"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "מחזיר פרטים עדינים באזורים בהירים שמיפוי הגוונים משטיח"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "כמה מהפרטים האלה חוזרים; להוריד אם זה נראה מלאכותי"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: משחזר ניגודיות מקומית ופרטי צללים שאבדו במיפוי הגוונים (הגדרות מוכנות)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "מבהיר פרטי צללים שמיפוי גוונים דינמי מכהה"
+
+msgid "Shadow recovery only if at least"
+msgstr "שחזור צללים רק אם לפחות"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "שחזור צללים מלא רק כשלפחות חלק זה מהפיקסלים כהה מהערך שלמטה"
+
+msgid "... of the pixels are below"
+msgstr "... מהפיקסלים מתחת ל-"
+
+msgid "How dark those pixels must be"
+msgstr "כמה כהים הפיקסלים האלה צריכים להיות"
+
+msgid "Clipping and output"
+msgstr "קיטום ופלט"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "קוטם חלק זעיר מהפיקסלים הבהירים ביותר בסצנה, כדי שיהיה פחות לדחוס; הערך הוא העוצמה"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "קוטם כל מה שמעל 4000 ניט (או מעל שיא מסך המאסטרינג אם הוא גבוה יותר)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "דרך אחרת להעריך את הבהירות של כל פיקסל: צבעים רוויים נדחסים פחות"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "שולח את התמונה אחרי מיפוי הגוונים כ-HDR במקום SDR, למסכי HDR"
+
+msgid "No scene change if APL is within"
+msgstr "ללא החלפת סצנה אם APL בטווח"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "לא סצנה חדשה כל עוד הבהירות הממוצעת נשארת קרובה כל כך (אחוזים או ניט)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "אותו הדבר כהפרש בהירות בניט"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "מתחת לזה, אף פעם לא חיתוך סצנה (מדד החלפת סצנה 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "מעל לזה, תמיד חיתוך סצנה (מדד החלפת סצנה 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "בין לבין, מדד 1 נשקל מול זה (x10: 32 פירושו 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "בין לבין, מדד 2 נשקל מול זה (x10: 32 פירושו 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "התאמת זיהוי חיתוכי סצנה להפרשי APL"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "מתחשב בהפרשי הבהירות הממוצעת בחיפוש חיתוכי סצנה"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "צורת עקומת מיפוי הגוונים: כל אחת דוחסת אזורים בהירים אחרת"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "תלילות העקומה: גבוה יותר = חזק יותר, עם יותר ניגודיות"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "משתמש במקום זאת בעקומות מעורך העקומות של madVR"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "מהירות ההסתגלות כשניט היעד כמעט לא משתנה"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "מהירות ההסתגלות כשניט היעד משתנה בערך בכמות הזו"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "כמה גלוי madVR מעריך שינוי בהירות מהיר: גבוה יותר = שינויים רגועים ואיטיים יותר"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "בוחר את ניט היעד לכל סצנה; ערך גבוה יותר נותן יותר אפקט HDR"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "משאיר את שיא הסצנה מחוץ ליעד הדינמי (מעט בהיר יותר)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "מגביל את היעד הדינמי לכפולה של הבהירות הממוצעת של האזורים הבהירים (2.00x = פי שניים)"
+
+msgid "Brightness below this is never compressed"
+msgstr "בהירות מתחת לזה לעולם לא נדחסת"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "סצנות בהירות ויציבות יותר עם שמיים בהירים (ניסיוני)"
+
+msgid "FALL highlight mod value"
+msgstr "ערך FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "סופר פיקסלים עשירים בפרטים יותר מאשר שטוחים כמו שמיים (ניסיוני)"
+
+msgid "Detail threshold value"
+msgstr "ערך סף הפרטים"
+
+msgid "Sky"
+msgstr "שמיים"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "זיהוי שמיים: שמיים גדולים ובהירים מכהים פחות את הסצנה; 0 = כבוי"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "כמה רחב יכול להיות אזור בהיר כדי להיחשב שמיים (גבוה יותר = חזק יותר)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "גבעות בהירות נמוכות מזה לא משתנות (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "גבעות בין מינ' למקס' מוסרות בחלקן (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "שומר את שחזור הניגודיות (HSTM) בתוך טווח"
+
+msgid "The top of that range"
+msgstr "הקצה העליון של הטווח הזה"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "מבטל הבהרה כללית של HSTM (עלול לעלות בפרטי צללים)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "מבטל הכהיה כללית של HSTM"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "מחליק את שחזור הניגודיות (HSTM) לאורך הזמן הזה, נגד הבהוב"

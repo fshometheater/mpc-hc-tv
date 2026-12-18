@@ -2801,3 +2801,191 @@ msgstr "لا شيء"
 
 msgid "Frame rate"
 msgstr "معدل الإطارات"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s تغيير   OK القائمة   %s الإعداد التالي   رجوع تم"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s الإعداد التالي   رجوع تم"
+
+msgid "list"
+msgstr "القائمة"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "تعيين نغمات HDR لهذه الشاشة، أو تمريره إلى الشاشة دون تغيير"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "تمرير مباشر: إرسال بيانات HDR الوصفية للفيلم إلى الشاشة أيضًا"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "ذروة السطوع الحقيقية لشاشتك: الإعداد الرئيسي لتعيين النغمات"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "كيف تُضغط الإضاءات العالية فوق ذروة الشاشة"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "ذروة السطوع التي صُنع لها المنحنى المخصص"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "سطوع الأبيض المنتشر للمنحنى المخصص"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "يقيس سطوع كل إطار، ليتبع تعيين النغمات الصورة"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "كم تفقد الألوان الساطعة جدًا من تشبعها لتحافظ على سطوعها"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "يُبقي الألوان ضمن ما تستطيع الشاشة عرضه"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "مقدار تقليل تشبع الصورة كلها في تعيين النغمات؛ يوصي madVR بـ 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "اللون في الإضاءات العالية: القيمة الأعلى تحفظ أكثر؛ +5 يوقف القص الناعم لنطاق الألوان"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "يحرّك الأحمر / البرتقالي الساطع نحو الأصفر، كي لا تصبح النار والانفجارات حمراء أكثر من اللازم"
+
+msgid "Recovery"
+msgstr "الاستعادة"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "يعيد التفاصيل الدقيقة في المناطق الساطعة التي يسطّحها تعيين النغمات"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "كم يعود من هذه التفاصيل؛ اخفضه إذا بدا مصطنعًا"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: يستعيد التباين المحلي وتفاصيل الظلال المفقودة في تعيين النغمات (إعدادات جاهزة)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "يفتّح تفاصيل الظلال التي يعتّمها تعيين النغمات الديناميكي"
+
+msgid "Shadow recovery only if at least"
+msgstr "استعادة الظلال فقط إذا كانت على الأقل"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "استعادة الظلال كاملة فقط عندما تكون هذه النسبة على الأقل من البكسلات أغمق من القيمة أدناه"
+
+msgid "... of the pixels are below"
+msgstr "... من البكسلات أقل من"
+
+msgid "How dark those pixels must be"
+msgstr "مدى العتمة المطلوبة لتلك البكسلات"
+
+msgid "Clipping and output"
+msgstr "القص والإخراج"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "يقص جزءًا ضئيلًا من ألمع بكسلات المشهد، ليقل ما يجب ضغطه؛ القيمة هي قوته"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "يقص كل ما فوق 4000 نت (أو فوق ذروة شاشة الإتقان إذا كانت أعلى)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "طريقة أخرى لتقدير سطوع كل بكسل: تُضغط الألوان المشبعة أقل"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "يرسل الصورة بعد تعيين النغمات بصيغة HDR بدل SDR، لشاشات HDR"
+
+msgid "No scene change if APL is within"
+msgstr "لا تغيير للمشهد إذا كان APL ضمن"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "ليس مشهدًا جديدًا ما دام متوسط السطوع قريبًا إلى هذا الحد (نسبة مئوية أو نت)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "الشيء نفسه كفرق سطوع بالنت"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "تحت هذا لا قطع للمشهد أبدًا (مقياس تغيير المشهد 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "فوق هذا قطع للمشهد دائمًا (مقياس تغيير المشهد 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "بينهما يُقارن المقياس 1 بهذا (x10: 32 تعني 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "بينهما يُقارن المقياس 2 بهذا (x10: 32 تعني 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "ضبط اكتشاف قطع المشاهد حسب فروق APL"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "يأخذ فروق متوسط السطوع في الحسبان عند البحث عن قطع المشاهد"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "شكل منحنى تعيين النغمات: كل منحنى يضغط الإضاءات العالية بطريقة مختلفة"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "انحدار المنحنى: الأعلى = أقوى، مع تباين أكبر"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "يستخدم بدلًا من ذلك المنحنيات المصنوعة في محرر المنحنيات في madVR"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "سرعة التكيف عندما يكاد نت الهدف لا يتغير"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "سرعة التكيف عندما يتغير نت الهدف بهذا القدر تقريبًا"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "مدى وضوح تغيّر السطوع السريع في تقدير madVR: الأعلى = تغيّرات أهدأ وأبطأ"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "يختار نت الهدف لكل مشهد؛ القيمة الأعلى تعطي تأثير HDR أكبر"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "يستبعد ذروة المشهد من الهدف الديناميكي (أسطع قليلًا)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "يحدّ الهدف الديناميكي بمضاعف لمتوسط سطوع الإضاءات العالية (2.00x = الضعف)"
+
+msgid "Brightness below this is never compressed"
+msgstr "السطوع تحت هذا لا يُضغط أبدًا"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "مشاهد أسطع وأكثر ثباتًا مع سماء ساطعة (تجريبي)"
+
+msgid "FALL highlight mod value"
+msgstr "قيمة FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "يعطي البكسلات الغنية بالتفاصيل وزنًا أكبر من المسطحة مثل السماء (تجريبي)"
+
+msgid "Detail threshold value"
+msgstr "قيمة عتبة التفاصيل"
+
+msgid "Sky"
+msgstr "السماء"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "اكتشاف السماء: السماء الكبيرة الساطعة تعتّم المشهد أقل؛ 0 = متوقف"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "مدى اتساع المنطقة الساطعة لتُعد سماء (الأعلى = أقوى)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "تلال السطوع الأدنى من هذا لا تُمس (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "التلال بين الأدنى والأقصى تُزال جزئيًا (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "يُبقي استعادة التباين (HSTM) ضمن نطاق"
+
+msgid "The top of that range"
+msgstr "الحد الأعلى لهذا النطاق"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "يلغي التفتيح العام الناتج عن HSTM (قد يكلّف تفاصيل الظلال)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "يلغي التعتيم العام الناتج عن HSTM"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "ينعّم استعادة التباين (HSTM) على مدى هذا الوقت، ضد الوميض"

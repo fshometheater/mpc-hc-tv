@@ -2801,3 +2801,191 @@ msgstr "ոչ մեկը"
 
 msgid "Frame rate"
 msgstr "Կադրերի հաճախականություն"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s փոխել   OK ցանկ   %s հաջորդ կարգավորումը   Հետ պատրաստ"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s հաջորդ կարգավորումը   Հետ պատրաստ"
+
+msgid "list"
+msgstr "ցանկ"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Կատարել HDR-ի տոնային քարտեզագրում այս էկրանի համար կամ փոխանցել այն էկրանին անփոփոխ"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Ուղիղ փոխանցում. էկրանին ուղարկել նաև ֆիլմի HDR մետատվյալները"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Ձեր էկրանի իրական առավելագույն պայծառությունը՝ տոնային քարտեզագրման հիմնական կարգավորումը"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Ինչպես են սեղմվում էկրանի առավելագույնից բարձր լուսավոր հատվածները"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Առավելագույն պայծառությունը, որի համար ստեղծված է հատուկ կորը"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Ցրված սպիտակի պայծառությունը հատուկ կորի համար"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Չափում է յուրաքանչյուր կադրի պայծառությունը, որպեսզի տոնային քարտեզագրումը հետևի պատկերին"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Որքան հագեցվածություն են կորցնում շատ պայծառ գույները՝ պայծառությունը պահելու համար"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Գույները պահում է այն սահմաններում, որ էկրանը կարող է ցույց տալ"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Որքան է ամբողջ պատկերի հագեցվածությունը նվազում տոնային քարտեզագրման ժամանակ. madVR-ը խորհուրդ է տալիս 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Գույնը պայծառ հատվածներում. ավելի բարձրը պահում է ավելին. +5-ն անջատում է գամմայի մեղմ սահմանափակումը"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Պայծառ կարմիրը / նարնջագույնը տեղաշարժում է դեպի դեղինը, որ կրակն ու պայթյունները չափազանց կարմիր չդառնան"
+
+msgid "Recovery"
+msgstr "Վերականգնում"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Վերադարձնում է պայծառ հատվածների նուրբ մանրամասները, որոնք տոնային քարտեզագրումը հարթեցնում է"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Այդ մանրամասներից որքանն է վերադառնում. իջեցրեք, եթե արհեստական է թվում"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM. վերականգնում է տոնային քարտեզագրման ժամանակ կորած տեղային կոնտրաստը և ստվերների մանրամասները (նախադրվածքներ)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Լուսավորում է ստվերների մանրամասները, որոնք դինամիկ տոնային քարտեզագրումը մգացնում է"
+
+msgid "Shadow recovery only if at least"
+msgstr "Ստվերների վերականգնում միայն, եթե առնվազն"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Ստվերների լրիվ վերականգնում միայն, երբ պիքսելների առնվազն այս մասը ավելի մուգ է ներքևի արժեքից"
+
+msgid "... of the pixels are below"
+msgstr "... պիքսելներ ցածր են"
+
+msgid "How dark those pixels must be"
+msgstr "Որքան մուգ պետք է լինեն այդ պիքսելները"
+
+msgid "Clipping and output"
+msgstr "Կտրում և ելք"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Կտրում է տեսարանի ամենապայծառ պիքսելների շատ փոքր մասը, որպեսզի քիչ սեղմելու կարիք լինի. արժեքը դրա ուժգնությունն է"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Կտրում է ամեն ինչ 4000 նիթից բարձր (կամ մաստերինգի էկրանի առավելագույնից բարձր, եթե այն ավելի բարձր է)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Յուրաքանչյուր պիքսելի պայծառությունը գնահատելու այլ եղանակ. հագեցած գույներն ավելի քիչ են սեղմվում"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Տոնային քարտեզագրված պատկերն ուղարկում է HDR-ով՝ SDR-ի փոխարեն, HDR էկրանների համար"
+
+msgid "No scene change if APL is within"
+msgstr "Տեսարանի փոփոխություն չկա, եթե APL-ը սահմաններում է"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Նոր տեսարան չէ, քանի դեռ միջին պայծառությունը մնում է այսքան մոտ (տոկոս կամ նիթ)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Նույնը՝ որպես պայծառության տարբերություն նիթերով"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Սրանից ցածր երբեք տեսարանի կտրում չկա (տեսարանի փոփոխության չափ 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Սրանից բարձր միշտ տեսարանի կտրում է (տեսարանի փոփոխության չափ 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Միջակայքում 1-ին չափը համեմատվում է սրա հետ (x10. 32 նշանակում է 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Միջակայքում 2-րդ չափը համեմատվում է սրա հետ (x10. 32 նշանակում է 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Ճշգրտել տեսարանի կտրումների հայտնաբերումը ըստ APL-ի տարբերությունների"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Տեսարանի կտրումներ փնտրելիս հաշվի է առնում միջին պայծառության տարբերությունները"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Տոնային քարտեզագրման կորի ձևը. յուրաքանչյուրը յուրովի է սեղմում լուսավոր հատվածները"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Կորի զառիթափությունը. ավելի բարձր = ավելի ազդեցիկ, ավելի շատ կոնտրաստով"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Փոխարենը օգտագործում է madVR-ի կորերի խմբագրիչում ստեղծված կորերը"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Հարմարվելու արագությունը, երբ թիրախային նիթերը գրեթե չեն փոխվում"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Հարմարվելու արագությունը, երբ թիրախային նիթերը փոխվում են մոտավորապես այսքան"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Որքան տեսանելի է համարում madVR-ը պայծառության արագ փոփոխությունը. ավելի բարձր = ավելի հանգիստ, դանդաղ փոփոխություններ"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Ընտրում է թիրախային նիթերը յուրաքանչյուր տեսարանի համար. ավելի բարձր արժեքը տալիս է ավելի շատ HDR ազդեցություն"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Տեսարանի առավելագույնը չի ներառում դինամիկ թիրախում (մի փոքր ավելի պայծառ)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Սահմանափակում է դինամիկ թիրախը լուսավոր հատվածների միջին պայծառության բազմապատիկով (2.00x = կրկնակի)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Սրանից ցածր պայծառությունը երբեք չի սեղմվում"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Ավելի պայծառ, կայուն տեսարաններ պայծառ երկնքով (փորձնական)"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod արժեք"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Մանրամասներով պիքսելներին ավելի մեծ կշիռ է տալիս, քան հարթերին, ինչպես երկինքը (փորձնական)"
+
+msgid "Detail threshold value"
+msgstr "Մանրամասների շեմի արժեք"
+
+msgid "Sky"
+msgstr "Երկինք"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Երկնքի հայտնաբերում. մեծ պայծառ երկինքն ավելի քիչ է մգացնում տեսարանը. 0 = անջատված"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Որքան լայն կարող է լինել պայծառ հատվածը, որ համարվի երկինք (ավելի բարձր = ավելի ուժեղ)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Սրանից ցածր պայծառության բլուրները չեն փոխվում (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Նվազ. և առավ. միջև բլուրները մասամբ հեռացվում են (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Կոնտրաստի վերականգնումը (HSTM) պահում է որոշակի միջակայքում"
+
+msgid "The top of that range"
+msgstr "Այդ միջակայքի վերին սահմանը"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Չեղարկում է HSTM-ի ընդհանուր լուսավորումը (կարող է արժենալ ստվերների մանրամասներ)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Չեղարկում է HSTM-ի ընդհանուր մգացումը"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Հարթեցնում է կոնտրաստի վերականգնումը (HSTM) այս ժամանակում՝ թարթման դեմ"

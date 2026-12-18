@@ -2801,3 +2801,191 @@ msgstr "কোনোটি নয়"
 
 msgid "Frame rate"
 msgstr "ফ্রেম রেট"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s পরিবর্তন   OK তালিকা   %s পরের সেটিং   পিছনে সম্পন্ন"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s পরের সেটিং   পিছনে সম্পন্ন"
+
+msgid "list"
+msgstr "তালিকা"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "এই ডিসপ্লের জন্য HDR টোন ম্যাপ করুন, অথবা অপরিবর্তিত অবস্থায় ডিসপ্লেতে পাঠান"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "পাসথ্রু: সিনেমার HDR মেটাডেটাও ডিসপ্লেতে পাঠান"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "আপনার ডিসপ্লের আসল সর্বোচ্চ উজ্জ্বলতা: টোন ম্যাপিংয়ের প্রধান সেটিং"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "ডিসপ্লের সর্বোচ্চের ওপরের হাইলাইট কীভাবে সংকুচিত হয়"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "যে সর্বোচ্চ উজ্জ্বলতার জন্য কাস্টম কার্ভ তৈরি"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "কাস্টম কার্ভের জন্য বিচ্ছুরিত সাদার উজ্জ্বলতা"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "প্রতিটি ফ্রেমের উজ্জ্বলতা মাপে, যাতে টোন ম্যাপিং ছবিকে অনুসরণ করে"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "খুব উজ্জ্বল রং উজ্জ্বলতা ধরে রাখতে কতটা স্যাচুরেশন হারায়"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "রংগুলোকে ডিসপ্লে যা দেখাতে পারে তার মধ্যে রাখে"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "টোন ম্যাপিংয়ে পুরো ছবির স্যাচুরেশন কতটা কমে; madVR 50 % সুপারিশ করে"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "উজ্জ্বল হাইলাইটের রং: বেশি হলে বেশি থাকে; +5 গ্যামাটের নরম কাটা বন্ধ করে"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "উজ্জ্বল লাল / কমলাকে হলুদের দিকে সরায়, যাতে আগুন ও বিস্ফোরণ বেশি লাল না হয়"
+
+msgid "Recovery"
+msgstr "পুনরুদ্ধার"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "টোন ম্যাপিং যে উজ্জ্বল অংশের সূক্ষ্ম বিবরণ সমান করে দেয়, তা ফিরিয়ে আনে"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "সেই বিবরণের কতটা ফেরে; কৃত্রিম লাগলে কমান"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: টোন ম্যাপিংয়ে হারানো স্থানীয় কনট্রাস্ট ও ছায়ার বিবরণ ফেরায় (প্রিসেট)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "ডাইনামিক টোন ম্যাপিং যে ছায়ার বিবরণ অন্ধকার করে, তা উজ্জ্বল করে"
+
+msgid "Shadow recovery only if at least"
+msgstr "ছায়া পুনরুদ্ধার শুধু যদি অন্তত"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "পূর্ণ ছায়া পুনরুদ্ধার শুধু তখনই, যখন অন্তত এই অংশের পিক্সেল নিচের মানের চেয়ে অন্ধকার"
+
+msgid "... of the pixels are below"
+msgstr "... পিক্সেল নিচে থাকলে"
+
+msgid "How dark those pixels must be"
+msgstr "ওই পিক্সেলগুলো কতটা অন্ধকার হতে হবে"
+
+msgid "Clipping and output"
+msgstr "ক্লিপিং ও আউটপুট"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "দৃশ্যের সবচেয়ে উজ্জ্বল পিক্সেলের খুব ছোট অংশ কেটে দেয়, যাতে কম সংকোচন লাগে; মানটি এর শক্তি"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "4000 নিটের ওপরের সবকিছু কেটে দেয় (অথবা মাস্টারিং ডিসপ্লের সর্বোচ্চের ওপরে, যদি তা বেশি হয়)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "প্রতিটি পিক্সেলের উজ্জ্বলতা বিচারের আরেক উপায়: গাঢ় রং কম সংকুচিত হয়"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "টোন ম্যাপ করা ছবি SDR-এর বদলে HDR হিসেবে পাঠায়, HDR ডিসপ্লের জন্য"
+
+msgid "No scene change if APL is within"
+msgstr "APL সীমার মধ্যে থাকলে দৃশ্য বদল নয়"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "গড় উজ্জ্বলতা এতটা কাছাকাছি থাকলে নতুন দৃশ্য নয় (শতাংশ বা নিট)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "একই, নিটে উজ্জ্বলতার পার্থক্য হিসেবে"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "এর নিচে কখনো দৃশ্য কাট নয় (দৃশ্য বদলের মাপ 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "এর ওপরে সবসময় দৃশ্য কাট (দৃশ্য বদলের মাপ 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "মাঝামাঝি হলে মাপ 1 এর সঙ্গে তুলনা হয় (x10: 32 মানে 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "মাঝামাঝি হলে মাপ 2 এর সঙ্গে তুলনা হয় (x10: 32 মানে 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "APL পার্থক্য অনুযায়ী দৃশ্য কাট শনাক্তকরণ সামঞ্জস্য করুন"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "দৃশ্য কাট খোঁজার সময় গড় উজ্জ্বলতার পার্থক্য হিসাবে নেয়"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "টোন ম্যাপিং কার্ভের আকৃতি: প্রতিটি হাইলাইট আলাদাভাবে সংকুচিত করে"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "কার্ভের খাড়াভাব: বেশি = আরও জোরালো, বেশি কনট্রাস্ট"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "এর বদলে madVR-এর কার্ভ এডিটরে তৈরি কার্ভ ব্যবহার করে"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "লক্ষ্য নিট প্রায় না বদলালে মানিয়ে নেওয়ার গতি"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "লক্ষ্য নিট মোটামুটি এতটা বদলালে মানিয়ে নেওয়ার গতি"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "দ্রুত উজ্জ্বলতা বদলকে madVR কতটা চোখে পড়ার মতো ধরে: বেশি = শান্ত, ধীর বদল"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "প্রতিটি দৃশ্যের জন্য লক্ষ্য নিট বাছে; বেশি মান বেশি HDR প্রভাব দেয়"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "দৃশ্যের সর্বোচ্চকে ডাইনামিক লক্ষ্যের বাইরে রাখে (একটু বেশি উজ্জ্বল)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "ডাইনামিক লক্ষ্যকে হাইলাইটের গড় উজ্জ্বলতার গুণিতকে সীমিত রাখে (2.00x = দ্বিগুণ)"
+
+msgid "Brightness below this is never compressed"
+msgstr "এর নিচের উজ্জ্বলতা কখনো সংকুচিত হয় না"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "উজ্জ্বল আকাশসহ দৃশ্য আরও উজ্জ্বল ও স্থির (পরীক্ষামূলক)"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod মান"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "আকাশের মতো সমতল পিক্সেলের চেয়ে বিস্তারিত পিক্সেলকে বেশি গুরুত্ব দেয় (পরীক্ষামূলক)"
+
+msgid "Detail threshold value"
+msgstr "বিস্তারিতের সীমার মান"
+
+msgid "Sky"
+msgstr "আকাশ"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "আকাশ শনাক্তকরণ: বড় উজ্জ্বল আকাশ দৃশ্যকে কম অন্ধকার করে; 0 = বন্ধ"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "উজ্জ্বল অংশ কতটা চওড়া হলে আকাশ ধরা হয় (বেশি = জোরালো)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "এর চেয়ে নিচু উজ্জ্বলতার ঢিবি ছোঁয়া হয় না (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "ন্যূনতম ও সর্বোচ্চের মাঝের ঢিবি আংশিক সরানো হয় (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "কনট্রাস্ট পুনরুদ্ধার (HSTM) একটি সীমার মধ্যে রাখে"
+
+msgid "The top of that range"
+msgstr "সেই সীমার ওপরের প্রান্ত"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "HSTM-এর সামগ্রিক উজ্জ্বল করা বাতিল করে (ছায়ার বিবরণ হারাতে পারে)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "HSTM-এর সামগ্রিক অন্ধকার করা বাতিল করে"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "এই সময় জুড়ে কনট্রাস্ট পুনরুদ্ধার (HSTM) মসৃণ করে, ঝিকিমিকির বিরুদ্ধে"

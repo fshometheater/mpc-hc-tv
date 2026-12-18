@@ -1107,7 +1107,7 @@ msgid "Passthrough to display"
 msgstr "Передавать на дисплей"
 
 msgid "Tone map (pixel shaders)"
-msgstr "Тональная компрессия (пиксельные шейдеры)"
+msgstr "Тональная компрессия (пикс. шейдеры)"
 
 msgid "Tone map (external 3DLUT)"
 msgstr "Тональная компрессия (внешний 3DLUT)"
@@ -1956,7 +1956,7 @@ msgid "Pixel shaders"
 msgstr "Пиксельные шейдеры"
 
 msgid "None chosen (Play > Shaders)"
-msgstr "Не выбраны (Воспроизведение > Шейдеры)"
+msgstr "Не выбраны (Воспр. > Шейдеры)"
 
 msgid "LAV Video isn't playing anything"
 msgstr "LAV Video сейчас ничего не воспроизводит"
@@ -2801,3 +2801,191 @@ msgstr "нет"
 
 msgid "Frame rate"
 msgstr "Частота кадров"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s изменить   OK список   %s следующая настройка   Назад готово"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s следующая настройка   Назад готово"
+
+msgid "list"
+msgstr "список"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Применять тональную компрессию HDR для этого дисплея или передавать HDR дисплею без изменений"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Сквозная передача: отправлять дисплею и HDR-метаданные фильма"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Реальная пиковая яркость вашего дисплея: главная настройка тональной компрессии"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Как сжимаются света выше пика дисплея"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Пиковая яркость, для которой сделана пользовательская кривая"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Яркость диффузного белого для пользовательской кривой"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Измеряет яркость каждого кадра, чтобы тональная компрессия следовала за изображением"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Сколько насыщенности теряют очень яркие цвета, чтобы сохранить яркость"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Держит цвета в пределах того, что может показать дисплей"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Насколько всё изображение теряет насыщенность при тональной компрессии; madVR рекомендует 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Цвет в ярких светах: больше — сохраняется больше; +5 отключает плавное ограничение охвата"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Сдвигает яркий красный / оранжевый к жёлтому, чтобы огонь и взрывы не становились слишком красными"
+
+msgid "Recovery"
+msgstr "Восстановление"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Возвращает мелкие детали в ярких участках, которые тональная компрессия сглаживает"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Сколько этих деталей возвращается; уменьшите, если выглядит неестественно"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: восстанавливает локальный контраст и детали в тенях, потерянные при тональной компрессии (предустановки)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Высветляет детали в тенях, которые затемняет динамическая тональная компрессия"
+
+msgid "Shadow recovery only if at least"
+msgstr "Восстановление теней, только если не менее"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Полное восстановление теней, только если не менее этой доли пикселей темнее значения ниже"
+
+msgid "... of the pixels are below"
+msgstr "... пикселей ниже"
+
+msgid "How dark those pixels must be"
+msgstr "Насколько тёмными должны быть эти пиксели"
+
+msgid "Clipping and output"
+msgstr "Отсечение и вывод"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Отсекает крошечную долю самых ярких пикселей сцены, чтобы сжимать пришлось меньше; значение — сила"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Отсекает всё выше 4000 нит (или выше пика мастеринг-дисплея, если он выше)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Другой способ оценить яркость каждого пикселя: насыщенные цвета сжимаются меньше"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Отправляет изображение после тональной компрессии как HDR вместо SDR, для HDR-дисплеев"
+
+msgid "No scene change if APL is within"
+msgstr "Нет смены сцены, если APL в пределах"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Не новая сцена, пока средняя яркость остаётся настолько близкой (проценты или ниты)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "То же как разница яркости в нитах"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Ниже этого смены сцены нет никогда (мера смены сцены 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Выше этого смена сцены всегда (мера смены сцены 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Между ними мера 1 сравнивается с этим (x10: 32 означает 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Между ними мера 2 сравнивается с этим (x10: 32 означает 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Учитывать разницу APL при определении смены сцен"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Учитывает разницу средней яркости при поиске смены сцен"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Форма кривой тональной компрессии: каждая сжимает света по-своему"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Крутизна кривой: больше — ярче и с большим контрастом"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Использует вместо этого кривые из редактора кривых madVR"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Скорость подстройки, когда целевые ниты почти не меняются"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Скорость подстройки, когда целевые ниты меняются примерно на столько"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Насколько заметным madVR считает быстрое изменение яркости: больше — спокойнее, медленнее изменения"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Выбирает целевые ниты для каждой сцены; большее значение даёт больше эффекта HDR"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Не учитывает пик сцены в динамической цели (немного ярче)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Ограничивает динамическую цель кратным средней яркости светов (2.00x = вдвое)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Яркость ниже этого никогда не сжимается"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Более яркие и стабильные сцены с ярким небом (экспериментально)"
+
+msgid "FALL highlight mod value"
+msgstr "Значение FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Считает детализированные пиксели важнее плоских, таких как небо (экспериментально)"
+
+msgid "Detail threshold value"
+msgstr "Значение порога детализации"
+
+msgid "Sky"
+msgstr "Небо"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Определение неба: большое яркое небо меньше затемняет сцену; 0 = выкл."
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Насколько широким может быть яркий участок, чтобы считаться небом (больше — сильнее)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Холмы яркости ниже этого не затрагиваются (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Холмы между мин. и макс. частично убираются (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Держит восстановление контраста (HSTM) в пределах диапазона"
+
+msgid "The top of that range"
+msgstr "Верхняя граница этого диапазона"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Отменяет общее осветление от HSTM (может стоить деталей в тенях)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Отменяет общее затемнение от HSTM"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Сглаживает восстановление контраста (HSTM) за это время, против мерцания"

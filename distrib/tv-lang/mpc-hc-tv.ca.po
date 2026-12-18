@@ -2801,3 +2801,191 @@ msgstr "cap"
 
 msgid "Frame rate"
 msgstr "Fotogrames per segon"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s canvia   OK llista   %s paràmetre següent   Enrere fet"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s paràmetre següent   Enrere fet"
+
+msgid "list"
+msgstr "llista"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Aplicar mapatge de tons a l'HDR per a aquesta pantalla, o passar-lo a la pantalla sense tocar-lo"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Pas directe: envia també a la pantalla les metadades HDR de la pel·lícula"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "La lluminositat màxima real de la pantalla: el paràmetre principal del mapatge de tons"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Com es comprimeixen les llums altes per sobre del màxim de la pantalla"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "La lluminositat màxima per a la qual està feta la corba personalitzada"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Lluminositat del blanc difús per a la corba personalitzada"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Mesura la lluminositat de cada fotograma, perquè el mapatge de tons segueixi la imatge"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Quanta saturació perden els colors molt brillants per mantenir la seva lluminositat"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Manté els colors dins del que la pantalla pot mostrar"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Quant es dessatura tota la imatge en el mapatge de tons; madVR recomana un 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Color a les llums altes: més alt en conserva més; +5 desactiva l'atenuació de la gamma"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Desplaça el vermell / taronja brillant cap al groc, perquè el foc i les explosions no quedin massa vermells"
+
+msgid "Recovery"
+msgstr "Recuperació"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Recupera el detall fi de les zones brillants que el mapatge de tons aplana"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Quant d'aquest detall torna; abaixeu-lo si sembla artificial"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: restaura el contrast local i el detall de les ombres perduts en el mapatge de tons (predefinits)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Aclareix el detall de les ombres que el mapatge de tons dinàmic enfosqueix"
+
+msgid "Shadow recovery only if at least"
+msgstr "Recuperació de les ombres només si almenys"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Recuperació completa de les ombres només si almenys aquesta part dels píxels és més fosca que el valor de sota"
+
+msgid "... of the pixels are below"
+msgstr "... dels píxels estan per sota de"
+
+msgid "How dark those pixels must be"
+msgstr "Com de foscos han de ser aquests píxels"
+
+msgid "Clipping and output"
+msgstr "Retall i sortida"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Retalla una part mínima dels píxels més brillants d'una escena, per comprimir menys; el valor n'és la intensitat"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Retalla tot el que passi de 4000 nits (o del màxim de la pantalla de masterització si és més alt)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Una altra manera de valorar la lluminositat de cada píxel: els colors saturats es comprimeixen menys"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Envia la imatge amb mapatge de tons com a HDR en lloc d'SDR, per a pantalles HDR"
+
+msgid "No scene change if APL is within"
+msgstr "Sense canvi d'escena si l'APL és dins de"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "No és una escena nova mentre la lluminositat mitjana es mantingui així de propera (percentatge o nits)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "El mateix com a diferència de lluminositat en nits"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Per sota, mai no hi ha tall d'escena (mesura de canvi d'escena 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Per sobre, sempre hi ha tall d'escena (mesura de canvi d'escena 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Entremig, la mesura 1 es compara amb això (x10: 32 vol dir 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Entremig, la mesura 2 es compara amb això (x10: 32 vol dir 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Ajusta la detecció de talls d'escena a les diferències d'APL"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Fa que les diferències de lluminositat mitjana comptin en buscar talls d'escena"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Forma de la corba de mapatge de tons: cadascuna comprimeix les llums altes de manera diferent"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Pendent de la corba: més alt = més impacte, amb més contrast"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Fa servir en lloc seu les corbes fetes a l'editor de corbes de madVR"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Velocitat d'adaptació quan els nits objectiu gairebé no canvien"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Velocitat d'adaptació quan els nits objectiu canvien aproximadament això"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Com de visible considera madVR un canvi ràpid de lluminositat: més alt = canvis més calmats i lents"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Tria els nits objectiu per escena; un valor més alt dona més impacte HDR"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Deixa el màxim de l'escena fora de l'objectiu dinàmic (una mica més lluminós)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Limita l'objectiu dinàmic a un múltiple de la lluminositat mitjana de les llums altes (2.00x = el doble)"
+
+msgid "Brightness below this is never compressed"
+msgstr "La lluminositat per sota d'això no es comprimeix mai"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Escenes més lluminoses i estables amb cels clars (experimental)"
+
+msgid "FALL highlight mod value"
+msgstr "Valor de FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Compta més els píxels amb detall que els plans, com el cel (experimental)"
+
+msgid "Detail threshold value"
+msgstr "Valor del llindar de detall"
+
+msgid "Sky"
+msgstr "Cel"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Detecció del cel: els cels grans i clars enfosqueixen menys l'escena; 0 = desactivat"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Com d'ampla pot ser una zona clara per comptar com a cel (més alt = més fort)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Els turons de lluminositat més baixos que això no es toquen (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Els turons entre el mín. i el màx. s'eliminen en part (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Manté la recuperació del contrast (HSTM) dins d'un interval"
+
+msgid "The top of that range"
+msgstr "El límit superior d'aquest interval"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Desfà l'aclariment general de l'HSTM (pot costar detall a les ombres)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Desfà l'enfosquiment general de l'HSTM"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Suavitza la recuperació del contrast (HSTM) durant aquest temps, contra el parpelleig"

@@ -2801,3 +2801,191 @@ msgstr "geen"
 
 msgid "Frame rate"
 msgstr "Beeldfrequentie"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s wijzigen   OK lijst   %s volgende instelling   Terug klaar"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s volgende instelling   Terug klaar"
+
+msgid "list"
+msgstr "lijst"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "HDR voor dit scherm met tone mapping aanpassen, of onveranderd aan het scherm doorgeven"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Doorgeven: ook de HDR-metadata van de film naar het scherm sturen"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "De echte piekhelderheid van uw scherm: de belangrijkste tone-mapping-instelling"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Hoe hooglichten boven de piek van het scherm worden gecomprimeerd"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "De piekhelderheid waarvoor de aangepaste curve is gemaakt"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Helderheid van diffuus wit voor de aangepaste curve"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Meet de helderheid van elk beeld, zodat de tone mapping het beeld volgt"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Hoeveel zeer heldere kleuren aan verzadiging verliezen om hun helderheid te houden"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Houdt de kleuren binnen wat het scherm kan tonen"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Hoeveel het hele beeld bij tone mapping wordt ontverzadigd; madVR raadt 50 % aan"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Kleur in heldere hooglichten: hoger behoudt meer; +5 zet de gamut-roll-off uit"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Verschuift helder rood / oranje naar geel, zodat vuur en explosies niet te rood worden"
+
+msgid "Recovery"
+msgstr "Herstel"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Haalt fijne details terug in heldere delen die tone mapping vlak maakt"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Hoeveel van dat detail terugkomt; verlaag het als het kunstmatig oogt"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: herstelt lokaal contrast en schaduwdetail dat door tone mapping verloren gaat (voorinstellingen)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Licht schaduwdetail op dat dynamische tone mapping donkerder maakt"
+
+msgid "Shadow recovery only if at least"
+msgstr "Schaduwherstel alleen als minstens"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Volledig schaduwherstel alleen als minstens dit deel van de pixels donkerder is dan hieronder"
+
+msgid "... of the pixels are below"
+msgstr "... van de pixels onder"
+
+msgid "How dark those pixels must be"
+msgstr "Hoe donker die pixels moeten zijn"
+
+msgid "Clipping and output"
+msgstr "Afkappen en uitvoer"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Kapt een heel klein deel van de helderste pixels van een scène af, zodat er minder gecomprimeerd hoeft te worden; de waarde is de sterkte"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Kapt alles boven 4000 nits af (of boven de piek van het masteringscherm als die hoger is)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Een andere manier om de helderheid van elke pixel te beoordelen: verzadigde kleuren worden minder gecomprimeerd"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Stuurt het beeld na tone mapping als HDR in plaats van SDR, voor HDR-schermen"
+
+msgid "No scene change if APL is within"
+msgstr "Geen scènewissel als APL binnen"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Geen nieuwe scène zolang de gemiddelde helderheid zo dichtbij blijft (procent of nits)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Hetzelfde als helderheidsverschil in nits"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Hieronder nooit een scènesnede (scènewisselmaat 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Hierboven altijd een scènesnede (scènewisselmaat 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Daartussen wordt maat 1 hiertegen afgewogen (x10: 32 betekent 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Daartussen wordt maat 2 hiertegen afgewogen (x10: 32 betekent 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Scènesnededetectie aanpassen aan APL-verschillen"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Laat verschillen in gemiddelde helderheid meetellen bij het vinden van scènesneden"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Vorm van de tone-mapping-curve: elke curve comprimeert hooglichten anders"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Steilheid van de curve: hoger = krachtiger, met meer contrast"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Gebruikt in plaats daarvan de curven uit de curve-editor van madVR"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Aanpassingssnelheid als de doel-nits nauwelijks veranderen"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Aanpassingssnelheid als de doel-nits ongeveer zoveel veranderen"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Hoe zichtbaar madVR een snelle helderheidsverandering inschat: hoger = rustiger, tragere veranderingen"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Kiest de doel-nits per scène; een hogere waarde geeft meer HDR-effect"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Laat de piek van de scène buiten het dynamische doel (iets helderder)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Beperkt het dynamische doel tot een veelvoud van de gemiddelde helderheid van hooglichten (2.00x = het dubbele)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Helderheid hieronder wordt nooit gecomprimeerd"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Helderdere, rustigere scènes met heldere luchten (experimenteel)"
+
+msgid "FALL highlight mod value"
+msgstr "Waarde van FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Telt gedetailleerde pixels zwaarder dan vlakke zoals de lucht (experimenteel)"
+
+msgid "Detail threshold value"
+msgstr "Waarde van de detaildrempel"
+
+msgid "Sky"
+msgstr "Lucht"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Luchtdetectie: grote heldere luchten maken de scène minder donker; 0 = uit"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Hoe breed een helder gebied mag zijn om als lucht te tellen (hoger = sterker)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Helderheidsheuvels lager dan dit blijven onaangeroerd (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Heuvels tussen min. en max. worden deels verwijderd (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Houdt contrastherstel (HSTM) binnen een bereik"
+
+msgid "The top of that range"
+msgstr "De bovenkant van dat bereik"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Maakt algehele verheldering door HSTM ongedaan (kan schaduwdetail kosten)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Maakt algehele verdonkering door HSTM ongedaan"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Strijkt contrastherstel (HSTM) glad over deze tijd, tegen flikkeren"

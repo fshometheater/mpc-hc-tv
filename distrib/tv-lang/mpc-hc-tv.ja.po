@@ -1752,7 +1752,7 @@ msgid "TV options"
 msgstr "TV オプション"
 
 msgid "Press OK again to reset all TV options"
-msgstr "もう一度 OK を押すとすべての TV オプションをリセットします"
+msgstr "もう一度 OK ですべての TV オプションをリセット"
 
 msgid "Reset TV options to defaults"
 msgstr "TV オプションを既定値に戻す"
@@ -2801,3 +2801,191 @@ msgstr "なし"
 
 msgid "Frame rate"
 msgstr "フレームレート"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s 変更   OK リスト   %s 次の設定   戻る 完了"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s 次の設定   戻る 完了"
+
+msgid "list"
+msgstr "リスト"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "このディスプレイ向けに HDR をトーン マッピングするか、そのままディスプレイに渡す"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "パススルー: 映画の HDR メタデータもディスプレイに送る"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "ディスプレイの実際のピーク輝度: トーン マッピングで最も重要な設定"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "ディスプレイのピークを超えるハイライトの圧縮方法"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "カスタム カーブが想定しているピーク輝度"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "カスタム カーブの拡散白の明るさ"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "各フレームの明るさを測定し、トーン マッピングを映像に追従させる"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "非常に明るい色が明るさを保つために失う彩度の量"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "色をディスプレイが表示できる範囲に収める"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "トーン マッピングで映像全体の彩度を下げる量 (madVR の推奨は 50 %)"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "明るいハイライトの色: 高いほど多く残る。+5 で色域のロールオフをオフ"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "明るい赤 / オレンジを黄色寄りにし、炎や爆発が赤くなりすぎないようにする"
+
+msgid "Recovery"
+msgstr "回復"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "トーン マッピングで平坦になった明るい部分の細部を取り戻す"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "その細部をどれだけ戻すか。不自然に見えたら下げる"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: トーン マッピングで失われた局所コントラストとシャドウの細部を回復 (プリセット)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "動的トーン マッピングで暗くなったシャドウの細部を明るくする"
+
+msgid "Shadow recovery only if at least"
+msgstr "シャドウの回復は少なくとも次の場合のみ"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "少なくともこの割合のピクセルが下の値より暗いときだけ、シャドウを完全に回復"
+
+msgid "... of the pixels are below"
+msgstr "... のピクセルが次を下回る"
+
+msgid "How dark those pixels must be"
+msgstr "それらのピクセルがどれだけ暗い必要があるか"
+
+msgid "Clipping and output"
+msgstr "クリッピングと出力"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "シーンで最も明るいピクセルのごく一部をクリップし、圧縮を減らす。値はその強さ"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "4000 nit を超える部分をすべてクリップ (マスタリング ディスプレイのピークの方が高ければそれを超える部分)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "各ピクセルの明るさを判断する別の方法: 彩度の高い色の圧縮が少なくなる"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "トーン マッピング後の映像を SDR ではなく HDR で送る (HDR ディスプレイ向け)"
+
+msgid "No scene change if APL is within"
+msgstr "APL がこの範囲内ならシーン切り替えなし"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "平均輝度がこの範囲内にとどまる間は新しいシーンにしない (パーセントまたは nit)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "同じことを nit の輝度差で指定"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "これより下では決してシーン カットにしない (シーン変化の尺度 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "これより上では常にシーン カットにする (シーン変化の尺度 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "その間では尺度 1 をこの値と比べる (x10: 32 は 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "その間では尺度 2 をこの値と比べる (x10: 32 は 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "APL の差に合わせてシーン カット検出を調整"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "シーン カットを探すときに平均輝度の差も考慮する"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "トーン マッピング カーブの形: それぞれハイライトの圧縮方法が違う"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "カーブの傾き: 高いほどメリハリが強く、コントラストも上がる"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "代わりに madVR のカーブ エディターで作ったカーブを使う"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "目標 nit がほとんど変わらないときの適応速度"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "目標 nit がおよそこれだけ変わるときの適応速度"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "速い明るさの変化を madVR がどれだけ目立つと見なすか: 高いほど穏やかでゆっくりした変化"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "シーンごとに目標 nit を選ぶ。高い値ほど HDR の迫力が増す"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "シーンのピークを動的な目標に含めない (少し明るくなる)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "動的な目標をハイライトの平均輝度の倍数までに制限 (2.00x = 2 倍)"
+
+msgid "Brightness below this is never compressed"
+msgstr "これより暗い部分は圧縮しない"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "明るい空のあるシーンをより明るく安定させる (試験的)"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod の値"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "空のような平坦な部分より細部の多いピクセルを重視する (試験的)"
+
+msgid "Detail threshold value"
+msgstr "ディテールのしきい値の値"
+
+msgid "Sky"
+msgstr "空"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "空の検出: 大きな明るい空でシーンが暗くなりにくい。0 = オフ"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "空と見なす明るい領域の幅の上限 (高いほど強い)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "これより低い明るさの山には手を加えない (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "最小と最大の間の山を一部取り除く (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "コントラストの回復 (HSTM) を一定の範囲に保つ"
+
+msgid "The top of that range"
+msgstr "その範囲の上限"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "HSTM による全体の明るさの増加を打ち消す (シャドウの細部が失われることがある)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "HSTM による全体の暗さの増加を打ち消す"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "コントラストの回復 (HSTM) をこの時間でなめらかにし、ちらつきを防ぐ"

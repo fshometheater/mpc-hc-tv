@@ -2801,3 +2801,191 @@ msgstr "không"
 
 msgid "Frame rate"
 msgstr "Tốc độ khung hình"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s đổi   OK danh sách   %s cài đặt tiếp   Quay lại xong"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s cài đặt tiếp   Quay lại xong"
+
+msgid "list"
+msgstr "danh sách"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Ánh xạ tông màu HDR cho màn hình này, hoặc chuyển HDR nguyên vẹn sang màn hình"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Chuyển thẳng: gửi cả siêu dữ liệu HDR của phim sang màn hình"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Độ sáng đỉnh thực của màn hình: thiết lập chính của ánh xạ tông màu"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Cách nén vùng sáng vượt quá đỉnh của màn hình"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Độ sáng đỉnh mà đường cong tùy chỉnh được tạo cho"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Độ sáng của màu trắng khuếch tán cho đường cong tùy chỉnh"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Đo độ sáng từng khung hình, để ánh xạ tông màu bám theo hình ảnh"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Màu rất sáng mất bao nhiêu độ bão hòa để giữ độ sáng"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Giữ màu trong phạm vi màn hình có thể hiển thị"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Mức giảm bão hòa toàn bộ hình ảnh khi ánh xạ tông màu; madVR khuyên dùng 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Màu ở vùng sáng: cao hơn giữ lại nhiều hơn; +5 tắt việc cắt mềm gam màu"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Dịch đỏ / cam sáng về phía vàng, để lửa và vụ nổ không quá đỏ"
+
+msgid "Recovery"
+msgstr "Khôi phục"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Lấy lại chi tiết nhỏ ở vùng sáng bị ánh xạ tông màu làm phẳng"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Lấy lại bao nhiêu chi tiết đó; giảm nếu trông giả tạo"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: khôi phục tương phản cục bộ và chi tiết vùng tối bị mất do ánh xạ tông màu (cài đặt sẵn)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Làm sáng chi tiết vùng tối mà ánh xạ tông màu động làm tối đi"
+
+msgid "Shadow recovery only if at least"
+msgstr "Khôi phục vùng tối chỉ khi ít nhất"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Khôi phục vùng tối hoàn toàn chỉ khi ít nhất tỷ lệ điểm ảnh này tối hơn giá trị bên dưới"
+
+msgid "... of the pixels are below"
+msgstr "... điểm ảnh ở dưới"
+
+msgid "How dark those pixels must be"
+msgstr "Các điểm ảnh đó phải tối đến mức nào"
+
+msgid "Clipping and output"
+msgstr "Cắt và đầu ra"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Cắt một phần rất nhỏ các điểm ảnh sáng nhất của cảnh, để phải nén ít hơn; giá trị là cường độ"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Cắt mọi thứ trên 4000 nit (hoặc trên đỉnh của màn hình mastering nếu cao hơn)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Một cách khác để đánh giá độ sáng từng điểm ảnh: màu bão hòa được nén ít hơn"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Gửi hình ảnh sau ánh xạ tông màu dưới dạng HDR thay vì SDR, cho màn hình HDR"
+
+msgid "No scene change if APL is within"
+msgstr "Không đổi cảnh nếu APL trong khoảng"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Không phải cảnh mới khi độ sáng trung bình vẫn gần như vậy (phần trăm hoặc nit)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Như trên, tính theo chênh lệch độ sáng bằng nit"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Dưới mức này, không bao giờ là cắt cảnh (thước đo đổi cảnh 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Trên mức này, luôn là cắt cảnh (thước đo đổi cảnh 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Ở giữa, thước đo 1 được so với giá trị này (x10: 32 nghĩa là 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Ở giữa, thước đo 2 được so với giá trị này (x10: 32 nghĩa là 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Điều chỉnh nhận diện cắt cảnh theo chênh lệch APL"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Tính đến chênh lệch độ sáng trung bình khi tìm cắt cảnh"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Hình dạng đường cong ánh xạ tông màu: mỗi loại nén vùng sáng khác nhau"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Độ dốc đường cong: cao hơn = mạnh mẽ hơn, tương phản hơn"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Dùng các đường cong tạo trong trình chỉnh sửa đường cong của madVR thay thế"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Tốc độ thích ứng khi nit mục tiêu hầu như không đổi"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Tốc độ thích ứng khi nit mục tiêu thay đổi khoảng chừng này"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "madVR đánh giá thay đổi độ sáng nhanh dễ thấy đến mức nào: cao hơn = thay đổi êm và chậm hơn"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Chọn nit mục tiêu theo cảnh; giá trị cao hơn cho hiệu ứng HDR mạnh hơn"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Không tính đỉnh của cảnh vào mục tiêu động (sáng hơn một chút)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Giới hạn mục tiêu động ở bội số độ sáng trung bình của vùng sáng (2.00x = gấp đôi)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Độ sáng dưới mức này không bao giờ bị nén"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Cảnh có bầu trời sáng sẽ sáng hơn, ổn định hơn (thử nghiệm)"
+
+msgid "FALL highlight mod value"
+msgstr "Giá trị FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Coi trọng điểm ảnh nhiều chi tiết hơn vùng phẳng như bầu trời (thử nghiệm)"
+
+msgid "Detail threshold value"
+msgstr "Giá trị ngưỡng chi tiết"
+
+msgid "Sky"
+msgstr "Bầu trời"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Nhận diện bầu trời: bầu trời lớn và sáng ít làm tối cảnh hơn; 0 = tắt"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Vùng sáng rộng đến mức nào thì được tính là bầu trời (cao hơn = mạnh hơn)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Các đồi độ sáng thấp hơn mức này không bị đụng tới (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Các đồi giữa tối thiểu và tối đa bị loại bỏ một phần (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Giữ khôi phục độ tương phản (HSTM) trong một khoảng"
+
+msgid "The top of that range"
+msgstr "Giới hạn trên của khoảng đó"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Hoàn tác việc làm sáng tổng thể của HSTM (có thể mất chi tiết vùng tối)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Hoàn tác việc làm tối tổng thể của HSTM"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Làm mượt khôi phục độ tương phản (HSTM) trong khoảng thời gian này, chống nhấp nháy"

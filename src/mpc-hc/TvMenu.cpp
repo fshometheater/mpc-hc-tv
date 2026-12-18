@@ -1568,6 +1568,7 @@ namespace
         int col = 0;                      // two-column submenus: 0 left, 1 right
         bool paired = false;              // shown inside the on/off row just above it (OK on/off,
                                           // Left / Right change this value while it's on)
+        LPCWSTR help = nullptr;           // one short line under the list while it's focused
         bool slider = false;              // List: an ordered list (numbers): a slider while its value is picked
         bool zeroOff = false;             // madVR has no on / off of its own: the number 0 is "off". The Bool reads
                                           // value != 0; off writes 0, on writes the last value back (MadVrLastOn)
@@ -1581,6 +1582,12 @@ namespace
         {
             MadVrSettingDef d = *this;
             d.paired = true;
+            return d;
+        }
+        MadVrSettingDef Help(LPCWSTR text) const
+        {
+            MadVrSettingDef d = *this;
+            d.help = text;
             return d;
         }
         MadVrSettingDef Slider() const
@@ -1704,30 +1711,36 @@ namespace
         // --- root: frame matching (the rest of the root is built in BuildRows)
         add(MvBool(MvRoot, L"displayModes\\enableDisplayModeChanger", L"Frame matching"));
 
-        // --- HDR, laid out like madVR's "hdr" page: left column = mode, tone mapping, scene
-        // detection, HSTM; right column = curve, brightness speed, dynamic. Custom gamut and 3DLUT
-        // tone mapping are left out. An on/off with a number is one row (the number is Paired()).
+        // --- HDR, grouped like madVR's own "hdr" page: left column = mode, tone mapping, recovery, clipping and
+        // output, scene detection; right column = curve, brightness adjustment speed, dynamic, sky, HSTM. Custom gamut
+        // and 3DLUT tone mapping are left out. An on/off with a number is one row (the number is Paired()). Help: one
+        // short line each, shown under the list (from madshi's notes on these options and madVR's own layout).
         const auto tmOn = [&](MadVrSettingDef d) { return d.If(L"hdr\\hdrMode", tm, true); };
         add(MvChoice(MvHdr, L"hdr\\hdrMode", L"HDR",
                      { { L"auto", L"Let madVR decide" }, { L"passthrough", L"Passthrough to display" },
                        { L"toneMapMath", L"Tone map (pixel shaders)" } },
-                     { { L"toneMap3dlut", L"Tone map (external 3DLUT)" } }));
-        add(MvBool(MvHdr, L"hdr\\sendHdrMetadata", L"Send HDR metadata to the display").If(L"hdr\\hdrMode", tm));
+                     { { L"toneMap3dlut", L"Tone map (external 3DLUT)" } })
+                .Help(L"Tone map HDR for this display, or pass it to the display untouched"));
+        add(MvBool(MvHdr, L"hdr\\sendHdrMetadata", L"Send HDR metadata to the display").If(L"hdr\\hdrMode", tm)
+                .Help(L"Passthrough: also send the film's HDR metadata to the display"));
         add(tmOn(MvHead(MvHdr, L"Tone mapping")));
         {
             MadVrSettingDef d = MvInt(MvHdr, L"hdr\\hdrNits", L"Display peak luminance", 20, 10000, 5, L" nits");
             d.bigFrom = 1000;
             d.bigStep = 100;
-            add(tmOn(d));
+            add(tmOn(d).Help(L"Your display's real peak brightness: the main tone mapping setting"));
         }
         // the 0.92.17 release's own tone mapping options (its test builds replaced them; each page shows only
         // what the installed madVR reports, so these show with the release and the newer ones with test builds)
         // (item lists from the release's own settings dialog, madHcCtrl.exe)
-        add(tmOn(MvIndex(MvHdr, L"hdr\\hdrToneMapCurve", L"Tone mapping curve", Names({ L"clipping", L"BT.2390", L"Arve custom curve" }))));
-        add(MvInt(MvHdr, L"hdr\\hdrToneMapCustomCurveNits", L"Custom curve peak nits", 1, 10000, 10, L" nits").If(L"hdr\\hdrToneMapCurve", L"2"));
+        add(tmOn(MvIndex(MvHdr, L"hdr\\hdrToneMapCurve", L"Tone mapping curve", Names({ L"clipping", L"BT.2390", L"Arve custom curve" })))
+                .Help(L"How highlights above the display's peak are compressed"));
+        add(MvInt(MvHdr, L"hdr\\hdrToneMapCustomCurveNits", L"Custom curve peak nits", 1, 10000, 10, L" nits").If(L"hdr\\hdrToneMapCurve", L"2")
+                .Help(L"The peak brightness the custom curve is made for"));
         add(MvInt(MvHdr, L"hdr\\hdrToneMapCustomCurveDiffuseWhite", L"Custom curve diffuse white", 1, 10000, 10, L" nits")
-                .If(L"hdr\\hdrToneMapCurve", L"2"));
-        add(tmOn(MvBool(MvHdr, L"hdr\\hdrMeasureFrameNits", L"Measure each frame's peak luminance")));
+                .If(L"hdr\\hdrToneMapCurve", L"2").Help(L"Brightness of diffuse white for the custom curve"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\hdrMeasureFrameNits", L"Measure each frame's peak luminance"))
+                .Help(L"Measures each frame's brightness, so tone mapping follows the picture"));
         {
             std::vector<CStringW> desat = { L"0%" };
             for (LPCWSTR scale : { L"10,000 nits", L"static metadata", L"measured peak" }) {
@@ -1737,56 +1750,71 @@ namespace
                     desat.push_back(s);
                 }
             }
-            add(tmOn(MvIndex(MvHdr, L"hdr\\hdrDesatControl", L"Desaturation", std::move(desat))));
+            add(tmOn(MvIndex(MvHdr, L"hdr\\hdrDesatControl", L"Desaturation", std::move(desat)))
+                    .Help(L"How much very bright colours lose saturation to keep their brightness"));
         }
-        add(tmOn(MvBool(MvHdr, L"hdr\\hdrLimitGamutBool", L"Limit gamut")));
-        add(tmOn(MvIndex(MvHdr, L"hdr\\bakedInDesat", L"Global desaturation", pct(0, 200, 10, L" (recommended)"))).Slider());
+        add(tmOn(MvBool(MvHdr, L"hdr\\hdrLimitGamutBool", L"Limit gamut")).Help(L"Keeps colours inside what the display can show"));
+        add(tmOn(MvIndex(MvHdr, L"hdr\\bakedInDesat", L"Global desaturation", pct(0, 200, 10, L" (recommended)"))).Slider()
+                .Help(L"How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\highlightSat", L"Highlight saturation",
-                         Names({ L"-4", L"-3", L"-2", L"-1", L"balanced", L"+1", L"+2", L"+3", L"+4", L"+5" }))).Slider());
+                         Names({ L"-4", L"-3", L"-2", L"-1", L"balanced", L"+1", L"+2", L"+3", L"+4", L"+5" }))).Slider()
+                .Help(L"Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrHueShift", L"Color tweaks for fire & explosions",
-                         Names({ L"high strength", L"balanced", L"disabled" }))));
+                         Names({ L"high strength", L"balanced", L"disabled" })))
+                .Help(L"Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"));
+        add(tmOn(MvHead(MvHdr, L"Recovery")));
         // the release calls it "highlight recovery strength" (none ... are you nuts!?), test build 210 "highlight
         // recovery filter"; the same six levels in both
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrHighlightRecovery", L"Highlight recovery",
-                         Names({ L"disabled", L"low", L"medium", L"high", L"very high", L"are you nuts!?" }))));
-        add(tmOn(MvInt(MvHdr, L"hdr\\hdrHighlightRecoveryStrength", L"Highlight recovery strength", 0, 1000, 5)));
+                         Names({ L"disabled", L"low", L"medium", L"high", L"very high", L"are you nuts!?" })))
+                .Help(L"Brings back fine detail in bright areas that tone mapping flattens"));
+        add(tmOn(MvInt(MvHdr, L"hdr\\hdrHighlightRecoveryStrength", L"Highlight recovery strength", 0, 1000, 5))
+                .Help(L"How much of that detail comes back; lower it if it looks artificial"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrContrastRecovery", L"Contrast recovery",
                          Names({ L"disabled", L"Manni's L80", L"Soulnight's Mirror", L"Neo-XP's Equalizer", L"Fer15's old Medium",
                                  L"Neo-XP's 1.0 High", L"Log Very Low", L"Log Very Low - Low", L"Log Low", L"Log Low - Medium",
                                  L"Log Medium", L"Log Medium - High", L"Log High", L"Log High - Very High", L"Log Very High",
-                                 L"Log Very Very Low", L"Log Very Very Very Low" }))));
+                                 L"Log Very Very Low", L"Log Very Very Very Low" })))
+                .Help(L"HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrShadowRecovery", L"Shadow recovery",
-                         Names({ L"disabled", L"low", L"medium", L"high", L"very high", L"extreme", L"insane" }))));
-        add(tmOn(MvBool(MvHdr, L"hdr\\applyDynamicClipping", L"Dynamic clipping")));
-        add(MvInt(MvHdr, L"hdr\\dynamicRangeRecoveryStrength", L"Dynamic clipping value", 0, 100, 5).Paired());
-        add(tmOn(MvBool(MvHdr, L"hdr\\clip4000", L"Clip at 4000 nits")));
-        add(tmOn(MvBool(MvHdr, L"hdr\\useStim", L"Use \"Stim\" lum method")));
-        add(tmOn(MvBool(MvHdr, L"hdr\\hdrOutputHdr", L"Output video in HDR format")));
-        add(tmOn(MvHead(MvHdr, L"Scene detection")));
-        add(tmOn(MvBool(MvHdr, L"hdr\\noSceneChange", L"No scene change if APL within")));
-        add(MvInt(MvHdr, L"hdr\\nscPercent", L"percent", 0, 100, 1, L" %").Paired());
-        add(MvInt(MvHdr, L"hdr\\nscNits", L"... or nits", 0, 100, 1, L" nits").If(L"hdr\\noSceneChange", L"true"));
-        add(tmOn(MvInt(MvHdr, L"hdr\\M2Low2New", L"No scene cut if M2 <", 0, 1000, 1)));
-        add(tmOn(MvInt(MvHdr, L"hdr\\M1High", L"Definite cut if M1 >", 0, 10000, 5)));
-        add(tmOn(MvInt(MvHdr, L"hdr\\M1Thresh2New", L"M1 threshold", 0, 1000, 1)));
-        add(tmOn(MvInt(MvHdr, L"hdr\\M2Thresh2New", L"M2 threshold", 0, 1000, 1)));
-        add(tmOn(MvBool(MvHdr, L"hdr\\adjSceneCutApl", L"Adjust scene cut for APL")));
-
-        add(tmOn(MvHead(MvHdr, L"HSTM")));
-        add(tmOn(MvBool(MvHdr, L"hdr\\limitContrastRecovery", L"Limit HSTM (min)")));
-        add(MvInt(MvHdr, L"hdr\\limitContrastRecoveryMin", L"Limit HSTM min", 0, 1000, 5).Paired());
-        add(MvInt(MvHdr, L"hdr\\limitContrastRecoveryMax", L"Limit HSTM max", 0, 1000, 5).If(L"hdr\\limitContrastRecovery", L"true"));
-        add(tmOn(MvBool(MvHdr, L"hdr\\hstmNoBrighten", L"No brightening")));
-        add(tmOn(MvBool(MvHdr, L"hdr\\hstmNoDarken", L"No darkening")));
-        add(tmOn(MvBool(MvHdr, L"hdr\\flickerProtect", L"Flicker protection")));
-        add(MvInt(MvHdr, L"hdr\\flickerProtectMs", L"Flicker protection time", 0, 5000, 50, L" ms").Paired());
-        add(tmOn(MvBool(MvHdr, L"hdr\\dynShadowBoost", L"Shadow recovery only if % of pixels")));
+                         Names({ L"disabled", L"low", L"medium", L"high", L"very high", L"extreme", L"insane" })))
+                .Help(L"Lifts shadow detail that dynamic tone mapping darkens"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\dynShadowBoost", L"Shadow recovery only if at least"))
+                .Help(L"Full shadow recovery only when at least this share of the pixels is darker than below"));
         add(MvInt(MvHdr, L"hdr\\dynShadowBoostPercent", L"percent", 0, 100, 1, L" %").Paired());
-        add(MvInt(MvHdr, L"hdr\\dynShadowBoostNits", L"... are below", 0, 100, 1, L" nits").If(L"hdr\\dynShadowBoost", L"true"));
+        add(MvInt(MvHdr, L"hdr\\dynShadowBoostNits", L"... of the pixels are below", 0, 100, 1, L" nits").If(L"hdr\\dynShadowBoost", L"true")
+                .Help(L"How dark those pixels must be"));
+        add(tmOn(MvHead(MvHdr, L"Clipping and output")));
+        add(tmOn(MvBool(MvHdr, L"hdr\\applyDynamicClipping", L"Dynamic clipping"))
+                .Help(L"Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"));
+        add(MvInt(MvHdr, L"hdr\\dynamicRangeRecoveryStrength", L"Dynamic clipping value", 0, 100, 5).Paired());
+        add(tmOn(MvBool(MvHdr, L"hdr\\clip4000", L"Clip at 4000 nits"))
+                .Help(L"Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\useStim", L"Use \"Stim\" lum method"))
+                .Help(L"Another way to judge each pixel's brightness: saturated colours are compressed less"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\hdrOutputHdr", L"Output video in HDR format"))
+                .Help(L"Sends the tone mapped picture as HDR instead of SDR, for HDR displays"));
+        add(tmOn(MvHead(MvHdr, L"Scene detection")));
+        add(tmOn(MvBool(MvHdr, L"hdr\\noSceneChange", L"No scene change if APL is within"))
+                .Help(L"Not a new scene when the average brightness stays this close (percent or nits)"));
+        add(MvInt(MvHdr, L"hdr\\nscPercent", L"percent", 0, 100, 1, L" %").Paired());
+        add(MvInt(MvHdr, L"hdr\\nscNits", L"... or nits", 0, 100, 1, L" nits").If(L"hdr\\noSceneChange", L"true")
+                .Help(L"The same as a brightness difference in nits"));
+        add(tmOn(MvInt(MvHdr, L"hdr\\M2Low2New", L"No scene cut if M2 <", 0, 1000, 1))
+                .Help(L"Below this, never a scene cut (scene change measure 2)"));
+        add(tmOn(MvInt(MvHdr, L"hdr\\M1High", L"Definite cut if M1 >", 0, 10000, 5))
+                .Help(L"Above this, always a scene cut (scene change measure 1)"));
+        add(tmOn(MvInt(MvHdr, L"hdr\\M1Thresh2New", L"M1 threshold", 0, 1000, 1))
+                .Help(L"In between, measure 1 is weighed against this (x10: 32 means 3.2)"));
+        add(tmOn(MvInt(MvHdr, L"hdr\\M2Thresh2New", L"M2 threshold", 0, 1000, 1))
+                .Help(L"In between, measure 2 is weighed against this (x10: 32 means 3.2)"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\adjSceneCutApl", L"Adjust scene cut detection for APL differences"))
+                .Help(L"Lets differences in average brightness count when finding scene cuts"));
         // right column
         add(tmOn(MvHead(MvHdr, L"Curve")).Col(1));
         add(tmOn(MvIndex(MvHdr, L"hdr\\tmCurve", L"TM curve",
-                         Names({ L"pluto", L"mars", L"saturn", L"mercury", L"phoebe", L"ganymede", L"luna" }))).Col(1));
+                         Names({ L"pluto", L"mars", L"saturn", L"mercury", L"phoebe", L"ganymede", L"luna" }))).Col(1)
+                .Help(L"Shape of the tone mapping curve: each one compresses highlights differently"));
         {
             std::vector<CStringW> punch;
             for (int i = 1; i <= 20; i++) {
@@ -1794,23 +1822,31 @@ namespace
                 s.Format(L"%d", i);
                 punch.push_back(s);
             }
-            add(tmOn(MvIndex(MvHdr, L"hdr\\tmCurvePunch", L"Punch", punch)).Slider().Col(1));
+            add(tmOn(MvIndex(MvHdr, L"hdr\\tmCurvePunch", L"Punch", punch)).Slider().Col(1)
+                    .Help(L"Steepness of the curve: higher = punchier, with more contrast"));
         }
-        add(tmOn(MvBool(MvHdr, L"hdr\\useCustomTmCurves", L"Use custom TM curves")).Col(1));
+        add(tmOn(MvBool(MvHdr, L"hdr\\useCustomTmCurves", L"Use custom TM curves")).Col(1)
+                .Help(L"Uses the curves made in madVR's custom curve editor instead"));
         add(tmOn(MvHead(MvHdr, L"Brightness adjustment speed")).Col(1));
         const LPCWSTR speedIds[] = { L"hdr\\dif0speed2", L"hdr\\dif20speed2", L"hdr\\dif50speed2", L"hdr\\dif100speed2",
                                      L"hdr\\dif200speed2", L"hdr\\dif400speed2", L"hdr\\dif800speed2" };
         const LPCWSTR speedNames[] = { L"No difference", L"20% difference", L"50% difference", L"100% difference",
                                        L"200% difference", L"400% difference", L"800% difference" };
         for (int i = 0; i < 7; i++) {
-            add(tmOn(MvInt(MvHdr, speedIds[i], speedNames[i], 0, 5000, 5)).Col(1));
+            add(tmOn(MvInt(MvHdr, speedIds[i], speedNames[i], 0, 5000, 5)).Col(1)
+                    .Help(i == 0 ? L"Adaptation speed when the target nits barely change"
+                                 : L"Adaptation speed when the target nits change by about this much"));
         }
-        add(tmOn(MvInt(MvHdr, L"hdr\\flickerRiskMul", L"Flicker risk multiplier", 1, 100, 1)).Col(1));
+        add(tmOn(MvInt(MvHdr, L"hdr\\flickerRiskMul", L"Flicker risk multiplier", 1, 100, 1)).Col(1)
+                .Help(L"How visible madVR rates a quick brightness change: higher = calmer, slower changes"));
         add(tmOn(MvHead(MvHdr, L"Dynamic")).Col(1));
-        add(tmOn(MvBool(MvHdr, L"hdr\\applyTargetNitsSelection", L"Dynamic target nits")).Col(1));
+        add(tmOn(MvBool(MvHdr, L"hdr\\applyTargetNitsSelection", L"Dynamic target nits")).Col(1)
+                .Help(L"Picks the target nits per scene; a higher value gives more HDR punch"));
         add(MvInt(MvHdr, L"hdr\\dynamicTuning", L"Dynamic target nits value", 0, 500, 5).Paired().Col(1));
-        add(tmOn(MvBool(MvHdr, L"hdr\\dontAddPeakNits", L"Don't add peak nits")).Col(1));
-        add(tmOn(MvBool(MvHdr, L"hdr\\disableAvgH", L"avgHighlights ceiling", true, true)).Col(1));
+        add(tmOn(MvBool(MvHdr, L"hdr\\dontAddPeakNits", L"Don't add peak nits")).Col(1)
+                .Help(L"Leaves the scene's peak out of the dynamic target (a little brighter)"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\disableAvgH", L"avgHighlights ceiling", true, true)).Col(1)
+                .Help(L"Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"));
         {
             std::vector<int> v;
             std::vector<CStringW> n;
@@ -1822,7 +1858,8 @@ namespace
             }
             add(MvList(MvHdr, L"hdr\\avgHFactor", L"avgHighlights ceiling value", v, n).Paired().Slider().Col(1));
         }
-        add(tmOn(MvInt(MvHdr, L"hdr\\noComprLimit", L"No compression limit", 0, 1000, 5)).Col(1));
+        add(tmOn(MvInt(MvHdr, L"hdr\\noComprLimit", L"No compression limit", 0, 1000, 5)).Col(1)
+                .Help(L"Brightness below this is never compressed"));
         {
             // madVR stores each as one number, 0 = off: a switch (ours) and the value (1 = 90 % ... 10 = 0 %; 1 ... 20)
             std::vector<int> fallV;
@@ -1833,7 +1870,8 @@ namespace
                 fallV.push_back(i);
                 fallN.push_back(s);
             }
-            add(tmOn(MvBool(MvHdr, L"hdr\\fallHighlight", L"FALL highlight mod")).ZeroOff().Col(1));
+            add(tmOn(MvBool(MvHdr, L"hdr\\fallHighlight", L"FALL highlight mod")).ZeroOff().Col(1)
+                    .Help(L"Brighter, steadier scenes with bright skies (experimental)"));
             add(MvList(MvHdr, L"hdr\\fallHighlight", L"FALL highlight mod value", fallV, fallN).Paired().ZeroOff().Slider().Col(1));
             std::vector<int> detailV;
             std::vector<CStringW> detailN;
@@ -1843,13 +1881,32 @@ namespace
                 detailV.push_back(i);
                 detailN.push_back(s);
             }
-            add(tmOn(MvBool(MvHdr, L"hdr\\fallDetail", L"Detail threshold")).ZeroOff().Col(1));
+            add(tmOn(MvBool(MvHdr, L"hdr\\fallDetail", L"Detail threshold")).ZeroOff().Col(1)
+                    .Help(L"Counts detailed pixels more than flat ones such as skies (experimental)"));
             add(MvList(MvHdr, L"hdr\\fallDetail", L"Detail threshold value", detailV, detailN).Paired().ZeroOff().Slider().Col(1));
         }
-        add(tmOn(MvInt(MvHdr, L"hdr\\skyStrength", L"Sky strength", 0, 100, 1)).Col(1));
-        add(tmOn(MvInt(MvHdr, L"hdr\\maxSkyWidth", L"Sky max width", 0, 100, 1)).Col(1));
-        add(tmOn(MvInt(MvHdr, L"hdr\\minSky", L"Sky hill height min", 0, 100, 1)).Col(1));
-        add(tmOn(MvInt(MvHdr, L"hdr\\maxSky", L"Sky hill height max", 0, 100, 1)).Col(1));
+        add(tmOn(MvHead(MvHdr, L"Sky")).Col(1));
+        add(tmOn(MvInt(MvHdr, L"hdr\\skyStrength", L"Sky strength", 0, 100, 1)).Col(1)
+                .Help(L"Sky detection: big bright skies darken the scene less; 0 = off"));
+        add(tmOn(MvInt(MvHdr, L"hdr\\maxSkyWidth", L"Sky max width", 0, 100, 1)).Col(1)
+                .Help(L"How wide a bright area can be to count as sky (higher = stronger)"));
+        add(tmOn(MvInt(MvHdr, L"hdr\\minSky", L"Sky hill height min", 0, 100, 1)).Col(1)
+                .Help(L"Brightness hills lower than this aren't touched (15 = 1.5x)"));
+        add(tmOn(MvInt(MvHdr, L"hdr\\maxSky", L"Sky hill height max", 0, 100, 1)).Col(1)
+                .Help(L"Hills between min and max are partly removed (30 = 3.0x)"));
+        add(tmOn(MvHead(MvHdr, L"HSTM")).Col(1));
+        add(tmOn(MvBool(MvHdr, L"hdr\\limitContrastRecovery", L"Limit HSTM (min)")).Col(1)
+                .Help(L"Keeps contrast recovery (HSTM) within a range"));
+        add(MvInt(MvHdr, L"hdr\\limitContrastRecoveryMin", L"Limit HSTM min", 0, 1000, 5).Paired().Col(1));
+        add(MvInt(MvHdr, L"hdr\\limitContrastRecoveryMax", L"Limit HSTM max", 0, 1000, 5).If(L"hdr\\limitContrastRecovery", L"true").Col(1)
+                .Help(L"The top of that range"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\hstmNoBrighten", L"No brightening")).Col(1)
+                .Help(L"Undoes overall brightening by HSTM (can cost shadow detail)"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\hstmNoDarken", L"No darkening")).Col(1)
+                .Help(L"Undoes overall darkening by HSTM"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\flickerProtect", L"Flicker protection")).Col(1)
+                .Help(L"Smooths contrast recovery (HSTM) over this time, against flicker"));
+        add(MvInt(MvHdr, L"hdr\\flickerProtectMs", L"Flicker protection time", 0, 5000, 50, L" ms").Paired().Col(1));
         // --- Calibration
         add(MvChoice(MvCalibration, L"calibration\\calibrate", L"Calibration",
                      { { L"disable calibration controls for this display", L"Disabled" },
@@ -7039,6 +7096,7 @@ void CTvMenu::BuildRowsContent()
                         r.kind = RowKind::MadVrSetting;
                         r.text = MadVrLabel(i);
                         r.data = i;
+                        r.help = defs[i].help ? defs[i].help : L"";
                         const bool pair = (i + 1 < static_cast<int>(defs.size()) && defs[i + 1].paired && defs[i].kind == MvKind::Bool);
                         // prefix = the on / off part, value = the value part (empty while off)
                         if (pair) {
@@ -9409,6 +9467,16 @@ void CTvMenu::Render()
     UpdateBarPreview();
 }
 
+// Pages with a help line under the list (what the focused row does): TV options, backup, and madVR pages whose
+// settings have one
+bool CTvMenu::PageHasHelp() const
+{
+    if (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Backup || m_page == Page::BackupRestore) {
+        return true;
+    }
+    return m_page == Page::MadVR && std::any_of(m_rows.begin(), m_rows.end(), [](const Row& r) { return !r.help.IsEmpty(); });
+}
+
 int CTvMenu::MaxRows() const
 {
     if (!IsBandPage(m_page) && m_page != Page::SubStyle) {
@@ -9422,8 +9490,7 @@ int CTvMenu::MaxRows() const
     const int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
     const int pad = unit / 3;
     const int hintH = CTvMode::IsOn(TvOpt::KeyHints) ? unit * 7 / 10 : 0;
-    const int helpH = (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Backup ||
-                       m_page == Page::BackupRestore) ? unit * 8 / 10 : 0; // as RenderPanel
+    const int helpH = PageHasHelp() ? unit * 8 / 10 : 0; // as RenderPanel
     int bandTop = 0, bandBottom = 0;
     SettingsBand(outH, bandTop, bandBottom);
     const int avail = OnSubStylePage() ? outH * 62 / 100 : bandBottom - bandTop;
@@ -9758,8 +9825,7 @@ void CTvMenu::RenderPanel()
         m_bTagsReady = true;
     }
     // TV options pages: one line explaining the focused option, between the list and the key hints
-    const bool hasHelp = (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Backup ||
-                          m_page == Page::BackupRestore) && !compact;
+    const bool hasHelp = PageHasHelp() && !compact;
     const int helpH = hasHelp ? unit * 8 / 10 : 0;
     const int panelH = pad + titleH + listH + helpH + hintH + pad;
     // the help and hint lines change with the focus: they crossfade along with the two rows

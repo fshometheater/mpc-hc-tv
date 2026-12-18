@@ -483,6 +483,7 @@ private:
     void BuildRowsContent();
     int LineCount() const;     // lines of the tallest column
     int MaxRows() const;   // rows shown at once: 8, or about 80 % of the screen height for TV options
+    bool PageHasHelp() const;           // a help line under the list (TV options, backup, madVR pages with help)
     void Move(int delta, bool mayWrap = false); // mayWrap: a fresh Up / Down press (WrapAround option)
     void Activate();
     static bool IsChoiceRow(const Row& row);

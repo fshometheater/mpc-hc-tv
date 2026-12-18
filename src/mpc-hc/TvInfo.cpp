@@ -24,6 +24,7 @@
 #include "TvLang.h"
 #include "TvNvApi.h"
 #include "TvMadVrVersion.h"
+#include "TvMenu.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "MediaInfo/MediaInfoDLL.h"
@@ -648,6 +649,10 @@ namespace
         return bits.IsEmpty() ? chroma : (chroma.IsEmpty() ? bits + L"-bit" : chroma + kDot + bits + L"-bit");
     }
 
+    // Output colour space: what madVR sends while it plays SDR (Windows reports BT.709 for any SDR desktop, also when
+    // madVR sends BT.2020 or DCI-P3); otherwise what Windows reports (HDR, other renderers)
+    CStringW OutputColourSpaceFor(DXGI_COLOR_SPACE_TYPE cs, bool haveDxgi, bool madVr, bool hdrKnown, bool hdr, bool detail);
+
     CStringW OutputColourSpace(DXGI_COLOR_SPACE_TYPE cs)
     {
         switch (cs) {
@@ -660,6 +665,21 @@ namespace
             default:
                 return L"";
         }
+    }
+
+    CStringW OutputColourSpaceFor(DXGI_COLOR_SPACE_TYPE cs, bool haveDxgi, bool madVr, bool hdrKnown, bool hdr, bool detail)
+    {
+        const bool windowsHdr = haveDxgi && cs == DXGI_COLOR_SPACE_RGB_FULL_G2084_NONE_P2020;
+        if (madVr && !windowsHdr && !(hdrKnown && hdr)) {
+            const CStringW gamut = CTvMenu::Instance().MadVrSdrGamut();
+            if (!gamut.IsEmpty()) {
+                return gamut + kDot + L"SDR";
+            }
+        }
+        if (!haveDxgi) {
+            return L"";
+        }
+        return detail ? ColorSpaceName(cs) : OutputColourSpace(cs);
     }
 
     // LAV's codec name while bitstreaming ("truehd", "eac3", "dts") -> what the receiver shows
@@ -717,8 +737,9 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
         const DisplayInfo d = QueryDisplay(pMainFrame->m_pVideoWnd ? pMainFrame->m_pVideoWnd->m_hWnd : pMainFrame->m_hWnd);
         double refresh = d.refresh;
         SIZE mode = { d.width, d.height };
-        bool hdrKnown = false, hdr = false;
+        bool hdrKnown = false, hdr = false, madVr = false;
         if (CComPtr<IMadVRInfo> pMvr = FindInGraph<IMadVRInfo>(pMainFrame->m_graph.m_pGB)) {
+            madVr = true;
             double r = 0.0;
             if (SUCCEEDED(pMvr->GetDouble("refreshRate", &r)) && r > 0.0) {
                 refresh = r;
@@ -745,9 +766,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
             out = out.IsEmpty() ? bits : out + kDot + bits;
         }
         chip(row2, L"OUTPUT", out);
-        if (d.haveDxgi) {
-            chip(row2, L"COLOUR SPACE", OutputColourSpace(d.colorSpace));
-        }
+        chip(row2, L"COLOUR SPACE", OutputColourSpaceFor(d.colorSpace, d.haveDxgi, madVr, hdrKnown, hdr, false));
         // What actually goes over the cable (NVIDIA only): "YCbCr 4:2:2 . 12-bit . Limited"
         const NvSignal nv = QueryNvSignal(d.deviceName);
         if (nv.ok) {
@@ -953,9 +972,9 @@ void CTvInfo::AddDisplay(CMainFrame* pMainFrame, int level, std::vector<TvInfoLi
         CStringW bits;
         bits.Format(TvFmt(L"%d-bit"), d.bitsPerColor);
         Add(lines, L"Bit depth", bits);
-        if (level >= 1) {
-            Add(lines, L"Colour space", ColorSpaceName(d.colorSpace));
-        }
+    }
+    if (level >= 1) {
+        Add(lines, L"Colour space", OutputColourSpaceFor(d.colorSpace, d.haveDxgi, pMvr != nullptr, haveHdrOut, hdrOut, true));
     }
     if (level >= 1) {
         // The signal on the cable, from the NVIDIA driver (Windows doesn't report it)

@@ -2351,6 +2351,49 @@ CStringW CTvMenu::MadVrHdrSummary()
     return L"";
 }
 
+// The gamut madVR sends SDR video in, for the display in use (Info panel): its Calibration page's primaries
+// when "this display is already calibrated" ("BT.2020", "DCI-P3" ...), BT.709 when calibration controls are off
+// (what madVR assumes then), "" when not known (no madVR, the display not found, yCMS / 3DLUT, "something else")
+CStringW CTvMenu::MadVrSdrGamut()
+{
+    CComQIPtr<IMadVRSettings> s(m_pMadVr);
+    if (!s) {
+        return L"";
+    }
+    static CStringW device;
+    static ULONGLONG foundAt = 0;
+    const ULONGLONG now = GetTickCount64();
+    if (device.IsEmpty() || now - foundAt > 5000) { // the Info panel asks once a second; the display rarely changes
+        device = MadVrActiveDevice(nullptr);
+        foundAt = now;
+    }
+    if (device.IsEmpty()) {
+        return L"";
+    }
+    wchar_t buf[256] = L"";
+    int len = _countof(buf);
+    if (!s->SettingsGetString(device + L"\\calibration\\calibrate", buf, &len)) {
+        return L"";
+    }
+    if (_wcsicmp(buf, L"disable calibration controls for this display") == 0) {
+        return L"BT.709";
+    }
+    if (_wcsicmp(buf, L"this display is already calibrated") != 0) {
+        return L""; // yCMS / an external 3DLUT: the gamut is in there
+    }
+    buf[0] = 0;
+    len = _countof(buf);
+    if (!s->SettingsGetString(device + L"\\calibration\\displayPrimaries", buf, &len)) {
+        return L"";
+    }
+    CStringW primaries(buf);
+    const int paren = primaries.Find(L" (");
+    if (paren > 0) {
+        primaries = primaries.Left(paren); // "BT.2020 (UHD)" -> "BT.2020"
+    }
+    return (primaries.CompareNoCase(L"something else") == 0 || primaries.CompareNoCase(L"Auto") == 0) ? CStringW() : primaries;
+}
+
 // Full madVR path of a setting: below the display's device folder, or as given
 CStringW CTvMenu::MadVrPath(int index)
 {

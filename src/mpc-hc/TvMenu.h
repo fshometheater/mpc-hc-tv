@@ -308,6 +308,12 @@ private:
     bool m_bTagsMoving = false;
     ULONGLONG m_nTagStepAt = 0;
     float m_fTagStep = 1.0f;         // this frame's easing step (0..1)
+    // the panel easing to a new size on the same page (RenderPanel)
+    float m_fShownListH = -1.0f, m_fShownPanelW = -1.0f;
+    ULONGLONG m_nPanelEaseAt = 0;
+    bool m_bPanelEasing = false;
+    Page m_easePage = Page::None;
+    int m_nEaseSub = -1;
     float m_fTagListH = 0.0f;        // the list's height follows the number of lines
     int m_nTagFontH = 0;
     void StepModeTags();

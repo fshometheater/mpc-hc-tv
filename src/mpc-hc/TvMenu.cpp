@@ -1755,7 +1755,7 @@ namespace
         }
         add(tmOn(MvBool(MvHdr, L"hdr\\hdrLimitGamutBool", L"Limit gamut")).Help(L"Keeps colours inside what the display can show"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\bakedInDesat", L"Global desaturation", pct(0, 200, 10, L" (recommended)"))).Slider()
-                .Help(L"Desaturates the whole picture a little so bright colours look natural; 50 % is recommended"));
+                .Help(L"How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\highlightSat", L"Highlight saturation",
                          Names({ L"-4", L"-3", L"-2", L"-1", L"balanced", L"+1", L"+2", L"+3", L"+4", L"+5" }))).Slider()
                 .Help(L"Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"));

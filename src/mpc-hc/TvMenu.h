@@ -62,6 +62,7 @@ class CTvMenu
 {
 public:
     static CTvMenu& Instance();
+    CStringW MadVrSdrGamut();            // Info panel: the gamut madVR sends SDR in for this display ("BT.2020"), "" if unknown
 
     // Hooks called from CMainFrame (marked "// TV MODE" there).
     bool PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg);

@@ -1107,7 +1107,7 @@ msgid "Passthrough to display"
 msgstr "Передавать на дисплей"
 
 msgid "Tone map (pixel shaders)"
-msgstr "Тональная компрессия (пиксельные шейдеры)"
+msgstr "Тональная компрессия (пикс. шейдеры)"
 
 msgid "Tone map (external 3DLUT)"
 msgstr "Тональная компрессия (внешний 3DLUT)"
@@ -1956,7 +1956,7 @@ msgid "Pixel shaders"
 msgstr "Пиксельные шейдеры"
 
 msgid "None chosen (Play > Shaders)"
-msgstr "Не выбраны (Воспроизведение > Шейдеры)"
+msgstr "Не выбраны (Воспр. > Шейдеры)"
 
 msgid "LAV Video isn't playing anything"
 msgstr "LAV Video сейчас ничего не воспроизводит"

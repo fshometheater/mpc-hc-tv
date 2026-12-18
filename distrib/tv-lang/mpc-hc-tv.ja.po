@@ -1752,7 +1752,7 @@ msgid "TV options"
 msgstr "TV オプション"
 
 msgid "Press OK again to reset all TV options"
-msgstr "もう一度 OK を押すとすべての TV オプションをリセットします"
+msgstr "もう一度 OK ですべての TV オプションをリセット"
 
 msgid "Reset TV options to defaults"
 msgstr "TV オプションを既定値に戻す"

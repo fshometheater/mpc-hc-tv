@@ -4059,8 +4059,8 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
             } else if (hp.second == MvPartValue && listOf(row)) {
                 m_bMadVrAdjust = true; // picked but not changing: start changing it (arrows)
                 Render();
-            } else if (hp.second == MvPartValue || hp.second == MvPartStep) {
-                m_bMadVrAdjust = !m_bMadVrAdjust; // the picked value again: start / stop changing it
+            } else if ((hp.second == MvPartValue || hp.second == MvPartStep) && !m_bMadVrAdjust) {
+                m_bMadVrAdjust = true; // the picked value again: start changing it (while changing, a click does nothing)
                 Render();
             }
             return true;
@@ -4262,8 +4262,8 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
                 } else if (m_nMadVrPart == MvPartValue && !m_bMadVrCompact &&
                            MadVrHasList(m_rows[m_nFocus].data2 >= 0 ? m_rows[m_nFocus].data2 : m_rows[m_nFocus].data)) {
                     OpenChoices(m_rows[m_nFocus]); // a list of names (3 or more, no slider): all of them to pick from
-                } else {
-                    m_bMadVrAdjust = !m_bMadVrAdjust; // start / stop changing the value (step size)
+                } else if (!m_bMadVrAdjust) {
+                    m_bMadVrAdjust = true; // start changing the value (step size); while changing, OK does nothing: Back stops
                     Render();
                 }
             }
@@ -10505,7 +10505,7 @@ void CTvMenu::RenderPanel()
         if (m_nMadVrPart == MvPartValue && !m_bMadVrCompact && MadVrHasList(m_rows[m_nFocus].data2 >= 0 ? m_rows[m_nFocus].data2 : m_rows[m_nFocus].data)) {
             hint.Format(TvFmt(L"%s%s change   OK list   %s next setting   Back done"), kTriLeft, kTriRight, kArrowUpDown);
         } else {
-            hint.Format(TvFmt(L"%s%s %s   OK done   %s next setting"), kTriLeft, kTriRight,
+            hint.Format(TvFmt(L"%s%s %s   %s next setting   Back done"), kTriLeft, kTriRight,
                         TvText(m_nMadVrPart == MvPartStep ? L"step size" : L"change"), kArrowUpDown);
         }
     } else if (madVrRow && m_nMadVrPart >= 0) {

@@ -749,12 +749,13 @@ private:
     Page m_lastPanelPage = Page::None;
     int m_lastPanelScroll = -1, m_lastPanelSub = -1, m_lastPanelRows = -1;
     bool m_lastPanelCompact = false;
-    int m_nLastPartKey = 0, m_nLastPartFocus = -1; // madVR: the picked part last drawn (crossfade when changing starts / stops)
-    // madVR: another part of the active row picked: the old chip shrinks away while the new one grows (PartPick)
-    int m_nPartAnimPrev = -1, m_nPartAnimCur = -1, m_nPartAnimRow = -1;
-    ULONGLONG m_nPartAnimStart = 0;
+    // madVR chips: the picked part last drawn (row, part) and the one before while its chip shrinks away
+    int m_nPartAnimRow = -1, m_nPartAnimCur = -1, m_nPartAnimPrevRow = -1, m_nPartAnimPrev = -1, m_nPartAnimSub = -1;
+    ULONGLONG m_nPartAnimStart = 0; // 0 = nothing changing
     static ULONGLONG PartAnimMs();
-    float PartPick(int part) const;
+    float PartEase() const;
+    float PartPick(int row, int part) const;
+    float RowActive(int row) const;
     bool PartAnimating() const;
     // Transitions: the previous picture fades out (and drifts) while the new one comes in
     Shown m_oldShown;

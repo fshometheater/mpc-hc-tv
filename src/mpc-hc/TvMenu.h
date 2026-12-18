@@ -497,6 +497,8 @@ private:
     std::vector<CStringW> m_choices;
     std::vector<int> m_choiceValues;     // what each one stands for (option / LAV value, renderer, device index)
     int m_nChoiceCurrent = -1;
+    int m_nChoiceMadVr = -1;             // a madVR setting's list: its index
+    static bool MadVrHasList(int index); // OK on the value lists its names (3 or more, no slider)
     bool OnSubStylePage() const { return m_page == Page::SubStyle || (m_page == Page::Choices && m_choicePage == Page::SubStyle); }
     const Row* PreviewRow() const;       // the TV option being changed (its row, or the one its list is for), if any
     void Back();

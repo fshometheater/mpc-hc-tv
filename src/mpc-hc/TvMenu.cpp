@@ -3501,6 +3501,9 @@ void CTvMenu::StartMadVrEdit()
     }
     m_nMadVrPart = DefaultMadVrPart(parts);
     m_bMadVrAdjust = false; // active; OK on the value starts changing it
+    if (m_nMadVrPart == MvPartValue && !m_bMadVrCompact && MadVrHasList(m_rows[m_nFocus].data2 >= 0 ? m_rows[m_nFocus].data2 : m_rows[m_nFocus].data)) {
+        m_bMadVrAdjust = true; // a list of names: changing at once (arrows); OK then opens the whole list
+    }
     m_nCarouselShow = 0;
     m_rowFade.valid = false;
     Render();
@@ -3687,6 +3690,13 @@ int CTvMenu::SliderIndex() const
         return -1;
     }
     return valueIndex;
+}
+
+// madVR settings whose value OK lists: names (3 or more) without a slider
+bool CTvMenu::MadVrHasList(int index)
+{
+    const MadVrSettingDef& d = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)];
+    return (d.kind == MvKind::List && !d.slider && d.listValues.size() >= 3) || (d.kind == MvKind::Choice && d.values.size() >= 3);
 }
 
 bool CTvMenu::IsRangeRow(const Row& row)
@@ -4047,6 +4057,13 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
     }
     m_nMadVrCarry = -1;
     m_nCarouselShow = 0;
+    // a value that is a list of names (MadVrHasList): a click makes the row active on it, a click on it then opens the list, as OK does
+    auto listOf = [this](int r) {
+        if (m_bMadVrCompact || r < 0 || r >= static_cast<int>(m_rows.size())) {
+            return false;
+        }
+        return MadVrHasList(m_rows[r].data2 >= 0 ? m_rows[r].data2 : m_rows[r].data);
+    };
     for (const auto& hp : m_hitMadVrParts) {
         // the switch of an on / off + value row: a click flips it (focused, editing or not)
         if (hp.second >= kHitSwitchBase && hp.second < kHitValueBase && PtInRect(&hp.first, pt)) {
@@ -4058,6 +4075,12 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
         if (hp.second >= kHitValueBase && PtInRect(&hp.first, pt)) {
             m_nFocus = hp.second - kHitValueBase;
             m_nMadVrPart = MvPartValue;
+            if (listOf(m_nFocus)) {
+                m_bMadVrAdjust = true; // a list of names: this click starts changing it (arrows), the next one lists
+                m_rowFade.valid = false;
+                Render();
+                return true;
+            }
             m_bMadVrAdjust = true;
             m_rowFade.valid = false;
             Render();
@@ -4090,10 +4113,15 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
                     return true; // faded (needs the on / off on): can't be picked
                 }
                 m_nMadVrPart = hp.second; // the value or step size itself: picks it and starts changing it
-                m_bMadVrAdjust = (hp.second == MvPartValue || hp.second == MvPartStep);
+                m_bMadVrAdjust = (hp.second == MvPartValue || hp.second == MvPartStep); // (a list of names: the next click lists)
                 Render();
-            } else if (hp.second == MvPartValue || hp.second == MvPartStep) {
-                m_bMadVrAdjust = !m_bMadVrAdjust; // the picked value again: start / stop changing it
+            } else if (hp.second == MvPartValue && listOf(row) && m_bMadVrAdjust) {
+                OpenChoices(m_rows[row]); // a list of names being changed: a click on it again opens the whole list
+            } else if (hp.second == MvPartValue && listOf(row)) {
+                m_bMadVrAdjust = true; // picked but not changing: start changing it (arrows)
+                Render();
+            } else if ((hp.second == MvPartValue || hp.second == MvPartStep) && !m_bMadVrAdjust) {
+                m_bMadVrAdjust = true; // the picked value again: start changing it (while changing, a click does nothing)
                 Render();
             }
             return true;
@@ -4309,8 +4337,11 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
                     ToggleMadVrOnOff();
                 } else if (m_nMadVrPart == MvPartMini) {
                     SetMadVrCompact(!m_bMadVrCompact); // mini view on / off
-                } else {
-                    m_bMadVrAdjust = !m_bMadVrAdjust; // start / stop changing the value (step size)
+                } else if (m_nMadVrPart == MvPartValue && !m_bMadVrCompact &&
+                           MadVrHasList(m_rows[m_nFocus].data2 >= 0 ? m_rows[m_nFocus].data2 : m_rows[m_nFocus].data)) {
+                    OpenChoices(m_rows[m_nFocus]); // a list of names (3 or more, no slider): all of them to pick from
+                } else if (!m_bMadVrAdjust) {
+                    m_bMadVrAdjust = true; // start changing the value (step size); while changing, OK does nothing: Back stops
                     Render();
                 }
             }
@@ -6562,6 +6593,15 @@ void CTvMenu::Back()
     switch (m_page) {
         case Page::Choices:
             ShowPage(m_choicePage, m_nChoiceFocus); // to the setting the list was for
+            if (m_page == Page::MadVR && m_nFocus < static_cast<int>(m_rows.size()) && m_rows[m_nFocus].kind == RowKind::MadVrSetting) {
+                RebuildKeepingMadVrFocus(m_rows[m_nFocus].data); // what madVR now reports (rows may appear / go)
+                const auto parts = MadVrParts(m_nFocus);
+                if (std::find(parts.begin(), parts.end(), MvPartValue) != parts.end()) {
+                    m_nMadVrPart = MvPartValue; // still being changed (arrows), as before the list
+                    m_bMadVrAdjust = true;
+                    Render();
+                }
+            }
             break;
         case Page::BarAdd:
             ShowPage(Page::Bar, 0); // nothing added: back to editing the bar
@@ -8009,6 +8049,28 @@ void CTvMenu::OpenChoices(const Row& row)
             }
             add(i, list[i].second + (list[i].first == m_strMadVrDeviceActive ? TvText(L" (in use)") : L""));
         }
+    } else if (row.kind == RowKind::MadVrSetting) {
+        // a madVR list: its names (List: the stored values; Choice: by place in the list)
+        const int index = row.data2 >= 0 ? row.data2 : row.data;
+        const MadVrSettingDef& d = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)];
+        CStringW raw;
+        if (!MadVrGet(index, raw)) {
+            return;
+        }
+        m_nChoiceMadVr = index;
+        if (d.kind == MvKind::List) {
+            current = _wtoi(raw);
+            for (size_t i = 0; i < d.listValues.size() && i < d.listNames.size(); i++) {
+                add(d.listValues[i], d.listNames[i]);
+            }
+        } else if (d.kind == MvKind::Choice) {
+            for (int i = 0; i < static_cast<int>(d.values.size()); i++) {
+                if (raw.CompareNoCase(d.values[i].value) == 0) {
+                    current = i;
+                }
+                add(i, d.values[i].name);
+            }
+        }
     }
     if (m_choices.empty()) {
         return;
@@ -8041,6 +8103,16 @@ void CTvMenu::PickChoice(int index)
             const auto list = MadVrDeviceList();
             if (value < static_cast<int>(list.size())) {
                 m_strMadVrDeviceOverride = (list[value].first == m_strMadVrDeviceActive) ? CStringW() : list[value].first;
+            }
+        } else if (m_choiceRow.kind == RowKind::MadVrSetting && m_nChoiceMadVr >= 0) {
+            // applied right away, as Left / Right do
+            const MadVrSettingDef& d = MadVrDefs()[std::clamp(m_nChoiceMadVr, 0, MadVrSettingCount() - 1)];
+            CComQIPtr<IMadVRSettings> s(m_pMadVr);
+            const CStringW path = MadVrPath(m_nChoiceMadVr);
+            if (s && d.kind == MvKind::Choice && value >= 0 && value < static_cast<int>(d.values.size())) {
+                s->SettingsSetString(path, d.values[value].value);
+            } else if (s && d.kind == MvKind::List) {
+                s->SettingsSetInteger(path, value);
             }
         }
     }
@@ -10642,11 +10714,17 @@ void CTvMenu::RenderPanel()
     } else if (tagRow) {
         hint.Format(TvFmt(L"%s%s pick   %s move   OK remove...   Back return"), kTriLeft, kTriRight, kArrowUpDown);
     } else if (madVrRow && MadVrAdjusting()) {
-        hint.Format(TvFmt(L"%s%s %s   OK done   %s next setting"), kTriLeft, kTriRight,
-                    TvText(m_nMadVrPart == MvPartStep ? L"step size" : L"change"), kArrowUpDown);
+        if (m_nMadVrPart == MvPartValue && !m_bMadVrCompact && MadVrHasList(m_rows[m_nFocus].data2 >= 0 ? m_rows[m_nFocus].data2 : m_rows[m_nFocus].data)) {
+            hint.Format(TvFmt(L"%s%s change   OK list   %s next setting   Back done"), kTriLeft, kTriRight, kArrowUpDown);
+        } else {
+            hint.Format(TvFmt(L"%s%s %s   %s next setting   Back done"), kTriLeft, kTriRight,
+                        TvText(m_nMadVrPart == MvPartStep ? L"step size" : L"change"), kArrowUpDown);
+        }
     } else if (madVrRow && m_nMadVrPart >= 0) {
         hint.Format(TvFmt(L"OK %s   %s%s pick   %s next setting   Back done"),
-                    TvText(m_nMadVrPart == MvPartToggle ? L"on / off" : m_nMadVrPart == MvPartMini ? (m_bMadVrCompact ? L"full list" : L"mini view") : L"change"),
+                    TvText(m_nMadVrPart == MvPartToggle ? L"on / off" : m_nMadVrPart == MvPartMini ? (m_bMadVrCompact ? L"full list" : L"mini view")
+                           : (m_nMadVrPart == MvPartValue && !m_bMadVrCompact && MadVrHasList(m_rows[m_nFocus].data2 >= 0 ? m_rows[m_nFocus].data2 : m_rows[m_nFocus].data)) ? L"list"
+                                                                                                                                                      : L"change"),
                     kTriLeft, kTriRight, kArrowUpDown);
     } else if (compact) {
         hint.Format(TvFmt(L"%s next setting   OK %s   Back full list"), kArrowUpDown,

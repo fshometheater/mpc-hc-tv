@@ -1568,6 +1568,9 @@ namespace
         int col = 0;                      // two-column submenus: 0 left, 1 right
         bool paired = false;              // shown inside the on/off row just above it (OK on/off,
                                           // Left / Right change this value while it's on)
+        bool slider = false;              // List: an ordered list (numbers): a slider while its value is picked
+        bool zeroOff = false;             // madVR has no on / off of its own: the number 0 is "off". The Bool reads
+                                          // value != 0; off writes 0, on writes the last value back (MadVrLastOn)
         MadVrSettingDef Col(int c) const
         {
             MadVrSettingDef d = *this;
@@ -1578,6 +1581,18 @@ namespace
         {
             MadVrSettingDef d = *this;
             d.paired = true;
+            return d;
+        }
+        MadVrSettingDef Slider() const
+        {
+            MadVrSettingDef d = *this;
+            d.slider = true;
+            return d;
+        }
+        MadVrSettingDef ZeroOff() const
+        {
+            MadVrSettingDef d = *this;
+            d.zeroOff = true;
             return d;
         }
     };
@@ -1725,9 +1740,9 @@ namespace
             add(tmOn(MvIndex(MvHdr, L"hdr\\hdrDesatControl", L"Desaturation", std::move(desat))));
         }
         add(tmOn(MvBool(MvHdr, L"hdr\\hdrLimitGamutBool", L"Limit gamut")));
-        add(tmOn(MvIndex(MvHdr, L"hdr\\bakedInDesat", L"Global desaturation", pct(0, 200, 10, L" (recommended)"))));
+        add(tmOn(MvIndex(MvHdr, L"hdr\\bakedInDesat", L"Global desaturation", pct(0, 200, 10, L" (recommended)"))).Slider());
         add(tmOn(MvIndex(MvHdr, L"hdr\\highlightSat", L"Highlight saturation",
-                         Names({ L"-4", L"-3", L"-2", L"-1", L"balanced", L"+1", L"+2", L"+3", L"+4", L"+5" }))));
+                         Names({ L"-4", L"-3", L"-2", L"-1", L"balanced", L"+1", L"+2", L"+3", L"+4", L"+5" }))).Slider());
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrHueShift", L"Color tweaks for fire & explosions",
                          Names({ L"high strength", L"balanced", L"disabled" }))));
         // the release calls it "highlight recovery strength" (none ... are you nuts!?), test build 210 "highlight
@@ -1779,7 +1794,7 @@ namespace
                 s.Format(L"%d", i);
                 punch.push_back(s);
             }
-            add(tmOn(MvIndex(MvHdr, L"hdr\\tmCurvePunch", L"Punch", punch)).Col(1));
+            add(tmOn(MvIndex(MvHdr, L"hdr\\tmCurvePunch", L"Punch", punch)).Slider().Col(1));
         }
         add(tmOn(MvBool(MvHdr, L"hdr\\useCustomTmCurves", L"Use custom TM curves")).Col(1));
         add(tmOn(MvHead(MvHdr, L"Brightness adjustment speed")).Col(1));
@@ -1805,24 +1820,31 @@ namespace
                 s.Format(L"%d.%02dx", i / 100, i % 100);
                 n.push_back(s);
             }
-            add(MvList(MvHdr, L"hdr\\avgHFactor", L"avgHighlights ceiling value", v, n).Paired().Col(1));
+            add(MvList(MvHdr, L"hdr\\avgHFactor", L"avgHighlights ceiling value", v, n).Paired().Slider().Col(1));
         }
         add(tmOn(MvInt(MvHdr, L"hdr\\noComprLimit", L"No compression limit", 0, 1000, 5)).Col(1));
         {
-            std::vector<CStringW> fall = { L"off" };
-            for (int i = 90; i >= 0; i -= 10) {
+            // madVR stores each as one number, 0 = off: a switch (ours) and the value (1 = 90 % ... 10 = 0 %; 1 ... 20)
+            std::vector<int> fallV;
+            std::vector<CStringW> fallN;
+            for (int i = 1; i <= 10; i++) {
                 CStringW s;
-                s.Format(L"%d%%", i);
-                fall.push_back(s);
+                s.Format(L"%d%%", 100 - i * 10);
+                fallV.push_back(i);
+                fallN.push_back(s);
             }
-            add(tmOn(MvIndex(MvHdr, L"hdr\\fallHighlight", L"FALL highlight mod", fall)).Col(1));
-            std::vector<CStringW> detail = { L"off" };
+            add(tmOn(MvBool(MvHdr, L"hdr\\fallHighlight", L"FALL highlight mod")).ZeroOff().Col(1));
+            add(MvList(MvHdr, L"hdr\\fallHighlight", L"FALL highlight mod value", fallV, fallN).Paired().ZeroOff().Slider().Col(1));
+            std::vector<int> detailV;
+            std::vector<CStringW> detailN;
             for (int i = 1; i <= 20; i++) {
                 CStringW s;
                 s.Format(L"%d", i);
-                detail.push_back(s);
+                detailV.push_back(i);
+                detailN.push_back(s);
             }
-            add(tmOn(MvIndex(MvHdr, L"hdr\\fallDetail", L"Detail threshold", detail)).Col(1));
+            add(tmOn(MvBool(MvHdr, L"hdr\\fallDetail", L"Detail threshold")).ZeroOff().Col(1));
+            add(MvList(MvHdr, L"hdr\\fallDetail", L"Detail threshold value", detailV, detailN).Paired().ZeroOff().Slider().Col(1));
         }
         add(tmOn(MvInt(MvHdr, L"hdr\\skyStrength", L"Sky strength", 0, 100, 1)).Col(1));
         add(tmOn(MvInt(MvHdr, L"hdr\\maxSkyWidth", L"Sky max width", 0, 100, 1)).Col(1));
@@ -2391,6 +2413,14 @@ bool CTvMenu::MadVrGet(int index, CStringW& value)
             return true;
         }
         case MvKind::Bool: {
+            if (d.zeroOff) {
+                int v = 0; // a number where 0 means off
+                if (!s->SettingsGetInteger(path, &v)) {
+                    return false;
+                }
+                value = v != 0 ? L"true" : L"false";
+                return true;
+            }
             BOOL b = FALSE;
             if (!s->SettingsGetBoolean(path, &b)) {
                 return false;
@@ -2401,6 +2431,48 @@ bool CTvMenu::MadVrGet(int index, CStringW& value)
         default:
             return false;
     }
+}
+
+// ZeroOff settings: the value to write back when switched on again (the last one before off; else the
+// list's first value). Stored as TvMode text "MadVrLastOn" = "id=value|id=value".
+int CTvMenu::MadVrLastOn(int index)
+{
+    const auto& defs = MadVrDefs();
+    const MadVrSettingDef& d = defs[std::clamp(index, 0, MadVrSettingCount() - 1)];
+    int fallback = 1;
+    for (const MadVrSettingDef& o : defs) {
+        if (o.kind == MvKind::List && o.zeroOff && wcscmp(o.id, d.id) == 0 && !o.listValues.empty()) {
+            fallback = o.listValues.front();
+        }
+    }
+    const CStringW id = d.id;
+    const CStringW all = CTvMode::GetText(_T("MadVrLastOn"));
+    int pos = 0;
+    for (CStringW tok = all.Tokenize(L"|", pos); pos >= 0; tok = all.Tokenize(L"|", pos)) {
+        const int eq = tok.ReverseFind(L'=');
+        if (eq > 0 && tok.Left(eq) == id && _wtoi(tok.Mid(eq + 1)) != 0) {
+            return _wtoi(tok.Mid(eq + 1));
+        }
+    }
+    return fallback;
+}
+
+void CTvMenu::SetMadVrLastOn(int index, int value)
+{
+    const CStringW id = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)].id;
+    const CStringW all = CTvMode::GetText(_T("MadVrLastOn"));
+    CStringW out;
+    int pos = 0;
+    for (CStringW tok = all.Tokenize(L"|", pos); pos >= 0; tok = all.Tokenize(L"|", pos)) {
+        const int eq = tok.ReverseFind(L'=');
+        if (eq > 0 && tok.Left(eq) != id) {
+            out += (out.IsEmpty() ? L"" : L"|") + tok;
+        }
+    }
+    CStringW item;
+    item.Format(L"%s=%d", id.GetString(), value);
+    out += (out.IsEmpty() ? L"" : L"|") + item;
+    CTvMode::SetText(_T("MadVrLastOn"), out);
 }
 
 // Shown now: always, or when the setting it depends on (same submenu, itself shown) matches
@@ -2537,7 +2609,7 @@ CStringW CTvMenu::MadVrValueText(int index)
             return s + d.unit;
         }
         case MvKind::List: {
-            const int v = _wtoi(cur);
+            const int v = (d.zeroOff && _wtoi(cur) == 0) ? MadVrLastOn(index) : _wtoi(cur); // off: what on brings back
             for (size_t i = 0; i < d.listValues.size() && i < d.listNames.size(); i++) {
                 if (d.listValues[i] == v) {
                     return d.listNames[i];
@@ -2678,6 +2750,23 @@ void CTvMenu::StepMadVrSetting(int index, int dir, int multiplier)
             break;
         }
         case MvKind::Bool:
+            if (d.zeroOff) {
+                // off writes 0 (keeping the value to come back to), on writes that value back
+                int now = 0;
+                const auto& defs = MadVrDefs();
+                for (int j = 0; j < static_cast<int>(defs.size()); j++) { // the number itself, read as its value row
+                    CStringW raw;
+                    if (defs[j].kind == MvKind::List && defs[j].zeroOff && wcscmp(defs[j].id, d.id) == 0 && MadVrGet(j, raw)) {
+                        now = _wtoi(raw);
+                    }
+                }
+                if (now != 0) {
+                    SetMadVrLastOn(index, now);
+                }
+                const int to = now != 0 ? 0 : MadVrLastOn(index);
+                s->SettingsSetInteger(path, to);
+                break;
+            }
             s->SettingsSetBoolean(path, cur == L"true" ? FALSE : TRUE);
             break;
         default:
@@ -3533,11 +3622,14 @@ int CTvMenu::SliderIndex() const
         return -1;
     }
     const auto parts = MadVrParts(m_nFocus);
-    if (std::find(parts.begin(), parts.end(), MvPartStep) == parts.end()) { // only numbers have a step size
+    const Row& r = m_rows[m_nFocus];
+    const int valueIndex = r.data2 >= 0 ? r.data2 : r.data;
+    const bool orderedList = MadVrDefs()[std::clamp(valueIndex, 0, MadVrSettingCount() - 1)].slider &&
+                             std::find(parts.begin(), parts.end(), MvPartValue) != parts.end();
+    if (!orderedList && std::find(parts.begin(), parts.end(), MvPartStep) == parts.end()) { // numbers (they have a step size) and ordered lists
         return -1;
     }
-    const Row& r = m_rows[m_nFocus];
-    return r.data2 >= 0 ? r.data2 : r.data;
+    return valueIndex;
 }
 
 bool CTvMenu::IsRangeRow(const Row& row)
@@ -3653,6 +3745,20 @@ static bool SliderCurved(const MadVrSettingDef& d)
 float CTvMenu::SliderPos(int index, int value)
 {
     const MadVrSettingDef& d = MadVrDefs()[index];
+    if (d.kind == MvKind::List) {
+        // an ordered list: by place in the list (a value not on it: the nearest)
+        const int n = static_cast<int>(d.listValues.size());
+        if (n < 2) {
+            return 0.0f;
+        }
+        int best = 0;
+        for (int i = 1; i < n; i++) {
+            if (std::abs(d.listValues[i] - value) < std::abs(d.listValues[best] - value)) {
+                best = i;
+            }
+        }
+        return best / static_cast<float>(n - 1);
+    }
     const float f = std::clamp((value - d.minV) / static_cast<float>(std::max(1, d.maxV - d.minV)), 0.0f, 1.0f);
     return SliderCurved(d) ? std::sqrt(f) : f;
 }
@@ -3661,6 +3767,10 @@ int CTvMenu::SliderValue(int index, float pos)
 {
     const MadVrSettingDef& d = MadVrDefs()[index];
     pos = std::clamp(pos, 0.0f, 1.0f);
+    if (d.kind == MvKind::List) {
+        const int n = static_cast<int>(d.listValues.size());
+        return n == 0 ? 0 : d.listValues[std::clamp(static_cast<int>(std::lround(pos * (n - 1))), 0, n - 1)];
+    }
     if (pos <= 0.0f || pos >= 1.0f) {
         return pos <= 0.0f ? d.minV : d.maxV; // the ends are reachable whatever the step
     }
@@ -4178,7 +4288,8 @@ std::vector<std::pair<int, CStringW>> CTvMenu::MadVrChangedFromDefault(int sub)
     std::vector<std::pair<int, CStringW>> out;
     const auto& defs = MadVrDefs();
     for (int i = 0; i < static_cast<int>(defs.size()); i++) {
-        const LPCWSTR def = (defs[i].sub == sub && defs[i].kind != MvKind::Heading) ? MadVrDefault(defs[i].id) : nullptr;
+        const bool ourSwitch = defs[i].kind == MvKind::Bool && defs[i].zeroOff; // the same number as its value row
+        const LPCWSTR def = (defs[i].sub == sub && defs[i].kind != MvKind::Heading && !ourSwitch) ? MadVrDefault(defs[i].id) : nullptr;
         CStringW cur;
         if (def && MadVrGet(i, cur) && cur.CompareNoCase(def) != 0) { // also those hidden right now; not what this madVR doesn't have
             out.push_back({ i, def });

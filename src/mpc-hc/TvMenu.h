@@ -272,6 +272,8 @@ private:
     // Remembered per setting (TvMode text "MadVrSteps").
     static int MadVrStepFor(int index);
     static void SetMadVrStepFor(int index, int step);
+    static int MadVrLastOn(int index);   // ZeroOff settings (0 = off): the value switching on writes back
+    static void SetMadVrLastOn(int index, int value);
     static CStringW MadVrStepText(int index, int step);
     ULONGLONG m_nMadVrHoldStart = 0; // a held Left / Right on a madVR value: since when (hold speed-up)
     ULONGLONG m_nMadVrStepAt = 0;    // ... on the step size: when it last moved (held: one size every 200 ms)

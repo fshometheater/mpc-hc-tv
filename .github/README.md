@@ -19,12 +19,12 @@
 
 ---
 
-MPC-HC TV is a fork of [MPC-HC](https://github.com/clsid2/mpc-hc) (clsid2) 2.8.5 that adds a **TV Mode**:
+MPC-HC TV is a fork of [MPC-HC](https://github.com/clsid2/mpc-hc) (clsid2) 2.8.6 that adds a **TV Mode**:
 a full-screen overlay for watching from the couch with a remote. Everything works with arrows, OK and
 Back, and with the mouse too. Outside TV Mode it is the normal MPC-HC: its menus, keys, Options dialog
 and web interface are unchanged.
 
-> **Development build.** This is an early version (0.2.3). Settings and behaviour may still change
+> **Development build.** This is an early version (0.3.0). Settings and behaviour may still change
 > between builds. Feedback and bug reports are welcome in the Issues.
 
 > **madVR:** TV Mode's madVR pages were made and tested with **madVR 0.92.17 test build 210**
@@ -67,6 +67,8 @@ and web interface are unchanged.
 ### Info
 - Video and audio panels: badges (4K, HDR10, Dolby Vision, Atmos ...), source next to output, the
   display mode and HDR state, decoders, bitstreaming, and the HDMI signal on NVIDIA cards.
+- With madVR in SDR, the output colour space is the one madVR sends (for example BT.2020 for a display set
+  up as calibrated to BT.2020), not just what Windows reports for the desktop.
 - Three levels: Basic, Extended and Nightmare (everything MediaInfo knows).
 - Works for streams too: when a media server passes a web address instead of a file, the title and
   MediaInfo details are read from the stream.
@@ -88,13 +90,21 @@ and web interface are unchanged.
   settings window, the picture updates while you change a value. On / off options are switches (OK or a
   click flips them); options with an on / off and a value keep both on one row (the value dimmed while off).
   **Keys:** OK makes a setting active and Left / Right pick its part (mini-view icon, step size, value,
-  switch); OK on the value changes it with Left / Right, OK on the switch flips it, OK on the icon switches
-  the mini view. Up / Down always go on to the next setting, where the same part stays picked (a value being changed stays so). A number's **Step** chip (hold to run through the sizes) picks how far each
+  switch); OK on the value changes it with Left / Right until **Back**, OK on the switch flips it, OK on the
+  icon switches the mini view. On pages with two columns, Left / Right past a row's last part go on to the
+  other column. Up / Down always go on to the next setting, where the same part stays picked (a value being changed stays so). A number's **Step** chip (hold to run through the sizes) picks how far each
   press moves it (auto, 1, 2, 5 ... 100; remembered per setting), and the option *Faster when holding
   Left / Right* (Appearance, off by default) speeds up a held key. A number being changed
-  shows a **slider** along its row: drag or click it with the mouse, in steps of the Step chip. In the **mini view**, Up / Down run
+  shows a **slider** along its row: drag or click it with the mouse, in steps of the Step chip; ordered
+  lists of numbers (Punch, global desaturation, highlight saturation ...) get one too. A value with a list
+  of names (HDR mode, contrast recovery, TM curve, smooth motion ...) changes with Left / Right right
+  away, and **OK again lists all its values**. In the **mini view**, Up / Down run
   through all settings as one list, and the two settings above and below show for a moment, rolling
   along with each move.
+- **madVR HDR page**: grouped like madVR's own (Tone mapping, Recovery, Clipping and output, Scene
+  detection; Curve, Brightness adjustment speed, Dynamic, Sky, HSTM), with a **short help line** for the
+  setting in focus. FALL highlight mod and Detail threshold are on / off switches with their value beside
+  them.
 - **Reset a madVR page**: the last row of HDR, Image enhancements, Upscaling refinement, Trade quality, Calibration
   and Properties puts that page back to madVR's defaults (OK twice), with Undo until you leave the page.
 - **madVR build detection**: the madVR pages recognise which madVR is installed (the 0.92.17 release or
@@ -153,7 +163,8 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
 - **Button / key mapping**: any key for any command, including holds (0.6 s, OK included) and the arrow
   keys, so a remote with few buttons goes a long way. Set, Set hold, Edit and Clear work from the
   remote itself; Edit shows a command's keys as tags so one can be removed and the others kept.
-- Menus wrap around, scroll smoothly with the mouse wheel, and skip options that don't apply.
+- Menus wrap around, scroll smoothly with the mouse wheel, and skip options that don't apply. When a page
+  gains or loses rows, the panel eases to its new size.
 
 <p align="center">
   <img src="../docs/screenshots/settings.png" alt="Settings" width="54.8%">
@@ -235,7 +246,7 @@ As with choosing "Off" in the player, `off` turns MPC-HC's subtitles setting off
 
 ### Updates
 Update checks are off by default; the installer has an option, and Options > Miscellaneous changes it
-later. The player compares its own version (MPC-HC TV 0.2.3) with this repository.
+later. The player compares its own version (MPC-HC TV 0.3.0) with this repository.
 
 ## Building
 

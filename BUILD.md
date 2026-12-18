@@ -1,6 +1,6 @@
 # Building MPC-HC TV
 
-MPC-HC TV is MPC-HC (clsid2/mpc-hc, tag `2.8.5`) plus the TV Mode code on the `tv-mode` branch.
+MPC-HC TV is MPC-HC (clsid2/mpc-hc, tag `2.8.6`) plus the TV Mode code on the `tv-mode` branch.
 Upstream's `docs/Compilation.md` is the reference for the toolchain; this file records the choices
 that work for this fork. Release packaging is in `docs/RELEASE.md`.
 
@@ -13,7 +13,7 @@ that work for this fork. Release packaging is in `docs/RELEASE.md`.
   - `C++ MFC for v143 build tools (x86 & x64)`
   - a Windows 10 or 11 SDK (e.g. 10.0.26100.0)
 
-  MPC-HC 2.8.5 builds the player with **v143**, also under VS 2026 (`src/platform.props`), so the v143
+  MPC-HC 2.8.6 builds the player with **v143**, also under VS 2026 (`src/platform.props`), so the v143
   components are needed even when VS 2026's own default is v145.
 - **Git** (Git for Windows, or the copy that comes with Visual Studio).
 - **NASM 2.16.x** on `%PATH%` (`nasm -v`).
@@ -42,13 +42,13 @@ SET "MPCHC_WINSDK_VER=10.0.26100.0"
 
 ## 3. LAV Filters and the other bundled files
 
-At 2.8.5, **LAV Filters does not build from source** (upstream problem: the pre-generated ffmpeg file
+**LAV Filters is not built from source** here (at 2.8.5 upstream's build failed: the pre-generated ffmpeg file
 lists in `LAVFilters\msvc\ffmpeg\` are older than the ffmpeg submodule, and VS 2026's v145 compiler
 fails on dav1d and ffmpeg). This fork therefore uses the LAV Filters, MediaInfo, MPC Video Renderer and
-translations of the **official MPC-HC 2.8.5 release**:
+translations of the **official MPC-HC release of the same version** (2.8.6):
 
-1. Download `MPC-HC.2.8.5.x64.zip` (and `MPC-HC.2.8.5.x86.zip` for 32-bit) from the
-   [clsid2/mpc-hc 2.8.5 release](https://github.com/clsid2/mpc-hc/releases/tag/2.8.5) and check the
+1. Download `MPC-HC.2.8.6.x64.zip` (and `MPC-HC.2.8.6.x86.zip` for 32-bit) from the
+   [clsid2/mpc-hc 2.8.6 release](https://github.com/clsid2/mpc-hc/releases/tag/2.8.6) and check the
    SHA-256 GitHub lists.
 2. Build the player once (§4), then copy everything from the zip **except `mpc-hc64.exe` / `mpc-hc.exe`**
    into `bin\mpc-hc_x64\` (or `bin\mpc-hc_x86\`): `LAVFilters64\` (`LAVFilters\`), `Lang\`, `MPCVR\`,

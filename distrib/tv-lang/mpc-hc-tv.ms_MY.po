@@ -2801,3 +2801,191 @@ msgstr "tiada"
 
 msgid "Frame rate"
 msgstr "Kadar bingkai"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s tukar   OK senarai   %s tetapan berikutnya   Kembali selesai"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s tetapan berikutnya   Kembali selesai"
+
+msgid "list"
+msgstr "senarai"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Lakukan tone mapping HDR untuk skrin ini, atau hantar ke skrin tanpa diubah"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Passthrough: hantar juga metadata HDR filem ke skrin"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Kecerahan puncak sebenar skrin anda: tetapan utama tone mapping"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Cara sorotan di atas puncak skrin dimampatkan"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Kecerahan puncak yang menjadi sasaran lengkung tersuai"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Kecerahan putih resap untuk lengkung tersuai"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Mengukur kecerahan setiap bingkai, supaya tone mapping mengikut gambar"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Berapa banyak warna yang sangat terang kehilangan ketepuan untuk mengekalkan kecerahannya"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Mengekalkan warna dalam had yang boleh dipaparkan skrin"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Berapa banyak seluruh gambar dinyahtepukan semasa tone mapping; madVR mengesyorkan 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Warna pada sorotan terang: lebih tinggi menyimpan lebih banyak; +5 mematikan pemotongan lembut gamut"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Menganjak merah / jingga terang ke arah kuning, supaya api dan letupan tidak terlalu merah"
+
+msgid "Recovery"
+msgstr "Pemulihan"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Mengembalikan perincian halus di kawasan terang yang diratakan oleh tone mapping"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Berapa banyak perincian itu kembali; rendahkan jika nampak dibuat-buat"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: memulihkan kontras setempat dan perincian bayang yang hilang semasa tone mapping (pratetap)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Mencerahkan perincian bayang yang digelapkan oleh tone mapping dinamik"
+
+msgid "Shadow recovery only if at least"
+msgstr "Pemulihan bayang hanya jika sekurang-kurangnya"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Pemulihan bayang penuh hanya apabila sekurang-kurangnya bahagian piksel ini lebih gelap daripada nilai di bawah"
+
+msgid "... of the pixels are below"
+msgstr "... piksel berada di bawah"
+
+msgid "How dark those pixels must be"
+msgstr "Betapa gelap piksel itu mesti"
+
+msgid "Clipping and output"
+msgstr "Pemotongan dan output"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Memotong sebahagian sangat kecil piksel paling terang dalam adegan, supaya kurang perlu dimampatkan; nilainya ialah kekuatannya"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Memotong semua yang melebihi 4000 nit (atau melebihi puncak skrin mastering jika lebih tinggi)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Cara lain menilai kecerahan setiap piksel: warna tepu kurang dimampatkan"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Menghantar gambar selepas tone mapping sebagai HDR, bukan SDR, untuk skrin HDR"
+
+msgid "No scene change if APL is within"
+msgstr "Tanpa ganti adegan jika APL dalam"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Bukan adegan baharu selagi kecerahan purata kekal serapat ini (peratus atau nit)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Sama, sebagai perbezaan kecerahan dalam nit"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Di bawah ini, tiada potongan adegan (ukuran tukar adegan 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Di atas ini, sentiasa ada potongan adegan (ukuran tukar adegan 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Di antaranya, ukuran 1 dibandingkan dengan ini (x10: 32 bermaksud 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Di antaranya, ukuran 2 dibandingkan dengan ini (x10: 32 bermaksud 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Sesuaikan pengesanan potongan adegan dengan perbezaan APL"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Mengambil kira perbezaan kecerahan purata semasa mencari potongan adegan"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Bentuk lengkung tone mapping: setiap satu memampatkan sorotan secara berbeza"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Kecuraman lengkung: lebih tinggi = lebih bertenaga, dengan lebih banyak kontras"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Menggunakan lengkung yang dibuat dalam editor lengkung madVR sebagai ganti"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Kelajuan penyesuaian apabila nit sasaran hampir tidak berubah"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Kelajuan penyesuaian apabila nit sasaran berubah kira-kira sebanyak ini"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Betapa ketara madVR menilai perubahan kecerahan yang pantas: lebih tinggi = perubahan lebih tenang dan perlahan"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Memilih nit sasaran bagi setiap adegan; nilai lebih tinggi memberi kesan HDR lebih kuat"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Tidak memasukkan puncak adegan ke dalam sasaran dinamik (sedikit lebih terang)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Mengehadkan sasaran dinamik kepada gandaan kecerahan purata sorotan (2.00x = dua kali ganda)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Kecerahan di bawah ini tidak pernah dimampatkan"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Adegan lebih terang dan stabil dengan langit terang (eksperimen)"
+
+msgid "FALL highlight mod value"
+msgstr "Nilai FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Mengira piksel yang terperinci lebih daripada yang rata seperti langit (eksperimen)"
+
+msgid "Detail threshold value"
+msgstr "Nilai ambang detail"
+
+msgid "Sky"
+msgstr "Langit"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Pengesanan langit: langit besar yang terang kurang menggelapkan adegan; 0 = mati"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Berapa lebar kawasan terang boleh untuk dikira sebagai langit (lebih tinggi = lebih kuat)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Bukit kecerahan yang lebih rendah daripada ini tidak diubah (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Bukit antara min dan maks dibuang sebahagiannya (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Mengekalkan pemulihan kontras (HSTM) dalam satu julat"
+
+msgid "The top of that range"
+msgstr "Had atas julat itu"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Membatalkan pencerahan keseluruhan oleh HSTM (boleh mengorbankan perincian bayang)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Membatalkan penggelapan keseluruhan oleh HSTM"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Melicinkan pemulihan kontras (HSTM) sepanjang masa ini, untuk mengelakkan kelipan"

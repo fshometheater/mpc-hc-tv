@@ -2801,3 +2801,191 @@ msgstr "ingen"
 
 msgid "Frame rate"
 msgstr "Bildfrekvens"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s ändra   OK lista   %s nästa inställning   Bakåt klar"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s nästa inställning   Bakåt klar"
+
+msgid "list"
+msgstr "lista"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Tonmappa HDR för den här skärmen, eller skicka det orört till skärmen"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Genomströmning: skicka även filmens HDR-metadata till skärmen"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Skärmens verkliga toppljusstyrka: den viktigaste inställningen för tonmappning"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Hur högdagrar över skärmens topp komprimeras"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Den toppljusstyrka som den anpassade kurvan är gjord för"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Ljusstyrka för diffust vitt i den anpassade kurvan"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Mäter varje bildrutas ljusstyrka, så att tonmappningen följer bilden"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Hur mycket mycket ljusa färger förlorar mättnad för att behålla sin ljusstyrka"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Håller färgerna inom det som skärmen kan visa"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Hur mycket hela bilden avmättas vid tonmappning; madVR rekommenderar 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Färg i ljusa högdagrar: högre behåller mer; +5 stänger av gamut-avrundningen"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Flyttar ljust rött / orange mot gult, så att eld och explosioner inte blir för röda"
+
+msgid "Recovery"
+msgstr "Återställning"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Tar tillbaka fina detaljer i ljusa partier som tonmappningen plattar till"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Hur mycket av den detaljen som kommer tillbaka; sänk om det ser konstlat ut"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: återställer lokal kontrast och skuggdetaljer som går förlorade vid tonmappning (förval)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Ljusar upp skuggdetaljer som dynamisk tonmappning gör mörkare"
+
+msgid "Shadow recovery only if at least"
+msgstr "Skuggåterställning bara om minst"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Full skuggåterställning bara när minst den här andelen av pixlarna är mörkare än värdet nedan"
+
+msgid "... of the pixels are below"
+msgstr "... av pixlarna är under"
+
+msgid "How dark those pixels must be"
+msgstr "Hur mörka de pixlarna måste vara"
+
+msgid "Clipping and output"
+msgstr "Klippning och utdata"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Klipper en mycket liten andel av scenens ljusaste pixlar, så att mindre behöver komprimeras; värdet är styrkan"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Klipper allt över 4000 nits (eller över masteringskärmens topp om den är högre)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Ett annat sätt att bedöma varje pixels ljusstyrka: mättade färger komprimeras mindre"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Skickar den tonmappade bilden som HDR i stället för SDR, för HDR-skärmar"
+
+msgid "No scene change if APL is within"
+msgstr "Inget scenbyte om APL inom"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Ingen ny scen så länge den genomsnittliga ljusstyrkan håller sig så här nära (procent eller nits)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Samma sak som ljusstyrkeskillnad i nits"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Under detta aldrig ett scenklipp (scenbytesmått 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Över detta alltid ett scenklipp (scenbytesmått 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Däremellan vägs mått 1 mot detta (x10: 32 betyder 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Däremellan vägs mått 2 mot detta (x10: 32 betyder 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Anpassa detekteringen av scenklipp efter APL-skillnader"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Låter skillnader i genomsnittlig ljusstyrka räknas när scenklipp söks"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Tonmappningskurvans form: var och en komprimerar högdagrar på sitt sätt"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Kurvans branthet: högre = mer slagkraft, med mer kontrast"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Använder i stället kurvorna från madVR:s kurvredigerare"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Anpassningshastighet när målets nits knappt ändras"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Anpassningshastighet när målets nits ändras ungefär så här mycket"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Hur synlig madVR bedömer en snabb ljusstyrkeändring: högre = lugnare, långsammare ändringar"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Väljer mål-nits per scen; ett högre värde ger mer HDR-känsla"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Lämnar scenens topp utanför det dynamiska målet (lite ljusare)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Begränsar det dynamiska målet till en multipel av högdagrarnas genomsnittliga ljusstyrka (2.00x = dubbelt)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Ljusstyrka under detta komprimeras aldrig"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Ljusare, stadigare scener med ljus himmel (experimentellt)"
+
+msgid "FALL highlight mod value"
+msgstr "Värde för FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Räknar detaljrika pixlar mer än jämna ytor som himmel (experimentellt)"
+
+msgid "Detail threshold value"
+msgstr "Värde för detaljtröskel"
+
+msgid "Sky"
+msgstr "Himmel"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Himmelsdetektering: stora ljusa himlar gör scenen mindre mörk; 0 = av"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Hur bred ett ljust område får vara för att räknas som himmel (högre = starkare)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Ljusstyrkekullar lägre än detta lämnas orörda (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Kullar mellan min och max tas delvis bort (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Håller kontraståterställningen (HSTM) inom ett intervall"
+
+msgid "The top of that range"
+msgstr "Övre gränsen för det intervallet"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Tar bort HSTM:s allmänna upplysning (kan kosta skuggdetaljer)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Tar bort HSTM:s allmänna mörkläggning"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Jämnar ut kontraståterställningen (HSTM) över den här tiden, mot flimmer"

@@ -2801,3 +2801,191 @@ msgstr "žádný"
 
 msgid "Frame rate"
 msgstr "Snímková frekvence"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s změnit   OK seznam   %s další nastavení   Zpět hotovo"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s další nastavení   Zpět hotovo"
+
+msgid "list"
+msgstr "seznam"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Mapovat tóny HDR pro tento displej, nebo je předat displeji beze změny"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Průchod: posílat displeji i HDR metadata filmu"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Skutečný špičkový jas vašeho displeje: hlavní nastavení mapování tónů"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Jak se komprimují světla nad špičkou displeje"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Špičkový jas, pro který je vlastní křivka vytvořena"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Jas difúzní bílé pro vlastní křivku"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Měří jas každého snímku, aby mapování tónů sledovalo obraz"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Kolik sytosti ztrácejí velmi jasné barvy, aby si udržely jas"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Udržuje barvy v rozsahu, který displej dokáže zobrazit"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Jak moc se celý obraz při mapování tónů odbarví; madVR doporučuje 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Barva v jasných světlech: vyšší zachová víc; +5 vypne zjemnění okraje gamutu"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Posouvá jasnou červenou / oranžovou k žluté, aby oheň a výbuchy nebyly příliš červené"
+
+msgid "Recovery"
+msgstr "Obnova"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Vrací jemné detaily v jasných oblastech, které mapování tónů zploští"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Kolik těchto detailů se vrátí; snižte, pokud to vypadá uměle"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: obnovuje místní kontrast a detaily ve stínech ztracené mapováním tónů (předvolby)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Zesvětluje detaily ve stínech, které dynamické mapování tónů ztmaví"
+
+msgid "Shadow recovery only if at least"
+msgstr "Obnova stínů, jen pokud aspoň"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Plná obnova stínů jen tehdy, když je aspoň tento podíl pixelů tmavší než hodnota níže"
+
+msgid "... of the pixels are below"
+msgstr "... pixelů je pod"
+
+msgid "How dark those pixels must be"
+msgstr "Jak tmavé musí ty pixely být"
+
+msgid "Clipping and output"
+msgstr "Ořezání a výstup"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Ořízne nepatrný podíl nejjasnějších pixelů scény, aby se muselo méně komprimovat; hodnota je síla"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Ořízne vše nad 4000 nitů (nebo nad špičkou masteringového displeje, je-li vyšší)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Jiný způsob, jak posoudit jas každého pixelu: syté barvy se komprimují méně"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Posílá obraz po mapování tónů jako HDR místo SDR, pro HDR displeje"
+
+msgid "No scene change if APL is within"
+msgstr "Žádná změna scény, pokud je APL v rozmezí"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Nejde o novou scénu, dokud průměrný jas zůstává takto blízko (procenta nebo nity)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Totéž jako rozdíl jasu v nitech"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Pod touto hodnotou nikdy střih scény (míra změny scény 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Nad touto hodnotou vždy střih scény (míra změny scény 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Mezi nimi se míra 1 porovnává s touto hodnotou (x10: 32 znamená 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Mezi nimi se míra 2 porovnává s touto hodnotou (x10: 32 znamená 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Přizpůsobit detekci střihů scén rozdílům APL"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Započítává rozdíly průměrného jasu při hledání střihů scén"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Tvar křivky mapování tónů: každá komprimuje světla jinak"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Strmost křivky: vyšší = výraznější, s větším kontrastem"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Použije místo toho křivky z editoru křivek madVR"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Rychlost přizpůsobení, když se cílové nity téměř nemění"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Rychlost přizpůsobení, když se cílové nity změní zhruba o tolik"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Jak viditelnou madVR hodnotí rychlou změnu jasu: vyšší = klidnější, pomalejší změny"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Volí cílové nity pro každou scénu; vyšší hodnota dává výraznější HDR"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Vynechá špičku scény z dynamického cíle (o něco jasnější)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Omezí dynamický cíl na násobek průměrného jasu světel (2.00x = dvojnásobek)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Jas pod touto hodnotou se nikdy nekomprimuje"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Jasnější, stabilnější scény s jasnou oblohou (experimentální)"
+
+msgid "FALL highlight mod value"
+msgstr "Hodnota FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Počítá detailní pixely víc než ploché, jako je obloha (experimentální)"
+
+msgid "Detail threshold value"
+msgstr "Hodnota prahu detailů"
+
+msgid "Sky"
+msgstr "Obloha"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Detekce oblohy: velká jasná obloha ztmaví scénu méně; 0 = vypnuto"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Jak široká může jasná oblast být, aby se počítala jako obloha (vyšší = silnější)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Kopce jasu nižší než tato hodnota zůstanou nedotčené (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Kopce mezi min. a max. se částečně odstraní (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Drží obnovu kontrastu (HSTM) v určitém rozsahu"
+
+msgid "The top of that range"
+msgstr "Horní mez tohoto rozsahu"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Ruší celkové zesvětlení od HSTM (může stát detaily ve stínech)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Ruší celkové ztmavení od HSTM"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Vyhlazuje obnovu kontrastu (HSTM) po tuto dobu, proti blikání"

@@ -2801,3 +2801,191 @@ msgstr "ei mitään"
 
 msgid "Frame rate"
 msgstr "Kuvataajuus"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s muuta   OK luettelo   %s seuraava asetus   Takaisin valmis"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s seuraava asetus   Takaisin valmis"
+
+msgid "list"
+msgstr "luettelo"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Sävykartoita HDR tälle näytölle tai välitä se näytölle muuttamattomana"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Läpivienti: lähetä myös elokuvan HDR-metatiedot näytölle"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Näyttösi todellinen huippukirkkaus: sävykartoituksen tärkein asetus"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Miten näytön huipun ylittävät kohokohdat pakataan"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Huippukirkkaus, jota varten mukautettu käyrä on tehty"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Diffuusin valkoisen kirkkaus mukautetulle käyrälle"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Mittaa jokaisen kuvan kirkkauden, jotta sävykartoitus seuraa kuvaa"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Kuinka paljon hyvin kirkkaat värit menettävät kylläisyyttä säilyttääkseen kirkkautensa"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Pitää värit sen rajoissa, mitä näyttö pystyy näyttämään"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Kuinka paljon koko kuvaa desaturoidaan sävykartoituksessa; madVR suosittelee 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Väri kirkkaissa kohokohdissa: suurempi säilyttää enemmän; +5 poistaa värialueen pehmennyksen"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Siirtää kirkasta punaista / oranssia kohti keltaista, jotta tuli ja räjähdykset eivät muutu liian punaisiksi"
+
+msgid "Recovery"
+msgstr "Palautus"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Tuo takaisin hienot yksityiskohdat kirkkaista alueista, jotka sävykartoitus latistaa"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Kuinka paljon yksityiskohtia palaa; laske, jos tulos näyttää keinotekoiselta"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: palauttaa sävykartoituksessa menetetyn paikallisen kontrastin ja varjojen yksityiskohdat (esiasetukset)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Vaalentaa varjojen yksityiskohtia, joita dynaaminen sävykartoitus tummentaa"
+
+msgid "Shadow recovery only if at least"
+msgstr "Varjojen palautus vain, jos vähintään"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Täysi varjojen palautus vain, kun vähintään tämä osuus pikseleistä on alla olevaa arvoa tummempi"
+
+msgid "... of the pixels are below"
+msgstr "... pikseleistä on alle"
+
+msgid "How dark those pixels must be"
+msgstr "Kuinka tummia näiden pikseleiden on oltava"
+
+msgid "Clipping and output"
+msgstr "Leikkaus ja ulostulo"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Leikkaa pienen osan kohtauksen kirkkaimmista pikseleistä, jotta pakattavaa on vähemmän; arvo on voimakkuus"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Leikkaa kaiken yli 4000 nitin (tai yli masterointinäytön huipun, jos se on suurempi)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Toinen tapa arvioida kunkin pikselin kirkkaus: kylläisiä värejä pakataan vähemmän"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Lähettää sävykartoitetun kuvan HDR:nä SDR:n sijaan HDR-näytöille"
+
+msgid "No scene change if APL is within"
+msgstr "Ei kohtauksen vaihtoa, jos APL pysyy rajoissa"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Ei uusi kohtaus, kun keskikirkkaus pysyy näin lähellä (prosentteina tai nitteinä)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Sama kirkkauserona nitteinä"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Tämän alla ei koskaan kohtausleikkausta (kohtauksen vaihdon mitta 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Tämän yllä aina kohtausleikkaus (kohtauksen vaihdon mitta 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Välissä mittaa 1 verrataan tähän (x10: 32 tarkoittaa 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Välissä mittaa 2 verrataan tähän (x10: 32 tarkoittaa 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Sovita kohtausleikkausten tunnistus APL-eroihin"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Ottaa keskikirkkauden erot huomioon kohtausleikkauksia etsittäessä"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Sävykartoituskäyrän muoto: kukin pakkaa kohokohdat eri tavalla"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Käyrän jyrkkyys: suurempi = iskevämpi, enemmän kontrastia"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Käyttää sen sijaan madVR:n käyräeditorissa tehtyjä käyriä"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Mukautumisnopeus, kun kohdenitit tuskin muuttuvat"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Mukautumisnopeus, kun kohdenitit muuttuvat suunnilleen näin paljon"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Kuinka näkyväksi madVR arvioi nopean kirkkausmuutoksen: suurempi = rauhallisemmat, hitaammat muutokset"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Valitsee kohdenitit kohtauksittain; suurempi arvo antaa enemmän HDR-tehoa"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Jättää kohtauksen huipun dynaamisen kohteen ulkopuolelle (hieman kirkkaampi)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Rajoittaa dynaamisen kohteen kohokohtien keskikirkkauden monikertaan (2.00x = kaksinkertainen)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Tätä tummempaa kirkkautta ei koskaan pakata"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Kirkkaampia, vakaampia kohtauksia kirkkaalla taivaalla (kokeellinen)"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod -arvo"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Laskee yksityiskohtaiset pikselit painavammiksi kuin tasaiset, kuten taivaan (kokeellinen)"
+
+msgid "Detail threshold value"
+msgstr "Yksityiskohtien kynnyksen arvo"
+
+msgid "Sky"
+msgstr "Taivas"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Taivaan tunnistus: suuret kirkkaat taivaat tummentavat kohtausta vähemmän; 0 = pois"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Kuinka leveä kirkas alue saa olla, jotta se lasketaan taivaaksi (suurempi = vahvempi)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Tätä matalampiin kirkkauskumpuihin ei kosketa (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Kummut minimin ja maksimin välillä poistetaan osittain (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Pitää kontrastin palautuksen (HSTM) tietyllä alueella"
+
+msgid "The top of that range"
+msgstr "Tuon alueen yläraja"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Kumoaa HSTM:n yleisen vaalennuksen (voi viedä varjojen yksityiskohtia)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Kumoaa HSTM:n yleisen tummennuksen"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Tasoittaa kontrastin palautusta (HSTM) tämän ajan yli välkynnän estämiseksi"

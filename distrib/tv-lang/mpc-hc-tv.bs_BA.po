@@ -1107,22 +1107,22 @@ msgid "Passthrough to display"
 msgstr "Prolaz do ekrana"
 
 msgid "Tone map (pixel shaders)"
-msgstr "Tonsko folderuranje (pikselni shaderi)"
+msgstr "Tonsko mapiranje (pikselni shaderi)"
 
 msgid "Tone map (external 3DLUT)"
-msgstr "Tonsko folderuranje (vanjski 3DLUT)"
+msgstr "Tonsko mapiranje (vanjski 3DLUT)"
 
 msgid "Send HDR metadata to the display"
 msgstr "Šalji HDR metapodatke ekranu"
 
 msgid "Tone mapping"
-msgstr "Tonsko folderuranje"
+msgstr "Tonsko mapiranje"
 
 msgid "Display peak luminance"
 msgstr "Vršna luminancija ekrana"
 
 msgid "Tone mapping curve"
-msgstr "Krivulja tonskog folderuranja"
+msgstr "Krivulja tonskog mapiranja"
 
 msgid "Arve custom curve"
 msgstr "Prilagođena krivulja Arve"
@@ -1500,7 +1500,7 @@ msgid "Scale chroma separately, if it saves performance"
 msgstr "Skaliraj kromu zasebno ako štedi performanse"
 
 msgid "Compromise on HDR tone & gamut mapping accuracy"
-msgstr "Kompromis u tačnosti HDR tonskog i gamut folderuranja"
+msgstr "Kompromis u tačnosti HDR tonskog i gamut mapiranja"
 
 msgid "Compromise on HDR luminance channel quality"
 msgstr "Kompromis u kvaliteti HDR kanala luminancije"
@@ -2801,3 +2801,191 @@ msgstr "nema"
 
 msgid "Frame rate"
 msgstr "Brzina slika"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s promijeni   OK popis   %s sljedeća postavka   Nazad gotovo"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s sljedeća postavka   Nazad gotovo"
+
+msgid "list"
+msgstr "popis"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Tonski mapiraj HDR za ovaj ekran ili ga nepromijenjenog proslijedi ekranu"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Prosljeđivanje: ekranu pošalji i HDR metapodatke filma"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Stvarna vršna svjetlina vašeg ekrana: glavna postavka tonskog mapiranja"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Kako se sažimaju svjetla iznad vrha ekrana"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Vršna svjetlina za koju je prilagođena krivulja napravljena"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Svjetlina difuzne bijele za prilagođenu krivulju"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Mjeri svjetlinu svakog kadra, tako da tonsko mapiranje prati sliku"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Koliko zasićenosti vrlo svijetle boje gube da zadrže svjetlinu"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Drži boje unutar onoga što ekran može prikazati"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Koliko se cijela slika desaturira pri tonskom mapiranju; madVR preporučuje 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Boja u svijetlim dijelovima: više zadržava više; +5 isključuje meko ograničenje gamuta"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Pomjera svijetlu crvenu / narandžastu prema žutoj, da vatra i eksplozije ne budu previše crvene"
+
+msgid "Recovery"
+msgstr "Oporavak"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Vraća fine detalje u svijetlim područjima koje tonsko mapiranje izravna"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Koliko se tih detalja vraća; smanjite ako izgleda vještački"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: vraća lokalni kontrast i detalje u sjenama izgubljene tonskim mapiranjem (predlošci)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Posvjetljava detalje u sjenama koje dinamičko tonsko mapiranje zatamni"
+
+msgid "Shadow recovery only if at least"
+msgstr "Oporavak sjena samo ako barem"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Puni oporavak sjena samo kad je barem ovaj udio piksela tamniji od vrijednosti ispod"
+
+msgid "... of the pixels are below"
+msgstr "... piksela je ispod"
+
+msgid "How dark those pixels must be"
+msgstr "Koliko tamni ti pikseli moraju biti"
+
+msgid "Clipping and output"
+msgstr "Odsijecanje i izlaz"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Odsijeca maleni udio najsvjetlijih piksela scene, da se manje mora sažimati; vrijednost je jačina"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Odsijeca sve iznad 4000 nita (ili iznad vrha ekrana za mastering ako je viši)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Drugi način procjene svjetline svakog piksela: zasićene boje sažimaju se manje"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Šalje tonski mapiranu sliku kao HDR umjesto SDR, za HDR ekrane"
+
+msgid "No scene change if APL is within"
+msgstr "Bez promjene scene ako je APL unutar"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Nije nova scena dok prosječna svjetlina ostaje ovako blizu (procenat ili nitovi)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Isto kao razlika svjetline u nitovima"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Ispod ovoga nikad rez scene (mjera promjene scene 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Iznad ovoga uvijek rez scene (mjera promjene scene 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Između se mjera 1 poredi s ovim (x10: 32 znači 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Između se mjera 2 poredi s ovim (x10: 32 znači 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Prilagodi otkrivanje rezova scene razlikama APL-a"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Uzima u obzir razlike prosječne svjetline pri traženju rezova scene"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Oblik krivulje tonskog mapiranja: svaka drugačije sažima svjetla"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Strmina krivulje: više = snažnije, s više kontrasta"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Umjesto toga koristi krivulje iz madVR-ovog uređivača krivulja"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Brzina prilagodbe kad se ciljni nitovi jedva mijenjaju"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Brzina prilagodbe kad se ciljni nitovi promijene otprilike ovoliko"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Koliko vidljivom madVR ocjenjuje brzu promjenu svjetline: više = mirnije, sporije promjene"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Bira ciljne nitove po sceni; viša vrijednost daje više HDR učinka"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Izostavlja vrh scene iz dinamičkog cilja (malo svjetlije)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Ograničava dinamički cilj na višekratnik prosječne svjetline svjetala (2.00x = dvostruko)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Svjetlina ispod ovoga nikad se ne sažima"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Svjetlije, mirnije scene sa svijetlim nebom (eksperimentalno)"
+
+msgid "FALL highlight mod value"
+msgstr "Vrijednost FALL highlight mod"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Detaljne piksele broji više od ravnih poput neba (eksperimentalno)"
+
+msgid "Detail threshold value"
+msgstr "Vrijednost praga detalja"
+
+msgid "Sky"
+msgstr "Nebo"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Otkrivanje neba: veliko svijetlo nebo manje zatamnjuje scenu; 0 = isključeno"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Koliko široko svijetlo područje smije biti da se računa kao nebo (više = jače)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Brežuljci svjetline niži od ovoga ostaju netaknuti (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Brežuljci između min. i maks. djelimično se uklanjaju (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Drži oporavak kontrasta (HSTM) unutar raspona"
+
+msgid "The top of that range"
+msgstr "Gornja granica tog raspona"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Poništava opšte posvjetljavanje HSTM-om (može koštati detalja u sjenama)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Poništava opšte zatamnjivanje HSTM-om"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Izglađuje oporavak kontrasta (HSTM) kroz ovo vrijeme, protiv treperenja"

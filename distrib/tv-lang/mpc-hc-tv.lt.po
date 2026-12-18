@@ -2801,3 +2801,191 @@ msgstr "nėra"
 
 msgid "Frame rate"
 msgstr "Kadrų dažnis"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s keisti   OK sąrašas   %s kitas nustatymas   Atgal baigta"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s kitas nustatymas   Atgal baigta"
+
+msgid "list"
+msgstr "sąrašas"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "Atvaizduoti HDR tonus šiam ekranui arba perduoti jį ekranui nepakeistą"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "Perdavimas: siųsti ekranui ir filmo HDR metaduomenis"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "Tikrasis didžiausias ekrano skaistis: pagrindinis tonų atvaizdavimo nustatymas"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "Kaip suspaudžiamos šviesios vietos virš ekrano maksimumo"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "Didžiausias skaistis, kuriam sukurta pasirinktinė kreivė"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "Difuzinės baltos skaistis pasirinktinei kreivei"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "Matuoja kiekvieno kadro skaistį, kad tonų atvaizdavimas sektų vaizdą"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "Kiek sodrumo praranda labai šviesios spalvos, kad išlaikytų skaistį"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "Laiko spalvas ribose, kurias ekranas gali parodyti"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "Kiek visas vaizdas išblukinamas atvaizduojant tonus; madVR rekomenduoja 50 %"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "Spalva šviesiose vietose: didesnė reikšmė išlaiko daugiau; +5 išjungia gamos švelnų apkarpymą"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "Perstumia ryškią raudoną / oranžinę link geltonos, kad ugnis ir sprogimai nebūtų per raudoni"
+
+msgid "Recovery"
+msgstr "Atkūrimas"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "Grąžina smulkias detales šviesiose vietose, kurias tonų atvaizdavimas suplokština"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "Kiek tų detalių grįžta; sumažinkite, jei atrodo dirbtinai"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: atkuria vietinį kontrastą ir šešėlių detales, prarastas atvaizduojant tonus (šablonai)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "Pašviesina šešėlių detales, kurias dinaminis tonų atvaizdavimas patamsina"
+
+msgid "Shadow recovery only if at least"
+msgstr "Šešėlių atkūrimas tik jei bent"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "Visas šešėlių atkūrimas tik tada, kai bent tokia pikselių dalis tamsesnė už žemiau esančią reikšmę"
+
+msgid "... of the pixels are below"
+msgstr "... pikselių yra žemiau"
+
+msgid "How dark those pixels must be"
+msgstr "Kokie tamsūs turi būti tie pikseliai"
+
+msgid "Clipping and output"
+msgstr "Apkarpymas ir išvestis"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "Apkarpo mažytę šviesiausių scenos pikselių dalį, kad reikėtų mažiau suspausti; reikšmė yra stiprumas"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "Apkarpo viską virš 4000 nitų (arba virš mastering ekrano maksimumo, jei jis didesnis)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "Kitas būdas įvertinti kiekvieno pikselio skaistį: sodrios spalvos suspaudžiamos mažiau"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "Siunčia vaizdą po tonų atvaizdavimo kaip HDR vietoj SDR, HDR ekranams"
+
+msgid "No scene change if APL is within"
+msgstr "Jokio scenos keitimo, jei APL ribose"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "Ne nauja scena, kol vidutinis skaistis išlieka taip arti (procentai arba nitai)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "Tas pats kaip skaisčio skirtumas nitais"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "Žemiau šio niekada nėra scenos kirpimo (scenos keitimo matas 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "Virš šio visada scenos kirpimas (scenos keitimo matas 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "Tarp jų matas 1 lyginamas su šiuo (x10: 32 reiškia 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "Tarp jų matas 2 lyginamas su šiuo (x10: 32 reiškia 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "Derinti scenos kirpimų aptikimą pagal APL skirtumus"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "Ieškant scenos kirpimų atsižvelgia į vidutinio skaisčio skirtumus"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "Tonų atvaizdavimo kreivės forma: kiekviena kitaip suspaudžia šviesias vietas"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "Kreivės statumas: didesnis = ryškesnis, su didesniu kontrastu"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "Vietoj to naudoja kreives iš madVR kreivių redaktoriaus"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "Prisitaikymo greitis, kai tikslinės nitų reikšmės beveik nekinta"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "Prisitaikymo greitis, kai tikslinės nitų reikšmės pasikeičia maždaug tiek"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "Kaip matomą madVR vertina greitą skaisčio pokytį: didesnis = ramesni, lėtesni pokyčiai"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "Parenka tikslinius nitus kiekvienai scenai; didesnė reikšmė duoda daugiau HDR efekto"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "Neįtraukia scenos maksimumo į dinaminį tikslą (šiek tiek šviesiau)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "Riboja dinaminį tikslą šviesių vietų vidutinio skaisčio kartotiniu (2.00x = dvigubai)"
+
+msgid "Brightness below this is never compressed"
+msgstr "Skaistis žemiau šio niekada nesuspaudžiamas"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "Šviesesnės, stabilesnės scenos su šviesiu dangumi (eksperimentinis)"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod reikšmė"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "Detalius pikselius vertina labiau nei lygius, pvz., dangų (eksperimentinis)"
+
+msgid "Detail threshold value"
+msgstr "Detalių slenksčio reikšmė"
+
+msgid "Sky"
+msgstr "Dangus"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "Dangaus aptikimas: didelis šviesus dangus mažiau patamsina sceną; 0 = išjungta"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "Kokio pločio šviesi sritis gali būti, kad būtų laikoma dangumi (didesnis = stipriau)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "Žemesnės už šią reikšmę skaisčio kalvos neliečiamos (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "Kalvos tarp min. ir maks. iš dalies pašalinamos (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "Laiko kontrasto atkūrimą (HSTM) tam tikrame intervale"
+
+msgid "The top of that range"
+msgstr "To intervalo viršutinė riba"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "Panaikina bendrą HSTM pašviesinimą (gali kainuoti šešėlių detalių)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "Panaikina bendrą HSTM patamsinimą"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "Išlygina kontrasto atkūrimą (HSTM) per šį laiką, prieš mirgėjimą"

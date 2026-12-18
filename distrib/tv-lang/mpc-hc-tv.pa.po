@@ -2801,3 +2801,191 @@ msgstr "ਕੋਈ ਨਹੀਂ"
 
 msgid "Frame rate"
 msgstr "ਫ਼੍ਰੇਮ ਦਰ"
+
+#, c-format
+msgid "%s%s change   OK list   %s next setting   Back done"
+msgstr "%s%s ਬਦਲੋ   OK ਸੂਚੀ   %s ਅਗਲੀ ਸੈਟਿੰਗ   ਪਿੱਛੇ ਹੋ ਗਿਆ"
+
+#, c-format
+msgid "%s%s %s   %s next setting   Back done"
+msgstr "%s%s %s   %s ਅਗਲੀ ਸੈਟਿੰਗ   ਪਿੱਛੇ ਹੋ ਗਿਆ"
+
+msgid "list"
+msgstr "ਸੂਚੀ"
+
+msgid "Tone map HDR for this display, or pass it to the display untouched"
+msgstr "ਇਸ ਡਿਸਪਲੇ ਲਈ HDR ਦੀ ਟੋਨ ਮੈਪਿੰਗ ਕਰੋ, ਜਾਂ ਇਸਨੂੰ ਬਿਨਾਂ ਬਦਲੇ ਡਿਸਪਲੇ ਨੂੰ ਭੇਜੋ"
+
+msgid "Passthrough: also send the film's HDR metadata to the display"
+msgstr "ਪਾਸਥਰੂ: ਫ਼ਿਲਮ ਦਾ HDR ਮੈਟਾਡਾਟਾ ਵੀ ਡਿਸਪਲੇ ਨੂੰ ਭੇਜੋ"
+
+msgid "Your display's real peak brightness: the main tone mapping setting"
+msgstr "ਤੁਹਾਡੇ ਡਿਸਪਲੇ ਦੀ ਅਸਲ ਸਿਖਰ ਚਮਕ: ਟੋਨ ਮੈਪਿੰਗ ਦੀ ਮੁੱਖ ਸੈਟਿੰਗ"
+
+msgid "How highlights above the display's peak are compressed"
+msgstr "ਡਿਸਪਲੇ ਦੀ ਸਿਖਰ ਤੋਂ ਉੱਪਰ ਦੀਆਂ ਹਾਈਲਾਈਟਾਂ ਕਿਵੇਂ ਸੰਕੁਚਿਤ ਹੁੰਦੀਆਂ ਹਨ"
+
+msgid "The peak brightness the custom curve is made for"
+msgstr "ਉਹ ਸਿਖਰ ਚਮਕ ਜਿਸ ਲਈ ਕਸਟਮ ਕਰਵ ਬਣਾਈ ਗਈ ਹੈ"
+
+msgid "Brightness of diffuse white for the custom curve"
+msgstr "ਕਸਟਮ ਕਰਵ ਲਈ ਖਿੰਡੇ ਹੋਏ ਚਿੱਟੇ ਦੀ ਚਮਕ"
+
+msgid "Measures each frame's brightness, so tone mapping follows the picture"
+msgstr "ਹਰ ਫ੍ਰੇਮ ਦੀ ਚਮਕ ਮਾਪਦਾ ਹੈ, ਤਾਂ ਜੋ ਟੋਨ ਮੈਪਿੰਗ ਤਸਵੀਰ ਦੇ ਨਾਲ ਚੱਲੇ"
+
+msgid "How much very bright colours lose saturation to keep their brightness"
+msgstr "ਬਹੁਤ ਚਮਕਦਾਰ ਰੰਗ ਆਪਣੀ ਚਮਕ ਰੱਖਣ ਲਈ ਕਿੰਨੀ ਸੰਤ੍ਰਿਪਤਾ ਗੁਆਉਂਦੇ ਹਨ"
+
+msgid "Keeps colours inside what the display can show"
+msgstr "ਰੰਗਾਂ ਨੂੰ ਉਸ ਹੱਦ ਵਿੱਚ ਰੱਖਦਾ ਹੈ ਜੋ ਡਿਸਪਲੇ ਦਿਖਾ ਸਕਦਾ ਹੈ"
+
+msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
+msgstr "ਟੋਨ ਮੈਪਿੰਗ ਵਿੱਚ ਪੂਰੀ ਤਸਵੀਰ ਦੀ ਸੰਤ੍ਰਿਪਤਾ ਕਿੰਨੀ ਘਟਦੀ ਹੈ; madVR 50 % ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕਰਦਾ ਹੈ"
+
+msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgstr "ਚਮਕਦਾਰ ਹਾਈਲਾਈਟਾਂ ਵਿੱਚ ਰੰਗ: ਵੱਧ ਹੋਵੇ ਤਾਂ ਵੱਧ ਬਚਦਾ ਹੈ; +5 ਗੈਮਟ ਦੀ ਨਰਮ ਕਟਾਈ ਬੰਦ ਕਰਦਾ ਹੈ"
+
+msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgstr "ਚਮਕਦਾਰ ਲਾਲ / ਸੰਤਰੀ ਨੂੰ ਪੀਲੇ ਵੱਲ ਖਿਸਕਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਅੱਗ ਅਤੇ ਧਮਾਕੇ ਬਹੁਤ ਲਾਲ ਨਾ ਹੋਣ"
+
+msgid "Recovery"
+msgstr "ਬਹਾਲੀ"
+
+msgid "Brings back fine detail in bright areas that tone mapping flattens"
+msgstr "ਚਮਕਦਾਰ ਹਿੱਸਿਆਂ ਦੇ ਬਾਰੀਕ ਵੇਰਵੇ ਵਾਪਸ ਲਿਆਉਂਦਾ ਹੈ ਜੋ ਟੋਨ ਮੈਪਿੰਗ ਪੱਧਰੇ ਕਰ ਦਿੰਦੀ ਹੈ"
+
+msgid "How much of that detail comes back; lower it if it looks artificial"
+msgstr "ਉਸ ਵੇਰਵੇ ਦਾ ਕਿੰਨਾ ਹਿੱਸਾ ਵਾਪਸ ਆਉਂਦਾ ਹੈ; ਬਣਾਵਟੀ ਲੱਗੇ ਤਾਂ ਘਟਾਓ"
+
+msgid "HSTM: restores local contrast and shadow detail lost to tone mapping (presets)"
+msgstr "HSTM: ਟੋਨ ਮੈਪਿੰਗ ਵਿੱਚ ਗੁਆਚਿਆ ਸਥਾਨਕ ਕੰਟ੍ਰਾਸਟ ਅਤੇ ਪਰਛਾਵਿਆਂ ਦਾ ਵੇਰਵਾ ਬਹਾਲ ਕਰਦਾ ਹੈ (ਪ੍ਰੀਸੈੱਟ)"
+
+msgid "Lifts shadow detail that dynamic tone mapping darkens"
+msgstr "ਡਾਇਨੈਮਿਕ ਟੋਨ ਮੈਪਿੰਗ ਜਿਸ ਪਰਛਾਵੇਂ ਦੇ ਵੇਰਵੇ ਨੂੰ ਗੂੜ੍ਹਾ ਕਰਦੀ ਹੈ, ਉਸਨੂੰ ਚਮਕਾਉਂਦਾ ਹੈ"
+
+msgid "Shadow recovery only if at least"
+msgstr "ਪਰਛਾਵਾਂ ਬਹਾਲੀ ਸਿਰਫ਼ ਜੇ ਘੱਟੋ-ਘੱਟ"
+
+msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
+msgstr "ਪੂਰੀ ਪਰਛਾਵਾਂ ਬਹਾਲੀ ਸਿਰਫ਼ ਤਾਂ, ਜਦੋਂ ਪਿਕਸਲਾਂ ਦਾ ਘੱਟੋ-ਘੱਟ ਇਹ ਹਿੱਸਾ ਹੇਠਲੇ ਮੁੱਲ ਤੋਂ ਗੂੜ੍ਹਾ ਹੋਵੇ"
+
+msgid "... of the pixels are below"
+msgstr "... ਪਿਕਸਲ ਇਸ ਤੋਂ ਹੇਠਾਂ ਹੋਣ"
+
+msgid "How dark those pixels must be"
+msgstr "ਉਹ ਪਿਕਸਲ ਕਿੰਨੇ ਗੂੜ੍ਹੇ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ"
+
+msgid "Clipping and output"
+msgstr "ਕਲਿੱਪਿੰਗ ਅਤੇ ਆਉਟਪੁੱਟ"
+
+msgid "Clips a tiny share of a scene's brightest pixels, so less has to be compressed; the value is its strength"
+msgstr "ਦ੍ਰਿਸ਼ ਦੇ ਸਭ ਤੋਂ ਚਮਕਦਾਰ ਪਿਕਸਲਾਂ ਦਾ ਬਹੁਤ ਛੋਟਾ ਹਿੱਸਾ ਕੱਟਦਾ ਹੈ, ਤਾਂ ਜੋ ਘੱਟ ਸੰਕੁਚਨ ਕਰਨਾ ਪਵੇ; ਮੁੱਲ ਇਸਦੀ ਤਾਕਤ ਹੈ"
+
+msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
+msgstr "4000 ਨਿਟ ਤੋਂ ਉੱਪਰ ਸਭ ਕੁਝ ਕੱਟਦਾ ਹੈ (ਜਾਂ ਮਾਸਟਰਿੰਗ ਡਿਸਪਲੇ ਦੀ ਸਿਖਰ ਤੋਂ ਉੱਪਰ, ਜੇ ਉਹ ਵੱਧ ਹੋਵੇ)"
+
+msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgstr "ਹਰ ਪਿਕਸਲ ਦੀ ਚਮਕ ਪਰਖਣ ਦਾ ਹੋਰ ਤਰੀਕਾ: ਗੂੜ੍ਹੇ ਰੰਗ ਘੱਟ ਸੰਕੁਚਿਤ ਹੁੰਦੇ ਹਨ"
+
+msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"
+msgstr "ਟੋਨ ਮੈਪ ਕੀਤੀ ਤਸਵੀਰ SDR ਦੀ ਥਾਂ HDR ਵਜੋਂ ਭੇਜਦਾ ਹੈ, HDR ਡਿਸਪਲੇ ਲਈ"
+
+msgid "No scene change if APL is within"
+msgstr "ਜੇ APL ਸੀਮਾ ਅੰਦਰ ਹੈ ਤਾਂ ਦ੍ਰਿਸ਼ ਨਹੀਂ ਬਦਲਦਾ"
+
+msgid "Not a new scene when the average brightness stays this close (percent or nits)"
+msgstr "ਜਦੋਂ ਤੱਕ ਔਸਤ ਚਮਕ ਇੰਨੀ ਨੇੜੇ ਰਹੇ, ਨਵਾਂ ਦ੍ਰਿਸ਼ ਨਹੀਂ (ਪ੍ਰਤੀਸ਼ਤ ਜਾਂ ਨਿਟ)"
+
+msgid "The same as a brightness difference in nits"
+msgstr "ਉਹੀ, ਨਿਟ ਵਿੱਚ ਚਮਕ ਦੇ ਫ਼ਰਕ ਵਜੋਂ"
+
+msgid "Below this, never a scene cut (scene change measure 2)"
+msgstr "ਇਸ ਤੋਂ ਹੇਠਾਂ ਕਦੇ ਦ੍ਰਿਸ਼ ਕੱਟ ਨਹੀਂ (ਦ੍ਰਿਸ਼ ਬਦਲਣ ਦਾ ਮਾਪ 2)"
+
+msgid "Above this, always a scene cut (scene change measure 1)"
+msgstr "ਇਸ ਤੋਂ ਉੱਪਰ ਹਮੇਸ਼ਾ ਦ੍ਰਿਸ਼ ਕੱਟ (ਦ੍ਰਿਸ਼ ਬਦਲਣ ਦਾ ਮਾਪ 1)"
+
+msgid "In between, measure 1 is weighed against this (x10: 32 means 3.2)"
+msgstr "ਵਿਚਕਾਰ ਮਾਪ 1 ਦੀ ਤੁਲਨਾ ਇਸ ਨਾਲ ਹੁੰਦੀ ਹੈ (x10: 32 ਦਾ ਅਰਥ 3.2)"
+
+msgid "In between, measure 2 is weighed against this (x10: 32 means 3.2)"
+msgstr "ਵਿਚਕਾਰ ਮਾਪ 2 ਦੀ ਤੁਲਨਾ ਇਸ ਨਾਲ ਹੁੰਦੀ ਹੈ (x10: 32 ਦਾ ਅਰਥ 3.2)"
+
+msgid "Adjust scene cut detection for APL differences"
+msgstr "APL ਦੇ ਫ਼ਰਕਾਂ ਅਨੁਸਾਰ ਦ੍ਰਿਸ਼ ਕੱਟ ਪਛਾਣ ਅਨੁਕੂਲ ਕਰੋ"
+
+msgid "Lets differences in average brightness count when finding scene cuts"
+msgstr "ਦ੍ਰਿਸ਼ ਕੱਟ ਲੱਭਣ ਵੇਲੇ ਔਸਤ ਚਮਕ ਦੇ ਫ਼ਰਕਾਂ ਨੂੰ ਗਿਣਦਾ ਹੈ"
+
+msgid "Shape of the tone mapping curve: each one compresses highlights differently"
+msgstr "ਟੋਨ ਮੈਪਿੰਗ ਕਰਵ ਦਾ ਆਕਾਰ: ਹਰ ਇੱਕ ਹਾਈਲਾਈਟਾਂ ਨੂੰ ਵੱਖਰੇ ਢੰਗ ਨਾਲ ਸੰਕੁਚਿਤ ਕਰਦੀ ਹੈ"
+
+msgid "Steepness of the curve: higher = punchier, with more contrast"
+msgstr "ਕਰਵ ਦੀ ਢਲਾਣ: ਵੱਧ = ਵਧੇਰੇ ਜ਼ੋਰਦਾਰ, ਵੱਧ ਕੰਟ੍ਰਾਸਟ ਨਾਲ"
+
+msgid "Uses the curves made in madVR's custom curve editor instead"
+msgstr "ਇਸ ਦੀ ਥਾਂ madVR ਦੇ ਕਰਵ ਸੰਪਾਦਕ ਵਿੱਚ ਬਣੀਆਂ ਕਰਵਾਂ ਵਰਤਦਾ ਹੈ"
+
+msgid "Adaptation speed when the target nits barely change"
+msgstr "ਜਦੋਂ ਟੀਚਾ ਨਿਟ ਮੁਸ਼ਕਿਲ ਨਾਲ ਬਦਲਦੇ ਹਨ, ਢਲਣ ਦੀ ਗਤੀ"
+
+msgid "Adaptation speed when the target nits change by about this much"
+msgstr "ਜਦੋਂ ਟੀਚਾ ਨਿਟ ਲਗਭਗ ਇੰਨੇ ਬਦਲਦੇ ਹਨ, ਢਲਣ ਦੀ ਗਤੀ"
+
+msgid "How visible madVR rates a quick brightness change: higher = calmer, slower changes"
+msgstr "madVR ਤੇਜ਼ ਚਮਕ ਬਦਲਾਅ ਨੂੰ ਕਿੰਨਾ ਦਿਖਣਯੋਗ ਮੰਨਦਾ ਹੈ: ਵੱਧ = ਸ਼ਾਂਤ, ਹੌਲੀ ਬਦਲਾਅ"
+
+msgid "Picks the target nits per scene; a higher value gives more HDR punch"
+msgstr "ਹਰ ਦ੍ਰਿਸ਼ ਲਈ ਟੀਚਾ ਨਿਟ ਚੁਣਦਾ ਹੈ; ਵੱਧ ਮੁੱਲ ਵੱਧ HDR ਅਸਰ ਦਿੰਦਾ ਹੈ"
+
+msgid "Leaves the scene's peak out of the dynamic target (a little brighter)"
+msgstr "ਦ੍ਰਿਸ਼ ਦੀ ਸਿਖਰ ਨੂੰ ਡਾਇਨੈਮਿਕ ਟੀਚੇ ਤੋਂ ਬਾਹਰ ਰੱਖਦਾ ਹੈ (ਥੋੜ੍ਹਾ ਵੱਧ ਚਮਕਦਾਰ)"
+
+msgid "Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"
+msgstr "ਡਾਇਨੈਮਿਕ ਟੀਚੇ ਨੂੰ ਹਾਈਲਾਈਟਾਂ ਦੀ ਔਸਤ ਚਮਕ ਦੇ ਗੁਣਜ ਤੱਕ ਸੀਮਤ ਕਰਦਾ ਹੈ (2.00x = ਦੁੱਗਣਾ)"
+
+msgid "Brightness below this is never compressed"
+msgstr "ਇਸ ਤੋਂ ਹੇਠਾਂ ਦੀ ਚਮਕ ਕਦੇ ਸੰਕੁਚਿਤ ਨਹੀਂ ਹੁੰਦੀ"
+
+msgid "Brighter, steadier scenes with bright skies (experimental)"
+msgstr "ਚਮਕਦਾਰ ਅਸਮਾਨ ਵਾਲੇ ਦ੍ਰਿਸ਼ ਵੱਧ ਚਮਕਦਾਰ ਅਤੇ ਸਥਿਰ (ਪ੍ਰਯੋਗਾਤਮਕ)"
+
+msgid "FALL highlight mod value"
+msgstr "FALL highlight mod ਮੁੱਲ"
+
+msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
+msgstr "ਵੇਰਵੇ ਵਾਲੇ ਪਿਕਸਲਾਂ ਨੂੰ ਅਸਮਾਨ ਵਰਗੇ ਸਮਤਲ ਪਿਕਸਲਾਂ ਨਾਲੋਂ ਵੱਧ ਗਿਣਦਾ ਹੈ (ਪ੍ਰਯੋਗਾਤਮਕ)"
+
+msgid "Detail threshold value"
+msgstr "ਵੇਰਵੇ ਦੀ ਸੀਮਾ ਦਾ ਮੁੱਲ"
+
+msgid "Sky"
+msgstr "ਅਸਮਾਨ"
+
+msgid "Sky detection: big bright skies darken the scene less; 0 = off"
+msgstr "ਅਸਮਾਨ ਪਛਾਣ: ਵੱਡਾ ਚਮਕਦਾਰ ਅਸਮਾਨ ਦ੍ਰਿਸ਼ ਨੂੰ ਘੱਟ ਗੂੜ੍ਹਾ ਕਰਦਾ ਹੈ; 0 = ਬੰਦ"
+
+msgid "How wide a bright area can be to count as sky (higher = stronger)"
+msgstr "ਚਮਕਦਾਰ ਹਿੱਸਾ ਅਸਮਾਨ ਗਿਣੇ ਜਾਣ ਲਈ ਕਿੰਨਾ ਚੌੜਾ ਹੋ ਸਕਦਾ ਹੈ (ਵੱਧ = ਤਕੜਾ)"
+
+msgid "Brightness hills lower than this aren't touched (15 = 1.5x)"
+msgstr "ਇਸ ਤੋਂ ਨੀਵੀਆਂ ਚਮਕ ਦੀਆਂ ਪਹਾੜੀਆਂ ਨੂੰ ਨਹੀਂ ਛੇੜਿਆ ਜਾਂਦਾ (15 = 1.5x)"
+
+msgid "Hills between min and max are partly removed (30 = 3.0x)"
+msgstr "ਘੱਟੋ-ਘੱਟ ਅਤੇ ਵੱਧ ਤੋਂ ਵੱਧ ਵਿਚਕਾਰ ਦੀਆਂ ਪਹਾੜੀਆਂ ਅੰਸ਼ਕ ਤੌਰ 'ਤੇ ਹਟਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ (30 = 3.0x)"
+
+msgid "Keeps contrast recovery (HSTM) within a range"
+msgstr "ਕੰਟ੍ਰਾਸਟ ਬਹਾਲੀ (HSTM) ਨੂੰ ਇੱਕ ਸੀਮਾ ਵਿੱਚ ਰੱਖਦਾ ਹੈ"
+
+msgid "The top of that range"
+msgstr "ਉਸ ਸੀਮਾ ਦਾ ਉੱਪਰਲਾ ਸਿਰਾ"
+
+msgid "Undoes overall brightening by HSTM (can cost shadow detail)"
+msgstr "HSTM ਵੱਲੋਂ ਕੀਤੀ ਕੁੱਲ ਚਮਕ ਵਧਾਈ ਨੂੰ ਵਾਪਸ ਲੈਂਦਾ ਹੈ (ਪਰਛਾਵਿਆਂ ਦਾ ਵੇਰਵਾ ਗੁਆ ਸਕਦਾ ਹੈ)"
+
+msgid "Undoes overall darkening by HSTM"
+msgstr "HSTM ਵੱਲੋਂ ਕੀਤੇ ਕੁੱਲ ਗੂੜ੍ਹੇਪਨ ਨੂੰ ਵਾਪਸ ਲੈਂਦਾ ਹੈ"
+
+msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
+msgstr "ਇਸ ਸਮੇਂ ਦੌਰਾਨ ਕੰਟ੍ਰਾਸਟ ਬਹਾਲੀ (HSTM) ਨੂੰ ਸੁਚਾਰੂ ਕਰਦਾ ਹੈ, ਝਪਕ ਦੇ ਵਿਰੁੱਧ"

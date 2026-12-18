@@ -3755,7 +3755,7 @@ void CTvMenu::DrawSlider(const RECT& row, COLORREF rowBg, int pad, int panelX, i
 }
 
 // Left / Right in a two-column page: the nearest row of the other column
-void CTvMenu::MoveColumn(int dir)
+void CTvMenu::MoveColumn(int dir, bool render)
 {
     if (!m_bTwoColumns || m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size())) {
         return;
@@ -3784,7 +3784,9 @@ void CTvMenu::MoveColumn(int dir)
     if (m_nScroll != oldScroll) {
         ShowScrollbar();
     }
-    Render();
+    if (render) {
+        Render();
+    }
 }
 
 // Mini view: the settings as one list - down the left column, then the right one (headings and
@@ -4097,7 +4099,24 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
                 MadVrEditStep(vk == VK_RIGHT ? 1 : -1, isRepeat);
                 return true;
             }
-            const int next = std::clamp(idx + (vk == VK_RIGHT ? 1 : -1), 0, static_cast<int>(parts.size()) - 1);
+            const int dir = vk == VK_RIGHT ? 1 : -1;
+            if ((idx + dir < 0 || idx + dir >= static_cast<int>(parts.size())) && m_bTwoColumns && !m_bMadVrCompact) {
+                // past the last part on that side: on to the other column's row on the same line, still active,
+                // entering on its nearest part (from the left its leftmost, from the right its rightmost); a row
+                // with nothing to pick (a plain switch) is only highlighted, as with Up / Down
+                const int before = m_nFocus;
+                MoveColumn(dir, false); // drawn once below, with the new row's part
+                if (m_nFocus != before) {
+                    const auto there = MadVrParts(m_nFocus);
+                    m_nMadVrPart = there.empty() ? -1 : (dir > 0 ? there.front() : there.back());
+                    m_bMadVrAdjust = false;
+                    m_nMadVrCarry = -1;
+                    m_rowFade.valid = false;
+                }
+                Render();
+                return true;
+            }
+            const int next = std::clamp(idx + dir, 0, static_cast<int>(parts.size()) - 1);
             if (next < static_cast<int>(parts.size()) && parts[next] != m_nMadVrPart) {
                 m_nMadVrPart = parts[next];
                 Render();

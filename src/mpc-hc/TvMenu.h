@@ -275,7 +275,7 @@ private:
     static CStringW MadVrStepText(int index, int step);
     ULONGLONG m_nMadVrHoldStart = 0; // a held Left / Right on a madVR value: since when (hold speed-up)
     ULONGLONG m_nMadVrStepAt = 0;    // ... on the step size: when it last moved (held: one size every 200 ms)
-    void MoveColumn(int dir);
+    void MoveColumn(int dir, bool render = true);
     bool HandleMadVrKey(UINT vk, bool isRepeat);
     bool MadVrClick(int row, POINT pt);
     enum MadVrActionId { MvActionSettingsWindow = 0, MvActionFillModes,

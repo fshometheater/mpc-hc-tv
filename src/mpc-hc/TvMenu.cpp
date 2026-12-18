@@ -4497,6 +4497,9 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
     if (m_nListenKey < 0 || (pMsg->message != WM_KEYDOWN && pMsg->message != WM_SYSKEYDOWN)) {
         return false;
     }
+    if (pMsg->lParam & (1 << 30)) {
+        return true; // the repeats of the OK that started this (or of a key already refused): not a new press
+    }
     const UINT vk = static_cast<UINT>(pMsg->wParam);
     switch (vk) {
         case VK_SHIFT: case VK_CONTROL: case VK_MENU: case VK_LSHIFT: case VK_RSHIFT: case VK_LCONTROL:
@@ -4709,6 +4712,7 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
         if (pMainFrame->GetLoadState() != MLS::LOADED) {
             return false;
         }
+        m_nLastInput = GetTickCount64(); // a key with nothing shown (e.g. seeking): the pause screen waits again
         // A key with a hold action (Button / key mapping): a press waits; let go = what the key does
         // normally (ReleaseArrow), held 0.6 s = the hold action (the rest of that hold does nothing)
         if (vk != VK_ESCAPE && vk != VK_BACK && vk != VK_BROWSER_BACK) {
@@ -5125,6 +5129,7 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
     switch (nID) {
         case ID_TV_MENU:
             if (m_bOpen) {
+                FinishSeek();
                 Close();
             } else {
                 Open(pMainFrame, Page::Bar, Page::None);
@@ -5137,7 +5142,18 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
                 Close(); // same key again closes, like a toggle
             } else if (m_bOpen) {
                 ApplyPending();
+                FinishSeek();
+                // Back goes where it went from the page this replaces (a list) or to Settings (its pages)
+                const Page from = m_page;
+                const Page back = m_crumbs.empty() ? m_parent : m_crumbs.front().parent;
                 OpenChild(page, -1);
+                m_crumbs.clear();
+                if (from == Page::OptionsSection || (from == Page::SubStyle && m_subStyleReturn != Page::Subtitles) || from == Page::Choices || from == Page::ColourPicker ||
+                    from == Page::Backup || from == Page::BackupFiles || from == Page::BackupRestore) {
+                    m_parent = Page::Main;
+                } else if (from != Page::Bar && from != Page::Main) {
+                    m_parent = from == Page::BarAdd ? Page::Bar : back;
+                }
             } else {
                 Open(pMainFrame, page, Page::None);
             }
@@ -5235,6 +5251,7 @@ void CTvMenu::OnCloseMedia()
     m_nPendingAudio = kNoPending;
     m_nPendingSubtitle = kNoPending;
     m_rtPreview = -1;
+    m_rtInstantTarget = -1;
     RemoveNow();
     m_pOsd.Release();
     m_pMadVr.Release();
@@ -5285,6 +5302,7 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
     if (const UINT barKey = BarKey(); barKey && vk == barKey && vk != VK_UP && vk != VK_DOWN && vk != VK_LEFT &&
                                       vk != VK_RIGHT && vk != VK_RETURN && vk != VK_ESCAPE && vk != VK_BACK) {
         if (!isRepeat && m_page == Page::Bar) {
+            FinishSeek();
             Close();
         }
         return true;
@@ -5421,6 +5439,7 @@ bool CTvMenu::HandleBarKey(UINT vk, bool isRepeat)
                 m_nBarRow = 0;
                 Render();
             } else if (!isRepeat) {
+                FinishSeek();
                 Close(); // Up from the seek row hides the bar
             }
             return true;
@@ -6127,6 +6146,7 @@ void CTvMenu::ForceClose()
 
 void CTvMenu::RemoveNow()
 {
+    PickerLeave();
     StopTick();
     m_bOpen = false;
     if ((m_bDragSeek || m_bSliderCapture) && m_pMainFrame && m_pMainFrame->m_pVideoWnd && ::GetCapture() == m_pMainFrame->m_pVideoWnd->m_hWnd) {
@@ -6165,6 +6185,9 @@ void CTvMenu::RemoveNow()
 
 void CTvMenu::ShowPage(Page page, int focusRow)
 {
+    if (m_page == Page::ColourPicker && page != Page::ColourPicker) {
+        PickerLeave();
+    }
     m_bResetArmed = false; // a Reset that was asking doesn't carry over to another page
     m_madVrUndo.clear();
     m_strMadVrReset.Empty();
@@ -6368,6 +6391,13 @@ void CTvMenu::BuildRows()
         QueryPerformanceCounter(&b1);
         QueryPerformanceFrequency(&f);
         g_perfBuildMs += (b1.QuadPart - b0.QuadPart) * 1000.0 / f.QuadPart;
+    }
+    // Notes are only read: the highlight passes over them (OK on one would act as Back), unless the
+    // page has nothing else
+    if (std::any_of(m_rows.begin(), m_rows.end(), [](const Row& r) { return r.kind != RowKind::Info && !IsSkipped(r); })) {
+        for (Row& r : m_rows) {
+            r.skip = r.skip || r.kind == RowKind::Info;
+        }
     }
     // Layout lines: one column = the row index; two columns = the line within its column
     // (Up / Down still walk the rows in order: down the left column, then the right one).
@@ -7377,6 +7407,16 @@ void CTvMenu::Move(int delta, bool mayWrap)
     } else if (line >= m_nScroll + MaxRows()) {
         m_nScroll = line - MaxRows() + 1;
     }
+    // The last row the highlight can reach: show the notes under it too (they can't be selected)
+    if (step > 0 && std::none_of(m_rows.begin() + m_nFocus + 1, m_rows.end(), [&](const Row& r) { return !IsSkipped(r) && r.col == m_rows[m_nFocus].col; })) {
+        int end = 0;
+        for (const Row& r : m_rows) {
+            if (r.col == m_rows[m_nFocus].col) {
+                end = std::max(end, r.line + 1);
+            }
+        }
+        m_nScroll = std::max(m_nScroll, std::min(line, end - MaxRows()));
+    }
     if (m_nScroll != oldScroll) {
         ShowScrollbar(); // the list scrolled
     }
@@ -7886,7 +7926,9 @@ void CTvMenu::Activate()
         case RowKind::OpenPicker:
             m_nOptionsFocus = m_nFocus;
             // Opening the picker makes the custom colour the accent / background (from the current values)
+            // (shown at once; Back without changing anything puts the colour from before back, see PickerLeave)
             m_nPickerTarget = std::clamp(row.data, 0, 2);
+            m_nPickerOld = m_nPickerTarget == 0 ? CTvMode::Get(TvOpt::AccentColour) : m_nPickerTarget == 1 ? CTvMode::Get(TvOpt::BackgroundColour) : -1;
             if (m_nPickerTarget == 2) {
                 CTvMode::SubColourFromStyle(); // starts at the subtitles' current colour; changes it only when adjusted
             } else if (m_nPickerTarget == 1) {
@@ -8058,6 +8100,7 @@ void CTvMenu::Activate()
             const auto chapters = GetChapters();
             if (row.data >= 0 && row.data < static_cast<int>(chapters.size())) {
                 Close();
+                RememberJump(chapters[row.data].rt);
                 TvSeek(m_pMainFrame, chapters[row.data].rt);
             }
             break;
@@ -8081,27 +8124,32 @@ void CTvMenu::PressBarButton(BarButton button)
     if (m_bBarEdit) {
         return; // editing the bar in place: the buttons don't act (a click shouldn't play / pause)
     }
+    FinishSeek();
     CMainFrame* pMF = m_pMainFrame;
     switch (button) {
         case BarButton::Prev:
+            m_rtInstantTarget = -1;
             pMF->PostMessage(WM_COMMAND, ID_NAVIGATE_SKIPBACK);  // previous chapter / file
             break;
         case BarButton::Next:
+            m_rtInstantTarget = -1;
             pMF->PostMessage(WM_COMMAND, ID_NAVIGATE_SKIPFORWARD); // next chapter / file
             break;
         case BarButton::Back10: {
-            const REFERENCE_TIME pos = pMF->GetPos();
+            const REFERENCE_TIME pos = JumpBase();
             const REFERENCE_TIME target = std::max<REFERENCE_TIME>(0, pos - CTvMode::Get(TvOpt::SkipBackSec) * kSecond);
+            RememberJump(target);
             TvSeek(pMF, FastSeekTarget(pMF, target, target - pos));
             break;
         }
         case BarButton::Fwd30: {
             const REFERENCE_TIME dur = pMF->GetDur();
-            const REFERENCE_TIME pos = pMF->GetPos();
+            const REFERENCE_TIME pos = JumpBase();
             REFERENCE_TIME target = pos + CTvMode::Get(TvOpt::SkipFwdSec) * kSecond;
             if (dur > 0) {
                 target = std::min(target, dur);
             }
+            RememberJump(target);
             TvSeek(pMF, FastSeekTarget(pMF, target, target - pos));
             break;
         }
@@ -8191,7 +8239,6 @@ void CTvMenu::Scrub(int dir, bool isRepeat)
         return;
     }
     const ULONGLONG now = GetTickCount64();
-    const ULONGLONG sinceLast = now - m_nLastScrub;
     // A new press, or a held key we haven't seen start (e.g. it opened the bar), starts the hold clock.
     const bool newHold = !isRepeat || now - m_nLastScrub > 1000;
     if (newHold) {
@@ -8201,7 +8248,7 @@ void CTvMenu::Scrub(int dir, bool isRepeat)
         // Held key with the preview: it glides (StepGlide moves it a little every frame, speeding
         // up smoothly) instead of jumping a few times a second. The repeats only keep it going.
         if (m_rtPreview < 0) {
-            m_rtPreview = pMF->GetPos();
+            m_rtPreview = JumpBase();
         }
         if (m_nGlideDir != dir) {
             m_nGlideDir = dir;
@@ -8231,10 +8278,9 @@ void CTvMenu::Scrub(int dir, bool isRepeat)
     if (InstantSeek()) {
         // "Jump when seeking: Right away": every step seeks at once. Quick presses build on the
         // last target, since the reported position can lag just after a jump.
-        const REFERENCE_TIME base = (m_rtInstantTarget >= 0 && sinceLast < 1500) ? m_rtInstantTarget : pMF->GetPos();
+        const REFERENCE_TIME base = JumpBase();
         const REFERENCE_TIME raw = std::clamp<REFERENCE_TIME>(base + dir * stepSec * kSecond, 0, dur);
-        m_rtInstantTarget = SnapToChapter(base, raw, dir);
-        m_nInstantAt = now;
+        RememberJump(SnapToChapter(base, raw, dir));
         m_rtPreview = -1;
         // the next quick press builds on the step's own target; the seek itself may land on a nearby
         // keyframe (fast seek), a chapter start stays exact
@@ -8246,7 +8292,7 @@ void CTvMenu::Scrub(int dir, bool isRepeat)
         }
         return;
     }
-    const REFERENCE_TIME base = (m_rtPreview >= 0) ? m_rtPreview : pMF->GetPos();
+    const REFERENCE_TIME base = (m_rtPreview >= 0) ? m_rtPreview : JumpBase();
     m_rtPreview = SnapToChapter(base, std::clamp<REFERENCE_TIME>(base + dir * stepSec * kSecond, 0, dur), dir);
     Render();
 }
@@ -8348,6 +8394,36 @@ bool CTvMenu::SeekWaitsForOk() const
     return CTvMode::Get(TvOpt::SeekMode) == 2 && CTvMode::Get(TvOpt::ShowOnSeek) != 2;
 }
 
+// Where the next jump starts from. Just after a jump the reported position can still be the old one
+// (a slow seek, or one MPC-HC has queued), so quick presses build on the last target instead.
+REFERENCE_TIME CTvMenu::JumpBase() const
+{
+    if (m_rtInstantTarget >= 0 && GetTickCount64() - m_nInstantAt < 1500) {
+        return m_rtInstantTarget;
+    }
+    return m_pMainFrame->GetPos();
+}
+
+void CTvMenu::RememberJump(REFERENCE_TIME target)
+{
+    m_rtInstantTarget = target;
+    m_nInstantAt = GetTickCount64();
+}
+
+// Leaving the seek row for something else with a preview still waiting: jump now, so it can't happen
+// later on another page or after coming back. "After OK" without OK: no jump.
+void CTvMenu::FinishSeek()
+{
+    if (m_rtPreview < 0 || m_bDragSeek) {
+        return;
+    }
+    if (SeekWaitsForOk()) {
+        m_rtPreview = -1;
+    } else {
+        ApplySeek();
+    }
+}
+
 void CTvMenu::ApplySeek()
 {
     if (m_rtPreview < 0) {
@@ -8355,6 +8431,7 @@ void CTvMenu::ApplySeek()
     }
     const REFERENCE_TIME target = m_rtPreview;
     m_rtPreview = -1;
+    RememberJump(target);
     TvSeek(m_pMainFrame, target);
     m_nDotWatchUntil = GetTickCount64() + 1500; // the playhead glides there once it's reported
     m_nLastBarRender = 0;
@@ -8744,7 +8821,7 @@ void CTvMenu::OnTick()
     } else {
         const int menuHideSec = CTvMode::Get(TvOpt::MenuHideSec); // 0 = never
         // TV options and the colour picker never close by themselves (you're busy adjusting).
-        const bool settingsPage = (IsBandPage(m_page) && m_page != Page::Main) || m_page == Page::ColourPicker || m_page == Page::SubStyle;
+        const bool settingsPage = (IsBandPage(m_page) && m_page != Page::Main && m_page != Page::Chapters) || m_page == Page::ColourPicker || m_page == Page::SubStyle;
         if (!settingsPage && menuHideSec > 0 && idle > static_cast<ULONGLONG>(menuHideSec) * 1000) {
             Close();
             return;
@@ -11782,8 +11859,18 @@ void CTvMenu::PickerGet(int& h, int& s, int& l) const
     }
 }
 
+// Leaving the picker with nothing changed in it (and not with OK): back to the colour from before
+void CTvMenu::PickerLeave()
+{
+    if (m_nPickerOld >= 0) {
+        CTvMode::Set(m_nPickerTarget == 1 ? TvOpt::BackgroundColour : TvOpt::AccentColour, m_nPickerOld);
+        m_nPickerOld = -1;
+    }
+}
+
 void CTvMenu::PickerSet(int h, int s, int l)
 {
+    m_nPickerOld = -1;
     if (m_nPickerTarget == 2) {
         CTvMode::SetSubColour(h, s, l);
     } else if (m_nPickerTarget == 1) {
@@ -11857,6 +11944,9 @@ bool CTvMenu::HandlePickerKey(UINT vk, bool isRepeat)
         case VK_BACK:
         case VK_BROWSER_BACK:
             if (!isRepeat) {
+                if (vk == VK_RETURN) {
+                    m_nPickerOld = -1; // OK: this colour it is
+                }
                 Back(); // values are saved as they change
             }
             return true;
@@ -12790,6 +12880,9 @@ bool CTvMenu::ChooseOverlay()
     const bool wantWindow = CTvMode::Get(TvOpt::OverlayMode) == 1 || !m_pMadVr ||
                             GetEnvironmentVariableW(L"MPCHC_TV_OVERLAY_WINDOW", nullptr, 0) > 0;
     HWND video = (m_pMainFrame && m_pMainFrame->m_pVideoWnd) ? m_pMainFrame->m_pVideoWnd->m_hWnd : nullptr;
+    if (!video && m_pMainFrame && m_pMainFrame->GetLoadState() != MLS::LOADED) {
+        video = m_pMainFrame->m_wndView.m_hWnd; // no file (the logo): the power menu draws over the empty player
+    }
     if (wantWindow) {
         if (!video) {
             return false;

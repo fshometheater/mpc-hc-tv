@@ -3627,13 +3627,6 @@ void CTvMenu::MadVrEditStep(int dir, bool held)
     }
 }
 
-// madVR settings whose value OK lists: names (3 or more) without a slider
-bool CTvMenu::MadVrHasList(int index)
-{
-    const MadVrSettingDef& d = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)];
-    return (d.kind == MvKind::List && !d.slider && d.listValues.size() >= 3) || (d.kind == MvKind::Choice && d.values.size() >= 3);
-}
-
 int CTvMenu::SliderIndex() const
 {
     if (m_page != Page::MadVR || m_nMadVrPart < 0 || m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size())) {
@@ -3648,6 +3641,13 @@ int CTvMenu::SliderIndex() const
         return -1;
     }
     return valueIndex;
+}
+
+// madVR settings whose value OK lists: names (3 or more) without a slider
+bool CTvMenu::MadVrHasList(int index)
+{
+    const MadVrSettingDef& d = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)];
+    return (d.kind == MvKind::List && !d.slider && d.listValues.size() >= 3) || (d.kind == MvKind::Choice && d.values.size() >= 3);
 }
 
 bool CTvMenu::IsRangeRow(const Row& row)

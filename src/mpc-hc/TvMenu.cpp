@@ -3993,6 +3993,13 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
     }
     m_nMadVrCarry = -1;
     m_nCarouselShow = 0;
+    // a value that is a list of names (MadVrHasList): a click on it opens the list, as OK does
+    auto listOf = [this](int r) {
+        if (m_bMadVrCompact || r < 0 || r >= static_cast<int>(m_rows.size())) {
+            return false;
+        }
+        return MadVrHasList(m_rows[r].data2 >= 0 ? m_rows[r].data2 : m_rows[r].data);
+    };
     for (const auto& hp : m_hitMadVrParts) {
         // the switch of an on / off + value row: a click flips it (focused, editing or not)
         if (hp.second >= kHitSwitchBase && hp.second < kHitValueBase && PtInRect(&hp.first, pt)) {
@@ -4004,6 +4011,11 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
         if (hp.second >= kHitValueBase && PtInRect(&hp.first, pt)) {
             m_nFocus = hp.second - kHitValueBase;
             m_nMadVrPart = MvPartValue;
+            if (listOf(m_nFocus)) {
+                m_bMadVrAdjust = false;
+                OpenChoices(m_rows[m_nFocus]); // its values to pick from (Back returns to the row, active on its value)
+                return true;
+            }
             m_bMadVrAdjust = true;
             m_rowFade.valid = false;
             Render();
@@ -4036,8 +4048,16 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
                     return true; // faded (needs the on / off on): can't be picked
                 }
                 m_nMadVrPart = hp.second; // the value or step size itself: picks it and starts changing it
+                if (hp.second == MvPartValue && listOf(row)) {
+                    m_bMadVrAdjust = false;
+                    OpenChoices(m_rows[row]); // a list of names: its values to pick from
+                    return true;
+                }
                 m_bMadVrAdjust = (hp.second == MvPartValue || hp.second == MvPartStep);
                 Render();
+            } else if (hp.second == MvPartValue && listOf(row)) {
+                m_bMadVrAdjust = false;
+                OpenChoices(m_rows[row]); // the picked value again: its list
             } else if (hp.second == MvPartValue || hp.second == MvPartStep) {
                 m_bMadVrAdjust = !m_bMadVrAdjust; // the picked value again: start / stop changing it
                 Render();

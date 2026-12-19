@@ -68,7 +68,7 @@ msgstr "Idiomes preferits d'àudio i subtítols, quins subtítols es trien"
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Tota la configuració de madVR (cada pantalla i perfil) i els fitxers que fa servir (3DLUT, fitxers de calibratge)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "Aspecte, barra de control, menús i comportament del mode TV"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "RESOLUCIÓ"
 msgid "CODEC"
 msgstr "CÒDEC"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "COLOR"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "SORTIDA"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "ESPAI DE COLOR"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "S'està llegint la informació del mitjà..."
 msgid "No video stream"
 msgstr "Cap flux de vídeo"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Primaris de color"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Transferència"
 msgid "Matrix"
 msgstr "Matriu"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Rang de color"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Àudio i subtítols"
 msgid "Button / key mapping"
 msgstr "Assignació de botons / tecles"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "Color del ressaltat, de la línia de cerca i del cercle de focus"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "Versió més fosca o més clara del color d'èmfasi"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Quant de la imatge es veu a través dels menús (el text continua opac)"
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Quant de la imatge es veu a través de la barra de control (el text continua opac)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "Color darrere dels menús i la barra; Personalitzat fa servir el color de sota"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Rellotge, «Acaba a les» i pantalla de pausa: format de Windows, 24 hor
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Què mostra el reproductor sense fitxer: el logotip de MPC-HC, el de MPC-HC TV o res (negre)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "Per a quin madVR són les pàgines de madVR; Automàtic el reconeix pel fitxer de madVR"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "Tipus de lletra dels subtítols"
 msgid "Size of the subtitles"
 msgstr "Mida dels subtítols"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "Color del text dels subtítols"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "Distància dels subtítols a la part inferior"
 msgid "Place subtitles in the window or on the picture"
 msgstr "Col·loca els subtítols a la finestra o sobre la imatge"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "Els subtítols amb tipus de lletra i colors propis fan servir aquest estil (els rètols perden el seu aspecte)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "Finestra de configuració de LAV Video (ratolí)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "Finestra de configuració de LAV Audio (ratolí)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "Tipus de lletra, mida, color, vora i posició dels subtítols"
 
 msgid "Right away (nothing is shown)"
 msgstr "Immediatament (no es mostra res)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Color de text personalitzat"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Color de fons personalitzat"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Color personalitzat"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK suprimeix aquest mode   Enrere conserva'l"
 msgid "Press the key to use   Back cancel"
 msgstr "Premeu la tecla que voleu fer servir   Enrere cancel·la"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Trieu el vostre color de subtítols"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Trieu el vostre color de fons"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Trieu el vostre color d'èmfasi"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "PISTA"
 msgid "SOURCE"
 msgstr "ORIGEN"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Color de subtítols personalitzat"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Color d'èmfasi personalitzat"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Taronja"
 msgid "Amber"
 msgstr "Ambre"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Gris"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Exprés"
 msgid "White"
 msgstr "Blanc"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Gris clar"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "Mida de la barra de control"
 msgid "Text opacity"
 msgstr "Opacitat del text"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Color d'èmfasi"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Continua donant voltes en mantenir"
 msgid "Control bar opacity"
 msgstr "Opacitat de la barra de control"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Color de fons"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Salt llarg"
 msgid "Size"
 msgstr "Mida"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Color del text"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Croma"
 msgid "Bit rate"
 msgstr "Taxa de bits"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Espai de color"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "Lluminositat del blanc difús per a la corba personalitzada"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Mesura la lluminositat de cada fotograma, perquè el mapatge de tons segueixi la imatge"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Quanta saturació perden els colors molt brillants per mantenir la seva lluminositat"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "Manté els colors dins del que la pantalla pot mostrar"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Quant es dessatura tota la imatge en el mapatge de tons; madVR recomana un 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Color a les llums altes: més alt en conserva més; +5 desactiva l'atenuació de la gamma"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "Desplaça el vermell / taronja brillant cap al groc, perquè el foc i les explosions no quedin massa vermells"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Retalla una part mínima dels píxels més brillants d'una escena, per c
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "Retalla tot el que passi de 4000 nits (o del màxim de la pantalla de masterització si és més alt)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "Una altra manera de valorar la lluminositat de cada píxel: els colors saturats es comprimeixen menys"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

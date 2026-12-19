@@ -68,7 +68,7 @@ msgstr "Пажаданыя мовы гуку і субцітраў, якія с�
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Усе налады madVR (кожны дысплэй і профіль) і файлы, якія яны выкарыстоўваюць (3DLUT, файлы каліброўкі)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "Выгляд, панэль кіравання, меню і паводзіны рэжыму ТБ"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "РАЗДЗЯЛЯЛЬНАСЦЬ"
 msgid "CODEC"
 msgstr "КОДЭК"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "КОЛЕР"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "ВЫВАД"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "КАЛЯРОВАЯ ПРАСТОРА"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "Чытанне звестак пра медыя..."
 msgid "No video stream"
 msgstr "Няма відэапатоку"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Асноўныя колеры"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Перадаткавая функцыя"
 msgid "Matrix"
 msgstr "Матрыца"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Каляровы дыяпазон"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Гук і субцітры"
 msgid "Button / key mapping"
 msgstr "Прызначэнне кнопак / клавіш"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "Колер вылучэння, шкалы перамоткі і кольца фокусу"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "Цямнейшы ці святлейшы варыянт колеру акцэнту"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Наколькі выява прасвечвае праз меню (тэ
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Наколькі выява прасвечвае праз панэль кіравання (тэкст застаецца суцэльным)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "Колер за меню і панэллю; «Уласны» выкарыстоўвае колер ніжэй"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Гадзіннік, «Скончыцца ў» і экран паўзы: 
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Што паказвае прайгравальнік без файла: лагатып MPC-HC, лагатып MPC-HC TV ці нічога (чорны)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "Для якога madVR старонкі madVR; «Аўта» вызначае па файле madVR"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "Шрыфт субцітраў"
 msgid "Size of the subtitles"
 msgstr "Памер субцітраў"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "Колер тэксту субцітраў"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "Адлегласць субцітраў ад ніжняга краю"
 msgid "Place subtitles in the window or on the picture"
 msgstr "Размяшчаць субцітры ў акне ці на выяве"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "Субцітры з уласнымі шрыфтамі і колерамі выкарыстоўваюць гэты стыль (надпісы губляюць афармленне)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "Акно налад LAV Video (мыш)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "Акно налад LAV Audio (мыш)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "Шрыфт, памер, колер, абвядзенне і становішча субцітраў"
 
 msgid "Right away (nothing is shown)"
 msgstr "Адразу (нічога не паказваецца)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Уласны колер тэксту"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Уласны колер фону"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Уласны колер"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK выдаліць гэты рэжым   Назад пакінуць"
 msgid "Press the key to use   Back cancel"
 msgstr "Націсніце патрэбную клавішу   Назад скасаваць"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Выбраць уласны колер субцітраў"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Выбраць уласны колер фону"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Выбраць уласны колер акцэнту"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "ДАРОЖКА"
 msgid "SOURCE"
 msgstr "КРЫНІЦА"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Уласны колер субцітраў"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Уласны колер акцэнту"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Аранжавы"
 msgid "Amber"
 msgstr "Бурштынавы"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Шэры"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Эспрэса"
 msgid "White"
 msgstr "Белы"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Светла-шэры"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "Памер панэлі кіравання"
 msgid "Text opacity"
 msgstr "Непразрыстасць тэксту"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Колер акцэнту"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Працягваць па крузе пры ўтрыманні"
 msgid "Control bar opacity"
 msgstr "Непразрыстасць панэлі кіравання"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Колер фону"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Вялікі пераход"
 msgid "Size"
 msgstr "Памер"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Колер тэксту"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Каляровасць"
 msgid "Bit rate"
 msgstr "Бітрэйт"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Каляровая прастора"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "Яркасць дыфузнага белага для ўласнай к�
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Вымярае яркасць кожнага кадра, каб танальнае адлюстраванне ішло за выявай"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Колькі насычанасці губляюць вельмі яркія колеры, каб захаваць яркасць"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "Трымае колеры ў межах таго, што можа паказаць дысплэй"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Наколькі ўся выява губляе насычанасць пры танальным адлюстраванні; madVR раіць 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Колер у светлых участках: больш — захоўваецца больш; +5 адключае плаўнае абмежаванне ахопу"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "Зрушвае яркі чырвоны / аранжавы да жоўтага, каб агонь і выбухі не рабіліся занадта чырвонымі"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Адсякае малюсенькую долю самых яркіх п�
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "Адсякае ўсё вышэй за 4000 ніт (або вышэй за пік мастэрынг-дысплэя, калі ён вышэйшы)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "Іншы спосаб ацаніць яркасць кожнага пікселя: насычаныя колеры сціскаюцца менш"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

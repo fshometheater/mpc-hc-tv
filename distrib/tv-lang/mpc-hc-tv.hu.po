@@ -68,7 +68,7 @@ msgstr "Előnyben részesített hang- és feliratnyelvek, mely feliratok legyene
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Minden madVR-beállítás (minden kijelző és profil) és az általuk használt fájlok (3DLUT-ok, kalibrációs fájlok)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "A TV mód megjelenése, vezérlősávja, menüi és viselkedése"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "FELBONTÁS"
 msgid "CODEC"
 msgstr "KODEK"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "SZÍN"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "KIMENET"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "SZÍNTÉR"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "Médiainformáció olvasása..."
 msgid "No video stream"
 msgstr "Nincs videostream"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Alapszínek"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Átvitel"
 msgid "Matrix"
 msgstr "Mátrix"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Színtartomány"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Hang és feliratok"
 msgid "Button / key mapping"
 msgstr "Gombok / billentyűk hozzárendelése"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "A kiemelés, a tekerősáv és a fókuszkör színe"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "A kiemelőszín sötétebb vagy világosabb változata"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Mennyire látszik át a kép a menükön (a szöveg teli marad)"
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Mennyire látszik át a kép a vezérlősávon (a szöveg teli marad)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "A menük és a sáv mögötti szín; az Egyéni az alábbi színt használja"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Óra, „Vége” és szünetképernyő: Windows formátum, 24 órás va
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Mit mutat a lejátszó fájl nélkül: az MPC-HC logót, az MPC-HC TV logót vagy semmit (fekete)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "Melyik madVR-hez tartoznak a madVR oldalak; az Auto a madVR fájljából ismeri fel"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "A feliratok betűtípusa"
 msgid "Size of the subtitles"
 msgstr "A feliratok mérete"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "A feliratszöveg színe"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "A feliratok távolsága az aljától"
 msgid "Place subtitles in the window or on the picture"
 msgstr "A feliratok elhelyezése az ablakban vagy a képen"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "A saját betűtípusú és színű feliratok helyette ezt a stílust használják (a táblák elveszítik a megjelenésüket)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "LAV Video beállítási ablak (egér)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "LAV Audio beállítási ablak (egér)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "A feliratok betűtípusa, mérete, színe, szegélye és pozíciója"
 
 msgid "Right away (nothing is shown)"
 msgstr "Azonnal (semmi sem jelenik meg)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Egyéni szövegszín"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Egyéni háttérszín"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Egyéni szín"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK a mód eltávolítása   Vissza megtartás"
 msgid "Press the key to use   Back cancel"
 msgstr "Nyomja meg a használni kívánt billentyűt   Vissza mégse"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Saját feliratszín választása"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Saját háttérszín választása"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Saját kiemelőszín választása"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "SÁV"
 msgid "SOURCE"
 msgstr "FORRÁS"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Egyéni feliratszín"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Egyéni kiemelőszín"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Narancs"
 msgid "Amber"
 msgstr "Borostyán"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Szürke"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Eszpresszó"
 msgid "White"
 msgstr "Fehér"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Világosszürke"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "A vezérlősáv mérete"
 msgid "Text opacity"
 msgstr "Szöveg fedettsége"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Kiemelőszín"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Körbe nyomva tartás közben"
 msgid "Control bar opacity"
 msgstr "A vezérlősáv fedettsége"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Háttérszín"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Nagy ugrás"
 msgid "Size"
 msgstr "Méret"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Szövegszín"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Kroma"
 msgid "Bit rate"
 msgstr "Bitráta"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Színtér"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "A diffúz fehér fényereje az egyéni görbéhez"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Minden képkocka fényerejét méri, így a tónusleképezés követi a képet"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Mennyi telítettséget veszítenek a nagyon világos színek, hogy megtartsák fényerejüket"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "A színeket abban tartja, amit a kijelző meg tud jeleníteni"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Mennyire csökken a teljes kép telítettsége a tónusleképezéskor; a madVR 50 %-ot javasol"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Szín a világos csúcsfényekben: nagyobb érték többet megtart; +5 kikapcsolja a színtér lágy levágását"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "A világos vöröset / narancsot a sárga felé tolja, hogy a tűz és a robbanások ne legyenek túl vörösek"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Levágja egy jelenet legvilágosabb pixeleinek apró részét, hogy keve
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "Levág mindent 4000 nit felett (vagy a masterelő kijelző csúcsa felett, ha az magasabb)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "Egy másik mód az egyes pixelek fényerejének megítélésére: a telített színek kevésbé tömörülnek"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

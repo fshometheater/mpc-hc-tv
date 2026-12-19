@@ -64,7 +64,7 @@ namespace
         L"LAV Video decoder settings (hardware decoding, output formats)",
         L"Preferred audio and subtitle languages, which subtitles are picked",
         L"All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)",
-        L"TV Mode's look, control bar, menus and behaviour",
+        L"TV Mode's look, control bar, menus and behavior",
         L"MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions",
         L"All other MPC-HC options, filters and shaders in use (subtitle download logins, the web interface and the downloader stay this PC's)",
         L"The shader files in the player's Shaders folders",

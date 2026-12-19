@@ -68,7 +68,7 @@ msgstr "Želeni jeziki zvoka in podnapisov, kateri podnapisi so izbrani"
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Vse nastavitve madVR (vsak zaslon in profil) in datoteke, ki jih uporabljajo (3DLUT, datoteke umerjanja)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "Videz, nadzorna vrstica, meniji in vedenje načina TV"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "LOČLJIVOST"
 msgid "CODEC"
 msgstr "KODEK"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "BARVA"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "IZHOD"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "BARVNI PROSTOR"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "Branje podatkov o predstavnosti..."
 msgid "No video stream"
 msgstr "Ni video toka"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Primarne barve"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Prenos"
 msgid "Matrix"
 msgstr "Matrika"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Barvni obseg"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Zvok in podnapisi"
 msgid "Button / key mapping"
 msgstr "Dodelitev gumbov / tipk"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "Barva poudarka, črte iskanja in kroga fokusa"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "Temnejša ali svetlejša različica barve poudarka"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Koliko slike se vidi skozi menije (besedilo ostane polno)"
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Koliko slike se vidi skozi nadzorno vrstico (besedilo ostane polno)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "Barva za meniji in vrstico; Po meri uporabi spodnjo barvo"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Ura, »Konec ob« in zaslon premora: oblika Windows, 24-urna ali 12-urna
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Kaj predvajalnik pokaže brez datoteke: logotip MPC-HC, logotip MPC-HC TV ali nič (črno)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "Za kateri madVR so strani madVR; Samodejno ga prepozna po datoteki madVR"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "Pisava podnapisov"
 msgid "Size of the subtitles"
 msgstr "Velikost podnapisov"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "Barva besedila podnapisov"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "Razdalja podnapisov od dna"
 msgid "Place subtitles in the window or on the picture"
 msgstr "Postavi podnapise v okno ali na sliko"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "Podnapisi z lastnimi pisavami in barvami namesto tega uporabijo ta slog (napisi izgubijo svoj videz)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "Okno z nastavitvami LAV Video (miška)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "Okno z nastavitvami LAV Audio (miška)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "Pisava, velikost, barva, obroba in položaj podnapisov"
 
 msgid "Right away (nothing is shown)"
 msgstr "Takoj (nič se ne prikaže)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Barva besedila po meri"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Barva ozadja po meri"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Barva po meri"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK odstrani ta način   Nazaj obdrži"
 msgid "Press the key to use   Back cancel"
 msgstr "Pritisnite tipko, ki jo želite uporabiti   Nazaj prekliči"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Izberite svojo barvo podnapisov"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Izberite svojo barvo ozadja"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Izberite svojo barvo poudarka"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "POSNETEK"
 msgid "SOURCE"
 msgstr "VIR"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Barva podnapisov po meri"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Barva poudarka po meri"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Oranžna"
 msgid "Amber"
 msgstr "Jantarna"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Siva"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Espresso"
 msgid "White"
 msgstr "Bela"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Svetlo siva"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "Velikost nadzorne vrstice"
 msgid "Text opacity"
 msgstr "Prekrivnost besedila"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Barva poudarka"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Nadaljuj krožno ob držanju"
 msgid "Control bar opacity"
 msgstr "Prekrivnost nadzorne vrstice"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Barva ozadja"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Velik skok"
 msgid "Size"
 msgstr "Velikost"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Barva besedila"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Kroma"
 msgid "Bit rate"
 msgstr "Bitna hitrost"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Barvni prostor"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "Svetlost razpršene bele za krivuljo po meri"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Meri svetlost vsake sličice, da preslikava tonov sledi sliki"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Koliko nasičenosti izgubijo zelo svetle barve, da ohranijo svetlost"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "Ohranja barve znotraj tega, kar zaslon lahko prikaže"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Koliko se celotna slika pri preslikavi tonov razbarva; madVR priporoča 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Barva v svetlih delih: višje ohrani več; +5 izklopi mehko omejitev barvnega obsega"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "Premakne svetlo rdečo / oranžno proti rumeni, da ogenj in eksplozije niso preveč rdeči"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Odreže drobcen delež najsvetlejših slikovnih pik prizora, da je treba
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "Odreže vse nad 4000 nitov (ali nad vrhom zaslona za mastering, če je višji)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "Drug način ocenjevanja svetlosti vsake slikovne pike: nasičene barve se stisnejo manj"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

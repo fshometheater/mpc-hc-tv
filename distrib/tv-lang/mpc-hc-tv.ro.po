@@ -68,7 +68,7 @@ msgstr "Limbi preferate pentru audio și subtitrări, ce subtitrări sunt alese"
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Toate setările madVR (fiecare ecran și profil) și fișierele folosite (3DLUT-uri, fișiere de calibrare)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "Aspectul, bara de control, meniurile și comportamentul modului TV"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "REZOLUȚIE"
 msgid "CODEC"
 msgstr "CODEC"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "CULOARE"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "IEȘIRE"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "SPAȚIU DE CULOARE"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "Se citesc informațiile media..."
 msgid "No video stream"
 msgstr "Niciun flux video"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Culori primare"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Transfer"
 msgid "Matrix"
 msgstr "Matrice"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Gamă de culori"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Audio și subtitrări"
 msgid "Button / key mapping"
 msgstr "Atribuirea butoanelor / tastelor"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "Culoarea evidențierii, a liniei de derulare și a cercului de focalizare"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "Versiune mai închisă sau mai deschisă a culorii de accent"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Cât din imagine se vede prin meniuri (textul rămâne opac)"
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Cât din imagine se vede prin bara de control (textul rămâne opac)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "Culoarea din spatele meniurilor și al barei; Personalizat folosește culoarea de mai jos"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Ceas, „Se termină la” și ecranul de pauză: formatul Windows, 24 d
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Ce arată playerul fără fișier: logoul MPC-HC, logoul MPC-HC TV sau nimic (negru)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "Pentru ce madVR sunt paginile madVR; Auto îl recunoaște după fișierul madVR"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "Fontul subtitrărilor"
 msgid "Size of the subtitles"
 msgstr "Dimensiunea subtitrărilor"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "Culoarea textului subtitrărilor"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "Distanța subtitrărilor față de partea de jos"
 msgid "Place subtitles in the window or on the picture"
 msgstr "Plasează subtitrările în fereastră sau pe imagine"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "Subtitrările cu propriile fonturi și culori folosesc în schimb acest stil (inscripțiile își pierd aspectul)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "Fereastra de setări LAV Video (mouse)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "Fereastra de setări LAV Audio (mouse)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "Fontul, dimensiunea, culoarea, bordura și poziția subtitrărilor"
 
 msgid "Right away (nothing is shown)"
 msgstr "Imediat (nu se afișează nimic)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Culoare de text personalizată"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Culoare de fundal personalizată"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Culoare personalizată"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK elimină acest mod   Înapoi păstrează"
 msgid "Press the key to use   Back cancel"
 msgstr "Apăsați tasta de folosit   Înapoi anulează"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Alegeți propria culoare a subtitrărilor"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Alegeți propria culoare de fundal"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Alegeți propria culoare de accent"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "PISTĂ"
 msgid "SOURCE"
 msgstr "SURSĂ"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Culoare de subtitrare personalizată"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Culoare de accent personalizată"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Portocaliu"
 msgid "Amber"
 msgstr "Chihlimbar"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Gri"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Espresso"
 msgid "White"
 msgstr "Alb"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Gri deschis"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "Dimensiunea barei de control"
 msgid "Text opacity"
 msgstr "Opacitatea textului"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Culoare de accent"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Continuă în cerc la ținere"
 msgid "Control bar opacity"
 msgstr "Opacitatea barei de control"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Culoare de fundal"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Salt mare"
 msgid "Size"
 msgstr "Dimensiune"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Culoarea textului"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Croma"
 msgid "Bit rate"
 msgstr "Rată de biți"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Spațiu de culoare"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "Luminozitatea albului difuz pentru curba personalizată"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Măsoară luminozitatea fiecărui cadru, ca tone mapping-ul să urmeze imaginea"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Câtă saturație pierd culorile foarte luminoase ca să-și păstreze luminozitatea"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "Păstrează culorile în ce poate afișa ecranul"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Cât de desaturată e toată imaginea la tone mapping; madVR recomandă 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Culoare în lumini: mai mare păstrează mai mult; +5 oprește atenuarea gamei"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "Mută roșul / portocaliul luminos spre galben, ca focul și exploziile să nu devină prea roșii"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Taie o parte infimă din cei mai luminoși pixeli ai unei scene, ca să 
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "Taie tot ce trece de 4000 niți (sau de maximul ecranului de mastering, dacă e mai mare)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "Alt mod de a judeca luminozitatea fiecărui pixel: culorile saturate sunt comprimate mai puțin"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

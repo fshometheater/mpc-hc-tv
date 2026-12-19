@@ -171,11 +171,11 @@ namespace
         { L"Red", RGB(211, 47, 47) },
         { L"Orange", RGB(239, 108, 0) },
         { L"Amber", RGB(230, 160, 0) },
-        { L"Grey", RGB(120, 130, 145) },
+        { L"Gray", RGB(120, 130, 145) },
     };
 
     // Panel / bar background presets, all dark (index = stored value; only append). The last value,
-    // CTvMode::kCustomBackground, is the colour picked in "Custom background colour".
+    // CTvMode::kCustomBackground, is the colour picked in "Custom background color".
     const NamedColour kBackgrounds[] = {
         { L"Charcoal", RGB(20, 22, 28) }, // the original look
         { L"Black", RGB(4, 4, 6) },
@@ -227,7 +227,7 @@ namespace
     };
     const NamedColour kSubColours[] = {
         { L"White", RGB(255, 255, 255) },
-        { L"Light grey", RGB(210, 210, 210) },
+        { L"Light gray", RGB(210, 210, 210) },
         { L"Yellow", RGB(255, 255, 0) },
         { L"Pale yellow", RGB(255, 240, 150) },
         { L"Cyan", RGB(100, 230, 255) },
@@ -477,7 +477,7 @@ namespace
             // Not stored in the TvMode section: shows / changes MPC-HC's own subtitle setting.
             // 60 % on purpose: full white is too bright on projectors and HDR displays. Keep it.
             { nullptr, L"Text opacity", Fmt::Percent, 60, Range(10, 100, 10) },
-            { _T("AccentColour"), L"Accent colour", Fmt::Named, 1, Range(0, CTvMode::kCustomAccent, 1) }, // default Cyan; last = Custom
+            { _T("AccentColour"), L"Accent color", Fmt::Named, 1, Range(0, CTvMode::kCustomAccent, 1) }, // default Cyan; last = Custom
             // New key: 100 % was re-based twice to the chosen default, so older values would be misread.
             { _T("AccentTone"), L"Accent brightness", Fmt::Percent, 100, Range(50, 150, 10) },
             { _T("Font"), L"Font", Fmt::Named, 1, Range(0, _countof(kFonts) - 1, 1) }, // default Segoe UI Light
@@ -505,7 +505,7 @@ namespace
             { _T("WrapWhileHeld"), L"Keep going round while held", Fmt::OnOff, 0, { 0, 1 } },
             // Control bar's own background opacity (90 % = the bar's original look; it used to follow the panels')
             { _T("BarOpacity"), L"Control bar opacity", Fmt::Percent, 90, Range(50, 100, 5) },
-            { _T("BackgroundColour"), L"Background colour", Fmt::Named, 0, Range(0, CTvMode::kCustomBackground, 1) },
+            { _T("BackgroundColour"), L"Background color", Fmt::Named, 0, Range(0, CTvMode::kCustomBackground, 1) },
             { _T("BarIconBrightness"), L"Control bar icon brightness", Fmt::Percent, 100, Range(40, 100, 5) },
             { _T("BarIconOpacity"), L"Control bar icon opacity", Fmt::Percent, 100, Range(30, 100, 5) },
             { _T("BackAction"), L"Back with nothing open", Fmt::Named, 0, Range(0, _countof(kBackActionNames) - 1, 1) },
@@ -528,7 +528,7 @@ namespace
             // Defaults = this build's TV look; used for "(default)", "Reset subtitle style" and a fresh setup.
             { nullptr, L"Font", Fmt::Named, 3 /* Segoe UI Semibold */, Range(0, _countof(kSubFonts) - 1, 1) },
             { nullptr, L"Size", Fmt::Percent, 90, Range(50, 250, 10) }, // TV default style: scale 90 %
-            { nullptr, L"Text colour", Fmt::Named, 0, Range(0, _countof(kSubColours) - 1, 1) },
+            { nullptr, L"Text color", Fmt::Named, 0, Range(0, _countof(kSubColours) - 1, 1) },
             { nullptr, L"Border style", Fmt::Named, 0, { 0, 1 } },
             // Outline width in hundredths: default 3.00, steps of 0.10 up to 10 (0.75 kept, the earlier default)
             { nullptr, L"Outline width", Fmt::Hundredths, 300, [] {

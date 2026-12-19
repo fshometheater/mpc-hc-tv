@@ -189,7 +189,8 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
 ### Languages
 - TV Mode is in the View menu in every language MPC-HC is translated into.
 - All of TV Mode follows the player's interface language (View > Language), in every language MPC-HC
-  ships. TV Mode's own texts are machine translated; corrections are welcome. They live in
+  ships. English uses American spelling; English (British) has the British one. The other languages are
+  machine translated; corrections are welcome. The texts live in
   `distrib/tv-lang/` as `.po` files, one per language, and are installed next to MPC-HC's language files.
 - Titles, track and chapter names and file names are shown as they are.
 

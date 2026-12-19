@@ -105,7 +105,7 @@ private:
         SubtitleDelay,
         AudioDelay,
         OpenOptions,   // "TV options >" page
-        OpenPicker,    // "Custom colour >" (colour picker page)
+        OpenPicker,    // "Custom color >" (colour picker page)
         Option,        // one TvOpt (data), Left/Right or Enter step through its choices
         ResetOptions,  // all TV options back to defaults
         MpcOptions,    // MPC-HC's own Options dialog (mouse)

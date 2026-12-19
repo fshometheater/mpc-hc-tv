@@ -68,7 +68,7 @@ msgstr "שפות שמע וכתוביות מועדפות, אילו כתוביות
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "כל הגדרות madVR (כל מסך ופרופיל) והקבצים שבהם הן משתמשות (3DLUT, קובצי כיול)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "המראה, סרגל הבקרה, התפריטים וההתנהגות של מצב טלוויזיה"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "רזולוציה"
 msgid "CODEC"
 msgstr "מקודד"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "צבע"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "פלט"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "מרחב צבע"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "קורא מידע מדיה..."
 msgid "No video stream"
 msgstr "אין זרם וידאו"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "צבעי יסוד"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "העברה"
 msgid "Matrix"
 msgstr "מטריצה"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "טווח צבעים"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "שמע וכתוביות"
 msgid "Button / key mapping"
 msgstr "מיפוי לחצנים / מקשים"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "צבע ההדגשה, קו הדילוג ועיגול המיקוד"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "גרסה כהה או בהירה יותר של צבע ההדגשה"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "כמה מהתמונה נראה דרך התפריטים (הטקסט נש�
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "כמה מהתמונה נראה דרך סרגל הבקרה (הטקסט נשאר אטום)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "הצבע מאחורי התפריטים והסרגל; מותאם משתמש בצבע שלמטה"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "שעון, \"מסתיים ב\" ומסך השהיה: תבנית Windows, 2
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "מה הנגן מציג ללא קובץ: הלוגו של MPC-HC, הלוגו של MPC-HC TV או כלום (שחור)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "לאיזה madVR מיועדים דפי madVR; אוטומטי מזהה אותו לפי הקובץ של madVR"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "גופן הכתוביות"
 msgid "Size of the subtitles"
 msgstr "גודל הכתוביות"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "צבע טקסט הכתוביות"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "מרחק הכתוביות מהתחתית"
 msgid "Place subtitles in the window or on the picture"
 msgstr "מיקום הכתוביות בחלון או על התמונה"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "כתוביות עם גופנים וצבעים משלהן ישתמשו בסגנון זה במקום (שלטים מאבדים את מראם)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "חלון ההגדרות של LAV Video (עכבר)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "חלון ההגדרות של LAV Audio (עכבר)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "הגופן, הגודל, הצבע, הגבול והמיקום של הכתוביות"
 
 msgid "Right away (nothing is shown)"
 msgstr "מיד (לא מוצג דבר)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "צבע טקסט מותאם"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "צבע רקע מותאם"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "צבע מותאם"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK הסרת מצב זה   חזרה שמירה"
 msgid "Press the key to use   Back cancel"
 msgstr "לחץ על המקש לשימוש   חזרה ביטול"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "בחר צבע כתוביות משלך"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "בחר צבע רקע משלך"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "בחר צבע הדגשה משלך"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "רצועה"
 msgid "SOURCE"
 msgstr "מקור"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "צבע כתוביות מותאם"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "צבע הדגשה מותאם"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "כתום"
 msgid "Amber"
 msgstr "ענבר"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "אפור"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "אספרסו"
 msgid "White"
 msgstr "לבן"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "אפור בהיר"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "גודל סרגל הבקרה"
 msgid "Text opacity"
 msgstr "אטימות טקסט"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "צבע הדגשה"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "המשך מעגלי בהחזקה"
 msgid "Control bar opacity"
 msgstr "אטימות סרגל הבקרה"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "צבע רקע"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "קפיצה גדולה"
 msgid "Size"
 msgstr "גודל"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "צבע טקסט"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "כרומה"
 msgid "Bit rate"
 msgstr "קצב סיביות"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "מרחב צבע"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "בהירות הלבן המפוזר עבור העקומה המותאמת"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "מודד את הבהירות של כל פריים, כדי שמיפוי הגוונים יעקוב אחרי התמונה"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "כמה רוויה צבעים בהירים מאוד מאבדים כדי לשמור על הבהירות שלהם"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "שומר את הצבעים בתוך מה שהמסך יכול להציג"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "כמה כל התמונה מאבדת רוויה במיפוי הגוונים; madVR ממליץ על 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "צבע באזורים בהירים: ערך גבוה שומר יותר; +5 מכבה את הקיטום הרך של מרחב הצבע"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "מסיט אדום / כתום בהיר לכיוון צהוב, כדי שאש ופיצוצים לא ייראו אדומים מדי"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "קוטם חלק זעיר מהפיקסלים הבהירים ביותר ב
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "קוטם כל מה שמעל 4000 ניט (או מעל שיא מסך המאסטרינג אם הוא גבוה יותר)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "דרך אחרת להעריך את הבהירות של כל פיקסל: צבעים רוויים נדחסים פחות"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

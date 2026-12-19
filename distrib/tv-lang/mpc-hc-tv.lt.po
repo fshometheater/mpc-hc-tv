@@ -68,7 +68,7 @@ msgstr "Pageidaujamos garso ir subtitrų kalbos, kurie subtitrai parenkami"
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Visi madVR nustatymai (kiekvienas ekranas ir profilis) ir jų naudojami failai (3DLUT, kalibravimo failai)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "TV režimo išvaizda, valdymo juosta, meniu ir elgsena"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "RAIŠKA"
 msgid "CODEC"
 msgstr "KODEKAS"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "SPALVA"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "IŠVESTIS"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "SPALVŲ ERDVĖ"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "Skaitoma informacija apie mediją..."
 msgid "No video stream"
 msgstr "Nėra vaizdo srauto"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Pirminės spalvos"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Perdavimas"
 msgid "Matrix"
 msgstr "Matrica"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Spalvų diapazonas"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Garsas ir subtitrai"
 msgid "Button / key mapping"
 msgstr "Mygtukų / klavišų priskyrimas"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "Paryškinimo, persukimo linijos ir fokuso apskritimo spalva"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "Tamsesnė ar šviesesnė akcento spalvos versija"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Kiek vaizdo matosi pro meniu (tekstas lieka vientisas)"
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Kiek vaizdo matosi pro valdymo juostą (tekstas lieka vientisas)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "Spalva už meniu ir juostos; Pasirinktinė naudoja žemiau esančią spalvą"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Laikrodis, „Baigsis“ ir pauzės ekranas: Windows formatas, 24 val. a
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Ką grotuvas rodo be failo: MPC-HC logotipą, MPC-HC TV logotipą arba nieko (juoda)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "Kuriam madVR skirti madVR puslapiai; Automatiškai atpažįsta pagal madVR failą"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "Subtitrų šriftas"
 msgid "Size of the subtitles"
 msgstr "Subtitrų dydis"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "Subtitrų teksto spalva"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "Subtitrų atstumas nuo apačios"
 msgid "Place subtitles in the window or on the picture"
 msgstr "Dėti subtitrus lange arba ant vaizdo"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "Subtitrai su savais šriftais ir spalvomis vietoj to naudoja šį stilių (užrašai praranda išvaizdą)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "LAV Video nustatymų langas (pelė)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "LAV Audio nustatymų langas (pelė)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "Subtitrų šriftas, dydis, spalva, kraštinė ir padėtis"
 
 msgid "Right away (nothing is shown)"
 msgstr "Iškart (nieko nerodoma)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Pasirinktinė teksto spalva"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Pasirinktinė fono spalva"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Pasirinktinė spalva"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK pašalinti šį režimą   Atgal palikti"
 msgid "Press the key to use   Back cancel"
 msgstr "Paspauskite norimą klavišą   Atgal atšaukti"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Pasirinkite savo subtitrų spalvą"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Pasirinkite savo fono spalvą"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Pasirinkite savo akcento spalvą"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "TAKELIS"
 msgid "SOURCE"
 msgstr "ŠALTINIS"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Pasirinktinė subtitrų spalva"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Pasirinktinė akcento spalva"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Oranžinė"
 msgid "Amber"
 msgstr "Gintarinė"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Pilka"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Espreso"
 msgid "White"
 msgstr "Balta"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Šviesiai pilka"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "Valdymo juostos dydis"
 msgid "Text opacity"
 msgstr "Teksto neskaidrumas"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Akcento spalva"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Tęsti ratu laikant"
 msgid "Control bar opacity"
 msgstr "Valdymo juostos neskaidrumas"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Fono spalva"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Didelis šuolis"
 msgid "Size"
 msgstr "Dydis"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Teksto spalva"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Chroma"
 msgid "Bit rate"
 msgstr "Sparta"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Spalvų erdvė"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "Difuzinės baltos skaistis pasirinktinei kreivei"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Matuoja kiekvieno kadro skaistį, kad tonų atvaizdavimas sektų vaizdą"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Kiek sodrumo praranda labai šviesios spalvos, kad išlaikytų skaistį"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "Laiko spalvas ribose, kurias ekranas gali parodyti"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Kiek visas vaizdas išblukinamas atvaizduojant tonus; madVR rekomenduoja 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Spalva šviesiose vietose: didesnė reikšmė išlaiko daugiau; +5 išjungia gamos švelnų apkarpymą"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "Perstumia ryškią raudoną / oranžinę link geltonos, kad ugnis ir sprogimai nebūtų per raudoni"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Apkarpo mažytę šviesiausių scenos pikselių dalį, kad reikėtų ma�
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "Apkarpo viską virš 4000 nitų (arba virš mastering ekrano maksimumo, jei jis didesnis)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "Kitas būdas įvertinti kiekvieno pikselio skaistį: sodrios spalvos suspaudžiamos mažiau"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

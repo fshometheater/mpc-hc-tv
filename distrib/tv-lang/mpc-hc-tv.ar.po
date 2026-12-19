@@ -68,7 +68,7 @@ msgstr "لغات الصوت والترجمة المفضلة، وأي ترجمة 
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "كل إعدادات madVR (كل شاشة وملف تعريف) والملفات التي تستخدمها (3DLUT، ملفات المعايرة)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "مظهر وضع التلفاز وشريط التحكم والقوائم والسلوك"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "الدقة"
 msgid "CODEC"
 msgstr "الترميز"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "اللون"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "الإخراج"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "فضاء الألوان"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "جارٍ قراءة معلومات الوسائط..."
 msgid "No video stream"
 msgstr "لا يوجد دفق فيديو"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "الألوان الأساسية"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "النقل"
 msgid "Matrix"
 msgstr "المصفوفة"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "نطاق الألوان"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "الصوت والترجمة"
 msgid "Button / key mapping"
 msgstr "تعيين الأزرار / المفاتيح"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "لون التمييز وخط التقديم ودائرة التركيز"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "نسخة أغمق أو أفتح من لون التمييز"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "مقدار ما يظهر من الصورة خلال القوائم (يب
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "مقدار ما يظهر من الصورة خلال شريط التحكم (يبقى النص معتمًا)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "اللون خلف القوائم والشريط؛ المخصص يستخدم اللون أدناه"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "الساعة و«ينتهي في» وشاشة الإيقاف المؤق�
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "ما يعرضه المشغل دون ملف: شعار MPC-HC أو شعار MPC-HC TV أو لا شيء (أسود)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "لأي madVR صفحات madVR؛ التلقائي يتعرف عليه من ملف madVR"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "خط الترجمة"
 msgid "Size of the subtitles"
 msgstr "حجم الترجمة"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "لون نص الترجمة"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "مسافة الترجمة من الأسفل"
 msgid "Place subtitles in the window or on the picture"
 msgstr "وضع الترجمة في النافذة أو على الصورة"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "الترجمات ذات الخطوط والألوان الخاصة تستخدم هذا النمط بدلًا من ذلك (تفقد اللافتات شكلها)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "نافذة إعدادات LAV Video (فأرة)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "نافذة إعدادات LAV Audio (فأرة)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "خط الترجمة وحجمها ولونها وحدها وموضعها"
 
 msgid "Right away (nothing is shown)"
 msgstr "فورًا (لا يظهر شيء)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "لون نص مخصص"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "لون خلفية مخصص"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "لون مخصص"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK حذف هذا الوضع   رجوع الإبقاء عليه"
 msgid "Press the key to use   Back cancel"
 msgstr "اضغط المفتاح المراد استخدامه   رجوع إلغاء"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "اختر لون الترجمة الخاص بك"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "اختر لون الخلفية الخاص بك"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "اختر لون التمييز الخاص بك"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "المسار"
 msgid "SOURCE"
 msgstr "المصدر"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "لون ترجمة مخصص"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "لون تمييز مخصص"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "برتقالي"
 msgid "Amber"
 msgstr "كهرماني"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "رمادي"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "إسبريسو"
 msgid "White"
 msgstr "أبيض"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "رمادي فاتح"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "حجم شريط التحكم"
 msgid "Text opacity"
 msgstr "عتامة النص"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "لون التمييز"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "مواصلة الدوران عند الضغط المستمر"
 msgid "Control bar opacity"
 msgstr "عتامة شريط التحكم"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "لون الخلفية"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "قفزة كبيرة"
 msgid "Size"
 msgstr "الحجم"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "لون النص"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "الكروما"
 msgid "Bit rate"
 msgstr "معدل البت"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "فضاء الألوان"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "سطوع الأبيض المنتشر للمنحنى المخصص"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "يقيس سطوع كل إطار، ليتبع تعيين النغمات الصورة"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "كم تفقد الألوان الساطعة جدًا من تشبعها لتحافظ على سطوعها"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "يُبقي الألوان ضمن ما تستطيع الشاشة عرضه"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "مقدار تقليل تشبع الصورة كلها في تعيين النغمات؛ يوصي madVR بـ 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "اللون في الإضاءات العالية: القيمة الأعلى تحفظ أكثر؛ +5 يوقف القص الناعم لنطاق الألوان"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "يحرّك الأحمر / البرتقالي الساطع نحو الأصفر، كي لا تصبح النار والانفجارات حمراء أكثر من اللازم"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "يقص جزءًا ضئيلًا من ألمع بكسلات المشهد،
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "يقص كل ما فوق 4000 نت (أو فوق ذروة شاشة الإتقان إذا كانت أعلى)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "طريقة أخرى لتقدير سطوع كل بكسل: تُضغط الألوان المشبعة أقل"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

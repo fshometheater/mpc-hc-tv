@@ -68,7 +68,7 @@ msgstr "首选音频和字幕语言, 以及选择哪些字幕"
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "madVR 的全部设置 (每个显示器和配置文件) 及其使用的文件 (3DLUT、校准文件)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "电视模式的外观、控制栏、菜单和行为"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "分辨率"
 msgid "CODEC"
 msgstr "编解码器"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "色彩"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "输出"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "色彩空间"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "正在读取媒体信息..."
 msgid "No video stream"
 msgstr "没有视频流"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "色彩原色"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "传输特性"
 msgid "Matrix"
 msgstr "矩阵"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "色彩范围"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "音频和字幕"
 msgid "Button / key mapping"
 msgstr "按钮 / 按键映射"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "高亮、进度条和焦点圆圈的颜色"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "强调色的深色或浅色版本"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "画面透过菜单显示的程度 (文字保持不透明)"
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "画面透过控制栏显示的程度 (文字保持不透明)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "菜单和控制栏背后的颜色; 自定义使用下面的颜色"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "时钟、\"结束时间\"和暂停画面: Windows 格式、24 小时制�
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "没有文件时播放器显示的内容: MPC-HC 标志、MPC-HC TV 标志或不显示 (黑屏)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "madVR 页面针对哪个 madVR; 自动根据 madVR 文件识别"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "字幕的字体"
 msgid "Size of the subtitles"
 msgstr "字幕的大小"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "字幕文字的颜色"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "字幕到底部的距离"
 msgid "Place subtitles in the window or on the picture"
 msgstr "将字幕放在窗口中或画面上"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "自带字体和颜色的字幕改用此样式 (标牌文字会失去原有样式)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "LAV Video 设置窗口 (鼠标)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "LAV Audio 设置窗口 (鼠标)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "字幕的字体、大小、颜色、边框和位置"
 
 msgid "Right away (nothing is shown)"
 msgstr "立即 (不显示任何内容)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "自定义文字颜色"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "自定义背景颜色"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "自定义颜色"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK 删除此模式   返回 保留"
 msgid "Press the key to use   Back cancel"
 msgstr "请按要使用的键   返回 取消"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "选择自己的字幕颜色"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "选择自己的背景颜色"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "选择自己的强调色"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "音轨"
 msgid "SOURCE"
 msgstr "来源"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "自定义字幕颜色"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "自定义强调色"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "橙色"
 msgid "Amber"
 msgstr "琥珀色"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "灰色"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "浓缩咖啡色"
 msgid "White"
 msgstr "白色"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "浅灰"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "控制栏大小"
 msgid "Text opacity"
 msgstr "文字不透明度"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "强调色"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "按住时持续循环"
 msgid "Control bar opacity"
 msgstr "控制栏不透明度"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "背景颜色"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "大跳转"
 msgid "Size"
 msgstr "大小"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "文字颜色"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "色度"
 msgid "Bit rate"
 msgstr "码率"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "色彩空间"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "自定义曲线的漫反射白亮度"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "测量每帧的亮度，使色调映射跟随画面"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "很亮的颜色为保持亮度而损失多少饱和度"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "把颜色保持在显示器能显示的范围内"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "色调映射时整个画面去饱和的程度；madVR 推荐 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "明亮高光中的颜色：越高保留越多；+5 关闭色域滚降"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "把明亮的红色 / 橙色向黄色偏移，使火焰和爆炸不至于太红"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "裁掉场景中最亮像素的极小一部分，以减少压缩；数值
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "裁掉 4000 尼特以上的所有部分（若母版显示器峰值更高，则为其峰值以上）"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "判断每个像素亮度的另一种方法：饱和色压缩得更少"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

@@ -68,7 +68,7 @@ msgstr "Өстенлекле аудио һәм субтитр телләре, к
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Барлык madVR көйләүләре (һәр экран һәм профиль) һәм алар кулланган файллар (3DLUT, калибрлау файллары)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "ТВ режимының күренеше, идарә панеле, менюлар һәм тәртибе"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "РӘВЕШЛЕЛЕК"
 msgid "CODEC"
 msgstr "КОДЕК"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "ТӨС"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "ЧЫГЫШ"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "ТӨС КИҢЛЕГЕ"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "Медиа мәгълүматы укыла..."
 msgid "No video stream"
 msgstr "Видео агымы юк"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Төп төсләр"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Тапшыру"
 msgid "Matrix"
 msgstr "Матрица"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Диапазон"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Аудио һәм субтитрлар"
 msgid "Button / key mapping"
 msgstr "Төймәләр билгеләү"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "Яктырту, эзләү сызыгы һәм фокус боҗрасы төсе"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "Басым төсенең куерак яки ачыграк варианты"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Рәсем менюлар аша күпме күренә (текст ү�
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Рәсем идарә панеле аша күпме күренә (текст үтә күренмәле түгел)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "Менюлар һәм панель артындагы төс; Махсус астагы төсне куллана"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Сәгать, «Тәмамлана» һәм пауза экраны: Win
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Файл булмаганда плеер нәрсә күрсәтә: MPC-HC логотибы, MPC-HC TV логотибы яки бернәрсә дә (кара)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "madVR битләре кайсы madVR өчен; Авто аны madVR файлыннан белә"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "Субтитрлар шрифты"
 msgid "Size of the subtitles"
 msgstr "Субтитрлар зурлыгы"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "Субтитр тексты төсе"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "Субтитрларның астан ераклыгы"
 msgid "Place subtitles in the window or on the picture"
 msgstr "Субтитрларны тәрәзәдә яки рәсемдә урнаштыру"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "Үз шрифтлары һәм төсләре булган субтитрлар аның урынына бу стильне куллана (язулар күренешен югалта)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "LAV Video көйләүләре тәрәзәсе (тычкан)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "LAV Audio көйләүләре тәрәзәсе (тычкан)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "Субтитрлар шрифты, зурлыгы, төсе, контуры һәм урыны"
 
 msgid "Right away (nothing is shown)"
 msgstr "Шунда ук (бернәрсә дә күрсәтми)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Махсус текст төсе"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Махсус фон төсе"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Махсус төс"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK бу режимны бетерү   Артка калдыру"
 msgid "Press the key to use   Back cancel"
 msgstr "Кулланыла торган төймәгә басыгыз   Артка баш тарту"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Субтитр төсегезне сайлагыз"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Фон төсегезне сайлагыз"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Басым төсегезне сайлагыз"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "ЮЛ"
 msgid "SOURCE"
 msgstr "ЧЫГАНАК"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Махсус субтитр төсе"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Махсус басым төсе"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Кызгылт сары"
 msgid "Amber"
 msgstr "Кәһрәбә"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Соры"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Эспрессо"
 msgid "White"
 msgstr "Ак"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Ачык соры"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "Идарә панеле зурлыгы"
 msgid "Text opacity"
 msgstr "Текстның үтә күренмәүчәнлеге"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Басым төсе"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Тотып торганда әйләнүне дәвам итү"
 msgid "Control bar opacity"
 msgstr "Идарә панеленең үтә күренмәүчәнлеге"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Фон төсе"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Зур сикереш"
 msgid "Size"
 msgstr "Зурлык"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Текст төсе"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Хрома"
 msgid "Bit rate"
 msgstr "Битрейт"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Төс киңлеге"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "Махсус кәкре өчен таралган ак төснең як
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Һәр кадрның яктылыгын үлчи, тон мэппинг рәсемгә иярсен өчен"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Бик якты төсләр яктылыгын саклау өчен никадәр куелык югалта"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "Төсләрне экран күрсәтә алган чикләрдә тота"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Тон мэппингта бөтен рәсемнең төс куелыгы никадәр кими; madVR 50 % тәкъдим итә"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Якты урыннардагы төс: зуррак күбрәк саклый; +5 төс киңлеген йомшак чикләүне сүндерә"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "Якты кызыл / кызгылт сарыны сарыга таба күчерә, ут һәм шартлаулар артык кызыл булмасын өчен"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Күренешнең иң якты пиксельләренең бик �
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "4000 ниттан югарыракны кисә (яки мастеринг экранының иң югары ноктасыннан, ул зуррак булса)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "Һәр пиксельнең яктылыгын бәяләүнең башка ысулы: куе төсләр азрак кысыла"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

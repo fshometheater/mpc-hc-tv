@@ -68,7 +68,7 @@ msgstr "Foretrukne lyd- og undertekstsprog, hvilke undertekster der vælges"
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Alle madVR-indstillinger (hver skærm og profil) og de filer, de bruger (3DLUT'er, kalibreringsfiler)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "TV-tilstandens udseende, kontrollinje, menuer og opførsel"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "OPLØSNING"
 msgid "CODEC"
 msgstr "CODEC"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "FARVE"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "OUTPUT"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "FARVERUM"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "Læser medieoplysninger..."
 msgid "No video stream"
 msgstr "Ingen videostrøm"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Farveprimærer"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Overførsel"
 msgid "Matrix"
 msgstr "Matrix"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Farveområde"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Lyd og undertekster"
 msgid "Button / key mapping"
 msgstr "Knap- / tasttildeling"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "Farve på markering, spolelinje og fokuscirkel"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "Mørkere eller lysere udgave af accentfarven"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Hvor meget af billedet der skinner gennem menuerne (teksten forbliver d�
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Hvor meget af billedet der skinner gennem kontrollinjen (teksten forbliver dækkende)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "Farve bag menuerne og linjen; Brugerdefineret bruger farven nedenfor"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Ur, \"Slutter\" og pauseskærm: Windows' format, 24-timers eller 12-time
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Hvad afspilleren viser uden fil: MPC-HC-logoet, MPC-HC TV-logoet eller intet (sort)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "Hvilken madVR madVR-siderne gælder; Auto genkender den ud fra madVR's fil"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "Skrifttype for underteksterne"
 msgid "Size of the subtitles"
 msgstr "Underteksternes størrelse"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "Farve på underteksternes tekst"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "Underteksternes afstand fra bunden"
 msgid "Place subtitles in the window or on the picture"
 msgstr "Placér undertekster i vinduet eller på billedet"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "Undertekster med egne skrifttyper og farver bruger denne stil i stedet (skilte mister deres udseende)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "LAV Videos indstillingsvindue (mus)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "LAV Audios indstillingsvindue (mus)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "Skrifttype, størrelse, farve, kant og position for underteksterne"
 
 msgid "Right away (nothing is shown)"
 msgstr "Med det samme (intet vises)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Brugerdefineret tekstfarve"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Brugerdefineret baggrundsfarve"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Brugerdefineret farve"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK fjern denne tilstand   Tilbage behold"
 msgid "Press the key to use   Back cancel"
 msgstr "Tryk på den tast, du vil bruge   Tilbage annullér"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Vælg din egen undertekstfarve"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Vælg din egen baggrundsfarve"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Vælg din egen accentfarve"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "SPOR"
 msgid "SOURCE"
 msgstr "KILDE"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Brugerdefineret undertekstfarve"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Brugerdefineret accentfarve"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Orange"
 msgid "Amber"
 msgstr "Rav"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Grå"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Espresso"
 msgid "White"
 msgstr "Hvid"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Lysegrå"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "Kontrollinjens størrelse"
 msgid "Text opacity"
 msgstr "Tekstens opacitet"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Accentfarve"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Fortsæt rundt ved nedholdning"
 msgid "Control bar opacity"
 msgstr "Kontrollinjens opacitet"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Baggrundsfarve"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Stort spring"
 msgid "Size"
 msgstr "Størrelse"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Tekstfarve"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Chroma"
 msgid "Bit rate"
 msgstr "Bitrate"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Farverum"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "Lysstyrke for diffust hvidt til den brugerdefinerede kurve"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Måler hvert billedes lysstyrke, så tonemappingen følger billedet"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Hvor meget meget lyse farver mister mætning for at bevare deres lysstyrke"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "Holder farverne inden for det, skærmen kan vise"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Hvor meget hele billedet afmættes ved tonemapping; madVR anbefaler 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Farve i lyse højlys: højere bevarer mere; +5 slår gamut-afrundingen fra"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "Flytter lyst rødt / orange mod gult, så ild og eksplosioner ikke bliver for røde"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Klipper en meget lille andel af en scenes lyseste pixels, så mindre ska
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "Klipper alt over 4000 nits (eller over masteringskærmens maksimum, hvis det er højere)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "En anden måde at bedømme hver pixels lysstyrke på: mættede farver komprimeres mindre"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

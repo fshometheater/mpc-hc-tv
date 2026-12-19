@@ -68,7 +68,7 @@ msgstr "পছন্দের অডিও ও সাবটাইটেল ভ�
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "সব madVR সেটিংস (প্রতিটি ডিসপ্লে ও প্রোফাইল) এবং এগুলোর ব্যবহৃত ফাইল (3DLUT, ক্যালিব্রেশন ফাইল)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "টিভি মোডের চেহারা, কন্ট্রোল বার, মেনু ও আচরণ"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "রেজোলিউশন"
 msgid "CODEC"
 msgstr "কোডেক"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "রং"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "আউটপুট"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "কালার স্পেস"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "মিডিয়া তথ্য পড়া হচ্ছে..."
 msgid "No video stream"
 msgstr "কোনো ভিডিও স্ট্রিম নেই"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "প্রাইমারি"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "ট্রান্সফার"
 msgid "Matrix"
 msgstr "ম্যাট্রিক্স"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "রেঞ্জ"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "অডিও ও সাবটাইটেল"
 msgid "Button / key mapping"
 msgstr "কী নির্ধারণ"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "হাইলাইট, সিক লাইন ও ফোকাস রিং-এর রং"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "অ্যাকসেন্ট রঙের গাঢ় বা হালকা রূপ"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "মেনুর মধ্য দিয়ে ছবি কতটা দ�
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "কন্ট্রোল বারের মধ্য দিয়ে ছবি কতটা দেখা যায় (লেখা অস্বচ্ছ থাকে)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "মেনু ও বারের পেছনের রং; কাস্টম নিচের রং ব্যবহার করে"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "ঘড়ি, \"শেষ হবে\" ও বিরতি স্ক্�
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "ফাইল না থাকলে প্লেয়ার কী দেখায়: MPC-HC লোগো, MPC-HC TV লোগো বা কিছুই না (কালো)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "madVR পৃষ্ঠাগুলো কোন madVR-এর জন্য; স্বয়ংক্রিয় এটি madVR-এর ফাইল থেকে বোঝে"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "সাবটাইটেলের ফন্ট"
 msgid "Size of the subtitles"
 msgstr "সাবটাইটেলের আকার"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "সাবটাইটেল লেখার রং"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "নিচ থেকে সাবটাইটেলের দূরত্
 msgid "Place subtitles in the window or on the picture"
 msgstr "সাবটাইটেল উইন্ডোতে না ছবির উপর রাখবেন"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "নিজস্ব ফন্ট ও রংযুক্ত সাবটাইটেল এর বদলে এই স্টাইল ব্যবহার করে (সাইনগুলো চেহারা হারায়)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "LAV Video সেটিংস উইন্ডো (মাউস)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "LAV Audio সেটিংস উইন্ডো (মাউস)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "সাবটাইটেলের ফন্ট, আকার, রং, রেখা ও অবস্থান"
 
 msgid "Right away (nothing is shown)"
 msgstr "তাৎক্ষণিক (কিছু দেখায় না)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "কাস্টম লেখার রং"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "কাস্টম পটভূমির রং"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "কাস্টম রং"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK এই মোড সরান   পিছনে রাখুন"
 msgid "Press the key to use   Back cancel"
 msgstr "ব্যবহারের কী চাপুন   পিছনে বাতিল"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "আপনার সাবটাইটেলের রং বাছুন"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "আপনার পটভূমির রং বাছুন"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "আপনার অ্যাকসেন্ট রং বাছুন"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "ট্র্যাক"
 msgid "SOURCE"
 msgstr "উৎস"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "কাস্টম সাবটাইটেল রং"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "কাস্টম অ্যাকসেন্ট রং"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "কমলা"
 msgid "Amber"
 msgstr "অ্যাম্বার"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "ধূসর"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "এসপ্রেসো"
 msgid "White"
 msgstr "সাদা"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "হালকা ধূসর"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "কন্ট্রোল বারের আকার"
 msgid "Text opacity"
 msgstr "লেখার অস্বচ্ছতা"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "অ্যাকসেন্ট রং"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "ধরে রাখলে ঘুরতে থাকে"
 msgid "Control bar opacity"
 msgstr "কন্ট্রোল বারের অস্বচ্ছতা"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "পটভূমির রং"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "বড় লাফ"
 msgid "Size"
 msgstr "আকার"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "লেখার রং"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "ক্রোমা"
 msgid "Bit rate"
 msgstr "বিটরেট"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "কালার স্পেস"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "কাস্টম কার্ভের জন্য বিচ্ছু
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "প্রতিটি ফ্রেমের উজ্জ্বলতা মাপে, যাতে টোন ম্যাপিং ছবিকে অনুসরণ করে"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "খুব উজ্জ্বল রং উজ্জ্বলতা ধরে রাখতে কতটা স্যাচুরেশন হারায়"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "রংগুলোকে ডিসপ্লে যা দেখাতে পারে তার মধ্যে রাখে"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "টোন ম্যাপিংয়ে পুরো ছবির স্যাচুরেশন কতটা কমে; madVR 50 % সুপারিশ করে"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "উজ্জ্বল হাইলাইটের রং: বেশি হলে বেশি থাকে; +5 গ্যামাটের নরম কাটা বন্ধ করে"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "উজ্জ্বল লাল / কমলাকে হলুদের দিকে সরায়, যাতে আগুন ও বিস্ফোরণ বেশি লাল না হয়"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "দৃশ্যের সবচেয়ে উজ্জ্বল পি
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "4000 নিটের ওপরের সবকিছু কেটে দেয় (অথবা মাস্টারিং ডিসপ্লের সর্বোচ্চের ওপরে, যদি তা বেশি হয়)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "প্রতিটি পিক্সেলের উজ্জ্বলতা বিচারের আরেক উপায়: গাঢ় রং কম সংকুচিত হয়"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

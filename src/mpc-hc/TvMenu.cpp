@@ -52,7 +52,7 @@ namespace
     // Background opacity (straight alpha), from the "Background opacity" TV option; set in Render().
     BYTE kPanelAlpha = 235;
     BYTE kBarAlpha = 215;
-    // Panel / bar background (TV option "Background colour"); refreshed at the start of every Render().
+    // Panel / bar background (TV option "Background color"); refreshed at the start of every Render().
     COLORREF kPanelColor = RGB(20, 22, 28);
     constexpr int kMaxVisibleRows = 8;
     constexpr UINT kApplyDelayMs = 700;      // pause after Left/Right before a track really switches
@@ -856,12 +856,12 @@ namespace
     LPCWSTR OptionHelp(TvOpt opt)
     {
         switch (opt) {
-            case TvOpt::AccentColour: return L"Colour of the highlight, the seek line and the focus circle";
-            case TvOpt::AccentBrightness: return L"Darker or lighter version of the accent colour";
+            case TvOpt::AccentColour: return L"Color of the highlight, the seek line and the focus circle";
+            case TvOpt::AccentBrightness: return L"Darker or lighter version of the accent color";
             case TvOpt::FontFace: return L"Font of all TV menus, the bar and the info panels";
             case TvOpt::BackgroundOpacity: return L"How much of the picture shows through the menus (text stays solid)";
             case TvOpt::BarOpacity: return L"How much of the picture shows through the control bar (text stays solid)";
-            case TvOpt::BackgroundColour: return L"Colour behind the menus and the bar; Custom uses the colour below";
+            case TvOpt::BackgroundColour: return L"Color behind the menus and the bar; Custom uses the color below";
             case TvOpt::BarIconBrightness: return L"Dims the bar's icons; the selected button stays bright (shown below)";
             case TvOpt::BarIconOpacity: return L"Makes the bar's icons see-through; the selected button stays solid (shown below)";
             case TvOpt::MenuTextPct: return L"Size of the menus and lists";
@@ -873,7 +873,7 @@ namespace
             case TvOpt::HoldSpeedupValues: return L"Holding Left / Right on a madVR value changes it faster the longer it's held";
             case TvOpt::ClockFormat: return L"Clock, \"Ends at\" and the pause screen: Windows' own format, 24-hour or 12-hour";
             case TvOpt::LogoChoice: return L"What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)";
-            case TvOpt::MadVrBuild: return L"Which madVR the madVR pages are for; Auto recognises it from madVR's file";
+            case TvOpt::MadVrBuild: return L"Which madVR the madVR pages are for; Auto recognizes it from madVR's file";
             case TvOpt::BackupAsk: return L"Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
@@ -911,7 +911,7 @@ namespace
             case TvOpt::SubDelayStepMs: return L"How much one Left / Right press changes the subtitle delay";
             case TvOpt::SubFont: return L"Font of the subtitles";
             case TvOpt::SubSize: return L"Size of the subtitles";
-            case TvOpt::SubColour: return L"Colour of the subtitle text";
+            case TvOpt::SubColour: return L"Color of the subtitle text";
             case TvOpt::SubOpacity: return L"How solid the subtitle text is";
             case TvOpt::SubBorderStyle: return L"An outline around the letters, or a box behind them";
             case TvOpt::SubOutlineWidth: return L"Thickness of the outline (or the box's padding)";
@@ -920,7 +920,7 @@ namespace
             case TvOpt::SubShadowOpacity: return L"How solid the shadow is";
             case TvOpt::SubMargin: return L"Distance of the subtitles from the bottom";
             case TvOpt::SubRelativeTo: return L"Place subtitles in the window or on the picture";
-            case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colours use this style instead (signs lose their look)";
+            case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colors use this style instead (signs lose their look)";
             default: return L"";
         }
     }
@@ -1751,17 +1751,17 @@ namespace
                 }
             }
             add(tmOn(MvIndex(MvHdr, L"hdr\\hdrDesatControl", L"Desaturation", std::move(desat)))
-                    .Help(L"How much very bright colours lose saturation to keep their brightness"));
+                    .Help(L"How much very bright colors lose saturation to keep their brightness"));
         }
-        add(tmOn(MvBool(MvHdr, L"hdr\\hdrLimitGamutBool", L"Limit gamut")).Help(L"Keeps colours inside what the display can show"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\hdrLimitGamutBool", L"Limit gamut")).Help(L"Keeps colors inside what the display can show"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\bakedInDesat", L"Global desaturation", pct(0, 200, 10, L" (recommended)"))).Slider()
                 .Help(L"How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\highlightSat", L"Highlight saturation",
                          Names({ L"-4", L"-3", L"-2", L"-1", L"balanced", L"+1", L"+2", L"+3", L"+4", L"+5" }))).Slider()
-                .Help(L"Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"));
+                .Help(L"Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrHueShift", L"Color tweaks for fire & explosions",
                          Names({ L"high strength", L"balanced", L"disabled" })))
-                .Help(L"Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"));
+                .Help(L"Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"));
         add(tmOn(MvHead(MvHdr, L"Recovery")));
         // the release calls it "highlight recovery strength" (none ... are you nuts!?), test build 210 "highlight
         // recovery filter"; the same six levels in both
@@ -1791,7 +1791,7 @@ namespace
         add(tmOn(MvBool(MvHdr, L"hdr\\clip4000", L"Clip at 4000 nits"))
                 .Help(L"Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"));
         add(tmOn(MvBool(MvHdr, L"hdr\\useStim", L"Use \"Stim\" lum method"))
-                .Help(L"Another way to judge each pixel's brightness: saturated colours are compressed less"));
+                .Help(L"Another way to judge each pixel's brightness: saturated colors are compressed less"));
         add(tmOn(MvBool(MvHdr, L"hdr\\hdrOutputHdr", L"Output video in HDR format"))
                 .Help(L"Sends the tone mapped picture as HDR instead of SDR, for HDR displays"));
         add(tmOn(MvHead(MvHdr, L"Scene detection")));
@@ -7518,7 +7518,7 @@ void CTvMenu::BuildRowsContent()
                         Row style;
                         style.kind = RowKind::OpenSubStyle;
                         style.text = L"Subtitle style";
-                        style.help = L"Font, size, colour, border and position of the subtitles";
+                        style.help = L"Font, size, color, border and position of the subtitles";
                         m_rows.push_back(style);
                         continue;
                     }
@@ -7553,7 +7553,7 @@ void CTvMenu::BuildRowsContent()
                         Row picker;
                         picker.kind = RowKind::OpenPicker;
                         picker.data = opt == TvOpt::SubColour ? 2 : opt == TvOpt::BackgroundColour ? 1 : 0; // what the picker edits
-                        picker.text = opt == TvOpt::SubColour ? L"Custom text colour" : opt == TvOpt::BackgroundColour ? L"Custom background colour" : L"Custom colour";
+                        picker.text = opt == TvOpt::SubColour ? L"Custom text color" : opt == TvOpt::BackgroundColour ? L"Custom background color" : L"Custom color";
                         m_rows.push_back(picker);
                     }
                 }
@@ -10845,7 +10845,7 @@ void CTvMenu::RenderPanel()
         CStringW help = fr.help;
         if (help.IsEmpty()) {
             switch (fr.kind) {
-                case RowKind::OpenPicker: help = fr.data == 2 ? L"Pick your own subtitle colour" : fr.data == 1 ? L"Pick your own background colour" : L"Pick your own accent colour"; break;
+                case RowKind::OpenPicker: help = fr.data == 2 ? L"Pick your own subtitle color" : fr.data == 1 ? L"Pick your own background color" : L"Pick your own accent color"; break;
                 case RowKind::BarItemRow: help = L"Left / Right show or hide it; OK picks it up to move it"; break;
                 case RowKind::AddSeparator: help = L"Adds a divider line to the bar; place it with Up / Down"; break;
                 case RowKind::BarEditStart: help = L"Shows the bar: pick, move, remove and add buttons right on it"; break;
@@ -12058,7 +12058,7 @@ void CTvMenu::RenderInfo()
         const float r = static_cast<float>(rc.right + 1), b = static_cast<float>(rc.bottom + 1);
         canvas.FillRoundPolyAA({ { l, t }, { r, t }, { r, b }, { l, b } }, radius / 2.0f, c);
     };
-    // "COLOUR SPACE" -> "Colour space"
+    // "COLOR SPACE" -> "Color space"
     // Windows' case mapping, so translated labels' accented letters change case too (the CRT's only does A-Z)
     auto sentence = [](CStringW s) {
         if (!s.IsEmpty()) {
@@ -12816,7 +12816,7 @@ void CTvMenu::RenderPicker()
     // Title, with a preview swatch and the hex value on the right
     const COLORREF chosen = CTvMode::Hsl(hue, sat, light);
     RECT rTitle = { pad * 2, pad, panelW - pad * 2, pad + titleH };
-    DrawLine(hdc, fontTitle, kDimTextColor, m_nPickerTarget == 2 ? L"Custom subtitle colour" : m_nPickerTarget == 1 ? L"Custom background colour" : L"Custom accent colour", rTitle, DT_LEFT);
+    DrawLine(hdc, fontTitle, kDimTextColor, m_nPickerTarget == 2 ? L"Custom subtitle color" : m_nPickerTarget == 1 ? L"Custom background color" : L"Custom accent color", rTitle, DT_LEFT);
     const int swatchW = unit * 2;
     RECT rSwatch = { rTitle.right - swatchW, rTitle.top + pad / 2, rTitle.right, rTitle.bottom - pad / 2 };
     FillSolid(hdc, rSwatch, chosen);

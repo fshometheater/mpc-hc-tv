@@ -68,7 +68,7 @@ msgstr "Ngôn ngữ âm thanh và phụ đề ưu tiên, phụ đề nào đư�
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Toàn bộ cài đặt madVR (mọi màn hình và hồ sơ) và các tệp chúng dùng (3DLUT, tệp hiệu chuẩn)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "Giao diện, thanh điều khiển, menu và cách hoạt động của Chế độ TV"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "ĐỘ PHÂN GIẢI"
 msgid "CODEC"
 msgstr "CODEC"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "MÀU"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "ĐẦU RA"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "KHÔNG GIAN MÀU"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "Đang đọc thông tin phương tiện..."
 msgid "No video stream"
 msgstr "Không có luồng video"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Màu cơ bản"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Truyền tải"
 msgid "Matrix"
 msgstr "Ma trận"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Dải màu"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Âm thanh và phụ đề"
 msgid "Button / key mapping"
 msgstr "Gán nút / phím"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "Màu của vùng chọn, đường tua và vòng tiêu điểm"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "Phiên bản tối hơn hoặc sáng hơn của màu nhấn"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Hình ảnh hiện xuyên qua menu bao nhiêu (chữ vẫn đặc)"
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Hình ảnh hiện xuyên qua thanh điều khiển bao nhiêu (chữ vẫn đặc)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "Màu phía sau menu và thanh; Tùy chỉnh dùng màu bên dưới"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Đồng hồ, \"Kết thúc lúc\" và màn hình tạm dừng: định 
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Trình phát hiện gì khi không có tệp: logo MPC-HC, logo MPC-HC TV hoặc không gì cả (đen)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "Các trang madVR dành cho madVR nào; Tự động nhận ra từ tệp của madVR"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "Phông chữ phụ đề"
 msgid "Size of the subtitles"
 msgstr "Cỡ phụ đề"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "Màu chữ phụ đề"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "Khoảng cách phụ đề tới đáy"
 msgid "Place subtitles in the window or on the picture"
 msgstr "Đặt phụ đề trong cửa sổ hoặc trên hình ảnh"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "Phụ đề có phông chữ và màu riêng sẽ dùng kiểu này thay thế (biển chữ mất kiểu dáng)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "Cửa sổ cài đặt LAV Video (chuột)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "Cửa sổ cài đặt LAV Audio (chuột)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "Phông chữ, cỡ, màu, viền và vị trí của phụ đề"
 
 msgid "Right away (nothing is shown)"
 msgstr "Ngay lập tức (không hiện gì)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Màu chữ tùy chỉnh"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Màu nền tùy chỉnh"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Màu tùy chỉnh"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK xóa chế độ này   Quay lại giữ"
 msgid "Press the key to use   Back cancel"
 msgstr "Nhấn phím muốn dùng   Quay lại hủy"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Chọn màu phụ đề riêng"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Chọn màu nền riêng"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Chọn màu nhấn riêng"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "RÃNH"
 msgid "SOURCE"
 msgstr "NGUỒN"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Màu phụ đề tùy chỉnh"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Màu nhấn tùy chỉnh"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Cam"
 msgid "Amber"
 msgstr "Hổ phách"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Xám"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Espresso"
 msgid "White"
 msgstr "Trắng"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Xám nhạt"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "Kích thước thanh điều khiển"
 msgid "Text opacity"
 msgstr "Độ đặc của chữ"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Màu nhấn"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Tiếp tục vòng khi giữ"
 msgid "Control bar opacity"
 msgstr "Độ đặc thanh điều khiển"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Màu nền"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Nhảy dài"
 msgid "Size"
 msgstr "Kích thước"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Màu chữ"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Sắc độ"
 msgid "Bit rate"
 msgstr "Bitrate"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Không gian màu"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "Độ sáng của màu trắng khuếch tán cho đường cong tùy ch�
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Đo độ sáng từng khung hình, để ánh xạ tông màu bám theo hình ảnh"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Màu rất sáng mất bao nhiêu độ bão hòa để giữ độ sáng"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "Giữ màu trong phạm vi màn hình có thể hiển thị"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Mức giảm bão hòa toàn bộ hình ảnh khi ánh xạ tông màu; madVR khuyên dùng 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Màu ở vùng sáng: cao hơn giữ lại nhiều hơn; +5 tắt việc cắt mềm gam màu"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "Dịch đỏ / cam sáng về phía vàng, để lửa và vụ nổ không quá đỏ"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Cắt một phần rất nhỏ các điểm ảnh sáng nhất của c�
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "Cắt mọi thứ trên 4000 nit (hoặc trên đỉnh của màn hình mastering nếu cao hơn)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "Một cách khác để đánh giá độ sáng từng điểm ảnh: màu bão hòa được nén ít hơn"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

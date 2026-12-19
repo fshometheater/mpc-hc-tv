@@ -68,7 +68,7 @@ msgstr "Upřednostňované jazyky zvuku a titulků, které titulky se vyberou"
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Všechna nastavení madVR (každý displej a profil) a soubory, které používají (3DLUT, kalibrační soubory)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "Vzhled, ovládací lišta, nabídky a chování režimu TV"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "ROZLIŠENÍ"
 msgid "CODEC"
 msgstr "KODEK"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "BARVA"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "VÝSTUP"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "BAREVNÝ PROSTOR"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "Načítání informací o médiu..."
 msgid "No video stream"
 msgstr "Žádný stream videa"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Primární barvy"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Přenos"
 msgid "Matrix"
 msgstr "Matice"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Barevný rozsah"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Zvuk a titulky"
 msgid "Button / key mapping"
 msgstr "Přiřazení tlačítek / kláves"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "Barva zvýraznění, posuvníku a kroužku zaměření"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "Tmavší nebo světlejší verze zvýrazňovací barvy"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Jak moc obraz prosvítá nabídkami (text zůstává plný)"
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Jak moc obraz prosvítá ovládací lištou (text zůstává plný)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "Barva za nabídkami a lištou; Vlastní použije barvu níže"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Hodiny, „Konec v“ a obrazovka pozastavení: formát Windows, 24hodin
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Co přehrávač zobrazí bez souboru: logo MPC-HC, logo MPC-HC TV nebo nic (černá)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "Pro který madVR jsou stránky madVR; Auto ho rozpozná podle souboru madVR"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "Písmo titulků"
 msgid "Size of the subtitles"
 msgstr "Velikost titulků"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "Barva textu titulků"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "Vzdálenost titulků od spodního okraje"
 msgid "Place subtitles in the window or on the picture"
 msgstr "Umístit titulky do okna nebo na obraz"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "Titulky s vlastními písmy a barvami použijí místo toho tento styl (nápisy ztratí svůj vzhled)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "Okno nastavení LAV Video (myš)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "Okno nastavení LAV Audio (myš)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "Písmo, velikost, barva, okraj a pozice titulků"
 
 msgid "Right away (nothing is shown)"
 msgstr "Hned (nic se nezobrazí)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Vlastní barva textu"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Vlastní barva pozadí"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Vlastní barva"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK odebrat tento režim   Zpět ponechat"
 msgid "Press the key to use   Back cancel"
 msgstr "Stiskněte klávesu, kterou chcete použít   Zpět zrušit"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Vybrat vlastní barvu titulků"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Vybrat vlastní barvu pozadí"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Vybrat vlastní zvýrazňovací barvu"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "STOPA"
 msgid "SOURCE"
 msgstr "ZDROJ"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Vlastní barva titulků"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Vlastní zvýrazňovací barva"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Oranžová"
 msgid "Amber"
 msgstr "Jantarová"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Šedá"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Espresso"
 msgid "White"
 msgstr "Bílá"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Světle šedá"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "Velikost ovládací lišty"
 msgid "Text opacity"
 msgstr "Krytí textu"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Zvýrazňovací barva"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Při držení pokračovat dokola"
 msgid "Control bar opacity"
 msgstr "Krytí ovládací lišty"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Barva pozadí"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Velký skok"
 msgid "Size"
 msgstr "Velikost"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Barva textu"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Chroma"
 msgid "Bit rate"
 msgstr "Datový tok"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Barevný prostor"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "Jas difúzní bílé pro vlastní křivku"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Měří jas každého snímku, aby mapování tónů sledovalo obraz"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Kolik sytosti ztrácejí velmi jasné barvy, aby si udržely jas"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "Udržuje barvy v rozsahu, který displej dokáže zobrazit"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Jak moc se celý obraz při mapování tónů odbarví; madVR doporučuje 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Barva v jasných světlech: vyšší zachová víc; +5 vypne zjemnění okraje gamutu"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "Posouvá jasnou červenou / oranžovou k žluté, aby oheň a výbuchy nebyly příliš červené"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Ořízne nepatrný podíl nejjasnějších pixelů scény, aby se muselo
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "Ořízne vše nad 4000 nitů (nebo nad špičkou masteringového displeje, je-li vyšší)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "Jiný způsob, jak posoudit jas každého pixelu: syté barvy se komprimují méně"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

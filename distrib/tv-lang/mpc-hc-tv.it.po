@@ -68,7 +68,7 @@ msgstr "Lingue preferite per audio e sottotitoli, quali sottotitoli vengono scel
 msgid "All madVR settings (every display and profile) and the files they use (3DLUTs, calibration files)"
 msgstr "Tutte le impostazioni di madVR (ogni schermo e profilo) e i file che usano (3DLUT, file di calibrazione)"
 
-msgid "TV Mode's look, control bar, menus and behaviour"
+msgid "TV Mode's look, control bar, menus and behavior"
 msgstr "Aspetto, barra di controllo, menu e comportamento della modalità TV"
 
 msgid "MPC-HC's keys and mouse, TV Mode's remote keys and arrow actions"
@@ -227,7 +227,7 @@ msgstr "RISOLUZIONE"
 msgid "CODEC"
 msgstr "CODEC"
 
-msgid "COLOUR"
+msgid "COLOR"
 msgstr "COLORE"
 
 msgid "CHROMA"
@@ -248,7 +248,7 @@ msgstr "HDR"
 msgid "OUTPUT"
 msgstr "USCITA"
 
-msgid "COLOUR SPACE"
+msgid "COLOR SPACE"
 msgstr "SPAZIO COLORE"
 
 msgid "SIGNAL"
@@ -338,7 +338,7 @@ msgstr "Lettura delle informazioni multimediali..."
 msgid "No video stream"
 msgstr "Nessun flusso video"
 
-msgid "Colour primaries"
+msgid "Color primaries"
 msgstr "Primari di colore"
 
 msgid "Transfer"
@@ -347,7 +347,7 @@ msgstr "Trasferimento"
 msgid "Matrix"
 msgstr "Matrice"
 
-msgid "Colour range"
+msgid "Color range"
 msgstr "Gamma dei colori"
 
 msgid "Mastering primaries"
@@ -866,10 +866,10 @@ msgstr "Audio e sottotitoli"
 msgid "Button / key mapping"
 msgstr "Assegnazione pulsanti / tasti"
 
-msgid "Colour of the highlight, the seek line and the focus circle"
+msgid "Color of the highlight, the seek line and the focus circle"
 msgstr "Colore dell'evidenziazione, della linea di ricerca e del cerchio di focus"
 
-msgid "Darker or lighter version of the accent colour"
+msgid "Darker or lighter version of the accent color"
 msgstr "Versione più scura o più chiara del colore di accento"
 
 msgid "Font of all TV menus, the bar and the info panels"
@@ -881,7 +881,7 @@ msgstr "Quanto dell'immagine si vede attraverso i menu (il testo resta pieno)"
 msgid "How much of the picture shows through the control bar (text stays solid)"
 msgstr "Quanto dell'immagine si vede attraverso la barra di controllo (il testo resta pieno)"
 
-msgid "Colour behind the menus and the bar; Custom uses the colour below"
+msgid "Color behind the menus and the bar; Custom uses the color below"
 msgstr "Colore dietro i menu e la barra; Personalizzato usa il colore sotto"
 
 msgid "Dims the bar's icons; the selected button stays bright (shown below)"
@@ -917,7 +917,7 @@ msgstr "Orologio, «Finisce alle» e schermata di pausa: formato di Windows, 24 
 msgid "What the player shows with no file: MPC-HC's logo, the MPC-HC TV logo, or nothing (black)"
 msgstr "Cosa mostra il lettore senza file: il logo di MPC-HC, il logo di MPC-HC TV o niente (nero)"
 
-msgid "Which madVR the madVR pages are for; Auto recognises it from madVR's file"
+msgid "Which madVR the madVR pages are for; Auto recognizes it from madVR's file"
 msgstr "Per quale madVR sono le pagine di madVR; Auto lo riconosce dal file di madVR"
 
 msgid "Off: backups go to Documents\\MPC-HC TV\\Backups and restore lists them. On: a file window each time"
@@ -1028,7 +1028,7 @@ msgstr "Carattere dei sottotitoli"
 msgid "Size of the subtitles"
 msgstr "Dimensione dei sottotitoli"
 
-msgid "Colour of the subtitle text"
+msgid "Color of the subtitle text"
 msgstr "Colore del testo dei sottotitoli"
 
 msgid "How solid the subtitle text is"
@@ -1055,7 +1055,7 @@ msgstr "Distanza dei sottotitoli dal fondo"
 msgid "Place subtitles in the window or on the picture"
 msgstr "Posiziona i sottotitoli nella finestra o sull'immagine"
 
-msgid "Subtitles that bring their own fonts and colours use this style instead (signs lose their look)"
+msgid "Subtitles that bring their own fonts and colors use this style instead (signs lose their look)"
 msgstr "I sottotitoli con caratteri e colori propri usano invece questo stile (i cartelli perdono il loro aspetto)"
 
 msgid "Text"
@@ -1976,19 +1976,19 @@ msgstr "Finestra delle impostazioni di LAV Video (mouse)"
 msgid "LAV Audio settings window (mouse)"
 msgstr "Finestra delle impostazioni di LAV Audio (mouse)"
 
-msgid "Font, size, colour, border and position of the subtitles"
+msgid "Font, size, color, border and position of the subtitles"
 msgstr "Carattere, dimensione, colore, bordo e posizione dei sottotitoli"
 
 msgid "Right away (nothing is shown)"
 msgstr "Subito (non viene mostrato nulla)"
 
-msgid "Custom text colour"
+msgid "Custom text color"
 msgstr "Colore del testo personalizzato"
 
-msgid "Custom background colour"
+msgid "Custom background color"
 msgstr "Colore di sfondo personalizzato"
 
-msgid "Custom colour"
+msgid "Custom color"
 msgstr "Colore personalizzato"
 
 msgid "Buttons"
@@ -2051,13 +2051,13 @@ msgstr "OK rimuovi questa modalità   Indietro tienila"
 msgid "Press the key to use   Back cancel"
 msgstr "Premi il tasto da usare   Indietro annulla"
 
-msgid "Pick your own subtitle colour"
+msgid "Pick your own subtitle color"
 msgstr "Scegli il tuo colore dei sottotitoli"
 
-msgid "Pick your own background colour"
+msgid "Pick your own background color"
 msgstr "Scegli il tuo colore di sfondo"
 
-msgid "Pick your own accent colour"
+msgid "Pick your own accent color"
 msgstr "Scegli il tuo colore di accento"
 
 msgid "Left / Right show or hide it; OK picks it up to move it"
@@ -2099,10 +2099,10 @@ msgstr "TRACCIA"
 msgid "SOURCE"
 msgstr "SORGENTE"
 
-msgid "Custom subtitle colour"
+msgid "Custom subtitle color"
 msgstr "Colore dei sottotitoli personalizzato"
 
-msgid "Custom accent colour"
+msgid "Custom accent color"
 msgstr "Colore di accento personalizzato"
 
 msgid "Hue"
@@ -2162,7 +2162,7 @@ msgstr "Arancione"
 msgid "Amber"
 msgstr "Ambra"
 
-msgid "Grey"
+msgid "Gray"
 msgstr "Grigio"
 
 msgid "Charcoal"
@@ -2192,7 +2192,7 @@ msgstr "Espresso"
 msgid "White"
 msgstr "Bianco"
 
-msgid "Light grey"
+msgid "Light gray"
 msgstr "Grigio chiaro"
 
 msgid "Yellow"
@@ -2330,7 +2330,7 @@ msgstr "Dimensione della barra di controllo"
 msgid "Text opacity"
 msgstr "Opacità del testo"
 
-msgid "Accent colour"
+msgid "Accent color"
 msgstr "Colore di accento"
 
 msgid "Accent brightness"
@@ -2393,7 +2393,7 @@ msgstr "Continua a girare tenendo premuto"
 msgid "Control bar opacity"
 msgstr "Opacità della barra di controllo"
 
-msgid "Background colour"
+msgid "Background color"
 msgstr "Colore di sfondo"
 
 msgid "Control bar icon brightness"
@@ -2441,7 +2441,7 @@ msgstr "Salto lungo"
 msgid "Size"
 msgstr "Dimensione"
 
-msgid "Text colour"
+msgid "Text color"
 msgstr "Colore del testo"
 
 msgid "Border style"
@@ -2784,7 +2784,7 @@ msgstr "Croma"
 msgid "Bit rate"
 msgstr "Bitrate"
 
-msgid "Colour space"
+msgid "Color space"
 msgstr "Spazio colore"
 
 msgid "disabled"
@@ -2834,19 +2834,19 @@ msgstr "Luminosità del bianco diffuso per la curva personalizzata"
 msgid "Measures each frame's brightness, so tone mapping follows the picture"
 msgstr "Misura la luminosità di ogni fotogramma, così il tone mapping segue l'immagine"
 
-msgid "How much very bright colours lose saturation to keep their brightness"
+msgid "How much very bright colors lose saturation to keep their brightness"
 msgstr "Quanta saturazione perdono i colori molto luminosi per mantenere la loro luminosità"
 
-msgid "Keeps colours inside what the display can show"
+msgid "Keeps colors inside what the display can show"
 msgstr "Mantiene i colori entro ciò che lo schermo può mostrare"
 
 msgid "How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"
 msgstr "Quanto viene desaturata l'intera immagine nel tone mapping; madVR consiglia 50 %"
 
-msgid "Colour in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
+msgid "Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"
 msgstr "Colore nelle alte luci: più alto ne conserva di più; +5 disattiva l'attenuazione della gamma"
 
-msgid "Shifts bright red / orange towards yellow, so fire and explosions don't turn too red"
+msgid "Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"
 msgstr "Sposta il rosso / arancione brillante verso il giallo, così fuoco ed esplosioni non diventano troppo rossi"
 
 msgid "Recovery"
@@ -2885,7 +2885,7 @@ msgstr "Taglia una minima parte dei pixel più luminosi di una scena, così c'è
 msgid "Clips everything above 4000 nits (or above the mastering display's peak if that is higher)"
 msgstr "Taglia tutto oltre 4000 nit (o oltre il picco dello schermo di mastering se è più alto)"
 
-msgid "Another way to judge each pixel's brightness: saturated colours are compressed less"
+msgid "Another way to judge each pixel's brightness: saturated colors are compressed less"
 msgstr "Un altro modo di valutare la luminosità di ogni pixel: i colori saturi vengono compressi meno"
 
 msgid "Sends the tone mapped picture as HDR instead of SDR, for HDR displays"

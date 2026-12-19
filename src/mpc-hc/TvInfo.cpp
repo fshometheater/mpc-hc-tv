@@ -725,7 +725,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
                 chip(row1, L"RESOLUTION", res);
             }
             chip(row1, L"CODEC", ShortCodec(v));
-            chip(row1, L"COLOUR", ShortColour(v)); // HDR format: a badge (BuildBadges)
+            chip(row1, L"COLOR", ShortColour(v)); // HDR format: a badge (BuildBadges)
             chip(row1, L"CHROMA", ShortChroma(v));
             const CStringW fps = v.Get(L"FrameRate");
             chip(row1, L"FRAME RATE", fps.IsEmpty() ? fps : fps + L" fps");
@@ -766,7 +766,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
             out = out.IsEmpty() ? bits : out + kDot + bits;
         }
         chip(row2, L"OUTPUT", out);
-        chip(row2, L"COLOUR SPACE", OutputColourSpaceFor(d.colorSpace, d.haveDxgi, madVr, hdrKnown, hdr, false));
+        chip(row2, L"COLOR SPACE", OutputColourSpaceFor(d.colorSpace, d.haveDxgi, madVr, hdrKnown, hdr, false));
         // What actually goes over the cable (NVIDIA only): "YCbCr 4:2:2 . 12-bit . Limited"
         const NvSignal nv = QueryNvSignal(d.deviceName);
         if (nv.ok) {
@@ -974,7 +974,7 @@ void CTvInfo::AddDisplay(CMainFrame* pMainFrame, int level, std::vector<TvInfoLi
         Add(lines, L"Bit depth", bits);
     }
     if (level >= 1) {
-        Add(lines, L"Colour space", OutputColourSpaceFor(d.colorSpace, d.haveDxgi, pMvr != nullptr, haveHdrOut, hdrOut, true));
+        Add(lines, L"Color space", OutputColourSpaceFor(d.colorSpace, d.haveDxgi, pMvr != nullptr, haveHdrOut, hdrOut, true));
     }
     if (level >= 1) {
         // The signal on the cable, from the NVIDIA driver (Windows doesn't report it)
@@ -1178,10 +1178,10 @@ void CTvInfo::Build(CMainFrame* pMainFrame, Kind kind, int level, std::vector<Tv
             if (level >= 1) {
                 Add(lines, L"Bit depth", v->Text(L"BitDepth"));
                 Add(lines, L"Chroma", v->Text(L"ChromaSubsampling"));
-                Add(lines, L"Colour primaries", v->Get(L"colour_primaries"));
+                Add(lines, L"Color primaries", v->Get(L"colour_primaries"));
                 Add(lines, L"Transfer", v->Get(L"transfer_characteristics"));
                 Add(lines, L"Matrix", v->Get(L"matrix_coefficients"));
-                Add(lines, L"Colour range", v->Get(L"colour_range"));
+                Add(lines, L"Color range", v->Get(L"colour_range"));
                 Add(lines, L"Mastering primaries", v->Get(L"MasteringDisplay_ColorPrimaries"));
                 Add(lines, L"Mastering luminance", v->Get(L"MasteringDisplay_Luminance"));
                 Add(lines, L"MaxCLL", v->Text(L"MaxCLL"));

@@ -1049,8 +1049,8 @@ msgstr "Udaljenost sjene; 0 = bez sjene"
 msgid "How solid the shadow is"
 msgstr "Neprozirnost sjene"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Udaljenost titlova od dna"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Udaljenost titlova od vrha i dna"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Smjesti titlove u prozor ili na sliku"
@@ -2459,8 +2459,8 @@ msgstr "Sjena"
 msgid "Shadow opacity"
 msgstr "Neprozirnost sjene"
 
-msgid "Distance from bottom"
-msgstr "Udaljenost od dna"
+msgid "Distance from top / bottom"
+msgstr "Udaljenost od vrha / dna"
 
 msgid "Position relative to"
 msgstr "Položaj u odnosu na"
@@ -3038,3 +3038,9 @@ msgstr "Titlovi se crtaju do ove veličine, zatim rastežu na zaslon. Više je o
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK postavlja veličinu najbližu širini ovog zaslona"
+
+msgid "Distance from left / right"
+msgstr "Udaljenost slijeva / zdesna"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Udaljenost titlova od lijevog i desnog ruba. Veća udaljenost ranije prelama duge retke"

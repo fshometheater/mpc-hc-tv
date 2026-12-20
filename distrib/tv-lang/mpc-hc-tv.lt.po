@@ -1049,8 +1049,8 @@ msgstr "Šešėlio atstumas; 0 = be šešėlio"
 msgid "How solid the shadow is"
 msgstr "Šešėlio neskaidrumas"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Subtitrų atstumas nuo apačios"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Subtitrų atstumas nuo viršaus ir apačios"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Dėti subtitrus lange arba ant vaizdo"
@@ -2459,8 +2459,8 @@ msgstr "Šešėlis"
 msgid "Shadow opacity"
 msgstr "Šešėlio neskaidrumas"
 
-msgid "Distance from bottom"
-msgstr "Atstumas nuo apačios"
+msgid "Distance from top / bottom"
+msgstr "Atstumas nuo viršaus / apačios"
 
 msgid "Position relative to"
 msgstr "Padėtis pagal"
@@ -3038,3 +3038,9 @@ msgstr "Subtitrai piešiami iki šio dydžio, tada ištempiami į ekraną. Dides
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK nustato dydį, artimiausią šio ekrano pločiui"
+
+msgid "Distance from left / right"
+msgstr "Atstumas iš kairės / dešinės"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Subtitrų atstumas nuo kairiojo ir dešiniojo krašto. Esant didesniam atstumui ilgos eilutės laužomos anksčiau"

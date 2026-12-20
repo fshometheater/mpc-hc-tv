@@ -1049,8 +1049,8 @@ msgstr "Varjon etäisyys; 0 = ei varjoa"
 msgid "How solid the shadow is"
 msgstr "Varjon peittävyys"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Tekstitysten etäisyys alareunasta"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Tekstitysten etäisyys ylä- ja alareunasta"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Sijoita tekstitykset ikkunaan tai kuvan päälle"
@@ -2459,8 +2459,8 @@ msgstr "Varjo"
 msgid "Shadow opacity"
 msgstr "Varjon peittävyys"
 
-msgid "Distance from bottom"
-msgstr "Etäisyys alareunasta"
+msgid "Distance from top / bottom"
+msgstr "Etäisyys ylhäältä / alhaalta"
 
 msgid "Position relative to"
 msgstr "Sijainti suhteessa"
@@ -3038,3 +3038,9 @@ msgstr "Tekstitys piirretään enintään tässä koossa ja venytetään näytö
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK asettaa koon, joka on lähinnä tämän näytön leveyttä"
+
+msgid "Distance from left / right"
+msgstr "Etäisyys vasemmalta / oikealta"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Tekstitysten etäisyys vasemmasta ja oikeasta reunasta. Suurempi etäisyys rivittää pitkät rivit aiemmin"

@@ -1049,8 +1049,8 @@ msgstr "Abstand des Schattens; 0 = kein Schatten"
 msgid "How solid the shadow is"
 msgstr "Wie deckend der Schatten ist"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Abstand der Untertitel vom unteren Rand"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Abstand der Untertitel vom oberen und unteren Rand"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Untertitel im Fenster oder auf dem Bild platzieren"
@@ -2459,8 +2459,8 @@ msgstr "Schatten"
 msgid "Shadow opacity"
 msgstr "Schattendeckkraft"
 
-msgid "Distance from bottom"
-msgstr "Abstand vom unteren Rand"
+msgid "Distance from top / bottom"
+msgstr "Abstand oben / unten"
 
 msgid "Position relative to"
 msgstr "Position relativ zu"
@@ -3038,3 +3038,9 @@ msgstr "Untertitel werden bis zu dieser Größe gezeichnet und dann auf das Disp
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK stellt die Größe ein, die der Breite dieses Displays am nächsten kommt"
+
+msgid "Distance from left / right"
+msgstr "Abstand links / rechts"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Abstand der Untertitel vom linken und rechten Rand. Ein größerer Abstand bricht lange Zeilen früher um"

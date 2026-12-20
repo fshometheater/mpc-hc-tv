@@ -1049,8 +1049,8 @@ msgstr "Distancia da sombra; 0 = sen sombra"
 msgid "How solid the shadow is"
 msgstr "Opacidade da sombra"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Distancia dos subtítulos á parte inferior"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Distancia dos subtítulos á parte superior e inferior"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Colocar os subtítulos na xanela ou sobre a imaxe"
@@ -2459,8 +2459,8 @@ msgstr "Sombra"
 msgid "Shadow opacity"
 msgstr "Opacidade da sombra"
 
-msgid "Distance from bottom"
-msgstr "Distancia desde abaixo"
+msgid "Distance from top / bottom"
+msgstr "Distancia desde arriba / abaixo"
 
 msgid "Position relative to"
 msgstr "Posición relativa a"
@@ -3038,3 +3038,9 @@ msgstr "Os subtítulos debúxanse ata este tamaño e estíranse á pantalla. Má
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK pon o tamaño máis próximo á largura desta pantalla"
+
+msgid "Distance from left / right"
+msgstr "Distancia desde a esquerda / dereita"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Distancia dos subtítulos aos lados esquerdo e dereito. Con máis distancia, as liñas longas divídense antes"

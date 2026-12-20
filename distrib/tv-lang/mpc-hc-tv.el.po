@@ -1049,8 +1049,8 @@ msgstr "Απόσταση της σκιάς· 0 = χωρίς σκιά"
 msgid "How solid the shadow is"
 msgstr "Αδιαφάνεια της σκιάς"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Απόσταση των υποτίτλων από το κάτω μέρος"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Απόσταση των υποτίτλων από το πάνω και το κάτω μέρος"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Τοποθέτηση υποτίτλων στο παράθυρο ή στην εικόνα"
@@ -2459,8 +2459,8 @@ msgstr "Σκιά"
 msgid "Shadow opacity"
 msgstr "Αδιαφάνεια σκιάς"
 
-msgid "Distance from bottom"
-msgstr "Απόσταση από κάτω"
+msgid "Distance from top / bottom"
+msgstr "Απόσταση από πάνω / κάτω"
 
 msgid "Position relative to"
 msgstr "Θέση σε σχέση με"
@@ -3038,3 +3038,9 @@ msgstr "Οι υπότιτλοι σχεδιάζονται έως αυτό το μ
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "Το OK ορίζει το μέγεθος που είναι πιο κοντά στο πλάτος αυτής της οθόνης"
+
+msgid "Distance from left / right"
+msgstr "Απόσταση από αριστερά / δεξιά"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Απόσταση των υποτίτλων από αριστερά και δεξιά. Με μεγαλύτερη απόσταση οι μεγάλες γραμμές αλλάζουν νωρίτερα"

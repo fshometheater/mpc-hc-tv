@@ -1049,8 +1049,8 @@ msgstr "Razdalja sence; 0 = brez sence"
 msgid "How solid the shadow is"
 msgstr "Prekrivnost sence"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Razdalja podnapisov od dna"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Razdalja podnapisov od vrha in dna"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Postavi podnapise v okno ali na sliko"
@@ -2459,8 +2459,8 @@ msgstr "Senca"
 msgid "Shadow opacity"
 msgstr "Prekrivnost sence"
 
-msgid "Distance from bottom"
-msgstr "Razdalja od dna"
+msgid "Distance from top / bottom"
+msgstr "Razdalja od vrha / dna"
 
 msgid "Position relative to"
 msgstr "Položaj glede na"
@@ -3038,3 +3038,9 @@ msgstr "Podnapisi se rišejo do te velikosti, nato se raztegnejo na zaslon. Viš
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK nastavi velikost, najbližjo širini tega zaslona"
+
+msgid "Distance from left / right"
+msgstr "Razdalja z leve / desne"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Razdalja podnapisov od levega in desnega roba. Večja razdalja prej prelomi dolge vrstice"

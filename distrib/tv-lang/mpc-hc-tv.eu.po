@@ -1049,8 +1049,8 @@ msgstr "Itzalaren distantzia; 0 = itzalik ez"
 msgid "How solid the shadow is"
 msgstr "Itzalaren opakutasuna"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Azpitituluen distantzia behealdetik"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Azpitituluen distantzia goialdetik eta behealdetik"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Jarri azpitituluak leihoan edo irudiaren gainean"
@@ -2459,8 +2459,8 @@ msgstr "Itzala"
 msgid "Shadow opacity"
 msgstr "Itzalaren opakutasuna"
 
-msgid "Distance from bottom"
-msgstr "Behealdetik distantzia"
+msgid "Distance from top / bottom"
+msgstr "Goitik / behetik distantzia"
 
 msgid "Position relative to"
 msgstr "Kokapena honekiko"
@@ -3038,3 +3038,9 @@ msgstr "Azpitituluak tamaina honetaraino marrazten dira eta pantailara luzatzen 
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK-k pantaila honen zabaleratik hurbilen dagoen tamaina jartzen du"
+
+msgid "Distance from left / right"
+msgstr "Ezkerretik / eskuinetik distantzia"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Azpitituluen distantzia ezkerretik eta eskuinetik. Distantzia handiagoarekin, lerro luzeak lehenago zatitzen dira"

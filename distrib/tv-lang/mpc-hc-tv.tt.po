@@ -1049,8 +1049,8 @@ msgstr "Күләгә ераклыгы; 0 = күләгәсез"
 msgid "How solid the shadow is"
 msgstr "Күләгәнең үтә күренмәүчәнлеге"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Субтитрларның астан ераклыгы"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Субтитрларның өстән һәм астан ераклыгы"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Субтитрларны тәрәзәдә яки рәсемдә урнаштыру"
@@ -2459,8 +2459,8 @@ msgstr "Күләгә"
 msgid "Shadow opacity"
 msgstr "Күләгәнең үтә күренмәүчәнлеге"
 
-msgid "Distance from bottom"
-msgstr "Астан ераклык"
+msgid "Distance from top / bottom"
+msgstr "Өстән / астан ераклык"
 
 msgid "Position relative to"
 msgstr "Урын нәрсәгә карата"
@@ -3038,3 +3038,9 @@ msgstr "Субтитрлар шушы зурлыкка кадәр ясала, а
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK бу дисплей киңлегенә иң якын зурлыкны куя"
+
+msgid "Distance from left / right"
+msgstr "Сулдан / уңнан ераклык"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Субтитрларның сулдан һәм уңнан ераклыгы. Зуррак ераклыкта озын юллар иртәрәк күчерелә"

@@ -1049,8 +1049,8 @@ msgstr "ছায়ার দূরত্ব; 0 = ছায়া নেই"
 msgid "How solid the shadow is"
 msgstr "ছায়ার অস্বচ্ছতা"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "নিচ থেকে সাবটাইটেলের দূরত্ব"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "উপর ও নিচ থেকে সাবটাইটেলের দূরত্ব"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "সাবটাইটেল উইন্ডোতে না ছবির উপর রাখবেন"
@@ -2459,8 +2459,8 @@ msgstr "ছায়া"
 msgid "Shadow opacity"
 msgstr "ছায়ার অস্বচ্ছতা"
 
-msgid "Distance from bottom"
-msgstr "নিচ থেকে দূরত্ব"
+msgid "Distance from top / bottom"
+msgstr "উপর / নিচ থেকে দূরত্ব"
 
 msgid "Position relative to"
 msgstr "অবস্থান যার সাপেক্ষে"
@@ -3038,3 +3038,9 @@ msgstr "সাবটাইটেল এই আকার পর্যন্ত �
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK এই ডিসপ্লের প্রস্থের নিকটতম আকার বসায়"
+
+msgid "Distance from left / right"
+msgstr "বাম / ডান থেকে দূরত্ব"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "বাম ও ডান থেকে সাবটাইটেলের দূরত্ব। দূরত্ব বেশি হলে লম্বা লাইন আগে ভাঙে"

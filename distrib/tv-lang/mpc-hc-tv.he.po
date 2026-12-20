@@ -1049,8 +1049,8 @@ msgstr "מרחק הצל; 0 = ללא צל"
 msgid "How solid the shadow is"
 msgstr "אטימות הצל"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "מרחק הכתוביות מהתחתית"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "מרחק הכתוביות מלמעלה ומלמטה"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "מיקום הכתוביות בחלון או על התמונה"
@@ -2459,8 +2459,8 @@ msgstr "צל"
 msgid "Shadow opacity"
 msgstr "אטימות צל"
 
-msgid "Distance from bottom"
-msgstr "מרחק מהתחתית"
+msgid "Distance from top / bottom"
+msgstr "מרחק מלמעלה / מלמטה"
 
 msgid "Position relative to"
 msgstr "מיקום ביחס ל"
@@ -3038,3 +3038,9 @@ msgstr "הכתוביות מצוירות עד לגודל הזה ואז נמתחו
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK קובע את הגודל הקרוב ביותר לרוחב התצוגה הזו"
+
+msgid "Distance from left / right"
+msgstr "מרחק משמאל / מימין"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "מרחק הכתוביות משמאל ומימין. מרחק גדול יותר שובר שורות ארוכות מוקדם יותר"

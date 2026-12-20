@@ -1049,8 +1049,8 @@ msgstr "ระยะของเงา; 0 = ไม่มีเงา"
 msgid "How solid the shadow is"
 msgstr "ความทึบของเงา"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "ระยะของคำบรรยายจากด้านล่าง"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "ระยะของคำบรรยายจากด้านบนและด้านล่าง"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "วางคำบรรยายในหน้าต่างหรือบนภาพ"
@@ -2459,8 +2459,8 @@ msgstr "เงา"
 msgid "Shadow opacity"
 msgstr "ความทึบเงา"
 
-msgid "Distance from bottom"
-msgstr "ระยะจากด้านล่าง"
+msgid "Distance from top / bottom"
+msgstr "ระยะจากด้านบน / ด้านล่าง"
 
 msgid "Position relative to"
 msgstr "ตำแหน่งเทียบกับ"
@@ -3038,3 +3038,9 @@ msgstr "คำบรรยายจะถูกวาดไม่เกินข
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK ตั้งขนาดที่ใกล้เคียงกับความกว้างของจอภาพนี้ที่สุด"
+
+msgid "Distance from left / right"
+msgstr "ระยะจากด้านซ้าย / ด้านขวา"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "ระยะของคำบรรยายจากด้านซ้ายและด้านขวา ระยะที่มากขึ้นจะตัดบรรทัดยาวเร็วขึ้น"

@@ -919,7 +919,8 @@ namespace
             case TvOpt::SubOutlineOpacity: return L"How solid the outline or box is";
             case TvOpt::SubShadowDepth: return L"Distance of the shadow; 0 = no shadow";
             case TvOpt::SubShadowOpacity: return L"How solid the shadow is";
-            case TvOpt::SubMargin: return L"Distance of the subtitles from the bottom";
+            case TvOpt::SubMargin: return L"Distance of the subtitles from the top and bottom";
+            case TvOpt::SubSideMargin: return L"Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner";
             case TvOpt::SubRelativeTo: return L"Place subtitles in the window or on the picture";
             case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colors use this style instead (signs lose their look)";
             case TvOpt::SubTextureRes: return L"Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster";
@@ -932,7 +933,7 @@ namespace
         { L"Text", { TvOpt::SubFont, TvOpt::SubSize, TvOpt::SubColour, TvOpt::SubOpacity } },
         { L"Border", { TvOpt::SubBorderStyle, TvOpt::SubOutlineWidth, TvOpt::SubOutlineOpacity,
                        TvOpt::SubShadowDepth, TvOpt::SubShadowOpacity } },
-        { L"Position", { TvOpt::SubMargin, TvOpt::SubRelativeTo } },
+        { L"Position", { TvOpt::SubMargin, TvOpt::SubSideMargin, TvOpt::SubRelativeTo } },
         { L"Styled subtitles", { TvOpt::SubOverrideStyled } },
         { L"Resolution", { TvOpt::SubTextureRes } },
     };

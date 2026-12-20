@@ -1049,8 +1049,8 @@ msgstr "مسافة الظل؛ 0 = بلا ظل"
 msgid "How solid the shadow is"
 msgstr "عتامة الظل"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "مسافة الترجمة من الأسفل"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "مسافة الترجمة من الأعلى والأسفل"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "وضع الترجمة في النافذة أو على الصورة"
@@ -2459,8 +2459,8 @@ msgstr "الظل"
 msgid "Shadow opacity"
 msgstr "عتامة الظل"
 
-msgid "Distance from bottom"
-msgstr "المسافة من الأسفل"
+msgid "Distance from top / bottom"
+msgstr "المسافة من الأعلى / الأسفل"
 
 msgid "Position relative to"
 msgstr "الموضع بالنسبة إلى"
@@ -3038,3 +3038,9 @@ msgstr "تُرسم الترجمة حتى هذا الحجم ثم تُمدَّد �
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK يضبط الحجم الأقرب إلى عرض هذه الشاشة"
+
+msgid "Distance from left / right"
+msgstr "المسافة من اليسار / اليمين"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "مسافة الترجمة من اليسار واليمين. المسافة الأكبر تكسر الأسطر الطويلة أبكر"

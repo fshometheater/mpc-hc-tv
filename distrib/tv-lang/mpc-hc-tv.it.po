@@ -1049,8 +1049,8 @@ msgstr "Distanza dell'ombra; 0 = nessuna ombra"
 msgid "How solid the shadow is"
 msgstr "Opacità dell'ombra"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Distanza dei sottotitoli dal fondo"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Distanza dei sottotitoli dal bordo superiore e inferiore"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Posiziona i sottotitoli nella finestra o sull'immagine"
@@ -2459,8 +2459,8 @@ msgstr "Ombra"
 msgid "Shadow opacity"
 msgstr "Opacità dell'ombra"
 
-msgid "Distance from bottom"
-msgstr "Distanza dal fondo"
+msgid "Distance from top / bottom"
+msgstr "Distanza dall'alto / dal basso"
 
 msgid "Position relative to"
 msgstr "Posizione rispetto a"
@@ -3038,3 +3038,9 @@ msgstr "I sottotitoli sono disegnati fino a questa dimensione, poi ingranditi al
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK imposta la dimensione più vicina alla larghezza di questo schermo"
+
+msgid "Distance from left / right"
+msgstr "Distanza da sinistra / destra"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Distanza dei sottotitoli dal bordo sinistro e destro. Con una distanza maggiore le righe lunghe vanno a capo prima"

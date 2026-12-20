@@ -1049,8 +1049,8 @@ msgstr "Skuggans avstånd; 0 = ingen skugga"
 msgid "How solid the shadow is"
 msgstr "Hur heltäckande skuggan är"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Undertexternas avstånd från nederkanten"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Undertexternas avstånd från över- och nederkanten"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Placera undertexter i fönstret eller på bilden"
@@ -2459,8 +2459,8 @@ msgstr "Skugga"
 msgid "Shadow opacity"
 msgstr "Skuggopacitet"
 
-msgid "Distance from bottom"
-msgstr "Avstånd från nederkanten"
+msgid "Distance from top / bottom"
+msgstr "Avstånd från över- / nederkant"
 
 msgid "Position relative to"
 msgstr "Position i förhållande till"
@@ -3038,3 +3038,9 @@ msgstr "Undertexter ritas upp till den här storleken och sträcks sedan till sk
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK väljer storleken närmast den här skärmens bredd"
+
+msgid "Distance from left / right"
+msgstr "Avstånd från vänster / höger"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Undertexternas avstånd från vänster och höger kant. Ett större avstånd bryter långa rader tidigare"

@@ -1049,8 +1049,8 @@ msgstr "Skyggens afstand; 0 = ingen skygge"
 msgid "How solid the shadow is"
 msgstr "Hvor dækkende skyggen er"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Underteksternes afstand fra bunden"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Underteksternes afstand fra toppen og bunden"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Placér undertekster i vinduet eller på billedet"
@@ -2459,8 +2459,8 @@ msgstr "Skygge"
 msgid "Shadow opacity"
 msgstr "Skyggeopacitet"
 
-msgid "Distance from bottom"
-msgstr "Afstand fra bunden"
+msgid "Distance from top / bottom"
+msgstr "Afstand fra top / bund"
 
 msgid "Position relative to"
 msgstr "Position i forhold til"
@@ -3038,3 +3038,9 @@ msgstr "Undertekster tegnes op til denne størrelse og strækkes til skærmen. H
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK vælger størrelsen nærmest denne skærms bredde"
+
+msgid "Distance from left / right"
+msgstr "Afstand fra venstre / højre"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Underteksternes afstand fra venstre og højre side. En større afstand deler lange linjer tidligere"

@@ -1049,8 +1049,8 @@ msgstr "阴影的距离; 0 = 无阴影"
 msgid "How solid the shadow is"
 msgstr "阴影的不透明度"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "字幕到底部的距离"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "字幕到顶部和底部的距离"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "将字幕放在窗口中或画面上"
@@ -2459,8 +2459,8 @@ msgstr "阴影"
 msgid "Shadow opacity"
 msgstr "阴影不透明度"
 
-msgid "Distance from bottom"
-msgstr "与底部的距离"
+msgid "Distance from top / bottom"
+msgstr "与顶部 / 底部的距离"
 
 msgid "Position relative to"
 msgstr "位置参照"
@@ -3038,3 +3038,9 @@ msgstr "字幕最大按此尺寸绘制，然后拉伸到显示器。越高越清
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "按 OK 设为最接近此显示器宽度的尺寸"
+
+msgid "Distance from left / right"
+msgstr "与左侧 / 右侧的距离"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "字幕到左侧和右侧的距离。距离越大，长行越早换行"

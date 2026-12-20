@@ -1049,8 +1049,8 @@ msgstr "Distância da sombra; 0 = sem sombra"
 msgid "How solid the shadow is"
 msgstr "Opacidade da sombra"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Distância das legendas até a borda inferior"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Distância das legendas às margens superior e inferior"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Colocar as legendas na janela ou sobre a imagem"
@@ -2459,8 +2459,8 @@ msgstr "Sombra"
 msgid "Shadow opacity"
 msgstr "Opacidade da sombra"
 
-msgid "Distance from bottom"
-msgstr "Distância da borda inferior"
+msgid "Distance from top / bottom"
+msgstr "Distância de cima / baixo"
 
 msgid "Position relative to"
 msgstr "Posição relativa a"
@@ -3038,3 +3038,9 @@ msgstr "As legendas são desenhadas até este tamanho e esticadas para o ecrã. 
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK define o tamanho mais próximo da largura deste ecrã"
+
+msgid "Distance from left / right"
+msgstr "Distância da esquerda / direita"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Distância das legendas às margens esquerda e direita. Uma distância maior quebra as linhas longas mais cedo"

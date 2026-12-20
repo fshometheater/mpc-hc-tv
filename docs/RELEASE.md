@@ -3,7 +3,7 @@
 This document is for whoever publishes a build of this fork (GitHub release, installer, zip) and for
 the people who install it. Building from source step by step is in [`BUILD.md`](../BUILD.md).
 
-Base: MPC-HC (clsid2) **2.8.6**, with the official 2.8.6 LAV Filters (0.83.x). Windows 10 / 11, x64.
+Base: MPC-HC (clsid2) **2.8.7**, with the official 2.8.7 LAV Filters (0.83.x). Windows 10 / 11, x64.
 
 ---
 
@@ -255,18 +255,18 @@ Full steps and the problems hit along the way are in [`BUILD.md`](../BUILD.md). 
    10.0.26100, NASM on PATH (BUILD.md section 1).
 2. **LAV Filters isn't built from source** (at 2.8.5 upstream's build failed), so the official MPC-HC
    release's `LAVFilters64` folder is used. Copy it, `MediaInfo.dll`, `D3DX9_43.dll`, `mpciconlib.dll`,
-   `Lang\` and `Shaders\` from the official zip of the same version (2.8.6) next to the built exe.
+   `Lang\` and `Shaders\` from the official zip of the same version (2.8.7) next to the built exe.
 3. Build the player: `MSBuild mpc-hc.sln /t:Apps\mpc-hc /p:Configuration=Release;Platform=x64`.
 4. **Installer** (built and tested 2026-11-23 with Inno Setup 6.7.4):
    - Inno Setup now downloads from its GitHub releases (jrsoftware.org/isdl.php links there). A
      per-user install (`innosetup-6.7.4.exe /VERYSILENT /CURRENTUSER`) puts `ISCC.exe` in
      `%LOCALAPPDATA%\Programs\Inno Setup 6`; no admin needed for building.
-   - Copy the two optional files the script looks for (both git-ignored, from the official 2.8.6 zip):
+   - Copy the two optional files the script looks for (both git-ignored, from the official 2.8.7 zip):
      `MediaInfo.dll` -> `distrib\x64\MediaInfo.dll` and `MPCVR\MpcVideoRenderer64.ax` ->
      `distrib\MPCVR\`. Without them the installer is built silently without MediaInfo (Info panels
      fail) or MPC Video Renderer.
    - `cd distrib` then `ISCC.exe /Q /Dx64Build /O<output folder> mpc-hc_setup.iss` ->
-     `MPC-HC.2.8.6.<rev>.x64.exe` (~22 MB). The crash reporter is left out unless `MPC_DRDUMP=1`
+     `MPC-HC.2.8.7.<rev>.x64.exe` (~22 MB). The crash reporter is left out unless `MPC_DRDUMP=1`
      (upstream's crash service; keep it out for this fork).
    - Installing needs admin (all users). Test: `/VERYSILENT /SUPPRESSMSGBOXES /DIR=<scratch>
      /MERGETASKS="!desktopicon,!reset_settings,!tv_recommended,!tv_recommended_existing"`, check the
@@ -337,10 +337,10 @@ with no recent file (or history off) it opens File > Quick Open.
   repository is private for now, so the check fails quietly until it is public.
 
 ### Version numbers
-- This build has its own version, **MPC-HC TV 0.3.0**, in `include/version_tv.h`. It is shown as
-  "MPC-HC 2.8.6 TV 0.3.0": the installer file `MPC-HC-2.8.6-TV-0.3.0-x64.exe`, Windows' app list
-  ("MPC-HC 2.8.6 TV 0.3.0 (64-bit)"), and Help > About ("MPC-HC TV 0.3.0", MPC-HC's build below).
-- MPC-HC's own version (`include/version.h`, 2.8.6 + git build number) is left as upstream's: the
+- This build has its own version, **MPC-HC TV 0.3.1**, in `include/version_tv.h`. It is shown as
+  "MPC-HC 2.8.7 TV 0.3.1": the installer file `MPC-HC-2.8.7-TV-0.3.1-x64.exe`, Windows' app list
+  ("MPC-HC 2.8.7 TV 0.3.1 (64-bit)"), and Help > About ("MPC-HC TV 0.3.1", MPC-HC's build below).
+- MPC-HC's own version (`include/version.h`, 2.8.7 + git build number) is left as upstream's: the
   language DLLs must match it exactly, the installer uses it for upgrades, and upstream merges change it.
 - **For a release**: raise `MPC_TV_VERSION_PATCH` (0.1.1, 0.1.2 ...; MINOR for bigger steps), build,
   and set `version-tv.txt` to the same number with four parts (`0.1.1.0`). The update check offers
@@ -351,11 +351,11 @@ with no recent file (or history off) it opens File > Quick Open.
    MSBuild `/t:Apps\mpc-hc` with `Platform=x64`, and with `Platform=Win32` for 32-bit (vsdevcmd
    `-arch=x86 -host_arch=amd64`).
 2. The bin folders need the third-party files of upstream's official zip of the same MPC-HC version,
-   everything except `mpc-hc.exe` / `mpc-hc64.exe`: `MPC-HC.2.8.6.x64.zip` into `bin\mpc-hc_x64\`,
-   `MPC-HC.2.8.6.x86.zip` into `bin\mpc-hc_x86\` (check the SHA-256 GitHub lists).
+   everything except `mpc-hc.exe` / `mpc-hc64.exe`: `MPC-HC.2.8.7.x64.zip` into `bin\mpc-hc_x64\`,
+   `MPC-HC.2.8.7.x86.zip` into `bin\mpc-hc_x86\` (check the SHA-256 GitHub lists).
 3. `powershell -File docs\tools\make-release.ps1 -Platform x64 -OutDir <folder>`, then `-Platform x86`:
    installer + portable zip each (the zip has upstream's files minus CrashReporter), with SHA-256.
-4. Tag `tv-mode` as `<mpc>-tv-<tv>` (e.g. `2.8.6-tv-0.3.0`), push the tag, and
+4. Tag `tv-mode` as `<mpc>-tv-<tv>` (e.g. `2.8.7-tv-0.3.1`), push the tag, and
    `gh release create <tag> --draft --prerelease --verify-tag` with the four files; publish on GitHub.
 5. The release notes end with the unsigned / SmartScreen note and a SHA-256 table of the four files
    (the values `make-release.ps1` prints; GitHub's own digest of each uploaded file must match them).

@@ -19,12 +19,12 @@
 
 ---
 
-MPC-HC TV is a fork of [MPC-HC](https://github.com/clsid2/mpc-hc) (clsid2) 2.8.6 that adds a **TV Mode**:
+MPC-HC TV is a fork of [MPC-HC](https://github.com/clsid2/mpc-hc) (clsid2) 2.8.7 that adds a **TV Mode**:
 a full-screen overlay for watching from the couch with a remote. Everything works with arrows, OK and
 Back, and with the mouse too. Outside TV Mode it is the normal MPC-HC: its menus, keys, Options dialog
 and web interface are unchanged.
 
-> **Version 0.3.0.** TV Mode is still growing toward 1.0, so new versions may add settings or change
+> **Version 0.3.1.** TV Mode is still growing toward 1.0, so new versions may add settings or change
 > how some pages work. Feedback and bug reports are welcome in the Issues.
 
 > **madVR:** TV Mode's madVR pages were made and tested with **madVR 0.92.17 test build 210**
@@ -59,8 +59,8 @@ and web interface are unchanged.
   current track is marked and the list opens on it. Subtitles start with "Off" and say whether a track
   is embedded or an external file.
 - Audio and subtitle delay in the same lists (OK resets to 0).
-- A subtitle style page (font, size, colour or a custom colour, opacity, outline, shadow, position)
-  with a sample line drawn like the real subtitles, and *Override styles* to apply it to styled
+- A subtitle style page (font, size, colour or a custom colour, opacity, outline up to 30, shadow, position)
+  with a sample line drawn like the real subtitles, with MPC-HC's own subtitle renderer or libass, and *Override styles* to apply it to styled
   subtitles (such as ASS) too. *Maximum texture resolution* sets how big subtitles are drawn (up to 4K),
   with a choice that matches the display.
 - MPC-HC's own automatic track selection by preferred language is untouched.
@@ -164,6 +164,8 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
 - **Button / key mapping**: any key for any command, including holds (0.6 s, OK included) and the arrow
   keys, so a remote with few buttons goes a long way. Set, Set hold, Edit and Clear work from the
   remote itself; Edit shows a command's keys as tags so one can be removed and the others kept.
+- **About**: the MPC-HC TV and MPC-HC versions and build, where the settings are saved, LAV Filters, madVR
+  and the renderer in use, Windows, the graphics card with its driver, and the display mode.
 - Menus wrap around, scroll smoothly with the mouse wheel, and skip options that don't apply. When a page
   gains or loses rows, the panel eases to its new size.
 
@@ -249,7 +251,7 @@ As with choosing "Off" in the player, `off` turns MPC-HC's subtitles setting off
 
 ### Updates
 Update checks are off by default; the installer has an option, and Options > Miscellaneous changes it
-later. The player compares its own version (MPC-HC TV 0.3.0) with this repository.
+later. The player compares its own version (MPC-HC TV 0.3.1) with this repository.
 
 ## Building
 

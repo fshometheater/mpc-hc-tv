@@ -568,10 +568,10 @@ namespace
             { nullptr, L"Size", Fmt::Percent, 90, Range(50, 250, 10) }, // TV default style: scale 90 %
             { nullptr, L"Text color", Fmt::Named, 0, Range(0, _countof(kSubColours) - 1, 1) },
             { nullptr, L"Border style", Fmt::Named, 0, { 0, 1 } },
-            // Outline width in hundredths: default 3.00, steps of 0.10 up to 10 (0.75 kept, the earlier default)
-            { nullptr, L"Outline width", Fmt::Hundredths, 300, [] {
+            // Outline width in hundredths: default 6.00 (3.00 until 0.3.0), steps of 0.10 up to 30 (10 until 0.3.0; 0.75 kept, the earlier default)
+            { nullptr, L"Outline width", Fmt::Hundredths, 600, [] {
                   std::vector<int> v;
-                  for (int i = 0; i <= 1000; i += 10) {
+                  for (int i = 0; i <= 3000; i += 10) {
                       v.push_back(i);
                       if (i == 70) {
                           v.push_back(75);

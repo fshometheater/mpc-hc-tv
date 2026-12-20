@@ -59,10 +59,12 @@ and web interface are unchanged.
   current track is marked and the list opens on it. Subtitles start with "Off" and say whether a track
   is embedded or an external file.
 - Audio and subtitle delay in the same lists (OK resets to 0).
-- A subtitle style page (font, size, colour or a custom colour, opacity, outline up to 30, shadow, position)
+- A subtitle style page (font, size, colour or a custom colour, opacity, outline up to 30, shadow, position, distance from the edges)
   with a sample line drawn like the real subtitles, with MPC-HC's own subtitle renderer or libass, and *Override styles* to apply it to styled
   subtitles (such as ASS) too. *Maximum texture resolution* sets how big subtitles are drawn (up to 4K),
   with a choice that matches the display.
+- In 2.39:1 films subtitles work together with madVR's black bar detection: they can sit inside the picture, above the
+  black bar, and are as big as in a 16:9 film.
 - MPC-HC's own automatic track selection by preferred language is untouched.
 
 ### Info
@@ -85,7 +87,7 @@ and web interface are unchanged.
   font, opens them as a list with the current one marked; Left / Right still step through them in place.
 - **Sliders for ranges**: numbers with many steps (opacity, brightness, sizes, subtitle outline, shadow and
   distance, LAV's DRC level and delay) show a slider on their row, which the mouse can drag or click.
-- **madVR panel**: picture (HDR, scaling refinement, smooth motion, trade quality for performance),
+- **madVR panel**: picture (HDR, image enhancements, scaling refinement, zoom control, smooth motion, trade quality for performance),
   display (calibration, display modes, frame rate matching) and tools, edited live with a mini view so
   the picture stays visible. **Every change applies instantly**: there's no Apply button like in madVR's own
   settings window, the picture updates while you change a value. On / off options are switches (OK or a
@@ -106,7 +108,9 @@ and web interface are unchanged.
   detection; Curve, Brightness adjustment speed, Dynamic, Sky, HSTM), with a **short help line** for the
   setting in focus. FALL highlight mod and Detail threshold are on / off switches with their value beside
   them.
-- **Reset a madVR page**: the last row of HDR, Image enhancements, Upscaling refinement, Trade quality, Calibration
+- **madVR zoom control**: all of madVR's zoom settings, such as black bar detection, cropping, zooming bars away, shifting
+  the picture and moving subtitles into it.
+- **Reset a madVR page**: the last row of HDR, Image enhancements, Upscaling refinement, Zoom control, Trade quality, Calibration
   and Properties puts that page back to madVR's defaults (OK twice), with Undo until you leave the page.
 - **madVR build detection**: the madVR pages recognise which madVR is installed (the 0.92.17 release or
   test build 210) and show that build's own settings; madVR panel > Tools > *madVR build* sets it by hand.

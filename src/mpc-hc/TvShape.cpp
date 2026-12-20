@@ -130,7 +130,8 @@ void CTvShape::Apply()
 {
     const double subs = SubtitleFactor();
     CSubPicAllocatorPresenterImpl::s_startLens = subs; // a renderer made later starts with it
-    g_subtitleLens = subs; // the player's own style keeps its size (SubRendererSettings.h)
+    // the player's own style keeps its size (SubRendererSettings.h), unless it should grow with the picture
+    g_subtitleLens = CTvMode::Get(TvOpt::ShapeSubtitleSize) == 1 ? 1.0 : subs;
     if (CMainFrame* pMainFrame = AfxGetMainFrame(); pMainFrame && pMainFrame->GetLoadState() == MLS::LOADED) {
         CComPtr<ISubPicAllocatorPresenter> pCAP = pMainFrame->Graph().m_pCAP;
         if (auto* impl = dynamic_cast<CSubPicAllocatorPresenterImpl*>(pCAP.p)) {

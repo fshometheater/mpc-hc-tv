@@ -940,6 +940,8 @@ namespace
             case TvOpt::SubTextureRes: return L"Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster";
             case TvOpt::MenuShape: return L"For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting";
             case TvOpt::ShapeSubtitles: return L"Gives the subtitles the same shape as the menus";
+            case TvOpt::ShapeSubtitleSize: case TvOpt::ShapeMenuSize:
+                return L"Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture";
             case TvOpt::ShapeCustom1: case TvOpt::ShapeCustom2: case TvOpt::ShapeCustom3: case TvOpt::ShapeCustom4:
                 return L"Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow";
             default: return L"";
@@ -958,7 +960,7 @@ namespace
 
     // Video > Menu shape
     const OptionSection kShapeSections[] = {
-        { L"Menu shape", { TvOpt::MenuShape, TvOpt::ShapeSubtitles } },
+        { L"Menu shape", { TvOpt::MenuShape, TvOpt::ShapeSubtitles, TvOpt::ShapeSubtitleSize, TvOpt::ShapeMenuSize } },
         { L"Custom shapes", { TvOpt::ShapeCustom1, TvOpt::ShapeCustom2, TvOpt::ShapeCustom3, TvOpt::ShapeCustom4 } },
     };
     constexpr size_t kKeysSection = _countof(kOptionSections) - 1; // Button / key mapping
@@ -1320,7 +1322,12 @@ namespace
 
     // Scale factor from a TvOpt percentage option
     float Scale(TvOpt opt) {
-        return CTvMode::Get(opt) / 100.0f;
+        float v = CTvMode::Get(opt) / 100.0f;
+        // Menu shape > Menus: Extend height: the menus grow by the shape, so the lens shows them that much bigger
+        if ((opt == TvOpt::MenuTextPct || opt == TvOpt::BarSizePct) && CTvMode::Get(TvOpt::ShapeMenuSize) == 1) {
+            v *= static_cast<float>(CTvShape::Factor());
+        }
+        return v;
     }
 
     CStringW DelayText(CMainFrame* pMainFrame, bool audio = false) {
@@ -7917,7 +7924,8 @@ void CTvMenu::BuildRowsContent()
                         (opt == TvOpt::SmoothScrub && InstantSeek()) ||                   // jumps at once: no preview
                         (opt == TvOpt::PauseScreen && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept
-                        (opt == TvOpt::WrapWhileHeld && !CTvMode::IsOn(TvOpt::WrapAround))) {   // no wrapping at all
+                        (opt == TvOpt::WrapWhileHeld && !CTvMode::IsOn(TvOpt::WrapAround)) ||   // no wrapping at all
+                        (opt == TvOpt::ShapeSubtitleSize && !CTvMode::IsOn(TvOpt::ShapeSubtitles))) { // the subtitles keep their shape
                         r.faded = true;
                     }
                     m_rows.push_back(r);
@@ -8744,6 +8752,8 @@ void CTvMenu::Activate()
                         CTvMode::Set(opt, 100);
                     }
                     CTvMode::Set(TvOpt::ShapeSubtitles, 1);
+                    CTvMode::Set(TvOpt::ShapeSubtitleSize, 0);
+                    CTvMode::Set(TvOpt::ShapeMenuSize, 0);
                     CTvMode::Set(TvOpt::MenuShape, CTvShape::Auto);
                 } else {
                     CTvMode::ResetSubtitleStyle();
@@ -13509,7 +13519,7 @@ void CTvMenu::RenderMiniSeek()
     const REFERENCE_TIME delta = target - pos;
 
     // Follows "Menu size" (120 % = the original size of this box).
-    const int unit = std::max(12, static_cast<int>(outH / 22.0f * CTvMode::Get(TvOpt::MenuTextPct) / 120.0f));
+    const int unit = std::max(12, static_cast<int>(outH / 22.0f * Scale(TvOpt::MenuTextPct) * 100.0f / 120.0f));
     const int pad = unit / 2;
     HFONT fontTime = MakeFont(unit * 7 / 10, FW_SEMIBOLD);
     HFONT fontDelta = MakeFont(unit * 6 / 10, FW_NORMAL);

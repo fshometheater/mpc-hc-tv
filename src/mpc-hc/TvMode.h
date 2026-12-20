@@ -111,6 +111,8 @@ enum class TvOpt {
     ShapeCustom3,
     ShapeCustom4,
     ShapeSubtitles,      // the subtitles take the menus' shape
+    ShapeSubtitleSize,   // through the lens: 0 the player's style keeps its size (squeezed), 1 it grows with the wider picture
+    ShapeMenuSize,       // through the lens: 0 the menus keep their size (squeezed), 1 they grow by the shape
     Count
 };
 

@@ -969,6 +969,7 @@ STDMETHODIMP LibassContext::Render(REFERENCE_TIME rt, SubPicDesc& spd, RECT& bbo
             ass_set_use_margins(renderer, false);
         }
         SetFrameSize(size.cx, size.cy);
+        UpdatePlayerOutline(size, relToWin ? CRect(spd.vidrect) : CRect(CPoint(0, 0), size));
 
         CRect rcDirty;
         if (!RenderFrame(rt / 10000, spd, rcDirty)) {
@@ -1216,6 +1217,42 @@ void LibassContext::SetFrameSize(int w, int h) {
         ass_set_storage_size(m_renderer.get(), m_STS->m_storageRes.cx, m_STS->m_storageRes.cy);
     }
     ass_set_frame_size(m_renderer.get(), w, h);
+}
+
+// The player's own style has its outline and shadow widths in pixels of the subtitle picture, as the internal renderer
+// draws them (SetOverride turns ScaledBorderAndShadow off). libass multiplies a style's widths by a scale that
+// depends on the script's resolution and the size of the picture, so that scale is divided out here, for the styles the
+// player's style replaces: all of them, or only "Default".
+void LibassContext::UpdatePlayerOutline(const CSize& frame, CRect video) {
+    const auto& settings = m_STS->m_SubRendererSettings;
+    const bool all = m_STS->m_subtitleType == Subtitle::SubType::SRT || settings.overrideAllStyles;
+    ASS_Track* track = m_track.get();
+    if (!track || !all && !settings.overrideDefaultStyle) {
+        return;
+    }
+    // the height libass scales from (init_font_scale): the video fitted into the frame
+    double height = frame.cy;
+    video.IntersectRect(video, CRect(CPoint(0, 0), frame));
+    if (video.Width() > 0 && video.Height() > 0) {
+        height = std::min(height, (double)video.Height() * frame.cx / video.Width());
+    }
+    int scriptHeight = track->PlayResY;
+    if (!track->ScaledBorderAndShadow && m_STS->m_subtitleType != Subtitle::SubType::SRT && m_STS->m_storageRes.cx > 0 && m_STS->m_storageRes.cy > 0) {
+        scriptHeight = m_STS->m_storageRes.cy; // ass_layout_res: the script's LayoutRes (m_storageRes is that, if it has one) or the video's
+    }
+    if (height <= 0.0 || scriptHeight <= 0) {
+        return;
+    }
+    const double perPixel = scriptHeight / height;
+    const double outline = settings.defaultStyle.outlineWidthX * perPixel;
+    const double shadow = settings.defaultStyle.shadowDepthX * perPixel;
+    for (int i = 0; i < track->n_styles; i++) {
+        ASS_Style& style = track->styles[i];
+        if (all || style.Name && _stricmp(style.Name, "Default") == 0) {
+            style.Outline = outline;
+            style.Shadow = shadow;
+        }
+    }
 }
 
 void LibassContext::Unload() {

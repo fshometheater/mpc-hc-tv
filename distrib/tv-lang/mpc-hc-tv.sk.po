@@ -1049,8 +1049,8 @@ msgstr "Vzdialenosť tieňa; 0 = bez tieňa"
 msgid "How solid the shadow is"
 msgstr "Krytie tieňa"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Vzdialenosť titulkov od spodného okraja"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Vzdialenosť titulkov od horného a spodného okraja"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Umiestniť titulky do okna alebo na obraz"
@@ -2459,8 +2459,8 @@ msgstr "Tieň"
 msgid "Shadow opacity"
 msgstr "Krytie tieňa"
 
-msgid "Distance from bottom"
-msgstr "Vzdialenosť od spodku"
+msgid "Distance from top / bottom"
+msgstr "Vzdialenosť zhora / zdola"
 
 msgid "Position relative to"
 msgstr "Pozícia vzhľadom na"
@@ -3038,3 +3038,9 @@ msgstr "Titulky sa kreslia do tejto veľkosti a potom sa roztiahnu na displej. V
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK nastaví veľkosť najbližšiu šírke tohto displeja"
+
+msgid "Distance from left / right"
+msgstr "Vzdialenosť zľava / sprava"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Vzdialenosť titulkov od ľavého a pravého okraja. Väčšia vzdialenosť zalomí dlhé riadky skôr"

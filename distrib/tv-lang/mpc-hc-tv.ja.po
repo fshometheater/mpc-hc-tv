@@ -1049,8 +1049,8 @@ msgstr "影の距離。0 = 影なし"
 msgid "How solid the shadow is"
 msgstr "影の不透明度"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "画面下端からの字幕の距離"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "画面の上端と下端からの字幕の距離"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "字幕をウィンドウ内または映像上に配置"
@@ -2459,8 +2459,8 @@ msgstr "影"
 msgid "Shadow opacity"
 msgstr "影の不透明度"
 
-msgid "Distance from bottom"
-msgstr "下端からの距離"
+msgid "Distance from top / bottom"
+msgstr "上端 / 下端からの距離"
 
 msgid "Position relative to"
 msgstr "位置の基準"
@@ -3038,3 +3038,9 @@ msgstr "字幕はこのサイズまでで描画され、ディスプレイに引
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK でこのディスプレイの幅に最も近いサイズにします"
+
+msgid "Distance from left / right"
+msgstr "左端 / 右端からの距離"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "画面の左端と右端からの字幕の距離。大きくすると長い行が早く折り返されます"

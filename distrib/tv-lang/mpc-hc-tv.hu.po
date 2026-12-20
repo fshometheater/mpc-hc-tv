@@ -1049,8 +1049,8 @@ msgstr "Az árnyék távolsága; 0 = nincs árnyék"
 msgid "How solid the shadow is"
 msgstr "Az árnyék fedettsége"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "A feliratok távolsága az aljától"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "A feliratok távolsága a felső és az alsó széltől"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "A feliratok elhelyezése az ablakban vagy a képen"
@@ -2459,8 +2459,8 @@ msgstr "Árnyék"
 msgid "Shadow opacity"
 msgstr "Árnyék fedettsége"
 
-msgid "Distance from bottom"
-msgstr "Távolság az aljától"
+msgid "Distance from top / bottom"
+msgstr "Távolság felülről / alulról"
 
 msgid "Position relative to"
 msgstr "Pozíció ehhez képest"
@@ -3038,3 +3038,9 @@ msgstr "A feliratok legfeljebb ekkora méretben készülnek, majd a kijelzőre n
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "Az OK a kijelző szélességéhez legközelebbi méretet állítja be"
+
+msgid "Distance from left / right"
+msgstr "Távolság balról / jobbról"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "A feliratok távolsága a bal és a jobb széltől. Nagyobb távolságnál a hosszú sorok hamarabb törnek"

@@ -1049,8 +1049,8 @@ msgstr "Удаљеност сенке; 0 = без сенке"
 msgid "How solid the shadow is"
 msgstr "Непровидност сенке"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Удаљеност титлова од дна"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Удаљеност титлова од врха и дна"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Смести титлове у прозор или на слику"
@@ -2459,8 +2459,8 @@ msgstr "Сенка"
 msgid "Shadow opacity"
 msgstr "Непровидност сенке"
 
-msgid "Distance from bottom"
-msgstr "Удаљеност од дна"
+msgid "Distance from top / bottom"
+msgstr "Удаљеност од врха / дна"
 
 msgid "Position relative to"
 msgstr "Положај у односу на"
@@ -3038,3 +3038,9 @@ msgstr "Титлови се цртају до ове величине, па ра
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK поставља величину најближу ширини овог екрана"
+
+msgid "Distance from left / right"
+msgstr "Удаљеност слева / здесна"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Удаљеност титлова од леве и десне ивице. Већа удаљеност раније прелама дуге редове"

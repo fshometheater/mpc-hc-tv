@@ -1049,8 +1049,8 @@ msgstr "ਪਰਛਾਵੇਂ ਦੀ ਦੂਰੀ; 0 = ਕੋਈ ਪਰਛਾਵ
 msgid "How solid the shadow is"
 msgstr "ਪਰਛਾਵੇਂ ਦੀ ਅਪਾਰਦਰਸ਼ਤਾ"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "ਹੇਠਾਂ ਤੋਂ ਉਪਸਿਰਲੇਖਾਂ ਦੀ ਦੂਰੀ"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "ਉੱਪਰ ਅਤੇ ਹੇਠਾਂ ਤੋਂ ਉਪਸਿਰਲੇਖਾਂ ਦੀ ਦੂਰੀ"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "ਉਪਸਿਰਲੇਖ ਵਿੰਡੋ ਵਿੱਚ ਜਾਂ ਤਸਵੀਰ 'ਤੇ ਰੱਖੋ"
@@ -2459,8 +2459,8 @@ msgstr "ਪਰਛਾਵਾਂ"
 msgid "Shadow opacity"
 msgstr "ਪਰਛਾਵੇਂ ਦੀ ਅਪਾਰਦਰਸ਼ਤਾ"
 
-msgid "Distance from bottom"
-msgstr "ਹੇਠਾਂ ਤੋਂ ਦੂਰੀ"
+msgid "Distance from top / bottom"
+msgstr "ਉੱਪਰ / ਹੇਠਾਂ ਤੋਂ ਦੂਰੀ"
 
 msgid "Position relative to"
 msgstr "ਥਾਂ ਕਿਸ ਦੇ ਮੁਕਾਬਲੇ"
@@ -3038,3 +3038,9 @@ msgstr "ਸਬਟਾਈਟਲ ਇਸ ਆਕਾਰ ਤੱਕ ਬਣਾਏ ਜਾ�
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK ਇਸ ਡਿਸਪਲੇ ਦੀ ਚੌੜਾਈ ਦੇ ਸਭ ਤੋਂ ਨੇੜੇ ਦਾ ਆਕਾਰ ਲਗਾਉਂਦਾ ਹੈ"
+
+msgid "Distance from left / right"
+msgstr "ਖੱਬੇ / ਸੱਜੇ ਤੋਂ ਦੂਰੀ"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਤੋਂ ਉਪਸਿਰਲੇਖਾਂ ਦੀ ਦੂਰੀ। ਦੂਰੀ ਵੱਧ ਹੋਣ ਤੇ ਲੰਮੀਆਂ ਲਾਈਨਾਂ ਪਹਿਲਾਂ ਟੁੱਟਦੀਆਂ ਹਨ"

@@ -1049,8 +1049,8 @@ msgstr "Gölgenin uzaklığı; 0 = gölge yok"
 msgid "How solid the shadow is"
 msgstr "Gölgenin opaklığı"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Altyazıların alttan uzaklığı"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Altyazıların üstten ve alttan uzaklığı"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Altyazıları pencereye veya görüntünün üzerine yerleştir"
@@ -2459,8 +2459,8 @@ msgstr "Gölge"
 msgid "Shadow opacity"
 msgstr "Gölge opaklığı"
 
-msgid "Distance from bottom"
-msgstr "Alttan uzaklık"
+msgid "Distance from top / bottom"
+msgstr "Üstten / alttan uzaklık"
 
 msgid "Position relative to"
 msgstr "Konumun göreli olduğu"
@@ -3038,3 +3038,9 @@ msgstr "Altyazılar bu boyuta kadar çizilir, sonra ekrana genişletilir. Yükse
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK, bu ekranın genişliğine en yakın boyutu ayarlar"
+
+msgid "Distance from left / right"
+msgstr "Soldan / sağdan uzaklık"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Altyazıların soldan ve sağdan uzaklığı. Daha büyük uzaklık uzun satırları daha erken böler"

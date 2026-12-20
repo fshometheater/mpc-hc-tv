@@ -1049,8 +1049,8 @@ msgstr "Отстояние на сянката; 0 = без сянка"
 msgid "How solid the shadow is"
 msgstr "Плътност на сянката"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Разстояние на субтитрите от долния край"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Разстояние на субтитрите от горния и долния край"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Поставяне на субтитрите в прозореца или върху картината"
@@ -2459,8 +2459,8 @@ msgstr "Сянка"
 msgid "Shadow opacity"
 msgstr "Плътност на сянката"
 
-msgid "Distance from bottom"
-msgstr "Разстояние отдолу"
+msgid "Distance from top / bottom"
+msgstr "Разстояние отгоре / отдолу"
 
 msgid "Position relative to"
 msgstr "Позиция спрямо"
@@ -3038,3 +3038,9 @@ msgstr "Субтитрите се рисуват до този размер и �
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK задава размера, най-близък до ширината на този дисплей"
+
+msgid "Distance from left / right"
+msgstr "Разстояние отляво / отдясно"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Разстояние на субтитрите от левия и десния край. При по-голямо разстояние дългите редове се пренасят по-рано"

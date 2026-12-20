@@ -1049,8 +1049,8 @@ msgstr "Зміщення тіні; 0 = без тіні"
 msgid "How solid the shadow is"
 msgstr "Непрозорість тіні"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Відстань субтитрів від нижнього краю"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Відстань субтитрів від верхнього і нижнього краю"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Розміщувати субтитри у вікні чи на зображенні"
@@ -2459,8 +2459,8 @@ msgstr "Тінь"
 msgid "Shadow opacity"
 msgstr "Непрозорість тіні"
 
-msgid "Distance from bottom"
-msgstr "Відстань від низу"
+msgid "Distance from top / bottom"
+msgstr "Відстань зверху / знизу"
 
 msgid "Position relative to"
 msgstr "Положення відносно"
@@ -3038,3 +3038,9 @@ msgstr "Субтитри малюються до цього розміру й р
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK задає розмір, найближчий до ширини цього дисплея"
+
+msgid "Distance from left / right"
+msgstr "Відстань зліва / справа"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Відстань субтитрів від лівого і правого краю. Що вона більша, то раніше переносяться довгі рядки"

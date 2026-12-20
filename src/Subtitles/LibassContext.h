@@ -149,7 +149,16 @@ public:
     void AssFlattenSSE2(ASS_Image* imagee, SubPicDesc& spd, CRect& rcDirty);
     //void AssFlatten(ASS_Image* image, SubPicDesc& spd, CRect& rcDirty); // unused C reference implementation
     void SetFrameSize(int w, int h);
-    void UpdatePlayerOutline(const CSize& frame, CRect video);
+    // The styles and margins of the track while a frame is drawn: the player's own style sized for its area, and lines
+    // kept out of black bars. Undone afterwards, as the area can change.
+    struct StyleValues { double fontSize; int marginL, marginR, marginV; };
+    struct EventValues { int index, marginL, marginR, marginV; };
+    std::vector<StyleValues> m_savedStyles;
+    std::vector<EventValues> m_savedEvents;
+    bool IsPlayerStyle(const ASS_Style& style) const;
+    void ApplyArea(const CRect& frame, const CRect& whole, const CRect& area, const CRect& playerArea, double height);
+    void RestoreStyles();
+    void UpdatePlayerOutline(double height);
     bool IsLibassActive() { return m_assloaded; }
 
 protected:

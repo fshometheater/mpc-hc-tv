@@ -43,6 +43,7 @@ CSubPicImpl::CSubPicImpl()
     , m_maxsize(0, 0)
     , m_size(0, 0)
     , m_vidrect(0, 0, 0, 0)
+    , m_activerect(0, 0, 0, 0)
     , m_virtualTextureSize(0, 0)
     , m_virtualTextureTopLeft(0, 0)
     , m_bInvAlpha(false)
@@ -108,7 +109,7 @@ STDMETHODIMP CSubPicImpl::CopyTo(ISubPic* pSubPic)
     pSubPic->SetSegmentStart(m_rtSegmentStart);
     pSubPic->SetSegmentStop(m_rtSegmentStop);
     pSubPic->SetDirtyRect(m_rcDirty);
-    pSubPic->SetSize(m_size, m_vidrect);
+    pSubPic->SetSize(m_size, m_vidrect, m_activerect);
     pSubPic->SetVirtualTextureSize(m_virtualTextureSize, m_virtualTextureTopLeft);
     pSubPic->SetInverseAlpha(m_bInvAlpha);
 
@@ -141,6 +142,19 @@ STDMETHODIMP CSubPicImpl::GetSourceAndDest(RECT rcWindow, RECT rcVideo,
         originalDirtyRect.OffsetRect(m_virtualTextureTopLeft);
 
         CRect targetDirtyRect;
+
+        // madVR can ask for subtitles in a part of its output ("move subtitles into active video area"): the
+        // window is that part then. What is drawn for the whole picture and falls outside the part is moved in,
+        // in proportion, at the same size.
+        const bool partOfOutput = windowRect.TopLeft() != CPoint(0, 0);
+        auto moveIn = [&](const CRect& picture) {
+            const int h = targetDirtyRect.Height();
+            if (partOfOutput && (targetDirtyRect.top < windowRect.top || targetDirtyRect.bottom > windowRect.bottom)
+                    && h < windowRect.Height() && h < picture.Height()) {
+                const double share = std::clamp(double(targetDirtyRect.top - picture.top) / (picture.Height() - h), 0.0, 1.0);
+                targetDirtyRect.MoveToY(windowRect.top + lround(share * (windowRect.Height() - h)));
+            }
+        };
 
         // check if scaling is needed
         if (videoRect.Size() != windowRect.Size() || videoRect.Size() != m_virtualTextureSize) {
@@ -182,6 +196,7 @@ STDMETHODIMP CSubPicImpl::GetSourceAndDest(RECT rcWindow, RECT rcVideo,
 
                     targetDirtyRect = CRect(lround(originalDirtyRect.left * scaleFactor), lround(originalDirtyRect.top * scaleFactor * vertical_stretch), lround(originalDirtyRect.right * scaleFactor), lround(originalDirtyRect.bottom * scaleFactor * vertical_stretch));
                     targetDirtyRect.OffsetRect(offset);
+                    moveIn(expandedRect);
 
                     if (expandedRect.left >= windowRect.left && expandedRect.top >= windowRect.top && expandedRect.right <= windowRect.right && expandedRect.bottom <= windowRect.bottom) {
                         // expanded fits in window
@@ -191,8 +206,8 @@ STDMETHODIMP CSubPicImpl::GetSourceAndDest(RECT rcWindow, RECT rcVideo,
                         } else {
                             // does not fit yet, rescale based on available window height
                             scaleFactor = double(windowRect.Height()) / m_virtualTextureSize.cy / vertical_stretch;
-                            offset.x = lround((windowRect.Width() - scaleFactor * m_virtualTextureSize.cx) / 2.0);
-                            offset.y = 0;
+                            offset.x = windowRect.left + lround((windowRect.Width() - scaleFactor * m_virtualTextureSize.cx) / 2.0);
+                            offset.y = windowRect.top;
 
                             targetDirtyRect = CRect(lround(originalDirtyRect.left * scaleFactor), lround(originalDirtyRect.top * scaleFactor * vertical_stretch), lround(originalDirtyRect.right * scaleFactor), lround(originalDirtyRect.bottom * scaleFactor * vertical_stretch));
                             targetDirtyRect.OffsetRect(offset);
@@ -219,8 +234,8 @@ STDMETHODIMP CSubPicImpl::GetSourceAndDest(RECT rcWindow, RECT rcVideo,
                         } else {
                             // does not fit yet, rescale based on available window width
                             scaleFactor = double(windowRect.Width()) / m_virtualTextureSize.cx;
-                            offset.x = 0;
-                            offset.y = lround((windowRect.Height() - scaleFactor * m_virtualTextureSize.cy * vertical_stretch) / 2.0);
+                            offset.x = windowRect.left;
+                            offset.y = windowRect.top + lround((windowRect.Height() - scaleFactor * m_virtualTextureSize.cy * vertical_stretch) / 2.0);
 
                             targetDirtyRect = CRect(lround(originalDirtyRect.left * scaleFactor), lround(originalDirtyRect.top * scaleFactor * vertical_stretch), lround(originalDirtyRect.right * scaleFactor), lround(originalDirtyRect.bottom * scaleFactor * vertical_stretch));
                             targetDirtyRect.OffsetRect(offset);
@@ -235,10 +250,12 @@ STDMETHODIMP CSubPicImpl::GetSourceAndDest(RECT rcWindow, RECT rcVideo,
 
                 targetDirtyRect = CRect(lround(originalDirtyRect.left * scaleX), lround(originalDirtyRect.top * scaleY), lround(originalDirtyRect.right * scaleX), lround(originalDirtyRect.bottom * scaleY));
                 targetDirtyRect.OffsetRect(rcTarget.TopLeft());
+                moveIn(rcTarget);
             }
         } else {
             // no scaling needed
             targetDirtyRect = originalDirtyRect;
+            targetDirtyRect.OffsetRect(windowRect.TopLeft());
         }
 
         if (videoStretchFactor != 1.0) {
@@ -276,7 +293,7 @@ STDMETHODIMP CSubPicImpl::GetMaxSize(SIZE* pMaxSize) const
     return S_OK;
 }
 
-STDMETHODIMP CSubPicImpl::SetSize(SIZE size, RECT vidrect)
+STDMETHODIMP CSubPicImpl::SetSize(SIZE size, RECT vidrect, RECT activerect)
 {
     m_size = size;
     if (m_size.cx > m_maxsize.cx) {
@@ -290,11 +307,14 @@ STDMETHODIMP CSubPicImpl::SetSize(SIZE size, RECT vidrect)
     m_virtualTextureSize = m_size;
 
     m_vidrect = vidrect;
+    m_activerect = activerect;
     if (m_size.cx != size.cx || m_size.cy != size.cy) {
-        m_vidrect.top    = MulDiv(m_vidrect.top, m_size.cx, size.cx);
-        m_vidrect.bottom = MulDiv(m_vidrect.bottom, m_size.cx, size.cx);
-        m_vidrect.left   = MulDiv(m_vidrect.left, m_size.cy, size.cy);
-        m_vidrect.right  = MulDiv(m_vidrect.right, m_size.cy, size.cy);
+        for (CRect* r : { &m_vidrect, &m_activerect }) {
+            r->top    = MulDiv(r->top, m_size.cx, size.cx);
+            r->bottom = MulDiv(r->bottom, m_size.cx, size.cx);
+            r->left   = MulDiv(r->left, m_size.cy, size.cy);
+            r->right  = MulDiv(r->right, m_size.cy, size.cy);
+        }
     }
 
     return S_OK;
@@ -339,6 +359,7 @@ CSubPicAllocatorImpl::CSubPicAllocatorImpl(SIZE cursize, bool fDynamicWriteOnly)
     , m_fDynamicWriteOnly(fDynamicWriteOnly)
 {
     m_curvidrect = CRect(CPoint(0, 0), m_cursize);
+    m_curactiverect = m_curvidrect;
 }
 
 STDMETHODIMP CSubPicAllocatorImpl::NonDelegatingQueryInterface(REFIID riid, void** ppv)
@@ -363,12 +384,14 @@ STDMETHODIMP CSubPicAllocatorImpl::SetCurSize(SIZE cursize)
     return S_OK;
 }
 
-STDMETHODIMP CSubPicAllocatorImpl::SetCurVidRect(RECT curvidrect)
+STDMETHODIMP CSubPicAllocatorImpl::SetCurVidRect(RECT curvidrect, RECT curactiverect)
 {
 #if DEBUG_OVERRIDE_TEXTURE_SIZE
     m_curvidrect = CRect(CPoint(0, 0), CSize(DEBUG_OVERRIDE_TEXTURE_SIZE_WIDTH, DEBUG_OVERRIDE_TEXTURE_SIZE_HEIGHT));
+    m_curactiverect = m_curvidrect;
 #else
     m_curvidrect = curvidrect;
+    m_curactiverect = curactiverect;
 #endif
     return S_OK;
 }
@@ -391,7 +414,7 @@ STDMETHODIMP CSubPicAllocatorImpl::GetStatic(ISubPic** ppSubPic)
     }
 
     (*ppSubPic)->AddRef();
-    (*ppSubPic)->SetSize(m_cursize, m_curvidrect);
+    (*ppSubPic)->SetSize(m_cursize, m_curvidrect, m_curactiverect);
 
     return S_OK;
 }
@@ -404,7 +427,7 @@ STDMETHODIMP CSubPicAllocatorImpl::AllocDynamic(ISubPic** ppSubPic)
         return E_OUTOFMEMORY;
     }
 
-    (*ppSubPic)->SetSize(m_cursize, m_curvidrect);
+    (*ppSubPic)->SetSize(m_cursize, m_curvidrect, m_curactiverect);
 
     return S_OK;
 }

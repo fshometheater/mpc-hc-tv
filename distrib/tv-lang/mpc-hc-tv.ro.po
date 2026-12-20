@@ -1049,8 +1049,8 @@ msgstr "Distanța umbrei; 0 = fără umbră"
 msgid "How solid the shadow is"
 msgstr "Opacitatea umbrei"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Distanța subtitrărilor față de partea de jos"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Distanța subtitrărilor față de partea de sus și de jos"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Plasează subtitrările în fereastră sau pe imagine"
@@ -2459,8 +2459,8 @@ msgstr "Umbră"
 msgid "Shadow opacity"
 msgstr "Opacitatea umbrei"
 
-msgid "Distance from bottom"
-msgstr "Distanța de jos"
+msgid "Distance from top / bottom"
+msgstr "Distanța de sus / jos"
 
 msgid "Position relative to"
 msgstr "Poziție relativă la"
@@ -3038,3 +3038,9 @@ msgstr "Subtitrările sunt desenate până la această mărime, apoi întinse pe
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK alege mărimea cea mai apropiată de lățimea acestui ecran"
+
+msgid "Distance from left / right"
+msgstr "Distanța din stânga / dreapta"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Distanța subtitrărilor față de stânga și dreapta. O distanță mai mare rupe mai devreme rândurile lungi"

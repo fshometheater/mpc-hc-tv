@@ -1049,8 +1049,8 @@ msgstr "Khoảng cách bóng; 0 = không có bóng"
 msgid "How solid the shadow is"
 msgstr "Độ đặc của bóng"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Khoảng cách phụ đề tới đáy"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Khoảng cách phụ đề tới cạnh trên và cạnh dưới"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Đặt phụ đề trong cửa sổ hoặc trên hình ảnh"
@@ -2459,8 +2459,8 @@ msgstr "Bóng"
 msgid "Shadow opacity"
 msgstr "Độ đặc của bóng"
 
-msgid "Distance from bottom"
-msgstr "Khoảng cách từ đáy"
+msgid "Distance from top / bottom"
+msgstr "Khoảng cách từ trên / dưới"
 
 msgid "Position relative to"
 msgstr "Vị trí so với"
@@ -3038,3 +3038,9 @@ msgstr "Phụ đề được vẽ tối đa đến cỡ này rồi kéo giãn ra
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK đặt cỡ gần nhất với chiều rộng của màn hình này"
+
+msgid "Distance from left / right"
+msgstr "Khoảng cách từ trái / phải"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Khoảng cách phụ đề tới cạnh trái và cạnh phải. Khoảng cách lớn hơn làm dòng dài xuống hàng sớm hơn"

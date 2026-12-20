@@ -1049,8 +1049,8 @@ msgstr "Odległość cienia; 0 = bez cienia"
 msgid "How solid the shadow is"
 msgstr "Krycie cienia"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Odległość napisów od dołu"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Odległość napisów od góry i dołu"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Umieść napisy w oknie lub na obrazie"
@@ -2459,8 +2459,8 @@ msgstr "Cień"
 msgid "Shadow opacity"
 msgstr "Krycie cienia"
 
-msgid "Distance from bottom"
-msgstr "Odległość od dołu"
+msgid "Distance from top / bottom"
+msgstr "Odległość od góry / dołu"
 
 msgid "Position relative to"
 msgstr "Położenie względem"
@@ -3038,3 +3038,9 @@ msgstr "Napisy są rysowane do tego rozmiaru, a potem rozciągane na ekran. Wyż
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK ustawia rozmiar najbliższy szerokości tego ekranu"
+
+msgid "Distance from left / right"
+msgstr "Odległość od lewej / prawej"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Odległość napisów od lewej i prawej krawędzi. Większa odległość wcześniej łamie długie wiersze"

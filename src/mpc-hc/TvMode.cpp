@@ -389,6 +389,8 @@ namespace
                 return AlphaToPercent(st.alpha[3]);
             case TvOpt::SubMargin:
                 return st.marginRect.bottom;
+            case TvOpt::SubSideMargin:
+                return st.marginRect.left;
             case TvOpt::SubRelativeTo:
                 return std::clamp(static_cast<int>(st.relativeTo), 0, 2);
             default:
@@ -428,7 +430,10 @@ namespace
                 st.alpha[3] = PercentToAlpha(v);
                 break;
             case TvOpt::SubMargin:
-                st.marginRect.bottom = v;
+                st.marginRect.top = st.marginRect.bottom = v;
+                break;
+            case TvOpt::SubSideMargin:
+                st.marginRect.left = st.marginRect.right = v;
                 break;
             case TvOpt::SubRelativeTo:
                 st.relativeTo = static_cast<STSStyle::RelativeTo>(std::clamp(v, 0, 2));
@@ -582,8 +587,9 @@ namespace
             { nullptr, L"Outline / box opacity", Fmt::Percent, 40, Range(0, 100, 10) },
             { nullptr, L"Shadow", Fmt::Tenths, 0, { 0, 5, 10, 15, 20, 25, 30, 40, 50, 60, 80 } },
             { nullptr, L"Shadow opacity", Fmt::Percent, 30, Range(0, 100, 10) },
-            // MPC-HC's own default: 20 (in the subtitle's own units, not screen pixels)
-            { nullptr, L"Distance from bottom", Fmt::Pixels, 20, Range(0, 150, 5) },
+            // MPC-HC's own defaults are 20 (in the subtitle's own units, not screen pixels)
+            { nullptr, L"Distance from top / bottom", Fmt::Pixels, 15, Range(0, 150, 5) },
+            { nullptr, L"Distance from left / right", Fmt::Pixels, 10, Range(0, 100, 5) },
             { nullptr, L"Position relative to", Fmt::Named, 2 /* Auto */, { 0, 1, 2 } },
             // MPC-HC's own player settings (no key: read and written live, see PlayerSetting); defaults = MPC-HC's
             { nullptr, L"Open files in fullscreen", Fmt::OnOff, 0, { 0, 1 } },
@@ -796,6 +802,19 @@ void CTvMode::ResumeAtStart(CMainFrame* pMainFrame)
     }
 }
 
+// "Distance from top / bottom" only set the bottom until 0.3.0: once, the top gets the same distance when it still has
+// MPC-HC's default.
+static void TakeOverTopMargin()
+{
+    if (!GetInt(_T("SubTopMargin"), 0)) {
+        CRect& margin = AfxGetAppSettings().subtitlesDefStyle.marginRect;
+        if (margin.top == 20) {
+            margin.top = margin.bottom;
+        }
+        SetInt(_T("SubTopMargin"), 1);
+    }
+}
+
 void CTvMode::OnMainFrameCreated(CMainFrame* pMainFrame)
 {
     auto& s = AfxGetAppSettings();
@@ -807,6 +826,7 @@ void CTvMode::OnMainFrameCreated(CMainFrame* pMainFrame)
     const bool lastRunWasTv = GetInt(kEnabled, 0) != 0;
     if (s.bTvMode || lastRunWasTv) {
         s.bTvMode = true; // keys work right away
+        TakeOverTopMargin();
         // Apply TV Mode once the window is fully set up. If the last run ended in TV Mode,
         // MPC-HC has just loaded the TV layout it saved on exit, so only the mode is set;
         // otherwise (a /tv start from Desktop Mode) the desktop layout is saved first.
@@ -857,6 +877,7 @@ void CTvMode::Enter(CMainFrame* pMainFrame, bool fromDesktop)
 {
     auto& s = AfxGetAppSettings();
     s.bTvMode = true;
+    TakeOverTopMargin();
     SetInt(kEnabled, 1);
     if (fromDesktop) {
         SaveLayout(pMainFrame, false);

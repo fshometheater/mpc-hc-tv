@@ -1049,8 +1049,8 @@ msgstr "Зрух ценю; 0 = без ценю"
 msgid "How solid the shadow is"
 msgstr "Непразрыстасць ценю"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Адлегласць субцітраў ад ніжняга краю"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Адлегласць субцітраў ад верхняга і ніжняга краю"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Размяшчаць субцітры ў акне ці на выяве"
@@ -2459,8 +2459,8 @@ msgstr "Цень"
 msgid "Shadow opacity"
 msgstr "Непразрыстасць ценю"
 
-msgid "Distance from bottom"
-msgstr "Адлегласць ад нізу"
+msgid "Distance from top / bottom"
+msgstr "Адлегласць ад верху / нізу"
 
 msgid "Position relative to"
 msgstr "Становішча адносна"
@@ -3038,3 +3038,9 @@ msgstr "Субтытры малююцца не больш за гэты паме
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK задае памер, бліжэйшы да шырыні гэтага дысплэя"
+
+msgid "Distance from left / right"
+msgstr "Адлегласць злева / справа"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Адлегласць субцітраў ад левага і правага краю. Пры большай адлегласці доўгія радкі пераносяцца раней"

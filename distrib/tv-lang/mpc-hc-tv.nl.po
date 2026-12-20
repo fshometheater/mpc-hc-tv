@@ -1049,8 +1049,8 @@ msgstr "Afstand van de schaduw; 0 = geen schaduw"
 msgid "How solid the shadow is"
 msgstr "Hoe dekkend de schaduw is"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Afstand van de ondertitels tot de onderkant"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Afstand van de ondertitels tot de boven- en onderkant"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Ondertitels in het venster of op het beeld plaatsen"
@@ -2459,8 +2459,8 @@ msgstr "Schaduw"
 msgid "Shadow opacity"
 msgstr "Dekking van de schaduw"
 
-msgid "Distance from bottom"
-msgstr "Afstand tot de onderkant"
+msgid "Distance from top / bottom"
+msgstr "Afstand boven / onder"
 
 msgid "Position relative to"
 msgstr "Positie ten opzichte van"
@@ -3038,3 +3038,9 @@ msgstr "Ondertitels worden tot deze grootte getekend en dan uitgerekt tot het sc
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK kiest de grootte die het dichtst bij de breedte van dit scherm ligt"
+
+msgid "Distance from left / right"
+msgstr "Afstand links / rechts"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Afstand van de ondertitels tot de linker- en rechterkant. Een grotere afstand breekt lange regels eerder af"

@@ -1049,8 +1049,8 @@ msgstr "Distància de l'ombra; 0 = sense ombra"
 msgid "How solid the shadow is"
 msgstr "Opacitat de l'ombra"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Distància dels subtítols a la part inferior"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Distància dels subtítols a la part superior i inferior"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Col·loca els subtítols a la finestra o sobre la imatge"
@@ -2459,8 +2459,8 @@ msgstr "Ombra"
 msgid "Shadow opacity"
 msgstr "Opacitat de l'ombra"
 
-msgid "Distance from bottom"
-msgstr "Distància des de baix"
+msgid "Distance from top / bottom"
+msgstr "Distància de dalt / baix"
 
 msgid "Position relative to"
 msgstr "Posició relativa a"
@@ -3038,3 +3038,9 @@ msgstr "Els subtítols es dibuixen fins a aquesta mida i s'estiren a la pantalla
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK posa la mida més propera a l'amplada d'aquesta pantalla"
+
+msgid "Distance from left / right"
+msgstr "Distància de l'esquerra / la dreta"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Distància dels subtítols als costats esquerre i dret. Amb més distància, les línies llargues es parteixen abans"

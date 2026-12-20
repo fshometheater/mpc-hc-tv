@@ -32,6 +32,7 @@ protected:
     CSize  m_maxsize;
     CSize  m_size;
     CRect  m_vidrect;
+    CRect  m_activerect; // m_vidrect without black bars
     CSize  m_virtualTextureSize;
     CPoint m_virtualTextureTopLeft;
     bool   m_bInvAlpha;
@@ -88,7 +89,7 @@ public:
     STDMETHODIMP SetDirtyRect(const RECT* pDirtyRect);
 
     STDMETHODIMP GetMaxSize(SIZE* pMaxSize) const;
-    STDMETHODIMP SetSize(SIZE size, RECT vidrect);
+    STDMETHODIMP SetSize(SIZE size, RECT vidrect, RECT activerect);
 
     STDMETHODIMP Lock(SubPicDesc& spd) PURE;
     STDMETHODIMP Unlock(RECT* pDirtyRect) PURE;
@@ -118,6 +119,7 @@ protected:
 
     CSize m_cursize;
     CRect m_curvidrect;
+    CRect m_curactiverect;
     bool m_fDynamicWriteOnly;
 
     virtual bool Alloc(bool fStatic, ISubPic** ppSubPic) PURE;
@@ -134,7 +136,7 @@ public:
     // ISubPicAllocator
 
     STDMETHODIMP SetCurSize(SIZE cursize);
-    STDMETHODIMP SetCurVidRect(RECT curvidrect);
+    STDMETHODIMP SetCurVidRect(RECT curvidrect, RECT curactiverect);
     STDMETHODIMP GetStatic(ISubPic** ppSubPic);
     STDMETHODIMP AllocDynamic(ISubPic** ppSubPic);
     STDMETHODIMP_(bool) IsDynamicWriteOnly() const;

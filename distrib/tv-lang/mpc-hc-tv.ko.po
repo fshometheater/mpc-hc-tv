@@ -1049,8 +1049,8 @@ msgstr "그림자 거리. 0 = 그림자 없음"
 msgid "How solid the shadow is"
 msgstr "그림자 불투명도"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "자막과 아래쪽 사이의 거리"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "자막과 위쪽 및 아래쪽 사이의 거리"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "자막을 창 안 또는 화면 위에 배치"
@@ -2459,8 +2459,8 @@ msgstr "그림자"
 msgid "Shadow opacity"
 msgstr "그림자 불투명도"
 
-msgid "Distance from bottom"
-msgstr "아래쪽과의 거리"
+msgid "Distance from top / bottom"
+msgstr "위쪽 / 아래쪽과의 거리"
 
 msgid "Position relative to"
 msgstr "위치 기준"
@@ -3038,3 +3038,9 @@ msgstr "자막을 이 크기까지 그린 뒤 디스플레이에 맞게 늘립�
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK를 누르면 이 디스플레이의 너비에 가장 가까운 크기로 설정합니다"
+
+msgid "Distance from left / right"
+msgstr "왼쪽 / 오른쪽과의 거리"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "자막과 왼쪽 및 오른쪽 사이의 거리. 거리가 클수록 긴 줄이 더 빨리 줄바꿈됩니다"

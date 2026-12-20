@@ -1049,8 +1049,8 @@ msgstr "Jarak bayangan; 0 = tanpa bayangan"
 msgid "How solid the shadow is"
 msgstr "Seberapa pekat bayangan"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Jarak subtitel dari bawah"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Jarak subtitel dari atas dan bawah"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Tempatkan subtitel di jendela atau di gambar"
@@ -2459,8 +2459,8 @@ msgstr "Bayangan"
 msgid "Shadow opacity"
 msgstr "Kepekatan bayangan"
 
-msgid "Distance from bottom"
-msgstr "Jarak dari bawah"
+msgid "Distance from top / bottom"
+msgstr "Jarak dari atas / bawah"
 
 msgid "Position relative to"
 msgstr "Posisi relatif terhadap"
@@ -3038,3 +3038,9 @@ msgstr "Subtitel digambar hingga ukuran ini, lalu direntangkan ke layar. Lebih t
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK memilih ukuran terdekat dengan lebar layar ini"
+
+msgid "Distance from left / right"
+msgstr "Jarak dari kiri / kanan"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Jarak subtitel dari kiri dan kanan. Jarak yang lebih besar memotong baris panjang lebih awal"

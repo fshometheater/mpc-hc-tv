@@ -1145,8 +1145,10 @@ void CTvInfo::Build(CMainFrame* pMainFrame, Kind kind, int level, std::vector<Tv
     }
 
     if (kind == Kind::Video) {
-        Header(lines, L"Video");
         const MiStream* v = (snap && !snap->video.empty()) ? &snap->video[0] : nullptr;
+        if (!v || level < 2) { // the top level lists the stream in its complete section further down
+            Header(lines, L"Video");
+        }
         if (!snap) {
             Add(lines, L"Status", L"Reading media info...");
         } else if (!snap->error.IsEmpty()) {
@@ -1226,8 +1228,10 @@ void CTvInfo::Build(CMainFrame* pMainFrame, Kind kind, int level, std::vector<Tv
             }
         }
     }
-    Header(lines, L"Audio");
     const MiStream* a = (snap && current < static_cast<int>(snap->audio.size())) ? &snap->audio[current] : nullptr;
+    if (!a || level < 2) { // as for video
+        Header(lines, L"Audio");
+    }
     if (!snap) {
         Add(lines, L"Status", L"Reading media info...");
     } else if (!snap->error.IsEmpty()) {

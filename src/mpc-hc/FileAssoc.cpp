@@ -30,11 +30,30 @@
 
 // TODO: change this along with the root key for settings and the mutex name to
 //       avoid possible risks of conflict with the old MPC (non HC version).
+// TV MODE: an identity of its own in Windows (file types, default programs, AutoPlay), so MPC-HC TV is listed by its
+// name and next to a plain MPC-HC. Builds up to 0.3.0 shared MPC-HC's (SHARED_...).
 #ifdef _WIN64
-#define PROGID _T("mplayerc64")
+#define PROGID _T("mpchctv64")
+#define SHARED_PROGID _T("mplayerc64")
+#define TV_APP_NAME _T("MPC-HC TV")
 #else
-#define PROGID _T("mplayerc")
+#define PROGID _T("mpchctv32")
+#define SHARED_PROGID _T("mplayerc")
+#define TV_APP_NAME _T("MPC-HC TV (32-bit)")
 #endif // _WIN64
+#define SHARED_FILEASSOC_KEY _T("Software\\Clients\\Media\\Media Player Classic\\Capabilities\\FileAssociations")
+#define AUTORUN_PROGID PROGID _T(".Autorun")
+#define AUTOPLAY_PREFIX PROGID _T("Play")
+
+// TV MODE: "Play with MPC-HC" in any language -> "Play with MPC-HC TV"
+static CString TvVerb(UINT id)
+{
+    CString text = ResStr(id);
+    if (text.Find(_T("MPC-HC TV")) < 0) {
+        text.Replace(_T("MPC-HC"), _T("MPC-HC TV"));
+    }
+    return text;
+}
 
 CFileAssoc::IconLib::IconLib(GetIconIndexFunc fnGetIconIndex, GetIconLibVersionFunc fnGetIconLibVersion, HMODULE hLib)
     : m_fnGetIconIndex(fnGetIconIndex)
@@ -73,10 +92,10 @@ static CString ClsidToString(const CLSID& clsid)
 
 CFileAssoc::CFileAssoc()
     : m_iconLibPath(PathUtils::CombinePaths(PathUtils::GetProgramPath(), _T("mpciconlib.dll")))
-    , m_strRegisteredAppName(_T("Media Player Classic"))
+    , m_strRegisteredAppName(TV_APP_NAME)
     , m_strOldAssocKey(_T("PreviousRegistration"))
-    , m_strRegisteredAppKey(_T("Software\\Clients\\Media\\Media Player Classic\\Capabilities"))
-    , m_strRegAppFileAssocKey(_T("Software\\Clients\\Media\\Media Player Classic\\Capabilities\\FileAssociations"))
+    , m_strRegisteredAppKey(_T("Software\\Clients\\Media\\") TV_APP_NAME _T("\\Capabilities"))
+    , m_strRegAppFileAssocKey(_T("Software\\Clients\\Media\\") TV_APP_NAME _T("\\Capabilities\\FileAssociations"))
     , m_strOpenCommand(_T("\"") + PathUtils::GetProgramPath(true) + _T("\" \"%1\""))
     , m_strEnqueueCommand(_T("\"") + PathUtils::GetProgramPath(true) + _T("\" /add \"%1\""))
     , m_strPlayClsid(ClsidToString(CLSID_MPCHCDropTargetPlay))
@@ -159,13 +178,13 @@ bool CFileAssoc::RegisterApp()
         CRegKey key;
 
         if (ERROR_SUCCESS == key.Open(HKEY_LOCAL_MACHINE, _T("SOFTWARE\\RegisteredApplications"))) {
-            key.SetStringValue(_T("Media Player Classic"), m_strRegisteredAppKey);
+            key.SetStringValue(m_strRegisteredAppName, m_strRegisteredAppKey);
 
             if (ERROR_SUCCESS == key.Create(HKEY_LOCAL_MACHINE, m_strRegisteredAppKey)) {
                 // ==>>  TODO icon !!!
                 key.SetStringValue(_T("ApplicationDescription"), ResStr(IDS_APP_DESCRIPTION), REG_EXPAND_SZ);
                 key.SetStringValue(_T("ApplicationIcon"), appIcon, REG_EXPAND_SZ);
-                key.SetStringValue(_T("ApplicationName"), ResStr(IDR_MAINFRAME), REG_EXPAND_SZ);
+                key.SetStringValue(_T("ApplicationName"), m_strRegisteredAppName, REG_EXPAND_SZ);
 
                 success = true;
             }
@@ -173,6 +192,38 @@ bool CFileAssoc::RegisterApp()
     }
 
     return success;
+}
+
+// TV MODE: out of Windows' list of default programs again (uninstalling)
+void CFileAssoc::UnregisterApp()
+{
+    CRegKey key;
+    if (ERROR_SUCCESS == key.Open(HKEY_LOCAL_MACHINE, _T("SOFTWARE\\RegisteredApplications"))) {
+        key.DeleteValue(m_strRegisteredAppName);
+        key.Close();
+    }
+    key.Attach(HKEY_LOCAL_MACHINE);
+    key.RecurseDeleteKey(_T("Software\\Clients\\Media\\") TV_APP_NAME);
+    key.Detach();
+}
+
+// TV MODE: the file type an earlier build registered for this player under MPC-HC's own name; a plain MPC-HC's is left alone
+void CFileAssoc::UnregisterShared(const CString& ext)
+{
+    CRegKey key;
+    TCHAR buff[MAX_PATH] = {};
+    ULONG len = _countof(buff);
+    if (ERROR_SUCCESS != key.Open(HKEY_CLASSES_ROOT, SHARED_PROGID + ext + _T("\\shell\\open\\command"), KEY_READ)
+            || ERROR_SUCCESS != key.QueryStringValue(nullptr, buff, &len) || m_strOpenCommand.CompareNoCase(buff) != 0) {
+        return;
+    }
+    key.Close();
+    key.Attach(HKEY_CLASSES_ROOT);
+    key.RecurseDeleteKey(SHARED_PROGID + ext);
+    key.Detach();
+    if (ERROR_SUCCESS == key.Open(HKEY_LOCAL_MACHINE, SHARED_FILEASSOC_KEY)) {
+        key.DeleteValue(ext);
+    }
 }
 
 // A verb with a DropTarget entry makes Explorer hand a whole selection to one COM call
@@ -185,8 +236,8 @@ bool CFileAssoc::RegisterDropTargetServer()
         const CString& strClsid;
         LPCTSTR strName;
     } classes[] = {
-        { m_strPlayClsid, _T("MPC-HC Play") },
-        { m_strEnqueueClsid, _T("MPC-HC Add to playlist") },
+        { m_strPlayClsid, _T("MPC-HC TV Play") },
+        { m_strEnqueueClsid, _T("MPC-HC TV Add to playlist") },
     };
 
     for (const auto& cls : classes) {
@@ -224,10 +275,15 @@ bool CFileAssoc::Register(CString ext, CString strLabel, bool bRegister, bool bA
 
         key.Attach(HKEY_CLASSES_ROOT);
         key.RecurseDeleteKey(strProgID);
+        key.Detach();
 
+        if (ERROR_SUCCESS == key.Open(HKEY_CLASSES_ROOT, ext + _T("\\OpenWithProgids"))) {
+            key.DeleteValue(strProgID);
+        }
         if (ERROR_SUCCESS == key.Open(HKEY_LOCAL_MACHINE, m_strRegAppFileAssocKey)) {
             key.DeleteValue(ext);
         }
+        UnregisterShared(ext);
 
         return true;
     } else {
@@ -267,7 +323,7 @@ bool CFileAssoc::Register(CString ext, CString strLabel, bool bRegister, bool bA
         if (ERROR_SUCCESS != key.Create(HKEY_CLASSES_ROOT, strProgID + _T("\\shell\\open"))) {
             return false;
         }
-        if (ERROR_SUCCESS != key.SetStringValue(nullptr, ResStr(IDS_OPEN_WITH_MPC))
+        if (ERROR_SUCCESS != key.SetStringValue(nullptr, TvVerb(IDS_OPEN_WITH_MPC))
                 || ERROR_SUCCESS != key.SetStringValue(_T("MultiSelectModel"), _T("Player"))
                 || ERROR_SUCCESS != key.SetStringValue(_T("Icon"), appIcon)) {
             return false;
@@ -278,6 +334,15 @@ bool CFileAssoc::Register(CString ext, CString strLabel, bool bRegister, bool bA
                 || ERROR_SUCCESS != key.SetStringValue(_T("Clsid"), m_strPlayClsid)
                 || !RegisterDropTargetServer()) {
             return false;
+        }
+
+        // TV MODE: the name and place in "Open with"
+        if (ERROR_SUCCESS == key.Create(HKEY_CLASSES_ROOT, strProgID + _T("\\Application"))) {
+            key.SetStringValue(_T("ApplicationName"), m_strRegisteredAppName);
+            key.SetStringValue(_T("ApplicationIcon"), appIcon);
+        }
+        if (ERROR_SUCCESS == key.Create(HKEY_CLASSES_ROOT, ext + _T("\\OpenWithProgids"))) {
+            key.SetStringValue(strProgID, _T(""));
         }
 
         if (ERROR_SUCCESS != key.Create(HKEY_LOCAL_MACHINE, m_strRegAppFileAssocKey)
@@ -498,7 +563,7 @@ bool CFileAssoc::RegisterFolderContextMenuEntries(bool bRegister)
         if (success && ERROR_SUCCESS == key.Create(HKEY_CLASSES_ROOT, _T("Directory\\shell\\") PROGID _T(".play"))) {
             success = false;
 
-            key.SetStringValue(nullptr, ResStr(IDS_OPEN_WITH_MPC));
+            key.SetStringValue(nullptr, TvVerb(IDS_OPEN_WITH_MPC));
             key.SetStringValue(_T("Icon"), appIcon);
 
             if (ERROR_SUCCESS == key.Create(HKEY_CLASSES_ROOT, _T("Directory\\shell\\") PROGID _T(".play\\command"))) {
@@ -548,25 +613,25 @@ bool CFileAssoc::RegisterAutoPlay(autoplay_t ap, bool bRegister)
     CRegKey key;
 
     if (bRegister) {
-        if (ERROR_SUCCESS != key.Create(HKEY_CLASSES_ROOT, _T("MediaPlayerClassic.Autorun"))) {
+        if (ERROR_SUCCESS != key.Create(HKEY_CLASSES_ROOT, AUTORUN_PROGID)) {
             return false;
         }
         key.Close();
 
         if (ERROR_SUCCESS != key.Create(HKEY_CLASSES_ROOT,
-                                        _T("MediaPlayerClassic.Autorun\\Shell\\Play") + m_handlers[i].verb + _T("\\Command"))) {
+                                        AUTORUN_PROGID _T("\\Shell\\Play") + m_handlers[i].verb + _T("\\Command"))) {
             return false;
         }
         key.SetStringValue(nullptr, _T("\"") + exe + _T("\"") + m_handlers[i].cmd);
         key.Close();
 
         if (ERROR_SUCCESS != key.Create(HKEY_LOCAL_MACHINE,
-                                        _T("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\Handlers\\MPCPlay") + m_handlers[i].verb + _T("OnArrival"))) {
+                                        _T("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\Handlers\\") AUTOPLAY_PREFIX + m_handlers[i].verb + _T("OnArrival"))) {
             return false;
         }
         key.SetStringValue(_T("Action"), ResStr(m_handlers[i].action));
-        key.SetStringValue(_T("Provider"), _T("Media Player Classic"));
-        key.SetStringValue(_T("InvokeProgID"), _T("MediaPlayerClassic.Autorun"));
+        key.SetStringValue(_T("Provider"), m_strRegisteredAppName);
+        key.SetStringValue(_T("InvokeProgID"), AUTORUN_PROGID);
         key.SetStringValue(_T("InvokeVerb"), _T("Play") + m_handlers[i].verb);
         key.SetStringValue(_T("DefaultIcon"), exe + _T(",0"));
         key.Close();
@@ -575,14 +640,14 @@ bool CFileAssoc::RegisterAutoPlay(autoplay_t ap, bool bRegister)
                                         _T("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlers\\Play") + m_handlers[i].verb + _T("OnArrival"))) {
             return false;
         }
-        key.SetStringValue(_T("MPCPlay") + m_handlers[i].verb + _T("OnArrival"), _T(""));
+        key.SetStringValue(AUTOPLAY_PREFIX + m_handlers[i].verb + _T("OnArrival"), _T(""));
         key.Close();
     } else {
         if (ERROR_SUCCESS != key.Create(HKEY_LOCAL_MACHINE,
                                         _T("SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AutoplayHandlers\\EventHandlers\\Play") + m_handlers[i].verb + _T("OnArrival"))) {
             return false;
         }
-        key.DeleteValue(_T("MPCPlay") + m_handlers[i].verb + _T("OnArrival"));
+        key.DeleteValue(AUTOPLAY_PREFIX + m_handlers[i].verb + _T("OnArrival"));
         key.Close();
     }
 
@@ -608,13 +673,13 @@ bool CFileAssoc::IsAutoPlayRegistered(autoplay_t ap) const
         return false;
     }
     len = _countof(buff);
-    if (ERROR_SUCCESS != key.QueryStringValue(_T("MPCPlay") + m_handlers[i].verb + _T("OnArrival"), buff, &len)) {
+    if (ERROR_SUCCESS != key.QueryStringValue(AUTOPLAY_PREFIX + m_handlers[i].verb + _T("OnArrival"), buff, &len)) {
         return false;
     }
     key.Close();
 
     if (ERROR_SUCCESS != key.Open(HKEY_CLASSES_ROOT,
-                                  _T("MediaPlayerClassic.Autorun\\Shell\\Play") + m_handlers[i].verb + _T("\\Command"),
+                                  AUTORUN_PROGID _T("\\Shell\\Play") + m_handlers[i].verb + _T("\\Command"),
                                   KEY_READ)) {
         return false;
     }

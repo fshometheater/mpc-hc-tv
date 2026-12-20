@@ -2270,6 +2270,7 @@ BOOL CMPlayerCApp::InitInstance()
             m_s->fileAssoc.Register(mf[i], false, false, false);
         }
         m_s->fileAssoc.UnregisterDropTargetServer();
+        m_s->fileAssoc.UnregisterApp(); // TV MODE
 
         SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
 

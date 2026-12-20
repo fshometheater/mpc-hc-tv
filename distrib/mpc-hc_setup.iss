@@ -82,6 +82,7 @@
   #define bindir        = AddBackslash(base_bindir) + "mpc-hc_x64"
   #define mpchc_exe     = "mpc-hc64.exe"
   #define mpchc_ini     = "mpc-hc64.ini"
+  #define default_apps_name "MPC-HC%20TV"              ; TV MODE: its name in Windows' default programs (TV_APP_NAME, FileAssoc.cpp)
   #define lavfiltersdir = "LAVFilters64"
   #define OutFilename   = app_name + "-" + base_ver + "-TV-" + tv_ver + "-x64"
   #define platform      = "x64"
@@ -91,6 +92,7 @@
   #define bindir        = AddBackslash(base_bindir) + "mpc-hc_x86"
   #define mpchc_exe     = "mpc-hc.exe"
   #define mpchc_ini     = "mpc-hc.ini"
+  #define default_apps_name "MPC-HC%20TV%20(32-bit)"
   #define lavfiltersdir = "LAVFilters"
   #define OutFilename   = app_name + "-" + base_ver + "-TV-" + tv_ver + "-x86"
   #define platform      = "x86"
@@ -269,6 +271,9 @@ Name: desktopicon\user;   Description: {cm:tsk_CurrentUser};       GroupDescript
 Name: desktopicon\common; Description: {cm:tsk_AllUsers};          GroupDescription: {cm:AdditionalIcons}; Flags: unchecked exclusive
 Name: quicklaunchicon;    Description: {cm:CreateQuickLaunchIcon}; GroupDescription: {cm:AdditionalIcons}; Flags: unchecked;             OnlyBelowVersion: 6.01
 Name: reset_settings;     Description: {cm:tsk_ResetSettings};     GroupDescription: {cm:tsk_Other};       Flags: checkedonce unchecked; Check: SettingsExist()
+; TV MODE: video files. Registers the player for every video format it knows (its /regvid, undone by the uninstaller's
+; /unregall). Windows 8 and later let only the user pick the default program, in Windows' settings: the last page opens them.
+Name: videofiles;         Description: "Open video files with MPC-HC TV (Windows asks you to confirm it at the end)";                            GroupDescription: {cm:tsk_Other};       Flags: checkedonce unchecked
 ; TV MODE: "Recommended TV settings" (TV Mode with caption and menu, fullscreen, history and positions remembered,
 ; resume the last unfinished file on start, TV subtitle style). Ticked by default, also where player settings already exist;
 ; both labels say that some settings are overridden to work best with TV Mode.
@@ -333,6 +338,8 @@ Name: {group}\{cm:UninstallProgram,{#display_name}}; Filename: {uninstallexe};  
 
 [Run]
 Filename: {app}\{#mpchc_exe};                    Description: {cm:LaunchProgram,{#display_name}}; WorkingDir: {app}; Flags: nowait postinstall skipifsilent unchecked
+; TV MODE: Windows' own page for the default programs (Windows 11 opens it on this player)
+Filename: "ms-settings:defaultapps?registeredAppMachine={#default_apps_name}"; Description: "Choose MPC-HC TV for video files in Windows' settings"; Flags: shellexec nowait postinstall skipifsilent runasoriginaluser; Tasks: videofiles; MinVersion: 10.0
 
 
 [InstallDelete]
@@ -570,6 +577,7 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   iLanguage: Integer;
+  iResult: Integer;
 begin
   if CurStep = ssPostInstall then begin
     if IsTaskSelected('reset_settings') then begin
@@ -608,6 +616,10 @@ begin
       else
         RegWriteDWordValue(HKCU, 'Software\MPC-HC\MPC-HC\Settings', 'UpdaterAutoCheck', 1);
     end;
+
+    // TV MODE: register the video formats (the player does it and exits without a window)
+    if IsTaskSelected('videofiles') then
+      Exec(ExpandConstant('{app}\{#mpchc_exe}'), '/regvid', '', SW_HIDE, ewWaitUntilTerminated, iResult);
   end;
 
 end;

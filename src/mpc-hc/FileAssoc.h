@@ -78,6 +78,7 @@ public:
     void SetNoRecentDocs(bool bNoRecentDocs, bool bUpdateAssocs = false);
 
     bool RegisterApp();
+    void UnregisterApp(); // TV MODE
 
     // The COM classes behind the verbs' DropTarget entries, served by this executable.
     bool RegisterDropTargetServer();
@@ -119,6 +120,7 @@ protected:
     };
 
     bool SetFileAssociation(CString strExt, CString strProgID, bool bRegister);
+    void UnregisterShared(const CString& ext); // TV MODE
 
     // Take the AAR from the caller, so a worker thread can use one from its own apartment
     bool IsRegistered(CString ext, IApplicationAssociationRegistration* pAAR) const;

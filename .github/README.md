@@ -212,6 +212,9 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
    The installer can also set a 24-hour clock for TV Mode, and open your video files with MPC-HC TV: tick the box, then
    confirm it in the Windows settings the last page opens (Windows lets only you choose the default program). The **portable zip** asks the same question on its first
    start; it keeps its settings where an installed MPC-HC does, so answering Yes may change those.
+   MPC-HC TV installs into its own folder, next to a plain MPC-HC if you have one; both use the same player settings.
+   Versions up to 0.3.1 shared MPC-HC's folder and are moved to the new one: if another app starts the player, change the
+   path there, or keep the old folder on the installer's folder page.
 3. TV Mode stays on from then on. To switch it off or on: View > TV Mode, or View > Presets > **TV**
    (key 5) / **TV Minimal** (key 6, borderless).
 4. Open the control bar with **Down** (or the key you set), move with the arrows, OK selects, Back goes

@@ -53,7 +53,7 @@
 #define copyright_str   str(MPC_COPYRIGHT_STR)
 #define app_name        "MPC-HC"
 ; TV MODE: what the installer shows (wizard, shortcuts, Windows' app list) and its pictures. Build with
-; /DNO_TV_BRANDING for plain MPC-HC (names and MPC-HC's own pictures). app_name stays for folders and upgrades.
+; /DNO_TV_BRANDING for plain MPC-HC (names, pictures, folder and ID).
 #ifndef NO_TV_BRANDING
   #define display_name  "MPC-HC TV"
 #else
@@ -81,6 +81,7 @@
 #ifdef x64Build
   #define bindir        = AddBackslash(base_bindir) + "mpc-hc_x64"
   #define mpchc_exe     = "mpc-hc64.exe"
+  #define mpchc_name    = "mpc-hc64"
   #define mpchc_ini     = "mpc-hc64.ini"
   #define default_apps_name "MPC-HC%20TV"              ; TV MODE: its name in Windows' default programs (TV_APP_NAME, FileAssoc.cpp)
   #define lavfiltersdir = "LAVFilters64"
@@ -91,6 +92,7 @@
 #else
   #define bindir        = AddBackslash(base_bindir) + "mpc-hc_x86"
   #define mpchc_exe     = "mpc-hc.exe"
+  #define mpchc_name    = "mpc-hc"
   #define mpchc_ini     = "mpc-hc.ini"
   #define default_apps_name "MPC-HC%20TV%20(32-bit)"
   #define lavfiltersdir = "LAVFilters"
@@ -155,15 +157,37 @@
 #endif
 
 
-[Setup]
+; TV MODE: MPC-HC TV has its own installer ID and folder, so it and a plain MPC-HC can both be installed. MPC-HC's IDs
+; are still needed: MPC-HC TV up to 0.3.1 was installed under them (tv_setup_code.iss moves it).
+#ifndef NO_TV_BRANDING
+  #define shared_note     " + SharedSettingsNote()"
+#else
+  #define shared_note     ""
+#endif
+#define mpchc_app_id_x64  "{2ACBF1FA-F5C3-4B19-A774-B22A31F231B9}"
+#define mpchc_app_id_x86  "{2624B969-7135-4EB1-B0F6-2D8C397B45F7}"
 #ifdef x64Build
-AppId                     = {{2ACBF1FA-F5C3-4B19-A774-B22A31F231B9}
-DefaultGroupName          = {#app_name} x64
+  #define mpchc_app_id    mpchc_app_id_x64
+  #define tv_app_id       "{90BB23C7-6F1A-429A-9785-2E5E941F4B5B}"
+#else
+  #define mpchc_app_id    mpchc_app_id_x86
+  #define tv_app_id       "{E77BFD65-8A31-4E69-B7F0-E9625B7402A9}"
+#endif
+#ifndef NO_TV_BRANDING
+  #define setup_app_id    tv_app_id
+#else
+  #define setup_app_id    mpchc_app_id
+#endif
+
+
+[Setup]
+AppId                     = {{#setup_app_id}
+#ifdef x64Build
+DefaultGroupName          = {#display_name} x64
 ArchitecturesAllowed      = x64compatible
 ArchitecturesInstallIn64BitMode = x64compatible
 #else
-AppId                     = {{2624B969-7135-4EB1-B0F6-2D8C397B45F7}
-DefaultGroupName          = {#app_name}
+DefaultGroupName          = {#display_name}
 #endif
 
 AppName                   = {#display_name}
@@ -343,32 +367,20 @@ Filename: "ms-settings:defaultapps?registeredAppMachine={#default_apps_name}"; D
 
 
 [InstallDelete]
+; TV MODE: shortcuts named "MPC-HC" belong to a plain MPC-HC next to this player
+#ifdef NO_TV_BRANDING
 Type: files; Name: {userdesktop}\{#app_name}.lnk;   Check: not IsTaskSelected('desktopicon\user')   and IsUpgrade()
 Type: files; Name: {commondesktop}\{#app_name}.lnk; Check: not IsTaskSelected('desktopicon\common') and IsUpgrade()
 Type: files; Name: {#quick_launch}\{#app_name}.lnk; Check: not IsTaskSelected('quicklaunchicon')    and IsUpgrade(); OnlyBelowVersion: 6.01
+#endif
 Type: files; Name: {app}\AUTHORS;                   Check: IsUpgrade()
 Type: files; Name: {app}\COPYING;                   Check: IsUpgrade()
 	#if !USE_DRDUMP_CRASH_REPORTER
 Type: filesandordirs; Name: {app}\CrashReporter;    Check: IsUpgrade()
 	#endif
 
-#ifndef NO_TV_BRANDING
-; TV MODE: shortcuts were named "MPC-HC" before the MPC-HC TV branding
-#ifdef x64Build
-Type: files; Name: {group}\{#app_name} x64.lnk;          Check: IsUpgrade()
-Type: files; Name: {commondesktop}\{#app_name} x64.lnk;  Check: IsUpgrade()
-Type: files; Name: {userdesktop}\{#app_name} x64.lnk;    Check: IsUpgrade()
-Type: files; Name: {#quick_launch}\{#app_name} x64.lnk;  Check: IsUpgrade()
-#else
-Type: files; Name: {group}\{#app_name}.lnk;              Check: IsUpgrade()
-Type: files; Name: {commondesktop}\{#app_name}.lnk;      Check: IsUpgrade()
-Type: files; Name: {userdesktop}\{#app_name}.lnk;        Check: IsUpgrade()
-Type: files; Name: {#quick_launch}\{#app_name}.lnk;      Check: IsUpgrade()
-#endif
-Type: files; Name: {group}\{cm:UninstallProgram,{#app_name}}.lnk; Check: IsUpgrade()
-#endif
-
 ; old shortcuts
+#ifdef NO_TV_BRANDING
 #ifdef x64Build
 Type: files; Name: {group}\Media Player Classic - Home Cinema x64.lnk;                   Check: IsUpgrade()
 Type: files; Name: {commondesktop}\Media Player Classic - Home Cinema x64.lnk;           Check: IsUpgrade()
@@ -386,6 +398,8 @@ Type: files; Name: {group}\{cm:UninstallProgram,Media Player Classic - Home Cine
 Type: files; Name: {userdesktop}\Media Player Classic - Home Cinema.lnk;   Check: not IsTaskSelected('desktopicon\user')   and IsUpgrade()
 Type: files; Name: {commondesktop}\Media Player Classic - Home Cinema.lnk; Check: not IsTaskSelected('desktopicon\common') and IsUpgrade()
 Type: files; Name: {#quick_launch}\Media Player Classic - Home Cinema.lnk; Check: not IsTaskSelected('quicklaunchicon')    and IsUpgrade(); OnlyBelowVersion: 6.01
+
+#endif
 
 ; Old ffmpeg dlls from LAV Filters
 Type: files; Name: {app}\{#lavfiltersdir}\avcodec-lav-62.dll;   Check: IsUpgrade()
@@ -476,10 +490,20 @@ Type: files; Name: {app}\Lang\mpcresources.ua.dll
 #endif
 
 
+#ifndef NO_TV_BRANDING
+#include "tv_setup_code.iss"
+#endif
+
 [Code]
 function IsProcessorFeaturePresent(Feature: Integer): Boolean;
 external 'IsProcessorFeaturePresent@kernel32.dll stdcall';
 
+#ifndef NO_TV_BRANDING
+function GetInstallFolder(Default: String): String;
+begin
+  Result := TvInstallFolder();
+end;
+#else
 function GetInstallFolder(Default: String): String;
 var
   sInstallPath: String;
@@ -497,6 +521,8 @@ begin
   end;
 end;
 
+#endif
+
 function Is_SSE2_Supported(): Boolean;
 begin
   // PF_XMMI64_INSTRUCTIONS_AVAILABLE
@@ -509,6 +535,9 @@ var
 begin
   sPrevPath := WizardForm.PrevAppDir;
   Result := (sPrevPath <> '');
+#ifndef NO_TV_BRANDING
+  Result := Result or OldTvInstalled();
+#endif
 end;
 
 
@@ -517,6 +546,9 @@ function SettingsExist(): Boolean;
 begin
   if RegKeyExists(HKEY_CURRENT_USER, 'Software\Gabest\Media Player Classic') or
   RegKeyExists(HKEY_CURRENT_USER, 'Software\MPC-HC\MPC-HC') or
+#ifndef NO_TV_BRANDING
+  OldTvSettingsFile() or
+#endif
   FileExists(ExpandConstant('{app}\{#mpchc_ini}')) then
     Result := True
   else
@@ -629,7 +661,7 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   // When uninstalling, ask the user to delete MPC-HC settings
   if (CurUninstallStep = usUninstall) and SettingsExist() then begin
-    if SuppressibleMsgBox(CustomMessage('msg_DeleteSettings'), mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES then begin
+    if SuppressibleMsgBox(CustomMessage('msg_DeleteSettings'){#shared_note}, mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES then begin
       CleanUpSettingsAndFiles();
       CleanUpOldSettingsAndFiles();
     end;

@@ -49,6 +49,9 @@ What TV mode adds, in short:
   LAV's own property windows.
 - **View > Presets > TV**: TV Mode with caption and menu bar, no toolbars.
 - **Installer option** "Apply recommended TV settings" (see section 6).
+- **Installer option** "Open video files with MPC-HC TV" (not ticked by default): runs the player's `/regvid`, and the last page opens
+  Windows' default programs, where the user confirms it. MPC-HC TV has its own name and file types there (`FileAssoc.cpp`:
+  `mpchctv64` / `mpchctv32`), apart from a plain MPC-HC.
 
 The player's **web interface is unchanged** (port 13579, `/variables.html`: `position`, `duration`,
 `state`), so external programs that poll it keep working.

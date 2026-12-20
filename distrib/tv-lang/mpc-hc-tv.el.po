@@ -3023,3 +3023,18 @@ msgstr "Μητρώο των Windows"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s μετακίνηση   Πίσω κλείσιμο"
+
+msgid "Resolution"
+msgstr "Ανάλυση"
+
+msgid "Maximum texture resolution"
+msgstr "Μέγιστη ανάλυση υφής"
+
+msgid "Match the display"
+msgstr "Προσαρμογή στην οθόνη"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Οι υπότιτλοι σχεδιάζονται έως αυτό το μέγεθος και μετά τεντώνονται στην οθόνη. Υψηλότερη: πιο ευκρινείς, χαμηλότερη: πιο γρήγορα"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "Το OK ορίζει το μέγεθος που είναι πιο κοντά στο πλάτος αυτής της οθόνης"

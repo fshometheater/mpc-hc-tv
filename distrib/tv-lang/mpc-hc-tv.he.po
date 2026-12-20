@@ -3023,3 +3023,18 @@ msgstr "הרישום של Windows"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s הזזה   חזרה סגירה"
+
+msgid "Resolution"
+msgstr "רזולוציה"
+
+msgid "Maximum texture resolution"
+msgstr "רזולוציית מרקם מרבית"
+
+msgid "Match the display"
+msgstr "התאמה לתצוגה"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "הכתוביות מצוירות עד לגודל הזה ואז נמתחות לתצוגה. גבוה יותר חד יותר, נמוך יותר מהיר יותר"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK קובע את הגודל הקרוב ביותר לרוחב התצוגה הזו"

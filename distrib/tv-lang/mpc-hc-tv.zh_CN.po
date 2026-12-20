@@ -3023,3 +3023,18 @@ msgstr "Windows 注册表"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s 移动   返回 退出"
+
+msgid "Resolution"
+msgstr "分辨率"
+
+msgid "Maximum texture resolution"
+msgstr "最大纹理分辨率"
+
+msgid "Match the display"
+msgstr "匹配显示器"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "字幕最大按此尺寸绘制，然后拉伸到显示器。越高越清晰，越低越快"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "按 OK 设为最接近此显示器宽度的尺寸"

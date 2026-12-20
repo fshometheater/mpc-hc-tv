@@ -3023,3 +3023,18 @@ msgstr "Windowsen erregistroa"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s mugitu   Atzera itxi"
+
+msgid "Resolution"
+msgstr "Bereizmena"
+
+msgid "Maximum texture resolution"
+msgstr "Testuraren gehieneko bereizmena"
+
+msgid "Match the display"
+msgstr "Egokitu pantailara"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Azpitituluak tamaina honetaraino marrazten dira eta pantailara luzatzen dira. Handiagoa zorrotzagoa da, txikiagoa azkarragoa"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK-k pantaila honen zabaleratik hurbilen dagoen tamaina jartzen du"

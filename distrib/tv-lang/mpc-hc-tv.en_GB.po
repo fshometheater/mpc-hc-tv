@@ -3023,3 +3023,18 @@ msgstr "Windows registry"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s move   Back return"
+
+msgid "Resolution"
+msgstr "Resolution"
+
+msgid "Maximum texture resolution"
+msgstr "Maximum texture resolution"
+
+msgid "Match the display"
+msgstr "Match the display"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK sets the size nearest to this display's width"

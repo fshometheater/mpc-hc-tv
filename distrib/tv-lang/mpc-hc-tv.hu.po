@@ -3023,3 +3023,18 @@ msgstr "Windows beállításjegyzék"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s mozgatás   Vissza bezárás"
+
+msgid "Resolution"
+msgstr "Felbontás"
+
+msgid "Maximum texture resolution"
+msgstr "Legnagyobb textúrafelbontás"
+
+msgid "Match the display"
+msgstr "Igazítás a kijelzőhöz"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "A feliratok legfeljebb ekkora méretben készülnek, majd a kijelzőre nyúlnak. A nagyobb élesebb, a kisebb gyorsabb"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "Az OK a kijelző szélességéhez legközelebbi méretet állítja be"

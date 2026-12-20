@@ -3023,3 +3023,18 @@ msgstr "Windows レジストリ"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s 移動   戻る 閉じる"
+
+msgid "Resolution"
+msgstr "解像度"
+
+msgid "Maximum texture resolution"
+msgstr "テクスチャの最大解像度"
+
+msgid "Match the display"
+msgstr "ディスプレイに合わせる"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "字幕はこのサイズまでで描画され、ディスプレイに引き伸ばされます。高いほど鮮明、低いほど高速です"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK でこのディスプレイの幅に最も近いサイズにします"

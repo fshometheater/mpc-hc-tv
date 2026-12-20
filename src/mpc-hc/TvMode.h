@@ -102,6 +102,7 @@ enum class TvOpt {
     ExitFullscreenAtEnd, // Options > Playback > Fullscreen: leave fullscreen at the end
     AfterPlayback,       // Play > After playback (MPC-HC's AfterPlayback values)
     SubOverrideStyled,   // Play > Subtitles > Override all styles: subtitles with their own styles use the default style too
+    SubTextureRes,       // Options > Subtitles: maximum texture resolution (index in its list of sizes)
     Count
 };
 
@@ -172,6 +173,7 @@ public:
     // settings loader when no subtitle style was saved yet), or into the live one.
     static void SubtitleStyleDefaults(STSStyle& style);
     static void ResetSubtitleStyle();
+    static int SubTextureForDisplay(HWND hWnd); // the SubTextureRes nearest to the width of the display hWnd is on
 
     static COLORREF Accent();        // from AccentColour (+ custom colour) and AccentBrightness
     static LPCWSTR Font();           // from FontFace

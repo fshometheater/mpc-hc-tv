@@ -103,6 +103,20 @@ void CSubPicAllocatorPresenterImpl::InitMaxSubtitleTextureSize(int maxSizeX, int
     TRACE(_T("CSubPicAllocatorPresenterImpl::InitMaxSubtitleTextureSize %dx%d\n"), m_maxSubtitleTextureSize.cx, m_maxSubtitleTextureSize.cy);
 }
 
+void CSubPicAllocatorPresenterImpl::UpdateMaxSubtitleTextureSize()
+{
+    const CRenderersSettings& r = GetRenderersSettings();
+    InitMaxSubtitleTextureSize(r.subPicQueueSettings.nMaxResX, r.subPicQueueSettings.nMaxResY, GetLargestScreenSize(CSize(2560, 1440)));
+    m_bMaxTextureSizeChanged = true;
+    CSubPicAllocatorPresenterImpl::SetPosition(m_windowRect, m_videoRect); // works out the size in use, as for a resized window
+    if (m_pAllocator) {
+        m_pAllocator->FreeStatic(); // still has the old size: the window's own size didn't change
+    }
+    if (m_pSubPicQueue) {
+        m_pSubPicQueue->Invalidate(); // after it: nothing drawn on the old one is kept
+    }
+}
+
 HRESULT CSubPicAllocatorPresenterImpl::AlphaBltSubPic(const CRect& windowRect,
                                                    const CRect& videoRect,
                                                    SubPicDesc* pTarget /*= nullptr*/,
@@ -160,7 +174,8 @@ STDMETHODIMP_(void) CSubPicAllocatorPresenterImpl::SetPosition(RECT w, RECT v)
     m_windowRect = w;
     m_videoRect = v;
 
-    if (m_pAllocator && (bWindowPosChanged || bWindowSizeChanged || bVideoRectChanged)) {
+    if (m_pAllocator && (bWindowPosChanged || bWindowSizeChanged || bVideoRectChanged || m_bMaxTextureSizeChanged)) {
+        m_bMaxTextureSizeChanged = false;
         if (m_windowRect.Width() != m_curSubtitleTextureSize.cx || m_windowRect.Height() != m_curSubtitleTextureSize.cy) {
             int maxpixels = m_maxSubtitleTextureSize.cx * m_maxSubtitleTextureSize.cy;
             if (m_windowRect.Width() * m_windowRect.Height() <= maxpixels) {
@@ -279,7 +294,7 @@ STDMETHODIMP CSubPicAllocatorPresenterImpl::SetDefaultVideoAngle(Vector v)
     if (m_defaultVideoAngle != v) {
         constexpr float pi_2 = float(M_PI_2);
 
-        // In theory it should be a multiple of 90°
+        // In theory it should be a multiple of 90ï¿½
         int zAnglePi2 = std::lround(v.z / pi_2);
         //ASSERT(zAnglePi2 * pi_2 == v.z);
 

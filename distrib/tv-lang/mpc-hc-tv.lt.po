@@ -3023,3 +3023,18 @@ msgstr "„Windows“ registras"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s perkelti   Atgal uždaryti"
+
+msgid "Resolution"
+msgstr "Skiriamoji geba"
+
+msgid "Maximum texture resolution"
+msgstr "Didžiausia tekstūros skiriamoji geba"
+
+msgid "Match the display"
+msgstr "Pritaikyti ekranui"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Subtitrai piešiami iki šio dydžio, tada ištempiami į ekraną. Didesnis – ryškesni, mažesnis – greičiau"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK nustato dydį, artimiausią šio ekrano pločiui"

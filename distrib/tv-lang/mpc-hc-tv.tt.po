@@ -3023,3 +3023,18 @@ msgstr "Windows реестры"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s күчерү   Артка ябу"
+
+msgid "Resolution"
+msgstr "Ачыклык"
+
+msgid "Maximum texture resolution"
+msgstr "Текстураның иң зур ачыклыгы"
+
+msgid "Match the display"
+msgstr "Дисплейга туры китерү"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Субтитрлар шушы зурлыкка кадәр ясала, аннары дисплейга сузыла. Зуррак — ачыграк, кечерәк — тизрәк"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK бу дисплей киңлегенә иң якын зурлыкны куя"

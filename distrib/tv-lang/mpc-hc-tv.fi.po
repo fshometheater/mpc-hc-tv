@@ -3023,3 +3023,18 @@ msgstr "Windowsin rekisteri"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s siirrä   Takaisin sulje"
+
+msgid "Resolution"
+msgstr "Tarkkuus"
+
+msgid "Maximum texture resolution"
+msgstr "Tekstuurin enimmäistarkkuus"
+
+msgid "Match the display"
+msgstr "Näytön mukaan"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Tekstitys piirretään enintään tässä koossa ja venytetään näytölle. Suurempi on terävämpi, pienempi nopeampi"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK asettaa koon, joka on lähinnä tämän näytön leveyttä"

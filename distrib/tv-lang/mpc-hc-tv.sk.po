@@ -3023,3 +3023,18 @@ msgstr "Register systému Windows"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s posun   Späť zavrieť"
+
+msgid "Resolution"
+msgstr "Rozlíšenie"
+
+msgid "Maximum texture resolution"
+msgstr "Maximálne rozlíšenie textúry"
+
+msgid "Match the display"
+msgstr "Podľa displeja"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Titulky sa kreslia do tejto veľkosti a potom sa roztiahnu na displej. Vyššie je ostrejšie, nižšie rýchlejšie"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK nastaví veľkosť najbližšiu šírke tohto displeja"

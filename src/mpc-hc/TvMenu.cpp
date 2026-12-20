@@ -2371,10 +2371,27 @@ namespace
                     }
                     const auto& profiles = folders(at + L"\\" + group.id);
                     const Folder* use = nullptr;
+                    CStringW asked; // perf log: what madVR said about each profile
                     for (const Folder& p : profiles) {
-                        if (p.type.CompareNoCase(L"profile") == 0 && s->SettingsIsProfileActive(at + L"\\" + group.name, p.name)) {
+                        const BOOL active = p.type.CompareNoCase(L"profile") == 0 && s->SettingsIsProfileActive(at + L"\\" + group.name, p.name);
+                        asked += p.name + (active ? L"=active " : L"=no ");
+                        if (active && !use) {
                             use = &p;
-                            break;
+                        }
+                    }
+                    if (g_perfOn) {
+                        static CStringW last;
+                        const CStringW line = at + L"\\" + group.name + L": " + asked + L"auto=" + (s->SettingsIsProfileAutoselected(at + L"\\" + group.name) ? L"1" : L"0");
+                        if (line != last) {
+                            last = line;
+                            wchar_t logPath[MAX_PATH];
+                            GetTempPathW(MAX_PATH, logPath);
+                            wcscat_s(logPath, L"mpc-hc-tv-perf.log");
+                            FILE* fp = nullptr;
+                            if (_wfopen_s(&fp, logPath, L"a") == 0 && fp) {
+                                fprintf(fp, "%llu madVR profile %s\n", GetTickCount64(), CW2A(line, CP_UTF8).m_psz);
+                                fclose(fp);
+                            }
                         }
                     }
                     if (!use && !profiles.empty()) {

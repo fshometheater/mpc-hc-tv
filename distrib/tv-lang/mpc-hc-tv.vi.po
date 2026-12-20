@@ -3143,3 +3143,93 @@ msgstr "Khi thay đổi nhanh: 0 % không mất hình, 100 % không có dải"
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "madVR báo cho trình phát bao lâu một lần; 0 s = sau mỗi thay đổi"
+
+msgid "Menu shape"
+msgstr "Hình dạng menu"
+
+msgid "Shape"
+msgstr "Hình dạng"
+
+msgid "Subtitles too"
+msgstr "Cả phụ đề"
+
+msgid "Custom shapes"
+msgstr "Hình dạng riêng"
+
+msgid "Custom 1"
+msgstr "Riêng 1"
+
+msgid "Custom 2"
+msgstr "Riêng 2"
+
+msgid "Custom 3"
+msgstr "Riêng 3"
+
+msgid "Custom 4"
+msgstr "Riêng 4"
+
+msgid "Reset to defaults"
+msgstr "Đặt lại mặc định"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Nhấn OK lần nữa để đặt lại hình dạng menu"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Đặt một phím cho mỗi hình dạng, hoặc một phím chuyển lần lượt"
+
+msgid "Next shape"
+msgstr "Hình dạng tiếp theo"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Cho ống kính anamorphic: ống kính làm hình rộng ra bao nhiêu. Tự động theo cài đặt ống kính của madVR"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Cho phụ đề cùng hình dạng với menu"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Hình dạng riêng: trên 1 khi menu trông quá rộng, dưới 1 khi trông quá hẹp"
+
+msgid "Right when this is a circle and a square"
+msgstr "Đúng khi đây là hình tròn và hình vuông"
+
+msgid "Screen config"
+msgstr "Cấu hình màn chiếu"
+
+msgid "For projectors"
+msgstr "Cho máy chiếu"
+
+msgid "Crop masked borders"
+msgstr "Cắt viền bị che"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Cho màn chiếu có che viền: hình nằm trong phần để mở"
+
+msgid "Top"
+msgstr "Trên"
+
+msgid "Bottom"
+msgstr "Dưới"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "Thông báo của madVR trong phần để mở"
+
+msgid "Lens"
+msgstr "Ống kính"
+
+msgid "Anamorphic lens"
+msgstr "Ống kính anamorphic"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Kéo giãn phim cho ống kính. Menu TV và phụ đề đi theo (Video > Hình dạng menu)"
+
+msgid "Stretch factor"
+msgstr "Hệ số kéo giãn"
+
+msgid "Activate a lens memory"
+msgstr "Gọi bộ nhớ ống kính"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Cần máy chiếu mà madVR điều khiển được (cửa sổ madVR > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Cấu hình màn chiếu"

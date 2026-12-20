@@ -3143,3 +3143,93 @@ msgstr "สำหรับการเปลี่ยนที่รวดเร
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "madVR แจ้งเครื่องเล่นบ่อยเพียงใด 0 s = ทุกครั้งที่เปลี่ยน"
+
+msgid "Menu shape"
+msgstr "รูปทรงเมนู"
+
+msgid "Shape"
+msgstr "รูปทรง"
+
+msgid "Subtitles too"
+msgstr "คำบรรยายด้วย"
+
+msgid "Custom shapes"
+msgstr "รูปทรงของคุณ"
+
+msgid "Custom 1"
+msgstr "ของคุณ 1"
+
+msgid "Custom 2"
+msgstr "ของคุณ 2"
+
+msgid "Custom 3"
+msgstr "ของคุณ 3"
+
+msgid "Custom 4"
+msgstr "ของคุณ 4"
+
+msgid "Reset to defaults"
+msgstr "คืนค่าเริ่มต้น"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "กด OK อีกครั้งเพื่อคืนรูปทรงเมนู"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "ตั้งปุ่มสำหรับแต่ละรูปทรง หรือปุ่มเดียวที่สลับไปทีละรูปทรง"
+
+msgid "Next shape"
+msgstr "รูปทรงถัดไป"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "สำหรับเลนส์อนามอร์ฟิก: เลนส์ทำให้ภาพกว้างขึ้นเท่าใด อัตโนมัติจะตามการตั้งค่าเลนส์ของ madVR"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "ให้คำบรรยายมีรูปทรงเดียวกับเมนู"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "รูปทรงของคุณ: มากกว่า 1 เมื่อเมนูดูกว้างเกินไป น้อยกว่า 1 เมื่อดูแคบเกินไป"
+
+msgid "Right when this is a circle and a square"
+msgstr "ถูกต้องเมื่อเห็นเป็นวงกลมและสี่เหลี่ยมจัตุรัส"
+
+msgid "Screen config"
+msgstr "ตั้งค่าจอภาพ"
+
+msgid "For projectors"
+msgstr "สำหรับโปรเจกเตอร์"
+
+msgid "Crop masked borders"
+msgstr "ตัดขอบที่ถูกบัง"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "สำหรับจอที่มีม่านบัง: ภาพอยู่ในส่วนที่เปิดอยู่"
+
+msgid "Top"
+msgstr "ด้านบน"
+
+msgid "Bottom"
+msgstr "ด้านล่าง"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "ข้อความของ madVR ในส่วนที่เปิดอยู่"
+
+msgid "Lens"
+msgstr "เลนส์"
+
+msgid "Anamorphic lens"
+msgstr "เลนส์อนามอร์ฟิก"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "ยืดภาพยนตร์ให้เข้ากับเลนส์ เมนูทีวีและคำบรรยายจะตามไปด้วย (วิดีโอ > รูปทรงเมนู)"
+
+msgid "Stretch factor"
+msgstr "อัตราการยืด"
+
+msgid "Activate a lens memory"
+msgstr "เรียกหน่วยความจำเลนส์"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "ต้องใช้โปรเจกเตอร์ที่ madVR ควบคุมได้ (หน้าต่าง madVR > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  ตั้งค่าจอภาพ"

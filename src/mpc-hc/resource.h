@@ -1921,6 +1921,15 @@
 #define ID_TV_MODE_APPLY_SAVE           36105
 #define ID_VIEW_PRESETS_TV              36106
 #define ID_VIEW_PRESETS_TV_MINIMAL      36107
+#define ID_TV_SHAPE_AUTO                36110
+#define ID_TV_SHAPE_OFF                 36111
+#define ID_TV_SHAPE_125                 36112
+#define ID_TV_SHAPE_133                 36113
+#define ID_TV_SHAPE_CUSTOM1             36114
+#define ID_TV_SHAPE_CUSTOM2             36115
+#define ID_TV_SHAPE_CUSTOM3             36116
+#define ID_TV_SHAPE_CUSTOM4             36117
+#define ID_TV_SHAPE_NEXT                36118
 #define IDS_TV_MENU                     24900
 #define IDS_TV_AUDIO                    24901
 #define IDS_TV_SUBTITLES                24902
@@ -1929,6 +1938,15 @@
 #define IDS_TV_PRESET_MINIMAL           24905
 #define IDF_LOGO_TV                     24910
 #define IDF_LOGO_TV_BLANK               24911
+#define IDS_TV_SHAPE_AUTO               24920
+#define IDS_TV_SHAPE_OFF                24921
+#define IDS_TV_SHAPE_125                24922
+#define IDS_TV_SHAPE_133                24923
+#define IDS_TV_SHAPE_CUSTOM1            24924
+#define IDS_TV_SHAPE_CUSTOM2            24925
+#define IDS_TV_SHAPE_CUSTOM3            24926
+#define IDS_TV_SHAPE_CUSTOM4            24927
+#define IDS_TV_SHAPE_NEXT               24928
 
 // Next default values for new objects
 // 

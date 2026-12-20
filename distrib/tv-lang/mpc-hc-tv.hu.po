@@ -3143,3 +3143,93 @@ msgstr "Gyors változásnál: 0 % nem veszít képet, 100 % nincs sáv"
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Milyen gyakran értesíti a madVR a lejátszót; 0 s = minden változás után"
+
+msgid "Menu shape"
+msgstr "Menük alakja"
+
+msgid "Shape"
+msgstr "Alak"
+
+msgid "Subtitles too"
+msgstr "A feliratok is"
+
+msgid "Custom shapes"
+msgstr "Saját alakok"
+
+msgid "Custom 1"
+msgstr "Saját 1"
+
+msgid "Custom 2"
+msgstr "Saját 2"
+
+msgid "Custom 3"
+msgstr "Saját 3"
+
+msgid "Custom 4"
+msgstr "Saját 4"
+
+msgid "Reset to defaults"
+msgstr "Alapértékek visszaállítása"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Nyomja meg újra az OK gombot a menük alakjának visszaállításához"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Állítson be gombot minden alakhoz, vagy egyet, amely váltogatja őket"
+
+msgid "Next shape"
+msgstr "Következő alak"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Anamorf lencsékhez: mennyivel szélesebbé teszi a lencse a képet. Az Automatikus a madVR lencsebeállítását követi"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "A feliratok ugyanazt az alakot kapják, mint a menük"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Saját alak: 1 fölött, ha a menük túl szélesnek látszanak, 1 alatt, ha túl keskenynek"
+
+msgid "Right when this is a circle and a square"
+msgstr "Akkor jó, ha ez egy kör és egy négyzet"
+
+msgid "Screen config"
+msgstr "Vászon beállítása"
+
+msgid "For projectors"
+msgstr "Projektorokhoz"
+
+msgid "Crop masked borders"
+msgstr "Maszkolt szélek levágása"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Maszkolt vászonhoz: a kép a nyitott részben marad"
+
+msgid "Top"
+msgstr "Fent"
+
+msgid "Bottom"
+msgstr "Lent"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "A madVR üzenetei a nyitott részben"
+
+msgid "Lens"
+msgstr "Lencse"
+
+msgid "Anamorphic lens"
+msgstr "Anamorf lencse"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Megnyújtja a filmet a lencséhez. A TV-menük és a feliratok követik (Videó > Menük alakja)"
+
+msgid "Stretch factor"
+msgstr "Nyújtási tényező"
+
+msgid "Activate a lens memory"
+msgstr "Lencsememória bekapcsolása"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Olyan projektor kell, amelyet a madVR vezérelni tud (madVR ablaka > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Vászon beállítása"

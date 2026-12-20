@@ -267,6 +267,7 @@ if not exist "$(OutDir)LAVFilters" if exist "$(SolutionDir)bin\mpc-hc_x86\LAVFil
     <ClCompile Include="TvProbe.cpp" />
     <ClCompile Include="TvScopes.cpp" />
     <ClCompile Include="TvOsdWindow.cpp" />
+    <ClCompile Include="TvShape.cpp" />
     <ClCompile Include="PlayerBar.cpp" />
     <ClCompile Include="PlayerBarDockContext.cpp" />
     <ClCompile Include="PlayerCaptureBar.cpp" />
@@ -506,6 +507,7 @@ if not exist "$(OutDir)LAVFilters" if exist "$(SolutionDir)bin\mpc-hc_x86\LAVFil
     <ClInclude Include="TvProbe.h" />
     <ClInclude Include="TvScopes.h" />
     <ClInclude Include="TvOsdWindow.h" />
+    <ClInclude Include="TvShape.h" />
     <ClInclude Include="TvNvApi.h" />
     <ClInclude Include="PlayerBar.h" />
     <ClInclude Include="PlayerBarDockContext.h" />

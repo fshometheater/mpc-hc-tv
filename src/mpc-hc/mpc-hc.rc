@@ -3059,6 +3059,15 @@ BEGIN
     IDS_TV_MODE             "TV Mode: On/Off"
     IDS_TV_PRESET           "View Preset: TV"
     IDS_TV_PRESET_MINIMAL   "View Preset: TV Minimal"
+    IDS_TV_SHAPE_AUTO       "TV Mode: Menu Shape Auto"
+    IDS_TV_SHAPE_OFF        "TV Mode: Menu Shape Off"
+    IDS_TV_SHAPE_125        "TV Mode: Menu Shape 1.25"
+    IDS_TV_SHAPE_133        "TV Mode: Menu Shape 1.33"
+    IDS_TV_SHAPE_CUSTOM1    "TV Mode: Menu Shape Custom 1"
+    IDS_TV_SHAPE_CUSTOM2    "TV Mode: Menu Shape Custom 2"
+    IDS_TV_SHAPE_CUSTOM3    "TV Mode: Menu Shape Custom 3"
+    IDS_TV_SHAPE_CUSTOM4    "TV Mode: Menu Shape Custom 4"
+    IDS_TV_SHAPE_NEXT       "TV Mode: Next Menu Shape"
 END
 
 STRINGTABLE

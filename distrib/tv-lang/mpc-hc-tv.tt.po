@@ -3143,3 +3143,93 @@ msgstr "Тиз үзгәрешләр өчен: 0 % сурәтне югалтмы�
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "madVR уйнаткычка ничек еш хәбәр итә; 0 s = һәр үзгәрештән соң"
+
+msgid "Menu shape"
+msgstr "Меню формасы"
+
+msgid "Shape"
+msgstr "Форма"
+
+msgid "Subtitles too"
+msgstr "Субтитрлар да"
+
+msgid "Custom shapes"
+msgstr "Үз формаларыгыз"
+
+msgid "Custom 1"
+msgstr "Үз 1"
+
+msgid "Custom 2"
+msgstr "Үз 2"
+
+msgid "Custom 3"
+msgstr "Үз 3"
+
+msgid "Custom 4"
+msgstr "Үз 4"
+
+msgid "Reset to defaults"
+msgstr "Килешенгәнгә кайтару"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Меню формасын кайтару өчен OK-ны тагын бер басыгыз"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Һәр форма өчен төймә яки аларны чиратлап алыштыручы бер төймә билгеләгез"
+
+msgid "Next shape"
+msgstr "Киләсе форма"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Анаморф линзалар өчен: линза рәсемне күпме киңәйтә. «Автомат» madVR-ның линза көйләнешенә иярә"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Субтитрларга менюларныкы кебек форма бирә"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Үз формагыз: меню артык киң күренсә 1-дән зуррак, артык тар күренсә 1-дән кечерәк"
+
+msgid "Right when this is a circle and a square"
+msgstr "Бу түгәрәк һәм квадрат булса, дөрес"
+
+msgid "Screen config"
+msgstr "Экран көйләнеше"
+
+msgid "For projectors"
+msgstr "Проекторлар өчен"
+
+msgid "Crop masked borders"
+msgstr "Капланган кырыйларны кисү"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Каплаулы экран өчен: рәсем ачык өлештә кала"
+
+msgid "Top"
+msgstr "Өстә"
+
+msgid "Bottom"
+msgstr "Аста"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR хәбәрләре ачык өлештә"
+
+msgid "Lens"
+msgstr "Линза"
+
+msgid "Anamorphic lens"
+msgstr "Анаморф линза"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Фильмны линза өчен суза. ТВ менюлары һәм субтитрлар аңа иярә (Видео > Меню формасы)"
+
+msgid "Stretch factor"
+msgstr "Сузу коэффициенты"
+
+msgid "Activate a lens memory"
+msgstr "Линза хәтерен кабызу"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "madVR идарә итә алган проектор кирәк (madVR тәрәзәсе > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Экран көйләнеше"

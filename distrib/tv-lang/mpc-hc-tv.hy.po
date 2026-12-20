@@ -3143,3 +3143,93 @@ msgstr "Արագ փոփոխությունների համար. 0 % պատկեր �
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Որքան հաճախ է madVR-ը հայտնում նվագարկիչին. 0 s = ամեն փոփոխությունից հետո"
+
+msgid "Menu shape"
+msgstr "Ցանկերի ձևը"
+
+msgid "Shape"
+msgstr "Ձև"
+
+msgid "Subtitles too"
+msgstr "Նաև ենթագրերը"
+
+msgid "Custom shapes"
+msgstr "Սեփական ձևեր"
+
+msgid "Custom 1"
+msgstr "Սեփական 1"
+
+msgid "Custom 2"
+msgstr "Սեփական 2"
+
+msgid "Custom 3"
+msgstr "Սեփական 3"
+
+msgid "Custom 4"
+msgstr "Սեփական 4"
+
+msgid "Reset to defaults"
+msgstr "Վերականգնել լռելյայնը"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Կրկին սեղմեք OK՝ ցանկերի ձևը վերականգնելու համար"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Ստեղն նշանակեք յուրաքանչյուր ձևի համար կամ մեկը, որը փոխում է դրանք հերթով"
+
+msgid "Next shape"
+msgstr "Հաջորդ ձևը"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Անամորֆ ոսպնյակների համար՝ որքան է ոսպնյակը լայնացնում պատկերը: Ավտոմատը հետևում է madVR-ի ոսպնյակի կարգավորմանը"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Ենթագրերին տալիս է ցանկերի նույն ձևը"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Ձեր ձևը՝ 1-ից մեծ, երբ ցանկերը շատ լայն են թվում, 1-ից փոքր, երբ շատ նեղ են թվում"
+
+msgid "Right when this is a circle and a square"
+msgstr "Ճիշտ է, երբ սա շրջան և քառակուսի է"
+
+msgid "Screen config"
+msgstr "Էկրանի կարգավորում"
+
+msgid "For projectors"
+msgstr "Պրոյեկտորների համար"
+
+msgid "Crop masked borders"
+msgstr "Կտրել քողարկված եզրերը"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Քողարկմամբ էկրանի համար՝ պատկերը մնում է բաց մասում"
+
+msgid "Top"
+msgstr "Վերևում"
+
+msgid "Bottom"
+msgstr "Ներքևում"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR-ի հաղորդագրությունները բաց մասում"
+
+msgid "Lens"
+msgstr "Ոսպնյակ"
+
+msgid "Anamorphic lens"
+msgstr "Անամորֆ ոսպնյակ"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Ձգում է ֆիլմը ոսպնյակի համար: TV ցանկերը և ենթագրերը հետևում են դրան (Տեսանյութ > Ցանկերի ձևը)"
+
+msgid "Stretch factor"
+msgstr "Ձգման գործակից"
+
+msgid "Activate a lens memory"
+msgstr "Միացնել ոսպնյակի հիշողությունը"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Պետք է պրոյեկտոր, որը madVR-ը կարող է կառավարել (madVR-ի պատուհան > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Էկրանի կարգավորում"

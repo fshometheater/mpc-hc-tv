@@ -3143,3 +3143,93 @@ msgstr "Για γρήγορες αλλαγές: 0 % δεν χάνεται εικ
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Κάθε πότε ενημερώνει το madVR το πρόγραμμα· 0 s = μετά από κάθε αλλαγή"
+
+msgid "Menu shape"
+msgstr "Σχήμα μενού"
+
+msgid "Shape"
+msgstr "Σχήμα"
+
+msgid "Subtitles too"
+msgstr "Και οι υπότιτλοι"
+
+msgid "Custom shapes"
+msgstr "Δικά σας σχήματα"
+
+msgid "Custom 1"
+msgstr "Δικό 1"
+
+msgid "Custom 2"
+msgstr "Δικό 2"
+
+msgid "Custom 3"
+msgstr "Δικό 3"
+
+msgid "Custom 4"
+msgstr "Δικό 4"
+
+msgid "Reset to defaults"
+msgstr "Επαναφορά προεπιλογών"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Πατήστε ξανά OK για επαναφορά του σχήματος μενού"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Ορίστε ένα πλήκτρο για κάθε σχήμα ή ένα που τα εναλλάσσει"
+
+msgid "Next shape"
+msgstr "Επόμενο σχήμα"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Για αναμορφικούς φακούς: πόσο φαρδύτερη κάνει ο φακός την εικόνα. Το Αυτόματο ακολουθεί τη ρύθμιση φακού του madVR"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Δίνει στους υπότιτλους το ίδιο σχήμα με τα μενού"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Δικό σας σχήμα: πάνω από 1 όταν τα μενού φαίνονται πολύ φαρδιά, κάτω από 1 όταν φαίνονται πολύ στενά"
+
+msgid "Right when this is a circle and a square"
+msgstr "Σωστό όταν αυτό είναι κύκλος και τετράγωνο"
+
+msgid "Screen config"
+msgstr "Ρύθμιση οθόνης"
+
+msgid "For projectors"
+msgstr "Για προβολείς"
+
+msgid "Crop masked borders"
+msgstr "Περικοπή καλυμμένων άκρων"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Για οθόνη με κάλυψη: η εικόνα μένει στο ανοιχτό μέρος"
+
+msgid "Top"
+msgstr "Πάνω"
+
+msgid "Bottom"
+msgstr "Κάτω"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "Μηνύματα του madVR στο ανοιχτό μέρος"
+
+msgid "Lens"
+msgstr "Φακός"
+
+msgid "Anamorphic lens"
+msgstr "Αναμορφικός φακός"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Τεντώνει την ταινία για τον φακό. Τα μενού TV και οι υπότιτλοι ακολουθούν (Βίντεο > Σχήμα μενού)"
+
+msgid "Stretch factor"
+msgstr "Συντελεστής τεντώματος"
+
+msgid "Activate a lens memory"
+msgstr "Ενεργοποίηση μνήμης φακού"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Χρειάζεται προβολέας που ελέγχει το madVR (παράθυρο madVR > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Ρύθμιση οθόνης"

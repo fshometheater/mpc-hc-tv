@@ -20,6 +20,7 @@
 
 #include "stdafx.h"
 #include "TvMode.h"
+#include "TvShape.h"
 #include "TvLang.h"
 #include "TvMenu.h"
 #include "TvMadVrVersion.h"
@@ -326,6 +327,22 @@ namespace
                 return pick(kBorderNames, _countof(kBorderNames));
             case TvOpt::SubRelativeTo:
                 return pick(kRelativeNames, _countof(kRelativeNames));
+            case TvOpt::MenuShape: {
+                CStringW text;
+                if (v == CTvShape::Auto) {
+                    const double now = CTvShape::MadVrFactor();
+                    text.Format(L"%s (%s)", TvText(L"Auto"), now == 1.0 ? TvText(L"Off") : CTvShape::FactorText(now).GetString());
+                } else if (v == CTvShape::Off) {
+                    text = L"Off";
+                } else if (v < CTvShape::Custom1) {
+                    text = CTvShape::FactorText(CTvShape::FactorOf(v));
+                } else {
+                    const LPCWSTR names[] = { L"Custom 1", L"Custom 2", L"Custom 3", L"Custom 4" };
+                    text.Format(L"%s (%s)", TvText(names[std::clamp(v - CTvShape::Custom1, 0, CTvShape::kCustomCount - 1)]),
+                                CTvShape::FactorText(CTvShape::FactorOf(v)).GetString());
+                }
+                return text;
+            }
             case TvOpt::SubTextureRes: {
                 const SIZE size = kSubTextureSizes[std::clamp(v, 0, static_cast<int>(_countof(kSubTextureSizes)) - 1)];
                 CStringW text;
@@ -598,6 +615,12 @@ namespace
             { nullptr, L"After playback", Fmt::Named, 0, Range(0, _countof(kAfterPlaybackNames) - 1, 1) },
             { nullptr, L"Override styles", Fmt::OnOff, 0, { 0, 1 } },
             { nullptr, L"Maximum texture resolution", Fmt::Named, 8 /* 3840 x 2160; MPC-HC's own default is 2560 x 1440 */, Range(0, _countof(kSubTextureSizes) - 1, 1) },
+            { _T("MenuShape"), L"Shape", Fmt::Named, CTvShape::Auto, Range(0, CTvShape::ChoiceCount - 1, 1) },
+            { _T("ShapeCustom1"), L"Custom 1", Fmt::Hundredths, 100, Range(50, 200, 1) },
+            { _T("ShapeCustom2"), L"Custom 2", Fmt::Hundredths, 100, Range(50, 200, 1) },
+            { _T("ShapeCustom3"), L"Custom 3", Fmt::Hundredths, 100, Range(50, 200, 1) },
+            { _T("ShapeCustom4"), L"Custom 4", Fmt::Hundredths, 100, Range(50, 200, 1) },
+            { _T("ShapeSubtitles"), L"Subtitles too", Fmt::OnOff, 1, { 0, 1 } },
         };
         static_assert(_countof(defs) == static_cast<size_t>(TvOpt::Count), "one definition per TvOpt");
         return defs[static_cast<size_t>(opt)];
@@ -938,6 +961,12 @@ void CTvMode::Step(TvOpt opt, int dir)
             pos = (pos + (dir >= 0 ? 1 : -1) + n) % n;
         }
     }
+    if (opt == TvOpt::MenuShape) {
+        // custom shapes that aren't set are left out
+        for (int tries = 0; tries < n && !CTvShape::IsSet(d.choices[pos]); tries++) {
+            pos = (pos + (dir >= 0 ? 1 : -1) + n) % n;
+        }
+    }
     Set(opt, d.choices[pos]);
 }
 
@@ -954,7 +983,20 @@ void CTvMode::Set(TvOpt opt, int value)
     if (PlayerSetting(opt, nullptr, &value)) {
         return; // MPC-HC's own setting: used from the next file on, saved with its settings
     }
+    const bool changed = value != Get(opt);
     SetInt(Def(opt).key, value);
+    if (opt >= TvOpt::MenuShape && opt <= TvOpt::ShapeSubtitles) {
+        if (changed && opt >= TvOpt::ShapeCustom1 && opt <= TvOpt::ShapeCustom4) {
+            // the custom shape being set is the one shown; back at 1 it is not set any more
+            const int shape = CTvShape::Custom1 + static_cast<int>(opt) - static_cast<int>(TvOpt::ShapeCustom1);
+            if (value != 100) {
+                SetInt(Def(TvOpt::MenuShape).key, shape);
+            } else if (Get(TvOpt::MenuShape) == shape) {
+                SetInt(Def(TvOpt::MenuShape).key, CTvShape::Off);
+            }
+        }
+        CTvShape::Apply();
+    }
 }
 
 std::vector<std::pair<int, CStringW>> CTvMode::Choices(TvOpt opt)
@@ -963,6 +1005,9 @@ std::vector<std::pair<int, CStringW>> CTvMode::Choices(TvOpt opt)
     for (int v : Def(opt).choices) {
         if ((opt == TvOpt::FontFace && !IsFontInstalled(kFonts[v])) || (opt == TvOpt::SubFont && !IsFontInstalled(kSubFonts[v]))) {
             continue; // fonts this PC doesn't have (Segoe UI Variable on Windows 10)
+        }
+        if (opt == TvOpt::MenuShape && !CTvShape::IsSet(v)) {
+            continue; // a custom shape that isn't set
         }
         out.push_back({ v, ValueTextFor(opt, v) });
     }
@@ -1195,6 +1240,12 @@ CStringW CTvMode::ValueTextFor(TvOpt opt, int v)
             }
             break;
     }
+    if (opt >= TvOpt::ShapeCustom1 && opt <= TvOpt::ShapeCustom4) {
+        if (v == 100) {
+            return TvText(L"Not set");
+        }
+        s = CTvShape::FactorText(v / 100.0); // always two decimals
+    }
     s = TvText(s); // shown only, so the value in the interface language
     if (v == d.def) {
         s += TvText(L" (default)");
@@ -1279,4 +1330,5 @@ void CTvMode::ResetOptions()
     SetText(_T("BarButtons"), _T("")); // bar buttons: default order and choice
     SetText(_T("BarSeparatorsSet"), _T("")); // the default separators between the button groups again
     SetText(_T("MadVrButtonSet"), _T(""));   // the madVR button follows the renderer again
+    CTvShape::Apply();
 }

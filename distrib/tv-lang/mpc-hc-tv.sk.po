@@ -3143,3 +3143,93 @@ msgstr "Pri rýchlych zmenách: 0 % nestratí nič z obrazu, 100 % bez pruhov"
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Ako často madVR informuje prehrávač; 0 s = po každej zmene"
+
+msgid "Menu shape"
+msgstr "Tvar ponúk"
+
+msgid "Shape"
+msgstr "Tvar"
+
+msgid "Subtitles too"
+msgstr "Aj titulky"
+
+msgid "Custom shapes"
+msgstr "Vlastné tvary"
+
+msgid "Custom 1"
+msgstr "Vlastný 1"
+
+msgid "Custom 2"
+msgstr "Vlastný 2"
+
+msgid "Custom 3"
+msgstr "Vlastný 3"
+
+msgid "Custom 4"
+msgstr "Vlastný 4"
+
+msgid "Reset to defaults"
+msgstr "Obnoviť predvolené"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Stlačte znova OK na obnovenie tvaru ponúk"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Nastavte kláves pre každý tvar alebo jeden, ktorý ich strieda"
+
+msgid "Next shape"
+msgstr "Ďalší tvar"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Pre anamorfné objektívy: o koľko objektív obraz rozšíri. Automaticky sleduje nastavenie objektívu v madVR"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Dá titulkom rovnaký tvar ako ponukám"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Váš tvar: nad 1, keď ponuky vyzerajú príliš široké, pod 1, keď príliš úzke"
+
+msgid "Right when this is a circle and a square"
+msgstr "Správne, keď je toto kruh a štvorec"
+
+msgid "Screen config"
+msgstr "Nastavenie plátna"
+
+msgid "For projectors"
+msgstr "Pre projektory"
+
+msgid "Crop masked borders"
+msgstr "Orezať maskované okraje"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Pre plátno s maskovaním: obraz zostane v odkrytej časti"
+
+msgid "Top"
+msgstr "Hore"
+
+msgid "Bottom"
+msgstr "Dole"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "Správy madVR v odkrytej časti"
+
+msgid "Lens"
+msgstr "Objektív"
+
+msgid "Anamorphic lens"
+msgstr "Anamorfný objektív"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Roztiahne film pre objektív. Ponuky TV a titulky ho nasledujú (Video > Tvar ponúk)"
+
+msgid "Stretch factor"
+msgstr "Faktor roztiahnutia"
+
+msgid "Activate a lens memory"
+msgstr "Aktivovať pamäť objektívu"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Je potrebný projektor, ktorý madVR dokáže ovládať (okno madVR > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Nastavenie plátna"

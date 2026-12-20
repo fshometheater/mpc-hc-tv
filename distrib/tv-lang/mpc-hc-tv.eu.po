@@ -3143,3 +3143,93 @@ msgstr "Aldaketa azkarretarako: 0 % ez du irudirik galtzen, 100 % barrarik ez"
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Zenbatero jakinarazten dion madVR-k erreproduzigailuari; 0 s = aldaketa bakoitzaren ondoren"
+
+msgid "Menu shape"
+msgstr "Menuen forma"
+
+msgid "Shape"
+msgstr "Forma"
+
+msgid "Subtitles too"
+msgstr "Azpitituluak ere bai"
+
+msgid "Custom shapes"
+msgstr "Forma propioak"
+
+msgid "Custom 1"
+msgstr "Propioa 1"
+
+msgid "Custom 2"
+msgstr "Propioa 2"
+
+msgid "Custom 3"
+msgstr "Propioa 3"
+
+msgid "Custom 4"
+msgstr "Propioa 4"
+
+msgid "Reset to defaults"
+msgstr "Berrezarri lehenetsiak"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Sakatu OK berriro menuen forma berrezartzeko"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Ezarri tekla bat forma bakoitzeko, edo bat guztiak txandakatzeko"
+
+msgid "Next shape"
+msgstr "Hurrengo forma"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Lente anamorfikoetarako: lenteak irudia zenbat zabaltzen duen. Automatikoak madVR-ren lente-ezarpena jarraitzen du"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Azpitituluei menuen forma bera ematen die"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Zure forma: 1etik gora menuak zabalegiak badira, 1etik behera estuegiak badira"
+
+msgid "Right when this is a circle and a square"
+msgstr "Zuzena, hau zirkulu bat eta karratu bat denean"
+
+msgid "Screen config"
+msgstr "Pantailaren konfigurazioa"
+
+msgid "For projectors"
+msgstr "Proiektoreetarako"
+
+msgid "Crop masked borders"
+msgstr "Moztu maskaratutako ertzak"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Maskaradun pantailarako: irudia zati irekian geratzen da"
+
+msgid "Top"
+msgstr "Goian"
+
+msgid "Bottom"
+msgstr "Behean"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR-ren mezuak zati irekian"
+
+msgid "Lens"
+msgstr "Lentea"
+
+msgid "Anamorphic lens"
+msgstr "Lente anamorfikoa"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Filma luzatzen du lenterako. TB menuek eta azpitituluek jarraitzen diote (Bideoa > Menuen forma)"
+
+msgid "Stretch factor"
+msgstr "Luzatze-faktorea"
+
+msgid "Activate a lens memory"
+msgstr "Aktibatu lente-memoria bat"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "madVR-k kontrola dezakeen proiektorea behar da (madVR-ren leihoa > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Pantailaren konfigurazioa"

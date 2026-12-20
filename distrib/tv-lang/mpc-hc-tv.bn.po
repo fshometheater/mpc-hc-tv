@@ -3143,3 +3143,93 @@ msgstr "দ্রুত পরিবর্তনে: 0 % ছবির কিছ�
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "madVR কত ঘন ঘন প্লেয়ারকে জানায়; 0 s = প্রতিটি পরিবর্তনের পর"
+
+msgid "Menu shape"
+msgstr "মেনুর আকার"
+
+msgid "Shape"
+msgstr "আকার"
+
+msgid "Subtitles too"
+msgstr "সাবটাইটেলও"
+
+msgid "Custom shapes"
+msgstr "নিজের আকার"
+
+msgid "Custom 1"
+msgstr "নিজের 1"
+
+msgid "Custom 2"
+msgstr "নিজের 2"
+
+msgid "Custom 3"
+msgstr "নিজের 3"
+
+msgid "Custom 4"
+msgstr "নিজের 4"
+
+msgid "Reset to defaults"
+msgstr "ডিফল্টে ফেরান"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "মেনুর আকার রিসেট করতে আবার OK চাপুন"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "প্রতিটি আকারের জন্য একটি কী, বা একটি কী যা এক এক করে বদলায়"
+
+msgid "Next shape"
+msgstr "পরের আকার"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "অ্যানামরফিক লেন্সের জন্য: লেন্স ছবিকে কতটা চওড়া করে। \"স্বয়ংক্রিয়\" madVR-এর লেন্স সেটিং অনুসরণ করে"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "সাবটাইটেলকে মেনুর মতো একই আকার দেয়"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "আপনার আকার: মেনু বেশি চওড়া দেখালে 1-এর বেশি, বেশি সরু দেখালে 1-এর কম"
+
+msgid "Right when this is a circle and a square"
+msgstr "এটি বৃত্ত ও বর্গ হলে ঠিক আছে"
+
+msgid "Screen config"
+msgstr "স্ক্রিন সেটআপ"
+
+msgid "For projectors"
+msgstr "প্রজেক্টরের জন্য"
+
+msgid "Crop masked borders"
+msgstr "ঢাকা কিনারা কেটে দিন"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "ঢাকনা দেওয়া স্ক্রিনের জন্য: ছবি খোলা অংশের ভেতরে থাকে"
+
+msgid "Top"
+msgstr "উপরে"
+
+msgid "Bottom"
+msgstr "নিচে"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR-এর বার্তা খোলা অংশে রাখুন"
+
+msgid "Lens"
+msgstr "লেন্স"
+
+msgid "Anamorphic lens"
+msgstr "অ্যানামরফিক লেন্স"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "লেন্সের জন্য ফিল্মকে টানে। টিভি মেনু ও সাবটাইটেল এটিকে অনুসরণ করে (ভিডিও > মেনুর আকার)"
+
+msgid "Stretch factor"
+msgstr "টানার গুণক"
+
+msgid "Activate a lens memory"
+msgstr "লেন্স মেমরি চালু করুন"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "madVR নিয়ন্ত্রণ করতে পারে এমন প্রজেক্টর দরকার (madVR-এর উইন্ডো > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  স্ক্রিন সেটআপ"

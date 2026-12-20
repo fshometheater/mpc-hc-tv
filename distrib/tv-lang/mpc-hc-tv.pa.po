@@ -3143,3 +3143,93 @@ msgstr "ਤੇਜ਼ ਤਬਦੀਲੀਆਂ ਲਈ: 0 % ਤਸਵੀਰ ਨਹ
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "madVR ਪਲੇਅਰ ਨੂੰ ਕਿੰਨੀ ਵਾਰ ਦੱਸਦਾ ਹੈ; 0 s = ਹਰ ਤਬਦੀਲੀ ਤੋਂ ਬਾਅਦ"
+
+msgid "Menu shape"
+msgstr "ਮੀਨੂ ਦੀ ਸ਼ਕਲ"
+
+msgid "Shape"
+msgstr "ਸ਼ਕਲ"
+
+msgid "Subtitles too"
+msgstr "ਉਪਸਿਰਲੇਖ ਵੀ"
+
+msgid "Custom shapes"
+msgstr "ਆਪਣੀਆਂ ਸ਼ਕਲਾਂ"
+
+msgid "Custom 1"
+msgstr "ਆਪਣੀ 1"
+
+msgid "Custom 2"
+msgstr "ਆਪਣੀ 2"
+
+msgid "Custom 3"
+msgstr "ਆਪਣੀ 3"
+
+msgid "Custom 4"
+msgstr "ਆਪਣੀ 4"
+
+msgid "Reset to defaults"
+msgstr "ਮੂਲ ਉੱਤੇ ਵਾਪਸ ਕਰੋ"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "ਮੀਨੂ ਦੀ ਸ਼ਕਲ ਵਾਪਸ ਕਰਨ ਲਈ ਦੁਬਾਰਾ OK ਦਬਾਓ"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "ਹਰ ਸ਼ਕਲ ਲਈ ਇੱਕ ਕੁੰਜੀ, ਜਾਂ ਇੱਕ ਜੋ ਵਾਰੀ-ਵਾਰੀ ਬਦਲੇ"
+
+msgid "Next shape"
+msgstr "ਅਗਲੀ ਸ਼ਕਲ"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "ਐਨਾਮੋਰਫਿਕ ਲੈਂਜ਼ ਲਈ: ਲੈਂਜ਼ ਤਸਵੀਰ ਨੂੰ ਕਿੰਨਾ ਚੌੜਾ ਕਰਦਾ ਹੈ। ਆਟੋ madVR ਦੀ ਲੈਂਜ਼ ਸੈਟਿੰਗ ਮੰਨਦਾ ਹੈ"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "ਉਪਸਿਰਲੇਖਾਂ ਨੂੰ ਮੀਨੂ ਵਾਲੀ ਸ਼ਕਲ ਦਿੰਦਾ ਹੈ"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "ਤੁਹਾਡੀ ਸ਼ਕਲ: ਮੀਨੂ ਬਹੁਤ ਚੌੜੇ ਲੱਗਣ ਤਾਂ 1 ਤੋਂ ਵੱਧ, ਬਹੁਤ ਤੰਗ ਲੱਗਣ ਤਾਂ 1 ਤੋਂ ਘੱਟ"
+
+msgid "Right when this is a circle and a square"
+msgstr "ਜਦੋਂ ਇਹ ਗੋਲਾ ਅਤੇ ਵਰਗ ਹੋਵੇ ਤਾਂ ਠੀਕ ਹੈ"
+
+msgid "Screen config"
+msgstr "ਸਕਰੀਨ ਸੈੱਟਅੱਪ"
+
+msgid "For projectors"
+msgstr "ਪ੍ਰੋਜੈਕਟਰਾਂ ਲਈ"
+
+msgid "Crop masked borders"
+msgstr "ਢਕੇ ਕਿਨਾਰੇ ਕੱਟੋ"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "ਢਕਣ ਵਾਲੀ ਸਕਰੀਨ ਲਈ: ਤਸਵੀਰ ਖੁੱਲ੍ਹੇ ਹਿੱਸੇ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ"
+
+msgid "Top"
+msgstr "ਉੱਪਰ"
+
+msgid "Bottom"
+msgstr "ਹੇਠਾਂ"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR ਦੇ ਸੁਨੇਹੇ ਖੁੱਲ੍ਹੇ ਹਿੱਸੇ ਵਿੱਚ"
+
+msgid "Lens"
+msgstr "ਲੈਂਜ਼"
+
+msgid "Anamorphic lens"
+msgstr "ਐਨਾਮੋਰਫਿਕ ਲੈਂਜ਼"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "ਲੈਂਜ਼ ਲਈ ਫ਼ਿਲਮ ਨੂੰ ਖਿੱਚਦਾ ਹੈ। ਟੀਵੀ ਮੀਨੂ ਅਤੇ ਉਪਸਿਰਲੇਖ ਨਾਲ ਚੱਲਦੇ ਹਨ (ਵੀਡੀਓ > ਮੀਨੂ ਦੀ ਸ਼ਕਲ)"
+
+msgid "Stretch factor"
+msgstr "ਖਿੱਚ ਗੁਣਕ"
+
+msgid "Activate a lens memory"
+msgstr "ਲੈਂਜ਼ ਮੈਮਰੀ ਚਲਾਓ"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "ਅਜਿਹਾ ਪ੍ਰੋਜੈਕਟਰ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਨੂੰ madVR ਚਲਾ ਸਕੇ (madVR ਦੀ ਵਿੰਡੋ > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  ਸਕਰੀਨ ਸੈੱਟਅੱਪ"

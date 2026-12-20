@@ -23,6 +23,7 @@
 
 #include <atlbase.h>
 #include <atlcoll.h>
+#include <atomic>
 #include <condition_variable>
 #include "ISubPic.h"
 #include "CoordGeom.h"
@@ -49,6 +50,10 @@ protected:
     CRect m_videoRect, m_windowRect;
     CRect m_pictureRect; // the whole picture, when m_videoRect is only its part without black bars; else empty
     void SetAllocatorVideoRects();
+    // An anamorphic lens shows everything this much wider than it is drawn: subtitles are laid out for a window that much
+    // wider, and their picture is squeezed into the real one. 1 = no lens
+    std::atomic<double> m_lens;
+    CRect ThroughLens(const CRect& r) const;
 	bool  m_bOtherTransform = false;
 
 	REFERENCE_TIME m_rtNow = 0;
@@ -89,6 +94,11 @@ public:
 
     // The "Maximum texture resolution" setting changed: use it from the next subtitle on
     void UpdateMaxSubtitleTextureSize();
+
+    // See m_lens; true when it changed. s_startLens: what a new renderer starts with
+    bool SetLens(double factor);
+    static inline std::atomic<double> s_startLens { 1.0 };
+    const CRect& GetPictureRect() const { return m_pictureRect; } // empty: not told (only madVR does)
 
     DECLARE_IUNKNOWN;
     STDMETHODIMP NonDelegatingQueryInterface(REFIID riid, void** ppv);

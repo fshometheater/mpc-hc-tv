@@ -812,6 +812,15 @@ static constexpr wmcmd_base default_wmcmds[] = {
     // TV MODE: View > Presets > TV / TV Minimal, next to MPC-HC's presets on 1-4 (plain 5 and 6 were free)
     { ID_VIEW_PRESETS_TV,                 '5', 0,                 IDS_TV_PRESET },
     { ID_VIEW_PRESETS_TV_MINIMAL,         '6', 0,                 IDS_TV_PRESET_MINIMAL },
+    { ID_TV_SHAPE_AUTO,                     0, 0,                 IDS_TV_SHAPE_AUTO },
+    { ID_TV_SHAPE_OFF,                      0, 0,                 IDS_TV_SHAPE_OFF },
+    { ID_TV_SHAPE_125,                      0, 0,                 IDS_TV_SHAPE_125 },
+    { ID_TV_SHAPE_133,                      0, 0,                 IDS_TV_SHAPE_133 },
+    { ID_TV_SHAPE_CUSTOM1,                  0, 0,                 IDS_TV_SHAPE_CUSTOM1 },
+    { ID_TV_SHAPE_CUSTOM2,                  0, 0,                 IDS_TV_SHAPE_CUSTOM2 },
+    { ID_TV_SHAPE_CUSTOM3,                  0, 0,                 IDS_TV_SHAPE_CUSTOM3 },
+    { ID_TV_SHAPE_CUSTOM4,                  0, 0,                 IDS_TV_SHAPE_CUSTOM4 },
+    { ID_TV_SHAPE_NEXT,                     0, 0,                 IDS_TV_SHAPE_NEXT },
 };
 
 void CAppSettings::CreateCommands()

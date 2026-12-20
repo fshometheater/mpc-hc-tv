@@ -35,6 +35,7 @@
 #include "TvMadVrVersion.h"
 #include "TvPrivacy.h"
 #include "TvMediaServer.h"
+#include "../SubPic/SubPicAllocatorPresenterImpl.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
 #include "LAVFilters/src/include/LAVAudioSettings.h"
 #include <functional>
@@ -49,6 +50,8 @@ namespace
     constexpr char kOsdName[] = "MPC-HC.TvMenu";
     constexpr char kPreviewOsdName[] = "MPC-HC.TvBarPreview";
     constexpr char kSubPreviewOsdName[] = "MPC-HC.TvSubtitlePreview";
+    constexpr char kShapeTestOsdName[] = "MPC-HC.TvShapeTest";
+    constexpr char kMessageOsdName[] = "MPC-HC.TvMessage";
     constexpr int kZOrder = 1000;            // above madVR's own OSD elements
     // Background opacity (straight alpha), from the "Background opacity" TV option; set in Render().
     BYTE kPanelAlpha = 235;
@@ -798,6 +801,16 @@ namespace
         { ID_VIEW_OSD_SHOW_FILENAME, L"Show the file name (MPC-HC message)" },
         { ID_FILE_CLOSE_AND_RESTORE, L"Close the file" },
         { ID_FILE_EXIT, L"Exit the player" },
+        { 0, L"Menu shape" }, // Video > Menu shape (anamorphic lenses)
+        { ID_TV_SHAPE_NEXT, L"Next shape" },
+        { ID_TV_SHAPE_AUTO, L"Auto" },
+        { ID_TV_SHAPE_OFF, L"Off" },
+        { ID_TV_SHAPE_125, L"1.25" },
+        { ID_TV_SHAPE_133, L"1.33" },
+        { ID_TV_SHAPE_CUSTOM1, L"Custom 1" },
+        { ID_TV_SHAPE_CUSTOM2, L"Custom 2" },
+        { ID_TV_SHAPE_CUSTOM3, L"Custom 3" },
+        { ID_TV_SHAPE_CUSTOM4, L"Custom 4" },
     };
     LPCTSTR kExtraBackKeyName = _T("ExtraBackKey");
     LPCTSTR kExtraOkKeyName = _T("ExtraOkKey");
@@ -924,6 +937,10 @@ namespace
             case TvOpt::SubRelativeTo: return L"Place subtitles in the window or on the picture";
             case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colors use this style instead (signs lose their look)";
             case TvOpt::SubTextureRes: return L"Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster";
+            case TvOpt::MenuShape: return L"For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting";
+            case TvOpt::ShapeSubtitles: return L"Gives the subtitles the same shape as the menus";
+            case TvOpt::ShapeCustom1: case TvOpt::ShapeCustom2: case TvOpt::ShapeCustom3: case TvOpt::ShapeCustom4:
+                return L"Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow";
             default: return L"";
         }
     }
@@ -937,6 +954,13 @@ namespace
         { L"Styled subtitles", { TvOpt::SubOverrideStyled } },
         { L"Resolution", { TvOpt::SubTextureRes } },
     };
+
+    // Video > Menu shape
+    const OptionSection kShapeSections[] = {
+        { L"Menu shape", { TvOpt::MenuShape, TvOpt::ShapeSubtitles } },
+        { L"Custom shapes", { TvOpt::ShapeCustom1, TvOpt::ShapeCustom2, TvOpt::ShapeCustom3, TvOpt::ShapeCustom4 } },
+    };
+    constexpr size_t kKeysSection = _countof(kOptionSections) - 1; // Button / key mapping
 
     std::map<CStringW, HFONT>* g_fontCache = nullptr;
     size_t g_fontCacheSize = 0;
@@ -1541,7 +1565,7 @@ namespace
     // Choice: text value; List: int value with names; Int: number; Bool: on/off; Heading: section title
     enum class MvKind { Choice, List, Int, Bool, Heading };
     // madVR submenus (MadVrSettingDef::sub)
-    enum MvSub { MvRoot = 0, MvHdr, MvCalibration, MvProperties, MvSmoothMotion, MvUpRefine, MvModes, MvTradeQuality, MvEnhance, MvZoom, MvSubCount };
+    enum MvSub { MvRoot = 0, MvHdr, MvCalibration, MvProperties, MvSmoothMotion, MvUpRefine, MvModes, MvTradeQuality, MvEnhance, MvZoom, MvScreen, MvSubCount };
     struct MadVrSettingDef {
         MvKind kind = MvKind::Heading;
         int sub = MvRoot;
@@ -2046,6 +2070,32 @@ namespace
         add(MvInt(MvEnhance, E(L"sharpenABStrength"), L"Anti-bloating strength", 25, 150, 25, L" %", false).Paired());
         add(MvBool(MvEnhance, E(L"sharpenAR"), L"Anti-ringing filter", false));
 
+        // --- Screen config (per display; madVR's own window shows it for projectors only)
+        {
+            const LPCWSTR mask = L"screenConfig\\mask";
+            add(MvBool(MvScreen, mask, L"Crop masked borders")
+                    .Help(L"For a screen with masking: the picture stays inside the part that is left open"));
+            add(MvInt(MvScreen, L"screenConfig\\maskLeft", L"Left", 0, 4096, 1, L" px").If(mask, L"true"));
+            add(MvInt(MvScreen, L"screenConfig\\maskTop", L"Top", 0, 2160, 1, L" px").If(mask, L"true"));
+            add(MvInt(MvScreen, L"screenConfig\\maskRight", L"Right", 0, 4096, 1, L" px").If(mask, L"true"));
+            add(MvInt(MvScreen, L"screenConfig\\maskBottom", L"Bottom", 0, 2160, 1, L" px").If(mask, L"true"));
+            add(MvBool(MvScreen, L"screenConfig\\moveOsd", L"Keep madVR's messages in the open part").If(mask, L"true"));
+            add(MvHead(MvScreen, L"Lens"));
+            add(MvBool(MvScreen, L"screenConfig\\anamorphLens", L"Anamorphic lens")
+                    .Help(L"Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"));
+            static const LPCWSTR factors[] = { L"1.20", L"1.21", L"1.22", L"1.23", L"1.24", L"1.25", L"1.26", L"1.27", L"1.28", L"1.29", L"1.30", L"1.31", L"1.32",
+                                               L"4 / 3", L"1.34", L"1.35", L"1.36", L"1.37", L"1.38", L"1.39", L"1.40", L"1.45", L"1.50" };
+            std::vector<MadVrChoice> stretch;
+            for (LPCWSTR f : factors) {
+                stretch.push_back({ f, wcscmp(f, L"4 / 3") == 0 ? L"1.33 (4 / 3)" : f });
+            }
+            add(MvChoice(MvScreen, L"screenConfig\\anamorphStretch", L"Stretch factor", stretch, { { L"5 / 4", L"1.25 (5 / 4)" } })
+                    .If(L"screenConfig\\anamorphLens", L"true"));
+            add(MvBool(MvScreen, L"screenConfig\\setLensMem", L"Activate a lens memory")
+                    .Help(L"Needs a projector madVR can control (madVR's window > properties)"));
+            add(MvIndex(MvScreen, L"screenConfig\\lensMemNum", L"Activate a lens memory", Names({ L"1", L"2", L"3", L"4", L"5", L"6", L"7", L"8", L"9", L"10" })).Paired());
+        }
+
         // --- Zoom control (global, active profile): everything on madVR's own page. Its lists of sentences are numbers
         // here (the help line says what they mean); all but the first two only work while black bars are detected
         {
@@ -2174,6 +2224,10 @@ namespace
     LPCWSTR MadVrDefault(LPCWSTR id)
     {
         static const std::map<std::wstring, LPCWSTR> defaults = {
+            { L"screenConfig\\mask", L"false" }, { L"screenConfig\\maskLeft", L"0" }, { L"screenConfig\\maskTop", L"0" },
+            { L"screenConfig\\maskRight", L"0" }, { L"screenConfig\\maskBottom", L"0" }, { L"screenConfig\\moveOsd", L"false" },
+            { L"screenConfig\\anamorphLens", L"false" }, { L"screenConfig\\anamorphStretch", L"4 / 3" },
+            { L"screenConfig\\setLensMem", L"false" }, { L"screenConfig\\lensMemNum", L"0" },
             { L"hdr\\hdrMode", L"auto" }, { L"hdr\\sendHdrMetadata", L"true" }, { L"hdr\\hdrNits", L"200" },
             { L"hdr\\hdrToneMapCurve", L"1" }, { L"hdr\\hdrToneMapCustomCurveNits", L"200" },
             { L"hdr\\hdrToneMapCustomCurveDiffuseWhite", L"100" }, { L"hdr\\hdrMeasureFrameNits", L"false" },
@@ -2292,6 +2346,7 @@ namespace
             case MvUpRefine: return L"madVR  Upscaling refinement";
             case MvEnhance: return L"madVR  Image enhancements";
             case MvZoom: return L"madVR  Zoom control";
+            case MvScreen: return L"madVR  Screen config";
             case MvModes: return L"madVR  Display modes";
             case MvTradeQuality: return L"madVR  Trade quality for performance";
             default: return L"madVR settings";
@@ -5067,6 +5122,9 @@ CTvMenu::~CTvMenu()
     // m_pOsd is normally released in OnCloseMedia; at static destruction time
     // madVR may already be gone, so only free our own GDI objects here.
     m_pOsd.Detach();
+    m_pRawOsd.Detach();
+    m_pShapeOsd.Detach();
+    m_pSubShapeOsd.Detach();
     if (m_hbmPreview) {
         DeleteObject(m_hbmPreview);
     }
@@ -5688,6 +5746,8 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     CTvProbe::Start(pMainFrame->m_graph.m_pGB); // scopes measurement probe: only with MPCHC_TV_PROBE=1
     CTvMediaServer::Instance().OnMediaLoaded(pMainFrame); // a Jellyfin / Emby stream: resume and report (any mode)
     m_nLoadedRenderer = AfxGetAppSettings().iDSVideoRendererType; // what this file plays with (Video page)
+    m_bMadVrLooked = false;
+    CTvShape::OnMediaLoaded(pMainFrame); // an anamorphic lens: the subtitles' shape too, so from the start
     if (AfxGetAppSettings().bTvMode) {
         pMainFrame->m_wndView.HideCursorNow(); // no arrow left in the middle of the picture at the start
     }
@@ -5712,9 +5772,15 @@ void CTvMenu::OnCloseMedia()
     m_nPendingSubtitle = kNoPending;
     m_rtPreview = -1;
     m_rtInstantTarget = -1;
+    CTvShape::OnCloseMedia();
     RemoveNow();
+    HideMessage();
     m_pOsd.Release();
+    m_pShapeOsd.Release();
+    m_pSubShapeOsd.Release();
+    m_pRawOsd.Release();
     m_pMadVr.Release();
+    m_bMadVrLooked = false;
 }
 
 bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
@@ -6010,6 +6076,7 @@ bool CTvMenu::ToOutput(const MSG* pMsg, POINT& pt) const
         ::ClientToScreen(pMsg->hwnd, &pt); // wheel messages already carry screen coordinates
     }
     ::ScreenToClient(m_pMainFrame->m_pVideoWnd->m_hWnd, &pt);
+    pt.x = std::lround((pt.x + 0.5) * m_fShape - 0.5); // a menu shape draws on an output that much wider
     pt.x -= m_outRect.left; // OSD positions are relative to madVR's output rect
     pt.y -= m_outRect.top;
     return true;
@@ -6134,6 +6201,7 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             }
             m_nDragSlider = -1;
             m_bSwallowLUp = false;
+            OnShapeChanged(); // a custom shape waits until it is let go: the slider would move away from the mouse
             RequestRender();
             return true;
         }
@@ -6750,7 +6818,7 @@ void CTvMenu::OpenChild(Page page, int focusRow)
         if (m_page == Page::Main) {
             m_nMainFocus = m_nFocus;
         }
-        if ((page == Page::Lav || page == Page::MadVR) && (m_page == Page::Audio || m_page == Page::Video)) {
+        if ((page == Page::Lav || page == Page::MadVR || page == Page::MenuShape) && (m_page == Page::Audio || m_page == Page::Video)) {
             m_crumbs.push_back({ m_page, m_nFocus, m_parent }); // Back returns into Audio / Video
         }
         m_parent = m_page;
@@ -6766,7 +6834,7 @@ void CTvMenu::Back()
         SetMadVrCompact(false);
         return;
     }
-    if (!m_crumbs.empty() && (m_page == Page::Lav || (m_page == Page::MadVR && m_nMadVrSub == MvRoot))) {
+    if (!m_crumbs.empty() && (m_page == Page::Lav || m_page == Page::MenuShape || (m_page == Page::MadVR && m_nMadVrSub == MvRoot))) {
         const Crumb c = m_crumbs.back();
         m_crumbs.pop_back();
         ShowPage(c.page, c.focus);
@@ -6794,6 +6862,11 @@ void CTvMenu::Back()
             ShowPage(m_nPickerTarget == 2 ? Page::SubStyle : Page::OptionsSection, m_nOptionsFocus);
             break;
         case Page::OptionsSection:
+            if (m_bKeysFromShape) {
+                m_bKeysFromShape = false;
+                ShowPage(Page::MenuShape, m_nShapeFocus);
+                break;
+            }
             ShowPage(Page::Main, m_nSectionFocus); // the sections are on the Settings page
             break;
         case Page::Backup:
@@ -7502,6 +7575,8 @@ void CTvMenu::BuildRowsContent()
             if (!m_strMadVrDevice.IsEmpty()) {
                 addSub(MvProperties, L"Properties");
                 addSub(MvCalibration, L"Calibration");
+                addSub(MvScreen, L"Screen config");
+                m_rows.back().value = L"For projectors";
                 addSettings(MvRoot); // Frame matching
                 addSub(MvModes, L"Display modes");
                 const CStringW modes = MadVrModesInMadVr();
@@ -7576,6 +7651,11 @@ void CTvMenu::BuildRowsContent()
                 shaders.faded = true;
             }
             m_rows.push_back(shaders);
+            Row shape;
+            shape.kind = RowKind::OpenShape;
+            shape.text = L"Menu shape";
+            shape.value = CTvMode::ValueText(TvOpt::MenuShape);
+            m_rows.push_back(shape);
             if (shaders.toggle == 1 && pMF->m_shaders.m_bTvShadersFailed) {
                 Row note;
                 note.kind = RowKind::Info;
@@ -7679,15 +7759,16 @@ void CTvMenu::BuildRowsContent()
             break;
         }
         case Page::OptionsSection:
+        case Page::MenuShape:
         case Page::SubStyle: {
             // An options submenu (no headings), or the subtitle style page (sections with headings).
             // TvOpt::Count = the "Subtitle style" row.
-            const bool subStyle = (m_page == Page::SubStyle);
-            const OptionSection* sections = subStyle ? kSubStyleSections : &kOptionSections[std::clamp(m_nSection, 0, static_cast<int>(_countof(kOptionSections)) - 1)];
-            const size_t sectionCount = subStyle ? _countof(kSubStyleSections) : 1;
+            const bool subStyle = (m_page == Page::SubStyle), shapePage = (m_page == Page::MenuShape);
+            const OptionSection* sections = subStyle ? kSubStyleSections : shapePage ? kShapeSections : &kOptionSections[std::clamp(m_nSection, 0, static_cast<int>(_countof(kOptionSections)) - 1)];
+            const size_t sectionCount = subStyle ? _countof(kSubStyleSections) : shapePage ? _countof(kShapeSections) : 1;
             for (size_t si = 0; si < sectionCount; si++) {
                 const OptionSection& s = sections[si];
-                if (subStyle) {
+                if (subStyle || (shapePage && si > 0)) { // (the page's title says the first one)
                     Row h;
                     h.kind = RowKind::Heading;
                     h.text = s.heading;
@@ -7824,6 +7905,20 @@ void CTvMenu::BuildRowsContent()
                         m_rows.push_back(r);
                     }
                 }
+            }
+            if (shapePage) {
+                Row space;
+                space.kind = RowKind::Heading;
+                m_rows.push_back(space);
+                Row keys;
+                keys.kind = RowKind::OpenShapeKeys;
+                keys.text = L"Keys";
+                keys.help = L"Set a key for each shape, or one that steps through them";
+                m_rows.push_back(keys);
+                Row reset;
+                reset.kind = RowKind::ResetShape;
+                reset.text = m_bResetArmed ? L"Press OK again to reset the menu shape" : L"Reset to defaults";
+                m_rows.push_back(reset);
             }
             if (subStyle) {
                 Row hReset;
@@ -8479,6 +8574,7 @@ void CTvMenu::Activate()
             break;
         case RowKind::OpenSection:
             m_nSectionFocus = m_nFocus;
+            m_bKeysFromShape = false;
             m_nSection = row.data;
             ShowPage(Page::OptionsSection, 0);
             break;
@@ -8510,6 +8606,24 @@ void CTvMenu::Activate()
             BuildRows();
             Render();
             break;
+        case RowKind::OpenShape:
+            OpenChild(Page::MenuShape, 0);
+            break;
+        case RowKind::OpenShapeKeys: {
+            m_nShapeFocus = m_nFocus;
+            m_bKeysFromShape = true;
+            m_nSection = static_cast<int>(kKeysSection);
+            ShowPage(Page::OptionsSection, 0);
+            for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
+                if (m_rows[i].kind == RowKind::KeyRow && kKeyActions[m_rows[i].data].id == ID_TV_SHAPE_NEXT) {
+                    m_nFocus = i;
+                }
+            }
+            ScrollFocusIntoView();
+            m_rowFade.valid = false;
+            Render();
+            break;
+        }
         case RowKind::OpenSubTexture:
             m_nSubTextureReturnFocus = m_nFocus;
             ShowPage(Page::SubTexture, -1);
@@ -8522,6 +8636,7 @@ void CTvMenu::Activate()
             Render();
             break;
         }
+        case RowKind::ResetShape:
         case RowKind::ResetSubStyle:
         case RowKind::ResetOptions:
             // Two presses: the first asks (the row says so), the second resets; moving away cancels
@@ -8531,6 +8646,12 @@ void CTvMenu::Activate()
                 m_bResetArmed = false;
                 if (row.kind == RowKind::ResetOptions) {
                     CTvMode::ResetOptions();
+                } else if (row.kind == RowKind::ResetShape) {
+                    for (TvOpt opt : { TvOpt::ShapeCustom1, TvOpt::ShapeCustom2, TvOpt::ShapeCustom3, TvOpt::ShapeCustom4 }) {
+                        CTvMode::Set(opt, 100);
+                    }
+                    CTvMode::Set(TvOpt::ShapeSubtitles, 1);
+                    CTvMode::Set(TvOpt::MenuShape, CTvShape::Auto);
                 } else {
                     CTvMode::ResetSubtitleStyle();
                 }
@@ -9404,7 +9525,7 @@ void CTvMenu::OnTick()
     } else {
         const int menuHideSec = CTvMode::Get(TvOpt::MenuHideSec); // 0 = never
         // TV options and the colour picker never close by themselves (you're busy adjusting).
-        const bool settingsPage = (IsBandPage(m_page) && m_page != Page::Main && m_page != Page::Chapters) || m_page == Page::ColourPicker || m_page == Page::SubStyle || m_page == Page::SubTexture;
+        const bool settingsPage = (IsBandPage(m_page) && m_page != Page::Main && m_page != Page::Chapters) || m_page == Page::ColourPicker || m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::MenuShape;
         if (!settingsPage && menuHideSec > 0 && idle > static_cast<ULONGLONG>(menuHideSec) * 1000) {
             Close();
             return;
@@ -9430,6 +9551,12 @@ void CTvMenu::RemoveOsd()
         m_pOsd->OsdSetBitmap(kOsdName, nullptr);
         m_pOsd->OsdSetBitmap(kPreviewOsdName, nullptr);
         m_pOsd->OsdSetBitmap(kSubPreviewOsdName, nullptr);
+        m_pOsd->OsdSetBitmap(kShapeTestOsdName, nullptr);
+    }
+    m_bShapeTestShown = false;
+    if (m_hbmShapeTest) {
+        DeleteObject(m_hbmShapeTest);
+        m_hbmShapeTest = nullptr;
     }
     if (m_hbmPreview) {
         DeleteObject(m_hbmPreview);
@@ -9569,6 +9696,9 @@ bool CTvMenu::RepresentMenu()
     // often part-way into the fade-in)
     if (m_hbmSubPreview && std::fabs(std::clamp(m_fFade, 0.0f, 1.0f) - m_subCacheFade) >= 0.002f) {
         SendSubtitlePreview(std::clamp(m_fFade, 0.0f, 1.0f));
+    }
+    if (m_bShapeTestShown) {
+        RenderShapeTest();
     }
     return true;
 }
@@ -9803,7 +9933,7 @@ void CTvMenu::Render()
 // settings have one
 bool CTvMenu::PageHasHelp() const
 {
-    if (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::Backup || m_page == Page::BackupRestore) {
+    if (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::MenuShape || m_page == Page::Backup || m_page == Page::BackupRestore) {
         return true;
     }
     return m_page == Page::MadVR && std::any_of(m_rows.begin(), m_rows.end(), [](const Row& r) { return !r.help.IsEmpty(); });
@@ -9811,7 +9941,7 @@ bool CTvMenu::PageHasHelp() const
 
 int CTvMenu::MaxRows() const
 {
-    if (!IsBandPage(m_page) && m_page != Page::SubStyle && m_page != Page::SubTexture) {
+    if (!IsBandPage(m_page) && m_page != Page::SubStyle && m_page != Page::SubTexture && m_page != Page::MenuShape) {
         return kMaxVisibleRows;
     }
     // Settings pages (TV options, madVR, LAV): as tall as the band from 5 % below the top to 2 % above
@@ -9941,7 +10071,7 @@ void CTvMenu::RenderPanel()
     m_lastOutput = { outW, outH };
 
     // Settings and TV options: label + value rows, no check column
-    const bool isMain = (m_page == Page::Main || m_page == Page::Options || m_page == Page::OptionsSection || m_page == Page::SubStyle ||
+    const bool isMain = (m_page == Page::Main || m_page == Page::Options || m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::MenuShape ||
                          m_page == Page::MadVR || m_page == Page::Lav || m_page == Page::Video || m_page == Page::Advanced ||
                          m_page == Page::Quit || m_page == Page::Backup || m_page == Page::BackupFiles || m_page == Page::BackupRestore ||
                          m_page == Page::About);
@@ -9979,7 +10109,7 @@ void CTvMenu::RenderPanel()
     // (two columns, like madVR's HDR page: nearly the full width)
     const int widthPct = compact ? 50 : cols == 2 ? 112 : m_page == Page::Quit ? 30
                          : (m_page == Page::OptionsSection || m_page == Page::MadVR || m_page == Page::Backup || m_page == Page::BackupFiles ||
-                            m_page == Page::BackupRestore || m_page == Page::About) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle || m_page == Page::SubTexture ? 42 : (isMain ? 44 : 50));
+                            m_page == Page::BackupRestore || m_page == Page::About) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::MenuShape ? 42 : (isMain ? 44 : 50));
     int panelW = std::min(outW - unit, std::max(unit * 12, outW * widthPct / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 120));
     if (!compact && cols == 1 && (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Lav || m_page == Page::MadVR ||
                                   m_page == Page::Choices || m_page == Page::About)) {
@@ -10352,6 +10482,7 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::OptionsSection ? kOptionSections[std::clamp(m_nSection, 0, static_cast<int>(_countof(kOptionSections)) - 1)].heading
                     : m_page == Page::SubStyle ? L"Subtitle style"
                     : m_page == Page::SubTexture ? L"Maximum texture resolution"
+                    : m_page == Page::MenuShape ? L"Menu shape"
                     : m_page == Page::MadVR ? MadVrSubTitle(m_nMadVrSub)
                     : m_page == Page::Lav ? (m_nLavPage == 1 ? L"LAV Video decoder" : L"LAV Audio decoder")
                     : m_page == Page::Video ? L"Video"
@@ -10742,6 +10873,7 @@ void CTvMenu::RenderPanel()
             CStringW text = TvShown(row.text); // in the interface language before the chevron is added
             if (row.kind == RowKind::OpenAudio || row.kind == RowKind::OpenSubtitles || row.kind == RowKind::OpenOptions ||
                 row.kind == RowKind::OpenPicker || row.kind == RowKind::OpenSubStyle || row.kind == RowKind::OpenSubTexture || row.kind == RowKind::OpenSection ||
+                row.kind == RowKind::OpenShape || row.kind == RowKind::OpenShapeKeys ||
                 row.kind == RowKind::MadVrOpenSub || row.kind == RowKind::OpenLav || row.kind == RowKind::OpenMadVr ||
                 row.kind == RowKind::OpenVideo || row.kind == RowKind::OpenAdvanced || row.kind == RowKind::OpenBackup ||
                 row.kind == RowKind::OpenAbout ||
@@ -11812,11 +11944,12 @@ void CTvMenu::UpdateBarPreview()
             m_hbmPreview = nullptr;
         }
     }
+    RenderShapeTest();
     if (wantSub) {
         RenderSubtitlePreview();
     } else if (m_hbmSubPreview) {
-        if (m_pOsd) {
-            m_pOsd->OsdSetBitmap(kSubPreviewOsdName, nullptr);
+        if (m_pRawOsd) {
+            m_pRawOsd->OsdSetBitmap(kSubPreviewOsdName, nullptr);
         }
         DeleteObject(m_hbmSubPreview);
         m_hbmSubPreview = nullptr;
@@ -11837,9 +11970,19 @@ void CTvMenu::RenderSubtitlePreview()
     CComQIPtr<IMadVROsdServices> madVrOsd(m_pMadVr);
     bool haveRects = madVrOsd && SUCCEEDED(madVrOsd->OsdGetVideoRects(&full, &video)) && full.right > full.left && full.bottom > full.top;
     if (!haveRects) {
-        haveRects = m_pOsd && SUCCEEDED(m_pOsd->OsdGetVideoRects(&full, &video)) && full.right > full.left && full.bottom > full.top;
+        haveRects = m_pRawOsd && SUCCEEDED(m_pRawOsd->OsdGetVideoRects(&full, &video)) && full.right > full.left && full.bottom > full.top;
     }
-    const RECT outRect = haveRects ? full : GetOutputRect(m_pOsd);
+    // Through a lens the subtitles are laid out for a window that much wider (CSubPicAllocatorPresenterImpl::SetLens): so
+    // is the sample, and SubtitleOsd squeezes it
+    const double lens = CTvShape::SubtitleFactor();
+    auto wide = [lens](RECT r) {
+        r.left = std::lround(r.left * lens);
+        r.right = std::lround(r.right * lens);
+        return r;
+    };
+    full = wide(full);
+    video = wide(video);
+    const RECT outRect = haveRects ? full : wide(GetOutputRect(m_pRawOsd));
     const int outW = outRect.right - outRect.left;
     const int outH = outRect.bottom - outRect.top;
     // The renderer's own two areas, when there are any: with madVR's "move subtitles into active video area" the window
@@ -11853,6 +11996,8 @@ void CTvMenu::RenderSubtitlePreview()
         CRect w, v;
         if (pCAP) {
             pCAP->GetPosition(&w, &v);
+            w = wide(w);
+            v = wide(v);
         }
         if (!w.IsRectEmpty() && !v.IsRectEmpty() && (!haveRects || w.left >= full.left && w.top >= full.top && w.right <= full.right && w.bottom <= full.bottom)) {
             window = w;
@@ -11872,7 +12017,7 @@ void CTvMenu::RenderSubtitlePreview()
     const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
     CStringW key;
     const auto& texture = AfxGetAppSettings().m_RenderersSettings.subPicQueueSettings;
-    key.Format(L"%dx%d|%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", outW, outH, subW, subH, texture.nMaxResX, texture.nMaxResY, target.left,
+    key.Format(L"%.4f|%dx%d|%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", lens, outW, outH, subW, subH, texture.nMaxResX, texture.nMaxResY, target.left,
                target.top, target.right, target.bottom, CStringW(st.fontName).GetString(), st.fontSize, st.fontScaleY, st.fontWeight,
                st.fItalic, st.borderStyle, st.outlineWidthX, st.outlineWidthY, st.shadowDepthX, st.shadowDepthY, st.colors[0],
                st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], st.marginRect.bottom);
@@ -11896,11 +12041,12 @@ void CTvMenu::RenderSubtitlePreview()
     double texScale = 1.0;
     {
         const auto& q = AfxGetAppSettings().m_RenderersSettings.subPicQueueSettings;
-        if (q.nMaxResX >= 384 && q.nMaxResY >= 288 && static_cast<long long>(subW) * subH > static_cast<long long>(q.nMaxResX) * q.nMaxResY) {
-            if (q.nMaxResX == 2560 && subW >= 3800 && subW <= 4096) {
+        if (q.nMaxResX >= 384 && q.nMaxResY >= 288 && static_cast<double>(subW) * subH > static_cast<double>(q.nMaxResX) * q.nMaxResY * std::max(lens, 1.0)) {
+            const double realW = subW / lens;
+            if (q.nMaxResX == 2560 && realW >= 3800 && realW <= 4096) {
                 texScale = 2.0;
             } else {
-                texScale = std::sqrt(static_cast<double>(subW) * subH / (static_cast<double>(q.nMaxResX) * q.nMaxResY));
+                texScale = std::sqrt(static_cast<double>(subW) * subH / (static_cast<double>(q.nMaxResX) * q.nMaxResY * std::max(lens, 1.0)));
             }
         }
     }
@@ -12038,7 +12184,8 @@ void CTvMenu::RenderSubtitlePreview()
 // Sends the cached sample subtitle to madVR at the given fade.
 void CTvMenu::SendSubtitlePreview(float fade)
 {
-    if (m_subCache.empty() || !m_pOsd) {
+    IMadVROsdServices* osd = SubtitleOsd();
+    if (m_subCache.empty() || !osd) {
         return;
     }
     CDibCanvas out(m_subCacheW, m_subCacheH);
@@ -12056,7 +12203,7 @@ void CTvMenu::SendSubtitlePreview(float fade)
         pd[i * 4 + 3] = static_cast<BYTE>(ps[i * 4 + 3] * fade + 0.5f);
     }
     HBITMAP hbm = out.Detach();
-    m_pOsd->OsdSetBitmap(kSubPreviewOsdName, hbm, nullptr, 0, m_subCacheX, m_subCacheY, false, kZOrder - 1, 0,
+    osd->OsdSetBitmap(kSubPreviewOsdName, hbm, nullptr, 0, m_subCacheX, m_subCacheY, false, kZOrder - 1, 0,
                          BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
     if (m_hbmSubPreview) {
         DeleteObject(m_hbmSubPreview);
@@ -13573,6 +13720,242 @@ int CTvMenu::MadVrDisplayNits()
     return 0;
 }
 
+// ---------------------------------------------------------------------------
+// Menu shape (anamorphic lenses, see TvShape)
+
+IMadVROsdServices* CTvMenu::SubtitleOsd()
+{
+    const double lens = CTvShape::SubtitleFactor();
+    if (!m_pRawOsd || lens == 1.0) {
+        return m_pRawOsd;
+    }
+    if (!m_pSubShapeOsd || m_pSubShapeOsd->Target() != m_pRawOsd) {
+        m_pSubShapeOsd.Attach(new CTvShapeOsd(m_pRawOsd, lens));
+    }
+    m_pSubShapeOsd->SetFactor(lens);
+    return m_pSubShapeOsd;
+}
+
+double CTvMenu::MadVrLensFactor()
+{
+    CMainFrame* pMF = AfxGetMainFrame();
+    if (!pMF || pMF->GetLoadState() != MLS::LOADED || !pMF->m_pVideoWnd) {
+        return 1.0;
+    }
+    if (!m_pMadVr && !m_bMadVrLooked) {
+        m_bMadVrLooked = true;
+        m_pMainFrame = pMF;
+        m_pMadVr = FindMadVrOsd(pMF);
+    }
+    CComQIPtr<IMadVRSettings> s(m_pMadVr);
+    if (!s) {
+        return 1.0;
+    }
+    // the display rarely changes: looked up again only on another monitor (or while it isn't known)
+    static CStringW device;
+    static HMONITOR deviceMonitor = nullptr;
+    static ULONGLONG lookedAt = 0;
+    const HMONITOR monitor = MonitorFromWindow(pMF->m_pVideoWnd->m_hWnd, MONITOR_DEFAULTTONEAREST);
+    const ULONGLONG now = GetTickCount64();
+    if (monitor != deviceMonitor || (device.IsEmpty() && now - lookedAt > 5000)) {
+        const CStringW problem = m_strMadVrProblem; // what the madVR panel shows isn't this function's business
+        device = MadVrActiveDevice(nullptr);
+        m_strMadVrProblem = problem;
+        deviceMonitor = monitor;
+        lookedAt = now;
+    }
+    BOOL on = FALSE;
+    if (device.IsEmpty() || !s->SettingsGetBoolean(device + L"\\screenConfig\\anamorphLens", &on) || !on) {
+        return 1.0;
+    }
+    wchar_t buf[128] = L"";
+    int len = _countof(buf);
+    if (!s->SettingsGetString(device + L"\\screenConfig\\anamorphStretch", buf, &len)) {
+        return 1.0;
+    }
+    const double factor = CTvShape::ParseStretch(buf);
+    if (factor <= 0.0) {
+        return 1.0;
+    }
+    // Only while madVR really stretches the film: the shape it has on screen against its own
+    CComPtr<ISubPicAllocatorPresenter> pCAP = pMF->m_graph.m_pCAP;
+    if (auto* impl = dynamic_cast<CSubPicAllocatorPresenterImpl*>(pCAP.p)) {
+        const CRect shown = impl->GetPictureRect();
+        const CSize film = impl->GetVideoSize(true);
+        if (shown.Width() > 0 && shown.Height() > 0 && film.cx > 0 && film.cy > 0) {
+            const double stretched = static_cast<double>(film.cx) * shown.Height() / (static_cast<double>(film.cy) * shown.Width());
+            if (std::fabs(factor - 1.0) > 0.04 && std::fabs(stretched - 1.0) < 0.02) {
+                return 1.0;
+            }
+        }
+    }
+    return factor;
+}
+
+void CTvMenu::OnShapeChanged()
+{
+    if (m_nDragSlider >= 0 || !m_bOpen || m_fShape == CTvShape::Factor()) {
+        return; // dragging: when it is let go; closed: Open takes it over
+    }
+    if (ChooseOverlay()) {
+        m_lastOutput = {};
+        m_subCacheKey.Empty();
+        CancelXfade();
+        m_rowFade.valid = false;
+        m_buttonFade.valid = false;
+        Render();
+    }
+}
+
+void CTvMenu::OnShapeCommand(CMainFrame* pMainFrame, UINT nID)
+{
+    if (!AfxGetAppSettings().bTvMode) {
+        return;
+    }
+    const int now = CTvMode::Get(TvOpt::MenuShape);
+    const int shape = nID == ID_TV_SHAPE_NEXT ? CTvShape::Next(now) : static_cast<int>(nID - ID_TV_SHAPE_AUTO);
+    CTvMode::Set(TvOpt::MenuShape, std::clamp(shape, 0, CTvShape::ChoiceCount - 1));
+    if (m_bOpen) {
+        if (!m_rows.empty()) {
+            BuildRows(); // the Video and Menu shape pages show it
+        }
+        Render();
+    }
+    if (pMainFrame->GetLoadState() == MLS::LOADED) {
+        m_pMainFrame = pMainFrame;
+        CStringW value = CTvMode::ValueText(TvOpt::MenuShape);
+        value.Replace(TvText(L" (default)"), L"");
+        ShowMessage(CStringW(TvText(L"Menu shape")) + L":  " + value);
+    }
+}
+
+void CTvMenu::ShowMessage(const CStringW& text)
+{
+    if (!ChooseOverlay() || !m_pOsd) {
+        return;
+    }
+    const RECT out = GetOutputRect(m_pOsd);
+    const int outW = out.right - out.left, outH = out.bottom - out.top;
+    kPanelColor = CTvMode::Background();
+    g_fontFace = CTvMode::Font();
+    const int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
+    HFONT font = MakeFont(unit * 52 / 100, FW_NORMAL);
+    RawText raw(true); // already in the interface language
+    int textW = 0;
+    {
+        HDC hdcScreen = GetDC(nullptr);
+        textW = TextWidth(hdcScreen, font, text);
+        SelectObject(hdcScreen, GetStockObject(SYSTEM_FONT));
+        ReleaseDC(nullptr, hdcScreen);
+    }
+    const int w = textW + unit * 2, h = unit * 14 / 10;
+    CDibCanvas canvas(w, h);
+    if (!canvas.IsValid()) {
+        return;
+    }
+    RECT all = { 0, 0, w, h };
+    SetBkMode(canvas.DC(), TRANSPARENT);
+    FillSolid(canvas.DC(), all, kPanelColor);
+    HGDIOBJ old = SelectObject(canvas.DC(), font);
+    RECT rText = { unit / 2, 0, w - unit / 2, h };
+    DrawLine(canvas.DC(), font, kTextColor, text, rText, DT_CENTER);
+    SelectObject(canvas.DC(), old);
+    canvas.ApplyRoundedAlpha(unit / 3, kPanelAlpha, 255);
+    HBITMAP hbm = canvas.Detach();
+    m_pOsd->OsdSetBitmap(kMessageOsdName, hbm, nullptr, 0, (outW - w) / 2, outH * 4 / 100, false, kZOrder + 2, 0, BITMAP_USER_INTERFACE,
+                         nullptr, nullptr, nullptr);
+    if (m_hbmMessage) {
+        DeleteObject(m_hbmMessage);
+    }
+    m_hbmMessage = hbm;
+    if (m_nMessageTimer) {
+        KillTimer(nullptr, m_nMessageTimer);
+    }
+    m_nMessageTimer = SetTimer(nullptr, 0, 1800, OnMessageTimer);
+}
+
+void CTvMenu::HideMessage()
+{
+    if (m_nMessageTimer) {
+        KillTimer(nullptr, m_nMessageTimer);
+        m_nMessageTimer = 0;
+    }
+    if (m_hbmMessage) {
+        if (m_pRawOsd) {
+            m_pRawOsd->OsdSetBitmap(kMessageOsdName, nullptr);
+        }
+        DeleteObject(m_hbmMessage);
+        m_hbmMessage = nullptr;
+    }
+}
+
+// Beside the Menu shape page: a ring and a square to judge the shape by
+void CTvMenu::RenderShapeTest()
+{
+    if (!m_pOsd) {
+        return;
+    }
+    if (!m_bOpen || !OnShapePage()) {
+        if (m_bShapeTestShown) {
+            m_pOsd->OsdSetBitmap(kShapeTestOsdName, nullptr);
+            m_bShapeTestShown = false;
+            if (m_hbmShapeTest) {
+                DeleteObject(m_hbmShapeTest);
+                m_hbmShapeTest = nullptr;
+            }
+        }
+        return;
+    }
+    const RECT out = GetOutputRect(m_pOsd);
+    const int outW = out.right - out.left, outH = out.bottom - out.top;
+    const int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
+    const int size = unit * 3, pad = unit / 2, line = std::max(2, unit / 12);
+    LPCWSTR caption = L"Right when this is a circle and a square";
+    HFONT font = MakeFont(unit * 34 / 100, FW_NORMAL);
+    int textW = 0;
+    {
+        HDC hdcScreen = GetDC(nullptr);
+        textW = TextWidth(hdcScreen, font, caption);
+        SelectObject(hdcScreen, GetStockObject(SYSTEM_FONT));
+        ReleaseDC(nullptr, hdcScreen);
+    }
+    const int w = std::max(size * 2 + pad * 3, textW + pad * 2), h = size + pad * 2 + unit * 6 / 10;
+    CDibCanvas canvas(w, h);
+    if (!canvas.IsValid()) {
+        return;
+    }
+    RECT all = { 0, 0, w, h };
+    SetBkMode(canvas.DC(), TRANSPARENT);
+    FillSolid(canvas.DC(), all, kPanelColor);
+    const int left = (w - size * 2 - pad) / 2;
+    const float r = size / 2.0f;
+    canvas.FillCircleAA(left + r, pad + r, r, kTextColor);
+    canvas.FillCircleAA(left + r, pad + r, r - line, kPanelColor);
+    RECT square = { left + size + pad, pad, left + size * 2 + pad, pad + size };
+    FillSolid(canvas.DC(), square, kTextColor);
+    InflateRect(&square, -line, -line);
+    FillSolid(canvas.DC(), square, kPanelColor);
+    HGDIOBJ old = SelectObject(canvas.DC(), font);
+    RECT rText = { pad / 2, pad + size, w - pad / 2, h };
+    DrawLine(canvas.DC(), font, kDimTextColor, caption, rText, DT_CENTER);
+    SelectObject(canvas.DC(), old);
+    const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
+    canvas.ApplyRoundedAlpha(unit / 3, static_cast<BYTE>(kPanelAlpha * fade + 0.5f), static_cast<BYTE>(255 * fade + 0.5f));
+    // right of the list, level with it; without room there, in the corner
+    int x = m_elemRect.right + unit, y = m_elemRect.top;
+    if (x + w > outW - unit / 2) {
+        x = unit / 2;
+        y = outH - h - unit / 2;
+    }
+    HBITMAP hbm = canvas.Detach();
+    m_pOsd->OsdSetBitmap(kShapeTestOsdName, hbm, nullptr, 0, x, y, false, kZOrder, 0, BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
+    if (m_hbmShapeTest) {
+        DeleteObject(m_hbmShapeTest);
+    }
+    m_hbmShapeTest = hbm;
+    m_bShapeTestShown = true;
+}
+
 // The TV option changed while the menu is up: clear everything from the old place, draw in the new
 void CTvMenu::SwitchOverlay()
 {
@@ -13607,9 +13990,20 @@ bool CTvMenu::ChooseOverlay()
             m_pWinOsd.Attach(new CTvOsdWindow(video)); // starts with one reference
             m_hWinOsdVideo = video;
         }
-        m_pOsd = m_pWinOsd;
+        m_pRawOsd = m_pWinOsd;
     } else {
-        m_pOsd = m_pMadVr;
+        m_pRawOsd = m_pMadVr;
+    }
+    m_fShape = CTvShape::Factor();
+    if (!m_pRawOsd || m_fShape == 1.0) {
+        m_fShape = 1.0;
+        m_pOsd = m_pRawOsd;
+    } else {
+        if (!m_pShapeOsd || m_pShapeOsd->Target() != m_pRawOsd) {
+            m_pShapeOsd.Attach(new CTvShapeOsd(m_pRawOsd, m_fShape));
+        }
+        m_pShapeOsd->SetFactor(m_fShape);
+        m_pOsd = m_pShapeOsd.p;
     }
     m_bWindowOsd = wantWindow;
     m_lastOrigin = { LONG_MIN, LONG_MIN };

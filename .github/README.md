@@ -61,7 +61,8 @@ and web interface are unchanged.
 - Audio and subtitle delay in the same lists (OK resets to 0).
 - A subtitle style page (font, size, colour or a custom colour, opacity, outline, shadow, position)
   with a sample line drawn like the real subtitles, and *Override styles* to apply it to styled
-  subtitles (such as ASS) too.
+  subtitles (such as ASS) too. *Maximum texture resolution* sets how big subtitles are drawn (up to 4K),
+  with a choice that matches the display.
 - MPC-HC's own automatic track selection by preferred language is untouched.
 
 ### Info
@@ -199,7 +200,7 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
 1. Download the installer or the portable zip from the
    [releases](https://github.com/fshometheater/mpc-hc-tv/releases) (64-bit or 32-bit).
 2. The installer's **"Apply recommended TV settings"** (ticked by default) turns on TV Mode with the TV
-   layout, fullscreen on open, the dark theme, the TV logo, the TV subtitle style and *Resume the last
+   layout, fullscreen on open, the dark theme, the TV logo, the TV subtitle style, subtitles drawn at up to 4K and *Resume the last
    file on start*. It also turns on MPC-HC's *remember file position*; if a media server handles
    resume, untick the box or switch that option off afterwards.
    The installer can also set a 24-hour clock for TV Mode. The **portable zip** asks the same question on its first

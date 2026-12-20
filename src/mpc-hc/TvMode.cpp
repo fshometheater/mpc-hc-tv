@@ -591,7 +591,7 @@ namespace
             { nullptr, L"Leave fullscreen at the end", Fmt::OnOff, 1, { 0, 1 } },
             { nullptr, L"After playback", Fmt::Named, 0, Range(0, _countof(kAfterPlaybackNames) - 1, 1) },
             { nullptr, L"Override styles", Fmt::OnOff, 0, { 0, 1 } },
-            { nullptr, L"Maximum texture resolution", Fmt::Named, 6 /* 2560 x 1440 */, Range(0, _countof(kSubTextureSizes) - 1, 1) },
+            { nullptr, L"Maximum texture resolution", Fmt::Named, 8 /* 3840 x 2160; MPC-HC's own default is 2560 x 1440 */, Range(0, _countof(kSubTextureSizes) - 1, 1) },
         };
         static_assert(_countof(defs) == static_cast<size_t>(TvOpt::Count), "one definition per TvOpt");
         return defs[static_cast<size_t>(opt)];
@@ -740,6 +740,10 @@ void CTvMode::ApplyRecommendedSettings(CAppSettings& s)
     s.nLogoId = IDF_LOGO_TV;
     // Options > Subtitles > Default Style: the TV look
     SubtitleStyleDefaults(s.subtitlesDefStyle);
+    // Options > Subtitles: drawn at up to 4K (never bigger than the display)
+    const SIZE& texture = kSubTextureSizes[Def(TvOpt::SubTextureRes).def];
+    s.m_RenderersSettings.subPicQueueSettings.nMaxResX = texture.cx;
+    s.m_RenderersSettings.subPicQueueSettings.nMaxResY = texture.cy;
 }
 
 void CTvMode::ApplyRecommended()

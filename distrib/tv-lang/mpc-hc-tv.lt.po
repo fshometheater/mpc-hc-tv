@@ -3233,3 +3233,12 @@ msgstr "Reikia projektoriaus, kurį madVR gali valdyti (madVR langas > propertie
 
 msgid "madVR  Screen config"
 msgstr "madVR  Ekrano sąranka"
+
+msgid "Squeeze width"
+msgstr "Suspausti plotį"
+
+msgid "Extend height"
+msgstr "Ištempti aukštį"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Suspausti plotį: tokio pat dydžio kaip be objektyvo. Ištempti aukštį: tiek didesnis, kiek objektyvas padidina vaizdą"

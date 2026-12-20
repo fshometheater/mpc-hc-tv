@@ -3233,3 +3233,12 @@ msgstr "madVR নিয়ন্ত্রণ করতে পারে এমন
 
 msgid "madVR  Screen config"
 msgstr "madVR  স্ক্রিন সেটআপ"
+
+msgid "Squeeze width"
+msgstr "প্রস্থ চাপুন"
+
+msgid "Extend height"
+msgstr "উচ্চতা বাড়ান"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "প্রস্থ চাপুন: লেন্স ছাড়া যত বড় ততটাই। উচ্চতা বাড়ান: লেন্স ছবিকে যতটা বড় করে ততটাই বড়"

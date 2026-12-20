@@ -3233,3 +3233,12 @@ msgstr "Kræver en projektor, som madVR kan styre (madVR's vindue > properties)"
 
 msgid "madVR  Screen config"
 msgstr "madVR  Skærmopsætning"
+
+msgid "Squeeze width"
+msgstr "Pres bredden"
+
+msgid "Extend height"
+msgstr "Forlæng højden"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Pres bredden: lige så stort som uden linsen. Forlæng højden: lige så meget større, som linsen gør billedet"

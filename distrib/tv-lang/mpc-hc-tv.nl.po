@@ -3233,3 +3233,12 @@ msgstr "Vereist een projector die madVR kan bedienen (venster van madVR > proper
 
 msgid "madVR  Screen config"
 msgstr "madVR  Scherminstelling"
+
+msgid "Squeeze width"
+msgstr "Breedte samendrukken"
+
+msgid "Extend height"
+msgstr "Hoogte uitrekken"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Breedte samendrukken: even groot als zonder lens. Hoogte uitrekken: zoveel groter als de lens het beeld maakt"

@@ -3233,3 +3233,12 @@ msgstr "Braucht einen Projektor, den madVR steuern kann (madVR-Fenster > propert
 
 msgid "madVR  Screen config"
 msgstr "madVR  Leinwand"
+
+msgid "Squeeze width"
+msgstr "Breite stauchen"
+
+msgid "Extend height"
+msgstr "Höhe strecken"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Breite stauchen: so groß wie ohne Objektiv. Höhe strecken: so viel größer, wie das Objektiv das Bild macht"

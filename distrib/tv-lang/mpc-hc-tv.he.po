@@ -3233,3 +3233,12 @@ msgstr "דרוש מקרן ש-madVR יכול לשלוט בו (חלון madVR > pr
 
 msgid "madVR  Screen config"
 msgstr "madVR  הגדרת המסך"
+
+msgid "Squeeze width"
+msgstr "כיווץ רוחב"
+
+msgid "Extend height"
+msgstr "הארכת גובה"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "כיווץ רוחב: באותו גודל כמו בלי העדשה. הארכת גובה: גדול יותר כמו שהעדשה מגדילה את התמונה"

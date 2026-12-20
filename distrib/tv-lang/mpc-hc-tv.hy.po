@@ -3233,3 +3233,12 @@ msgstr "Պետք է պրոյեկտոր, որը madVR-ը կարող է կառավ
 
 msgid "madVR  Screen config"
 msgstr "madVR  Էկրանի կարգավորում"
+
+msgid "Squeeze width"
+msgstr "Սեղմել լայնությունը"
+
+msgid "Extend height"
+msgstr "Երկարացնել բարձրությունը"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Սեղմել լայնությունը՝ նույն չափը, ինչ առանց ոսպնյակի: Երկարացնել բարձրությունը՝ այնքան մեծ, որքան ոսպնյակը մեծացնում է պատկերը"

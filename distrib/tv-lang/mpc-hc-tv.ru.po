@@ -3233,3 +3233,12 @@ msgstr "Нужен проектор, которым может управлят�
 
 msgid "madVR  Screen config"
 msgstr "madVR  Настройка экрана"
+
+msgid "Squeeze width"
+msgstr "Сжать по ширине"
+
+msgid "Extend height"
+msgstr "Растянуть по высоте"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Сжать по ширине: того же размера, что и без линзы. Растянуть по высоте: больше настолько, насколько линза увеличивает изображение"

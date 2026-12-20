@@ -3233,3 +3233,12 @@ msgstr "Perlu proyektor yang dapat dikendalikan madVR (jendela madVR > propertie
 
 msgid "madVR  Screen config"
 msgstr "madVR  Pengaturan layar"
+
+msgid "Squeeze width"
+msgstr "Rapatkan lebar"
+
+msgid "Extend height"
+msgstr "Panjangkan tinggi"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Rapatkan lebar: sebesar tanpa lensa. Panjangkan tinggi: lebih besar sebanyak lensa memperbesar gambar"

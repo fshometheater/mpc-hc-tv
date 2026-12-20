@@ -3233,3 +3233,12 @@ msgstr "ต้องใช้โปรเจกเตอร์ที่ madVR �
 
 msgid "madVR  Screen config"
 msgstr "madVR  ตั้งค่าจอภาพ"
+
+msgid "Squeeze width"
+msgstr "บีบความกว้าง"
+
+msgid "Extend height"
+msgstr "ยืดความสูง"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "บีบความกว้าง: ขนาดเท่ากับเมื่อไม่มีเลนส์ ยืดความสูง: ใหญ่ขึ้นเท่าที่เลนส์ขยายภาพ"

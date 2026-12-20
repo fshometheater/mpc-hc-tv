@@ -3233,3 +3233,12 @@ msgstr "Vaatii projektorin, jota madVR voi ohjata (madVR:n ikkuna > properties)"
 
 msgid "madVR  Screen config"
 msgstr "madVR  Kankaan asetukset"
+
+msgid "Squeeze width"
+msgstr "Kavenna leveyttä"
+
+msgid "Extend height"
+msgstr "Pidennä korkeutta"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Kavenna leveyttä: yhtä suuri kuin ilman linssiä. Pidennä korkeutta: niin paljon suurempi kuin linssi tekee kuvasta"

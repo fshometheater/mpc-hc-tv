@@ -3231,3 +3231,12 @@ msgstr ""
 
 msgid "madVR  Screen config"
 msgstr ""
+
+msgid "Squeeze width"
+msgstr ""
+
+msgid "Extend height"
+msgstr ""
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr ""

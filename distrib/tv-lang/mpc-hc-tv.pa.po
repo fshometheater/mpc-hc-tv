@@ -3233,3 +3233,12 @@ msgstr "ਅਜਿਹਾ ਪ੍ਰੋਜੈਕਟਰ ਚਾਹੀਦਾ ਹੈ �
 
 msgid "madVR  Screen config"
 msgstr "madVR  ਸਕਰੀਨ ਸੈੱਟਅੱਪ"
+
+msgid "Squeeze width"
+msgstr "ਚੌੜਾਈ ਘਟਾਓ"
+
+msgid "Extend height"
+msgstr "ਉਚਾਈ ਵਧਾਓ"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "ਚੌੜਾਈ ਘਟਾਓ: ਲੈਂਜ਼ ਤੋਂ ਬਿਨਾਂ ਜਿੰਨਾ ਵੱਡਾ। ਉਚਾਈ ਵਧਾਓ: ਲੈਂਜ਼ ਤਸਵੀਰ ਨੂੰ ਜਿੰਨਾ ਵੱਡਾ ਕਰਦਾ ਹੈ ਓਨਾ ਵੱਡਾ"

@@ -3233,3 +3233,12 @@ msgstr "Je potřeba projektor, který madVR umí ovládat (okno madVR > properti
 
 msgid "madVR  Screen config"
 msgstr "madVR  Nastavení plátna"
+
+msgid "Squeeze width"
+msgstr "Zúžit šířku"
+
+msgid "Extend height"
+msgstr "Prodloužit výšku"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Zúžit šířku: stejně velké jako bez objektivu. Prodloužit výšku: o tolik větší, o kolik objektiv zvětší obraz"

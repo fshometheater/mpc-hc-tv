@@ -1541,7 +1541,7 @@ namespace
     // Choice: text value; List: int value with names; Int: number; Bool: on/off; Heading: section title
     enum class MvKind { Choice, List, Int, Bool, Heading };
     // madVR submenus (MadVrSettingDef::sub)
-    enum MvSub { MvRoot = 0, MvHdr, MvCalibration, MvProperties, MvSmoothMotion, MvUpRefine, MvModes, MvTradeQuality, MvEnhance, MvSubCount };
+    enum MvSub { MvRoot = 0, MvHdr, MvCalibration, MvProperties, MvSmoothMotion, MvUpRefine, MvModes, MvTradeQuality, MvEnhance, MvZoom, MvSubCount };
     struct MadVrSettingDef {
         MvKind kind = MvKind::Heading;
         int sub = MvRoot;
@@ -1576,6 +1576,8 @@ namespace
         bool slider = false;              // List: an ordered list (numbers): a slider while its value is picked
         bool zeroOff = false;             // madVR has no on / off of its own: the number 0 is "off". The Bool reads
                                           // value != 0; off writes 0, on writes the last value back (MadVrLastOn)
+        bool boolList = false;            // List: madVR stores a bool; shown as its two names (values 1 and 0)
+        LPCWSTR excludes = nullptr;       // Bool: madVR's window offers one or the other: on switches that one off (full path)
         MadVrSettingDef Col(int c) const
         {
             MadVrSettingDef d = *this;
@@ -1604,6 +1606,18 @@ namespace
         {
             MadVrSettingDef d = *this;
             d.zeroOff = true;
+            return d;
+        }
+        MadVrSettingDef BoolList() const
+        {
+            MadVrSettingDef d = *this;
+            d.boolList = true;
+            return d;
+        }
+        MadVrSettingDef Excludes(LPCWSTR id_) const
+        {
+            MadVrSettingDef d = *this;
+            d.excludes = id_;
             return d;
         }
     };
@@ -2032,6 +2046,92 @@ namespace
         add(MvInt(MvEnhance, E(L"sharpenABStrength"), L"Anti-bloating strength", 25, 150, 25, L" %", false).Paired());
         add(MvBool(MvEnhance, E(L"sharpenAR"), L"Anti-ringing filter", false));
 
+        // --- Zoom control (global, active profile): everything on madVR's own page. Its lists of sentences are numbers
+        // here (the help line says what they mean); all but the first two only work while black bars are detected
+        {
+            auto numbers = [](std::initializer_list<int> list, LPCWSTR unit) {
+                std::vector<CStringW> v;
+                for (int i : list) {
+                    CStringW s;
+                    s.Format(L"%d%s", i, unit);
+                    v.push_back(s);
+                }
+                return v;
+            };
+            const LPCWSTR bars = L"processing\\zoomControl\\detectBars";
+            const auto detected = [&](MadVrSettingDef d) { return d.If(bars, L"true"); };
+            add(MvBool(MvZoom, L"processing\\zoomControl\\moveSubs", L"Move subtitles", false)
+                    .Help(L"Where madVR puts subtitles that can be moved"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\moveSubsUp", L"Move subtitles", { 0, 1 },
+                       Names({ L"To the bottom of the screen", L"Into the active picture" }), false)
+                    .Paired().BoolList());
+            add(MvBool(MvZoom, L"processing\\zoomControl\\noSmallScaling", L"No scaling for small size changes", false)
+                    .Help(L"Doesn't scale the picture when its size would only change by this many lines"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\noSmallScalingValue", L"No scaling for small size changes",
+                       { 1, 2, 3, 5, 7, 10, 15, 25, 50 }, numbers({ 1, 2, 3, 5, 7, 10, 15, 25, 50 }, L" px"), false)
+                    .Paired().Slider());
+            add(MvHead(MvZoom, L"Black bars"));
+            add(MvBool(MvZoom, bars, L"Detect black bars in the video", false)
+                    .Help(L"Finds black bars that are part of the video; needs a copy-back or software decoder"));
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\cropBars", L"Crop black bars", false)));
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\cropSmallBars", L"Zoom small black bars away", false)));
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\reduceBigBars", L"Reduce big black bars", false))
+                    .Help(L"Zooms in until the bars are this much smaller; 100 % = no bars left"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\reduceBigBarsValue", L"Reduce big black bars",
+                       { 5, 10, 15, 20, 25, 30, 40, 50, 75, 100 }, numbers({ 5, 10, 15, 20, 25, 30, 40, 50, 75, 100 }, L" %"), false)
+                    .Paired().Slider());
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\dontCropSubs", L"Keep bars with subtitles visible", false))
+                    .Help(L"How long bars stay after a subtitle that is part of the video was seen in them"));
+            {
+                std::vector<CStringW> times = numbers({ 5, 15, 45 }, L" s");
+                for (const CStringW& s : numbers({ 3, 10, 30, 90 }, L" min")) {
+                    times.push_back(s);
+                }
+                times.push_back(L"Always");
+                add(MvList(MvZoom, L"processing\\zoomControl\\dontCropSubsValue", L"Keep bars with subtitles visible",
+                           { 5, 15, 45, 180, 600, 1800, 5400, 0 }, times, false)
+                        .Paired());
+            }
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\shiftImage", L"Shift the picture", false)));
+            add(MvList(MvZoom, L"processing\\zoomControl\\shiftImageUp", L"Shift the picture", { 1, 0 },
+                       Names({ L"To the top of the screen", L"To the bottom of the screen" }), false)
+                    .Paired().BoolList());
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\cleanBarsBorders", L"Clean up black bar borders", false))
+                    .Excludes(L"processing\\zoomControl\\cleanImageBorders")
+                    .Help(L"Crops this many lines of the picture where it meets a black bar"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\cleanBarsBordersValue", L"Clean up black bar borders",
+                       { 1, 2, 3, 4, 5, 7 }, numbers({ 1, 2, 3, 4, 5, 7 }, L" px"), false)
+                    .Paired().Slider());
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\cleanImageBorders", L"Clean up picture borders", false))
+                    .Excludes(L"processing\\zoomControl\\cleanBarsBorders")
+                    .Help(L"Crops this many lines on all 4 sides of the picture"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\cleanImageBordersValue", L"Clean up picture borders",
+                       { 1, 2, 3, 4, 5, 7 }, numbers({ 1, 2, 3, 4, 5, 7 }, L" px"), false)
+                    .Paired().Slider());
+            add(MvHead(MvZoom, L"Changing black bars"));
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\arChange", L"One zoom for the whole video", false))
+                    .Help(L"If the bars change: 0 % loses none of the picture, 100 % shows no bars"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\arChangeValue", L"One zoom for the whole video", { 0, 25, 50, 75, 100 },
+                       numbers({ 0, 25, 50, 75, 100 }, L" %"), false)
+                    .Paired().Slider());
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\quickArChange", L"Limit quick changes", false))
+                    .Help(L"If the bars change back and forth quickly: one common zoom, or fewer changes"));
+            add(MvBool(MvZoom, L"processing\\zoomControl\\quickArChangeZoom", L"One common zoom", false)
+                    .If(L"processing\\zoomControl\\quickArChange", L"true")
+                    .Help(L"For quick changes: 0 % loses none of the picture, 100 % shows no bars"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\quickArChangeZoomValue", L"One common zoom", { 0, 25, 50, 75, 100 },
+                       numbers({ 0, 25, 50, 75, 100 }, L" %"), false)
+                    .Paired().Slider());
+            add(MvList(MvZoom, L"processing\\zoomControl\\quickArChangeDelayValue", L"Change the zoom at most every", { 2, 5, 15, 45 },
+                       numbers({ 2, 5, 15, 45 }, L" s"), false)
+                    .If(L"processing\\zoomControl\\quickArChangeZoom", L"false").Slider());
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\reportBars", L"Report cropped bars to the player", false))
+                    .Help(L"How often madVR tells the player; 0 s = after every change"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\reportBarsValue", L"Report cropped bars to the player", { 0, 2, 5, 15, 45 },
+                       numbers({ 0, 2, 5, 15, 45 }, L" s"), false)
+                    .Paired().Slider());
+        }
+
         // --- trade quality for performance (rendering\tradeQuality, global): madVR's own page and order;
         // its hidden copyback / 3dlut options are left out like on madVR's page
         const auto T = [](LPCWSTR id) { return CStringW(L"rendering\\tradeQuality\\") + id; };
@@ -2135,6 +2235,19 @@ namespace
             { L"processing\\enhancements\\adaptiveSharpenStrength", L"5" },
             { L"processing\\enhancements\\adaptiveSharpenLinear", L"true" }, { L"processing\\enhancements\\sharpenAB", L"true" },
             { L"processing\\enhancements\\sharpenABStrength", L"100" }, { L"processing\\enhancements\\sharpenAR", L"true" },
+            { L"processing\\zoomControl\\moveSubs", L"true" }, { L"processing\\zoomControl\\moveSubsUp", L"0" },
+            { L"processing\\zoomControl\\noSmallScaling", L"true" }, { L"processing\\zoomControl\\noSmallScalingValue", L"2" },
+            { L"processing\\zoomControl\\detectBars", L"false" }, { L"processing\\zoomControl\\cropBars", L"false" },
+            { L"processing\\zoomControl\\cropSmallBars", L"false" }, { L"processing\\zoomControl\\reduceBigBars", L"false" },
+            { L"processing\\zoomControl\\reduceBigBarsValue", L"25" }, { L"processing\\zoomControl\\dontCropSubs", L"false" },
+            { L"processing\\zoomControl\\dontCropSubsValue", L"0" }, { L"processing\\zoomControl\\shiftImage", L"false" },
+            { L"processing\\zoomControl\\shiftImageUp", L"1" }, { L"processing\\zoomControl\\cleanBarsBorders", L"false" },
+            { L"processing\\zoomControl\\cleanBarsBordersValue", L"1" }, { L"processing\\zoomControl\\cleanImageBorders", L"false" },
+            { L"processing\\zoomControl\\cleanImageBordersValue", L"1" }, { L"processing\\zoomControl\\arChange", L"false" },
+            { L"processing\\zoomControl\\arChangeValue", L"0" }, { L"processing\\zoomControl\\quickArChange", L"false" },
+            { L"processing\\zoomControl\\quickArChangeZoom", L"false" }, { L"processing\\zoomControl\\quickArChangeZoomValue", L"0" },
+            { L"processing\\zoomControl\\quickArChangeDelayValue", L"2" }, { L"processing\\zoomControl\\reportBars", L"false" },
+            { L"processing\\zoomControl\\reportBarsValue", L"2" },
             { L"rendering\\tradeQuality\\fastSubtitles", L"true" },
             { L"rendering\\tradeQuality\\dxvaChromaWhenDecode", L"true" },
             { L"rendering\\tradeQuality\\dxvaChromaWhenDeint", L"true" },
@@ -2178,6 +2291,7 @@ namespace
             case MvSmoothMotion: return L"madVR  Smooth motion";
             case MvUpRefine: return L"madVR  Upscaling refinement";
             case MvEnhance: return L"madVR  Image enhancements";
+            case MvZoom: return L"madVR  Zoom control";
             case MvModes: return L"madVR  Display modes";
             case MvTradeQuality: return L"madVR  Trade quality for performance";
             default: return L"madVR settings";
@@ -2509,6 +2623,14 @@ bool CTvMenu::MadVrGet(int index, CStringW& value)
         }
         case MvKind::List:
         case MvKind::Int: {
+            if (d.boolList) {
+                BOOL on = FALSE;
+                if (!s->SettingsGetBoolean(path, &on)) {
+                    return false;
+                }
+                value = on ? L"1" : L"0";
+                return true;
+            }
             int v = 0;
             if (!s->SettingsGetInteger(path, &v)) {
                 return false;
@@ -2833,6 +2955,10 @@ void CTvMenu::StepMadVrSetting(int index, int dir, int multiplier)
             } else {
                 pos = std::clamp(pos + dir, 0, n - 1); // lists stop at the ends
             }
+            if (d.boolList) {
+                s->SettingsSetBoolean(path, d.listValues[pos] != 0);
+                break;
+            }
             s->SettingsSetInteger(path, d.listValues[pos]);
             break;
         }
@@ -2872,6 +2998,10 @@ void CTvMenu::StepMadVrSetting(int index, int dir, int multiplier)
                 break;
             }
             s->SettingsSetBoolean(path, cur == L"true" ? FALSE : TRUE);
+            if (d.excludes && cur != L"true") {
+                const CStringW path = d.excludes;
+                s->SettingsSetBoolean(path, false);
+            }
             break;
         default:
             break;
@@ -4443,7 +4573,13 @@ void CTvMenu::MadVrSetRaw(int index, const CStringW& raw)
     switch (MadVrDefs()[index].kind) {
         case MvKind::Bool: s->SettingsSetBoolean(path, raw == L"true" ? TRUE : FALSE); break;
         case MvKind::Int:
-        case MvKind::List: s->SettingsSetInteger(path, _wtoi(raw)); break;
+        case MvKind::List:
+            if (MadVrDefs()[index].boolList) {
+                s->SettingsSetBoolean(path, _wtoi(raw) != 0);
+                break;
+            }
+            s->SettingsSetInteger(path, _wtoi(raw));
+            break;
         case MvKind::Choice: s->SettingsSetString(path, raw); break;
         default: break;
     }
@@ -7333,6 +7469,7 @@ void CTvMenu::BuildRowsContent()
                 }
                 addSub(MvEnhance, L"Image enhancements"); // madVR's order: on the picture's own size, then upscaling
                 addSub(MvUpRefine, L"Upscaling refinement");
+                addSub(MvZoom, L"Zoom control");
                 addSettings(MvSmoothMotion); // one on / off + mode row: right here, no submenu
                 addSub(MvTradeQuality, L"Trade quality for performance");
                 const int tradeOn = MadVrTradeQualityCount(m_pMadVr);
@@ -8216,7 +8353,11 @@ void CTvMenu::PickChoice(int index)
             if (s && d.kind == MvKind::Choice && value >= 0 && value < static_cast<int>(d.values.size())) {
                 s->SettingsSetString(path, d.values[value].value);
             } else if (s && d.kind == MvKind::List) {
-                s->SettingsSetInteger(path, value);
+                if (d.boolList) {
+                    s->SettingsSetBoolean(path, value != 0);
+                } else {
+                    s->SettingsSetInteger(path, value);
+                }
             }
         }
     }

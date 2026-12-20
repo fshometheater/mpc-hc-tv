@@ -3044,3 +3044,102 @@ msgstr "Απόσταση από αριστερά / δεξιά"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "Απόσταση των υποτίτλων από αριστερά και δεξιά. Με μεγαλύτερη απόσταση οι μεγάλες γραμμές αλλάζουν νωρίτερα"
+
+msgid "Zoom control"
+msgstr "Έλεγχος ζουμ"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Έλεγχος ζουμ"
+
+msgid "Move subtitles"
+msgstr "Μετακίνηση υποτίτλων"
+
+msgid "To the bottom of the screen"
+msgstr "Στο κάτω μέρος της οθόνης"
+
+msgid "To the top of the screen"
+msgstr "Στο πάνω μέρος της οθόνης"
+
+msgid "Into the active picture"
+msgstr "Μέσα στην ενεργή εικόνα"
+
+msgid "No scaling for small size changes"
+msgstr "Χωρίς κλιμάκωση σε μικρές αλλαγές"
+
+msgid "Black bars"
+msgstr "Μαύρες μπάρες"
+
+msgid "Detect black bars in the video"
+msgstr "Εντοπισμός μαύρων μπαρών στο βίντεο"
+
+msgid "Crop black bars"
+msgstr "Περικοπή μαύρων μπαρών"
+
+msgid "Zoom small black bars away"
+msgstr "Απαλοιφή μικρών μπαρών με ζουμ"
+
+msgid "Reduce big black bars"
+msgstr "Μείωση μεγάλων μαύρων μπαρών"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Διατήρηση μπαρών με υπότιτλους"
+
+msgid "Shift the picture"
+msgstr "Μετατόπιση εικόνας"
+
+msgid "Clean up black bar borders"
+msgstr "Καθαρισμός άκρων μαύρων μπαρών"
+
+msgid "Clean up picture borders"
+msgstr "Καθαρισμός άκρων εικόνας"
+
+msgid "Changing black bars"
+msgstr "Μαύρες μπάρες που αλλάζουν"
+
+msgid "One zoom for the whole video"
+msgstr "Ένα ζουμ για όλο το βίντεο"
+
+msgid "Limit quick changes"
+msgstr "Περιορισμός γρήγορων αλλαγών"
+
+msgid "One common zoom"
+msgstr "Ένα κοινό ζουμ"
+
+msgid "Change the zoom at most every"
+msgstr "Αλλαγή ζουμ το πολύ κάθε"
+
+msgid "Report cropped bars to the player"
+msgstr "Αναφορά κομμένων μπαρών στο πρόγραμμα"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Πού βάζει το madVR τους υπότιτλους που μετακινούνται"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Δεν κλιμακώνει την εικόνα όταν το μέγεθος θα άλλαζε μόνο τόσες γραμμές"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Βρίσκει μαύρες μπάρες που είναι μέρος του βίντεο· χρειάζεται αποκωδικοποιητή copy-back ή λογισμικού"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Μεγεθύνει μέχρι οι μπάρες να μικρύνουν τόσο· 100 % = χωρίς μπάρες"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Πόσο μένουν οι μπάρες μετά από υπότιτλο που είναι μέρος του βίντεο"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Κόβει τόσες γραμμές της εικόνας δίπλα σε μαύρη μπάρα"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Κόβει τόσες γραμμές και στις 4 πλευρές της εικόνας"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Αν αλλάζουν οι μπάρες: 0 % δεν χάνεται εικόνα, 100 % χωρίς μπάρες"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Αν οι μπάρες αλλάζουν γρήγορα μπρος-πίσω: ένα κοινό ζουμ ή λιγότερες αλλαγές"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Για γρήγορες αλλαγές: 0 % δεν χάνεται εικόνα, 100 % χωρίς μπάρες"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Κάθε πότε ενημερώνει το madVR το πρόγραμμα· 0 s = μετά από κάθε αλλαγή"

@@ -3044,3 +3044,102 @@ msgstr "Razdalja z leve / desne"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "Razdalja podnapisov od levega in desnega roba. Večja razdalja prej prelomi dolge vrstice"
+
+msgid "Zoom control"
+msgstr "Nadzor povečave"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Nadzor povečave"
+
+msgid "Move subtitles"
+msgstr "Premakni podnapise"
+
+msgid "To the bottom of the screen"
+msgstr "Na dno zaslona"
+
+msgid "To the top of the screen"
+msgstr "Na vrh zaslona"
+
+msgid "Into the active picture"
+msgstr "V aktivno sliko"
+
+msgid "No scaling for small size changes"
+msgstr "Brez spreminjanja velikosti pri malih razlikah"
+
+msgid "Black bars"
+msgstr "Črne proge"
+
+msgid "Detect black bars in the video"
+msgstr "Zaznaj črne proge v videu"
+
+msgid "Crop black bars"
+msgstr "Obreži črne proge"
+
+msgid "Zoom small black bars away"
+msgstr "Odstrani majhne proge s povečavo"
+
+msgid "Reduce big black bars"
+msgstr "Zmanjšaj velike črne proge"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Ohrani proge s podnapisi"
+
+msgid "Shift the picture"
+msgstr "Zamakni sliko"
+
+msgid "Clean up black bar borders"
+msgstr "Očisti robove črnih prog"
+
+msgid "Clean up picture borders"
+msgstr "Očisti robove slike"
+
+msgid "Changing black bars"
+msgstr "Spreminjajoče se črne proge"
+
+msgid "One zoom for the whole video"
+msgstr "Ena povečava za ves video"
+
+msgid "Limit quick changes"
+msgstr "Omeji hitre spremembe"
+
+msgid "One common zoom"
+msgstr "Ena skupna povečava"
+
+msgid "Change the zoom at most every"
+msgstr "Spremeni povečavo največ vsakih"
+
+msgid "Report cropped bars to the player"
+msgstr "Sporoči predvajalniku obrezane proge"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Kam madVR postavi podnapise, ki jih je mogoče premakniti"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Ne spreminja velikosti slike, če bi se spremenila le za toliko vrstic"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Najde črne proge, ki so del videa; potrebuje dekodirnik copy-back ali programski"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Povečuje, dokler proge niso toliko manjše; 100 % = brez prog"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Kako dolgo proge ostanejo po podnapisu v njih, ki je del videa"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Obreže toliko vrstic slike ob črni progi"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Obreže toliko vrstic na vseh 4 straneh slike"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Če se proge spreminjajo: 0 % ne izgubi slike, 100 % brez prog"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Če se proge hitro menjajo sem in tja: ena skupna povečava ali manj sprememb"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Pri hitrih spremembah: 0 % ne izgubi slike, 100 % brez prog"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Kako pogosto madVR obvesti predvajalnik; 0 s = po vsaki spremembi"

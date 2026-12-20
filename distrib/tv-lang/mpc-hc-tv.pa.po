@@ -3044,3 +3044,102 @@ msgstr "ਖੱਬੇ / ਸੱਜੇ ਤੋਂ ਦੂਰੀ"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "ਖੱਬੇ ਅਤੇ ਸੱਜੇ ਤੋਂ ਉਪਸਿਰਲੇਖਾਂ ਦੀ ਦੂਰੀ। ਦੂਰੀ ਵੱਧ ਹੋਣ ਤੇ ਲੰਮੀਆਂ ਲਾਈਨਾਂ ਪਹਿਲਾਂ ਟੁੱਟਦੀਆਂ ਹਨ"
+
+msgid "Zoom control"
+msgstr "ਜ਼ੂਮ ਕੰਟਰੋਲ"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  ਜ਼ੂਮ ਕੰਟਰੋਲ"
+
+msgid "Move subtitles"
+msgstr "ਉਪਸਿਰਲੇਖ ਹਿਲਾਓ"
+
+msgid "To the bottom of the screen"
+msgstr "ਸਕਰੀਨ ਦੇ ਹੇਠਾਂ"
+
+msgid "To the top of the screen"
+msgstr "ਸਕਰੀਨ ਦੇ ਉੱਪਰ"
+
+msgid "Into the active picture"
+msgstr "ਸਰਗਰਮ ਤਸਵੀਰ ਦੇ ਅੰਦਰ"
+
+msgid "No scaling for small size changes"
+msgstr "ਛੋਟੀ ਤਬਦੀਲੀ ਤੇ ਸਕੇਲਿੰਗ ਨਹੀਂ"
+
+msgid "Black bars"
+msgstr "ਕਾਲੀਆਂ ਪੱਟੀਆਂ"
+
+msgid "Detect black bars in the video"
+msgstr "ਵੀਡੀਓ ਵਿੱਚ ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਲੱਭੋ"
+
+msgid "Crop black bars"
+msgstr "ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਕੱਟੋ"
+
+msgid "Zoom small black bars away"
+msgstr "ਛੋਟੀਆਂ ਪੱਟੀਆਂ ਜ਼ੂਮ ਨਾਲ ਹਟਾਓ"
+
+msgid "Reduce big black bars"
+msgstr "ਵੱਡੀਆਂ ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਘਟਾਓ"
+
+msgid "Keep bars with subtitles visible"
+msgstr "ਉਪਸਿਰਲੇਖਾਂ ਵਾਲੀਆਂ ਪੱਟੀਆਂ ਰੱਖੋ"
+
+msgid "Shift the picture"
+msgstr "ਤਸਵੀਰ ਖਿਸਕਾਓ"
+
+msgid "Clean up black bar borders"
+msgstr "ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਦੇ ਕਿਨਾਰੇ ਸਾਫ਼ ਕਰੋ"
+
+msgid "Clean up picture borders"
+msgstr "ਤਸਵੀਰ ਦੇ ਕਿਨਾਰੇ ਸਾਫ਼ ਕਰੋ"
+
+msgid "Changing black bars"
+msgstr "ਬਦਲਦੀਆਂ ਕਾਲੀਆਂ ਪੱਟੀਆਂ"
+
+msgid "One zoom for the whole video"
+msgstr "ਪੂਰੀ ਵੀਡੀਓ ਲਈ ਇੱਕ ਜ਼ੂਮ"
+
+msgid "Limit quick changes"
+msgstr "ਤੇਜ਼ ਤਬਦੀਲੀਆਂ ਸੀਮਤ ਕਰੋ"
+
+msgid "One common zoom"
+msgstr "ਇੱਕ ਸਾਂਝਾ ਜ਼ੂਮ"
+
+msgid "Change the zoom at most every"
+msgstr "ਜ਼ੂਮ ਵੱਧ ਤੋਂ ਵੱਧ ਬਦਲੋ ਹਰ"
+
+msgid "Report cropped bars to the player"
+msgstr "ਕੱਟੀਆਂ ਪੱਟੀਆਂ ਬਾਰੇ ਪਲੇਅਰ ਨੂੰ ਦੱਸੋ"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "madVR ਹਿਲਾਏ ਜਾ ਸਕਣ ਵਾਲੇ ਉਪਸਿਰਲੇਖ ਕਿੱਥੇ ਰੱਖਦਾ ਹੈ"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "ਜੇ ਆਕਾਰ ਸਿਰਫ਼ ਇੰਨੀਆਂ ਲਾਈਨਾਂ ਬਦਲੇ ਤਾਂ ਤਸਵੀਰ ਸਕੇਲ ਨਹੀਂ ਕਰਦਾ"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "ਵੀਡੀਓ ਦਾ ਹਿੱਸਾ ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਲੱਭਦਾ ਹੈ; copy-back ਜਾਂ ਸਾਫਟਵੇਅਰ ਡੀਕੋਡਰ ਚਾਹੀਦਾ ਹੈ"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "ਪੱਟੀਆਂ ਇੰਨੀਆਂ ਛੋਟੀਆਂ ਹੋਣ ਤੱਕ ਜ਼ੂਮ ਕਰਦਾ ਹੈ; 100 % = ਕੋਈ ਪੱਟੀ ਨਹੀਂ"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "ਵੀਡੀਓ ਦਾ ਹਿੱਸਾ ਉਪਸਿਰਲੇਖ ਦਿਸਣ ਤੋਂ ਬਾਅਦ ਪੱਟੀਆਂ ਕਿੰਨਾ ਚਿਰ ਰਹਿੰਦੀਆਂ ਹਨ"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "ਕਾਲੀ ਪੱਟੀ ਕੋਲ ਤਸਵੀਰ ਦੀਆਂ ਇੰਨੀਆਂ ਲਾਈਨਾਂ ਕੱਟਦਾ ਹੈ"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "ਤਸਵੀਰ ਦੇ 4 ਪਾਸਿਆਂ ਤੋਂ ਇੰਨੀਆਂ ਲਾਈਨਾਂ ਕੱਟਦਾ ਹੈ"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "ਜੇ ਪੱਟੀਆਂ ਬਦਲਣ: 0 % ਤਸਵੀਰ ਨਹੀਂ ਗੁਆਉਂਦਾ, 100 % ਕੋਈ ਪੱਟੀ ਨਹੀਂ"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "ਜੇ ਪੱਟੀਆਂ ਤੇਜ਼ੀ ਨਾਲ ਅੱਗੇ-ਪਿੱਛੇ ਬਦਲਣ: ਇੱਕ ਸਾਂਝਾ ਜ਼ੂਮ ਜਾਂ ਘੱਟ ਤਬਦੀਲੀਆਂ"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "ਤੇਜ਼ ਤਬਦੀਲੀਆਂ ਲਈ: 0 % ਤਸਵੀਰ ਨਹੀਂ ਗੁਆਉਂਦਾ, 100 % ਕੋਈ ਪੱਟੀ ਨਹੀਂ"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "madVR ਪਲੇਅਰ ਨੂੰ ਕਿੰਨੀ ਵਾਰ ਦੱਸਦਾ ਹੈ; 0 s = ਹਰ ਤਬਦੀਲੀ ਤੋਂ ਬਾਅਦ"

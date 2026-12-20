@@ -3044,3 +3044,102 @@ msgstr "Відстань зліва / справа"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "Відстань субтитрів від лівого і правого краю. Що вона більша, то раніше переносяться довгі рядки"
+
+msgid "Zoom control"
+msgstr "Керування масштабом"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Керування масштабом"
+
+msgid "Move subtitles"
+msgstr "Переміщувати субтитри"
+
+msgid "To the bottom of the screen"
+msgstr "Униз екрана"
+
+msgid "To the top of the screen"
+msgstr "Угору екрана"
+
+msgid "Into the active picture"
+msgstr "В активну частину зображення"
+
+msgid "No scaling for small size changes"
+msgstr "Не масштабувати малі зміни"
+
+msgid "Black bars"
+msgstr "Чорні смуги"
+
+msgid "Detect black bars in the video"
+msgstr "Знаходити чорні смуги у відео"
+
+msgid "Crop black bars"
+msgstr "Обрізати чорні смуги"
+
+msgid "Zoom small black bars away"
+msgstr "Прибирати малі смуги масштабом"
+
+msgid "Reduce big black bars"
+msgstr "Зменшувати великі чорні смуги"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Залишати смуги з субтитрами"
+
+msgid "Shift the picture"
+msgstr "Зсунути зображення"
+
+msgid "Clean up black bar borders"
+msgstr "Очищати краї чорних смуг"
+
+msgid "Clean up picture borders"
+msgstr "Очищати краї зображення"
+
+msgid "Changing black bars"
+msgstr "Змінні чорні смуги"
+
+msgid "One zoom for the whole video"
+msgstr "Один масштаб на все відео"
+
+msgid "Limit quick changes"
+msgstr "Обмежити швидкі зміни"
+
+msgid "One common zoom"
+msgstr "Один спільний масштаб"
+
+msgid "Change the zoom at most every"
+msgstr "Змінювати масштаб не частіше ніж раз на"
+
+msgid "Report cropped bars to the player"
+msgstr "Повідомляти програвач про обрізані смуги"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Куди madVR ставить субтитри, які можна перемістити"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Не масштабує зображення, якщо розмір зміниться лише на стільки рядків"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Знаходить чорні смуги, які є частиною відео; потрібен декодер copy-back або програмний"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Збільшує, доки смуги не стануть настільки меншими; 100 % = без смуг"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Скільки смуги залишаються після субтитра в них, який є частиною відео"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Обрізає стільки рядків зображення біля чорної смуги"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Обрізає стільки рядків з усіх 4 боків зображення"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Якщо смуги змінюються: 0 % нічого не втрачає, 100 % без смуг"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Якщо смуги швидко змінюються туди й назад: один спільний масштаб або рідші зміни"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Для швидких змін: 0 % нічого не втрачає, 100 % без смуг"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Як часто madVR повідомляє програвач; 0 s = після кожної зміни"

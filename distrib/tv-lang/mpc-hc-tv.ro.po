@@ -3044,3 +3044,102 @@ msgstr "Distanța din stânga / dreapta"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "Distanța subtitrărilor față de stânga și dreapta. O distanță mai mare rupe mai devreme rândurile lungi"
+
+msgid "Zoom control"
+msgstr "Controlul zoomului"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Controlul zoomului"
+
+msgid "Move subtitles"
+msgstr "Mută subtitrările"
+
+msgid "To the bottom of the screen"
+msgstr "În partea de jos a ecranului"
+
+msgid "To the top of the screen"
+msgstr "În partea de sus a ecranului"
+
+msgid "Into the active picture"
+msgstr "În imaginea activă"
+
+msgid "No scaling for small size changes"
+msgstr "Fără scalare la schimbări mici"
+
+msgid "Black bars"
+msgstr "Benzi negre"
+
+msgid "Detect black bars in the video"
+msgstr "Detectează benzile negre din video"
+
+msgid "Crop black bars"
+msgstr "Taie benzile negre"
+
+msgid "Zoom small black bars away"
+msgstr "Elimină cu zoom benzile mici"
+
+msgid "Reduce big black bars"
+msgstr "Micșorează benzile negre mari"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Păstrează benzile cu subtitrări"
+
+msgid "Shift the picture"
+msgstr "Deplasează imaginea"
+
+msgid "Clean up black bar borders"
+msgstr "Curăță marginile benzilor negre"
+
+msgid "Clean up picture borders"
+msgstr "Curăță marginile imaginii"
+
+msgid "Changing black bars"
+msgstr "Benzi negre care se schimbă"
+
+msgid "One zoom for the whole video"
+msgstr "Un singur zoom pentru tot videoul"
+
+msgid "Limit quick changes"
+msgstr "Limitează schimbările rapide"
+
+msgid "One common zoom"
+msgstr "Un zoom comun"
+
+msgid "Change the zoom at most every"
+msgstr "Schimbă zoomul cel mult la fiecare"
+
+msgid "Report cropped bars to the player"
+msgstr "Anunță playerul despre benzile tăiate"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Unde pune madVR subtitrările care pot fi mutate"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Nu scalează imaginea dacă dimensiunea s-ar schimba doar cu atâtea linii"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Găsește benzile negre care fac parte din video; necesită un decodor copy-back sau software"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Mărește până când benzile sunt cu atât mai mici; 100 % = fără benzi"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Cât rămân benzile după o subtitrare din ele care face parte din video"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Taie atâtea linii din imagine lângă o bandă neagră"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Taie atâtea linii pe toate cele 4 laturi ale imaginii"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Dacă benzile se schimbă: 0 % nu pierde imagine, 100 % fără benzi"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Dacă benzile se schimbă rapid înainte și înapoi: un zoom comun sau mai puține schimbări"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Pentru schimbări rapide: 0 % nu pierde imagine, 100 % fără benzi"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Cât de des anunță madVR playerul; 0 s = după fiecare schimbare"

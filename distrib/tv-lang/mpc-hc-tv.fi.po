@@ -3044,3 +3044,102 @@ msgstr "Etäisyys vasemmalta / oikealta"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "Tekstitysten etäisyys vasemmasta ja oikeasta reunasta. Suurempi etäisyys rivittää pitkät rivit aiemmin"
+
+msgid "Zoom control"
+msgstr "Zoomauksen hallinta"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Zoomauksen hallinta"
+
+msgid "Move subtitles"
+msgstr "Siirrä tekstityksiä"
+
+msgid "To the bottom of the screen"
+msgstr "Näytön alareunaan"
+
+msgid "To the top of the screen"
+msgstr "Näytön yläreunaan"
+
+msgid "Into the active picture"
+msgstr "Aktiivisen kuvan sisään"
+
+msgid "No scaling for small size changes"
+msgstr "Ei skaalausta pienissä koon muutoksissa"
+
+msgid "Black bars"
+msgstr "Mustat palkit"
+
+msgid "Detect black bars in the video"
+msgstr "Tunnista videon mustat palkit"
+
+msgid "Crop black bars"
+msgstr "Rajaa mustat palkit pois"
+
+msgid "Zoom small black bars away"
+msgstr "Zoomaa pienet mustat palkit pois"
+
+msgid "Reduce big black bars"
+msgstr "Pienennä suuria mustia palkkeja"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Säilytä palkit, joissa on tekstitys"
+
+msgid "Shift the picture"
+msgstr "Siirrä kuvaa"
+
+msgid "Clean up black bar borders"
+msgstr "Siisti mustien palkkien reunat"
+
+msgid "Clean up picture borders"
+msgstr "Siisti kuvan reunat"
+
+msgid "Changing black bars"
+msgstr "Muuttuvat mustat palkit"
+
+msgid "One zoom for the whole video"
+msgstr "Yksi zoomaus koko videolle"
+
+msgid "Limit quick changes"
+msgstr "Rajoita nopeita muutoksia"
+
+msgid "One common zoom"
+msgstr "Yksi yhteinen zoomaus"
+
+msgid "Change the zoom at most every"
+msgstr "Muuta zoomausta enintään joka"
+
+msgid "Report cropped bars to the player"
+msgstr "Ilmoita rajatut palkit soittimelle"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Mihin madVR sijoittaa siirrettävät tekstitykset"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Ei skaalaa kuvaa, jos koko muuttuisi vain näin monta riviä"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Löytää mustat palkit, jotka ovat osa videota; vaatii copy-back- tai ohjelmistodekooderin"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Zoomaa, kunnes palkit ovat tämän verran pienemmät; 100 % = ei palkkeja"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Kuinka kauan palkit säilyvät niissä näkyneen, videoon kuuluvan tekstityksen jälkeen"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Rajaa näin monta riviä kuvasta mustan palkin vierestä"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Rajaa näin monta riviä kuvan kaikilta 4 sivulta"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Jos palkit muuttuvat: 0 % ei menetä kuvaa, 100 % ei näytä palkkeja"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Jos palkit vaihtuvat nopeasti edestakaisin: yksi yhteinen zoomaus tai vähemmän muutoksia"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Nopeissa muutoksissa: 0 % ei menetä kuvaa, 100 % ei näytä palkkeja"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Kuinka usein madVR ilmoittaa soittimelle; 0 s = jokaisen muutoksen jälkeen"

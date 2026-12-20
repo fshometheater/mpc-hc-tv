@@ -3044,3 +3044,102 @@ msgstr "与左侧 / 右侧的距离"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "字幕到左侧和右侧的距离。距离越大，长行越早换行"
+
+msgid "Zoom control"
+msgstr "缩放控制"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  缩放控制"
+
+msgid "Move subtitles"
+msgstr "移动字幕"
+
+msgid "To the bottom of the screen"
+msgstr "到屏幕底部"
+
+msgid "To the top of the screen"
+msgstr "到屏幕顶部"
+
+msgid "Into the active picture"
+msgstr "到有效画面内"
+
+msgid "No scaling for small size changes"
+msgstr "尺寸变化很小时不缩放"
+
+msgid "Black bars"
+msgstr "黑边"
+
+msgid "Detect black bars in the video"
+msgstr "检测视频中的黑边"
+
+msgid "Crop black bars"
+msgstr "裁剪黑边"
+
+msgid "Zoom small black bars away"
+msgstr "放大以去除小黑边"
+
+msgid "Reduce big black bars"
+msgstr "缩小大黑边"
+
+msgid "Keep bars with subtitles visible"
+msgstr "保留有字幕的黑边"
+
+msgid "Shift the picture"
+msgstr "移动画面"
+
+msgid "Clean up black bar borders"
+msgstr "清理黑边交界处"
+
+msgid "Clean up picture borders"
+msgstr "清理画面边缘"
+
+msgid "Changing black bars"
+msgstr "变化的黑边"
+
+msgid "One zoom for the whole video"
+msgstr "整个视频使用一个缩放"
+
+msgid "Limit quick changes"
+msgstr "限制快速变化"
+
+msgid "One common zoom"
+msgstr "一个共用缩放"
+
+msgid "Change the zoom at most every"
+msgstr "更改缩放的最短间隔"
+
+msgid "Report cropped bars to the player"
+msgstr "向播放器报告裁剪的黑边"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "madVR 将可移动的字幕放在哪里"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "尺寸只相差这么多行时不缩放画面"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "查找属于视频一部分的黑边；需要 copy-back 或软件解码器"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "放大直到黑边缩小这么多；100 % = 没有黑边"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "黑边中出现属于视频一部分的字幕后，黑边保留多久"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "裁剪画面与黑边相接处这么多行"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "裁剪画面四边这么多行"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "黑边变化时：0 % 不损失画面，100 % 不显示黑边"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "黑边快速来回变化时：一个共用缩放，或减少变化"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "快速变化时：0 % 不损失画面，100 % 不显示黑边"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "madVR 通知播放器的频率；0 s = 每次变化后"

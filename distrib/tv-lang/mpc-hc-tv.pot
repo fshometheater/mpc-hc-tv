@@ -3042,3 +3042,102 @@ msgstr ""
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr ""
+
+msgid "Zoom control"
+msgstr ""
+
+msgid "madVR  Zoom control"
+msgstr ""
+
+msgid "Move subtitles"
+msgstr ""
+
+msgid "To the bottom of the screen"
+msgstr ""
+
+msgid "To the top of the screen"
+msgstr ""
+
+msgid "Into the active picture"
+msgstr ""
+
+msgid "No scaling for small size changes"
+msgstr ""
+
+msgid "Black bars"
+msgstr ""
+
+msgid "Detect black bars in the video"
+msgstr ""
+
+msgid "Crop black bars"
+msgstr ""
+
+msgid "Zoom small black bars away"
+msgstr ""
+
+msgid "Reduce big black bars"
+msgstr ""
+
+msgid "Keep bars with subtitles visible"
+msgstr ""
+
+msgid "Shift the picture"
+msgstr ""
+
+msgid "Clean up black bar borders"
+msgstr ""
+
+msgid "Clean up picture borders"
+msgstr ""
+
+msgid "Changing black bars"
+msgstr ""
+
+msgid "One zoom for the whole video"
+msgstr ""
+
+msgid "Limit quick changes"
+msgstr ""
+
+msgid "One common zoom"
+msgstr ""
+
+msgid "Change the zoom at most every"
+msgstr ""
+
+msgid "Report cropped bars to the player"
+msgstr ""
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr ""
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr ""
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr ""
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr ""
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr ""
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr ""
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr ""
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr ""
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr ""
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr ""
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr ""

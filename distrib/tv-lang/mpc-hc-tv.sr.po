@@ -3044,3 +3044,102 @@ msgstr "Удаљеност слева / здесна"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "Удаљеност титлова од леве и десне ивице. Већа удаљеност раније прелама дуге редове"
+
+msgid "Zoom control"
+msgstr "Контрола зума"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Контрола зума"
+
+msgid "Move subtitles"
+msgstr "Помери титлове"
+
+msgid "To the bottom of the screen"
+msgstr "На дно екрана"
+
+msgid "To the top of the screen"
+msgstr "На врх екрана"
+
+msgid "Into the active picture"
+msgstr "У активну слику"
+
+msgid "No scaling for small size changes"
+msgstr "Без скалирања код малих промена"
+
+msgid "Black bars"
+msgstr "Црне траке"
+
+msgid "Detect black bars in the video"
+msgstr "Откриј црне траке у видеу"
+
+msgid "Crop black bars"
+msgstr "Исеци црне траке"
+
+msgid "Zoom small black bars away"
+msgstr "Уклони мале црне траке зумом"
+
+msgid "Reduce big black bars"
+msgstr "Смањи велике црне траке"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Задржи траке са титловима"
+
+msgid "Shift the picture"
+msgstr "Помери слику"
+
+msgid "Clean up black bar borders"
+msgstr "Очисти ивице црних трака"
+
+msgid "Clean up picture borders"
+msgstr "Очисти ивице слике"
+
+msgid "Changing black bars"
+msgstr "Променљиве црне траке"
+
+msgid "One zoom for the whole video"
+msgstr "Један зум за цео видео"
+
+msgid "Limit quick changes"
+msgstr "Ограничи брзе промене"
+
+msgid "One common zoom"
+msgstr "Један заједнички зум"
+
+msgid "Change the zoom at most every"
+msgstr "Мењај зум највише сваких"
+
+msgid "Report cropped bars to the player"
+msgstr "Јави плејеру за исечене траке"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Где madVR ставља титлове који могу да се помере"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Не скалира слику ако би се њена величина променила само за оволико линија"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Проналази црне траке које су део видеа; треба copy-back или софтверски декодер"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Зумира док траке не буду оволико мање; 100 % = без трака"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Колико дуго траке остају после титла у њима који је део видеа"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Сече оволико линија слике уз црну траку"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Сече оволико линија са све 4 стране слике"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Ако се траке мењају: 0 % не губи слику, 100 % без трака"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Ако се траке брзо мењају тамо-амо: један заједнички зум или мање промена"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "За брзе промене: 0 % не губи слику, 100 % без трака"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Колико често madVR јавља плејеру; 0 с = после сваке промене"

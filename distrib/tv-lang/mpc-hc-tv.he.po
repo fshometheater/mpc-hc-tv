@@ -3044,3 +3044,102 @@ msgstr "מרחק משמאל / מימין"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "מרחק הכתוביות משמאל ומימין. מרחק גדול יותר שובר שורות ארוכות מוקדם יותר"
+
+msgid "Zoom control"
+msgstr "בקרת זום"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  בקרת זום"
+
+msgid "Move subtitles"
+msgstr "הזזת כתוביות"
+
+msgid "To the bottom of the screen"
+msgstr "לתחתית המסך"
+
+msgid "To the top of the screen"
+msgstr "לראש המסך"
+
+msgid "Into the active picture"
+msgstr "לתוך התמונה הפעילה"
+
+msgid "No scaling for small size changes"
+msgstr "ללא שינוי קנה מידה בשינויים קטנים"
+
+msgid "Black bars"
+msgstr "פסים שחורים"
+
+msgid "Detect black bars in the video"
+msgstr "זיהוי פסים שחורים בווידאו"
+
+msgid "Crop black bars"
+msgstr "חיתוך פסים שחורים"
+
+msgid "Zoom small black bars away"
+msgstr "הסרת פסים שחורים קטנים בזום"
+
+msgid "Reduce big black bars"
+msgstr "הקטנת פסים שחורים גדולים"
+
+msgid "Keep bars with subtitles visible"
+msgstr "השארת פסים עם כתוביות"
+
+msgid "Shift the picture"
+msgstr "הסטת התמונה"
+
+msgid "Clean up black bar borders"
+msgstr "ניקוי שולי הפסים השחורים"
+
+msgid "Clean up picture borders"
+msgstr "ניקוי שולי התמונה"
+
+msgid "Changing black bars"
+msgstr "פסים שחורים משתנים"
+
+msgid "One zoom for the whole video"
+msgstr "זום אחד לכל הווידאו"
+
+msgid "Limit quick changes"
+msgstr "הגבלת שינויים מהירים"
+
+msgid "One common zoom"
+msgstr "זום משותף אחד"
+
+msgid "Change the zoom at most every"
+msgstr "שינוי הזום לכל היותר כל"
+
+msgid "Report cropped bars to the player"
+msgstr "דיווח לנגן על פסים שנחתכו"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "היכן madVR ממקם כתוביות שניתן להזיז"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "לא משנה את גודל התמונה כשההבדל הוא רק מספר השורות הזה"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "מוצא פסים שחורים שהם חלק מהווידאו; דורש מפענח copy-back או תוכנה"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "מגדיל עד שהפסים קטנים בשיעור הזה; 100 % = ללא פסים"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "כמה זמן הפסים נשארים אחרי כתובית בתוכם שהיא חלק מהווידאו"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "חותך מספר שורות זה מהתמונה ליד פס שחור"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "חותך מספר שורות זה מכל 4 צדי התמונה"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "אם הפסים משתנים: 0 % לא מאבד תמונה, 100 % ללא פסים"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "אם הפסים משתנים במהירות הלוך ושוב: זום משותף אחד או פחות שינויים"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "לשינויים מהירים: 0 % לא מאבד תמונה, 100 % ללא פסים"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "כל כמה זמן madVR מדווח לנגן; 0 s = אחרי כל שינוי"

@@ -338,9 +338,9 @@ with no recent file (or history off) it opens File > Quick Open.
   repository is private for now, so the check fails quietly until it is public.
 
 ### Version numbers
-- This build has its own version, **MPC-HC TV 0.3.1**, in `include/version_tv.h`. It is shown as
-  "MPC-HC 2.8.7 TV 0.3.1": the installer file `MPC-HC-2.8.7-TV-0.3.1-x64.exe`, Windows' app list
-  ("MPC-HC 2.8.7 TV 0.3.1 (64-bit)"), and Help > About ("MPC-HC TV 0.3.1", MPC-HC's build below).
+- This build has its own version, **MPC-HC TV 0.3.2**, in `include/version_tv.h`. It is shown as
+  "MPC-HC 2.8.7 TV 0.3.2": the installer file `MPC-HC-2.8.7-TV-0.3.2-x64.exe`, Windows' app list
+  ("MPC-HC 2.8.7 TV 0.3.2 (64-bit)"), and Help > About ("MPC-HC TV 0.3.2", MPC-HC's build below).
 - MPC-HC's own version (`include/version.h`, 2.8.7 + git build number) is left as upstream's: the
   language DLLs must match it exactly, the installer uses it for upgrades, and upstream merges change it.
 - **For a release**: raise `MPC_TV_VERSION_PATCH` (0.1.1, 0.1.2 ...; MINOR for bigger steps), build,
@@ -356,7 +356,7 @@ with no recent file (or history off) it opens File > Quick Open.
    `MPC-HC.2.8.7.x86.zip` into `bin\mpc-hc_x86\` (check the SHA-256 GitHub lists).
 3. `powershell -File docs\tools\make-release.ps1 -Platform x64 -OutDir <folder>`, then `-Platform x86`:
    installer + portable zip each (the zip has upstream's files minus CrashReporter), with SHA-256.
-4. Tag `tv-mode` as `<mpc>-tv-<tv>` (e.g. `2.8.7-tv-0.3.1`), push the tag, and
+4. Tag `tv-mode` as `<mpc>-tv-<tv>` (e.g. `2.8.7-tv-0.3.2`), push the tag, and
    `gh release create <tag> --draft --prerelease --verify-tag` with the four files; publish on GitHub.
 5. The release notes end with the unsigned / SmartScreen note and a SHA-256 table of the four files
    (the values `make-release.ps1` prints; GitHub's own digest of each uploaded file must match them).

@@ -202,7 +202,8 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
    layout, fullscreen on open, the dark theme, the TV logo, the TV subtitle style and *Resume the last
    file on start*. It also turns on MPC-HC's *remember file position*; if a media server handles
    resume, untick the box or switch that option off afterwards.
-   The installer can also set a 24-hour clock for TV Mode. The **portable zip** asks the same question on its first
+   The installer can also set a 24-hour clock for TV Mode, and open your video files with MPC-HC TV: tick the box, then
+   confirm it in the Windows settings the last page opens (Windows lets only you choose the default program). The **portable zip** asks the same question on its first
    start; it keeps its settings where an installed MPC-HC does, so answering Yes may change those.
 3. TV Mode stays on from then on. To switch it off or on: View > TV Mode, or View > Presets > **TV**
    (key 5) / **TV Minimal** (key 6, borderless).

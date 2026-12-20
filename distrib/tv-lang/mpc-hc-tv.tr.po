@@ -2989,3 +2989,37 @@ msgstr "HSTM'nin genel karartmasını geri alır"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Kontrast kurtarmayı (HSTM) bu süre boyunca yumuşatır, titremeye karşı"
+
+msgid "About"
+msgstr "Hakkında"
+
+msgid "Build"
+msgstr "Derleme"
+
+msgid "Built on"
+msgstr "Derleme tarihi"
+
+msgid "Settings saved in"
+msgstr "Ayarların kaydedildiği yer"
+
+msgid "Website"
+msgstr "Web sitesi"
+
+msgid "License"
+msgstr "Lisans"
+
+msgid "Components"
+msgstr "Bileşenler"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Graphics card"
+msgstr "Ekran kartı"
+
+msgid "Windows registry"
+msgstr "Windows kayıt defteri"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s taşı   Geri kapat"

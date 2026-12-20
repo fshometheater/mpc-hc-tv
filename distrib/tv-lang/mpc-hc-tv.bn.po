@@ -2989,3 +2989,37 @@ msgstr "HSTM-এর সামগ্রিক অন্ধকার করা ব
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "এই সময় জুড়ে কনট্রাস্ট পুনরুদ্ধার (HSTM) মসৃণ করে, ঝিকিমিকির বিরুদ্ধে"
+
+msgid "About"
+msgstr "সম্পর্কে"
+
+msgid "Build"
+msgstr "বিল্ড"
+
+msgid "Built on"
+msgstr "বিল্ডের তারিখ"
+
+msgid "Settings saved in"
+msgstr "সেটিংস সংরক্ষিত আছে"
+
+msgid "Website"
+msgstr "ওয়েবসাইট"
+
+msgid "License"
+msgstr "লাইসেন্স"
+
+msgid "Components"
+msgstr "উপাদান"
+
+msgid "System"
+msgstr "সিস্টেম"
+
+msgid "Graphics card"
+msgstr "গ্রাফিক্স কার্ড"
+
+msgid "Windows registry"
+msgstr "Windows রেজিস্ট্রি"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s সরান   পিছনে বন্ধ"

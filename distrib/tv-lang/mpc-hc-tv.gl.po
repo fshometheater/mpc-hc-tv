@@ -2989,3 +2989,37 @@ msgstr "Desfai o escurecemento xeral do HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Suaviza a recuperación do contraste (HSTM) durante este tempo, contra o escintileo"
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Build"
+msgstr "Compilación"
+
+msgid "Built on"
+msgstr "Data de compilación"
+
+msgid "Settings saved in"
+msgstr "Axustes gardados en"
+
+msgid "Website"
+msgstr "Sitio web"
+
+msgid "License"
+msgstr "Licenza"
+
+msgid "Components"
+msgstr "Compoñentes"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Graphics card"
+msgstr "Tarxeta gráfica"
+
+msgid "Windows registry"
+msgstr "Rexistro de Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s mover   Atrás saír"

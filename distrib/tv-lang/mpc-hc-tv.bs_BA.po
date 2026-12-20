@@ -2989,3 +2989,37 @@ msgstr "Poništava opšte zatamnjivanje HSTM-om"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Izglađuje oporavak kontrasta (HSTM) kroz ovo vrijeme, protiv treperenja"
+
+msgid "About"
+msgstr "O programu"
+
+msgid "Build"
+msgstr "Verzija izgradnje"
+
+msgid "Built on"
+msgstr "Datum izgradnje"
+
+msgid "Settings saved in"
+msgstr "Postavke se čuvaju u"
+
+msgid "Website"
+msgstr "Web stranica"
+
+msgid "License"
+msgstr "Licenca"
+
+msgid "Components"
+msgstr "Komponente"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Graphics card"
+msgstr "Grafička kartica"
+
+msgid "Windows registry"
+msgstr "Windows registar"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s pomak   Nazad zatvori"

@@ -22,6 +22,7 @@
 #include "TvMenu.h"
 #include "TvTracks.h"
 #include "TvMode.h"
+#include "TvAbout.h"
 #include "TvLang.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
@@ -5469,7 +5470,7 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
                 OpenChild(page, -1);
                 m_crumbs.clear();
                 if (from == Page::OptionsSection || (from == Page::SubStyle && m_subStyleReturn != Page::Subtitles) || from == Page::Choices || from == Page::ColourPicker ||
-                    from == Page::Backup || from == Page::BackupFiles || from == Page::BackupRestore) {
+                    from == Page::Backup || from == Page::BackupFiles || from == Page::BackupRestore || from == Page::About) {
                     m_parent = Page::Main;
                 } else if (from != Page::Bar && from != Page::Main) {
                     m_parent = from == Page::BarAdd ? Page::Bar : back;
@@ -6657,6 +6658,7 @@ void CTvMenu::Back()
             ShowPage(Page::Main, m_nSectionFocus); // the sections are on the Settings page
             break;
         case Page::Backup:
+        case Page::About:
             ShowPage(Page::Main, m_nMainFocus);
             break;
         case Page::BackupFiles:
@@ -6790,6 +6792,12 @@ void CTvMenu::BuildRowsContent()
             reset.text = m_bResetArmed ? L"Press OK again to reset all TV options" : L"Reset TV options to defaults";
             m_rows.push_back(reset);
 
+            Row about;
+            about.kind = RowKind::OpenAbout;
+            about.text = L"About";
+            about.icon = L"\xE946"; // info
+            m_rows.push_back(about);
+
             Row hMore;
             hMore.kind = RowKind::Heading;
             hMore.text = L"Other options";
@@ -6896,6 +6904,19 @@ void CTvMenu::BuildRowsContent()
             sep.data = static_cast<int>(BarButton::Separator);
             sep.text = TvText(L"Separator");
             m_rows.push_back(sep);
+            break;
+        }
+        case Page::About: {
+            // Only read: every row is a note, so the highlight walks them (and scrolls) and OK acts as Back
+            std::vector<TvAboutLine> about;
+            CTvAbout::Build(pMF, RendererName(AfxGetAppSettings().iDSVideoRendererType), about);
+            for (const TvAboutLine& a : about) {
+                Row r;
+                r.kind = a.value.IsEmpty() ? RowKind::Heading : RowKind::Info;
+                r.text = a.text;
+                r.value = a.own ? CStringW(TvText(a.value)) : a.value;
+                m_rows.push_back(r);
+            }
             break;
         }
         case Page::Backup:
@@ -8377,6 +8398,9 @@ void CTvMenu::Activate()
         case RowKind::OpenBackup:
             OpenBackupPage();
             break;
+        case RowKind::OpenAbout:
+            OpenChild(Page::About, 0);
+            break;
         case RowKind::BackupPart:
         case RowKind::BackupKeepDevices:
             AdjustRow(+1); // OK switches it like Left / Right
@@ -9726,7 +9750,8 @@ void CTvMenu::RenderPanel()
     // Settings and TV options: label + value rows, no check column
     const bool isMain = (m_page == Page::Main || m_page == Page::Options || m_page == Page::OptionsSection || m_page == Page::SubStyle ||
                          m_page == Page::MadVR || m_page == Page::Lav || m_page == Page::Video || m_page == Page::Advanced ||
-                         m_page == Page::Quit || m_page == Page::Backup || m_page == Page::BackupFiles || m_page == Page::BackupRestore);
+                         m_page == Page::Quit || m_page == Page::Backup || m_page == Page::BackupFiles || m_page == Page::BackupRestore ||
+                         m_page == Page::About);
     const int count = static_cast<int>(m_rows.size());
     // madVR live-adjust strip: just the focused row, small, at the top of the picture
     const bool compact = m_bMadVrCompact && m_page == Page::MadVR && m_nFocus >= 0 && m_nFocus < count;
@@ -9761,10 +9786,10 @@ void CTvMenu::RenderPanel()
     // (two columns, like madVR's HDR page: nearly the full width)
     const int widthPct = compact ? 50 : cols == 2 ? 112 : m_page == Page::Quit ? 30
                          : (m_page == Page::OptionsSection || m_page == Page::MadVR || m_page == Page::Backup || m_page == Page::BackupFiles ||
-                            m_page == Page::BackupRestore) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle ? 42 : (isMain ? 44 : 50));
+                            m_page == Page::BackupRestore || m_page == Page::About) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle ? 42 : (isMain ? 44 : 50));
     int panelW = std::min(outW - unit, std::max(unit * 12, outW * widthPct / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 120));
     if (!compact && cols == 1 && (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Lav || m_page == Page::MadVR ||
-                                  m_page == Page::Choices)) {
+                                  m_page == Page::Choices || m_page == Page::About)) {
         // Long labels and values (some languages) widen the page so nothing is cut, up to 80 % of the picture:
         // the widest label plus the widest value each option can take. Measured once per page, size and language.
         static intptr_t s_key[5] = {};
@@ -10138,6 +10163,7 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::Video ? L"Video"
                     : m_page == Page::Advanced ? L"Advanced (mouse)"
                     : m_page == Page::Backup ? L"Backup and restore"
+                    : m_page == Page::About ? L"About"
                     : m_page == Page::BackupFiles ? L"Restore from a backup"
                     : m_page == Page::BackupRestore ? L"Restore"
                     : m_page == Page::Chapters ? L"Chapters"
@@ -10524,6 +10550,7 @@ void CTvMenu::RenderPanel()
                 row.kind == RowKind::OpenPicker || row.kind == RowKind::OpenSubStyle || row.kind == RowKind::OpenSection ||
                 row.kind == RowKind::MadVrOpenSub || row.kind == RowKind::OpenLav || row.kind == RowKind::OpenMadVr ||
                 row.kind == RowKind::OpenVideo || row.kind == RowKind::OpenAdvanced || row.kind == RowKind::OpenBackup ||
+                row.kind == RowKind::OpenAbout ||
                 (row.kind == RowKind::BackupOpenList && !CTvMode::IsOn(TvOpt::BackupAsk))) {
                 text += L"  ";
                 text += kChevron;
@@ -10818,6 +10845,8 @@ void CTvMenu::RenderPanel()
         }
     } else if (m_page == Page::Main) {
         hint.Format(TvFmt(L"%s move   %s%s change   OK open   Back return"), kArrowUpDown, kTriLeft, kTriRight);
+    } else if (m_page == Page::About) {
+        hint.Format(TvFmt(L"%s move   Back return"), kArrowUpDown);
     } else if (m_nListenKey >= 0) {
         hint = L"Press the key to use   Back cancel";
     } else if (m_nKeyEditRow >= 0 && m_nKeyTag >= 0) {

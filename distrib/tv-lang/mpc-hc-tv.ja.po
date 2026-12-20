@@ -2989,3 +2989,37 @@ msgstr "HSTM による全体の暗さの増加を打ち消す"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "コントラストの回復 (HSTM) をこの時間でなめらかにし、ちらつきを防ぐ"
+
+msgid "About"
+msgstr "バージョン情報"
+
+msgid "Build"
+msgstr "ビルド"
+
+msgid "Built on"
+msgstr "ビルド日時"
+
+msgid "Settings saved in"
+msgstr "設定の保存先"
+
+msgid "Website"
+msgstr "ウェブサイト"
+
+msgid "License"
+msgstr "ライセンス"
+
+msgid "Components"
+msgstr "コンポーネント"
+
+msgid "System"
+msgstr "システム"
+
+msgid "Graphics card"
+msgstr "グラフィックカード"
+
+msgid "Windows registry"
+msgstr "Windows レジストリ"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s 移動   戻る 閉じる"

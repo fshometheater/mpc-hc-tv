@@ -2989,3 +2989,37 @@ msgstr "Panaikina bendrą HSTM patamsinimą"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Išlygina kontrasto atkūrimą (HSTM) per šį laiką, prieš mirgėjimą"
+
+msgid "About"
+msgstr "Apie"
+
+msgid "Build"
+msgstr "Versija (build)"
+
+msgid "Built on"
+msgstr "Sukūrimo data"
+
+msgid "Settings saved in"
+msgstr "Nustatymai saugomi"
+
+msgid "Website"
+msgstr "Svetainė"
+
+msgid "License"
+msgstr "Licencija"
+
+msgid "Components"
+msgstr "Komponentai"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Graphics card"
+msgstr "Vaizdo plokštė"
+
+msgid "Windows registry"
+msgstr "„Windows“ registras"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s perkelti   Atgal uždaryti"

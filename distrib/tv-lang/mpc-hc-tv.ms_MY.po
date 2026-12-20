@@ -2989,3 +2989,37 @@ msgstr "Membatalkan penggelapan keseluruhan oleh HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Melicinkan pemulihan kontras (HSTM) sepanjang masa ini, untuk mengelakkan kelipan"
+
+msgid "About"
+msgstr "Perihal"
+
+msgid "Build"
+msgstr "Binaan"
+
+msgid "Built on"
+msgstr "Dibina pada"
+
+msgid "Settings saved in"
+msgstr "Tetapan disimpan dalam"
+
+msgid "Website"
+msgstr "Laman web"
+
+msgid "License"
+msgstr "Lesen"
+
+msgid "Components"
+msgstr "Komponen"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Graphics card"
+msgstr "Kad grafik"
+
+msgid "Windows registry"
+msgstr "Pendaftaran Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s pindah   Kembali tutup"

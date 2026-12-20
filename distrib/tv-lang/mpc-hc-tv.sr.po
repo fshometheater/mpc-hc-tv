@@ -2952,7 +2952,7 @@ msgid "Brighter, steadier scenes with bright skies (experimental)"
 msgstr "Светлије, мирније сцене са светлим небом (експериментално)"
 
 msgid "FALL highlight mod value"
-msgstr "Вредност FALL highlight mod"
+msgstr "Вредност FALL хигхлигхт мод"
 
 msgid "Counts detailed pixels more than flat ones such as skies (experimental)"
 msgstr "Детаљне пикселе броји више од равних попут неба (експериментално)"
@@ -2989,3 +2989,37 @@ msgstr "Поништава опште затамњивање HSTM-ом"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Изглађује опоравак контраста (HSTM) током овог времена, против треперења"
+
+msgid "About"
+msgstr "О програму"
+
+msgid "Build"
+msgstr "Верзија изградње"
+
+msgid "Built on"
+msgstr "Датум изградње"
+
+msgid "Settings saved in"
+msgstr "Подешавања се чувају у"
+
+msgid "Website"
+msgstr "Веб-сајт"
+
+msgid "License"
+msgstr "Лиценца"
+
+msgid "Components"
+msgstr "Компоненте"
+
+msgid "System"
+msgstr "Систем"
+
+msgid "Graphics card"
+msgstr "Графичка картица"
+
+msgid "Windows registry"
+msgstr "Windows регистар"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s помак   Назад затвори"

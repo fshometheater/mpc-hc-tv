@@ -2989,3 +2989,37 @@ msgstr "Anula o escurecimento geral do HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Suaviza a recuperação de contraste (HSTM) ao longo deste tempo, contra a cintilação"
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Build"
+msgstr "Compilação"
+
+msgid "Built on"
+msgstr "Compilado em"
+
+msgid "Settings saved in"
+msgstr "Definições guardadas em"
+
+msgid "Website"
+msgstr "Sítio web"
+
+msgid "License"
+msgstr "Licença"
+
+msgid "Components"
+msgstr "Componentes"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Graphics card"
+msgstr "Placa gráfica"
+
+msgid "Windows registry"
+msgstr "Registo do Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s mover   Voltar sair"

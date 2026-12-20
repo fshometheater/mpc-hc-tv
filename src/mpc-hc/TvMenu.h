@@ -89,13 +89,14 @@ private:
                       Quit,     // Quit: Back with nothing open (exit, fullscreen, restart)
                       BarAdd,   // editing the bar in place: the "+" list (hidden buttons, a separator)
                       Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
-                      Choices }; // OK on a setting with several values: the list of them
+                      Choices,  // OK on a setting with several values: the list of them
+                      About };  // Settings > About: versions and the PC (TvAbout)
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
                p == Page::Chapters ||
                p == Page::Video || p == Page::Advanced || p == Page::Backup || p == Page::BackupFiles || p == Page::BackupRestore ||
-               p == Page::Choices;
+               p == Page::Choices || p == Page::About;
     }
     static bool IsInfoPage(Page p) { return p == Page::VideoInfo || p == Page::AudioInfo; }
 
@@ -153,6 +154,7 @@ private:
         BackupRestoreNow, // Restore page: restore the selected items (OK twice)
         ChoiceItem,    // Choices list: one value (data = index in m_choices), OK picks it
         BackupKeepDevices, // Restore page, backup from another PC: keep this PC's audio and display devices (on / off)
+        OpenAbout,     // Settings: About
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {

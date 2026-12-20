@@ -2989,3 +2989,37 @@ msgstr "Cofa ogólne przyciemnienie przez HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Wygładza odzyskiwanie kontrastu (HSTM) w tym czasie, przeciw migotaniu"
+
+msgid "About"
+msgstr "O programie"
+
+msgid "Build"
+msgstr "Kompilacja"
+
+msgid "Built on"
+msgstr "Data kompilacji"
+
+msgid "Settings saved in"
+msgstr "Ustawienia zapisane w"
+
+msgid "Website"
+msgstr "Strona internetowa"
+
+msgid "License"
+msgstr "Licencja"
+
+msgid "Components"
+msgstr "Składniki"
+
+msgid "System"
+msgstr "System"
+
+msgid "Graphics card"
+msgstr "Karta graficzna"
+
+msgid "Windows registry"
+msgstr "Rejestr systemu Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s przesuń   Wstecz wyjdź"

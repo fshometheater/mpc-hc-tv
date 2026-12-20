@@ -2987,3 +2987,37 @@ msgstr ""
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Build"
+msgstr ""
+
+msgid "Built on"
+msgstr ""
+
+msgid "Settings saved in"
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "License"
+msgstr ""
+
+msgid "Components"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
+msgid "Graphics card"
+msgstr ""
+
+msgid "Windows registry"
+msgstr ""
+
+#, c-format
+msgid "%s move   Back return"
+msgstr ""

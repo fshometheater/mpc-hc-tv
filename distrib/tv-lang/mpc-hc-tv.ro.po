@@ -2989,3 +2989,37 @@ msgstr "Anulează întunecarea generală făcută de HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Netezește recuperarea contrastului (HSTM) pe această durată, împotriva pâlpâirii"
+
+msgid "About"
+msgstr "Despre"
+
+msgid "Build"
+msgstr "Compilare"
+
+msgid "Built on"
+msgstr "Data compilării"
+
+msgid "Settings saved in"
+msgstr "Setări salvate în"
+
+msgid "Website"
+msgstr "Site web"
+
+msgid "License"
+msgstr "Licență"
+
+msgid "Components"
+msgstr "Componente"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Graphics card"
+msgstr "Placă video"
+
+msgid "Windows registry"
+msgstr "Registrul Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s mută   Înapoi închide"

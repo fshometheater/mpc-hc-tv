@@ -2989,3 +2989,37 @@ msgstr "HSTM ਵੱਲੋਂ ਕੀਤੇ ਕੁੱਲ ਗੂੜ੍ਹੇਪਨ 
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "ਇਸ ਸਮੇਂ ਦੌਰਾਨ ਕੰਟ੍ਰਾਸਟ ਬਹਾਲੀ (HSTM) ਨੂੰ ਸੁਚਾਰੂ ਕਰਦਾ ਹੈ, ਝਪਕ ਦੇ ਵਿਰੁੱਧ"
+
+msgid "About"
+msgstr "ਇਸ ਬਾਰੇ"
+
+msgid "Build"
+msgstr "ਬਿਲਡ"
+
+msgid "Built on"
+msgstr "ਬਿਲਡ ਦੀ ਮਿਤੀ"
+
+msgid "Settings saved in"
+msgstr "ਸੈਟਿੰਗਾਂ ਇੱਥੇ ਸੰਭਾਲੀਆਂ ਹਨ"
+
+msgid "Website"
+msgstr "ਵੈੱਬਸਾਈਟ"
+
+msgid "License"
+msgstr "ਲਾਇਸੰਸ"
+
+msgid "Components"
+msgstr "ਭਾਗ"
+
+msgid "System"
+msgstr "ਸਿਸਟਮ"
+
+msgid "Graphics card"
+msgstr "ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ"
+
+msgid "Windows registry"
+msgstr "Windows ਰਜਿਸਟਰੀ"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s ਹਿਲਾਓ   ਪਿੱਛੇ ਬੰਦ"

@@ -2989,3 +2989,37 @@ msgstr "HSTM에 의한 전체 어두워짐을 되돌림"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "대비 복구(HSTM)를 이 시간 동안 부드럽게 하여 깜박임을 방지"
+
+msgid "About"
+msgstr "정보"
+
+msgid "Build"
+msgstr "빌드"
+
+msgid "Built on"
+msgstr "빌드 날짜"
+
+msgid "Settings saved in"
+msgstr "설정 저장 위치"
+
+msgid "Website"
+msgstr "웹사이트"
+
+msgid "License"
+msgstr "라이선스"
+
+msgid "Components"
+msgstr "구성 요소"
+
+msgid "System"
+msgstr "시스템"
+
+msgid "Graphics card"
+msgstr "그래픽 카드"
+
+msgid "Windows registry"
+msgstr "Windows 레지스트리"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s 이동   뒤로 나가기"

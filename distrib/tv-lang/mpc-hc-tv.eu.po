@@ -2989,3 +2989,37 @@ msgstr "HSTM-k eragindako iluntze orokorra desegiten du"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Kontrastearen berreskuratzea (HSTM) denbora honetan leuntzen du, distiraren aurka"
+
+msgid "About"
+msgstr "Honi buruz"
+
+msgid "Build"
+msgstr "Konpilazioa"
+
+msgid "Built on"
+msgstr "Konpilazio-data"
+
+msgid "Settings saved in"
+msgstr "Ezarpenak hemen gordetzen dira"
+
+msgid "Website"
+msgstr "Webgunea"
+
+msgid "License"
+msgstr "Lizentzia"
+
+msgid "Components"
+msgstr "Osagaiak"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Graphics card"
+msgstr "Grafiko-txartela"
+
+msgid "Windows registry"
+msgstr "Windowsen erregistroa"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s mugitu   Atzera itxi"

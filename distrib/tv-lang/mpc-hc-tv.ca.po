@@ -2989,3 +2989,37 @@ msgstr "Desfà l'enfosquiment general de l'HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Suavitza la recuperació del contrast (HSTM) durant aquest temps, contra el parpelleig"
+
+msgid "About"
+msgstr "Quant a"
+
+msgid "Build"
+msgstr "Compilació"
+
+msgid "Built on"
+msgstr "Data de compilació"
+
+msgid "Settings saved in"
+msgstr "La configuració es desa a"
+
+msgid "Website"
+msgstr "Lloc web"
+
+msgid "License"
+msgstr "Llicència"
+
+msgid "Components"
+msgstr "Components"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Graphics card"
+msgstr "Targeta gràfica"
+
+msgid "Windows registry"
+msgstr "Registre de Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s mou   Enrere surt"

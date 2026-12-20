@@ -2989,3 +2989,37 @@ msgstr "Kumoaa HSTM:n yleisen tummennuksen"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Tasoittaa kontrastin palautusta (HSTM) tämän ajan yli välkynnän estämiseksi"
+
+msgid "About"
+msgstr "Tietoja"
+
+msgid "Build"
+msgstr "Koontiversio"
+
+msgid "Built on"
+msgstr "Koontipäivä"
+
+msgid "Settings saved in"
+msgstr "Asetusten tallennuspaikka"
+
+msgid "Website"
+msgstr "Verkkosivusto"
+
+msgid "License"
+msgstr "Lisenssi"
+
+msgid "Components"
+msgstr "Osat"
+
+msgid "System"
+msgstr "Järjestelmä"
+
+msgid "Graphics card"
+msgstr "Näytönohjain"
+
+msgid "Windows registry"
+msgstr "Windowsin rekisteri"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s siirrä   Takaisin sulje"

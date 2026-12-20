@@ -94,6 +94,7 @@ STDMETHODIMP CDX9SubPic::GetDesc(SubPicDesc& spd)
     spd.pitch = 0;
     spd.bits = nullptr;
     spd.vidrect = m_vidrect;
+    spd.activerect = m_activerect;
 
     return S_OK;
 }
@@ -201,6 +202,7 @@ STDMETHODIMP CDX9SubPic::Lock(SubPicDesc& spd)
     spd.pitch = LockedRect.Pitch;
     spd.bits = (BYTE*)LockedRect.pBits;
     spd.vidrect = m_vidrect;
+    spd.activerect = m_activerect;
 
     return S_OK;
 }

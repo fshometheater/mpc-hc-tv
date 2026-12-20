@@ -39,6 +39,7 @@ struct SubPicDesc {
     BYTE* bitsU;
     BYTE* bitsV;
     RECT vidrect; // video rectangle
+    RECT activerect; // the part of it without black bars, when the renderer knows; else the same
 
     SubPicDesc()
         : type(0)
@@ -51,6 +52,7 @@ struct SubPicDesc {
         , bitsU(nullptr)
         , bitsV(nullptr) {
         ZeroMemory(&vidrect, sizeof(vidrect));
+        ZeroMemory(&activerect, sizeof(activerect));
     }
 };
 #pragma pack(pop)
@@ -85,7 +87,7 @@ public IUnknown {
     STDMETHOD(SetDirtyRect)(const RECT* pDirtyRect /*[in]*/) PURE;
 
     STDMETHOD(GetMaxSize)(SIZE* pMaxSize /*[out]*/) const PURE;
-    STDMETHOD(SetSize)(SIZE pSize /*[in]*/, RECT vidrect /*[in]*/) PURE;
+    STDMETHOD(SetSize)(SIZE pSize /*[in]*/, RECT vidrect /*[in]*/, RECT activerect /*[in]*/) PURE;
 
     STDMETHOD(Lock)(SubPicDesc& spd /*[out]*/) PURE;
     STDMETHOD(Unlock)(RECT* pDirtyRect /*[in]*/) PURE;
@@ -115,7 +117,7 @@ interface __declspec(uuid("CF7C3C23-6392-4a42-9E72-0736CFF793CB"))
 ISubPicAllocator :
 public IUnknown {
     STDMETHOD(SetCurSize)(SIZE size /*[in]*/) PURE;
-    STDMETHOD(SetCurVidRect)(RECT curvidrect) PURE;
+    STDMETHOD(SetCurVidRect)(RECT curvidrect, RECT curactiverect) PURE;
 
     STDMETHOD(GetStatic)(ISubPic** ppSubPic /*[out]*/) PURE;
     STDMETHOD(AllocDynamic)(ISubPic** ppSubPic /*[out]*/) PURE;

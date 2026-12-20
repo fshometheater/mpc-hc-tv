@@ -869,7 +869,8 @@ CRect LibassContext::GetSPDRect(SubPicDesc& spd) {
     if (RenderRelativeToWindow()) {
         spdRect = CRect(0, 0, spd.w, spd.h);
     } else {
-        spdRect = CRect(spd.vidrect);
+        // (the renderer knows black bars in the picture, or draws a part of it: the texture is the frame)
+        spdRect = CRect(spd.vidrect) == CRect(spd.activerect) ? CRect(spd.vidrect) : CRect(0, 0, spd.w, spd.h);
     }
     return spdRect;
 }
@@ -949,10 +950,12 @@ STDMETHODIMP LibassContext::Render(REFERENCE_TIME rt, SubPicDesc& spd, RECT& bbo
         LoadASSFont();
 
         bool relToWin = RenderRelativeToWindow();
-        if (relToWin) {
-            frameRect = CRect(0, 0, spd.w, spd.h);
+        const CRect window(0, 0, spd.w, spd.h), picture(spd.vidrect), active(spd.activerect);
+        const bool knownBars = !relToWin && active != picture;
+        if (relToWin || knownBars) {
+            frameRect = window;
         } else {
-            frameRect = CRect(spd.vidrect);
+            frameRect = picture;
         }
         size = CSize(frameRect.Width(), frameRect.Height());
         ASS_Renderer* renderer = m_renderer.get();
@@ -964,15 +967,42 @@ STDMETHODIMP LibassContext::Render(REFERENCE_TIME rt, SubPicDesc& spd, RECT& bbo
             int r = std::max(0, spd.w - (int)spd.vidrect.right);
             ass_set_margins(renderer, t, b, l, r);
             ass_set_use_margins(renderer, true);
+        } else if (knownBars) {
+            // the script's positions are those of the whole picture, which can reach outside the frame
+            ass_set_margins(renderer, picture.top, spd.h - picture.bottom, picture.left, spd.w - picture.right);
+            ass_set_use_margins(renderer, false);
         } else {
             ass_set_margins(renderer, 0, 0, 0, 0);
             ass_set_use_margins(renderer, false);
         }
         SetFrameSize(size.cx, size.cy);
-        UpdatePlayerOutline(size, relToWin ? CRect(spd.vidrect) : CRect(CPoint(0, 0), size));
+        // the height libass scales from (init_font_scale): the picture's, fitted into the frame
+        double height = size.cy;
+        if (knownBars) {
+            height = picture.Height();
+        } else if (relToWin) {
+            CRect video;
+            video.IntersectRect(picture, window);
+            if (video.Width() > 0 && video.Height() > 0) {
+                height = std::min(height, (double)video.Height() * size.cx / video.Width());
+            }
+        }
+        CRect visible(frameRect), visibleActive(frameRect);
+        if (knownBars) {
+            if (!visible.IntersectRect(picture, window)) {
+                visible = window;
+            }
+            if (!visibleActive.IntersectRect(active, window)) {
+                visibleActive = visible;
+            }
+        }
+        UpdatePlayerOutline(height);
+        ApplyArea(frameRect, knownBars ? picture : frameRect, visible, visibleActive, height);
 
         CRect rcDirty;
-        if (!RenderFrame(rt / 10000, spd, rcDirty)) {
+        const bool drawn = RenderFrame(rt / 10000, spd, rcDirty);
+        RestoreStyles();
+        if (!drawn) {
             // nothing to draw at this time: an empty picture, which the queue
             // keeps for the rest of the segment like the internal renderer's
             return S_FALSE;
@@ -1223,18 +1253,11 @@ void LibassContext::SetFrameSize(int w, int h) {
 // draws them (SetOverride turns ScaledBorderAndShadow off). libass multiplies a style's widths by a scale that
 // depends on the script's resolution and the size of the picture, so that scale is divided out here, for the styles the
 // player's style replaces: all of them, or only "Default".
-void LibassContext::UpdatePlayerOutline(const CSize& frame, CRect video) {
+void LibassContext::UpdatePlayerOutline(double height) {
     const auto& settings = m_STS->m_SubRendererSettings;
-    const bool all = m_STS->m_subtitleType == Subtitle::SubType::SRT || settings.overrideAllStyles;
     ASS_Track* track = m_track.get();
-    if (!track || !all && !settings.overrideDefaultStyle) {
+    if (!track) {
         return;
-    }
-    // the height libass scales from (init_font_scale): the video fitted into the frame
-    double height = frame.cy;
-    video.IntersectRect(video, CRect(CPoint(0, 0), frame));
-    if (video.Width() > 0 && video.Height() > 0) {
-        height = std::min(height, (double)video.Height() * frame.cx / video.Width());
     }
     int scriptHeight = track->PlayResY;
     if (!track->ScaledBorderAndShadow && m_STS->m_subtitleType != Subtitle::SubType::SRT && m_STS->m_storageRes.cx > 0 && m_STS->m_storageRes.cy > 0) {
@@ -1248,11 +1271,96 @@ void LibassContext::UpdatePlayerOutline(const CSize& frame, CRect video) {
     const double shadow = settings.defaultStyle.shadowDepthX * perPixel;
     for (int i = 0; i < track->n_styles; i++) {
         ASS_Style& style = track->styles[i];
-        if (all || style.Name && _stricmp(style.Name, "Default") == 0) {
+        if (IsPlayerStyle(style)) {
             style.Outline = outline;
             style.Shadow = shadow;
         }
     }
+}
+
+bool LibassContext::IsPlayerStyle(const ASS_Style& style) const {
+    const auto& settings = m_STS->m_SubRendererSettings;
+    return m_STS->m_subtitleType == Subtitle::SubType::SRT || settings.overrideAllStyles
+           || settings.overrideDefaultStyle && style.Name && _stricmp(style.Name, "Default") == 0;
+}
+
+// whole: the picture the script's positions refer to; area: where lines go that have no position of their own, and
+// playerArea the same for the player's own style; height: what libass scales the style's sizes from.
+void LibassContext::ApplyArea(const CRect& frame, const CRect& whole, const CRect& area, const CRect& playerArea, double height) {
+    ASS_Track* track = m_track.get();
+    m_savedStyles.clear();
+    m_savedEvents.clear();
+    if (!track || height <= 0.0 || whole.Width() <= 0 || whole.Height() <= 0) {
+        return;
+    }
+    const bool byWidth = m_STS->m_SubRendererSettings.sizeByWidth;
+    const bool barsKnown = area != whole || playerArea != whole;
+    if (!byWidth && !barsKnown) {
+        return;
+    }
+    const double unitX = (double)track->PlayResX / whole.Width(), unitY = (double)track->PlayResY / whole.Height();
+    // script pixels the margins grow by, so that they count from the area's edges
+    auto shiftOf = [&](const ASS_Style& style, int& left, int& right, int& vertical) {
+        const CRect& r = IsPlayerStyle(style) ? playerArea : area;
+        left = std::lround((r.left - whole.left) * unitX);
+        right = std::lround((whole.right - r.right) * unitX);
+        const bool top = (style.Alignment & VALIGN_TOP) != 0;
+        vertical = std::lround((top ? r.top - whole.top : whole.bottom - r.bottom) * unitY);
+    };
+    for (int i = 0; i < track->n_styles; i++) {
+        ASS_Style& style = track->styles[i];
+        m_savedStyles.push_back({ style.FontSize, style.MarginL, style.MarginR, style.MarginV });
+        double k = 1.0;
+        if (IsPlayerStyle(style)) {
+            if (byWidth) {
+                k = playerArea.Width() * 9.0 / 16.0 / height;
+            } else if (barsKnown) {
+                k = playerArea.Height() / height;
+            }
+        }
+        style.FontSize *= k;
+        style.MarginV = std::lround(style.MarginV * k);
+        if (barsKnown) {
+            int left, right, vertical;
+            shiftOf(style, left, right, vertical);
+            style.MarginL += left;
+            style.MarginR += right;
+            style.MarginV += vertical;
+        }
+    }
+    if (barsKnown) {
+        for (int i = 0; i < track->n_events; i++) {
+            ASS_Event& event = track->events[i]; // 0: the style's margin
+            if ((event.MarginL || event.MarginR || event.MarginV) && event.Style >= 0 && event.Style < track->n_styles) {
+                m_savedEvents.push_back({ i, event.MarginL, event.MarginR, event.MarginV });
+                int left, right, vertical;
+                shiftOf(track->styles[event.Style], left, right, vertical);
+                event.MarginL += event.MarginL ? left : 0;
+                event.MarginR += event.MarginR ? right : 0;
+                event.MarginV += event.MarginV ? vertical : 0;
+            }
+        }
+    }
+}
+
+void LibassContext::RestoreStyles() {
+    ASS_Track* track = m_track.get();
+    for (size_t i = 0; track && i < m_savedStyles.size() && i < (size_t)track->n_styles; i++) {
+        ASS_Style& style = track->styles[i];
+        style.FontSize = m_savedStyles[i].fontSize;
+        style.MarginL = m_savedStyles[i].marginL;
+        style.MarginR = m_savedStyles[i].marginR;
+        style.MarginV = m_savedStyles[i].marginV;
+    }
+    for (const EventValues& e : m_savedEvents) {
+        if (track && e.index < track->n_events) {
+            track->events[e.index].MarginL = e.marginL;
+            track->events[e.index].MarginR = e.marginR;
+            track->events[e.index].MarginV = e.marginV;
+        }
+    }
+    m_savedStyles.clear();
+    m_savedEvents.clear();
 }
 
 void LibassContext::Unload() {

@@ -11688,7 +11688,7 @@ void CTvMenu::RenderSubtitlePreview()
     const STSStyle& st = AfxGetAppSettings().subtitlesDefStyle;
     // Sized and placed like MPC-HC's subtitle renderer (RTS) does for a text subtitle in this style:
     // relative to the picture ("Video") or to the whole output ("Window"; "Auto" is the window for
-    // text subtitles), with the style's sizes in 288-line script pixels of that area.
+    // text subtitles), with the style's sizes in 288-line script pixels of that area, taken from its width.
     // madVR knows where the picture is in either drawing mode (TV Mode's own windows only know the whole
     // window); without madVR the picture is taken as the whole output
     RECT full = {}, video = {};
@@ -11700,9 +11700,29 @@ void CTvMenu::RenderSubtitlePreview()
     const RECT outRect = haveRects ? full : GetOutputRect(m_pOsd);
     const int outW = outRect.right - outRect.left;
     const int outH = outRect.bottom - outRect.top;
-    const bool relVideo = st.relativeTo == STSStyle::VIDEO && haveRects && video.right > video.left && video.bottom > video.top;
-    const RECT target = relVideo ? video : outRect;
-    const int targetW = target.right - target.left, targetH = target.bottom - target.top;
+    // The renderer's own two areas, when there are any: with madVR's "move subtitles into active video area" the window
+    // is only that part of the output too
+    CRect window(outRect), picture(outRect);
+    if (haveRects && video.right > video.left && video.bottom > video.top) {
+        picture = video;
+    }
+    if (CMainFrame* pMainFrame = AfxGetMainFrame()) {
+        CComPtr<ISubPicAllocatorPresenter> pCAP = pMainFrame->Graph().m_pCAP;
+        CRect w, v;
+        if (pCAP) {
+            pCAP->GetPosition(&w, &v);
+        }
+        if (!w.IsRectEmpty() && !v.IsRectEmpty() && (!haveRects || w.left >= full.left && w.top >= full.top && w.right <= full.right && w.bottom <= full.bottom)) {
+            window = w;
+            picture = v;
+        }
+    }
+    CRect target(window);
+    if (st.relativeTo == STSStyle::VIDEO && !target.IntersectRect(picture, window)) {
+        target = window;
+    }
+    const int subW = window.Width(), subH = window.Height(); // what the subtitle texture covers
+    const int targetW = target.Width();
 
     // Rebuilt only when the style or the output size changes; otherwise the cached picture is
     // reused and only re-sent when the fade changed (this runs on every Render, i.e. every
@@ -11710,7 +11730,7 @@ void CTvMenu::RenderSubtitlePreview()
     const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
     CStringW key;
     const auto& texture = AfxGetAppSettings().m_RenderersSettings.subPicQueueSettings;
-    key.Format(L"%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", outW, outH, texture.nMaxResX, texture.nMaxResY, target.left,
+    key.Format(L"%dx%d|%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", outW, outH, subW, subH, texture.nMaxResX, texture.nMaxResY, target.left,
                target.top, target.right, target.bottom, CStringW(st.fontName).GetString(), st.fontSize, st.fontScaleY, st.fontWeight,
                st.fItalic, st.borderStyle, st.outlineWidthX, st.outlineWidthY, st.shadowDepthX, st.shadowDepthY, st.colors[0],
                st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], st.marginRect.bottom);
@@ -11722,7 +11742,7 @@ void CTvMenu::RenderSubtitlePreview()
         return;
     }
 
-    const float scale = targetH / 288.0f; // default style sizes are in 288-line script pixels of the area
+    const float scale = targetW * 9.0f / 16.0f / 288.0f; // 288 script lines in a 16:9 picture as wide as the area (SubRendererSettings::sizeByWidth)
     // RTS makes its font with a positive height (the whole character cell, CreateFont's convention),
     // so the same here: a negative height (the letters alone) came out about a third bigger
     const int fontPx = std::max(12, static_cast<int>(st.fontSize * scale * st.fontScaleY / 100.0 + 0.5));
@@ -11734,11 +11754,11 @@ void CTvMenu::RenderSubtitlePreview()
     double texScale = 1.0;
     {
         const auto& q = AfxGetAppSettings().m_RenderersSettings.subPicQueueSettings;
-        if (q.nMaxResX >= 384 && q.nMaxResY >= 288 && static_cast<long long>(outW) * outH > static_cast<long long>(q.nMaxResX) * q.nMaxResY) {
-            if (q.nMaxResX == 2560 && outW >= 3800 && outW <= 4096) {
+        if (q.nMaxResX >= 384 && q.nMaxResY >= 288 && static_cast<long long>(subW) * subH > static_cast<long long>(q.nMaxResX) * q.nMaxResY) {
+            if (q.nMaxResX == 2560 && subW >= 3800 && subW <= 4096) {
                 texScale = 2.0;
             } else {
-                texScale = std::sqrt(static_cast<double>(outW) * outH / (static_cast<double>(q.nMaxResX) * q.nMaxResY));
+                texScale = std::sqrt(static_cast<double>(subW) * subH / (static_cast<double>(q.nMaxResX) * q.nMaxResY));
             }
         }
     }

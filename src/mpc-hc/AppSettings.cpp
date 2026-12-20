@@ -4311,6 +4311,7 @@ SubRendererSettings GetSubRendererSettings() {
     srs.defaultStyle = s.subtitlesDefStyle;
     srs.overrideDefaultStyle = s.bSubtitleOverrideDefaultStyle || s.bSubtitleOverrideAllStyles;
     srs.overrideAllStyles = s.bSubtitleOverrideAllStyles;
+    srs.sizeByWidth = s.bTvMode;
 #if USE_LIBASS
     srs.renderSSAUsingLibass = s.bRenderSSAUsingLibass;
     srs.renderSRTUsingLibass = s.bRenderSRTUsingLibass;

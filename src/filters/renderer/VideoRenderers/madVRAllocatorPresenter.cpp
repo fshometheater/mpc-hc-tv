@@ -78,6 +78,7 @@ HRESULT CmadVRAllocatorPresenter::SetDevice(IDirect3DDevice9* pD3DDev)
         // release all resources
         m_pSubPicQueue = nullptr;
         m_pAllocator = nullptr;
+        m_pictureRect.SetRectEmpty();
         __super::SetPosition(CRect(), CRect());
         return S_OK;
     }
@@ -115,13 +116,20 @@ HRESULT CmadVRAllocatorPresenter::RenderEx3(REFERENCE_TIME rtStart,
                                             REFERENCE_TIME /*rtStop*/,
                                             REFERENCE_TIME atpf,
                                             RECT croppedVideoRect,
-                                            RECT /*originalVideoRect*/,
+                                            RECT originalVideoRect,
                                             RECT viewportRect,
                                             const double videoStretchFactor /*= 1.0*/,
                                             int xOffsetInPixels /*= 0*/, DWORD flags /*= 0*/)
 {
     CheckPointer(m_pSubPicQueue, E_UNEXPECTED);
 
+    // madVR's cropped rectangle is the picture without the black bars it found; what is placed in the whole picture
+    // (positioned lines, image subtitles) needs the other one
+    const CRect pictureRect = CRect(originalVideoRect).IsRectEmpty() ? CRect(croppedVideoRect) : CRect(originalVideoRect);
+    if (m_pictureRect != pictureRect) {
+        m_pictureRect = pictureRect;
+        m_videoRect.SetRectEmpty(); // so that SetPosition takes both over
+    }
     __super::SetPosition(viewportRect, croppedVideoRect);
     if (!g_bExternalSubtitleTime) {
         if (g_bExternalSubtitle && g_dRate != 0.0) {
@@ -135,7 +143,7 @@ HRESULT CmadVRAllocatorPresenter::RenderEx3(REFERENCE_TIME rtStart,
         m_fps = 10000000.0 / atpf;
         m_pSubPicQueue->SetFPS(m_fps);
     }
-    AlphaBltSubPic(viewportRect, croppedVideoRect, nullptr, videoStretchFactor, xOffsetInPixels);
+    AlphaBltSubPic(viewportRect, pictureRect, nullptr, videoStretchFactor, xOffsetInPixels);
     return S_OK;
 }
 

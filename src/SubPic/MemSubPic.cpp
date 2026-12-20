@@ -118,6 +118,7 @@ STDMETHODIMP CMemSubPic::GetDesc(SubPicDesc& spd)
     spd.bitsU = m_spd.bitsU;
     spd.bitsV = m_spd.bitsV;
     spd.vidrect = m_vidrect;
+    spd.activerect = m_activerect;
 
     return S_OK;
 }
@@ -716,6 +717,7 @@ bool CMemSubPicAllocator::Alloc(bool fStatic, ISubPic** ppSubPic)
     spd.pitch = (spd.w * spd.bpp) >> 3;
     spd.type = m_type;
     spd.vidrect = m_curvidrect;
+    spd.activerect = m_curactiverect;
 
     if (!AllocSpdBits(spd)) {
         return false;

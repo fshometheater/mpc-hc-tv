@@ -531,6 +531,7 @@ class __declspec(uuid("537DCACA-2812-4a4f-B2C6-1A34C17ADEB0"))
 
     CSize m_size;
     CRect m_vidrect;
+    CRect m_activerect; // m_vidrect without black bars; the same when the renderer doesn't know better
 
     // temp variables, used when parsing the script
     int m_time, m_delay;
@@ -583,7 +584,7 @@ public:
     }
 
 public:
-    bool Init(CSize size, const CRect& vidrect); // will call Deinit()
+    bool Init(CSize size, const CRect& vidrect, const CRect& activerect = CRect()); // will call Deinit()
     void Deinit();
     CString GetPath();
 

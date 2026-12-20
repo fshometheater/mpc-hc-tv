@@ -165,6 +165,13 @@ STDMETHODIMP_(SIZE) CSubPicAllocatorPresenterImpl::GetVideoSize(bool bCorrectAR)
     return videoSize;
 }
 
+// The subtitle texture covers the window rectangle, so the video is given relative to that one's corner
+void CSubPicAllocatorPresenterImpl::SetAllocatorVideoRects()
+{
+    const CRect picture = m_pictureRect.IsRectEmpty() ? m_videoRect : m_pictureRect;
+    m_pAllocator->SetCurVidRect(picture - m_windowRect.TopLeft(), m_videoRect - m_windowRect.TopLeft());
+}
+
 STDMETHODIMP_(void) CSubPicAllocatorPresenterImpl::SetPosition(RECT w, RECT v)
 {
     bool bWindowPosChanged = !!(m_windowRect != w);
@@ -201,7 +208,7 @@ STDMETHODIMP_(void) CSubPicAllocatorPresenterImpl::SetPosition(RECT w, RECT v)
 
         m_pAllocator->SetMaxTextureSize(m_curSubtitleTextureSize);
         m_pAllocator->SetCurSize(m_windowRect.Size());
-        m_pAllocator->SetCurVidRect(m_videoRect);
+        SetAllocatorVideoRects();
 
         if (m_pSubPicQueue) {
             m_pSubPicQueue->Invalidate();
@@ -257,7 +264,7 @@ STDMETHODIMP_(void) CSubPicAllocatorPresenterImpl::SetSubPicProvider(ISubPicProv
     if (m_pAllocator) {
         m_pAllocator->SetMaxTextureSize(m_curSubtitleTextureSize);
         m_pAllocator->SetCurSize(m_windowRect.Size());
-        m_pAllocator->SetCurVidRect(m_videoRect);
+        SetAllocatorVideoRects();
     }
 
     Paint(false);

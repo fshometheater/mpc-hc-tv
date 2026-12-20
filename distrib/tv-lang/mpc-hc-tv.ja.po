@@ -3044,3 +3044,102 @@ msgstr "左端 / 右端からの距離"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "画面の左端と右端からの字幕の距離。大きくすると長い行が早く折り返されます"
+
+msgid "Zoom control"
+msgstr "ズーム制御"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  ズーム制御"
+
+msgid "Move subtitles"
+msgstr "字幕を移動"
+
+msgid "To the bottom of the screen"
+msgstr "画面の下へ"
+
+msgid "To the top of the screen"
+msgstr "画面の上へ"
+
+msgid "Into the active picture"
+msgstr "実際の映像の中へ"
+
+msgid "No scaling for small size changes"
+msgstr "わずかなサイズ変化では拡大縮小しない"
+
+msgid "Black bars"
+msgstr "黒帯"
+
+msgid "Detect black bars in the video"
+msgstr "映像内の黒帯を検出"
+
+msgid "Crop black bars"
+msgstr "黒帯を切り取る"
+
+msgid "Zoom small black bars away"
+msgstr "小さい黒帯をズームで消す"
+
+msgid "Reduce big black bars"
+msgstr "大きい黒帯を小さくする"
+
+msgid "Keep bars with subtitles visible"
+msgstr "字幕のある黒帯を残す"
+
+msgid "Shift the picture"
+msgstr "映像をずらす"
+
+msgid "Clean up black bar borders"
+msgstr "黒帯との境界をきれいにする"
+
+msgid "Clean up picture borders"
+msgstr "映像の縁をきれいにする"
+
+msgid "Changing black bars"
+msgstr "変化する黒帯"
+
+msgid "One zoom for the whole video"
+msgstr "動画全体で1つのズーム"
+
+msgid "Limit quick changes"
+msgstr "速い変化を抑える"
+
+msgid "One common zoom"
+msgstr "共通のズームを1つ"
+
+msgid "Change the zoom at most every"
+msgstr "ズーム変更の最短間隔"
+
+msgid "Report cropped bars to the player"
+msgstr "切り取った黒帯をプレーヤーに通知"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "移動できる字幕をmadVRがどこに置くか"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "サイズの変化がこのライン数以内なら映像を拡大縮小しません"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "動画に含まれる黒帯を見つけます。コピーバックまたはソフトウェアデコーダーが必要です"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "黒帯がこの割合だけ小さくなるまで拡大します。100 % = 黒帯なし"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "動画に含まれる字幕が黒帯に出たあと、黒帯を残す時間"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "黒帯に接する映像をこのライン数だけ切り取ります"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "映像の4辺をこのライン数だけ切り取ります"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "黒帯が変わる場合: 0 % は映像を失わず、100 % は黒帯なし"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "黒帯が頻繁に切り替わる場合: 共通のズーム、または変更を減らす"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "速い変化の場合: 0 % は映像を失わず、100 % は黒帯なし"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "madVRがプレーヤーに知らせる頻度。0 s = 変化のたび"

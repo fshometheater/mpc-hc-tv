@@ -3044,3 +3044,102 @@ msgstr "Distància de l'esquerra / la dreta"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "Distància dels subtítols als costats esquerre i dret. Amb més distància, les línies llargues es parteixen abans"
+
+msgid "Zoom control"
+msgstr "Control del zoom"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Control del zoom"
+
+msgid "Move subtitles"
+msgstr "Mou els subtítols"
+
+msgid "To the bottom of the screen"
+msgstr "A la part inferior de la pantalla"
+
+msgid "To the top of the screen"
+msgstr "A la part superior de la pantalla"
+
+msgid "Into the active picture"
+msgstr "Dins de la imatge activa"
+
+msgid "No scaling for small size changes"
+msgstr "Sense escalar per canvis petits de mida"
+
+msgid "Black bars"
+msgstr "Barres negres"
+
+msgid "Detect black bars in the video"
+msgstr "Detecta barres negres al vídeo"
+
+msgid "Crop black bars"
+msgstr "Retalla les barres negres"
+
+msgid "Zoom small black bars away"
+msgstr "Elimina amb zoom les barres petites"
+
+msgid "Reduce big black bars"
+msgstr "Redueix les barres negres grans"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Mantén les barres amb subtítols"
+
+msgid "Shift the picture"
+msgstr "Desplaça la imatge"
+
+msgid "Clean up black bar borders"
+msgstr "Neteja les vores de les barres negres"
+
+msgid "Clean up picture borders"
+msgstr "Neteja les vores de la imatge"
+
+msgid "Changing black bars"
+msgstr "Barres negres que canvien"
+
+msgid "One zoom for the whole video"
+msgstr "Un sol zoom per a tot el vídeo"
+
+msgid "Limit quick changes"
+msgstr "Limita els canvis ràpids"
+
+msgid "One common zoom"
+msgstr "Un zoom comú"
+
+msgid "Change the zoom at most every"
+msgstr "Canvia el zoom com a màxim cada"
+
+msgid "Report cropped bars to the player"
+msgstr "Informa el reproductor de les barres retallades"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "On posa madVR els subtítols que es poden moure"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "No escala la imatge si la mida només canviaria en aquestes línies"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Troba barres negres que formen part del vídeo; cal un descodificador copy-back o per programari"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Amplia fins que les barres són així de més petites; 100 % = sense barres"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Quant de temps es queden les barres després d'un subtítol que forma part del vídeo"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Retalla aquestes línies de la imatge on toca una barra negra"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Retalla aquestes línies als 4 costats de la imatge"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Si les barres canvien: 0 % no perd imatge, 100 % sense barres"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Si les barres canvien ràpidament d'anada i tornada: un zoom comú o menys canvis"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Per a canvis ràpids: 0 % no perd imatge, 100 % sense barres"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Cada quant madVR informa el reproductor; 0 s = després de cada canvi"

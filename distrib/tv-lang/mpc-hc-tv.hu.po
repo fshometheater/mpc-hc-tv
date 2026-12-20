@@ -3044,3 +3044,102 @@ msgstr "Távolság balról / jobbról"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "A feliratok távolsága a bal és a jobb széltől. Nagyobb távolságnál a hosszú sorok hamarabb törnek"
+
+msgid "Zoom control"
+msgstr "Nagyítás vezérlése"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Nagyítás vezérlése"
+
+msgid "Move subtitles"
+msgstr "Feliratok áthelyezése"
+
+msgid "To the bottom of the screen"
+msgstr "A képernyő aljára"
+
+msgid "To the top of the screen"
+msgstr "A képernyő tetejére"
+
+msgid "Into the active picture"
+msgstr "Az aktív képbe"
+
+msgid "No scaling for small size changes"
+msgstr "Nincs méretezés kis méretváltozásnál"
+
+msgid "Black bars"
+msgstr "Fekete sávok"
+
+msgid "Detect black bars in the video"
+msgstr "Fekete sávok felismerése a videóban"
+
+msgid "Crop black bars"
+msgstr "Fekete sávok levágása"
+
+msgid "Zoom small black bars away"
+msgstr "Kis fekete sávok eltüntetése nagyítással"
+
+msgid "Reduce big black bars"
+msgstr "Nagy fekete sávok csökkentése"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Feliratos sávok megtartása"
+
+msgid "Shift the picture"
+msgstr "Kép eltolása"
+
+msgid "Clean up black bar borders"
+msgstr "Fekete sávok széleinek tisztítása"
+
+msgid "Clean up picture borders"
+msgstr "Képszélek tisztítása"
+
+msgid "Changing black bars"
+msgstr "Változó fekete sávok"
+
+msgid "One zoom for the whole video"
+msgstr "Egy nagyítás az egész videóhoz"
+
+msgid "Limit quick changes"
+msgstr "Gyors változások korlátozása"
+
+msgid "One common zoom"
+msgstr "Egy közös nagyítás"
+
+msgid "Change the zoom at most every"
+msgstr "Nagyítás váltása legfeljebb ennyi időnként"
+
+msgid "Report cropped bars to the player"
+msgstr "Levágott sávok jelentése a lejátszónak"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Hová teszi a madVR az áthelyezhető feliratokat"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Nem méretezi a képet, ha a mérete csak ennyi sorral változna"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Megtalálja a videó részét képező fekete sávokat; copy-back vagy szoftveres dekóder kell hozzá"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Addig nagyít, míg a sávok ennyivel kisebbek; 100 % = nincs sáv"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Meddig maradnak a sávok egy bennük látott, a videó részét képező felirat után"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Ennyi sort vág le a képből a fekete sáv mellett"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Ennyi sort vág le a kép mind a 4 oldalán"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Ha a sávok változnak: 0 % nem veszít képet, 100 % nincs sáv"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Ha a sávok gyorsan oda-vissza váltanak: egy közös nagyítás vagy kevesebb váltás"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Gyors változásnál: 0 % nem veszít képet, 100 % nincs sáv"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Milyen gyakran értesíti a madVR a lejátszót; 0 s = minden változás után"

@@ -3044,3 +3044,102 @@ msgstr "Distancia desde la izquierda / derecha"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "Distancia de los subtítulos a los bordes izquierdo y derecho. Con más distancia, las líneas largas se dividen antes"
+
+msgid "Zoom control"
+msgstr "Control de zoom"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Control de zoom"
+
+msgid "Move subtitles"
+msgstr "Mover los subtítulos"
+
+msgid "To the bottom of the screen"
+msgstr "A la parte inferior de la pantalla"
+
+msgid "To the top of the screen"
+msgstr "A la parte superior de la pantalla"
+
+msgid "Into the active picture"
+msgstr "Dentro de la imagen activa"
+
+msgid "No scaling for small size changes"
+msgstr "No escalar con cambios pequeños de tamaño"
+
+msgid "Black bars"
+msgstr "Barras negras"
+
+msgid "Detect black bars in the video"
+msgstr "Detectar barras negras en el vídeo"
+
+msgid "Crop black bars"
+msgstr "Recortar las barras negras"
+
+msgid "Zoom small black bars away"
+msgstr "Eliminar con zoom las barras pequeñas"
+
+msgid "Reduce big black bars"
+msgstr "Reducir las barras negras grandes"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Mantener las barras con subtítulos"
+
+msgid "Shift the picture"
+msgstr "Desplazar la imagen"
+
+msgid "Clean up black bar borders"
+msgstr "Limpiar los bordes de las barras negras"
+
+msgid "Clean up picture borders"
+msgstr "Limpiar los bordes de la imagen"
+
+msgid "Changing black bars"
+msgstr "Barras negras que cambian"
+
+msgid "One zoom for the whole video"
+msgstr "Un solo zoom para todo el vídeo"
+
+msgid "Limit quick changes"
+msgstr "Limitar los cambios rápidos"
+
+msgid "One common zoom"
+msgstr "Un zoom común"
+
+msgid "Change the zoom at most every"
+msgstr "Cambiar el zoom como máximo cada"
+
+msgid "Report cropped bars to the player"
+msgstr "Avisar al reproductor de las barras recortadas"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Dónde pone madVR los subtítulos que se pueden mover"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "No escala la imagen si su tamaño solo cambiaría en estas líneas"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Encuentra barras negras que son parte del vídeo; necesita un decodificador copy-back o por software"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Amplía hasta que las barras son así de más pequeñas; 100 % = sin barras"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Cuánto se quedan las barras tras un subtítulo que es parte del vídeo"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Recorta estas líneas de la imagen donde toca una barra negra"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Recorta estas líneas en los 4 lados de la imagen"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Si las barras cambian: 0 % no pierde imagen, 100 % sin barras"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Si las barras cambian rápido de ida y vuelta: un zoom común o menos cambios"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Para cambios rápidos: 0 % no pierde imagen, 100 % sin barras"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Cada cuánto avisa madVR al reproductor; 0 s = tras cada cambio"

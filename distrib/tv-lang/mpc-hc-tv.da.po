@@ -3044,3 +3044,102 @@ msgstr "Afstand fra venstre / højre"
 
 msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
 msgstr "Underteksternes afstand fra venstre og højre side. En større afstand deler lange linjer tidligere"
+
+msgid "Zoom control"
+msgstr "Zoomstyring"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Zoomstyring"
+
+msgid "Move subtitles"
+msgstr "Flyt undertekster"
+
+msgid "To the bottom of the screen"
+msgstr "Til bunden af skærmen"
+
+msgid "To the top of the screen"
+msgstr "Til toppen af skærmen"
+
+msgid "Into the active picture"
+msgstr "Ind i det aktive billede"
+
+msgid "No scaling for small size changes"
+msgstr "Ingen skalering ved små ændringer"
+
+msgid "Black bars"
+msgstr "Sorte bjælker"
+
+msgid "Detect black bars in the video"
+msgstr "Find sorte bjælker i videoen"
+
+msgid "Crop black bars"
+msgstr "Beskær sorte bjælker"
+
+msgid "Zoom small black bars away"
+msgstr "Zoom små sorte bjælker væk"
+
+msgid "Reduce big black bars"
+msgstr "Gør store sorte bjælker mindre"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Behold bjælker med undertekster"
+
+msgid "Shift the picture"
+msgstr "Forskyd billedet"
+
+msgid "Clean up black bar borders"
+msgstr "Rens kanter ved sorte bjælker"
+
+msgid "Clean up picture borders"
+msgstr "Rens billedets kanter"
+
+msgid "Changing black bars"
+msgstr "Skiftende sorte bjælker"
+
+msgid "One zoom for the whole video"
+msgstr "Én zoom til hele videoen"
+
+msgid "Limit quick changes"
+msgstr "Begræns hurtige skift"
+
+msgid "One common zoom"
+msgstr "Én fælles zoom"
+
+msgid "Change the zoom at most every"
+msgstr "Skift højst zoom hver"
+
+msgid "Report cropped bars to the player"
+msgstr "Meld beskårne bjælker til afspilleren"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Hvor madVR placerer undertekster, der kan flyttes"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Skalerer ikke billedet, når størrelsen kun ændres med så mange linjer"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Finder sorte bjælker, der er en del af videoen; kræver en copy-back- eller softwaredekoder"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Zoomer ind, til bjælkerne er så meget mindre; 100 % = ingen bjælker"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Hvor længe bjælker bliver efter en undertekst i dem, der er en del af videoen"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Beskærer så mange linjer af billedet ved en sort bjælke"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Beskærer så mange linjer på alle 4 sider af billedet"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Hvis bjælkerne skifter: 0 % mister intet billede, 100 % viser ingen bjælker"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Hvis bjælkerne skifter hurtigt frem og tilbage: én fælles zoom eller færre skift"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Ved hurtige skift: 0 % mister intet billede, 100 % viser ingen bjælker"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Hvor ofte madVR giver afspilleren besked; 0 s = efter hver ændring"

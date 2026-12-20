@@ -3023,3 +3023,18 @@ msgstr "Реестр Windows"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s перемещение   Назад выход"
+
+msgid "Resolution"
+msgstr "Разрешение"
+
+msgid "Maximum texture resolution"
+msgstr "Макс. разрешение текстуры"
+
+msgid "Match the display"
+msgstr "Подогнать под дисплей"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Субтитры рисуются не больше этого размера и растягиваются на дисплей. Больше — чётче, меньше — быстрее"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK задаёт размер, ближайший к ширине этого дисплея"

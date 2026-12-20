@@ -3023,3 +3023,18 @@ msgstr "Registrul Windows"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s mută   Înapoi închide"
+
+msgid "Resolution"
+msgstr "Rezoluție"
+
+msgid "Maximum texture resolution"
+msgstr "Rezoluția maximă a texturii"
+
+msgid "Match the display"
+msgstr "Potrivire cu ecranul"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Subtitrările sunt desenate până la această mărime, apoi întinse pe ecran. Mai mare: mai clar; mai mică: mai rapid"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK alege mărimea cea mai apropiată de lățimea acestui ecran"

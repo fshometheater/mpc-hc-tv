@@ -27,6 +27,7 @@
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "resource.h"
+#include "../SubPic/SubPicAllocatorPresenterImpl.h"
 #include <map>
 #include <string>
 #include <vector>
@@ -94,6 +95,11 @@ namespace
         }
     }
 
+    // Options > Subtitles > Maximum texture resolution: the sizes of its list, in its order
+    const SIZE kSubTextureSizes[] = {
+        { 640, 480 }, { 800, 600 }, { 1280, 720 }, { 1600, 900 }, { 1920, 1080 }, { 1920, 1200 }, { 2560, 1440 }, { 2560, 1600 }, { 3840, 2160 },
+    };
+
     // MPC-HC's own player settings shown under TV options > Player: read into / written from v.
     // False for every other option.
     bool PlayerSetting(TvOpt opt, int* get, const int* set)
@@ -130,6 +136,32 @@ namespace
                     }
                 }
                 return true;
+            case TvOpt::SubTextureRes: {
+                auto& q = GetRenderersSettings().subPicQueueSettings;
+                if (get) {
+                    *get = 0;
+                    for (int i = 0; i < static_cast<int>(_countof(kSubTextureSizes)); i++) {
+                        if (q.nMaxResX > kSubTextureSizes[i].cx || (q.nMaxResX == kSubTextureSizes[i].cx && q.nMaxResY >= kSubTextureSizes[i].cy)) {
+                            *get = i;
+                        }
+                    }
+                }
+                if (set) {
+                    const SIZE size = kSubTextureSizes[std::clamp(*set, 0, static_cast<int>(_countof(kSubTextureSizes)) - 1)];
+                    q.nMaxResX = size.cx;
+                    q.nMaxResY = size.cy;
+                    // for the subtitles showing now too (MPC-HC's own page: from the next file on)
+                    CMainFrame* pMainFrame = AfxGetMainFrame();
+                    if (pMainFrame && pMainFrame->GetLoadState() == MLS::LOADED) {
+                        CComPtr<ISubPicAllocatorPresenter> pCAP = pMainFrame->Graph().m_pCAP;
+                        if (auto* impl = dynamic_cast<CSubPicAllocatorPresenterImpl*>(pCAP.p)) {
+                            impl->UpdateMaxSubtitleTextureSize();
+                            pMainFrame->RepaintVideo();
+                        }
+                    }
+                }
+                return true;
+            }
             case TvOpt::LogoChoice:
                 // Options > Player > Logo: MPC-HC's default (-1), the TV logo, or the blank one (black)
                 if (get) {
@@ -294,6 +326,12 @@ namespace
                 return pick(kBorderNames, _countof(kBorderNames));
             case TvOpt::SubRelativeTo:
                 return pick(kRelativeNames, _countof(kRelativeNames));
+            case TvOpt::SubTextureRes: {
+                const SIZE size = kSubTextureSizes[std::clamp(v, 0, static_cast<int>(_countof(kSubTextureSizes)) - 1)];
+                CStringW text;
+                text.Format(L"%ld x %ld", size.cx, size.cy);
+                return text;
+            }
             default:
                 return L"";
         }
@@ -553,6 +591,7 @@ namespace
             { nullptr, L"Leave fullscreen at the end", Fmt::OnOff, 1, { 0, 1 } },
             { nullptr, L"After playback", Fmt::Named, 0, Range(0, _countof(kAfterPlaybackNames) - 1, 1) },
             { nullptr, L"Override styles", Fmt::OnOff, 0, { 0, 1 } },
+            { nullptr, L"Maximum texture resolution", Fmt::Named, 8 /* 3840 x 2160; MPC-HC's own default is 2560 x 1440 */, Range(0, _countof(kSubTextureSizes) - 1, 1) },
         };
         static_assert(_countof(defs) == static_cast<size_t>(TvOpt::Count), "one definition per TvOpt");
         return defs[static_cast<size_t>(opt)];
@@ -701,6 +740,10 @@ void CTvMode::ApplyRecommendedSettings(CAppSettings& s)
     s.nLogoId = IDF_LOGO_TV;
     // Options > Subtitles > Default Style: the TV look
     SubtitleStyleDefaults(s.subtitlesDefStyle);
+    // Options > Subtitles: drawn at up to 4K (never bigger than the display)
+    const SIZE& texture = kSubTextureSizes[Def(TvOpt::SubTextureRes).def];
+    s.m_RenderersSettings.subPicQueueSettings.nMaxResX = texture.cx;
+    s.m_RenderersSettings.subPicQueueSettings.nMaxResY = texture.cy;
 }
 
 void CTvMode::ApplyRecommended()
@@ -1180,6 +1223,28 @@ void CTvMode::ResetSubtitleStyle()
 {
     SubtitleStyleDefaults(AfxGetAppSettings().subtitlesDefStyle);
     ApplySubtitleStyleNow();
+}
+
+int CTvMode::SubTextureForDisplay(HWND hWnd)
+{
+    MONITORINFOEXW mi = {};
+    mi.cbSize = sizeof(mi);
+    DEVMODEW dm = {};
+    dm.dmSize = sizeof(dm);
+    if (!GetMonitorInfoW(MonitorFromWindow(hWnd, MONITOR_DEFAULTTONEAREST), &mi) ||
+            !EnumDisplaySettingsW(mi.szDevice, ENUM_CURRENT_SETTINGS, &dm)) {
+        return Def(TvOpt::SubTextureRes).def;
+    }
+    // by width; the height only decides between sizes of the same width (1920 x 1080 / 1200)
+    const int w = static_cast<int>(dm.dmPelsWidth), h = static_cast<int>(dm.dmPelsHeight);
+    int best = 0;
+    auto off = [&](int i) { return std::make_pair(std::abs(kSubTextureSizes[i].cx - w), std::abs(kSubTextureSizes[i].cy - h)); };
+    for (int i = 1; i < static_cast<int>(_countof(kSubTextureSizes)); i++) {
+        if (off(i) < off(best)) {
+            best = i;
+        }
+    }
+    return best;
 }
 
 void CTvMode::ResetOptions()

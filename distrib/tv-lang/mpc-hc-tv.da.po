@@ -3023,3 +3023,18 @@ msgstr "Windows-registreringsdatabasen"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s flyt   Tilbage luk"
+
+msgid "Resolution"
+msgstr "Opløsning"
+
+msgid "Maximum texture resolution"
+msgstr "Maks. teksturopløsning"
+
+msgid "Match the display"
+msgstr "Tilpas til skærmen"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Undertekster tegnes op til denne størrelse og strækkes til skærmen. Højere er skarpere, lavere er hurtigere"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK vælger størrelsen nærmest denne skærms bredde"

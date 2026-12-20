@@ -3023,3 +3023,18 @@ msgstr "Pendaftaran Windows"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s pindah   Kembali tutup"
+
+msgid "Resolution"
+msgstr "Resolusi"
+
+msgid "Maximum texture resolution"
+msgstr "Resolusi tekstur maksimum"
+
+msgid "Match the display"
+msgstr "Padankan dengan paparan"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Sari kata dilukis hingga saiz ini, kemudian diregangkan ke paparan. Lebih tinggi lebih tajam, lebih rendah lebih pantas"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK menetapkan saiz yang paling hampir dengan lebar paparan ini"

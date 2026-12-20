@@ -3021,3 +3021,18 @@ msgstr ""
 #, c-format
 msgid "%s move   Back return"
 msgstr ""
+
+msgid "Resolution"
+msgstr ""
+
+msgid "Maximum texture resolution"
+msgstr ""
+
+msgid "Match the display"
+msgstr ""
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr ""
+
+msgid "OK sets the size nearest to this display's width"
+msgstr ""

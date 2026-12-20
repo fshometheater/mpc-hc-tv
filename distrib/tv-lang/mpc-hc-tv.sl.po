@@ -3023,3 +3023,18 @@ msgstr "Register sistema Windows"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s premik   Nazaj zapri"
+
+msgid "Resolution"
+msgstr "Ločljivost"
+
+msgid "Maximum texture resolution"
+msgstr "Največja ločljivost teksture"
+
+msgid "Match the display"
+msgstr "Prilagodi zaslonu"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Podnapisi se rišejo do te velikosti, nato se raztegnejo na zaslon. Višja je ostrejša, nižja hitrejša"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK nastavi velikost, najbližjo širini tega zaslona"

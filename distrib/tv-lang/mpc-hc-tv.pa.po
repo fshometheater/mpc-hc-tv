@@ -3023,3 +3023,18 @@ msgstr "Windows ਰਜਿਸਟਰੀ"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s ਹਿਲਾਓ   ਪਿੱਛੇ ਬੰਦ"
+
+msgid "Resolution"
+msgstr "ਰੈਜ਼ੋਲੂਸ਼ਨ"
+
+msgid "Maximum texture resolution"
+msgstr "ਵੱਧ ਤੋਂ ਵੱਧ ਟੈਕਸਚਰ ਰੈਜ਼ੋਲੂਸ਼ਨ"
+
+msgid "Match the display"
+msgstr "ਡਿਸਪਲੇ ਨਾਲ ਮਿਲਾਓ"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "ਸਬਟਾਈਟਲ ਇਸ ਆਕਾਰ ਤੱਕ ਬਣਾਏ ਜਾਂਦੇ ਹਨ, ਫਿਰ ਡਿਸਪਲੇ ਤੱਕ ਖਿੱਚੇ ਜਾਂਦੇ ਹਨ। ਵੱਧ ਸਾਫ਼ ਹੈ, ਘੱਟ ਤੇਜ਼ ਹੈ"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK ਇਸ ਡਿਸਪਲੇ ਦੀ ਚੌੜਾਈ ਦੇ ਸਭ ਤੋਂ ਨੇੜੇ ਦਾ ਆਕਾਰ ਲਗਾਉਂਦਾ ਹੈ"

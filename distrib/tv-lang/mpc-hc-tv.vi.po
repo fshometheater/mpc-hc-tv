@@ -3023,3 +3023,18 @@ msgstr "Registry của Windows"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s di chuyển   Quay lại đóng"
+
+msgid "Resolution"
+msgstr "Độ phân giải"
+
+msgid "Maximum texture resolution"
+msgstr "Độ phân giải kết cấu tối đa"
+
+msgid "Match the display"
+msgstr "Khớp với màn hình"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Phụ đề được vẽ tối đa đến cỡ này rồi kéo giãn ra màn hình. Cao hơn thì nét hơn, thấp hơn thì nhanh hơn"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK đặt cỡ gần nhất với chiều rộng của màn hình này"

@@ -3023,3 +3023,18 @@ msgstr "Windows kayıt defteri"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s taşı   Geri kapat"
+
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+msgid "Maximum texture resolution"
+msgstr "En yüksek doku çözünürlüğü"
+
+msgid "Match the display"
+msgstr "Ekrana uydur"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Altyazılar bu boyuta kadar çizilir, sonra ekrana genişletilir. Yüksek daha keskin, düşük daha hızlıdır"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK, bu ekranın genişliğine en yakın boyutu ayarlar"

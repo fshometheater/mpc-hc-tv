@@ -44,6 +44,7 @@ protected:
 
     CSize m_maxSubtitleTextureSize;
     CSize m_curSubtitleTextureSize;
+    bool m_bMaxTextureSizeChanged = false;
     CSize m_nativeVideoSize, m_aspectRatio;
     CRect m_videoRect, m_windowRect;
 	bool  m_bOtherTransform = false;
@@ -83,6 +84,9 @@ protected:
 public:
     CSubPicAllocatorPresenterImpl(HWND hWnd, HRESULT& hr, CString* _pError);
     virtual ~CSubPicAllocatorPresenterImpl();
+
+    // The "Maximum texture resolution" setting changed: use it from the next subtitle on
+    void UpdateMaxSubtitleTextureSize();
 
     DECLARE_IUNKNOWN;
     STDMETHODIMP NonDelegatingQueryInterface(REFIID riid, void** ppv);

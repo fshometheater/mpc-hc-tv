@@ -3023,3 +3023,18 @@ msgstr "سجل Windows"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s نقل   رجوع إغلاق"
+
+msgid "Resolution"
+msgstr "الدقة"
+
+msgid "Maximum texture resolution"
+msgstr "أقصى دقة للخامة"
+
+msgid "Match the display"
+msgstr "مطابقة الشاشة"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "تُرسم الترجمة حتى هذا الحجم ثم تُمدَّد إلى الشاشة. الأعلى أوضح، والأدنى أسرع"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK يضبط الحجم الأقرب إلى عرض هذه الشاشة"

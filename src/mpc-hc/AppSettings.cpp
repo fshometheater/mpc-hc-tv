@@ -2729,8 +2729,8 @@ void CAppSettings::UpdateRenderersData(bool fSave)
 
         nSubPicQueueSize = pApp->GetProfileInt(IDS_R_SETTINGS, IDS_RS_SPCSIZE, 0);
         r.subPicQueueSettings.nSize = nSubPicQueueSize;
-        r.subPicQueueSettings.nMaxResX = pApp->GetProfileInt(IDS_R_SETTINGS, IDS_RS_SPCMAXRESX, 2560);
-        r.subPicQueueSettings.nMaxResY = pApp->GetProfileInt(IDS_R_SETTINGS, IDS_RS_SPCMAXRESY, 1440);
+        r.subPicQueueSettings.nMaxResX = pApp->GetProfileInt(IDS_R_SETTINGS, IDS_RS_SPCMAXRESX, 3840); // TV MODE: 4K (upstream: 2560 x 1440)
+        r.subPicQueueSettings.nMaxResY = pApp->GetProfileInt(IDS_R_SETTINGS, IDS_RS_SPCMAXRESY, 2160);
         if (r.subPicQueueSettings.nMaxResX < 600 || r.subPicQueueSettings.nMaxResY < 480) {
             r.subPicQueueSettings.nMaxResX = 2560;
             r.subPicQueueSettings.nMaxResY = 1440;

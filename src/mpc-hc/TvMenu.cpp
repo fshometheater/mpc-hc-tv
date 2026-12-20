@@ -922,6 +922,7 @@ namespace
             case TvOpt::SubMargin: return L"Distance of the subtitles from the bottom";
             case TvOpt::SubRelativeTo: return L"Place subtitles in the window or on the picture";
             case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colors use this style instead (signs lose their look)";
+            case TvOpt::SubTextureRes: return L"Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster";
             default: return L"";
         }
     }
@@ -933,6 +934,7 @@ namespace
                        TvOpt::SubShadowDepth, TvOpt::SubShadowOpacity } },
         { L"Position", { TvOpt::SubMargin, TvOpt::SubRelativeTo } },
         { L"Styled subtitles", { TvOpt::SubOverrideStyled } },
+        { L"Resolution", { TvOpt::SubTextureRes } },
     };
 
     std::map<CStringW, HFONT>* g_fontCache = nullptr;
@@ -5469,7 +5471,7 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
                 const Page back = m_crumbs.empty() ? m_parent : m_crumbs.front().parent;
                 OpenChild(page, -1);
                 m_crumbs.clear();
-                if (from == Page::OptionsSection || (from == Page::SubStyle && m_subStyleReturn != Page::Subtitles) || from == Page::Choices || from == Page::ColourPicker ||
+                if (from == Page::OptionsSection || ((from == Page::SubStyle || from == Page::SubTexture) && m_subStyleReturn != Page::Subtitles) || from == Page::Choices || from == Page::ColourPicker ||
                     from == Page::Backup || from == Page::BackupFiles || from == Page::BackupRestore || from == Page::About) {
                     m_parent = Page::Main;
                 } else if (from != Page::Bar && from != Page::Main) {
@@ -6667,6 +6669,9 @@ void CTvMenu::Back()
         case Page::BackupRestore:
             ShowPage(m_backupRestoreParent, 0);
             break;
+        case Page::SubTexture:
+            ShowPage(Page::SubStyle, m_nSubTextureReturnFocus);
+            break;
         case Page::SubStyle:
             ShowPage(m_subStyleReturn == Page::None ? Page::Main : m_subStyleReturn, m_nSubStyleReturnFocus);
             break;
@@ -6904,6 +6909,31 @@ void CTvMenu::BuildRowsContent()
             sep.data = static_cast<int>(BarButton::Separator);
             sep.text = TvText(L"Separator");
             m_rows.push_back(sep);
+            break;
+        }
+        case Page::SubTexture: {
+            Row match;
+            match.kind = RowKind::SubTextureSize;
+            match.data = CTvMode::SubTextureForDisplay(pMF->GetSafeHwnd());
+            match.text = L"Match the display";
+            match.value = CTvMode::ValueTextFor(TvOpt::SubTextureRes, match.data);
+            match.help = L"OK sets the size nearest to this display's width";
+            m_rows.push_back(match);
+            Row h;
+            h.kind = RowKind::Heading;
+            h.text = L"Resolution";
+            m_rows.push_back(h);
+            const int current = CTvMode::Get(TvOpt::SubTextureRes);
+            const auto sizes = CTvMode::Choices(TvOpt::SubTextureRes);
+            for (auto it = sizes.rbegin(); it != sizes.rend(); ++it) { // the largest first
+                Row r;
+                r.kind = RowKind::SubTextureSize;
+                r.data = it->first;
+                r.text = it->second;
+                r.checked = it->first == current;
+                r.help = OptionHelp(TvOpt::SubTextureRes);
+                m_rows.push_back(r);
+            }
             break;
         }
         case Page::About: {
@@ -7541,6 +7571,15 @@ void CTvMenu::BuildRowsContent()
                         style.text = L"Subtitle style";
                         style.help = L"Font, size, color, border and position of the subtitles";
                         m_rows.push_back(style);
+                        continue;
+                    }
+                    if (opt == TvOpt::SubTextureRes) {
+                        Row texture;
+                        texture.kind = RowKind::OpenSubTexture;
+                        texture.text = CTvMode::Label(opt);
+                        texture.value = CTvMode::ValueText(opt);
+                        texture.help = OptionHelp(opt);
+                        m_rows.push_back(texture);
                         continue;
                     }
                     Row r;
@@ -8329,6 +8368,18 @@ void CTvMenu::Activate()
             BuildRows();
             Render();
             break;
+        case RowKind::OpenSubTexture:
+            m_nSubTextureReturnFocus = m_nFocus;
+            ShowPage(Page::SubTexture, -1);
+            break;
+        case RowKind::SubTextureSize: { // used right away; the page stays open, with the sample subtitle
+            CTvMode::Set(TvOpt::SubTextureRes, row.data);
+            const int keep = m_nFocus;
+            BuildRows();
+            m_nFocus = std::clamp(keep, 0, std::max(0, static_cast<int>(m_rows.size()) - 1));
+            Render();
+            break;
+        }
         case RowKind::ResetSubStyle:
         case RowKind::ResetOptions:
             // Two presses: the first asks (the row says so), the second resets; moving away cancels
@@ -9211,7 +9262,7 @@ void CTvMenu::OnTick()
     } else {
         const int menuHideSec = CTvMode::Get(TvOpt::MenuHideSec); // 0 = never
         // TV options and the colour picker never close by themselves (you're busy adjusting).
-        const bool settingsPage = (IsBandPage(m_page) && m_page != Page::Main && m_page != Page::Chapters) || m_page == Page::ColourPicker || m_page == Page::SubStyle;
+        const bool settingsPage = (IsBandPage(m_page) && m_page != Page::Main && m_page != Page::Chapters) || m_page == Page::ColourPicker || m_page == Page::SubStyle || m_page == Page::SubTexture;
         if (!settingsPage && menuHideSec > 0 && idle > static_cast<ULONGLONG>(menuHideSec) * 1000) {
             Close();
             return;
@@ -9610,7 +9661,7 @@ void CTvMenu::Render()
 // settings have one
 bool CTvMenu::PageHasHelp() const
 {
-    if (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Backup || m_page == Page::BackupRestore) {
+    if (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::Backup || m_page == Page::BackupRestore) {
         return true;
     }
     return m_page == Page::MadVR && std::any_of(m_rows.begin(), m_rows.end(), [](const Row& r) { return !r.help.IsEmpty(); });
@@ -9618,7 +9669,7 @@ bool CTvMenu::PageHasHelp() const
 
 int CTvMenu::MaxRows() const
 {
-    if (!IsBandPage(m_page) && m_page != Page::SubStyle) {
+    if (!IsBandPage(m_page) && m_page != Page::SubStyle && m_page != Page::SubTexture) {
         return kMaxVisibleRows;
     }
     // Settings pages (TV options, madVR, LAV): as tall as the band from 5 % below the top to 2 % above
@@ -9786,7 +9837,7 @@ void CTvMenu::RenderPanel()
     // (two columns, like madVR's HDR page: nearly the full width)
     const int widthPct = compact ? 50 : cols == 2 ? 112 : m_page == Page::Quit ? 30
                          : (m_page == Page::OptionsSection || m_page == Page::MadVR || m_page == Page::Backup || m_page == Page::BackupFiles ||
-                            m_page == Page::BackupRestore || m_page == Page::About) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle ? 42 : (isMain ? 44 : 50));
+                            m_page == Page::BackupRestore || m_page == Page::About) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle || m_page == Page::SubTexture ? 42 : (isMain ? 44 : 50));
     int panelW = std::min(outW - unit, std::max(unit * 12, outW * widthPct / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 120));
     if (!compact && cols == 1 && (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Lav || m_page == Page::MadVR ||
                                   m_page == Page::Choices || m_page == Page::About)) {
@@ -10158,6 +10209,7 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::Options ? L"TV options"
                     : m_page == Page::OptionsSection ? kOptionSections[std::clamp(m_nSection, 0, static_cast<int>(_countof(kOptionSections)) - 1)].heading
                     : m_page == Page::SubStyle ? L"Subtitle style"
+                    : m_page == Page::SubTexture ? L"Maximum texture resolution"
                     : m_page == Page::MadVR ? MadVrSubTitle(m_nMadVrSub)
                     : m_page == Page::Lav ? (m_nLavPage == 1 ? L"LAV Video decoder" : L"LAV Audio decoder")
                     : m_page == Page::Video ? L"Video"
@@ -10547,7 +10599,7 @@ void CTvMenu::RenderPanel()
             RECT rText = { textLeft, r.top, r.right - pad, r.bottom };
             CStringW text = TvShown(row.text); // in the interface language before the chevron is added
             if (row.kind == RowKind::OpenAudio || row.kind == RowKind::OpenSubtitles || row.kind == RowKind::OpenOptions ||
-                row.kind == RowKind::OpenPicker || row.kind == RowKind::OpenSubStyle || row.kind == RowKind::OpenSection ||
+                row.kind == RowKind::OpenPicker || row.kind == RowKind::OpenSubStyle || row.kind == RowKind::OpenSubTexture || row.kind == RowKind::OpenSection ||
                 row.kind == RowKind::MadVrOpenSub || row.kind == RowKind::OpenLav || row.kind == RowKind::OpenMadVr ||
                 row.kind == RowKind::OpenVideo || row.kind == RowKind::OpenAdvanced || row.kind == RowKind::OpenBackup ||
                 row.kind == RowKind::OpenAbout ||
@@ -11657,7 +11709,8 @@ void CTvMenu::RenderSubtitlePreview()
     // animation tick and mouse move, and drawing it from scratch is expensive at 4K).
     const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
     CStringW key;
-    key.Format(L"%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", outW, outH, target.left,
+    const auto& texture = AfxGetAppSettings().m_RenderersSettings.subPicQueueSettings;
+    key.Format(L"%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", outW, outH, texture.nMaxResX, texture.nMaxResY, target.left,
                target.top, target.right, target.bottom, CStringW(st.fontName).GetString(), st.fontSize, st.fontScaleY, st.fontWeight,
                st.fItalic, st.borderStyle, st.outlineWidthX, st.outlineWidthY, st.shadowDepthX, st.shadowDepthY, st.colors[0],
                st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], st.marginRect.bottom);

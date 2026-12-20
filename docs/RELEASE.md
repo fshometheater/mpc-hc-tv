@@ -290,9 +290,11 @@ already exist it reads "(overrides some of your current settings to work best wi
   size, for no logo without the window shrinking (MPC-HC's own "no logo" is 1 x 1).
 - These player settings are set while the settings load, so the dark theme and the logo show on the
   first start; the TV layout follows once the window exists.
-- Subtitles: the TV default style (Segoe UI Semibold, 80 %, white text at 60 % opacity, outline 0.75 at
+- Subtitles: the TV default style (Segoe UI Semibold, 90 %, white text at 60 % opacity, outline 3 at
   40 % opacity, no shadow, 20 from the bottom). The 60 % is deliberate: full white is too bright on projectors and
   HDR displays. Users who want it brighter raise Subtitles > Style > Text opacity.
+  Maximum texture resolution 3840 x 2160 (also the default of a new install; MPC-HC's own is 2560 x 1440). Subtitles
+  are never drawn bigger than the display, so smaller displays aren't affected.
 - TV Mode on, with the TV layout (caption and menu bar, no toolbars).
 - TV option Player > **Resume the last file on start** on (off without the installer).
 

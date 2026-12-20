@@ -90,7 +90,8 @@ private:
                       BarAdd,   // editing the bar in place: the "+" list (hidden buttons, a separator)
                       Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
                       Choices,  // OK on a setting with several values: the list of them
-                      About };  // Settings > About: versions and the PC (TvAbout)
+                      About,    // Settings > About: versions and the PC (TvAbout)
+                      SubTexture }; // Subtitle style > Maximum texture resolution: its sizes
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
@@ -155,6 +156,8 @@ private:
         ChoiceItem,    // Choices list: one value (data = index in m_choices), OK picks it
         BackupKeepDevices, // Restore page, backup from another PC: keep this PC's audio and display devices (on / off)
         OpenAbout,     // Settings: About
+        OpenSubTexture,  // Subtitle style: the maximum texture resolution page
+        SubTextureSize,  // ... one of its sizes, or the one nearest to the display's width (data = the SubTextureRes value)
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
@@ -508,7 +511,7 @@ private:
     int m_nChoiceCurrent = -1;
     int m_nChoiceMadVr = -1;             // a madVR setting's list: its index
     static bool MadVrHasList(int index); // OK on the value lists its names (3 or more, no slider)
-    bool OnSubStylePage() const { return m_page == Page::SubStyle || (m_page == Page::Choices && m_choicePage == Page::SubStyle); }
+    bool OnSubStylePage() const { return m_page == Page::SubStyle || m_page == Page::SubTexture || (m_page == Page::Choices && m_choicePage == Page::SubStyle); }
     const Row* PreviewRow() const;       // the TV option being changed (its row, or the one its list is for), if any
     void Back();
     void Render();
@@ -641,6 +644,7 @@ private:
     int m_nSectionFocus = 0;         // TV options row to return to from a submenu
     Page m_subStyleReturn = Page::None; // Subtitle style page: where Back goes (Subtitles or Options)
     int m_nSubStyleReturnFocus = 0;
+    int m_nSubTextureReturnFocus = 0; // its row there
     int m_nArrowHover = 0;           // mouse over: 0 none, 1 previous, 2 next
 
     // Pop-up scrollbar (lists / info pages with more than fits): shown for a moment after a

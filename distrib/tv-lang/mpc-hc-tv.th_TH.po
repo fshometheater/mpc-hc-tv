@@ -3023,3 +3023,18 @@ msgstr "รีจิสทรีของ Windows"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s ย้าย   ย้อนกลับ ปิด"
+
+msgid "Resolution"
+msgstr "ความละเอียด"
+
+msgid "Maximum texture resolution"
+msgstr "ความละเอียดพื้นผิวสูงสุด"
+
+msgid "Match the display"
+msgstr "ปรับให้ตรงกับจอภาพ"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "คำบรรยายจะถูกวาดไม่เกินขนาดนี้แล้วขยายให้เต็มจอภาพ สูงกว่าคมชัดกว่า ต่ำกว่าเร็วกว่า"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK ตั้งขนาดที่ใกล้เคียงกับความกว้างของจอภาพนี้ที่สุด"

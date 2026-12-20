@@ -3023,3 +3023,18 @@ msgstr "Windows-ի ռեեստր"
 #, c-format
 msgid "%s move   Back return"
 msgstr "%s տեղափոխել   Հետ փակել"
+
+msgid "Resolution"
+msgstr "Կետայնություն"
+
+msgid "Maximum texture resolution"
+msgstr "Տեքստուրայի առավելագույն կետայնություն"
+
+msgid "Match the display"
+msgstr "Հարմարեցնել էկրանին"
+
+msgid "Subtitles are drawn up to this size, then stretched to the display. Higher is sharper, lower is faster"
+msgstr "Ենթագրերը նկարվում են մինչև այս չափը, ապա ձգվում էկրանին։ Ավելի մեծը՝ ավելի հստակ, փոքրը՝ ավելի արագ"
+
+msgid "OK sets the size nearest to this display's width"
+msgstr "OK-ը դնում է այս էկրանի լայնությանն ամենամոտ չափը"

@@ -12819,7 +12819,12 @@ void CTvMenu::RenderPicker()
     DrawLine(hdc, fontTitle, kDimTextColor, m_nPickerTarget == 2 ? L"Custom subtitle color" : m_nPickerTarget == 1 ? L"Custom background color" : L"Custom accent color", rTitle, DT_LEFT);
     const int swatchW = unit * 2;
     RECT rSwatch = { rTitle.right - swatchW, rTitle.top + pad / 2, rTitle.right, rTitle.bottom - pad / 2 };
-    FillSolid(hdc, rSwatch, chosen);
+    // a thin outline, so a colour close to the panel's own can be seen
+    FillSolid(hdc, rSwatch, kDimTextColor);
+    RECT rInner = rSwatch;
+    const int edge = std::max(1, unit / 40);
+    InflateRect(&rInner, -edge, -edge);
+    FillSolid(hdc, rInner, chosen);
     CStringW hex;
     hex.Format(L"#%02X%02X%02X", GetRValue(chosen), GetGValue(chosen), GetBValue(chosen));
     RECT rHex = { rTitle.left, rTitle.top, rSwatch.left - pad, rTitle.bottom };

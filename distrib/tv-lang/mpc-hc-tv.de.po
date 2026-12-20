@@ -2989,3 +2989,37 @@ msgstr "Macht die Gesamtabdunklung durch HSTM rückgängig"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Glättet die Kontrastwiederherstellung (HSTM) über diese Zeit, gegen Flackern"
+
+msgid "About"
+msgstr "Info"
+
+msgid "Build"
+msgstr "Build"
+
+msgid "Built on"
+msgstr "Erstellt am"
+
+msgid "Settings saved in"
+msgstr "Einstellungen gespeichert in"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "License"
+msgstr "Lizenz"
+
+msgid "Components"
+msgstr "Komponenten"
+
+msgid "System"
+msgstr "System"
+
+msgid "Graphics card"
+msgstr "Grafikkarte"
+
+msgid "Windows registry"
+msgstr "Windows-Registrierung"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s bewegen   Zurück verlassen"

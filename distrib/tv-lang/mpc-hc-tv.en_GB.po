@@ -1,5 +1,5 @@
 # MPC-HC TV: TV Mode's texts in English (British)
-# The player's own English texts are American; this file has the British spelling.
+# Machine translated: corrections are welcome (an issue or a pull request on the project's page).
 # This file is distributed under the same license as the MPC-HC package.
 msgid ""
 msgstr ""
@@ -2989,3 +2989,37 @@ msgstr "Undoes overall darkening by HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Smooths contrast recovery (HSTM) over this time, against flicker"
+
+msgid "About"
+msgstr "About"
+
+msgid "Build"
+msgstr "Build"
+
+msgid "Built on"
+msgstr "Built on"
+
+msgid "Settings saved in"
+msgstr "Settings saved in"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "License"
+msgstr "Licence"
+
+msgid "Components"
+msgstr "Components"
+
+msgid "System"
+msgstr "System"
+
+msgid "Graphics card"
+msgstr "Graphics card"
+
+msgid "Windows registry"
+msgstr "Windows registry"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s move   Back return"

@@ -2989,3 +2989,37 @@ msgstr "Visszavonja a HSTM általános sötétítését"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Ennyi idő alatt simítja a kontraszt helyreállítását (HSTM), a villódzás ellen"
+
+msgid "About"
+msgstr "Névjegy"
+
+msgid "Build"
+msgstr "Build"
+
+msgid "Built on"
+msgstr "Build dátuma"
+
+msgid "Settings saved in"
+msgstr "Beállítások mentési helye"
+
+msgid "Website"
+msgstr "Webhely"
+
+msgid "License"
+msgstr "Licenc"
+
+msgid "Components"
+msgstr "Összetevők"
+
+msgid "System"
+msgstr "Rendszer"
+
+msgid "Graphics card"
+msgstr "Videokártya"
+
+msgid "Windows registry"
+msgstr "Windows beállításjegyzék"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s mozgatás   Vissza bezárás"

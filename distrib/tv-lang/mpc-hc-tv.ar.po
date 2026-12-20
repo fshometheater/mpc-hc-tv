@@ -2989,3 +2989,37 @@ msgstr "يلغي التعتيم العام الناتج عن HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "ينعّم استعادة التباين (HSTM) على مدى هذا الوقت، ضد الوميض"
+
+msgid "About"
+msgstr "حول"
+
+msgid "Build"
+msgstr "البناء"
+
+msgid "Built on"
+msgstr "تاريخ البناء"
+
+msgid "Settings saved in"
+msgstr "مكان حفظ الإعدادات"
+
+msgid "Website"
+msgstr "الموقع"
+
+msgid "License"
+msgstr "الترخيص"
+
+msgid "Components"
+msgstr "المكونات"
+
+msgid "System"
+msgstr "النظام"
+
+msgid "Graphics card"
+msgstr "بطاقة الرسوميات"
+
+msgid "Windows registry"
+msgstr "سجل Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s نقل   رجوع إغلاق"

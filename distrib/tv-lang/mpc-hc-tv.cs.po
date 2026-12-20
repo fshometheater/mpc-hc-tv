@@ -2989,3 +2989,37 @@ msgstr "Ruší celkové ztmavení od HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Vyhlazuje obnovu kontrastu (HSTM) po tuto dobu, proti blikání"
+
+msgid "About"
+msgstr "O aplikaci"
+
+msgid "Build"
+msgstr "Sestavení"
+
+msgid "Built on"
+msgstr "Datum sestavení"
+
+msgid "Settings saved in"
+msgstr "Nastavení uloženo v"
+
+msgid "Website"
+msgstr "Web"
+
+msgid "License"
+msgstr "Licence"
+
+msgid "Components"
+msgstr "Součásti"
+
+msgid "System"
+msgstr "Systém"
+
+msgid "Graphics card"
+msgstr "Grafická karta"
+
+msgid "Windows registry"
+msgstr "Registr Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s posun   Zpět zavřít"

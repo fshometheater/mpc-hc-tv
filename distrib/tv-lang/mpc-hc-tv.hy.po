@@ -2989,3 +2989,37 @@ msgstr "Չեղարկում է HSTM-ի ընդհանուր մգացումը"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Հարթեցնում է կոնտրաստի վերականգնումը (HSTM) այս ժամանակում՝ թարթման դեմ"
+
+msgid "About"
+msgstr "Ծրագրի մասին"
+
+msgid "Build"
+msgstr "Կառուցում"
+
+msgid "Built on"
+msgstr "Կառուցման ամսաթիվ"
+
+msgid "Settings saved in"
+msgstr "Կարգավորումները պահվում են"
+
+msgid "Website"
+msgstr "Կայք"
+
+msgid "License"
+msgstr "Արտոնագիր"
+
+msgid "Components"
+msgstr "Բաղադրիչներ"
+
+msgid "System"
+msgstr "Համակարգ"
+
+msgid "Graphics card"
+msgstr "Տեսաքարտ"
+
+msgid "Windows registry"
+msgstr "Windows-ի ռեեստր"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s տեղափոխել   Հետ փակել"

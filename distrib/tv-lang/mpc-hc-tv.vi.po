@@ -2989,3 +2989,37 @@ msgstr "Hoàn tác việc làm tối tổng thể của HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Làm mượt khôi phục độ tương phản (HSTM) trong khoảng thời gian này, chống nhấp nháy"
+
+msgid "About"
+msgstr "Giới thiệu"
+
+msgid "Build"
+msgstr "Bản dựng"
+
+msgid "Built on"
+msgstr "Ngày dựng"
+
+msgid "Settings saved in"
+msgstr "Cài đặt được lưu trong"
+
+msgid "Website"
+msgstr "Trang web"
+
+msgid "License"
+msgstr "Giấy phép"
+
+msgid "Components"
+msgstr "Thành phần"
+
+msgid "System"
+msgstr "Hệ thống"
+
+msgid "Graphics card"
+msgstr "Card đồ họa"
+
+msgid "Windows registry"
+msgstr "Registry của Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s di chuyển   Quay lại đóng"

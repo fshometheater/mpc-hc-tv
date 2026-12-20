@@ -2989,3 +2989,37 @@ msgstr "Αναιρεί το συνολικό σκούρεμα από το HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Εξομαλύνει την ανάκτηση αντίθεσης (HSTM) σε αυτό το διάστημα, κατά του τρεμοπαίγματος"
+
+msgid "About"
+msgstr "Πληροφορίες"
+
+msgid "Build"
+msgstr "Έκδοση build"
+
+msgid "Built on"
+msgstr "Ημερομηνία build"
+
+msgid "Settings saved in"
+msgstr "Οι ρυθμίσεις αποθηκεύονται σε"
+
+msgid "Website"
+msgstr "Ιστότοπος"
+
+msgid "License"
+msgstr "Άδεια χρήσης"
+
+msgid "Components"
+msgstr "Στοιχεία"
+
+msgid "System"
+msgstr "Σύστημα"
+
+msgid "Graphics card"
+msgstr "Κάρτα γραφικών"
+
+msgid "Windows registry"
+msgstr "Μητρώο των Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s μετακίνηση   Πίσω κλείσιμο"

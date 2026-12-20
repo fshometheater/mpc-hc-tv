@@ -2989,3 +2989,37 @@ msgstr "Адмяняе агульнае зацямненне ад HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Згладжвае аднаўленне кантрасту (HSTM) за гэты час, супраць мігцення"
+
+msgid "About"
+msgstr "Пра праграму"
+
+msgid "Build"
+msgstr "Зборка"
+
+msgid "Built on"
+msgstr "Дата зборкі"
+
+msgid "Settings saved in"
+msgstr "Налады захоўваюцца ў"
+
+msgid "Website"
+msgstr "Вэб-сайт"
+
+msgid "License"
+msgstr "Ліцэнзія"
+
+msgid "Components"
+msgstr "Кампаненты"
+
+msgid "System"
+msgstr "Сістэма"
+
+msgid "Graphics card"
+msgstr "Відэакарта"
+
+msgid "Windows registry"
+msgstr "Рэестр Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s перамяшчэнне   Назад выхад"

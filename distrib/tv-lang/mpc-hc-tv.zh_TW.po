@@ -2989,3 +2989,37 @@ msgstr "撤銷 HSTM 造成的整體壓暗"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "在這段時間內平滑對比度恢復（HSTM），防止閃爍"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Build"
+msgstr "組建"
+
+msgid "Built on"
+msgstr "組建日期"
+
+msgid "Settings saved in"
+msgstr "設定儲存位置"
+
+msgid "Website"
+msgstr "網站"
+
+msgid "License"
+msgstr "授權"
+
+msgid "Components"
+msgstr "元件"
+
+msgid "System"
+msgstr "系統"
+
+msgid "Graphics card"
+msgstr "顯示卡"
+
+msgid "Windows registry"
+msgstr "Windows 登錄檔"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s 移動   返回 退出"

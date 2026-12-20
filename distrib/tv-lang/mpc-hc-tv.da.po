@@ -2989,3 +2989,37 @@ msgstr "Fjerner HSTM's samlede mørkning"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Udjævner kontrastgenskabelsen (HSTM) over denne tid, mod flimmer"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Build"
+msgstr "Build"
+
+msgid "Built on"
+msgstr "Bygget den"
+
+msgid "Settings saved in"
+msgstr "Indstillinger gemmes i"
+
+msgid "Website"
+msgstr "Websted"
+
+msgid "License"
+msgstr "Licens"
+
+msgid "Components"
+msgstr "Komponenter"
+
+msgid "System"
+msgstr "System"
+
+msgid "Graphics card"
+msgstr "Grafikkort"
+
+msgid "Windows registry"
+msgstr "Windows-registreringsdatabasen"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s flyt   Tilbage luk"

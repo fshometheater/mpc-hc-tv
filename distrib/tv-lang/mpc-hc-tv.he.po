@@ -2989,3 +2989,37 @@ msgstr "מבטל הכהיה כללית של HSTM"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "מחליק את שחזור הניגודיות (HSTM) לאורך הזמן הזה, נגד הבהוב"
+
+msgid "About"
+msgstr "אודות"
+
+msgid "Build"
+msgstr "גרסת בנייה"
+
+msgid "Built on"
+msgstr "תאריך בנייה"
+
+msgid "Settings saved in"
+msgstr "ההגדרות נשמרות ב"
+
+msgid "Website"
+msgstr "אתר"
+
+msgid "License"
+msgstr "רישיון"
+
+msgid "Components"
+msgstr "רכיבים"
+
+msgid "System"
+msgstr "מערכת"
+
+msgid "Graphics card"
+msgstr "כרטיס מסך"
+
+msgid "Windows registry"
+msgstr "הרישום של Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s הזזה   חזרה סגירה"

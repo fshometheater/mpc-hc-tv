@@ -2989,3 +2989,37 @@ msgstr "HSTM китергән гомуми караңгылатуны кире �
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Контрастны торгызуны (HSTM) шушы вакыт эчендә шомарта, җемелдәүгә каршы"
+
+msgid "About"
+msgstr "Программа турында"
+
+msgid "Build"
+msgstr "Җыелма"
+
+msgid "Built on"
+msgstr "Җыелма датасы"
+
+msgid "Settings saved in"
+msgstr "Көйләүләр саклана"
+
+msgid "Website"
+msgstr "Веб-сайт"
+
+msgid "License"
+msgstr "Лицензия"
+
+msgid "Components"
+msgstr "Компонентлар"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Graphics card"
+msgstr "Видеокарта"
+
+msgid "Windows registry"
+msgstr "Windows реестры"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s күчерү   Артка ябу"

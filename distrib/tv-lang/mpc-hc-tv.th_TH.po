@@ -2989,3 +2989,37 @@ msgstr "ยกเลิกการทำให้มืดลงโดยรว
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "ทำให้การกู้คืนคอนทราสต์ (HSTM) นุ่มนวลตลอดช่วงเวลานี้ เพื่อป้องกันการกะพริบ"
+
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+msgid "Build"
+msgstr "บิลด์"
+
+msgid "Built on"
+msgstr "วันที่สร้าง"
+
+msgid "Settings saved in"
+msgstr "บันทึกการตั้งค่าไว้ใน"
+
+msgid "Website"
+msgstr "เว็บไซต์"
+
+msgid "License"
+msgstr "สัญญาอนุญาต"
+
+msgid "Components"
+msgstr "ส่วนประกอบ"
+
+msgid "System"
+msgstr "ระบบ"
+
+msgid "Graphics card"
+msgstr "การ์ดจอ"
+
+msgid "Windows registry"
+msgstr "รีจิสทรีของ Windows"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s ย้าย   ย้อนกลับ ปิด"

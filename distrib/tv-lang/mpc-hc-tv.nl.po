@@ -2989,3 +2989,37 @@ msgstr "Maakt algehele verdonkering door HSTM ongedaan"
 
 msgid "Smooths contrast recovery (HSTM) over this time, against flicker"
 msgstr "Strijkt contrastherstel (HSTM) glad over deze tijd, tegen flikkeren"
+
+msgid "About"
+msgstr "Over"
+
+msgid "Build"
+msgstr "Build"
+
+msgid "Built on"
+msgstr "Gebouwd op"
+
+msgid "Settings saved in"
+msgstr "Instellingen opgeslagen in"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "License"
+msgstr "Licentie"
+
+msgid "Components"
+msgstr "Onderdelen"
+
+msgid "System"
+msgstr "Systeem"
+
+msgid "Graphics card"
+msgstr "Grafische kaart"
+
+msgid "Windows registry"
+msgstr "Windows-register"
+
+#, c-format
+msgid "%s move   Back return"
+msgstr "%s verplaatsen   Terug sluiten"

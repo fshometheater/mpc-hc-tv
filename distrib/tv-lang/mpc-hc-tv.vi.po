@@ -1049,8 +1049,8 @@ msgstr "Khoảng cách bóng; 0 = không có bóng"
 msgid "How solid the shadow is"
 msgstr "Độ đặc của bóng"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Khoảng cách phụ đề tới đáy"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Khoảng cách phụ đề tới cạnh trên và cạnh dưới"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Đặt phụ đề trong cửa sổ hoặc trên hình ảnh"
@@ -2459,8 +2459,8 @@ msgstr "Bóng"
 msgid "Shadow opacity"
 msgstr "Độ đặc của bóng"
 
-msgid "Distance from bottom"
-msgstr "Khoảng cách từ đáy"
+msgid "Distance from top / bottom"
+msgstr "Khoảng cách từ trên / dưới"
 
 msgid "Position relative to"
 msgstr "Vị trí so với"
@@ -3038,3 +3038,108 @@ msgstr "Phụ đề được vẽ tối đa đến cỡ này rồi kéo giãn ra
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK đặt cỡ gần nhất với chiều rộng của màn hình này"
+
+msgid "Distance from left / right"
+msgstr "Khoảng cách từ trái / phải"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Khoảng cách phụ đề tới cạnh trái và cạnh phải. Khoảng cách lớn hơn làm dòng dài xuống hàng sớm hơn"
+
+msgid "Zoom control"
+msgstr "Điều khiển thu phóng"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Điều khiển thu phóng"
+
+msgid "Move subtitles"
+msgstr "Di chuyển phụ đề"
+
+msgid "To the bottom of the screen"
+msgstr "Xuống cuối màn hình"
+
+msgid "To the top of the screen"
+msgstr "Lên đầu màn hình"
+
+msgid "Into the active picture"
+msgstr "Vào trong hình thực"
+
+msgid "No scaling for small size changes"
+msgstr "Không co giãn khi thay đổi nhỏ"
+
+msgid "Black bars"
+msgstr "Dải đen"
+
+msgid "Detect black bars in the video"
+msgstr "Phát hiện dải đen trong video"
+
+msgid "Crop black bars"
+msgstr "Cắt dải đen"
+
+msgid "Zoom small black bars away"
+msgstr "Phóng to để bỏ dải đen nhỏ"
+
+msgid "Reduce big black bars"
+msgstr "Giảm dải đen lớn"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Giữ dải có phụ đề"
+
+msgid "Shift the picture"
+msgstr "Dịch chuyển hình"
+
+msgid "Clean up black bar borders"
+msgstr "Làm sạch mép dải đen"
+
+msgid "Clean up picture borders"
+msgstr "Làm sạch mép hình"
+
+msgid "Changing black bars"
+msgstr "Dải đen thay đổi"
+
+msgid "One zoom for the whole video"
+msgstr "Một mức thu phóng cho cả video"
+
+msgid "Limit quick changes"
+msgstr "Hạn chế thay đổi nhanh"
+
+msgid "One common zoom"
+msgstr "Một mức thu phóng chung"
+
+msgid "Change the zoom at most every"
+msgstr "Đổi thu phóng nhiều nhất mỗi"
+
+msgid "Report cropped bars to the player"
+msgstr "Báo dải đã cắt cho trình phát"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Nơi madVR đặt phụ đề có thể di chuyển"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Không co giãn hình khi kích thước chỉ thay đổi chừng này dòng"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Tìm dải đen là một phần của video; cần bộ giải mã copy-back hoặc phần mềm"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Phóng to đến khi dải nhỏ đi chừng này; 100 % = không còn dải"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Dải được giữ bao lâu sau khi thấy phụ đề là một phần của video trong đó"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Cắt chừng này dòng của hình ở chỗ giáp dải đen"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Cắt chừng này dòng ở cả 4 cạnh hình"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Nếu dải thay đổi: 0 % không mất hình, 100 % không có dải"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Nếu dải đổi qua đổi lại nhanh: một mức thu phóng chung hoặc ít thay đổi hơn"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Khi thay đổi nhanh: 0 % không mất hình, 100 % không có dải"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "madVR báo cho trình phát bao lâu một lần; 0 s = sau mỗi thay đổi"

@@ -1049,8 +1049,8 @@ msgstr "Distance de l'ombre ; 0 = pas d'ombre"
 msgid "How solid the shadow is"
 msgstr "Opacité de l'ombre"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Distance des sous-titres par rapport au bas"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Distance des sous-titres par rapport au haut et au bas"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Placer les sous-titres dans la fenêtre ou sur l'image"
@@ -2459,8 +2459,8 @@ msgstr "Ombre"
 msgid "Shadow opacity"
 msgstr "Opacité de l'ombre"
 
-msgid "Distance from bottom"
-msgstr "Distance du bas"
+msgid "Distance from top / bottom"
+msgstr "Distance du haut / bas"
 
 msgid "Position relative to"
 msgstr "Position par rapport à"
@@ -3038,3 +3038,108 @@ msgstr "Les sous-titres sont dessinés jusqu'à cette taille, puis étirés à l
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK choisit la taille la plus proche de la largeur de cet écran"
+
+msgid "Distance from left / right"
+msgstr "Distance de la gauche / droite"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Distance des sous-titres par rapport à la gauche et à la droite. Une distance plus grande coupe les longues lignes plus tôt"
+
+msgid "Zoom control"
+msgstr "Contrôle du zoom"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Contrôle du zoom"
+
+msgid "Move subtitles"
+msgstr "Déplacer les sous-titres"
+
+msgid "To the bottom of the screen"
+msgstr "En bas de l'écran"
+
+msgid "To the top of the screen"
+msgstr "En haut de l'écran"
+
+msgid "Into the active picture"
+msgstr "Dans l'image active"
+
+msgid "No scaling for small size changes"
+msgstr "Ne pas mettre à l'échelle les petits écarts"
+
+msgid "Black bars"
+msgstr "Bandes noires"
+
+msgid "Detect black bars in the video"
+msgstr "Détecter les bandes noires de la vidéo"
+
+msgid "Crop black bars"
+msgstr "Rogner les bandes noires"
+
+msgid "Zoom small black bars away"
+msgstr "Supprimer les petites bandes par zoom"
+
+msgid "Reduce big black bars"
+msgstr "Réduire les grandes bandes noires"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Garder les bandes avec sous-titres"
+
+msgid "Shift the picture"
+msgstr "Décaler l'image"
+
+msgid "Clean up black bar borders"
+msgstr "Nettoyer les bords des bandes noires"
+
+msgid "Clean up picture borders"
+msgstr "Nettoyer les bords de l'image"
+
+msgid "Changing black bars"
+msgstr "Bandes noires changeantes"
+
+msgid "One zoom for the whole video"
+msgstr "Un seul zoom pour toute la vidéo"
+
+msgid "Limit quick changes"
+msgstr "Limiter les changements rapides"
+
+msgid "One common zoom"
+msgstr "Un zoom commun"
+
+msgid "Change the zoom at most every"
+msgstr "Changer le zoom au plus toutes les"
+
+msgid "Report cropped bars to the player"
+msgstr "Signaler les bandes rognées au lecteur"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Où madVR place les sous-titres déplaçables"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Ne met pas l'image à l'échelle si sa taille ne changeait que de ce nombre de lignes"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Trouve les bandes noires intégrées à la vidéo ; nécessite un décodeur copy-back ou logiciel"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Agrandit jusqu'à réduire les bandes d'autant ; 100 % = plus de bandes"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Combien de temps les bandes restent après un sous-titre intégré à la vidéo"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Rogne ce nombre de lignes de l'image contre une bande noire"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Rogne ce nombre de lignes sur les 4 côtés de l'image"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Si les bandes changent : 0 % ne perd rien de l'image, 100 % sans bandes"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Si les bandes changent vite dans les deux sens : un zoom commun ou moins de changements"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Pour les changements rapides : 0 % ne perd rien de l'image, 100 % sans bandes"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Fréquence à laquelle madVR prévient le lecteur ; 0 s = après chaque changement"

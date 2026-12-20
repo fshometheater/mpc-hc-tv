@@ -1049,8 +1049,8 @@ msgstr "Отстояние на сянката; 0 = без сянка"
 msgid "How solid the shadow is"
 msgstr "Плътност на сянката"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Разстояние на субтитрите от долния край"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Разстояние на субтитрите от горния и долния край"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Поставяне на субтитрите в прозореца или върху картината"
@@ -2459,8 +2459,8 @@ msgstr "Сянка"
 msgid "Shadow opacity"
 msgstr "Плътност на сянката"
 
-msgid "Distance from bottom"
-msgstr "Разстояние отдолу"
+msgid "Distance from top / bottom"
+msgstr "Разстояние отгоре / отдолу"
 
 msgid "Position relative to"
 msgstr "Позиция спрямо"
@@ -3038,3 +3038,108 @@ msgstr "Субтитрите се рисуват до този размер и �
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK задава размера, най-близък до ширината на този дисплей"
+
+msgid "Distance from left / right"
+msgstr "Разстояние отляво / отдясно"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Разстояние на субтитрите от левия и десния край. При по-голямо разстояние дългите редове се пренасят по-рано"
+
+msgid "Zoom control"
+msgstr "Управление на мащаба"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Управление на мащаба"
+
+msgid "Move subtitles"
+msgstr "Преместване на субтитрите"
+
+msgid "To the bottom of the screen"
+msgstr "В долния край на екрана"
+
+msgid "To the top of the screen"
+msgstr "В горния край на екрана"
+
+msgid "Into the active picture"
+msgstr "В активната картина"
+
+msgid "No scaling for small size changes"
+msgstr "Без мащабиране при малки промени"
+
+msgid "Black bars"
+msgstr "Черни ленти"
+
+msgid "Detect black bars in the video"
+msgstr "Откриване на черни ленти във видеото"
+
+msgid "Crop black bars"
+msgstr "Изрязване на черните ленти"
+
+msgid "Zoom small black bars away"
+msgstr "Премахване на малки черни ленти с мащаб"
+
+msgid "Reduce big black bars"
+msgstr "Намаляване на големите черни ленти"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Запазване на ленти със субтитри"
+
+msgid "Shift the picture"
+msgstr "Изместване на картината"
+
+msgid "Clean up black bar borders"
+msgstr "Почистване на ръбовете на лентите"
+
+msgid "Clean up picture borders"
+msgstr "Почистване на ръбовете на картината"
+
+msgid "Changing black bars"
+msgstr "Променящи се черни ленти"
+
+msgid "One zoom for the whole video"
+msgstr "Един мащаб за цялото видео"
+
+msgid "Limit quick changes"
+msgstr "Ограничаване на бързите промени"
+
+msgid "One common zoom"
+msgstr "Един общ мащаб"
+
+msgid "Change the zoom at most every"
+msgstr "Смяна на мащаба най-много на всеки"
+
+msgid "Report cropped bars to the player"
+msgstr "Съобщаване на плейъра за изрязани ленти"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Къде madVR поставя субтитрите, които могат да се местят"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Не мащабира картината, ако размерът ѝ би се променил само с толкова реда"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Открива черни ленти, които са част от видеото; нужен е copy-back или софтуерен декодер"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Увеличава, докато лентите станат с толкова по-малки; 100 % = без ленти"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Колко дълго остават лентите след субтитър в тях, който е част от видеото"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Изрязва толкова реда от картината до черната лента"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Изрязва толкова реда от 4-те страни на картината"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Ако лентите се променят: 0 % не губи картина, 100 % без ленти"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Ако лентите бързо се сменят напред-назад: един общ мащаб или по-малко промени"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "При бързи промени: 0 % не губи картина, 100 % без ленти"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Колко често madVR съобщава на плейъра; 0 s = след всяка промяна"

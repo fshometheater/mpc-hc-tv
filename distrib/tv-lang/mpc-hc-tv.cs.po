@@ -1049,8 +1049,8 @@ msgstr "Vzdálenost stínu; 0 = bez stínu"
 msgid "How solid the shadow is"
 msgstr "Krytí stínu"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Vzdálenost titulků od spodního okraje"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Vzdálenost titulků od horního a spodního okraje"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Umístit titulky do okna nebo na obraz"
@@ -2459,8 +2459,8 @@ msgstr "Stín"
 msgid "Shadow opacity"
 msgstr "Krytí stínu"
 
-msgid "Distance from bottom"
-msgstr "Vzdálenost od spodku"
+msgid "Distance from top / bottom"
+msgstr "Vzdálenost shora / zdola"
 
 msgid "Position relative to"
 msgstr "Pozice vzhledem k"
@@ -3038,3 +3038,108 @@ msgstr "Titulky se kreslí do této velikosti a pak se roztáhnou na displej. Vy
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK nastaví velikost nejbližší šířce tohoto displeje"
+
+msgid "Distance from left / right"
+msgstr "Vzdálenost zleva / zprava"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Vzdálenost titulků od levého a pravého okraje. Větší vzdálenost zalomí dlouhé řádky dříve"
+
+msgid "Zoom control"
+msgstr "Ovládání zoomu"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Ovládání zoomu"
+
+msgid "Move subtitles"
+msgstr "Přesunout titulky"
+
+msgid "To the bottom of the screen"
+msgstr "K dolnímu okraji obrazovky"
+
+msgid "To the top of the screen"
+msgstr "K hornímu okraji obrazovky"
+
+msgid "Into the active picture"
+msgstr "Do aktivního obrazu"
+
+msgid "No scaling for small size changes"
+msgstr "Neškálovat při malých změnách velikosti"
+
+msgid "Black bars"
+msgstr "Černé pruhy"
+
+msgid "Detect black bars in the video"
+msgstr "Najít černé pruhy ve videu"
+
+msgid "Crop black bars"
+msgstr "Oříznout černé pruhy"
+
+msgid "Zoom small black bars away"
+msgstr "Odstranit malé pruhy zoomem"
+
+msgid "Reduce big black bars"
+msgstr "Zmenšit velké černé pruhy"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Ponechat pruhy s titulky"
+
+msgid "Shift the picture"
+msgstr "Posunout obraz"
+
+msgid "Clean up black bar borders"
+msgstr "Vyčistit okraje černých pruhů"
+
+msgid "Clean up picture borders"
+msgstr "Vyčistit okraje obrazu"
+
+msgid "Changing black bars"
+msgstr "Měnící se černé pruhy"
+
+msgid "One zoom for the whole video"
+msgstr "Jeden zoom pro celé video"
+
+msgid "Limit quick changes"
+msgstr "Omezit rychlé změny"
+
+msgid "One common zoom"
+msgstr "Jeden společný zoom"
+
+msgid "Change the zoom at most every"
+msgstr "Měnit zoom nejvýše každých"
+
+msgid "Report cropped bars to the player"
+msgstr "Hlásit oříznuté pruhy přehrávači"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Kam madVR umístí titulky, které lze přesunout"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Neškáluje obraz, pokud by se jeho velikost změnila jen o tolik řádků"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Najde černé pruhy, které jsou součástí videa; vyžaduje dekodér copy-back nebo softwarový"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Přiblíží, dokud pruhy nejsou o tolik menší; 100 % = žádné pruhy"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Jak dlouho pruhy zůstanou po titulku v nich, který je součástí videa"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Ořízne tolik řádků obrazu u černého pruhu"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Ořízne tolik řádků na všech 4 stranách obrazu"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Když se pruhy mění: 0 % neztratí nic z obrazu, 100 % bez pruhů"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Když se pruhy rychle mění tam a zpět: jeden společný zoom, nebo méně změn"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Pro rychlé změny: 0 % neztratí nic z obrazu, 100 % bez pruhů"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Jak často madVR informuje přehrávač; 0 s = po každé změně"

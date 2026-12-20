@@ -47,6 +47,8 @@ protected:
     bool m_bMaxTextureSizeChanged = false;
     CSize m_nativeVideoSize, m_aspectRatio;
     CRect m_videoRect, m_windowRect;
+    CRect m_pictureRect; // the whole picture, when m_videoRect is only its part without black bars; else empty
+    void SetAllocatorVideoRects();
 	bool  m_bOtherTransform = false;
 
 	REFERENCE_TIME m_rtNow = 0;

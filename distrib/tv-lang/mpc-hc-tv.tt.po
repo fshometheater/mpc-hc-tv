@@ -1049,8 +1049,8 @@ msgstr "Күләгә ераклыгы; 0 = күләгәсез"
 msgid "How solid the shadow is"
 msgstr "Күләгәнең үтә күренмәүчәнлеге"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Субтитрларның астан ераклыгы"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Субтитрларның өстән һәм астан ераклыгы"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Субтитрларны тәрәзәдә яки рәсемдә урнаштыру"
@@ -2459,8 +2459,8 @@ msgstr "Күләгә"
 msgid "Shadow opacity"
 msgstr "Күләгәнең үтә күренмәүчәнлеге"
 
-msgid "Distance from bottom"
-msgstr "Астан ераклык"
+msgid "Distance from top / bottom"
+msgstr "Өстән / астан ераклык"
 
 msgid "Position relative to"
 msgstr "Урын нәрсәгә карата"
@@ -3038,3 +3038,108 @@ msgstr "Субтитрлар шушы зурлыкка кадәр ясала, а
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK бу дисплей киңлегенә иң якын зурлыкны куя"
+
+msgid "Distance from left / right"
+msgstr "Сулдан / уңнан ераклык"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Субтитрларның сулдан һәм уңнан ераклыгы. Зуррак ераклыкта озын юллар иртәрәк күчерелә"
+
+msgid "Zoom control"
+msgstr "Масштаб белән идарә"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Масштаб белән идарә"
+
+msgid "Move subtitles"
+msgstr "Субтитрларны күчерү"
+
+msgid "To the bottom of the screen"
+msgstr "Экранның астына"
+
+msgid "To the top of the screen"
+msgstr "Экранның өстенә"
+
+msgid "Into the active picture"
+msgstr "Актив сурәт эченә"
+
+msgid "No scaling for small size changes"
+msgstr "Кечкенә үзгәрешләрдә масштабламау"
+
+msgid "Black bars"
+msgstr "Кара полосалар"
+
+msgid "Detect black bars in the video"
+msgstr "Видеодагы кара полосаларны табу"
+
+msgid "Crop black bars"
+msgstr "Кара полосаларны кисү"
+
+msgid "Zoom small black bars away"
+msgstr "Кечкенә полосаларны масштаб белән бетерү"
+
+msgid "Reduce big black bars"
+msgstr "Зур кара полосаларны кечерәйтү"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Субтитрлы полосаларны калдыру"
+
+msgid "Shift the picture"
+msgstr "Сурәтне күчерү"
+
+msgid "Clean up black bar borders"
+msgstr "Кара полоса кырыйларын чистарту"
+
+msgid "Clean up picture borders"
+msgstr "Сурәт кырыйларын чистарту"
+
+msgid "Changing black bars"
+msgstr "Үзгәрүчән кара полосалар"
+
+msgid "One zoom for the whole video"
+msgstr "Бөтен видеога бер масштаб"
+
+msgid "Limit quick changes"
+msgstr "Тиз үзгәрешләрне чикләү"
+
+msgid "One common zoom"
+msgstr "Бер уртак масштаб"
+
+msgid "Change the zoom at most every"
+msgstr "Масштабны иң еш үзгәртү вакыты"
+
+msgid "Report cropped bars to the player"
+msgstr "Киселгән полосалар турында уйнаткычка хәбәр итү"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "madVR күчереп була торган субтитрларны кая куя"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Зурлык шулкадәр юлга гына үзгәрсә, сурәтне масштабламый"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Видеоның өлеше булган кара полосаларны таба; copy-back яки программа декодеры кирәк"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Полосалар шулкадәр кечерәйгәнче зурайта; 100 % = полосасыз"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Видеоның өлеше булган субтитрдан соң полосалар күпме кала"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Кара полоса янында сурәтнең шулкадәр юлын кисә"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Сурәтнең 4 ягыннан шулкадәр юл кисә"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Полосалар үзгәрсә: 0 % сурәтне югалтмый, 100 % полосасыз"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Полосалар тиз генә алга-артка үзгәрсә: бер уртак масштаб яки сирәгрәк үзгәрешләр"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Тиз үзгәрешләр өчен: 0 % сурәтне югалтмый, 100 % полосасыз"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "madVR уйнаткычка ничек еш хәбәр итә; 0 s = һәр үзгәрештән соң"

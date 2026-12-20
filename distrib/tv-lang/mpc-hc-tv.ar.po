@@ -1049,8 +1049,8 @@ msgstr "مسافة الظل؛ 0 = بلا ظل"
 msgid "How solid the shadow is"
 msgstr "عتامة الظل"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "مسافة الترجمة من الأسفل"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "مسافة الترجمة من الأعلى والأسفل"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "وضع الترجمة في النافذة أو على الصورة"
@@ -2459,8 +2459,8 @@ msgstr "الظل"
 msgid "Shadow opacity"
 msgstr "عتامة الظل"
 
-msgid "Distance from bottom"
-msgstr "المسافة من الأسفل"
+msgid "Distance from top / bottom"
+msgstr "المسافة من الأعلى / الأسفل"
 
 msgid "Position relative to"
 msgstr "الموضع بالنسبة إلى"
@@ -3038,3 +3038,108 @@ msgstr "تُرسم الترجمة حتى هذا الحجم ثم تُمدَّد �
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK يضبط الحجم الأقرب إلى عرض هذه الشاشة"
+
+msgid "Distance from left / right"
+msgstr "المسافة من اليسار / اليمين"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "مسافة الترجمة من اليسار واليمين. المسافة الأكبر تكسر الأسطر الطويلة أبكر"
+
+msgid "Zoom control"
+msgstr "التحكم في التكبير"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  التحكم في التكبير"
+
+msgid "Move subtitles"
+msgstr "نقل الترجمة"
+
+msgid "To the bottom of the screen"
+msgstr "إلى أسفل الشاشة"
+
+msgid "To the top of the screen"
+msgstr "إلى أعلى الشاشة"
+
+msgid "Into the active picture"
+msgstr "إلى داخل الصورة الفعلية"
+
+msgid "No scaling for small size changes"
+msgstr "عدم التحجيم عند التغييرات الصغيرة"
+
+msgid "Black bars"
+msgstr "الأشرطة السوداء"
+
+msgid "Detect black bars in the video"
+msgstr "اكتشاف الأشرطة السوداء في الفيديو"
+
+msgid "Crop black bars"
+msgstr "قص الأشرطة السوداء"
+
+msgid "Zoom small black bars away"
+msgstr "إزالة الأشرطة السوداء الصغيرة بالتكبير"
+
+msgid "Reduce big black bars"
+msgstr "تصغير الأشرطة السوداء الكبيرة"
+
+msgid "Keep bars with subtitles visible"
+msgstr "إبقاء الأشرطة التي فيها ترجمة ظاهرة"
+
+msgid "Shift the picture"
+msgstr "إزاحة الصورة"
+
+msgid "Clean up black bar borders"
+msgstr "تنظيف حواف الأشرطة السوداء"
+
+msgid "Clean up picture borders"
+msgstr "تنظيف حواف الصورة"
+
+msgid "Changing black bars"
+msgstr "تغيّر الأشرطة السوداء"
+
+msgid "One zoom for the whole video"
+msgstr "تكبير واحد للفيديو كله"
+
+msgid "Limit quick changes"
+msgstr "الحد من التغييرات السريعة"
+
+msgid "One common zoom"
+msgstr "تكبير مشترك واحد"
+
+msgid "Change the zoom at most every"
+msgstr "تغيير التكبير كل (كحد أقصى)"
+
+msgid "Report cropped bars to the player"
+msgstr "إبلاغ المشغل بالأشرطة المقصوصة"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "المكان الذي يضع فيه madVR الترجمة القابلة للنقل"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "لا يغيّر حجم الصورة إذا كان الفرق لا يتجاوز هذا العدد من الأسطر"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "يجد الأشرطة السوداء التي هي جزء من الفيديو؛ يحتاج إلى مفكك ترميز copy-back أو برمجي"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "يكبّر حتى تصغر الأشرطة بهذا القدر؛ 100 % = لا تبقى أشرطة"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "مدة بقاء الأشرطة بعد ظهور ترجمة هي جزء من الفيديو فيها"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "يقص هذا العدد من أسطر الصورة عند التقائها بشريط أسود"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "يقص هذا العدد من الأسطر من جوانب الصورة الأربعة"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "إذا تغيرت الأشرطة: 0 % لا يفقد شيئًا من الصورة، 100 % لا يُظهر أشرطة"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "إذا تغيرت الأشرطة ذهابًا وإيابًا بسرعة: تكبير مشترك واحد أو تغييرات أقل"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "للتغييرات السريعة: 0 % لا يفقد شيئًا من الصورة، 100 % لا يُظهر أشرطة"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "كم مرة يبلغ madVR المشغل؛ 0 s = بعد كل تغيير"

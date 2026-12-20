@@ -1049,8 +1049,8 @@ msgstr "Itzalaren distantzia; 0 = itzalik ez"
 msgid "How solid the shadow is"
 msgstr "Itzalaren opakutasuna"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Azpitituluen distantzia behealdetik"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Azpitituluen distantzia goialdetik eta behealdetik"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Jarri azpitituluak leihoan edo irudiaren gainean"
@@ -2459,8 +2459,8 @@ msgstr "Itzala"
 msgid "Shadow opacity"
 msgstr "Itzalaren opakutasuna"
 
-msgid "Distance from bottom"
-msgstr "Behealdetik distantzia"
+msgid "Distance from top / bottom"
+msgstr "Goitik / behetik distantzia"
 
 msgid "Position relative to"
 msgstr "Kokapena honekiko"
@@ -3038,3 +3038,108 @@ msgstr "Azpitituluak tamaina honetaraino marrazten dira eta pantailara luzatzen 
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK-k pantaila honen zabaleratik hurbilen dagoen tamaina jartzen du"
+
+msgid "Distance from left / right"
+msgstr "Ezkerretik / eskuinetik distantzia"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Azpitituluen distantzia ezkerretik eta eskuinetik. Distantzia handiagoarekin, lerro luzeak lehenago zatitzen dira"
+
+msgid "Zoom control"
+msgstr "Zoomaren kontrola"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Zoomaren kontrola"
+
+msgid "Move subtitles"
+msgstr "Mugitu azpitituluak"
+
+msgid "To the bottom of the screen"
+msgstr "Pantailaren behealdera"
+
+msgid "To the top of the screen"
+msgstr "Pantailaren goialdera"
+
+msgid "Into the active picture"
+msgstr "Irudi aktiboaren barrura"
+
+msgid "No scaling for small size changes"
+msgstr "Ez eskalatu tamaina-aldaketa txikietan"
+
+msgid "Black bars"
+msgstr "Barra beltzak"
+
+msgid "Detect black bars in the video"
+msgstr "Detektatu barra beltzak bideoan"
+
+msgid "Crop black bars"
+msgstr "Moztu barra beltzak"
+
+msgid "Zoom small black bars away"
+msgstr "Kendu barra beltz txikiak zoomarekin"
+
+msgid "Reduce big black bars"
+msgstr "Txikitu barra beltz handiak"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Utzi azpitituludun barrak ikusgai"
+
+msgid "Shift the picture"
+msgstr "Lekualdatu irudia"
+
+msgid "Clean up black bar borders"
+msgstr "Garbitu barra beltzen ertzak"
+
+msgid "Clean up picture borders"
+msgstr "Garbitu irudiaren ertzak"
+
+msgid "Changing black bars"
+msgstr "Aldatzen diren barra beltzak"
+
+msgid "One zoom for the whole video"
+msgstr "Zoom bakarra bideo osorako"
+
+msgid "Limit quick changes"
+msgstr "Mugatu aldaketa azkarrak"
+
+msgid "One common zoom"
+msgstr "Zoom komun bat"
+
+msgid "Change the zoom at most every"
+msgstr "Aldatu zooma gehienez hau behin"
+
+msgid "Report cropped bars to the player"
+msgstr "Jakinarazi moztutako barrak erreproduzigailuari"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Non jartzen dituen madVR-k mugi daitezkeen azpitituluak"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Ez du irudia eskalatzen tamaina lerro kopuru hau bakarrik aldatuko balitz"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Bideoaren parte diren barra beltzak aurkitzen ditu; copy-back edo software deskodetzailea behar du"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Handitu egiten du barrak hainbeste txikitu arte; 100 % = barrarik ez"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Zenbat irauten duten barrek bideoaren parte den azpititulu baten ondoren"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Irudiaren lerro kopuru hau mozten du barra beltzaren ondoan"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Lerro kopuru hau mozten du irudiaren 4 aldeetan"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Barrak aldatzen badira: 0 % ez du irudirik galtzen, 100 % barrarik ez"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Barrak azkar aldatzen badira joan-etorrian: zoom komun bat edo aldaketa gutxiago"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Aldaketa azkarretarako: 0 % ez du irudirik galtzen, 100 % barrarik ez"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Zenbatero jakinarazten dion madVR-k erreproduzigailuari; 0 s = aldaketa bakoitzaren ondoren"

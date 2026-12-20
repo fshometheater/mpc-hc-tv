@@ -1049,8 +1049,8 @@ msgstr "Odległość cienia; 0 = bez cienia"
 msgid "How solid the shadow is"
 msgstr "Krycie cienia"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Odległość napisów od dołu"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Odległość napisów od góry i dołu"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Umieść napisy w oknie lub na obrazie"
@@ -2459,8 +2459,8 @@ msgstr "Cień"
 msgid "Shadow opacity"
 msgstr "Krycie cienia"
 
-msgid "Distance from bottom"
-msgstr "Odległość od dołu"
+msgid "Distance from top / bottom"
+msgstr "Odległość od góry / dołu"
 
 msgid "Position relative to"
 msgstr "Położenie względem"
@@ -3038,3 +3038,108 @@ msgstr "Napisy są rysowane do tego rozmiaru, a potem rozciągane na ekran. Wyż
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK ustawia rozmiar najbliższy szerokości tego ekranu"
+
+msgid "Distance from left / right"
+msgstr "Odległość od lewej / prawej"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Odległość napisów od lewej i prawej krawędzi. Większa odległość wcześniej łamie długie wiersze"
+
+msgid "Zoom control"
+msgstr "Sterowanie powiększeniem"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Sterowanie powiększeniem"
+
+msgid "Move subtitles"
+msgstr "Przesuń napisy"
+
+msgid "To the bottom of the screen"
+msgstr "Na dół ekranu"
+
+msgid "To the top of the screen"
+msgstr "Na górę ekranu"
+
+msgid "Into the active picture"
+msgstr "Do aktywnego obrazu"
+
+msgid "No scaling for small size changes"
+msgstr "Bez skalowania przy małych zmianach"
+
+msgid "Black bars"
+msgstr "Czarne pasy"
+
+msgid "Detect black bars in the video"
+msgstr "Wykrywaj czarne pasy w filmie"
+
+msgid "Crop black bars"
+msgstr "Przytnij czarne pasy"
+
+msgid "Zoom small black bars away"
+msgstr "Usuń małe pasy powiększeniem"
+
+msgid "Reduce big black bars"
+msgstr "Zmniejsz duże czarne pasy"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Zachowaj pasy z napisami"
+
+msgid "Shift the picture"
+msgstr "Przesuń obraz"
+
+msgid "Clean up black bar borders"
+msgstr "Oczyść krawędzie czarnych pasów"
+
+msgid "Clean up picture borders"
+msgstr "Oczyść krawędzie obrazu"
+
+msgid "Changing black bars"
+msgstr "Zmieniające się czarne pasy"
+
+msgid "One zoom for the whole video"
+msgstr "Jedno powiększenie dla całego filmu"
+
+msgid "Limit quick changes"
+msgstr "Ogranicz szybkie zmiany"
+
+msgid "One common zoom"
+msgstr "Jedno wspólne powiększenie"
+
+msgid "Change the zoom at most every"
+msgstr "Zmieniaj powiększenie najwyżej co"
+
+msgid "Report cropped bars to the player"
+msgstr "Zgłaszaj przycięte pasy odtwarzaczowi"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Gdzie madVR umieszcza napisy, które można przesunąć"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Nie skaluje obrazu, jeśli jego rozmiar zmieniłby się tylko o tyle linii"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Znajduje czarne pasy będące częścią filmu; wymaga dekodera copy-back lub programowego"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Powiększa, aż pasy będą o tyle mniejsze; 100 % = bez pasów"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Jak długo pasy pozostają po napisie w nich, który jest częścią filmu"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Przycina tyle linii obrazu przy czarnym pasie"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Przycina tyle linii z 4 stron obrazu"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Jeśli pasy się zmieniają: 0 % nie traci obrazu, 100 % bez pasów"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Jeśli pasy szybko zmieniają się tam i z powrotem: jedno wspólne powiększenie lub mniej zmian"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Przy szybkich zmianach: 0 % nie traci obrazu, 100 % bez pasów"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Jak często madVR powiadamia odtwarzacz; 0 s = po każdej zmianie"

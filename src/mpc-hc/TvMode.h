@@ -93,7 +93,8 @@ enum class TvOpt {
     SubOutlineOpacity,
     SubShadowDepth,  // tenths
     SubShadowOpacity,
-    SubMargin,       // distance from the bottom (bottom margin)
+    SubMargin,       // distance from the top and bottom
+    SubSideMargin,   // distance from the left and right
     SubRelativeTo,   // Window / Video / Auto
     // MPC-HC's own player settings, read and written live (TV options > Player); not stored in the
     // TvMode section, saved with MPC-HC's settings

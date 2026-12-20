@@ -1049,8 +1049,8 @@ msgstr "Afstand van de schaduw; 0 = geen schaduw"
 msgid "How solid the shadow is"
 msgstr "Hoe dekkend de schaduw is"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Afstand van de ondertitels tot de onderkant"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Afstand van de ondertitels tot de boven- en onderkant"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Ondertitels in het venster of op het beeld plaatsen"
@@ -2459,8 +2459,8 @@ msgstr "Schaduw"
 msgid "Shadow opacity"
 msgstr "Dekking van de schaduw"
 
-msgid "Distance from bottom"
-msgstr "Afstand tot de onderkant"
+msgid "Distance from top / bottom"
+msgstr "Afstand boven / onder"
 
 msgid "Position relative to"
 msgstr "Positie ten opzichte van"
@@ -3038,3 +3038,108 @@ msgstr "Ondertitels worden tot deze grootte getekend en dan uitgerekt tot het sc
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK kiest de grootte die het dichtst bij de breedte van dit scherm ligt"
+
+msgid "Distance from left / right"
+msgstr "Afstand links / rechts"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Afstand van de ondertitels tot de linker- en rechterkant. Een grotere afstand breekt lange regels eerder af"
+
+msgid "Zoom control"
+msgstr "Zoomregeling"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Zoomregeling"
+
+msgid "Move subtitles"
+msgstr "Ondertitels verplaatsen"
+
+msgid "To the bottom of the screen"
+msgstr "Naar de onderkant van het scherm"
+
+msgid "To the top of the screen"
+msgstr "Naar de bovenkant van het scherm"
+
+msgid "Into the active picture"
+msgstr "In het actieve beeld"
+
+msgid "No scaling for small size changes"
+msgstr "Niet schalen bij kleine verschillen"
+
+msgid "Black bars"
+msgstr "Zwarte balken"
+
+msgid "Detect black bars in the video"
+msgstr "Zwarte balken in de video herkennen"
+
+msgid "Crop black bars"
+msgstr "Zwarte balken afsnijden"
+
+msgid "Zoom small black bars away"
+msgstr "Kleine zwarte balken wegzoomen"
+
+msgid "Reduce big black bars"
+msgstr "Grote zwarte balken verkleinen"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Balken met ondertitels behouden"
+
+msgid "Shift the picture"
+msgstr "Beeld verschuiven"
+
+msgid "Clean up black bar borders"
+msgstr "Randen bij zwarte balken opschonen"
+
+msgid "Clean up picture borders"
+msgstr "Beeldranden opschonen"
+
+msgid "Changing black bars"
+msgstr "Wisselende zwarte balken"
+
+msgid "One zoom for the whole video"
+msgstr "Eén zoom voor de hele video"
+
+msgid "Limit quick changes"
+msgstr "Snelle wisselingen beperken"
+
+msgid "One common zoom"
+msgstr "Eén gezamenlijke zoom"
+
+msgid "Change the zoom at most every"
+msgstr "Zoom hoogstens wijzigen elke"
+
+msgid "Report cropped bars to the player"
+msgstr "Afgesneden balken aan de speler melden"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Waar madVR verplaatsbare ondertitels zet"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Schaalt het beeld niet als de grootte maar zoveel lijnen zou veranderen"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Vindt zwarte balken die deel zijn van de video; heeft een copy-back- of softwaredecoder nodig"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Zoomt in tot de balken zoveel kleiner zijn; 100 % = geen balken meer"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Hoe lang balken blijven na een ondertitel erin die deel is van de video"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Snijdt zoveel lijnen van het beeld af naast een zwarte balk"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Snijdt zoveel lijnen af aan alle 4 kanten van het beeld"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Als de balken veranderen: 0 % verliest geen beeld, 100 % toont geen balken"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Als de balken snel heen en weer wisselen: één gezamenlijke zoom of minder wisselingen"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Bij snelle wisselingen: 0 % verliest geen beeld, 100 % toont geen balken"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Hoe vaak madVR het aan de speler meldt; 0 s = na elke wijziging"

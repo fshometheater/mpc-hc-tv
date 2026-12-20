@@ -1049,8 +1049,8 @@ msgstr "Ստվերի հեռավորությունը. 0 = առանց ստվերի
 msgid "How solid the shadow is"
 msgstr "Ստվերի անթափանցությունը"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Ենթագրերի հեռավորությունը ներքևից"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Ենթագրերի հեռավորությունը վերևից և ներքևից"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Տեղադրել ենթագրերը պատուհանում կամ պատկերի վրա"
@@ -2459,8 +2459,8 @@ msgstr "Ստվեր"
 msgid "Shadow opacity"
 msgstr "Ստվերի անթափանցություն"
 
-msgid "Distance from bottom"
-msgstr "Հեռավորություն ներքևից"
+msgid "Distance from top / bottom"
+msgstr "Հեռավորություն վերևից / ներքևից"
 
 msgid "Position relative to"
 msgstr "Դիրքը նկատմամբ"
@@ -3038,3 +3038,108 @@ msgstr "Ենթագրերը նկարվում են մինչև այս չափը, ա�
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK-ը դնում է այս էկրանի լայնությանն ամենամոտ չափը"
+
+msgid "Distance from left / right"
+msgstr "Հեռավորություն ձախից / աջից"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Ենթագրերի հեռավորությունը ձախից և աջից։ Ավելի մեծ հեռավորության դեպքում երկար տողերն ավելի շուտ են տողադարձվում"
+
+msgid "Zoom control"
+msgstr "Մասշտաբի կառավարում"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Մասշտաբի կառավարում"
+
+msgid "Move subtitles"
+msgstr "Տեղափոխել ենթագրերը"
+
+msgid "To the bottom of the screen"
+msgstr "Էկրանի ներքև"
+
+msgid "To the top of the screen"
+msgstr "Էկրանի վերև"
+
+msgid "Into the active picture"
+msgstr "Ակտիվ պատկերի մեջ"
+
+msgid "No scaling for small size changes"
+msgstr "Չմասշտաբել փոքր փոփոխությունների դեպքում"
+
+msgid "Black bars"
+msgstr "Սև շերտեր"
+
+msgid "Detect black bars in the video"
+msgstr "Գտնել սև շերտերը տեսանյութում"
+
+msgid "Crop black bars"
+msgstr "Կտրել սև շերտերը"
+
+msgid "Zoom small black bars away"
+msgstr "Հեռացնել փոքր սև շերտերը մասշտաբով"
+
+msgid "Reduce big black bars"
+msgstr "Փոքրացնել մեծ սև շերտերը"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Պահել ենթագրերով շերտերը"
+
+msgid "Shift the picture"
+msgstr "Տեղաշարժել պատկերը"
+
+msgid "Clean up black bar borders"
+msgstr "Մաքրել սև շերտերի եզրերը"
+
+msgid "Clean up picture borders"
+msgstr "Մաքրել պատկերի եզրերը"
+
+msgid "Changing black bars"
+msgstr "Փոփոխվող սև շերտեր"
+
+msgid "One zoom for the whole video"
+msgstr "Մեկ մասշտաբ ամբողջ տեսանյութի համար"
+
+msgid "Limit quick changes"
+msgstr "Սահմանափակել արագ փոփոխությունները"
+
+msgid "One common zoom"
+msgstr "Մեկ ընդհանուր մասշտաբ"
+
+msgid "Change the zoom at most every"
+msgstr "Փոխել մասշտաբը ոչ հաճախ, քան ամեն"
+
+msgid "Report cropped bars to the player"
+msgstr "Հայտնել նվագարկիչին կտրված շերտերի մասին"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Ուր է madVR-ը դնում տեղափոխելի ենթագրերը"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Չի մասշտաբում պատկերը, եթե չափը կփոխվեր միայն այսքան տողով"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Գտնում է տեսանյութի մաս կազմող սև շերտերը. պետք է copy-back կամ ծրագրային ապակոդավորիչ"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Մեծացնում է, մինչև շերտերն այսքան փոքրանան. 100 % = առանց շերտերի"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Որքան են շերտերը մնում դրանցում երևացած՝ տեսանյութի մաս կազմող ենթագրից հետո"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Կտրում է պատկերի այսքան տող սև շերտի մոտ"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Կտրում է այսքան տող պատկերի 4 կողմերից"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Եթե շերտերը փոխվում են. 0 % պատկեր չի կորչում, 100 % առանց շերտերի"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Եթե շերտերն արագ փոխվում են այս ու այն կողմ. մեկ ընդհանուր մասշտաբ կամ քիչ փոփոխություն"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Արագ փոփոխությունների համար. 0 % պատկեր չի կորչում, 100 % առանց շերտերի"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Որքան հաճախ է madVR-ը հայտնում նվագարկիչին. 0 s = ամեն փոփոխությունից հետո"

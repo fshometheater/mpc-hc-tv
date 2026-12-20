@@ -1049,8 +1049,8 @@ msgstr "Šešėlio atstumas; 0 = be šešėlio"
 msgid "How solid the shadow is"
 msgstr "Šešėlio neskaidrumas"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Subtitrų atstumas nuo apačios"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Subtitrų atstumas nuo viršaus ir apačios"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Dėti subtitrus lange arba ant vaizdo"
@@ -2459,8 +2459,8 @@ msgstr "Šešėlis"
 msgid "Shadow opacity"
 msgstr "Šešėlio neskaidrumas"
 
-msgid "Distance from bottom"
-msgstr "Atstumas nuo apačios"
+msgid "Distance from top / bottom"
+msgstr "Atstumas nuo viršaus / apačios"
 
 msgid "Position relative to"
 msgstr "Padėtis pagal"
@@ -3038,3 +3038,108 @@ msgstr "Subtitrai piešiami iki šio dydžio, tada ištempiami į ekraną. Dides
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK nustato dydį, artimiausią šio ekrano pločiui"
+
+msgid "Distance from left / right"
+msgstr "Atstumas iš kairės / dešinės"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Subtitrų atstumas nuo kairiojo ir dešiniojo krašto. Esant didesniam atstumui ilgos eilutės laužomos anksčiau"
+
+msgid "Zoom control"
+msgstr "Mastelio valdymas"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Mastelio valdymas"
+
+msgid "Move subtitles"
+msgstr "Perkelti subtitrus"
+
+msgid "To the bottom of the screen"
+msgstr "Į ekrano apačią"
+
+msgid "To the top of the screen"
+msgstr "Į ekrano viršų"
+
+msgid "Into the active picture"
+msgstr "Į aktyvų vaizdą"
+
+msgid "No scaling for small size changes"
+msgstr "Nekeisti mastelio dėl mažų pokyčių"
+
+msgid "Black bars"
+msgstr "Juodos juostos"
+
+msgid "Detect black bars in the video"
+msgstr "Aptikti juodas juostas vaizdo įraše"
+
+msgid "Crop black bars"
+msgstr "Apkirpti juodas juostas"
+
+msgid "Zoom small black bars away"
+msgstr "Pašalinti mažas juostas didinant"
+
+msgid "Reduce big black bars"
+msgstr "Sumažinti dideles juodas juostas"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Palikti juostas su subtitrais"
+
+msgid "Shift the picture"
+msgstr "Pastumti vaizdą"
+
+msgid "Clean up black bar borders"
+msgstr "Išvalyti juodų juostų kraštus"
+
+msgid "Clean up picture borders"
+msgstr "Išvalyti vaizdo kraštus"
+
+msgid "Changing black bars"
+msgstr "Kintančios juodos juostos"
+
+msgid "One zoom for the whole video"
+msgstr "Vienas mastelis visam vaizdo įrašui"
+
+msgid "Limit quick changes"
+msgstr "Riboti greitus pokyčius"
+
+msgid "One common zoom"
+msgstr "Vienas bendras mastelis"
+
+msgid "Change the zoom at most every"
+msgstr "Keisti mastelį ne dažniau kaip kas"
+
+msgid "Report cropped bars to the player"
+msgstr "Pranešti grotuvui apie apkirptas juostas"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Kur madVR deda perkeliamus subtitrus"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Nekeičia vaizdo mastelio, jei dydis pasikeistų tik tiek eilučių"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Randa juodas juostas, kurios yra vaizdo įrašo dalis; reikia copy-back arba programinio dekoderio"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Didina, kol juostos tiek sumažėja; 100 % = be juostų"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Kiek laiko juostos lieka po jose matyto subtitro, kuris yra vaizdo įrašo dalis"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Nukerpa tiek vaizdo eilučių prie juodos juostos"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Nukerpa tiek eilučių iš visų 4 vaizdo pusių"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Jei juostos keičiasi: 0 % nepraranda vaizdo, 100 % be juostų"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Jei juostos greitai keičiasi pirmyn ir atgal: vienas bendras mastelis arba mažiau pokyčių"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Greitiems pokyčiams: 0 % nepraranda vaizdo, 100 % be juostų"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Kaip dažnai madVR praneša grotuvui; 0 s = po kiekvieno pokyčio"

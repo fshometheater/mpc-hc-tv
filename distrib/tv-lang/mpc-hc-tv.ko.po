@@ -1049,8 +1049,8 @@ msgstr "그림자 거리. 0 = 그림자 없음"
 msgid "How solid the shadow is"
 msgstr "그림자 불투명도"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "자막과 아래쪽 사이의 거리"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "자막과 위쪽 및 아래쪽 사이의 거리"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "자막을 창 안 또는 화면 위에 배치"
@@ -2459,8 +2459,8 @@ msgstr "그림자"
 msgid "Shadow opacity"
 msgstr "그림자 불투명도"
 
-msgid "Distance from bottom"
-msgstr "아래쪽과의 거리"
+msgid "Distance from top / bottom"
+msgstr "위쪽 / 아래쪽과의 거리"
 
 msgid "Position relative to"
 msgstr "위치 기준"
@@ -3038,3 +3038,108 @@ msgstr "자막을 이 크기까지 그린 뒤 디스플레이에 맞게 늘립�
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK를 누르면 이 디스플레이의 너비에 가장 가까운 크기로 설정합니다"
+
+msgid "Distance from left / right"
+msgstr "왼쪽 / 오른쪽과의 거리"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "자막과 왼쪽 및 오른쪽 사이의 거리. 거리가 클수록 긴 줄이 더 빨리 줄바꿈됩니다"
+
+msgid "Zoom control"
+msgstr "확대 제어"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  확대 제어"
+
+msgid "Move subtitles"
+msgstr "자막 이동"
+
+msgid "To the bottom of the screen"
+msgstr "화면 아래로"
+
+msgid "To the top of the screen"
+msgstr "화면 위로"
+
+msgid "Into the active picture"
+msgstr "실제 영상 안으로"
+
+msgid "No scaling for small size changes"
+msgstr "작은 크기 변화는 조정 안 함"
+
+msgid "Black bars"
+msgstr "검은 띠"
+
+msgid "Detect black bars in the video"
+msgstr "영상 속 검은 띠 감지"
+
+msgid "Crop black bars"
+msgstr "검은 띠 자르기"
+
+msgid "Zoom small black bars away"
+msgstr "작은 검은 띠를 확대로 없애기"
+
+msgid "Reduce big black bars"
+msgstr "큰 검은 띠 줄이기"
+
+msgid "Keep bars with subtitles visible"
+msgstr "자막이 있는 띠 유지"
+
+msgid "Shift the picture"
+msgstr "영상 이동"
+
+msgid "Clean up black bar borders"
+msgstr "검은 띠 경계 정리"
+
+msgid "Clean up picture borders"
+msgstr "영상 가장자리 정리"
+
+msgid "Changing black bars"
+msgstr "바뀌는 검은 띠"
+
+msgid "One zoom for the whole video"
+msgstr "전체 동영상에 하나의 확대"
+
+msgid "Limit quick changes"
+msgstr "빠른 변화 제한"
+
+msgid "One common zoom"
+msgstr "하나의 공통 확대"
+
+msgid "Change the zoom at most every"
+msgstr "확대 변경 최소 간격"
+
+msgid "Report cropped bars to the player"
+msgstr "잘라낸 띠를 플레이어에 알림"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "이동할 수 있는 자막을 madVR이 두는 위치"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "크기가 이 줄 수만큼만 바뀌면 영상 크기를 조정하지 않습니다"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "동영상에 포함된 검은 띠를 찾습니다. 카피백 또는 소프트웨어 디코더가 필요합니다"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "띠가 이만큼 작아질 때까지 확대합니다. 100 % = 띠 없음"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "동영상에 포함된 자막이 띠에 보인 뒤 띠를 유지하는 시간"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "검은 띠와 맞닿은 영상을 이 줄 수만큼 자릅니다"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "영상의 4면을 이 줄 수만큼 자릅니다"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "띠가 바뀌면: 0 %는 영상을 잃지 않고, 100 %는 띠가 없습니다"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "띠가 빠르게 왔다 갔다 하면: 하나의 공통 확대 또는 더 적은 변경"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "빠른 변화: 0 %는 영상을 잃지 않고, 100 %는 띠가 없습니다"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "madVR이 플레이어에 알리는 빈도. 0 s = 바뀔 때마다"

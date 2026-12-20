@@ -2507,7 +2507,7 @@ void CRenderedTextSubtitle::OnChanged()
     m_sla.Empty();
 }
 
-bool CRenderedTextSubtitle::Init(CSize size, const CRect& vidrect)
+bool CRenderedTextSubtitle::Init(CSize size, const CRect& vidrect, const CRect& activerect /*= CRect()*/)
 {
     if (!vidrect.Width()) {
         return false;
@@ -2515,12 +2515,14 @@ bool CRenderedTextSubtitle::Init(CSize size, const CRect& vidrect)
 
     CAutoLock cAutoLock(&renderLock);
     CRect newVidRect = CRect(vidrect.left * 8, vidrect.top * 8, vidrect.right * 8, vidrect.bottom * 8);
+    CRect newActiveRect = activerect.IsRectEmpty() ? newVidRect : CRect(activerect.left * 8, activerect.top * 8, activerect.right * 8, activerect.bottom * 8);
     CSize newSize = CSize(size.cx * 8, size.cy * 8);
-    if (m_size != newSize || m_vidrect != newVidRect) {
+    if (m_size != newSize || m_vidrect != newVidRect || m_activerect != newActiveRect) {
         TRACE(_T("RTS Init | texture %dx%d | vidrect %dx%d\n"), size.cx, size.cy, vidrect.Width(), vidrect.Height());
         Deinit();
         m_size = newSize;
         m_vidrect = newVidRect;
+        m_activerect = newActiveRect;
     }
 
     return true;
@@ -2542,6 +2544,7 @@ void CRenderedTextSubtitle::Deinit()
 
     m_size = CSize(0, 0);
     m_vidrect.SetRectEmpty();
+    m_activerect.SetRectEmpty();
 }
 
 void CRenderedTextSubtitle::ParseEffect(CSubtitle* sub, CString str)
@@ -3532,8 +3535,9 @@ CSubtitle* CRenderedTextSubtitle::GetSubtitle(int entry)
 
     sub->m_allowLinePadding = (m_subtitleType != Subtitle::ASS && m_subtitleType != Subtitle::SSA);
     // SetOverride replaces the Default style with the player's, so those entries use it too
-    sub->m_roundedBox = m_bRoundedOpaqueBox && (m_SubRendererSettings.overrideAllStyles
-                        || (m_bUsingPlayerDefaultStyle || m_bStyleOverrideActive) && GetAt(entry).style == _T("Default"));
+    const bool playerStyle = m_SubRendererSettings.overrideAllStyles
+                             || (m_bUsingPlayerDefaultStyle || m_bStyleOverrideActive) && GetAt(entry).style == _T("Default");
+    sub->m_roundedBox = m_bRoundedOpaqueBox && playerStyle;
 
     STSStyle stss;
     if (m_SubRendererSettings.overrideAllStyles) {
@@ -3590,6 +3594,26 @@ CSubtitle* CRenderedTextSubtitle::GetSubtitle(int entry)
         stss.fontSize *= r.fontScaleOverride;
     }
 
+    // The area the lines are placed in: the window, or the picture. When the renderer knows the picture's black bars,
+    // or draws only a part of it, that is what is visible of it; without the bars for the player's own style. Positions
+    // in the script (\pos etc.) stay relative to the whole picture.
+    const CRect wholeRect = stss.relativeTo == STSStyle::VIDEO ? m_vidrect : CRect(CPoint(0, 0), m_size);
+    CRect areaRect = wholeRect;
+    if (stss.relativeTo == STSStyle::VIDEO && m_activerect != m_vidrect) {
+        CRect visible;
+        if (visible.IntersectRect(playerStyle ? m_activerect : m_vidrect, CRect(CPoint(0, 0), m_size))) {
+            areaRect = visible;
+        }
+    }
+    // The player's own style has sizes in 288-line script pixels of the area: of its height, or of the height a 16:9
+    // picture of its width has. The scales below are those of the whole picture, so the difference goes into the sizes.
+    double styleScale = 1.0;
+    if (playerStyle && wholeRect.Height() > 0) {
+        styleScale = (m_SubRendererSettings.sizeByWidth ? areaRect.Width() * 9.0 / 16.0 : areaRect.Height()) / wholeRect.Height();
+        stss.fontSize *= styleScale;
+    }
+    const double marginScale = m_bOverridePlacement || m_bTopAlignedPlacement ? 1.0 : styleScale; // a chosen place is a share of the height
+
     STSStyle orgstss = stss;
 
     // A positive alignment value is locked, so for the secondary subtitle track
@@ -3628,9 +3652,9 @@ CSubtitle* CRenderedTextSubtitle::GetSubtitle(int entry)
     }
 
     marginRect.left   = std::lround(sub->m_total_scale_x * marginRect.left * 8.0);
-    marginRect.top    = std::lround(sub->m_total_scale_y * marginRect.top * 8.0);
+    marginRect.top    = std::lround(sub->m_total_scale_y * marginRect.top * 8.0 * marginScale);
     marginRect.right  = std::lround(sub->m_total_scale_x * marginRect.right * 8.0);
-    marginRect.bottom = std::lround(sub->m_total_scale_y * marginRect.bottom * 8.0);
+    marginRect.bottom = std::lround(sub->m_total_scale_y * marginRect.bottom * 8.0 * marginScale);
 
     if (sub->m_relativeTo == STSStyle::VIDEO) {
         // Account for the user trying to fool the renderer by setting negative margins
@@ -3654,10 +3678,10 @@ CSubtitle* CRenderedTextSubtitle::GetSubtitle(int entry)
     }
 
     if (sub->m_relativeTo == STSStyle::VIDEO) {
-        marginRect.left   += m_vidrect.left;
-        marginRect.top    += m_vidrect.top;
-        marginRect.right  += m_size.cx - m_vidrect.right;
-        marginRect.bottom += m_size.cy - m_vidrect.bottom;
+        marginRect.left   += areaRect.left;
+        marginRect.top    += areaRect.top;
+        marginRect.right  += m_size.cx - areaRect.right;
+        marginRect.bottom += m_size.cy - areaRect.bottom;
     }
 
     m_animStart = m_animEnd = 0;
@@ -3874,13 +3898,16 @@ STDMETHODIMP CRenderedTextSubtitle::Render(SubPicDesc& spd, REFERENCE_TIME rt, d
     }
 
 #if USE_LIBASS
+    if (CRect(spd.activerect).IsRectEmpty()) {
+        spd.activerect = spd.vidrect;
+    }
     HRESULT libassResult = m_LibassContext.Render(rt, spd, bbox, m_size, m_vidrect);
     if (libassResult != E_POINTER) { //libass not initialized
         return libassResult;
     }
 #endif
 
-    Init(CSize(spd.w, spd.h), spd.vidrect);
+    Init(CSize(spd.w, spd.h), spd.vidrect, spd.activerect);
 
     int segment;
     const STSSegment* stss = SearchSubs(rt, fps, &segment);

@@ -1049,8 +1049,8 @@ msgstr "Distance of the shadow; 0 = no shadow"
 msgid "How solid the shadow is"
 msgstr "How solid the shadow is"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Distance of the subtitles from the bottom"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Distance of the subtitles from the top and bottom"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Place subtitles in the window or on the picture"
@@ -2459,8 +2459,8 @@ msgstr "Shadow"
 msgid "Shadow opacity"
 msgstr "Shadow opacity"
 
-msgid "Distance from bottom"
-msgstr "Distance from bottom"
+msgid "Distance from top / bottom"
+msgstr "Distance from top / bottom"
 
 msgid "Position relative to"
 msgstr "Position relative to"
@@ -3038,3 +3038,108 @@ msgstr "Subtitles are drawn up to this size, then stretched to the display. High
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK sets the size nearest to this display's width"
+
+msgid "Distance from left / right"
+msgstr "Distance from left / right"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+
+msgid "Zoom control"
+msgstr "Zoom control"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Zoom control"
+
+msgid "Move subtitles"
+msgstr "Move subtitles"
+
+msgid "To the bottom of the screen"
+msgstr "To the bottom of the screen"
+
+msgid "To the top of the screen"
+msgstr "To the top of the screen"
+
+msgid "Into the active picture"
+msgstr "Into the active picture"
+
+msgid "No scaling for small size changes"
+msgstr "No scaling for small size changes"
+
+msgid "Black bars"
+msgstr "Black bars"
+
+msgid "Detect black bars in the video"
+msgstr "Detect black bars in the video"
+
+msgid "Crop black bars"
+msgstr "Crop black bars"
+
+msgid "Zoom small black bars away"
+msgstr "Zoom small black bars away"
+
+msgid "Reduce big black bars"
+msgstr "Reduce big black bars"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Keep bars with subtitles visible"
+
+msgid "Shift the picture"
+msgstr "Shift the picture"
+
+msgid "Clean up black bar borders"
+msgstr "Clean up black bar borders"
+
+msgid "Clean up picture borders"
+msgstr "Clean up picture borders"
+
+msgid "Changing black bars"
+msgstr "Changing black bars"
+
+msgid "One zoom for the whole video"
+msgstr "One zoom for the whole video"
+
+msgid "Limit quick changes"
+msgstr "Limit quick changes"
+
+msgid "One common zoom"
+msgstr "One common zoom"
+
+msgid "Change the zoom at most every"
+msgstr "Change the zoom at most every"
+
+msgid "Report cropped bars to the player"
+msgstr "Report cropped bars to the player"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Where madVR puts subtitles that can be moved"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Doesn't scale the picture when its size would only change by this many lines"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Finds black bars that are part of the video; needs a copy-back or software decoder"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Zooms in until the bars are this much smaller; 100 % = no bars left"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "How long bars stay after a subtitle that is part of the video was seen in them"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Crops this many lines of the picture where it meets a black bar"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Crops this many lines on all 4 sides of the picture"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "If the bars change back and forth quickly: one common zoom, or fewer changes"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "How often madVR tells the player; 0 s = after every change"

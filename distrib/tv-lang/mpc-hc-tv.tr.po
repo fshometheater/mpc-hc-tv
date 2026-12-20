@@ -1049,8 +1049,8 @@ msgstr "Gölgenin uzaklığı; 0 = gölge yok"
 msgid "How solid the shadow is"
 msgstr "Gölgenin opaklığı"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Altyazıların alttan uzaklığı"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Altyazıların üstten ve alttan uzaklığı"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Altyazıları pencereye veya görüntünün üzerine yerleştir"
@@ -2459,8 +2459,8 @@ msgstr "Gölge"
 msgid "Shadow opacity"
 msgstr "Gölge opaklığı"
 
-msgid "Distance from bottom"
-msgstr "Alttan uzaklık"
+msgid "Distance from top / bottom"
+msgstr "Üstten / alttan uzaklık"
 
 msgid "Position relative to"
 msgstr "Konumun göreli olduğu"
@@ -3038,3 +3038,108 @@ msgstr "Altyazılar bu boyuta kadar çizilir, sonra ekrana genişletilir. Yükse
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK, bu ekranın genişliğine en yakın boyutu ayarlar"
+
+msgid "Distance from left / right"
+msgstr "Soldan / sağdan uzaklık"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Altyazıların soldan ve sağdan uzaklığı. Daha büyük uzaklık uzun satırları daha erken böler"
+
+msgid "Zoom control"
+msgstr "Yakınlaştırma denetimi"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Yakınlaştırma denetimi"
+
+msgid "Move subtitles"
+msgstr "Altyazıları taşı"
+
+msgid "To the bottom of the screen"
+msgstr "Ekranın altına"
+
+msgid "To the top of the screen"
+msgstr "Ekranın üstüne"
+
+msgid "Into the active picture"
+msgstr "Etkin görüntünün içine"
+
+msgid "No scaling for small size changes"
+msgstr "Küçük boyut değişikliklerinde ölçekleme"
+
+msgid "Black bars"
+msgstr "Siyah çubuklar"
+
+msgid "Detect black bars in the video"
+msgstr "Videodaki siyah çubukları algıla"
+
+msgid "Crop black bars"
+msgstr "Siyah çubukları kırp"
+
+msgid "Zoom small black bars away"
+msgstr "Küçük siyah çubukları yakınlaştırıp gider"
+
+msgid "Reduce big black bars"
+msgstr "Büyük siyah çubukları küçült"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Altyazılı çubukları koru"
+
+msgid "Shift the picture"
+msgstr "Görüntüyü kaydır"
+
+msgid "Clean up black bar borders"
+msgstr "Siyah çubuk kenarlarını temizle"
+
+msgid "Clean up picture borders"
+msgstr "Görüntü kenarlarını temizle"
+
+msgid "Changing black bars"
+msgstr "Değişen siyah çubuklar"
+
+msgid "One zoom for the whole video"
+msgstr "Tüm video için tek yakınlaştırma"
+
+msgid "Limit quick changes"
+msgstr "Hızlı değişiklikleri sınırla"
+
+msgid "One common zoom"
+msgstr "Tek ortak yakınlaştırma"
+
+msgid "Change the zoom at most every"
+msgstr "Yakınlaştırmayı en sık değiştirme"
+
+msgid "Report cropped bars to the player"
+msgstr "Kırpılan çubukları oynatıcıya bildir"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "madVR taşınabilen altyazıları nereye koyar"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Boyut yalnızca bu kadar satır değişecekse görüntüyü ölçeklemez"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Videonun parçası olan siyah çubukları bulur; copy-back veya yazılım kod çözücüsü gerekir"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Çubuklar bu kadar küçülene dek yakınlaştırır; 100 % = çubuk kalmaz"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Videonun parçası olan bir altyazı görüldükten sonra çubukların kalma süresi"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Siyah çubuğun yanında görüntüden bu kadar satır kırpar"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Görüntünün 4 kenarından bu kadar satır kırpar"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Çubuklar değişirse: 0 % görüntü kaybetmez, 100 % çubuk göstermez"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Çubuklar hızla gidip gelirse: tek ortak yakınlaştırma veya daha az değişiklik"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Hızlı değişikliklerde: 0 % görüntü kaybetmez, 100 % çubuk göstermez"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "madVR oynatıcıya ne sıklıkta bildirir; 0 s = her değişiklikten sonra"

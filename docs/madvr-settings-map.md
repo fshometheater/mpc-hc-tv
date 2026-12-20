@@ -94,6 +94,14 @@ light), thinEdges (+Strength 1..80), enhanceDetail (+Strength 1..40), lumaSharpe
 shown /100), adaptiveSharpen (+Strength 1..100 shown /10, +Linear), sharpenAB (+Strength 1..150 %),
 sharpenAR. No soften edges, grain, SuperRes or "refine once" here.
 
+## processing\zoomControl  (zoom control)
+moveSubs (bool) + moveSubsUp (bool: into the active video area, else the bottom of the screen), noSmallScaling +Value (lines:
+1, 2, 3, 5, 7, 10, 15, 25, 50), detectBars; all below only work while that one is on. cropBars, cropSmallBars, reduceBigBars
++Value (percent: 5, 10, 15, 20, 25, 30, 40, 50, 75, 100 = zoom the bars away), dontCropSubs +Value (seconds: 5, 15, 45, 180,
+600, 1800, 5400, 0 = forever), shiftImage + shiftImageUp (bool: top, else bottom), cleanBarsBorders / cleanImageBorders +Value
+(lines: 1, 2, 3, 4, 5, 7; one list in madVR's window, so only one of the two is on), arChange +Value and quickArChangeZoom
++Value (how much of the bars the zoom removes: 0, 25, 50, 75, 100 %), quickArChange, quickArChangeDelayValue (seconds: 2, 5, 15,
+45; used while quickArChangeZoom is off), reportBars +Value (seconds: 0 = after every change, 2, 5, 15, 45).
 ## scalingParent\upRefine  (upscaling refinement)
 refineOnce, upRefSharpenEdges (+Strength 1..40, shown /10), upRefCrispenEdges (+Strength 1..40, +LL
 linear light), upRefThinEdges (+Strength 1..80), upRefEnhanceDetail (+Strength 1..40),

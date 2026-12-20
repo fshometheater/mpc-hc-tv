@@ -1049,8 +1049,8 @@ msgstr "Abstand des Schattens; 0 = kein Schatten"
 msgid "How solid the shadow is"
 msgstr "Wie deckend der Schatten ist"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Abstand der Untertitel vom unteren Rand"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Abstand der Untertitel vom oberen und unteren Rand"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Untertitel im Fenster oder auf dem Bild platzieren"
@@ -2459,8 +2459,8 @@ msgstr "Schatten"
 msgid "Shadow opacity"
 msgstr "Schattendeckkraft"
 
-msgid "Distance from bottom"
-msgstr "Abstand vom unteren Rand"
+msgid "Distance from top / bottom"
+msgstr "Abstand oben / unten"
 
 msgid "Position relative to"
 msgstr "Position relativ zu"
@@ -3038,3 +3038,108 @@ msgstr "Untertitel werden bis zu dieser Größe gezeichnet und dann auf das Disp
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK stellt die Größe ein, die der Breite dieses Displays am nächsten kommt"
+
+msgid "Distance from left / right"
+msgstr "Abstand links / rechts"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Abstand der Untertitel vom linken und rechten Rand. Ein größerer Abstand bricht lange Zeilen früher um"
+
+msgid "Zoom control"
+msgstr "Zoomsteuerung"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Zoomsteuerung"
+
+msgid "Move subtitles"
+msgstr "Untertitel verschieben"
+
+msgid "To the bottom of the screen"
+msgstr "An den unteren Bildschirmrand"
+
+msgid "To the top of the screen"
+msgstr "An den oberen Bildschirmrand"
+
+msgid "Into the active picture"
+msgstr "In das aktive Bild"
+
+msgid "No scaling for small size changes"
+msgstr "Kleine Größenänderungen nicht skalieren"
+
+msgid "Black bars"
+msgstr "Schwarze Balken"
+
+msgid "Detect black bars in the video"
+msgstr "Schwarze Balken im Video erkennen"
+
+msgid "Crop black bars"
+msgstr "Schwarze Balken abschneiden"
+
+msgid "Zoom small black bars away"
+msgstr "Kleine schwarze Balken wegzoomen"
+
+msgid "Reduce big black bars"
+msgstr "Große schwarze Balken verkleinern"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Balken mit Untertiteln behalten"
+
+msgid "Shift the picture"
+msgstr "Bild verschieben"
+
+msgid "Clean up black bar borders"
+msgstr "Ränder an schwarzen Balken säubern"
+
+msgid "Clean up picture borders"
+msgstr "Bildränder säubern"
+
+msgid "Changing black bars"
+msgstr "Wechselnde schwarze Balken"
+
+msgid "One zoom for the whole video"
+msgstr "Ein Zoom für das ganze Video"
+
+msgid "Limit quick changes"
+msgstr "Schnelle Wechsel begrenzen"
+
+msgid "One common zoom"
+msgstr "Ein gemeinsamer Zoom"
+
+msgid "Change the zoom at most every"
+msgstr "Zoom höchstens ändern alle"
+
+msgid "Report cropped bars to the player"
+msgstr "Abgeschnittene Balken dem Player melden"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Wohin madVR Untertitel setzt, die verschoben werden können"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Skaliert das Bild nicht, wenn sich seine Größe nur um so viele Zeilen ändern würde"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Findet schwarze Balken, die Teil des Videos sind; braucht einen Copy-back- oder Software-Decoder"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Vergrößert, bis die Balken um so viel kleiner sind; 100 % = keine Balken mehr"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Wie lange Balken bleiben, nachdem ein Untertitel darin war, der Teil des Videos ist"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Schneidet so viele Zeilen des Bildes an schwarzen Balken ab"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Schneidet so viele Zeilen an allen 4 Seiten des Bildes ab"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Wenn sich die Balken ändern: 0 % verliert nichts vom Bild, 100 % zeigt keine Balken"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Wenn die Balken schnell hin und her wechseln: ein gemeinsamer Zoom oder weniger Wechsel"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Bei schnellen Wechseln: 0 % verliert nichts vom Bild, 100 % zeigt keine Balken"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Wie oft madVR dem Player Bescheid gibt; 0 s = nach jeder Änderung"

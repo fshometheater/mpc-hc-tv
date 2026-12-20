@@ -1049,8 +1049,8 @@ msgstr "Зрух ценю; 0 = без ценю"
 msgid "How solid the shadow is"
 msgstr "Непразрыстасць ценю"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Адлегласць субцітраў ад ніжняга краю"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Адлегласць субцітраў ад верхняга і ніжняга краю"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Размяшчаць субцітры ў акне ці на выяве"
@@ -2459,8 +2459,8 @@ msgstr "Цень"
 msgid "Shadow opacity"
 msgstr "Непразрыстасць ценю"
 
-msgid "Distance from bottom"
-msgstr "Адлегласць ад нізу"
+msgid "Distance from top / bottom"
+msgstr "Адлегласць ад верху / нізу"
 
 msgid "Position relative to"
 msgstr "Становішча адносна"
@@ -3038,3 +3038,108 @@ msgstr "Субтытры малююцца не больш за гэты паме
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK задае памер, бліжэйшы да шырыні гэтага дысплэя"
+
+msgid "Distance from left / right"
+msgstr "Адлегласць злева / справа"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Адлегласць субцітраў ад левага і правага краю. Пры большай адлегласці доўгія радкі пераносяцца раней"
+
+msgid "Zoom control"
+msgstr "Кіраванне маштабам"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Кіраванне маштабам"
+
+msgid "Move subtitles"
+msgstr "Перамяшчаць субцітры"
+
+msgid "To the bottom of the screen"
+msgstr "У ніз экрана"
+
+msgid "To the top of the screen"
+msgstr "У верх экрана"
+
+msgid "Into the active picture"
+msgstr "У актыўную частку выявы"
+
+msgid "No scaling for small size changes"
+msgstr "Не маштабаваць пры малых зменах памеру"
+
+msgid "Black bars"
+msgstr "Чорныя палосы"
+
+msgid "Detect black bars in the video"
+msgstr "Знаходзіць чорныя палосы ў відэа"
+
+msgid "Crop black bars"
+msgstr "Абразаць чорныя палосы"
+
+msgid "Zoom small black bars away"
+msgstr "Прыбіраць малыя чорныя палосы маштабам"
+
+msgid "Reduce big black bars"
+msgstr "Памяншаць вялікія чорныя палосы"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Пакідаць палосы з субцітрамі"
+
+msgid "Shift the picture"
+msgstr "Зрушыць выяву"
+
+msgid "Clean up black bar borders"
+msgstr "Ачышчаць краі чорных палос"
+
+msgid "Clean up picture borders"
+msgstr "Ачышчаць краі выявы"
+
+msgid "Changing black bars"
+msgstr "Змена чорных палос"
+
+msgid "One zoom for the whole video"
+msgstr "Адзін маштаб на ўсё відэа"
+
+msgid "Limit quick changes"
+msgstr "Абмежаваць хуткія змены"
+
+msgid "One common zoom"
+msgstr "Адзін агульны маштаб"
+
+msgid "Change the zoom at most every"
+msgstr "Змяняць маштаб не часцей за"
+
+msgid "Report cropped bars to the player"
+msgstr "Паведамляць прайгравальніку пра абрэзаныя палосы"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Куды madVR змяшчае субцітры, якія можна перамясціць"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Не маштабуе выяву, калі яе памер зменіцца толькі на столькі радкоў"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Знаходзіць чорныя палосы, якія з'яўляюцца часткай відэа; патрэбны дэкодар copy-back або праграмны"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Павялічвае, пакуль палосы не стануць на столькі меншыя; 100 % = без палос"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Як доўга палосы застаюцца пасля субцітра ў іх, які з'яўляецца часткай відэа"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Абразае столькі радкоў выявы на мяжы з чорнай паласой"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Абразае столькі радкоў з усіх 4 бакоў выявы"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Калі палосы мяняюцца: 0 % нічога не губляе, 100 % без палос"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Калі палосы хутка мяняюцца туды і назад: адзін агульны маштаб або радзейшыя змены"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Для хуткіх змен: 0 % нічога не губляе, 100 % без палос"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Як часта madVR паведамляе прайгравальніку; 0 s = пасля кожнай змены"

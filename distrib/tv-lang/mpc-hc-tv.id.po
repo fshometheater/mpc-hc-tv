@@ -1049,8 +1049,8 @@ msgstr "Jarak bayangan; 0 = tanpa bayangan"
 msgid "How solid the shadow is"
 msgstr "Seberapa pekat bayangan"
 
-msgid "Distance of the subtitles from the bottom"
-msgstr "Jarak subtitel dari bawah"
+msgid "Distance of the subtitles from the top and bottom"
+msgstr "Jarak subtitel dari atas dan bawah"
 
 msgid "Place subtitles in the window or on the picture"
 msgstr "Tempatkan subtitel di jendela atau di gambar"
@@ -2459,8 +2459,8 @@ msgstr "Bayangan"
 msgid "Shadow opacity"
 msgstr "Kepekatan bayangan"
 
-msgid "Distance from bottom"
-msgstr "Jarak dari bawah"
+msgid "Distance from top / bottom"
+msgstr "Jarak dari atas / bawah"
 
 msgid "Position relative to"
 msgstr "Posisi relatif terhadap"
@@ -3038,3 +3038,108 @@ msgstr "Subtitel digambar hingga ukuran ini, lalu direntangkan ke layar. Lebih t
 
 msgid "OK sets the size nearest to this display's width"
 msgstr "OK memilih ukuran terdekat dengan lebar layar ini"
+
+msgid "Distance from left / right"
+msgstr "Jarak dari kiri / kanan"
+
+msgid "Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner"
+msgstr "Jarak subtitel dari kiri dan kanan. Jarak yang lebih besar memotong baris panjang lebih awal"
+
+msgid "Zoom control"
+msgstr "Kontrol zoom"
+
+msgid "madVR  Zoom control"
+msgstr "madVR  Kontrol zoom"
+
+msgid "Move subtitles"
+msgstr "Pindahkan subtitel"
+
+msgid "To the bottom of the screen"
+msgstr "Ke bagian bawah layar"
+
+msgid "To the top of the screen"
+msgstr "Ke bagian atas layar"
+
+msgid "Into the active picture"
+msgstr "Ke dalam gambar aktif"
+
+msgid "No scaling for small size changes"
+msgstr "Tanpa penskalaan untuk perubahan kecil"
+
+msgid "Black bars"
+msgstr "Bilah hitam"
+
+msgid "Detect black bars in the video"
+msgstr "Deteksi bilah hitam di video"
+
+msgid "Crop black bars"
+msgstr "Pangkas bilah hitam"
+
+msgid "Zoom small black bars away"
+msgstr "Hilangkan bilah hitam kecil dengan zoom"
+
+msgid "Reduce big black bars"
+msgstr "Kecilkan bilah hitam besar"
+
+msgid "Keep bars with subtitles visible"
+msgstr "Pertahankan bilah berisi subtitel"
+
+msgid "Shift the picture"
+msgstr "Geser gambar"
+
+msgid "Clean up black bar borders"
+msgstr "Bersihkan tepi bilah hitam"
+
+msgid "Clean up picture borders"
+msgstr "Bersihkan tepi gambar"
+
+msgid "Changing black bars"
+msgstr "Bilah hitam yang berubah"
+
+msgid "One zoom for the whole video"
+msgstr "Satu zoom untuk seluruh video"
+
+msgid "Limit quick changes"
+msgstr "Batasi perubahan cepat"
+
+msgid "One common zoom"
+msgstr "Satu zoom bersama"
+
+msgid "Change the zoom at most every"
+msgstr "Ubah zoom paling sering setiap"
+
+msgid "Report cropped bars to the player"
+msgstr "Laporkan bilah terpangkas ke pemutar"
+
+msgid "Where madVR puts subtitles that can be moved"
+msgstr "Tempat madVR menaruh subtitel yang bisa dipindah"
+
+msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgstr "Tidak menskalakan gambar jika ukurannya hanya berubah sebanyak baris ini"
+
+msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
+msgstr "Menemukan bilah hitam yang menjadi bagian video; perlu dekoder copy-back atau perangkat lunak"
+
+msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgstr "Memperbesar sampai bilah mengecil sebanyak ini; 100 % = tanpa bilah"
+
+msgid "How long bars stay after a subtitle that is part of the video was seen in them"
+msgstr "Berapa lama bilah bertahan setelah ada subtitel di dalamnya yang menjadi bagian video"
+
+msgid "Crops this many lines of the picture where it meets a black bar"
+msgstr "Memangkas sebanyak ini baris gambar di tepi bilah hitam"
+
+msgid "Crops this many lines on all 4 sides of the picture"
+msgstr "Memangkas sebanyak ini baris di keempat sisi gambar"
+
+msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Jika bilah berubah: 0 % tidak kehilangan gambar, 100 % tanpa bilah"
+
+msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
+msgstr "Jika bilah cepat berubah bolak-balik: satu zoom bersama atau lebih sedikit perubahan"
+
+msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
+msgstr "Untuk perubahan cepat: 0 % tidak kehilangan gambar, 100 % tanpa bilah"
+
+msgid "How often madVR tells the player; 0 s = after every change"
+msgstr "Seberapa sering madVR memberi tahu pemutar; 0 s = setelah setiap perubahan"

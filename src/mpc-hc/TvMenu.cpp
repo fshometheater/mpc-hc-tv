@@ -2319,6 +2319,81 @@ namespace
         return it != defaults.end() ? it->second : nullptr;
     }
 
+    // A madVR setting's path with the active profile in it. A page in a profile group (madVR's "create profile group") only answers
+    // to paths that name a profile: devices\<id>\ProfileRoot{screenConfig}\Profile2{screenConfig}\screenConfig\anamorphLens, not
+    // devices\<id>\screenConfig\anamorphLens. Each folder of the path that isn't there is looked for in a profile group listing it,
+    // and the profile madVR has active now is put in. `profile` gets that profile's name (the last one, if several).
+    CStringW MadVrResolve(IUnknown* madVr, const CStringW& path, CStringW* profile = nullptr)
+    {
+        CComQIPtr<IMadVRSettings2> s(madVr);
+        if (!s || path.Find(L'\\') < 0) {
+            return path;
+        }
+        struct Folder { CStringW id, name, type; };
+        // the folders of a path, kept for a moment: a page asks for many settings in a row
+        static std::map<CStringW, std::pair<ULONGLONG, std::vector<Folder>>> cache;
+        const ULONGLONG now = GetTickCount64();
+        auto folders = [&](const CStringW& at) -> const std::vector<Folder>& {
+            auto& entry = cache[at];
+            if (entry.first == 0 || now - entry.first > 2000) {
+                entry.second.clear();
+                for (int i = 0;; i++) {
+                    wchar_t id[256], name[256], type[64];
+                    int a = _countof(id), b = _countof(name), c = _countof(type);
+                    if (!s->SettingsEnumFolders(at, i, id, name, type, &a, &b, &c)) {
+                        break;
+                    }
+                    entry.second.push_back({ id, name, type });
+                }
+                entry.first = now;
+            }
+            return entry.second;
+        };
+        std::vector<CStringW> parts;
+        int pos = 0;
+        for (CStringW part = path.Tokenize(L"\\", pos); pos >= 0; part = path.Tokenize(L"\\", pos)) {
+            parts.push_back(part);
+        }
+        CStringW at = parts[0];
+        for (size_t i = 1; i + 1 < parts.size(); i++) {
+            const auto& here = folders(at);
+            const bool plain = std::any_of(here.begin(), here.end(), [&](const Folder& f) { return f.id.CompareNoCase(parts[i]) == 0; });
+            if (!plain) {
+                for (const Folder& group : here) {
+                    // "ProfileRoot{screenConfig}", "ProfileRoot{imageDoubling|lumaUp}": the pages the group holds
+                    const int open = group.id.Find(L'{'), close = group.id.ReverseFind(L'}');
+                    if (group.type.CompareNoCase(L"profileRoot") != 0 || open < 0 || close < open) {
+                        continue;
+                    }
+                    const CStringW pages = L"|" + group.id.Mid(open + 1, close - open - 1) + L"|";
+                    if (pages.Find(L"|" + parts[i] + L"|") < 0) {
+                        continue;
+                    }
+                    const auto& profiles = folders(at + L"\\" + group.id);
+                    const Folder* use = nullptr;
+                    for (const Folder& p : profiles) {
+                        if (p.type.CompareNoCase(L"profile") == 0 && s->SettingsIsProfileActive(at + L"\\" + group.name, p.name)) {
+                            use = &p;
+                            break;
+                        }
+                    }
+                    if (!use && !profiles.empty()) {
+                        use = &profiles.front(); // none reported active: the first
+                    }
+                    if (use) {
+                        at += L"\\" + group.id + L"\\" + use->id;
+                        if (profile) {
+                            *profile = use->name;
+                        }
+                    }
+                    break;
+                }
+            }
+            at += L"\\" + parts[i];
+        }
+        return at + L"\\" + parts.back();
+    }
+
     // How many of madVR's "trade quality for performance" options are on (-1: unknown)
     int MadVrTradeQualityCount(IUnknown* madVr)
     {
@@ -2329,7 +2404,7 @@ namespace
         int on = 0;
         for (const auto& d : MadVrDefs()) {
             BOOL b = FALSE;
-            if (d.sub == MvTradeQuality && d.kind == MvKind::Bool && s->SettingsGetBoolean(d.id, &b) && b) {
+            if (d.sub == MvTradeQuality && d.kind == MvKind::Bool && s->SettingsGetBoolean(MadVrResolve(madVr, d.id), &b) && b) {
                 on++;
             }
         }
@@ -2624,7 +2699,7 @@ CStringW CTvMenu::MadVrSdrGamut()
     }
     wchar_t buf[256] = L"";
     int len = _countof(buf);
-    if (!s->SettingsGetString(device + L"\\calibration\\calibrate", buf, &len)) {
+    if (!s->SettingsGetString(MadVrResolve(m_pMadVr, device + L"\\calibration\\calibrate"), buf, &len)) {
         return L"";
     }
     if (_wcsicmp(buf, L"disable calibration controls for this display") == 0) {
@@ -2635,7 +2710,7 @@ CStringW CTvMenu::MadVrSdrGamut()
     }
     buf[0] = 0;
     len = _countof(buf);
-    if (!s->SettingsGetString(device + L"\\calibration\\displayPrimaries", buf, &len)) {
+    if (!s->SettingsGetString(MadVrResolve(m_pMadVr, device + L"\\calibration\\displayPrimaries"), buf, &len)) {
         return L"";
     }
     CStringW primaries(buf);
@@ -2650,7 +2725,7 @@ CStringW CTvMenu::MadVrSdrGamut()
 CStringW CTvMenu::MadVrPath(int index)
 {
     const MadVrSettingDef& d = MadVrDefs()[index];
-    return d.device ? m_strMadVrDevice + L"\\" + d.id : CStringW(d.id);
+    return MadVrResolve(m_pMadVr, d.device ? m_strMadVrDevice + L"\\" + d.id : CStringW(d.id));
 }
 
 // Raw value as text (Choice: madVR's text; List / Int: the number; Bool: "true" / "false")
@@ -3086,7 +3161,7 @@ CStringW CTvMenu::MadVrModesInMadVr()
     LPVOID bin = nullptr;
     int size = 0;
     CStringW text;
-    if (s->SettingsGetBinary(m_strMadVrDevice + L"\\displayModes\\displayModesData", &bin, &size) && bin) {
+    if (s->SettingsGetBinary(MadVrResolve(m_pMadVr, m_strMadVrDevice + L"\\displayModes\\displayModesData"), &bin, &size) && bin) {
         const INT32* v = static_cast<const INT32*>(bin);
         for (int i = 0; i + 3 < size / 4; i += 4) {
             if (!text.IsEmpty()) {
@@ -3544,7 +3619,7 @@ std::vector<std::array<INT32, 4>> CTvMenu::MadVrModesList()
     LPVOID bin = nullptr;
     int size = 0;
     if (s && !m_strMadVrDevice.IsEmpty() &&
-        s->SettingsGetBinary(m_strMadVrDevice + L"\\displayModes\\displayModesData", &bin, &size) && bin) {
+        s->SettingsGetBinary(MadVrResolve(m_pMadVr, m_strMadVrDevice + L"\\displayModes\\displayModesData"), &bin, &size) && bin) {
         const INT32* v = static_cast<const INT32*>(bin);
         for (int i = 0; i + 3 < size / 4; i += 4) {
             list.push_back({ v[i], v[i + 1], v[i + 2], v[i + 3] });
@@ -10497,7 +10572,22 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::Audio ? L"Audio" : L"Subtitles");
     RECT rTitle = { pad * 2, pad, panelW - pad * 2, pad + titleH };
     if (!compact) {
-        DrawLine(hdc, fontTitle, kDimTextColor, title, rTitle, DT_LEFT);
+        CStringW shown = TvShown(title);
+        if (m_page == Page::MadVR && m_nMadVrSub != MvRoot) {
+            // a page in a madVR profile group: the profile these values belong to (madVR's active one)
+            CStringW profile;
+            for (int i = 0; i < MadVrSettingCount() && profile.IsEmpty(); i++) {
+                const MadVrSettingDef& d = MadVrDefs()[i];
+                if (d.sub == m_nMadVrSub && d.kind != MvKind::Heading && (!d.device || !m_strMadVrDevice.IsEmpty())) {
+                    MadVrResolve(m_pMadVr, d.device ? m_strMadVrDevice + L"\\" + d.id : CStringW(d.id), &profile);
+                }
+            }
+            if (!profile.IsEmpty()) {
+                shown += L"  " + CStringW(kMidDot) + L"  " + profile;
+            }
+        }
+        RawText raw(true);
+        DrawLine(hdc, fontTitle, kDimTextColor, shown, rTitle, DT_LEFT);
     }
     if (m_nScroll > 0 && !compact) {
         DrawLine(hdc, fontHint, kDimTextColor, kTriUp, rTitle, DT_RIGHT);
@@ -13765,12 +13855,12 @@ double CTvMenu::MadVrLensFactor()
         lookedAt = now;
     }
     BOOL on = FALSE;
-    if (device.IsEmpty() || !s->SettingsGetBoolean(device + L"\\screenConfig\\anamorphLens", &on) || !on) {
+    if (device.IsEmpty() || !s->SettingsGetBoolean(MadVrResolve(m_pMadVr, device + L"\\screenConfig\\anamorphLens"), &on) || !on) {
         return 1.0;
     }
     wchar_t buf[128] = L"";
     int len = _countof(buf);
-    if (!s->SettingsGetString(device + L"\\screenConfig\\anamorphStretch", buf, &len)) {
+    if (!s->SettingsGetString(MadVrResolve(m_pMadVr, device + L"\\screenConfig\\anamorphStretch"), buf, &len)) {
         return 1.0;
     }
     const double factor = CTvShape::ParseStretch(buf);

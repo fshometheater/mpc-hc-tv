@@ -110,6 +110,9 @@ and web interface are unchanged.
   them.
 - **madVR zoom control**: all of madVR's zoom settings, such as black bar detection, cropping, zooming bars away, shifting
   the picture and moving subtitles into it.
+- **madVR screen config**: masked borders, lens memory, and the anamorphic lens with its stretch factor.
+- **Menu shape** (Video page), for anamorphic lenses: the TV menus and the subtitles are squeezed so the lens shows them
+  at their right shape. *Auto* follows madVR's lens setting; 1.25, 1.33 and four custom shapes, each with its own key.
 - **Reset a madVR page**: the last row of HDR, Image enhancements, Upscaling refinement, Zoom control, Trade quality, Calibration
   and Properties puts that page back to madVR's defaults (OK twice), with Undo until you leave the page.
 - **madVR build detection**: the madVR pages recognise which madVR is installed (the 0.92.17 release or

@@ -157,6 +157,7 @@ public:
     std::vector<EventValues> m_savedEvents;
     bool IsPlayerStyle(const ASS_Style& style) const;
     void ApplyArea(const CRect& frame, const CRect& whole, const CRect& area, const CRect& playerArea, double height);
+    int m_frameW = 0, m_frameH = 0; // the window of the frame being drawn
     void RestoreStyles();
     void UpdatePlayerOutline(double height);
     bool IsLibassActive() { return m_assloaded; }

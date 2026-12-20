@@ -25,6 +25,7 @@
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "../SubPic/SubPicAllocatorPresenterImpl.h"
+#include "../Subtitles/SubRendererSettings.h"
 #include <ppl.h>
 
 UINT_PTR CTvShape::s_timer = 0;
@@ -129,6 +130,7 @@ void CTvShape::Apply()
 {
     const double subs = SubtitleFactor();
     CSubPicAllocatorPresenterImpl::s_startLens = subs; // a renderer made later starts with it
+    g_subtitleLens = subs; // the player's own style keeps its size (SubRendererSettings.h)
     if (CMainFrame* pMainFrame = AfxGetMainFrame(); pMainFrame && pMainFrame->GetLoadState() == MLS::LOADED) {
         CComPtr<ISubPicAllocatorPresenter> pCAP = pMainFrame->Graph().m_pCAP;
         if (auto* impl = dynamic_cast<CSubPicAllocatorPresenterImpl*>(pCAP.p)) {

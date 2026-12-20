@@ -997,6 +997,8 @@ STDMETHODIMP LibassContext::Render(REFERENCE_TIME rt, SubPicDesc& spd, RECT& bbo
             }
         }
         UpdatePlayerOutline(height);
+        m_frameW = spd.w; // the whole window (PlayerStyleWidth)
+        m_frameH = spd.h;
         ApplyArea(frameRect, knownBars ? picture : frameRect, visible, visibleActive, height);
 
         CRect rcDirty;
@@ -1313,7 +1315,7 @@ void LibassContext::ApplyArea(const CRect& frame, const CRect& whole, const CRec
         double k = 1.0;
         if (IsPlayerStyle(style)) {
             if (byWidth) {
-                k = playerArea.Width() * 9.0 / 16.0 / height;
+                k = PlayerStyleWidth(playerArea.Width(), m_frameW, m_frameH) * 9.0 / 16.0 / height;
             } else if (barsKnown) {
                 k = playerArea.Height() / height;
             }

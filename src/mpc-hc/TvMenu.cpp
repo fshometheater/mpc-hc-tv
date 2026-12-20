@@ -36,6 +36,7 @@
 #include "TvPrivacy.h"
 #include "TvMediaServer.h"
 #include "../SubPic/SubPicAllocatorPresenterImpl.h"
+#include "../Subtitles/SubRendererSettings.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
 #include "LAVFilters/src/include/LAVAudioSettings.h"
 #include <functional>
@@ -12136,7 +12137,8 @@ void CTvMenu::RenderSubtitlePreview()
         return;
     }
 
-    const float scale = targetW * 9.0f / 16.0f / 288.0f; // 288 script lines in a 16:9 picture as wide as the area (SubRendererSettings::sizeByWidth)
+    // 288 script lines in a 16:9 picture as wide as the area (SubRendererSettings::sizeByWidth), as the renderers do
+    const float scale = static_cast<float>(PlayerStyleWidth(targetW, subW, subH) * 9.0 / 16.0 / 288.0);
     // RTS makes its font with a positive height (the whole character cell, CreateFont's convention),
     // so the same here: a negative height (the letters alone) came out about a third bigger
     const int fontPx = std::max(12, static_cast<int>(st.fontSize * scale * st.fontScaleY / 100.0 + 0.5));

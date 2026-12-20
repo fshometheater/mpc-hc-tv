@@ -227,6 +227,7 @@ display stays at a high refresh rate (e.g. 120 Hz) during playback.
   upgrades included: untick it when upgrading to keep your current settings (a silent install applies it).
 - **Windows SmartScreen** may warn on the first start (the files are unsigned, like MPC-HC's): More
   info > Run anyway. The release notes list each file's SHA-256 (`Get-FileHash <file>` to compare).
+- **Folder**: `Program Files\MPC-HC TV`, next to a plain MPC-HC (versions up to 0.3.1 are moved there, see section 5).
 - **Zip / portable, first start**: no installer's uninstaller (`unins000.exe`) next to the player = a zip copy. On its
   first start it asks once (TvMode `PortableAsked`) whether to apply the recommended TV settings, warning that it
   shares settings with an installed MPC-HC (the zip has no `mpc-hc64.ini`, so it uses the registry). Yes sets
@@ -362,9 +363,20 @@ with no recent file (or history off) it opens File > Quick Open.
 
 **Installer branding:** the installer shows "MPC-HC TV" (wizard title, Windows' app list, shortcuts) and its own
 pictures (`distrib\WizardImageFile-TV*.bmp` / `WizardSmallImageFile-TV*.bmp` at 100 / 150 / 200 %, made from the
-README logo by `docs\tools\make-installer-images.ps1`). The install folder and the installer ID stay MPC-HC's, so
-upgrades work as before; an upgrade replaces the old "MPC-HC" shortcuts. Build with `/DNO_TV_BRANDING` (ISCC) for plain
-MPC-HC names, version text and pictures, e.g. for an upstream build.
+README logo by `docs\tools\make-installer-images.ps1`). Build with `/DNO_TV_BRANDING` (ISCC) for plain MPC-HC names,
+version text, pictures, folder and installer ID, e.g. for an upstream build.
+
+**Own folder and installer ID** (`distrib\tv_setup_code.iss`): MPC-HC TV installs into `Program Files\MPC-HC TV` under its
+own ID, so it and a plain MPC-HC can both be installed. Both still use the same player settings. Up to 0.3.1 it
+used MPC-HC's folder and ID. Such a version is moved on the first upgrade:
+- The folder page proposes the new folder and says so; choosing the old folder keeps it. A folder that was picked by hand
+  (anything but `Program Files\MPC-HC`) stays.
+- The settings file next to the player, shaders, toolbars, the installer's choices, file types, AutoPlay and folder menu
+  entries come along, then the old version's uninstaller runs. A default program chosen in Windows stays.
+- Apps that start the player by its path need the new one.
+- A plain MPC-HC is recognised by its name in Windows' app list (no " TV ") and left alone.
+
+Uninstalling removes this player's file types also when the settings are kept.
 
 **Unsigned builds:** neither MPC-HC nor this fork is code-signed (upstream's installer, `mpc-hc64.exe`,
 LAV Filters and MPC Video Renderer are unsigned too; only MediaInfo.dll and Microsoft's DLLs carry

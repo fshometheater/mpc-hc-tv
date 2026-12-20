@@ -25,6 +25,7 @@
 #include <array>
 #include "TvInfo.h"
 #include "TvBackup.h"
+#include "TvShape.h"
 
 // Info > Scopes (waveform, tone curve; TvScopes.cpp) is held back from tv-mode for now: 0 = no Scopes
 // tab and nothing measured. Work on it continues on the feature/tv-scopes branch, where this is 1.
@@ -72,6 +73,10 @@ public:
     // ID_TV_MENU (toggle bar), ID_TV_AUDIO, ID_TV_SUBTITLES: bindable in Options > Player > Keys.
     void OnCommand(CMainFrame* pMainFrame, UINT nID);
 
+    void OnShapeCommand(CMainFrame* pMainFrame, UINT nID); // ID_TV_SHAPE_*: a menu shape, or the next one
+    void OnShapeChanged();               // CTvShape: draw with the new shape
+    double MadVrLensFactor();            // madVR's lens stretch for the display in use, 1 = no lens (or not madVR)
+
     bool IsOpen() const { return m_bOpen; }
     void ForceClose(); // leaving TV Mode: close at once, no fade
 
@@ -91,7 +96,8 @@ private:
                       Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
                       Choices,  // OK on a setting with several values: the list of them
                       About,    // Settings > About: versions and the PC (TvAbout)
-                      SubTexture }; // Subtitle style > Maximum texture resolution: its sizes
+                      SubTexture, // Subtitle style > Maximum texture resolution: its sizes
+                      MenuShape }; // Video > Menu shape: for anamorphic lenses (TvShape)
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
@@ -158,6 +164,9 @@ private:
         OpenAbout,     // Settings: About
         OpenSubTexture,  // Subtitle style: the maximum texture resolution page
         SubTextureSize,  // ... one of its sizes, or the one nearest to the display's width (data = the SubTextureRes value)
+        OpenShape,       // Video: the Menu shape page
+        OpenShapeKeys,   // Menu shape: its keys in Button / key mapping
+        ResetShape,      // Menu shape: back to the defaults
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
@@ -511,7 +520,8 @@ private:
     int m_nChoiceCurrent = -1;
     int m_nChoiceMadVr = -1;             // a madVR setting's list: its index
     static bool MadVrHasList(int index); // OK on the value lists its names (3 or more, no slider)
-    bool OnSubStylePage() const { return m_page == Page::SubStyle || m_page == Page::SubTexture || (m_page == Page::Choices && m_choicePage == Page::SubStyle); }
+    bool OnSubStylePage() const { return m_page == Page::SubStyle || m_page == Page::SubTexture || OnShapePage() || (m_page == Page::Choices && m_choicePage == Page::SubStyle); }
+    bool OnShapePage() const { return m_page == Page::MenuShape || (m_page == Page::Choices && m_choicePage == Page::MenuShape); }
     const Row* PreviewRow() const;       // the TV option being changed (its row, or the one its list is for), if any
     void Back();
     void Render();
@@ -598,7 +608,20 @@ private:
     void SetScrollTarget(float target, bool follow);
     std::vector<Row> m_rows;
     CMainFrame* m_pMainFrame = nullptr;
-    CComPtr<IMadVROsdServices> m_pOsd;   // where the overlay is drawn: madVR, or our own windows
+    CComPtr<IMadVROsdServices> m_pOsd;   // where the overlay is drawn: m_pRawOsd, or through a menu shape (m_pShapeOsd)
+    CComPtr<IMadVROsdServices> m_pRawOsd; // madVR, or our own windows
+    CComPtr<CTvShapeOsd> m_pShapeOsd, m_pSubShapeOsd; // the squeeze for the menus, and the one for the sample subtitle
+    double m_fShape = 1.0;               // the shape m_pOsd draws with
+    IMadVROsdServices* SubtitleOsd();    // where the sample subtitle goes: with the subtitles' shape
+    bool m_bMadVrLooked = false;         // MadVrLensFactor: madVR was looked for in this file's graph
+    void RenderShapeTest();              // Menu shape page: a circle and a square
+    bool m_bShapeTestShown = false;
+    HBITMAP m_hbmShapeTest = nullptr;
+    void ShowMessage(const CStringW& text); // a short message at the top, without opening the menu
+    void HideMessage();
+    static void CALLBACK OnMessageTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().HideMessage(); }
+    UINT_PTR m_nMessageTimer = 0;
+    HBITMAP m_hbmMessage = nullptr;
     CComPtr<IMadVROsdServices> m_pMadVr; // the madVR filter when it's the renderer (its settings, info)
     CComPtr<IMadVROsdServices> m_pWinOsd; // the own-window overlay (TvOsdWindow), made when first needed
     HWND m_hWinOsdVideo = nullptr;
@@ -645,6 +668,8 @@ private:
     Page m_subStyleReturn = Page::None; // Subtitle style page: where Back goes (Subtitles or Options)
     int m_nSubStyleReturnFocus = 0;
     int m_nSubTextureReturnFocus = 0; // its row there
+    bool m_bKeysFromShape = false;    // Button / key mapping was opened from the Menu shape page: Back returns there
+    int m_nShapeFocus = 0;            // ... to this row
     int m_nArrowHover = 0;           // mouse over: 0 none, 1 previous, 2 next
 
     // Pop-up scrollbar (lists / info pages with more than fits): shown for a moment after a

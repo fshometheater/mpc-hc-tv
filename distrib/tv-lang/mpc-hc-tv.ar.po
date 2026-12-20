@@ -3143,3 +3143,93 @@ msgstr "للتغييرات السريعة: 0 % لا يفقد شيئًا من ا�
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "كم مرة يبلغ madVR المشغل؛ 0 s = بعد كل تغيير"
+
+msgid "Menu shape"
+msgstr "شكل القوائم"
+
+msgid "Shape"
+msgstr "الشكل"
+
+msgid "Subtitles too"
+msgstr "الترجمة أيضًا"
+
+msgid "Custom shapes"
+msgstr "أشكال مخصصة"
+
+msgid "Custom 1"
+msgstr "مخصص 1"
+
+msgid "Custom 2"
+msgstr "مخصص 2"
+
+msgid "Custom 3"
+msgstr "مخصص 3"
+
+msgid "Custom 4"
+msgstr "مخصص 4"
+
+msgid "Reset to defaults"
+msgstr "إعادة إلى الافتراضي"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "اضغط OK مرة أخرى لإعادة شكل القوائم"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "عيّن مفتاحًا لكل شكل، أو مفتاحًا ينتقل بينها"
+
+msgid "Next shape"
+msgstr "الشكل التالي"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "للعدسات الأنامورفية: كم تجعل العدسة الصورة أعرض. «تلقائي» يتبع إعداد العدسة في madVR"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "يعطي الترجمة نفس شكل القوائم"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "شكلك الخاص: أكبر من 1 عندما تبدو القوائم عريضة جدًا، وأقل من 1 عندما تبدو ضيقة جدًا"
+
+msgid "Right when this is a circle and a square"
+msgstr "صحيح عندما يكون هذا دائرة ومربعًا"
+
+msgid "Screen config"
+msgstr "إعداد الشاشة"
+
+msgid "For projectors"
+msgstr "لأجهزة العرض"
+
+msgid "Crop masked borders"
+msgstr "قص الحواف المحجوبة"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "لشاشة ذات حواف حاجبة: تبقى الصورة داخل الجزء المكشوف"
+
+msgid "Top"
+msgstr "أعلى"
+
+msgid "Bottom"
+msgstr "أسفل"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "إبقاء رسائل madVR في الجزء المكشوف"
+
+msgid "Lens"
+msgstr "العدسة"
+
+msgid "Anamorphic lens"
+msgstr "عدسة أنامورفية"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "يمدّ الفيلم من أجل العدسة. قوائم التلفاز والترجمة تتبعه (الفيديو > شكل القوائم)"
+
+msgid "Stretch factor"
+msgstr "معامل المدّ"
+
+msgid "Activate a lens memory"
+msgstr "تفعيل ذاكرة عدسة"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "يحتاج جهاز عرض يستطيع madVR التحكم به (نافذة madVR > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  إعداد الشاشة"

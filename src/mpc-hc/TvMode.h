@@ -104,6 +104,13 @@ enum class TvOpt {
     AfterPlayback,       // Play > After playback (MPC-HC's AfterPlayback values)
     SubOverrideStyled,   // Play > Subtitles > Override all styles: subtitles with their own styles use the default style too
     SubTextureRes,       // Options > Subtitles: maximum texture resolution (index in its list of sizes)
+    // Video > Menu shape (TvShape)
+    MenuShape,           // CTvShape::Choice: Auto (madVR's lens setting), Off, fixed shapes, custom ones
+    ShapeCustom1,        // custom shapes in hundredths, 100 = not set
+    ShapeCustom2,
+    ShapeCustom3,
+    ShapeCustom4,
+    ShapeSubtitles,      // the subtitles take the menus' shape
     Count
 };
 

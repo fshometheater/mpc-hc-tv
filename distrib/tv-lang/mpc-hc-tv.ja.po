@@ -3143,3 +3143,93 @@ msgstr "速い変化の場合: 0 % は映像を失わず、100 % は黒帯なし
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "madVRがプレーヤーに知らせる頻度。0 s = 変化のたび"
+
+msgid "Menu shape"
+msgstr "メニューの形"
+
+msgid "Shape"
+msgstr "形"
+
+msgid "Subtitles too"
+msgstr "字幕も"
+
+msgid "Custom shapes"
+msgstr "カスタムの形"
+
+msgid "Custom 1"
+msgstr "カスタム 1"
+
+msgid "Custom 2"
+msgstr "カスタム 2"
+
+msgid "Custom 3"
+msgstr "カスタム 3"
+
+msgid "Custom 4"
+msgstr "カスタム 4"
+
+msgid "Reset to defaults"
+msgstr "既定に戻す"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "もう一度 OK でメニューの形を元に戻します"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "形ごとにキーを設定するか、順に切り替えるキーを1つ設定します"
+
+msgid "Next shape"
+msgstr "次の形"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "アナモフィックレンズ用：レンズが映像をどれだけ横に広げるか。自動は madVR のレンズ設定に従います"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "字幕にもメニューと同じ形を使います"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "独自の形：メニューが横に広すぎるときは 1 より上、狭すぎるときは 1 より下"
+
+msgid "Right when this is a circle and a square"
+msgstr "これが円と正方形なら正しい形です"
+
+msgid "Screen config"
+msgstr "スクリーン設定"
+
+msgid "For projectors"
+msgstr "プロジェクター用"
+
+msgid "Crop masked borders"
+msgstr "マスクされた端を切り取る"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "マスキング付きのスクリーン用：映像は開いている部分に収まります"
+
+msgid "Top"
+msgstr "上"
+
+msgid "Bottom"
+msgstr "下"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR のメッセージを開いている部分に表示"
+
+msgid "Lens"
+msgstr "レンズ"
+
+msgid "Anamorphic lens"
+msgstr "アナモフィックレンズ"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "レンズに合わせて映像を引き伸ばします。TV メニューと字幕も追従します（映像 > メニューの形）"
+
+msgid "Stretch factor"
+msgstr "引き伸ばし倍率"
+
+msgid "Activate a lens memory"
+msgstr "レンズメモリーを呼び出す"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "madVR が操作できるプロジェクターが必要です（madVR のウィンドウ > properties）"
+
+msgid "madVR  Screen config"
+msgstr "madVR  スクリーン設定"

@@ -3143,3 +3143,93 @@ msgstr "Hızlı değişikliklerde: 0 % görüntü kaybetmez, 100 % çubuk göste
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "madVR oynatıcıya ne sıklıkta bildirir; 0 s = her değişiklikten sonra"
+
+msgid "Menu shape"
+msgstr "Menü biçimi"
+
+msgid "Shape"
+msgstr "Biçim"
+
+msgid "Subtitles too"
+msgstr "Altyazılar da"
+
+msgid "Custom shapes"
+msgstr "Özel biçimler"
+
+msgid "Custom 1"
+msgstr "Özel 1"
+
+msgid "Custom 2"
+msgstr "Özel 2"
+
+msgid "Custom 3"
+msgstr "Özel 3"
+
+msgid "Custom 4"
+msgstr "Özel 4"
+
+msgid "Reset to defaults"
+msgstr "Varsayılanlara dön"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Menü biçimini sıfırlamak için yeniden OK'a basın"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Her biçim için bir tuş ya da aralarında geçiş yapan bir tuş atayın"
+
+msgid "Next shape"
+msgstr "Sonraki biçim"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Anamorfik lensler için: lensin görüntüyü ne kadar genişlettiği. Otomatik, madVR'ın lens ayarını izler"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Altyazılara menülerle aynı biçimi verir"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Kendi biçiminiz: menüler çok geniş görünüyorsa 1'in üstü, çok dar görünüyorsa 1'in altı"
+
+msgid "Right when this is a circle and a square"
+msgstr "Bu bir daire ve bir kare olduğunda doğrudur"
+
+msgid "Screen config"
+msgstr "Ekran yapılandırması"
+
+msgid "For projectors"
+msgstr "Projektörler için"
+
+msgid "Crop masked borders"
+msgstr "Maskeli kenarları kırp"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Maskeli bir perde için: görüntü açık bölümün içinde kalır"
+
+msgid "Top"
+msgstr "Üst"
+
+msgid "Bottom"
+msgstr "Alt"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR iletileri açık bölümde"
+
+msgid "Lens"
+msgstr "Lens"
+
+msgid "Anamorphic lens"
+msgstr "Anamorfik lens"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Filmi lens için uzatır. TV menüleri ve altyazılar onu izler (Video > Menü biçimi)"
+
+msgid "Stretch factor"
+msgstr "Uzatma çarpanı"
+
+msgid "Activate a lens memory"
+msgstr "Bir lens belleğini etkinleştir"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "madVR'ın denetleyebileceği bir projektör gerekir (madVR penceresi > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Ekran yapılandırması"

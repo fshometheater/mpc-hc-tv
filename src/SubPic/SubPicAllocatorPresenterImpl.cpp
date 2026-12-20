@@ -56,6 +56,7 @@ CSubPicAllocatorPresenterImpl::CSubPicAllocatorPresenterImpl(HWND hWnd, HRESULT&
     , m_bDefaultVideoAngleSwitchAR(false)
     , m_bHookedNewSegment(false)
     , m_bHookedReceive(false)
+    , m_lens(s_startLens.load())
 {
     if (!IsWindow(m_hWnd)) {
         hr = E_INVALIDARG;
@@ -117,6 +118,22 @@ void CSubPicAllocatorPresenterImpl::UpdateMaxSubtitleTextureSize()
     }
 }
 
+CRect CSubPicAllocatorPresenterImpl::ThroughLens(const CRect& r) const
+{
+    const double lens = m_lens;
+    return lens == 1.0 ? r : CRect(lround(r.left * lens), r.top, lround(r.right * lens), r.bottom);
+}
+
+bool CSubPicAllocatorPresenterImpl::SetLens(double factor)
+{
+    if (factor <= 0.0 || m_lens == factor) {
+        return false;
+    }
+    m_lens = factor;
+    UpdateMaxSubtitleTextureSize(); // works out the sizes again and drops what is drawn
+    return true;
+}
+
 HRESULT CSubPicAllocatorPresenterImpl::AlphaBltSubPic(const CRect& windowRect,
                                                    const CRect& videoRect,
                                                    SubPicDesc* pTarget /*= nullptr*/,
@@ -129,8 +146,13 @@ HRESULT CSubPicAllocatorPresenterImpl::AlphaBltSubPic(const CRect& windowRect,
 
         const CRenderersSettings& r = GetRenderersSettings();
         int yOffset = yOffsetInPixels + r.subPicVerticalShift;
-        if (SUCCEEDED(pSubPic->GetSourceAndDest(windowRect, videoRect, rcSource, rcDest,
-                                                videoStretchFactor, xOffsetInPixels, yOffset))) {
+        const double lens = m_lens;
+        if (SUCCEEDED(pSubPic->GetSourceAndDest(ThroughLens(windowRect), ThroughLens(videoRect), rcSource, rcDest,
+                                                videoStretchFactor, lround(xOffsetInPixels * lens), yOffset))) {
+            if (lens != 1.0) {
+                rcDest.left = lround(rcDest.left / lens);
+                rcDest.right = lround(rcDest.right / lens);
+            }
             return pSubPic->AlphaBlt(rcSource, rcDest, pTarget);
         }
     }
@@ -169,7 +191,7 @@ STDMETHODIMP_(SIZE) CSubPicAllocatorPresenterImpl::GetVideoSize(bool bCorrectAR)
 void CSubPicAllocatorPresenterImpl::SetAllocatorVideoRects()
 {
     const CRect picture = m_pictureRect.IsRectEmpty() ? m_videoRect : m_pictureRect;
-    m_pAllocator->SetCurVidRect(picture - m_windowRect.TopLeft(), m_videoRect - m_windowRect.TopLeft());
+    m_pAllocator->SetCurVidRect(ThroughLens(picture - m_windowRect.TopLeft()), ThroughLens(m_videoRect - m_windowRect.TopLeft()));
 }
 
 STDMETHODIMP_(void) CSubPicAllocatorPresenterImpl::SetPosition(RECT w, RECT v)
@@ -183,23 +205,26 @@ STDMETHODIMP_(void) CSubPicAllocatorPresenterImpl::SetPosition(RECT w, RECT v)
 
     if (m_pAllocator && (bWindowPosChanged || bWindowSizeChanged || bVideoRectChanged || m_bMaxTextureSizeChanged)) {
         m_bMaxTextureSizeChanged = false;
-        if (m_windowRect.Width() != m_curSubtitleTextureSize.cx || m_windowRect.Height() != m_curSubtitleTextureSize.cy) {
-            int maxpixels = m_maxSubtitleTextureSize.cx * m_maxSubtitleTextureSize.cy;
-            if (m_windowRect.Width() * m_windowRect.Height() <= maxpixels) {
+        const double lens = m_lens;
+        const CSize window = ThroughLens(CRect(CPoint(0, 0), m_windowRect.Size())).Size();
+        if (window != m_curSubtitleTextureSize) {
+            // a wider lens picture has that many more pixels, so it stays as sharp in height
+            int maxpixels = lround(m_maxSubtitleTextureSize.cx * m_maxSubtitleTextureSize.cy * std::max(lens, 1.0));
+            if (window.cx * window.cy <= maxpixels) {
                 // use window size
-                m_curSubtitleTextureSize = CSize(m_windowRect.Width(), m_windowRect.Height());
+                m_curSubtitleTextureSize = window;
             } else {
                 bool correct_ar = false;
                 if (m_maxSubtitleTextureSize.cx == 2560 && m_windowRect.Width() >= 3800 && m_windowRect.Width() <= 4096) { // not 3840, to handle a maximized window as well
-                    m_curSubtitleTextureSize = CSize(m_windowRect.Width() / 2, m_windowRect.Height() / 2);
+                    m_curSubtitleTextureSize = CSize(window.cx / 2, window.cy / 2);
                 } else {
                     m_curSubtitleTextureSize = CSize(m_maxSubtitleTextureSize.cx, m_maxSubtitleTextureSize.cy);
                     correct_ar = true;
                 }
 
                 if (correct_ar) {
-                    double new_w = sqrt((uint64_t)m_curSubtitleTextureSize.cx * m_curSubtitleTextureSize.cy * m_windowRect.Width()  / m_windowRect.Height());
-                    double new_h = sqrt((uint64_t)m_curSubtitleTextureSize.cx * m_curSubtitleTextureSize.cy * m_windowRect.Height() / m_windowRect.Width());
+                    double new_w = sqrt((uint64_t)maxpixels * window.cx / window.cy);
+                    double new_h = sqrt((uint64_t)maxpixels * window.cy / window.cx);
                     m_curSubtitleTextureSize.cx = lround(new_w);
                     m_curSubtitleTextureSize.cy = lround(new_h);
                 }
@@ -207,7 +232,7 @@ STDMETHODIMP_(void) CSubPicAllocatorPresenterImpl::SetPosition(RECT w, RECT v)
         }
 
         m_pAllocator->SetMaxTextureSize(m_curSubtitleTextureSize);
-        m_pAllocator->SetCurSize(m_windowRect.Size());
+        m_pAllocator->SetCurSize(window);
         SetAllocatorVideoRects();
 
         if (m_pSubPicQueue) {
@@ -263,7 +288,7 @@ STDMETHODIMP_(void) CSubPicAllocatorPresenterImpl::SetSubPicProvider(ISubPicProv
 
     if (m_pAllocator) {
         m_pAllocator->SetMaxTextureSize(m_curSubtitleTextureSize);
-        m_pAllocator->SetCurSize(m_windowRect.Size());
+        m_pAllocator->SetCurSize(ThroughLens(CRect(CPoint(0, 0), m_windowRect.Size())).Size());
         SetAllocatorVideoRects();
     }
 

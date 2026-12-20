@@ -3143,3 +3143,93 @@ msgstr "Ved hurtige skift: 0 % mister intet billede, 100 % viser ingen bjælker"
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Hvor ofte madVR giver afspilleren besked; 0 s = efter hver ændring"
+
+msgid "Menu shape"
+msgstr "Menuernes form"
+
+msgid "Shape"
+msgstr "Form"
+
+msgid "Subtitles too"
+msgstr "Også undertekster"
+
+msgid "Custom shapes"
+msgstr "Egne former"
+
+msgid "Custom 1"
+msgstr "Egen 1"
+
+msgid "Custom 2"
+msgstr "Egen 2"
+
+msgid "Custom 3"
+msgstr "Egen 3"
+
+msgid "Custom 4"
+msgstr "Egen 4"
+
+msgid "Reset to defaults"
+msgstr "Nulstil til standard"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Tryk OK igen for at nulstille menuernes form"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Vælg en tast til hver form eller én, der skifter mellem dem"
+
+msgid "Next shape"
+msgstr "Næste form"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Til anamorfe linser: hvor meget bredere linsen gør billedet. Auto følger madVR's linseindstilling"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Giver underteksterne samme form som menuerne"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Din egen form: over 1, når menuerne ser for brede ud, under 1, når de ser for smalle ud"
+
+msgid "Right when this is a circle and a square"
+msgstr "Rigtigt, når dette er en cirkel og et kvadrat"
+
+msgid "Screen config"
+msgstr "Skærmopsætning"
+
+msgid "For projectors"
+msgstr "Til projektorer"
+
+msgid "Crop masked borders"
+msgstr "Beskær maskerede kanter"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Til et lærred med maskering: billedet bliver i den åbne del"
+
+msgid "Top"
+msgstr "Top"
+
+msgid "Bottom"
+msgstr "Bund"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR's beskeder i den åbne del"
+
+msgid "Lens"
+msgstr "Linse"
+
+msgid "Anamorphic lens"
+msgstr "Anamorf linse"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Strækker filmen til linsen. TV-menuer og undertekster følger med (Video > Menuernes form)"
+
+msgid "Stretch factor"
+msgstr "Strækfaktor"
+
+msgid "Activate a lens memory"
+msgstr "Aktivér en linsehukommelse"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Kræver en projektor, som madVR kan styre (madVR's vindue > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Skærmopsætning"

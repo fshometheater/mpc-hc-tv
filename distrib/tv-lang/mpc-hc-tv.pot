@@ -3141,3 +3141,93 @@ msgstr ""
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr ""
+
+msgid "Menu shape"
+msgstr ""
+
+msgid "Shape"
+msgstr ""
+
+msgid "Subtitles too"
+msgstr ""
+
+msgid "Custom shapes"
+msgstr ""
+
+msgid "Custom 1"
+msgstr ""
+
+msgid "Custom 2"
+msgstr ""
+
+msgid "Custom 3"
+msgstr ""
+
+msgid "Custom 4"
+msgstr ""
+
+msgid "Reset to defaults"
+msgstr ""
+
+msgid "Press OK again to reset the menu shape"
+msgstr ""
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr ""
+
+msgid "Next shape"
+msgstr ""
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr ""
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr ""
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr ""
+
+msgid "Right when this is a circle and a square"
+msgstr ""
+
+msgid "Screen config"
+msgstr ""
+
+msgid "For projectors"
+msgstr ""
+
+msgid "Crop masked borders"
+msgstr ""
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr ""
+
+msgid "Top"
+msgstr ""
+
+msgid "Bottom"
+msgstr ""
+
+msgid "Keep madVR's messages in the open part"
+msgstr ""
+
+msgid "Lens"
+msgstr ""
+
+msgid "Anamorphic lens"
+msgstr ""
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr ""
+
+msgid "Stretch factor"
+msgstr ""
+
+msgid "Activate a lens memory"
+msgstr ""
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr ""
+
+msgid "madVR  Screen config"
+msgstr ""

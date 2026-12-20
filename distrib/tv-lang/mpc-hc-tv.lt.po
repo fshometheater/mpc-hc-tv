@@ -3143,3 +3143,93 @@ msgstr "Greitiems pokyčiams: 0 % nepraranda vaizdo, 100 % be juostų"
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Kaip dažnai madVR praneša grotuvui; 0 s = po kiekvieno pokyčio"
+
+msgid "Menu shape"
+msgstr "Meniu forma"
+
+msgid "Shape"
+msgstr "Forma"
+
+msgid "Subtitles too"
+msgstr "Ir subtitrai"
+
+msgid "Custom shapes"
+msgstr "Savos formos"
+
+msgid "Custom 1"
+msgstr "Sava 1"
+
+msgid "Custom 2"
+msgstr "Sava 2"
+
+msgid "Custom 3"
+msgstr "Sava 3"
+
+msgid "Custom 4"
+msgstr "Sava 4"
+
+msgid "Reset to defaults"
+msgstr "Atkurti numatytuosius"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Dar kartą paspauskite OK, kad atkurtumėte meniu formą"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Nustatykite klavišą kiekvienai formai arba vieną, kuris jas perjungia"
+
+msgid "Next shape"
+msgstr "Kita forma"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Anamorfiniams objektyvams: kiek objektyvas paplatina vaizdą. Automatinis seka madVR objektyvo nustatymą"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Subtitrams suteikia tą pačią formą kaip meniu"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Jūsų forma: virš 1, kai meniu atrodo per platus, žemiau 1, kai per siauras"
+
+msgid "Right when this is a circle and a square"
+msgstr "Teisinga, kai tai apskritimas ir kvadratas"
+
+msgid "Screen config"
+msgstr "Ekrano sąranka"
+
+msgid "For projectors"
+msgstr "Projektoriams"
+
+msgid "Crop masked borders"
+msgstr "Apkirpti uždengtus kraštus"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Ekranui su maskavimu: vaizdas lieka atvirojoje dalyje"
+
+msgid "Top"
+msgstr "Viršuje"
+
+msgid "Bottom"
+msgstr "Apačioje"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR pranešimai atvirojoje dalyje"
+
+msgid "Lens"
+msgstr "Objektyvas"
+
+msgid "Anamorphic lens"
+msgstr "Anamorfinis objektyvas"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Ištempia filmą objektyvui. TV meniu ir subtitrai seka paskui (Vaizdas > Meniu forma)"
+
+msgid "Stretch factor"
+msgstr "Ištempimo koeficientas"
+
+msgid "Activate a lens memory"
+msgstr "Įjungti objektyvo atmintį"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Reikia projektoriaus, kurį madVR gali valdyti (madVR langas > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Ekrano sąranka"

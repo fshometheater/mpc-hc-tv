@@ -3143,3 +3143,93 @@ msgstr "Для хуткіх змен: 0 % нічога не губляе, 100 % 
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Як часта madVR паведамляе прайгравальніку; 0 s = пасля кожнай змены"
+
+msgid "Menu shape"
+msgstr "Форма меню"
+
+msgid "Shape"
+msgstr "Форма"
+
+msgid "Subtitles too"
+msgstr "Таксама субцітры"
+
+msgid "Custom shapes"
+msgstr "Свае формы"
+
+msgid "Custom 1"
+msgstr "Свая 1"
+
+msgid "Custom 2"
+msgstr "Свая 2"
+
+msgid "Custom 3"
+msgstr "Свая 3"
+
+msgid "Custom 4"
+msgstr "Свая 4"
+
+msgid "Reset to defaults"
+msgstr "Скінуць да стандартных"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Націсніце OK яшчэ раз, каб скінуць форму меню"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Задайце клавішу для кожнай формы або адну, якая перабірае іх"
+
+msgid "Next shape"
+msgstr "Наступная форма"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Для анаморфных лінзаў: наколькі лінза робіць выяву шырэйшай. «Аўта» ідзе за наладай лінзы ў madVR"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Дае субцітрам тую ж форму, што і меню"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Ваша форма: больш за 1, калі меню выглядае занадта шырокім, менш за 1, калі занадта вузкім"
+
+msgid "Right when this is a circle and a square"
+msgstr "Правільна, калі тут круг і квадрат"
+
+msgid "Screen config"
+msgstr "Налады экрана"
+
+msgid "For projectors"
+msgstr "Для праектараў"
+
+msgid "Crop masked borders"
+msgstr "Абразаць замаскаваныя краі"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Для экрана з маскіроўкай: выява застаецца ў адкрытай частцы"
+
+msgid "Top"
+msgstr "Верх"
+
+msgid "Bottom"
+msgstr "Ніз"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "Трымаць паведамленні madVR у адкрытай частцы"
+
+msgid "Lens"
+msgstr "Лінза"
+
+msgid "Anamorphic lens"
+msgstr "Анаморфная лінза"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Расцягвае фільм для лінзы. Меню ТБ і субцітры ідуць за ім (Відэа > Форма меню)"
+
+msgid "Stretch factor"
+msgstr "Каэфіцыент расцяжкі"
+
+msgid "Activate a lens memory"
+msgstr "Уключыць памяць лінзы"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Патрэбны праектар, якім можа кіраваць madVR (акно madVR > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Налады экрана"

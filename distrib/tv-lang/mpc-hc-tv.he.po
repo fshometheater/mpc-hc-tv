@@ -3143,3 +3143,93 @@ msgstr "לשינויים מהירים: 0 % לא מאבד תמונה, 100 % לל�
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "כל כמה זמן madVR מדווח לנגן; 0 s = אחרי כל שינוי"
+
+msgid "Menu shape"
+msgstr "צורת התפריטים"
+
+msgid "Shape"
+msgstr "צורה"
+
+msgid "Subtitles too"
+msgstr "גם הכתוביות"
+
+msgid "Custom shapes"
+msgstr "צורות משלך"
+
+msgid "Custom 1"
+msgstr "משלך 1"
+
+msgid "Custom 2"
+msgstr "משלך 2"
+
+msgid "Custom 3"
+msgstr "משלך 3"
+
+msgid "Custom 4"
+msgstr "משלך 4"
+
+msgid "Reset to defaults"
+msgstr "איפוס לברירת המחדל"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "לחצו OK שוב כדי לאפס את צורת התפריטים"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "קבעו מקש לכל צורה, או מקש אחד שעובר ביניהן"
+
+msgid "Next shape"
+msgstr "הצורה הבאה"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "לעדשות אנמורפיות: בכמה העדשה מרחיבה את התמונה. אוטומטי עוקב אחר הגדרת העדשה של madVR"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "נותן לכתוביות את אותה צורה כמו לתפריטים"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "צורה משלך: מעל 1 כשהתפריטים נראים רחבים מדי, מתחת ל-1 כשהם נראים צרים מדי"
+
+msgid "Right when this is a circle and a square"
+msgstr "נכון כשזה עיגול וריבוע"
+
+msgid "Screen config"
+msgstr "הגדרת המסך"
+
+msgid "For projectors"
+msgstr "למקרנים"
+
+msgid "Crop masked borders"
+msgstr "חיתוך שוליים ממוסכים"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "למסך עם מיסוך: התמונה נשארת בחלק הפתוח"
+
+msgid "Top"
+msgstr "למעלה"
+
+msgid "Bottom"
+msgstr "למטה"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "הודעות madVR בחלק הפתוח"
+
+msgid "Lens"
+msgstr "עדשה"
+
+msgid "Anamorphic lens"
+msgstr "עדשה אנמורפית"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "מותח את הסרט עבור העדשה. תפריטי הטלוויזיה והכתוביות עוקבים אחריו (וידאו > צורת התפריטים)"
+
+msgid "Stretch factor"
+msgstr "מקדם מתיחה"
+
+msgid "Activate a lens memory"
+msgstr "הפעלת זיכרון עדשה"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "דרוש מקרן ש-madVR יכול לשלוט בו (חלון madVR > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  הגדרת המסך"

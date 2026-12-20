@@ -3143,3 +3143,93 @@ msgstr "Nopeissa muutoksissa: 0 % ei menetä kuvaa, 100 % ei näytä palkkeja"
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Kuinka usein madVR ilmoittaa soittimelle; 0 s = jokaisen muutoksen jälkeen"
+
+msgid "Menu shape"
+msgstr "Valikoiden muoto"
+
+msgid "Shape"
+msgstr "Muoto"
+
+msgid "Subtitles too"
+msgstr "Myös tekstitykset"
+
+msgid "Custom shapes"
+msgstr "Omat muodot"
+
+msgid "Custom 1"
+msgstr "Oma 1"
+
+msgid "Custom 2"
+msgstr "Oma 2"
+
+msgid "Custom 3"
+msgstr "Oma 3"
+
+msgid "Custom 4"
+msgstr "Oma 4"
+
+msgid "Reset to defaults"
+msgstr "Palauta oletukset"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Paina OK uudelleen palauttaaksesi valikoiden muodon"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Aseta näppäin kullekin muodolle tai yksi, joka vaihtaa niiden välillä"
+
+msgid "Next shape"
+msgstr "Seuraava muoto"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Anamorfisille linsseille: kuinka paljon leveämmäksi linssi tekee kuvan. Automaattinen seuraa madVR:n linssiasetusta"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Antaa tekstityksille saman muodon kuin valikoille"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Oma muoto: yli 1, jos valikot näyttävät liian leveiltä, alle 1, jos liian kapeilta"
+
+msgid "Right when this is a circle and a square"
+msgstr "Oikein, kun tämä on ympyrä ja neliö"
+
+msgid "Screen config"
+msgstr "Kankaan asetukset"
+
+msgid "For projectors"
+msgstr "Projektoreille"
+
+msgid "Crop masked borders"
+msgstr "Rajaa maskatut reunat"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Maskatulle kankaalle: kuva pysyy avoimessa osassa"
+
+msgid "Top"
+msgstr "Ylhäällä"
+
+msgid "Bottom"
+msgstr "Alhaalla"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR:n viestit avoimessa osassa"
+
+msgid "Lens"
+msgstr "Linssi"
+
+msgid "Anamorphic lens"
+msgstr "Anamorfinen linssi"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Venyttää elokuvan linssiä varten. TV-valikot ja tekstitykset seuraavat (Video > Valikoiden muoto)"
+
+msgid "Stretch factor"
+msgstr "Venytyskerroin"
+
+msgid "Activate a lens memory"
+msgstr "Ota linssimuisti käyttöön"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Vaatii projektorin, jota madVR voi ohjata (madVR:n ikkuna > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Kankaan asetukset"

@@ -3609,7 +3609,7 @@ CSubtitle* CRenderedTextSubtitle::GetSubtitle(int entry)
     // picture of its width has. The scales below are those of the whole picture, so the difference goes into the sizes.
     double styleScale = 1.0;
     if (playerStyle && wholeRect.Height() > 0) {
-        styleScale = (m_SubRendererSettings.sizeByWidth ? areaRect.Width() * 9.0 / 16.0 : areaRect.Height()) / wholeRect.Height();
+        styleScale = (m_SubRendererSettings.sizeByWidth ? PlayerStyleWidth(areaRect.Width(), m_size.cx, m_size.cy) * 9.0 / 16.0 : areaRect.Height()) / wholeRect.Height();
         stss.fontSize *= styleScale;
     }
     const double marginScale = m_bOverridePlacement || m_bTopAlignedPlacement ? 1.0 : styleScale; // a chosen place is a share of the height

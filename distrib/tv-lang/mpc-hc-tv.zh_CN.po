@@ -3143,3 +3143,93 @@ msgstr "快速变化时：0 % 不损失画面，100 % 不显示黑边"
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "madVR 通知播放器的频率；0 s = 每次变化后"
+
+msgid "Menu shape"
+msgstr "菜单形状"
+
+msgid "Shape"
+msgstr "形状"
+
+msgid "Subtitles too"
+msgstr "字幕也一样"
+
+msgid "Custom shapes"
+msgstr "自定义形状"
+
+msgid "Custom 1"
+msgstr "自定义 1"
+
+msgid "Custom 2"
+msgstr "自定义 2"
+
+msgid "Custom 3"
+msgstr "自定义 3"
+
+msgid "Custom 4"
+msgstr "自定义 4"
+
+msgid "Reset to defaults"
+msgstr "恢复默认"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "再按一次 OK 恢复菜单形状"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "为每种形状设置一个键，或设置一个依次切换的键"
+
+msgid "Next shape"
+msgstr "下一个形状"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "用于变形宽银幕镜头：镜头把画面拉宽多少。自动跟随 madVR 的镜头设置"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "让字幕与菜单使用相同形状"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "自定义形状：菜单看起来太宽时大于 1，太窄时小于 1"
+
+msgid "Right when this is a circle and a square"
+msgstr "这里是圆形和正方形时即正确"
+
+msgid "Screen config"
+msgstr "屏幕设置"
+
+msgid "For projectors"
+msgstr "用于投影机"
+
+msgid "Crop masked borders"
+msgstr "裁掉遮挡的边缘"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "用于带遮幅的幕布：画面保持在未遮挡部分内"
+
+msgid "Top"
+msgstr "上"
+
+msgid "Bottom"
+msgstr "下"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR 消息显示在未遮挡部分"
+
+msgid "Lens"
+msgstr "镜头"
+
+msgid "Anamorphic lens"
+msgstr "变形宽银幕镜头"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "为镜头拉伸影片。电视菜单和字幕随之调整（视频 > 菜单形状）"
+
+msgid "Stretch factor"
+msgstr "拉伸系数"
+
+msgid "Activate a lens memory"
+msgstr "调用镜头记忆"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "需要 madVR 能控制的投影机（madVR 窗口 > properties）"
+
+msgid "madVR  Screen config"
+msgstr "madVR  屏幕设置"

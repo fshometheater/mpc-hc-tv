@@ -3143,3 +3143,93 @@ msgstr "빠른 변화: 0 %는 영상을 잃지 않고, 100 %는 띠가 없습니
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "madVR이 플레이어에 알리는 빈도. 0 s = 바뀔 때마다"
+
+msgid "Menu shape"
+msgstr "메뉴 모양"
+
+msgid "Shape"
+msgstr "모양"
+
+msgid "Subtitles too"
+msgstr "자막도"
+
+msgid "Custom shapes"
+msgstr "사용자 모양"
+
+msgid "Custom 1"
+msgstr "사용자 1"
+
+msgid "Custom 2"
+msgstr "사용자 2"
+
+msgid "Custom 3"
+msgstr "사용자 3"
+
+msgid "Custom 4"
+msgstr "사용자 4"
+
+msgid "Reset to defaults"
+msgstr "기본값으로 재설정"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "메뉴 모양을 재설정하려면 OK를 한 번 더 누르세요"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "모양마다 키를 지정하거나, 차례로 바꾸는 키 하나를 지정합니다"
+
+msgid "Next shape"
+msgstr "다음 모양"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "애너모픽 렌즈용: 렌즈가 화면을 얼마나 넓히는지. 자동은 madVR의 렌즈 설정을 따릅니다"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "자막에도 메뉴와 같은 모양을 적용합니다"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "직접 정한 모양: 메뉴가 너무 넓어 보이면 1보다 크게, 너무 좁아 보이면 1보다 작게"
+
+msgid "Right when this is a circle and a square"
+msgstr "원과 정사각형으로 보이면 맞습니다"
+
+msgid "Screen config"
+msgstr "스크린 설정"
+
+msgid "For projectors"
+msgstr "프로젝터용"
+
+msgid "Crop masked borders"
+msgstr "가려진 가장자리 자르기"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "마스킹이 있는 스크린용: 화면이 열린 부분 안에 머뭅니다"
+
+msgid "Top"
+msgstr "위"
+
+msgid "Bottom"
+msgstr "아래"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "madVR 메시지를 열린 부분에 표시"
+
+msgid "Lens"
+msgstr "렌즈"
+
+msgid "Anamorphic lens"
+msgstr "애너모픽 렌즈"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "렌즈에 맞게 영상을 늘립니다. TV 메뉴와 자막도 따라갑니다 (비디오 > 메뉴 모양)"
+
+msgid "Stretch factor"
+msgstr "늘림 비율"
+
+msgid "Activate a lens memory"
+msgstr "렌즈 메모리 실행"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "madVR가 제어할 수 있는 프로젝터가 필요합니다 (madVR 창 > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  스크린 설정"

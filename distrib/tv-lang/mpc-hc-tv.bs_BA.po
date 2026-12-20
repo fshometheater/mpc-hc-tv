@@ -3143,3 +3143,93 @@ msgstr "Za brze promjene: 0 % ne gubi sliku, 100 % bez traka"
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Koliko često madVR javlja playeru; 0 s = nakon svake promjene"
+
+msgid "Menu shape"
+msgstr "Oblik menija"
+
+msgid "Shape"
+msgstr "Oblik"
+
+msgid "Subtitles too"
+msgstr "I titlovi"
+
+msgid "Custom shapes"
+msgstr "Vlastiti oblici"
+
+msgid "Custom 1"
+msgstr "Vlastiti 1"
+
+msgid "Custom 2"
+msgstr "Vlastiti 2"
+
+msgid "Custom 3"
+msgstr "Vlastiti 3"
+
+msgid "Custom 4"
+msgstr "Vlastiti 4"
+
+msgid "Reset to defaults"
+msgstr "Vrati na zadano"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Pritisnite OK ponovo da vratite oblik menija"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Postavite tipku za svaki oblik ili jednu koja ih redom mijenja"
+
+msgid "Next shape"
+msgstr "Sljedeći oblik"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Za anamorfne leće: koliko leća sliku čini širom. Automatski prati postavku leće u madVR-u"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Daje titlovima isti oblik kao menijima"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Vaš oblik: iznad 1 kad meniji izgledaju preširoko, ispod 1 kad izgledaju preusko"
+
+msgid "Right when this is a circle and a square"
+msgstr "Ispravno kad je ovo krug i kvadrat"
+
+msgid "Screen config"
+msgstr "Postavke ekrana"
+
+msgid "For projectors"
+msgstr "Za projektore"
+
+msgid "Crop masked borders"
+msgstr "Odreži maskirane rubove"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Za ekran s maskiranjem: slika ostaje u otvorenom dijelu"
+
+msgid "Top"
+msgstr "Gore"
+
+msgid "Bottom"
+msgstr "Dolje"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "Poruke madVR-a u otvorenom dijelu"
+
+msgid "Lens"
+msgstr "Leća"
+
+msgid "Anamorphic lens"
+msgstr "Anamorfna leća"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Rasteže film za leću. TV meniji i titlovi ga prate (Video > Oblik menija)"
+
+msgid "Stretch factor"
+msgstr "Faktor rastezanja"
+
+msgid "Activate a lens memory"
+msgstr "Aktiviraj memoriju leće"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Potreban je projektor kojim madVR može upravljati (prozor madVR-a > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Postavke ekrana"

@@ -3143,3 +3143,93 @@ msgstr "Untuk perubahan cepat: 0 % tidak kehilangan gambar, 100 % tanpa bilah"
 
 msgid "How often madVR tells the player; 0 s = after every change"
 msgstr "Seberapa sering madVR memberi tahu pemutar; 0 s = setelah setiap perubahan"
+
+msgid "Menu shape"
+msgstr "Bentuk menu"
+
+msgid "Shape"
+msgstr "Bentuk"
+
+msgid "Subtitles too"
+msgstr "Subtitel juga"
+
+msgid "Custom shapes"
+msgstr "Bentuk sendiri"
+
+msgid "Custom 1"
+msgstr "Sendiri 1"
+
+msgid "Custom 2"
+msgstr "Sendiri 2"
+
+msgid "Custom 3"
+msgstr "Sendiri 3"
+
+msgid "Custom 4"
+msgstr "Sendiri 4"
+
+msgid "Reset to defaults"
+msgstr "Kembalikan ke bawaan"
+
+msgid "Press OK again to reset the menu shape"
+msgstr "Tekan OK lagi untuk mengembalikan bentuk menu"
+
+msgid "Set a key for each shape, or one that steps through them"
+msgstr "Atur tombol untuk tiap bentuk, atau satu tombol yang berganti di antaranya"
+
+msgid "Next shape"
+msgstr "Bentuk berikutnya"
+
+msgid "For anamorphic lenses: how much wider the lens makes the picture. Auto follows madVR's lens setting"
+msgstr "Untuk lensa anamorfik: seberapa lebar lensa membuat gambar. Otomatis mengikuti pengaturan lensa madVR"
+
+msgid "Gives the subtitles the same shape as the menus"
+msgstr "Memberi subtitel bentuk yang sama dengan menu"
+
+msgid "Your own shape: above 1 when the menus look too wide, below 1 when they look too narrow"
+msgstr "Bentuk Anda sendiri: di atas 1 bila menu tampak terlalu lebar, di bawah 1 bila tampak terlalu sempit"
+
+msgid "Right when this is a circle and a square"
+msgstr "Benar bila ini lingkaran dan persegi"
+
+msgid "Screen config"
+msgstr "Pengaturan layar"
+
+msgid "For projectors"
+msgstr "Untuk proyektor"
+
+msgid "Crop masked borders"
+msgstr "Potong tepi yang ditutup"
+
+msgid "For a screen with masking: the picture stays inside the part that is left open"
+msgstr "Untuk layar dengan penutup: gambar tetap di bagian yang terbuka"
+
+msgid "Top"
+msgstr "Atas"
+
+msgid "Bottom"
+msgstr "Bawah"
+
+msgid "Keep madVR's messages in the open part"
+msgstr "Pesan madVR di bagian yang terbuka"
+
+msgid "Lens"
+msgstr "Lensa"
+
+msgid "Anamorphic lens"
+msgstr "Lensa anamorfik"
+
+msgid "Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"
+msgstr "Meregangkan film untuk lensa. Menu TV dan subtitel mengikutinya (Video > Bentuk menu)"
+
+msgid "Stretch factor"
+msgstr "Faktor regangan"
+
+msgid "Activate a lens memory"
+msgstr "Aktifkan memori lensa"
+
+msgid "Needs a projector madVR can control (madVR's window > properties)"
+msgstr "Perlu proyektor yang dapat dikendalikan madVR (jendela madVR > properties)"
+
+msgid "madVR  Screen config"
+msgstr "madVR  Pengaturan layar"

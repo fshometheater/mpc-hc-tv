@@ -3233,3 +3233,12 @@ msgstr "madVR가 제어할 수 있는 프로젝터가 필요합니다 (madVR 창
 
 msgid "madVR  Screen config"
 msgstr "madVR  스크린 설정"
+
+msgid "Squeeze width"
+msgstr "폭 줄이기"
+
+msgid "Extend height"
+msgstr "높이 늘리기"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "폭 줄이기: 렌즈 없이와 같은 크기. 높이 늘리기: 렌즈가 화면을 키우는 만큼 더 크게"

@@ -3233,3 +3233,12 @@ msgstr "Cần máy chiếu mà madVR điều khiển được (cửa sổ madVR 
 
 msgid "madVR  Screen config"
 msgstr "madVR  Cấu hình màn chiếu"
+
+msgid "Squeeze width"
+msgstr "Nén chiều rộng"
+
+msgid "Extend height"
+msgstr "Kéo dài chiều cao"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Nén chiều rộng: lớn như khi không có ống kính. Kéo dài chiều cao: lớn hơn đúng bằng mức ống kính phóng to hình"

@@ -3233,3 +3233,12 @@ msgstr "Necesită un proiector pe care madVR îl poate controla (fereastra madVR
 
 msgid "madVR  Screen config"
 msgstr "madVR  Configurare ecran"
+
+msgid "Squeeze width"
+msgstr "Comprimă lățimea"
+
+msgid "Extend height"
+msgstr "Extinde înălțimea"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Comprimă lățimea: la fel de mare ca fără lentilă. Extinde înălțimea: mai mare cu cât lentila mărește imaginea"

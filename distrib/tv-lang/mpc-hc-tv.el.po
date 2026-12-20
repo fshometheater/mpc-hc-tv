@@ -3233,3 +3233,12 @@ msgstr "Χρειάζεται προβολέας που ελέγχει το madVR
 
 msgid "madVR  Screen config"
 msgstr "madVR  Ρύθμιση οθόνης"
+
+msgid "Squeeze width"
+msgstr "Συμπίεση πλάτους"
+
+msgid "Extend height"
+msgstr "Επέκταση ύψους"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Συμπίεση πλάτους: ίδιο μέγεθος όπως χωρίς φακό. Επέκταση ύψους: τόσο μεγαλύτερο όσο ο φακός μεγαλώνει την εικόνα"

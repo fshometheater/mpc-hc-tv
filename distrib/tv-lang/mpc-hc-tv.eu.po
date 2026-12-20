@@ -3233,3 +3233,12 @@ msgstr "madVR-k kontrola dezakeen proiektorea behar da (madVR-ren leihoa > prope
 
 msgid "madVR  Screen config"
 msgstr "madVR  Pantailaren konfigurazioa"
+
+msgid "Squeeze width"
+msgstr "Zabalera estutu"
+
+msgid "Extend height"
+msgstr "Altuera luzatu"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Zabalera estutu: lenterik gabe bezain handia. Altuera luzatu: lenteak irudia handitzen duen adina handiago"

@@ -3233,3 +3233,12 @@ msgstr "Потребан је пројектор којим madVR може да 
 
 msgid "madVR  Screen config"
 msgstr "madVR  Подешавање екрана"
+
+msgid "Squeeze width"
+msgstr "Сузи ширину"
+
+msgid "Extend height"
+msgstr "Продужи висину"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Сузи ширину: исте величине као без сочива. Продужи висину: веће онолико колико сочиво повећава слику"

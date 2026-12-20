@@ -3233,3 +3233,12 @@ msgstr "يحتاج جهاز عرض يستطيع madVR التحكم به (ناف�
 
 msgid "madVR  Screen config"
 msgstr "madVR  إعداد الشاشة"
+
+msgid "Squeeze width"
+msgstr "ضغط العرض"
+
+msgid "Extend height"
+msgstr "مدّ الارتفاع"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "ضغط العرض: بالحجم نفسه كما بدون العدسة. مدّ الارتفاع: أكبر بقدر ما تكبّر العدسة الصورة"

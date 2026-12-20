@@ -3233,3 +3233,12 @@ msgstr "Needs a projector madVR can control (madVR's window > properties)"
 
 msgid "madVR  Screen config"
 msgstr "madVR  Screen config"
+
+msgid "Squeeze width"
+msgstr "Squeeze width"
+
+msgid "Extend height"
+msgstr "Extend height"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"

@@ -343,6 +343,9 @@ namespace
                 }
                 return text;
             }
+            case TvOpt::ShapeSubtitleSize:
+            case TvOpt::ShapeMenuSize:
+                return v == 1 ? L"Extend height" : L"Squeeze width";
             case TvOpt::SubTextureRes: {
                 const SIZE size = kSubTextureSizes[std::clamp(v, 0, static_cast<int>(_countof(kSubTextureSizes)) - 1)];
                 CStringW text;
@@ -621,6 +624,8 @@ namespace
             { _T("ShapeCustom3"), L"Custom 3", Fmt::Hundredths, 100, Range(50, 200, 1) },
             { _T("ShapeCustom4"), L"Custom 4", Fmt::Hundredths, 100, Range(50, 200, 1) },
             { _T("ShapeSubtitles"), L"Subtitles too", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("ShapeSubtitleSize"), L"Subtitles", Fmt::Named, 0, { 0, 1 } },
+            { _T("ShapeMenuSize"), L"Menus", Fmt::Named, 0, { 0, 1 } },
         };
         static_assert(_countof(defs) == static_cast<size_t>(TvOpt::Count), "one definition per TvOpt");
         return defs[static_cast<size_t>(opt)];
@@ -985,7 +990,7 @@ void CTvMode::Set(TvOpt opt, int value)
     }
     const bool changed = value != Get(opt);
     SetInt(Def(opt).key, value);
-    if (opt >= TvOpt::MenuShape && opt <= TvOpt::ShapeSubtitles) {
+    if (opt >= TvOpt::MenuShape && opt <= TvOpt::ShapeMenuSize) {
         if (changed && opt >= TvOpt::ShapeCustom1 && opt <= TvOpt::ShapeCustom4) {
             // the custom shape being set is the one shown; back at 1 it is not set any more
             const int shape = CTvShape::Custom1 + static_cast<int>(opt) - static_cast<int>(TvOpt::ShapeCustom1);
@@ -996,6 +1001,9 @@ void CTvMode::Set(TvOpt opt, int value)
             }
         }
         CTvShape::Apply();
+        if (changed && opt == TvOpt::ShapeSubtitleSize) {
+            ApplySubtitleStyleSoon(); // the subtitles already drawn are kept by their size: drawn again
+        }
     }
 }
 

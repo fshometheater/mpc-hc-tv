@@ -3233,3 +3233,12 @@ msgstr "Precisa de um projetor que o madVR possa controlar (janela do madVR > pr
 
 msgid "madVR  Screen config"
 msgstr "madVR  Configuração da tela"
+
+msgid "Squeeze width"
+msgstr "Comprimir largura"
+
+msgid "Extend height"
+msgstr "Esticar altura"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Comprimir largura: do mesmo tamanho que sem a lente. Esticar altura: maior na mesma medida em que a lente aumenta a imagem"

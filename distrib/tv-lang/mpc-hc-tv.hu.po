@@ -3233,3 +3233,12 @@ msgstr "Olyan projektor kell, amelyet a madVR vezérelni tud (madVR ablaka > pro
 
 msgid "madVR  Screen config"
 msgstr "madVR  Vászon beállítása"
+
+msgid "Squeeze width"
+msgstr "Szélesség összenyomása"
+
+msgid "Extend height"
+msgstr "Magasság nyújtása"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Szélesség összenyomása: ugyanakkora, mint lencse nélkül. Magasság nyújtása: annyival nagyobb, amennyivel a lencse a képet nagyítja"

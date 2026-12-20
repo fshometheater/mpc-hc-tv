@@ -3233,3 +3233,12 @@ msgstr "madVR が操作できるプロジェクターが必要です（madVR の
 
 msgid "madVR  Screen config"
 msgstr "madVR  スクリーン設定"
+
+msgid "Squeeze width"
+msgstr "幅を縮める"
+
+msgid "Extend height"
+msgstr "高さを伸ばす"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "幅を縮める：レンズなしと同じ大きさ。高さを伸ばす：レンズが映像を大きくする分だけ大きく"

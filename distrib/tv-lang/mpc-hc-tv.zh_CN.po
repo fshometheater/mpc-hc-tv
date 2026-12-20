@@ -3233,3 +3233,12 @@ msgstr "需要 madVR 能控制的投影机（madVR 窗口 > properties）"
 
 msgid "madVR  Screen config"
 msgstr "madVR  屏幕设置"
+
+msgid "Squeeze width"
+msgstr "压缩宽度"
+
+msgid "Extend height"
+msgstr "拉长高度"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "压缩宽度：与不用镜头时一样大。拉长高度：按镜头放大画面的比例放大"

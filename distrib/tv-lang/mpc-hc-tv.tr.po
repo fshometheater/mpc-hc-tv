@@ -3233,3 +3233,12 @@ msgstr "madVR'ın denetleyebileceği bir projektör gerekir (madVR penceresi > p
 
 msgid "madVR  Screen config"
 msgstr "madVR  Ekran yapılandırması"
+
+msgid "Squeeze width"
+msgstr "Genişliği daralt"
+
+msgid "Extend height"
+msgstr "Yüksekliği uzat"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Genişliği daralt: lens olmadan olduğu kadar büyük. Yüksekliği uzat: lensin görüntüyü büyüttüğü kadar daha büyük"

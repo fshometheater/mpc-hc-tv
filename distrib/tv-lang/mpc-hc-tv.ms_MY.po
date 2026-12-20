@@ -3233,3 +3233,12 @@ msgstr "Perlu projektor yang boleh dikawal oleh madVR (tetingkap madVR > propert
 
 msgid "madVR  Screen config"
 msgstr "madVR  Tetapan skrin"
+
+msgid "Squeeze width"
+msgstr "Mampatkan lebar"
+
+msgid "Extend height"
+msgstr "Panjangkan tinggi"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Mampatkan lebar: sama besar seperti tanpa kanta. Panjangkan tinggi: lebih besar sebanyak kanta membesarkan gambar"

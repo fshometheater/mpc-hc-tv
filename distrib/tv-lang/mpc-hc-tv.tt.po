@@ -3233,3 +3233,12 @@ msgstr "madVR идарә итә алган проектор кирәк (madVR т
 
 msgid "madVR  Screen config"
 msgstr "madVR  Экран көйләнеше"
+
+msgid "Squeeze width"
+msgstr "Киңлекне кысу"
+
+msgid "Extend height"
+msgstr "Биеклекне сузу"
+
+msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
+msgstr "Киңлекне кысу: линзасыз кебек зурлыкта. Биеклекне сузу: линза рәсемне күпме зурайта, шулкадәр зуррак"

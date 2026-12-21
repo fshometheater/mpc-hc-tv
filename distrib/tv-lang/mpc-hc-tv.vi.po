@@ -3242,3 +3242,267 @@ msgstr "Kéo dài chiều cao"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Nén chiều rộng: lớn như khi không có ống kính. Kéo dài chiều cao: lớn hơn đúng bằng mức ống kính phóng to hình"
+
+msgid "When playback starts"
+msgstr "Khi bắt đầu phát"
+
+msgid "When the player goes fullscreen"
+msgstr "Khi trình phát sang toàn màn hình"
+
+msgid "Restore the display mode"
+msgstr "Khôi phục chế độ hiển thị"
+
+msgid "When the player closes"
+msgstr "Khi đóng trình phát"
+
+msgid "When it leaves fullscreen"
+msgstr "Khi thoát toàn màn hình"
+
+msgid "Treat 25p films as 24p"
+msgstr "Coi phim 25p là 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Cần ReClock hoặc VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Mẹo Direct3D cho 24,000 và 60,000 Hz"
+
+msgid "Custom gamut"
+msgstr "Dải màu tùy chỉnh"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Ánh xạ tông cho dải màu này: màu cơ bản của chính màn hình"
+
+msgid "Pause while the lens moves"
+msgstr "Tạm dừng khi ống kính di chuyển"
+
+msgid "Resume when the lens is ready"
+msgstr "Tiếp tục khi ống kính sẵn sàng"
+
+msgid "Brightness"
+msgstr "Độ sáng"
+
+msgid "Contrast"
+msgstr "Độ tương phản"
+
+msgid "Gamma processing"
+msgstr "Xử lý gamma"
+
+msgid "Deinterlace when needed"
+msgstr "Khử xen kẽ khi cần"
+
+msgid "If in doubt"
+msgstr "Khi không chắc"
+
+msgid "Deinterlace"
+msgstr "Khử xen kẽ"
+
+msgid "Don't deinterlace"
+msgstr "Không khử xen kẽ"
+
+msgid "Source type"
+msgstr "Loại nguồn"
+
+msgid "Detect automatically"
+msgstr "Tự động phát hiện"
+
+msgid "Film"
+msgstr "Phim"
+
+msgid "Only look at the center of the picture"
+msgstr "Chỉ xét phần giữa hình"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Tốt cho truyền hình, không tốt cho anime"
+
+msgid "Reduce banding"
+msgstr "Giảm dải màu"
+
+msgid "During fades in and out"
+msgstr "Khi hình hiện dần và mờ dần"
+
+msgid "Reduce ringing"
+msgstr "Giảm ringing"
+
+msgid "Dark halos around bright edges too"
+msgstr "Cả quầng tối quanh cạnh sáng"
+
+msgid "Reduce compression artifacts"
+msgstr "Giảm lỗi nén"
+
+msgid "Quality"
+msgstr "Chất lượng"
+
+msgid "Color channels too"
+msgstr "Cả các kênh màu"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Chỉ khi không tốn thêm (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Giảm nhiễu ngẫu nhiên"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Ngẫu nhiên nhiễu hơn; khuếch tán lỗi tốt nhất nhưng cần card đồ họa DirectX 11"
+
+msgid "Colored noise"
+msgstr "Nhiễu màu"
+
+msgid "Change dither for every frame"
+msgstr "Đổi dithering ở mỗi khung hình"
+
+msgid "Variant"
+msgstr "Biến thể"
+
+msgid "Algorithm"
+msgstr "Thuật toán"
+
+msgid "Sharpness"
+msgstr "Độ sắc nét"
+
+msgid "Strength"
+msgstr "Cường độ"
+
+msgid "Scale in sigmoidal light"
+msgstr "Chỉnh cỡ trong ánh sáng sigmoid"
+
+msgid "Scale in linear light"
+msgstr "Chỉnh cỡ trong ánh sáng tuyến tính"
+
+msgid "If any upscaling is needed"
+msgstr "Nếu cần phóng to bất kỳ"
+
+msgid "Always (supersampling)"
+msgstr "Luôn luôn (siêu lấy mẫu)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Hình phải phóng to bao nhiêu thì madVR mới làm việc này"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Dùng khi vẫn cần chỉnh cỡ sau khi nhân đôi"
+
+msgid "Doubling"
+msgstr "Nhân đôi"
+
+msgid "Luma doubling"
+msgstr "Nhân đôi luma"
+
+msgid "Luma quadrupling"
+msgstr "Nhân bốn luma"
+
+msgid "Chroma quality"
+msgstr "Chất lượng sắc độ"
+
+msgid "Activate doubling"
+msgstr "Bật nhân đôi"
+
+msgid "Activate quadrupling"
+msgstr "Bật nhân bốn"
+
+msgid "More upscaling"
+msgstr "Phóng to thêm"
+
+msgid "More downscaling"
+msgstr "Thu nhỏ thêm"
+
+msgid "Artifact removal"
+msgstr "Loại bỏ lỗi hình"
+
+msgid "Scaling"
+msgstr "Chỉnh cỡ"
+
+msgid "Chroma upscaling"
+msgstr "Phóng to sắc độ"
+
+msgid "Image upscaling"
+msgstr "Phóng to hình"
+
+msgid "Image downscaling"
+msgstr "Thu nhỏ hình"
+
+msgid "Rendering"
+msgstr "Kết xuất"
+
+msgid "Color & gamma"
+msgstr "Màu và gamma"
+
+msgid "normal"
+msgstr "bình thường"
+
+msgid "relaxed"
+msgstr "nới lỏng"
+
+msgid "strict"
+msgstr "nghiêm ngặt"
+
+msgid "Like Image downscaling"
+msgstr "Như Thu nhỏ hình"
+
+msgid "Red x"
+msgstr "Đỏ x"
+
+msgid "Red y"
+msgstr "Đỏ y"
+
+msgid "Green x"
+msgstr "Xanh lá x"
+
+msgid "Green y"
+msgstr "Xanh lá y"
+
+msgid "Blue x"
+msgstr "Xanh dương x"
+
+msgid "Blue y"
+msgstr "Xanh dương y"
+
+msgid "Error diffusion 1"
+msgstr "Khuếch tán lỗi 1"
+
+msgid "Error diffusion 2"
+msgstr "Khuếch tán lỗi 2"
+
+msgid "Double again: low"
+msgstr "Nhân đôi lần nữa: thấp"
+
+msgid "Double again: medium"
+msgstr "Nhân đôi lần nữa: trung bình"
+
+msgid "Double again: high"
+msgstr "Nhân đôi lần nữa: cao"
+
+msgid "Double again: very high"
+msgstr "Nhân đôi lần nữa: rất cao"
+
+msgid "Direct: low"
+msgstr "Trực tiếp: thấp"
+
+msgid "Direct: medium"
+msgstr "Trực tiếp: trung bình"
+
+msgid "Direct: high"
+msgstr "Trực tiếp: cao"
+
+msgid "Direct: very high"
+msgstr "Trực tiếp: rất cao"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Khử xen kẽ"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Loại bỏ lỗi hình"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Phóng to sắc độ"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Phóng to hình"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Thu nhỏ hình"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Dithering"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Màu và gamma"

@@ -3242,3 +3242,267 @@ msgstr "Extinde înălțimea"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Comprimă lățimea: la fel de mare ca fără lentilă. Extinde înălțimea: mai mare cu cât lentila mărește imaginea"
+
+msgid "When playback starts"
+msgstr "Când începe redarea"
+
+msgid "When the player goes fullscreen"
+msgstr "Când playerul trece pe ecran complet"
+
+msgid "Restore the display mode"
+msgstr "Restaurează modul de afișare"
+
+msgid "When the player closes"
+msgstr "Când playerul se închide"
+
+msgid "When it leaves fullscreen"
+msgstr "Când iese din ecran complet"
+
+msgid "Treat 25p films as 24p"
+msgstr "Tratează filmele 25p ca 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Necesită ReClock sau VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Truc Direct3D pentru 24,000 și 60,000 Hz"
+
+msgid "Custom gamut"
+msgstr "Gamă de culori proprie"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Mapează tonurile pentru această gamă: culorile primare ale ecranului"
+
+msgid "Pause while the lens moves"
+msgstr "Pauză cât timp se mișcă lentila"
+
+msgid "Resume when the lens is ready"
+msgstr "Continuă când lentila e gata"
+
+msgid "Brightness"
+msgstr "Luminozitate"
+
+msgid "Contrast"
+msgstr "Contrast"
+
+msgid "Gamma processing"
+msgstr "Procesare gama"
+
+msgid "Deinterlace when needed"
+msgstr "Deîntrețese la nevoie"
+
+msgid "If in doubt"
+msgstr "În caz de îndoială"
+
+msgid "Deinterlace"
+msgstr "Deîntrețese"
+
+msgid "Don't deinterlace"
+msgstr "Nu deîntrețese"
+
+msgid "Source type"
+msgstr "Tipul sursei"
+
+msgid "Detect automatically"
+msgstr "Detectează automat"
+
+msgid "Film"
+msgstr "Film"
+
+msgid "Only look at the center of the picture"
+msgstr "Uită-te doar la centrul imaginii"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Bun pentru emisiuni TV, rău pentru anime"
+
+msgid "Reduce banding"
+msgstr "Reduce benzile din degradeuri"
+
+msgid "During fades in and out"
+msgstr "În timpul tranzițiilor de fade"
+
+msgid "Reduce ringing"
+msgstr "Reduce ringing-ul"
+
+msgid "Dark halos around bright edges too"
+msgstr "Și halourile întunecate din jurul marginilor luminoase"
+
+msgid "Reduce compression artifacts"
+msgstr "Reduce artefactele de compresie"
+
+msgid "Quality"
+msgstr "Calitate"
+
+msgid "Color channels too"
+msgstr "Și canalele de culoare"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Doar dacă e gratis (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Reduce zgomotul aleatoriu"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Aleatoriu are mai mult zgomot; difuzia erorii e cea mai bună, dar cere o placă grafică DirectX 11"
+
+msgid "Colored noise"
+msgstr "Zgomot colorat"
+
+msgid "Change dither for every frame"
+msgstr "Schimbă dithering-ul la fiecare cadru"
+
+msgid "Variant"
+msgstr "Variantă"
+
+msgid "Algorithm"
+msgstr "Algoritm"
+
+msgid "Sharpness"
+msgstr "Claritate"
+
+msgid "Strength"
+msgstr "Intensitate"
+
+msgid "Scale in sigmoidal light"
+msgstr "Scalează în lumină sigmoidală"
+
+msgid "Scale in linear light"
+msgstr "Scalează în lumină liniară"
+
+msgid "If any upscaling is needed"
+msgstr "Dacă e nevoie de orice mărire"
+
+msgid "Always (supersampling)"
+msgstr "Întotdeauna (supereșantionare)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Cât trebuie mărită imaginea ca madVR să facă asta"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Folosit când mai e nevoie de scalare după dublare"
+
+msgid "Doubling"
+msgstr "Dublare"
+
+msgid "Luma doubling"
+msgstr "Dublarea lumei"
+
+msgid "Luma quadrupling"
+msgstr "Cvadruplarea lumei"
+
+msgid "Chroma quality"
+msgstr "Calitatea croma"
+
+msgid "Activate doubling"
+msgstr "Activează dublarea"
+
+msgid "Activate quadrupling"
+msgstr "Activează cvadruplarea"
+
+msgid "More upscaling"
+msgstr "Mărire suplimentară"
+
+msgid "More downscaling"
+msgstr "Micșorare suplimentară"
+
+msgid "Artifact removal"
+msgstr "Eliminarea artefactelor"
+
+msgid "Scaling"
+msgstr "Scalare"
+
+msgid "Chroma upscaling"
+msgstr "Mărirea croma"
+
+msgid "Image upscaling"
+msgstr "Mărirea imaginii"
+
+msgid "Image downscaling"
+msgstr "Micșorarea imaginii"
+
+msgid "Rendering"
+msgstr "Randare"
+
+msgid "Color & gamma"
+msgstr "Culoare și gama"
+
+msgid "normal"
+msgstr "normală"
+
+msgid "relaxed"
+msgstr "relaxat"
+
+msgid "strict"
+msgstr "strict"
+
+msgid "Like Image downscaling"
+msgstr "Ca la Micșorarea imaginii"
+
+msgid "Red x"
+msgstr "Roșu x"
+
+msgid "Red y"
+msgstr "Roșu y"
+
+msgid "Green x"
+msgstr "Verde x"
+
+msgid "Green y"
+msgstr "Verde y"
+
+msgid "Blue x"
+msgstr "Albastru x"
+
+msgid "Blue y"
+msgstr "Albastru y"
+
+msgid "Error diffusion 1"
+msgstr "Difuzia erorii 1"
+
+msgid "Error diffusion 2"
+msgstr "Difuzia erorii 2"
+
+msgid "Double again: low"
+msgstr "Dublează din nou: scăzut"
+
+msgid "Double again: medium"
+msgstr "Dublează din nou: mediu"
+
+msgid "Double again: high"
+msgstr "Dublează din nou: ridicat"
+
+msgid "Double again: very high"
+msgstr "Dublează din nou: foarte mare"
+
+msgid "Direct: low"
+msgstr "Direct: scăzut"
+
+msgid "Direct: medium"
+msgstr "Direct: mediu"
+
+msgid "Direct: high"
+msgstr "Direct: ridicat"
+
+msgid "Direct: very high"
+msgstr "Direct: foarte mare"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Deîntrețesere"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Eliminarea artefactelor"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Mărirea croma"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Mărirea imaginii"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Micșorarea imaginii"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Dithering"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Culoare și gama"

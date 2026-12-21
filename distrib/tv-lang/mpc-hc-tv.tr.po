@@ -3242,3 +3242,267 @@ msgstr "Yüksekliği uzat"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Genişliği daralt: lens olmadan olduğu kadar büyük. Yüksekliği uzat: lensin görüntüyü büyüttüğü kadar daha büyük"
+
+msgid "When playback starts"
+msgstr "Oynatma başlayınca"
+
+msgid "When the player goes fullscreen"
+msgstr "Oynatıcı tam ekrana geçince"
+
+msgid "Restore the display mode"
+msgstr "Ekran modunu geri yükle"
+
+msgid "When the player closes"
+msgstr "Oynatıcı kapanınca"
+
+msgid "When it leaves fullscreen"
+msgstr "Tam ekrandan çıkınca"
+
+msgid "Treat 25p films as 24p"
+msgstr "25p filmleri 24p say"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "ReClock veya VideoClock gerekir"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "24,000 ve 60,000 Hz için Direct3D hilesi"
+
+msgid "Custom gamut"
+msgstr "Özel renk gamı"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Bu gam için ton eşler: ekranın kendi ana renkleri"
+
+msgid "Pause while the lens moves"
+msgstr "Lens hareket ederken duraklat"
+
+msgid "Resume when the lens is ready"
+msgstr "Lens hazır olunca devam et"
+
+msgid "Brightness"
+msgstr "Parlaklık"
+
+msgid "Contrast"
+msgstr "Karşıtlık"
+
+msgid "Gamma processing"
+msgstr "Gama işleme"
+
+msgid "Deinterlace when needed"
+msgstr "Gerektiğinde taramayı çöz"
+
+msgid "If in doubt"
+msgstr "Emin olunmazsa"
+
+msgid "Deinterlace"
+msgstr "Taramayı çöz"
+
+msgid "Don't deinterlace"
+msgstr "Taramayı çözme"
+
+msgid "Source type"
+msgstr "Kaynak türü"
+
+msgid "Detect automatically"
+msgstr "Otomatik algıla"
+
+msgid "Film"
+msgstr "Film"
+
+msgid "Only look at the center of the picture"
+msgstr "Yalnızca görüntünün ortasına bak"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Yayınlar için iyi, anime için kötü"
+
+msgid "Reduce banding"
+msgstr "Renk bantlarını azalt"
+
+msgid "During fades in and out"
+msgstr "Kararma ve açılma sırasında"
+
+msgid "Reduce ringing"
+msgstr "Halkalanmayı azalt"
+
+msgid "Dark halos around bright edges too"
+msgstr "Parlak kenarların çevresindeki koyu haleler de"
+
+msgid "Reduce compression artifacts"
+msgstr "Sıkıştırma bozulmalarını azalt"
+
+msgid "Quality"
+msgstr "Kalite"
+
+msgid "Color channels too"
+msgstr "Renk kanalları da"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Yalnızca bedavaysa (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Rastgele gürültüyü azalt"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Rastgele daha gürültülüdür; hata yayılımı en iyisidir ama DirectX 11 ekran kartı ister"
+
+msgid "Colored noise"
+msgstr "Renkli gürültü"
+
+msgid "Change dither for every frame"
+msgstr "Titrekliği her karede değiştir"
+
+msgid "Variant"
+msgstr "Çeşit"
+
+msgid "Algorithm"
+msgstr "Algoritma"
+
+msgid "Sharpness"
+msgstr "Keskinlik"
+
+msgid "Strength"
+msgstr "Güç"
+
+msgid "Scale in sigmoidal light"
+msgstr "Sigmoid ışıkta ölçekle"
+
+msgid "Scale in linear light"
+msgstr "Doğrusal ışıkta ölçekle"
+
+msgid "If any upscaling is needed"
+msgstr "Herhangi bir büyütme gerekirse"
+
+msgid "Always (supersampling)"
+msgstr "Her zaman (süper örnekleme)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "madVR'ın bunu yapması için görüntünün ne kadar büyütülmesi gerektiği"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "İkiye katlamadan sonra hâlâ ölçekleme gerekirse"
+
+msgid "Doubling"
+msgstr "İkiye katlama"
+
+msgid "Luma doubling"
+msgstr "Luma ikiye katlama"
+
+msgid "Luma quadrupling"
+msgstr "Luma dörde katlama"
+
+msgid "Chroma quality"
+msgstr "Kroma kalitesi"
+
+msgid "Activate doubling"
+msgstr "İkiye katlamayı etkinleştir"
+
+msgid "Activate quadrupling"
+msgstr "Dörde katlamayı etkinleştir"
+
+msgid "More upscaling"
+msgstr "Ek büyütme"
+
+msgid "More downscaling"
+msgstr "Ek küçültme"
+
+msgid "Artifact removal"
+msgstr "Bozulma giderme"
+
+msgid "Scaling"
+msgstr "Ölçekleme"
+
+msgid "Chroma upscaling"
+msgstr "Kroma büyütme"
+
+msgid "Image upscaling"
+msgstr "Görüntü büyütme"
+
+msgid "Image downscaling"
+msgstr "Görüntü küçültme"
+
+msgid "Rendering"
+msgstr "İşleme"
+
+msgid "Color & gamma"
+msgstr "Renk ve gama"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "relaxed"
+msgstr "esnek"
+
+msgid "strict"
+msgstr "katı"
+
+msgid "Like Image downscaling"
+msgstr "Görüntü küçültme gibi"
+
+msgid "Red x"
+msgstr "Kırmızı x"
+
+msgid "Red y"
+msgstr "Kırmızı y"
+
+msgid "Green x"
+msgstr "Yeşil x"
+
+msgid "Green y"
+msgstr "Yeşil y"
+
+msgid "Blue x"
+msgstr "Mavi x"
+
+msgid "Blue y"
+msgstr "Mavi y"
+
+msgid "Error diffusion 1"
+msgstr "Hata yayılımı 1"
+
+msgid "Error diffusion 2"
+msgstr "Hata yayılımı 2"
+
+msgid "Double again: low"
+msgstr "Yeniden ikiye katla: düşük"
+
+msgid "Double again: medium"
+msgstr "Yeniden ikiye katla: orta"
+
+msgid "Double again: high"
+msgstr "Yeniden ikiye katla: yüksek"
+
+msgid "Double again: very high"
+msgstr "Yeniden ikiye katla: çok yüksek"
+
+msgid "Direct: low"
+msgstr "Doğrudan: düşük"
+
+msgid "Direct: medium"
+msgstr "Doğrudan: orta"
+
+msgid "Direct: high"
+msgstr "Doğrudan: yüksek"
+
+msgid "Direct: very high"
+msgstr "Doğrudan: çok yüksek"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Taramalı görüntü çözme"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Bozulma giderme"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Kroma büyütme"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Görüntü büyütme"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Görüntü küçültme"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Titreklik"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Renk ve gama"

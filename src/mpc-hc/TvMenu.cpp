@@ -1567,13 +1567,14 @@ void CTvMenu::SaveBarLayout(const std::vector<BarItem>& items)
 namespace
 {
     struct MadVrChoice {
-        LPCWSTR value; // madVR's stored text
+        LPCWSTR value; // madVR's stored text, or a family of them: "NGUSoft*~NGUSoftMed" = all of them, then the one to start with
         LPCWSTR name;  // shown in the panel
     };
     // Choice: text value; List: int value with names; Int: number; Bool: on/off; Heading: section title
     enum class MvKind { Choice, List, Int, Bool, Heading };
     // madVR submenus (MadVrSettingDef::sub)
-    enum MvSub { MvRoot = 0, MvHdr, MvCalibration, MvProperties, MvSmoothMotion, MvUpRefine, MvModes, MvTradeQuality, MvEnhance, MvZoom, MvScreen, MvSubCount };
+    enum MvSub { MvRoot = 0, MvHdr, MvCalibration, MvProperties, MvSmoothMotion, MvUpRefine, MvModes, MvTradeQuality, MvEnhance, MvZoom, MvScreen,
+                 MvDeint, MvArtifacts, MvChroma, MvLumaUp, MvLumaDown, MvDither, MvColorGamma, MvSubCount };
     struct MadVrSettingDef {
         MvKind kind = MvKind::Heading;
         int sub = MvRoot;
@@ -1599,6 +1600,13 @@ namespace
             d.showIfId = id_;
             d.showIfValue = value;
             d.showIfNot = notEqual;
+            return d;
+        }
+        bool hideOff = false;             // hidden, not faded, while the on / off it depends on is off
+        MadVrSettingDef Hide() const
+        {
+            MadVrSettingDef d = *this;
+            d.hideOff = true;
             return d;
         }
         int col = 0;                      // two-column submenus: 0 left, 1 right
@@ -1653,6 +1661,23 @@ namespace
             return d;
         }
     };
+    // Does madVR's stored text match? `pattern`: a text, "Lanczos*" (starts with), or several joined with '|'
+    bool MvMatches(const CStringW& raw, const CStringW& pattern)
+    {
+        int pos = 0;
+        for (CStringW p = pattern.Tokenize(L"|", pos); pos >= 0; p = pattern.Tokenize(L"|", pos)) {
+            const int star = p.GetLength() - 1;
+            if (p[star] == L'*' ? raw.Left(star).CompareNoCase(p.Left(star)) == 0 : raw.CompareNoCase(p) == 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+    bool MvIsValue(const CStringW& raw, LPCWSTR value)
+    {
+        const LPCWSTR family = wcschr(value, L'~');
+        return family ? MvMatches(raw, CStringW(value, static_cast<int>(family - value))) : raw.CompareNoCase(value) == 0;
+    }
     MadVrSettingDef MvHead(int sub, LPCWSTR label)
     {
         MadVrSettingDef d;
@@ -1760,10 +1785,20 @@ namespace
 
         // --- root: frame matching (the rest of the root is built in BuildRows)
         add(MvBool(MvRoot, L"displayModes\\enableDisplayModeChanger", L"Frame matching"));
+        add(MvList(MvRoot, L"displayModes\\changeDisplayModeOnPlay", L"Frame matching", { 1, 0 },
+                   Names({ L"When playback starts", L"When the player goes fullscreen" }))
+                .Paired().BoolList());
+        // --- display modes, above the list of modes
+        add(MvBool(MvModes, L"displayModes\\restoreDisplayMode", L"Restore the display mode"));
+        add(MvList(MvModes, L"displayModes\\restoreDisplayModeOnClose", L"Restore the display mode", { 1, 0 },
+                   Names({ L"When the player closes", L"When it leaves fullscreen" }))
+                .Paired().BoolList());
+        add(MvBool(MvModes, L"displayModes\\slowdown", L"Treat 25p films as 24p").Help(L"Needs ReClock or VideoClock"));
+        add(MvBool(MvModes, L"displayModes\\hackD3d", L"Direct3D hack for 24.000 and 60.000 Hz"));
 
         // --- HDR, grouped like madVR's own "hdr" page: left column = mode, tone mapping, recovery, clipping and
-        // output, scene detection; right column = curve, brightness adjustment speed, dynamic, sky, HSTM. Custom gamut
-        // and 3DLUT tone mapping are left out. An on/off with a number is one row (the number is Paired()). Help: one
+        // output, scene detection; right column = curve, brightness adjustment speed, dynamic, sky, HSTM. 3DLUT tone
+        // mapping is left out. An on/off with a number is one row (the number is Paired()). Help: one
         // short line each, shown under the list (from madshi's notes on these options and madVR's own layout).
         const auto tmOn = [&](MadVrSettingDef d) { return d.If(L"hdr\\hdrMode", tm, true); };
         add(MvChoice(MvHdr, L"hdr\\hdrMode", L"HDR",
@@ -1804,6 +1839,16 @@ namespace
                     .Help(L"How much very bright colors lose saturation to keep their brightness"));
         }
         add(tmOn(MvBool(MvHdr, L"hdr\\hdrLimitGamutBool", L"Limit gamut")).Help(L"Keeps colors inside what the display can show"));
+        add(tmOn(MvBool(MvHdr, L"hdr\\customGamut", L"Custom gamut")).Help(L"Tone maps for this gamut: the display's own primaries"));
+        {
+            const std::pair<LPCWSTR, LPCWSTR> primaries[] = {
+                { L"hdr\\customGamutRx", L"Red x" }, { L"hdr\\customGamutRy", L"Red y" }, { L"hdr\\customGamutGx", L"Green x" },
+                { L"hdr\\customGamutGy", L"Green y" }, { L"hdr\\customGamutBx", L"Blue x" }, { L"hdr\\customGamutBy", L"Blue y" },
+            };
+            for (const auto& p : primaries) {
+                add(MvDec(MvHdr, p.first, p.second, 0, 1000000, 1000, 1000000, 4).If(L"hdr\\customGamut", L"true").Hide());
+            }
+        }
         add(tmOn(MvIndex(MvHdr, L"hdr\\bakedInDesat", L"Global desaturation", pct(0, 200, 10, L" (recommended)"))).Slider()
                 .Help(L"How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\highlightSat", L"Highlight saturation",
@@ -1975,7 +2020,7 @@ namespace
             std::vector<MadVrChoice> gammas;
             static std::vector<CStringW> gammaText; // keeps the strings alive for the LPCWSTR pairs
             gammaText.clear();
-            for (int g = 160; g <= 300; g += 5) {
+            for (int g = 180; g <= 280; g += 5) { // what madVR accepts
                 CStringW s;
                 s.Format(L"%d.%02d", g / 100, g % 100);
                 gammaText.push_back(s);
@@ -2102,6 +2147,190 @@ namespace
             add(MvBool(MvScreen, L"screenConfig\\setLensMem", L"Activate a lens memory")
                     .Help(L"Needs a projector madVR can control (madVR's window > properties)"));
             add(MvIndex(MvScreen, L"screenConfig\\lensMemNum", L"Activate a lens memory", Names({ L"1", L"2", L"3", L"4", L"5", L"6", L"7", L"8", L"9", L"10" })).Paired());
+            add(MvBool(MvScreen, L"properties\\pauseLensMem", L"Pause while the lens moves"));
+            add(MvBool(MvScreen, L"properties\\resumeLensMem", L"Resume when the lens is ready"));
+        }
+
+        // --- Color & gamma (per display)
+        for (const auto& c : { std::make_pair(L"colorGamma\\brightness", L"Brightness"), std::make_pair(L"colorGamma\\contrast", L"Contrast"),
+                               std::make_pair(L"colorGamma\\saturation", L"Saturation") }) {
+            add(MvInt(MvColorGamma, c.first, c.second, -100, 100, 1));
+        }
+        add(MvInt(MvColorGamma, L"colorGamma\\hue", L"Hue", -180, 180, 1));
+        add(MvBool(MvColorGamma, L"colorGamma\\enableGammaProcessing", L"Gamma processing"));
+        add(MvChoice(MvColorGamma, L"colorGamma\\currentGammaCurve", L"Transfer function / gamma",
+                     { { L"pure power curve", L"pure power curve" }, { L"BT.709/601 curve", L"BT.709/601 curve" } })
+                .If(L"colorGamma\\enableGammaProcessing", L"true"));
+        {
+            static const LPCWSTR gamma[] = { L"1.80", L"1.85", L"1.90", L"1.95", L"2.00", L"2.05", L"2.10", L"2.15", L"2.20", L"2.25", L"2.30",
+                                             L"2.35", L"2.40", L"2.45", L"2.50", L"2.55", L"2.60", L"2.65", L"2.70", L"2.75", L"2.80" };
+            std::vector<MadVrChoice> v;
+            for (LPCWSTR g : gamma) {
+                v.push_back({ g, g });
+            }
+            add(MvChoice(MvColorGamma, L"colorGamma\\currentGammaValue", L"Gamma value", v).If(L"colorGamma\\enableGammaProcessing", L"true"));
+        }
+
+        // --- Deinterlacing, artifact removal, dithering (global, active profile): what madVR's own pages show
+        {
+            const LPCWSTR deint = L"processing\\deinterlacing\\autoActivateDeinterlacing";
+            add(MvBool(MvDeint, deint, L"Deinterlace when needed", false));
+            add(MvList(MvDeint, L"processing\\deinterlacing\\ifInDoubtDeinterlace", L"If in doubt", { 1, 0 },
+                       Names({ L"Deinterlace", L"Don't deinterlace" }), false)
+                    .BoolList().If(deint, L"true"));
+            add(MvChoice(MvDeint, L"processing\\deinterlacing\\contentType", L"Source type",
+                         { { L"auto", L"Detect automatically" }, { L"film", L"Film" }, { L"video", L"Video" } }, {}, false));
+            add(MvBool(MvDeint, L"processing\\deinterlacing\\scanPartialFrame", L"Only look at the center of the picture", false)
+                    .If(L"processing\\deinterlacing\\contentType", L"auto").Help(L"Good for broadcasts, bad for anime"));
+
+            const auto levels = Names({ L"low", L"medium", L"high" });
+            const LPCWSTR deband = L"processing\\artifactRemoval\\debandActive", dering = L"processing\\artifactRemoval\\deringActive",
+                          deblock = L"processing\\artifactRemoval\\deblockLumaActive", denoise = L"processing\\artifactRemoval\\denoiseLumaActive";
+            add(MvBool(MvArtifacts, deband, L"Reduce banding", false));
+            add(MvIndex(MvArtifacts, L"processing\\artifactRemoval\\debandLevel", L"Reduce banding", levels, false).Paired());
+            add(MvIndex(MvArtifacts, L"processing\\artifactRemoval\\debandFadeLevel", L"During fades in and out", levels, false).If(deband, L"true"));
+            add(MvBool(MvArtifacts, dering, L"Reduce ringing", false));
+            add(MvBool(MvArtifacts, L"processing\\artifactRemoval\\deringFull", L"Dark halos around bright edges too", false).If(dering, L"true"));
+            add(MvBool(MvArtifacts, deblock, L"Reduce compression artifacts", false));
+            add(MvInt(MvArtifacts, L"processing\\artifactRemoval\\deblockStrength", L"Reduce compression artifacts", 1, 14, 1, L"", false).Paired());
+            add(MvChoice(MvArtifacts, L"processing\\artifactRemoval\\deblockQuality", L"Quality",
+                         { { L"low", L"low" }, { L"med", L"medium" }, { L"high", L"high" }, { L"veryHigh", L"very high" } }, {}, false)
+                    .If(deblock, L"true"));
+            add(MvBool(MvArtifacts, L"processing\\artifactRemoval\\deblockChromaActive", L"Color channels too", false).If(deblock, L"true"));
+            add(MvBool(MvArtifacts, L"processing\\artifactRemoval\\deblockWhenFree", L"Only if it comes for free (NGU Sharp)", false).If(deblock, L"true"));
+            add(MvBool(MvArtifacts, denoise, L"Reduce random noise", false));
+            add(MvInt(MvArtifacts, L"processing\\artifactRemoval\\denoiseStrength", L"Reduce random noise", 1, 10, 1, L"", false).Paired());
+            add(MvBool(MvArtifacts, L"processing\\artifactRemoval\\denoiseChromaActive", L"Color channels too", false).If(denoise, L"true"));
+
+            const LPCWSTR dither = L"rendering\\dithering\\dontDither";
+            add(MvBool(MvDither, dither, L"Dithering", false, true)
+                    .Help(L"Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"));
+            add(MvChoice(MvDither, L"rendering\\dithering\\ditheringAlgo", L"Dithering",
+                         { { L"random", L"Random" }, { L"ordered", L"Ordered" }, { L"errorDifMedNoise", L"Error diffusion 1" },
+                           { L"errorDifLowNoise", L"Error diffusion 2" } }, {}, false)
+                    .Paired());
+            add(MvBool(MvDither, L"rendering\\dithering\\coloredDither", L"Colored noise", false).If(dither, L"false"));
+            add(MvBool(MvDither, L"rendering\\dithering\\dynamicDither", L"Change dither for every frame", false).If(dither, L"false"));
+        }
+
+        // --- Scaling (global, active profile). madVR stores algorithm and variant as one text ("NGUSoftHigh"): two rows here, like
+        // madVR's own pages. Algorithms its window no longer offers (NNEDI3 ...) are shown when set, but not offered.
+        {
+            // family, name, label of the variant row, the variants
+            struct Family { LPCWSTR value, name, label; std::vector<MadVrChoice> variants; };
+            const std::vector<MadVrChoice> quality[] = {
+                { { L"NGUAntiAliasLow", L"low" }, { L"NGUAntiAliasMed", L"medium" }, { L"NGUAntiAliasHigh", L"high" }, { L"NGUAntiAliasVeryHigh", L"very high" } },
+                { { L"NGUSoftLow", L"low" }, { L"NGUSoftMed", L"medium" }, { L"NGUSoftHigh", L"high" }, { L"NGUSoftVeryHigh", L"very high" } },
+                { { L"NGUStandardLow", L"low" }, { L"NGUStandardMed", L"medium" }, { L"NGUStandardHigh", L"high" }, { L"NGUStandardVeryHigh", L"very high" } },
+                { { L"NGUSharpLow", L"low" }, { L"NGUSharpMed", L"medium" }, { L"NGUSharpHigh", L"high" }, { L"NGUSharpVeryHigh", L"very high" } },
+            };
+            std::vector<MadVrChoice> cubic;
+            for (LPCWSTR c : { L"Mitchell-Netravali", L"Catmull-Rom", L"Bicubic50", L"Bicubic60", L"Bicubic75", L"Bicubic100", L"Bicubic125", L"Bicubic150",
+                               L"SoftCubic50", L"SoftCubic60", L"SoftCubic70", L"SoftCubic80", L"SoftCubic100" }) {
+                cubic.push_back({ c, c });
+            }
+            const auto cubicFamily = [&](LPCWSTR value) { return Family { value, L"Cubic", L"Variant", cubic }; };
+            const Family lanczos = { L"Lanczos*~Lanczos3", L"Lanczos", L"Variant", { { L"Lanczos3", L"Lanczos3" }, { L"Lanczos4", L"Lanczos4" } } };
+            const Family spline = { L"Spline*~Spline36", L"Spline", L"Variant", { { L"Spline36", L"Spline36" }, { L"Spline64", L"Spline64" } } };
+            const auto one = [](LPCWSTR value, LPCWSTR name) { return Family { value, name, nullptr, {} }; };
+            const auto addScaler = [&](int sub, LPCWSTR id, const std::vector<Family>& families, std::vector<MadVrChoice> others) {
+                std::vector<MadVrChoice> list;
+                for (const Family& f : families) {
+                    list.push_back({ f.value, f.name });
+                }
+                add(MvChoice(sub, id, L"Algorithm", list, std::move(others), false));
+                static std::vector<CStringW> keep; // the families' patterns: must outlive the defs (never reallocates)
+                keep.reserve(64);
+                for (const Family& f : families) {
+                    if (f.label) {
+                        keep.push_back(CStringW(f.value, static_cast<int>(wcschr(f.value, L'~') - f.value)));
+                        add(MvChoice(sub, id, f.label, f.variants, {}, false).If(id, keep.back()));
+                    }
+                }
+            };
+            const LPCWSTR cubic60 = L"Mitchell-Netravali|Catmull-Rom|Bicubic*|SoftCubic*~Bicubic60";
+            const LPCWSTR cubic150 = L"Mitchell-Netravali|Catmull-Rom|Bicubic*|SoftCubic*~Bicubic150";
+
+            const LPCWSTR chroma = L"scalingParent\\chromaUp\\chromaUp";
+            addScaler(MvChroma, chroma, {
+                one(L"Nearest Neighbor", L"Nearest Neighbor"), one(L"Bilinear", L"Bilinear"), cubicFamily(cubic60), lanczos, spline, one(L"Jinc3", L"Jinc"),
+                { L"SuperXbr*~SuperXbr100", L"super-xbr", L"Sharpness", { { L"SuperXbr25", L"25" }, { L"SuperXbr50", L"50" }, { L"SuperXbr75", L"75" },
+                                                                          { L"SuperXbr100", L"100" }, { L"SuperXbr125", L"125" }, { L"SuperXbr150", L"150" } } },
+                { L"Recon*~ReconSoft", L"Reconstruction", L"Variant", { { L"ReconSoft", L"Soft" }, { L"ReconSharp", L"Sharp" }, { L"ReconPlacebo", L"Placebo" },
+                                                                        { L"ReconSharpDenoise", L"Sharp + Denoise" }, { L"ReconPlaceboDenoise", L"Placebo + Denoise" } } },
+                { L"Bilateral*~BilateralSoft", L"Bilateral", L"Variant", { { L"BilateralOld", L"Old" }, { L"BilateralSoft", L"Soft" }, { L"BilateralSharp", L"Sharp" } } },
+                { L"NGUAntiAlias*~NGUAntiAliasMed", L"NGU Anti-Alias", L"Quality", quality[0] }, { L"NGUSoft*~NGUSoftMed", L"NGU Soft", L"Quality", quality[1] },
+                { L"NGUStandard*~NGUStandardMed", L"NGU Standard", L"Quality", quality[2] }, { L"NGUSharp*~NGUSharpMed", L"NGU Sharp", L"Quality", quality[3] },
+            }, {});
+            add(MvBool(MvChroma, L"scalingParent\\chromaUp\\chromaAntiRinging", L"Anti-ringing filter", false));
+            add(MvBool(MvChroma, L"scalingParent\\chromaUp\\superChromaRes", L"SuperRes", false));
+            add(MvInt(MvChroma, L"scalingParent\\chromaUp\\superChromaResStrength", L"SuperRes", 1, 4, 1, L"", false).Paired());
+
+            const LPCWSTR up2 = L"scalingParent\\lumaUp\\lumaUp";
+            addScaler(MvLumaUp, up2, {
+                one(L"Bilinear", L"Bilinear"), one(L"Dxva", L"DXVA2"), cubicFamily(cubic60), lanczos, spline, one(L"Jinc3", L"Jinc"), one(L"SuperXbr", L"super-xbr"),
+                one(L"NGUAntiAlias", L"NGU Anti-Alias"), one(L"NGUSoft", L"NGU Soft"), one(L"NGUStandard", L"NGU Standard"), one(L"NGUSharp", L"NGU Sharp"),
+            }, {});
+            add(MvBool(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpAntiRinging", L"Anti-ringing filter", false));
+            add(MvBool(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSigmoidal", L"Scale in sigmoidal light", false));
+            const std::vector<MadVrChoice> whenDouble = { { L"auto", L"Let madVR decide" }, { L"2.0x", L"\x2265 2.0x" }, { L"1.5x", L"\x2265 1.5x" }, { L"1.2x", L"\x2265 1.2x" },
+                                                          { L"always", L"If any upscaling is needed" }, { L"supersampling", L"Always (supersampling)" } };
+            const std::vector<MadVrChoice> whenQuad = { { L"auto", L"Let madVR decide" }, { L"4.0x", L"\x2265 4.0x" }, { L"3.0x", L"\x2265 3.0x" }, { L"2.4x", L"\x2265 2.4x" },
+                                                        { L"always", L"If any upscaling is needed" } };
+            const std::vector<MadVrChoice> thenUp = { { L"auto", L"Let madVR decide" }, { L"Bilinear", L"Bilinear" }, { L"Bicubic60", L"Bicubic60" }, { L"Bicubic60AR", L"Bicubic60 AR" },
+                                                      { L"Lanczos3AR", L"Lanczos3 AR" }, { L"JincAR", L"Jinc AR" } };
+            const std::vector<MadVrChoice> thenDown = { { L"auto", L"Let madVR decide" }, { L"settings", L"Like Image downscaling" }, { L"Bilinear", L"Bilinear" }, { L"Bicubic60", L"Bicubic60" },
+                                                        { L"Bicubic60AR", L"Bicubic60 AR" }, { L"Bicubic60ARLL", L"Bicubic60 AR LL" }, { L"Bicubic150AR", L"Bicubic150 AR" },
+                                                        { L"Bicubic150ARLL", L"Bicubic150 AR LL" }, { L"Lanczos3AR", L"Lanczos3 AR" }, { L"Lanczos3ARLL", L"Lanczos3 AR LL" },
+                                                        { L"SSIM", L"SSIM 1D100 AR" }, { L"SSIMLL", L"SSIM 1D100 AR LL" } };
+            const LPCWSTR whenHelp = L"How much the picture must be enlarged before madVR does this";
+            const LPCWSTR thenHelp = L"Used when scaling is still needed after doubling";
+            const LPCWSTR ngu = L"NGU*";
+            add(MvHead(MvLumaUp, L"Doubling").If(up2, L"NGU*|SuperXbr"));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguLumaDoubleQuality", L"Luma doubling",
+                         { { L"low", L"low" }, { L"med", L"medium" }, { L"high", L"high" }, { L"veryHigh", L"very high" } }, {}, false).If(up2, ngu));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguLumaQuadQuality", L"Luma quadrupling",
+                         { { L"auto", L"Let madVR decide" }, { L"disabled", L"Disabled" }, { L"2xlow", L"Double again: low" }, { L"2xmed", L"Double again: medium" },
+                           { L"2xhigh", L"Double again: high" }, { L"2xveryHigh", L"Double again: very high" }, { L"4xlow", L"Direct: low" }, { L"4xmed", L"Direct: medium" },
+                           { L"4xhigh", L"Direct: high" }, { L"4xveryHigh", L"Direct: very high" } }, {}, false).If(up2, ngu));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguChromaQuality", L"Chroma quality",
+                         { { L"auto", L"Let madVR decide" }, { L"normal", L"normal" }, { L"high", L"high" }, { L"veryHigh", L"very high" } }, {}, false).If(up2, ngu));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguDoubleActivate", L"Activate doubling", whenDouble, {}, false).If(up2, ngu).Help(whenHelp));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguQuadActivate", L"Activate quadrupling", whenQuad, {}, false).If(up2, ngu).Help(whenHelp));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguUpscaleAlgo", L"More upscaling", thenUp, {}, false).If(up2, ngu).Help(thenHelp));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguDownscaleAlgo", L"More downscaling", thenDown, {}, false).If(up2, ngu).Help(thenHelp));
+            const std::vector<MadVrChoice> xbr = { { L"25", L"25" }, { L"50", L"50" }, { L"75", L"75" }, { L"100", L"100" }, { L"125", L"125" }, { L"150", L"150" } };
+            std::vector<MadVrChoice> xbrQuad = { { L"auto", L"Let madVR decide" }, { L"disabled", L"Disabled" } };
+            xbrQuad.insert(xbrQuad.end(), xbr.begin(), xbr.end());
+            const LPCWSTR sx = L"SuperXbr";
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrDoubleAlgo", L"Luma doubling", xbr, {}, false).If(up2, sx));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrQuadAlgo", L"Luma quadrupling", xbrQuad, {}, false).If(up2, sx));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrDoubleActivate", L"Activate doubling", whenDouble, {}, false).If(up2, sx).Help(whenHelp));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrQuadActivate", L"Activate quadrupling", whenQuad, {}, false).If(up2, sx).Help(whenHelp));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrUpscaleAlgo", L"More upscaling", thenUp, {}, false).If(up2, sx).Help(thenHelp));
+            add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrDownscaleAlgo", L"More downscaling", thenDown, {}, false).If(up2, sx).Help(thenHelp));
+
+            const LPCWSTR down = L"scalingParent\\lumaDown\\lumaDown";
+            const auto ssim = [](LPCWSTR value, LPCWSTR name, std::initializer_list<LPCWSTR> values) {
+                Family f = { value, name, L"Strength", {} };
+                const LPCWSTR percent[] = { L"25%", L"50%", L"75%", L"100%" };
+                int i = 0;
+                for (LPCWSTR v : values) {
+                    f.variants.push_back({ v, percent[i++] });
+                }
+                return f;
+            };
+            addScaler(MvLumaDown, down, {
+                one(L"Nearest Neighbor", L"Nearest Neighbor"), one(L"Bilinear", L"Bilinear"), one(L"Dxva", L"DXVA2"), cubicFamily(cubic150), lanczos, spline, one(L"Jinc3", L"Jinc"),
+                ssim(L"SSIM1D*~SSIM1D100", L"SSIM 1D", { L"SSIM1D25", L"SSIM1D50", L"SSIM1D75", L"SSIM1D100" }),
+                ssim(L"SSIM2D*~SSIM2D100", L"SSIM 2D", { L"SSIM2D25", L"SSIM2D50", L"SSIM2D75", L"SSIM2D100" }),
+            }, {});
+            add(MvBool(MvLumaDown, L"scalingParent\\lumaDown\\lumaDownAntiRinging", L"Anti-ringing filter", false));
+            add(MvList(MvLumaDown, L"scalingParent\\lumaDown\\lumaDownAntiRingingSoft", L"Anti-ringing filter", { 0, 1 }, Names({ L"relaxed", L"strict" }), false)
+                    .Paired().BoolList());
+            add(MvBool(MvLumaDown, L"scalingParent\\lumaDown\\ssimAB", L"Anti-bloating filter", false).If(down, L"SSIM*"));
+            add(MvInt(MvLumaDown, L"scalingParent\\lumaDown\\ssimABStrength", L"Anti-bloating strength", 25, 150, 25, L" %", false).Paired());
+            add(MvBool(MvLumaDown, L"scalingParent\\lumaDown\\lumaDownLinear", L"Scale in linear light", false));
         }
 
         // --- Zoom control (global, active profile): everything on madVR's own page. Its lists of sentences are numbers
@@ -2227,6 +2456,41 @@ namespace
         return defs;
     }
 
+    // The text to store for a picked value. For a family: unchanged if madVR's value is in it, else the same variant as now if
+    // the new family has it (NGU Soft high -> NGU Sharp high), else the one it starts with.
+    CStringW MvWriteValue(const MadVrSettingDef& d, const CStringW& raw, LPCWSTR value)
+    {
+        const LPCWSTR family = wcschr(value, L'~');
+        if (!family) {
+            return value;
+        }
+        if (MvIsValue(raw, value)) {
+            return raw;
+        }
+        const auto prefix = [](LPCWSTR v) { // "NGUSoft" of "NGUSoft*~NGUSoftMed", else empty
+            const CStringW s = v;
+            const int star = s.Find(L'*');
+            return star > 0 && s.Find(L'|') < 0 ? s.Left(star) : CStringW();
+        };
+        for (const MadVrChoice& c : d.values) {
+            const CStringW from = prefix(c.value), to = prefix(value);
+            if (from.IsEmpty() || to.IsEmpty() || !MvIsValue(raw, c.value) || !iswalpha(raw.GetString()[from.GetLength()])) {
+                continue;
+            }
+            const CStringW same = to + raw.Mid(from.GetLength());
+            for (const MadVrSettingDef& o : MadVrDefs()) {
+                if (o.kind == MvKind::Choice && wcscmp(o.id, d.id) == 0) {
+                    for (const MadVrChoice& v : o.values) {
+                        if (same.CompareNoCase(v.value) == 0) {
+                            return v.value;
+                        }
+                    }
+                }
+            }
+        }
+        return family + 1;
+    }
+
     // madVR's own default of each setting on the pages above (stored form), nullptr if unknown. As a madVR
     // without any settings reports them; the same in the 0.92.17 release and test build 210.
     LPCWSTR MadVrDefault(LPCWSTR id)
@@ -2322,6 +2586,74 @@ namespace
             { L"rendering\\tradeQuality\\customShaders16f", L"true" },
             { L"rendering\\tradeQuality\\halfDxvaDeintFramerate", L"false" },
             { L"rendering\\tradeQuality\\dxvaTrustMatrix", L"false" },
+            { L"displayModes\\changeDisplayModeOnPlay", L"1" },
+            { L"displayModes\\restoreDisplayMode", L"true" },
+            { L"displayModes\\restoreDisplayModeOnClose", L"1" },
+            { L"displayModes\\slowdown", L"false" },
+            { L"displayModes\\hackD3d", L"false" },
+            { L"properties\\pauseLensMem", L"false" },
+            { L"properties\\resumeLensMem", L"false" },
+            { L"hdr\\customGamut", L"false" },
+            { L"hdr\\customGamutRx", L"680000" },
+            { L"hdr\\customGamutRy", L"320000" },
+            { L"hdr\\customGamutGx", L"265000" },
+            { L"hdr\\customGamutGy", L"690000" },
+            { L"hdr\\customGamutBx", L"150000" },
+            { L"hdr\\customGamutBy", L"60000" },
+            { L"colorGamma\\brightness", L"0" },
+            { L"colorGamma\\contrast", L"0" },
+            { L"colorGamma\\currentGammaCurve", L"pure power curve" },
+            { L"colorGamma\\currentGammaValue", L"2.20" },
+            { L"colorGamma\\enableGammaProcessing", L"false" },
+            { L"colorGamma\\hue", L"0" },
+            { L"colorGamma\\saturation", L"0" },
+            { L"processing\\artifactRemoval\\debandActive", L"false" },
+            { L"processing\\artifactRemoval\\debandFadeLevel", L"2" },
+            { L"processing\\artifactRemoval\\debandLevel", L"0" },
+            { L"processing\\artifactRemoval\\deblockChromaActive", L"false" },
+            { L"processing\\artifactRemoval\\deblockLumaActive", L"false" },
+            { L"processing\\artifactRemoval\\deblockQuality", L"med" },
+            { L"processing\\artifactRemoval\\deblockStrength", L"1" },
+            { L"processing\\artifactRemoval\\deblockWhenFree", L"false" },
+            { L"processing\\artifactRemoval\\denoiseChromaActive", L"false" },
+            { L"processing\\artifactRemoval\\denoiseLumaActive", L"false" },
+            { L"processing\\artifactRemoval\\denoiseStrength", L"1" },
+            { L"processing\\artifactRemoval\\deringActive", L"false" },
+            { L"processing\\artifactRemoval\\deringFull", L"false" },
+            { L"processing\\deinterlacing\\autoActivateDeinterlacing", L"true" },
+            { L"processing\\deinterlacing\\contentType", L"auto" },
+            { L"processing\\deinterlacing\\ifInDoubtDeinterlace", L"0" },
+            { L"processing\\deinterlacing\\scanPartialFrame", L"true" },
+            { L"rendering\\dithering\\coloredDither", L"true" },
+            { L"rendering\\dithering\\ditheringAlgo", L"ordered" },
+            { L"rendering\\dithering\\dontDither", L"false" },
+            { L"rendering\\dithering\\dynamicDither", L"true" },
+            { L"scalingParent\\chromaUp\\chromaAntiRinging", L"false" },
+            { L"scalingParent\\chromaUp\\chromaUp", L"Bicubic60" },
+            { L"scalingParent\\chromaUp\\superChromaRes", L"false" },
+            { L"scalingParent\\chromaUp\\superChromaResStrength", L"3" },
+            { L"scalingParent\\lumaDown\\lumaDown", L"Bicubic150" },
+            { L"scalingParent\\lumaDown\\lumaDownAntiRinging", L"false" },
+            { L"scalingParent\\lumaDown\\lumaDownAntiRingingSoft", L"0" },
+            { L"scalingParent\\lumaDown\\lumaDownLinear", L"false" },
+            { L"scalingParent\\lumaDown\\ssimAB", L"false" },
+            { L"scalingParent\\lumaDown\\ssimABStrength", L"100" },
+            { L"scalingParent\\lumaUp\\lumaUp", L"Lanczos3" },
+            { L"scalingParent\\lumaUp\\lumaUpAntiRinging", L"false" },
+            { L"scalingParent\\lumaUp\\lumaUpNguChromaQuality", L"auto" },
+            { L"scalingParent\\lumaUp\\lumaUpNguDoubleActivate", L"auto" },
+            { L"scalingParent\\lumaUp\\lumaUpNguDownscaleAlgo", L"auto" },
+            { L"scalingParent\\lumaUp\\lumaUpNguLumaDoubleQuality", L"med" },
+            { L"scalingParent\\lumaUp\\lumaUpNguLumaQuadQuality", L"auto" },
+            { L"scalingParent\\lumaUp\\lumaUpNguQuadActivate", L"auto" },
+            { L"scalingParent\\lumaUp\\lumaUpNguUpscaleAlgo", L"auto" },
+            { L"scalingParent\\lumaUp\\lumaUpSigmoidal", L"false" },
+            { L"scalingParent\\lumaUp\\lumaUpSuperXbrDoubleActivate", L"auto" },
+            { L"scalingParent\\lumaUp\\lumaUpSuperXbrDoubleAlgo", L"100" },
+            { L"scalingParent\\lumaUp\\lumaUpSuperXbrDownscaleAlgo", L"auto" },
+            { L"scalingParent\\lumaUp\\lumaUpSuperXbrQuadActivate", L"auto" },
+            { L"scalingParent\\lumaUp\\lumaUpSuperXbrQuadAlgo", L"auto" },
+            { L"scalingParent\\lumaUp\\lumaUpSuperXbrUpscaleAlgo", L"auto" },
         };
         const auto it = defaults.find(id);
         return it != defaults.end() ? it->second : nullptr;
@@ -2368,13 +2700,13 @@ namespace
             const bool plain = std::any_of(here.begin(), here.end(), [&](const Folder& f) { return f.id.CompareNoCase(parts[i]) == 0; });
             if (!plain) {
                 for (const Folder& group : here) {
-                    // "ProfileRoot{screenConfig}", "ProfileRoot{imageDoubling|lumaUp}": the pages the group holds
+                    // "ProfileRoot{screenConfig}", "ProfileRoot{lumaUp+lumaDown}": the pages the group holds
                     const int open = group.id.Find(L'{'), close = group.id.ReverseFind(L'}');
                     if (group.type.CompareNoCase(L"profileRoot") != 0 || open < 0 || close < open) {
                         continue;
                     }
-                    const CStringW pages = L"|" + group.id.Mid(open + 1, close - open - 1) + L"|";
-                    if (pages.Find(L"|" + parts[i] + L"|") < 0) {
+                    const CStringW pages = L"+" + group.id.Mid(open + 1, close - open - 1) + L"+";
+                    if (pages.Find(L"+" + parts[i] + L"+") < 0) {
                         continue;
                     }
                     const auto& profiles = folders(at + L"\\" + group.id);
@@ -2447,6 +2779,13 @@ namespace
             case MvEnhance: return L"madVR  Image enhancements";
             case MvZoom: return L"madVR  Zoom control";
             case MvScreen: return L"madVR  Screen config";
+            case MvDeint: return L"madVR  Deinterlacing";
+            case MvArtifacts: return L"madVR  Artifact removal";
+            case MvChroma: return L"madVR  Chroma upscaling";
+            case MvLumaUp: return L"madVR  Image upscaling";
+            case MvLumaDown: return L"madVR  Image downscaling";
+            case MvDither: return L"madVR  Dithering";
+            case MvColorGamma: return L"madVR  Color & gamma";
             case MvModes: return L"madVR  Display modes";
             case MvTradeQuality: return L"madVR  Trade quality for performance";
             default: return L"madVR settings";
@@ -2876,7 +3215,7 @@ bool CTvMenu::MadVrVisible(int index)
             if (!MadVrVisible(i) || !MadVrGet(i, v)) {
                 return false;
             }
-            const bool equal = v.CompareNoCase(d.showIfValue) == 0;
+            const bool equal = MvMatches(v, d.showIfValue);
             return d.showIfNot ? !equal : equal;
         }
     }
@@ -2906,11 +3245,11 @@ int CTvMenu::MadVrShowState(int index)
             if (parent == 0 || !MadVrGet(i, v) || (d.kind != MvKind::Heading && !MadVrGet(index, own))) {
                 return 0; // madVR doesn't have it
             }
-            const bool equal = v.CompareNoCase(d.showIfValue) == 0;
+            const bool equal = MvMatches(v, d.showIfValue);
             if (d.showIfNot ? !equal : equal) {
                 return parent;
             }
-            return defs[i].kind == MvKind::Bool ? 2 : 0;
+            return defs[i].kind == MvKind::Bool && !d.hideOff ? 2 : 0;
         }
     }
     return 0;
@@ -3001,7 +3340,7 @@ CStringW CTvMenu::MadVrValueText(int index)
         case MvKind::Choice:
             for (const auto* list : { &d.values, &d.others }) {
                 for (const MadVrChoice& c : *list) {
-                    if (cur.CompareNoCase(c.value) == 0) {
+                    if (MvIsValue(cur, c.value)) {
                         return c.name;
                     }
                 }
@@ -3081,12 +3420,12 @@ void CTvMenu::StepMadVrSetting(int index, int dir, int multiplier)
             }
             int pos = -1;
             for (int i = 0; i < n; i++) {
-                if (cur.CompareNoCase(d.values[i].value) == 0) {
+                if (MvIsValue(cur, d.values[i].value)) {
                     pos = i;
                 }
             }
             pos = (pos < 0) ? (dir > 0 ? 0 : n - 1) : (pos + dir + n) % n;
-            s->SettingsSetString(path, d.values[pos].value);
+            s->SettingsSetString(path, MvWriteValue(d, cur, d.values[pos].value));
             break;
         }
         case MvKind::List: {
@@ -3154,7 +3493,7 @@ void CTvMenu::StepMadVrSetting(int index, int dir, int multiplier)
             }
             s->SettingsSetBoolean(path, cur == L"true" ? FALSE : TRUE);
             if (d.excludes && cur != L"true") {
-                const CStringW path = d.excludes;
+                const CStringW path = MadVrResolve(m_pMadVr, d.excludes);
                 s->SettingsSetBoolean(path, false);
             }
             break;
@@ -4711,7 +5050,8 @@ std::vector<std::pair<int, CStringW>> CTvMenu::MadVrChangedFromDefault(int sub)
         const bool ourSwitch = defs[i].kind == MvKind::Bool && defs[i].zeroOff; // the same number as its value row
         const LPCWSTR def = (defs[i].sub == sub && defs[i].kind != MvKind::Heading && !ourSwitch) ? MadVrDefault(defs[i].id) : nullptr;
         CStringW cur;
-        if (def && MadVrGet(i, cur) && cur.CompareNoCase(def) != 0) { // also those hidden right now; not what this madVR doesn't have
+        const bool seen = std::any_of(out.begin(), out.end(), [&](const auto& o) { return wcscmp(defs[o.first].id, defs[i].id) == 0; }); // algorithm + variant
+        if (def && !seen && MadVrGet(i, cur) && cur.CompareNoCase(def) != 0) { // also those hidden right now; not what this madVR doesn't have
             out.push_back({ i, def });
         }
     }
@@ -7558,6 +7898,10 @@ void CTvMenu::BuildRowsContent()
                 }
             };
             if (m_nMadVrSub == MvModes) {
+                addSettings(MvModes);
+                Row space;
+                space.kind = RowKind::Heading;
+                m_rows.push_back(space);
                 // Add buttons (each shows what it would add), then madVR's list as tags
                 struct AddDef { int action; LPCWSTR label; };
                 const AddDef adds[] = {
@@ -7640,10 +7984,21 @@ void CTvMenu::BuildRowsContent()
                     addSub(MvHdr, L"HDR");
                     m_rows.back().value = MadVrHdrSummary();
                 }
-                addSub(MvEnhance, L"Image enhancements"); // madVR's order: on the picture's own size, then upscaling
-                addSub(MvUpRefine, L"Upscaling refinement");
+                addSub(MvDeint, L"Deinterlacing"); // madVR's order: the picture at its own size, scaling, rendering
+                addSub(MvArtifacts, L"Artifact removal");
+                addSub(MvEnhance, L"Image enhancements");
                 addSub(MvZoom, L"Zoom control");
+                heading(L"Scaling");
+                for (const auto& p : { std::make_pair(MvChroma, L"Chroma upscaling"), std::make_pair(MvLumaUp, L"Image upscaling"), std::make_pair(MvLumaDown, L"Image downscaling") }) {
+                    addSub(p.first, p.second);
+                    const auto& defs = MadVrDefs(); // the algorithm in use: the page's first row
+                    const auto first = std::find_if(defs.begin(), defs.end(), [&](const MadVrSettingDef& d) { return d.sub == p.first; });
+                    m_rows.back().value = MadVrValueText(static_cast<int>(first - defs.begin()));
+                }
+                addSub(MvUpRefine, L"Upscaling refinement");
+                heading(L"Rendering");
                 addSettings(MvSmoothMotion); // one on / off + mode row: right here, no submenu
+                addSub(MvDither, L"Dithering");
                 addSub(MvTradeQuality, L"Trade quality for performance");
                 const int tradeOn = MadVrTradeQualityCount(m_pMadVr);
                 m_rows.back().value = tradeOn < 0 ? CStringW() : tradeOn == 0 ? CStringW(L"None") : [tradeOn] {
@@ -7675,6 +8030,7 @@ void CTvMenu::BuildRowsContent()
             if (!m_strMadVrDevice.IsEmpty()) {
                 addSub(MvProperties, L"Properties");
                 addSub(MvCalibration, L"Calibration");
+                addSub(MvColorGamma, L"Color & gamma");
                 addSub(MvScreen, L"Screen config");
                 m_rows.back().value = L"For projectors";
                 addSettings(MvRoot); // Frame matching
@@ -8502,7 +8858,7 @@ void CTvMenu::OpenChoices(const Row& row)
             }
         } else if (d.kind == MvKind::Choice) {
             for (int i = 0; i < static_cast<int>(d.values.size()); i++) {
-                if (raw.CompareNoCase(d.values[i].value) == 0) {
+                if (MvIsValue(raw, d.values[i].value)) {
                     current = i;
                 }
                 add(i, d.values[i].name);
@@ -8547,7 +8903,9 @@ void CTvMenu::PickChoice(int index)
             CComQIPtr<IMadVRSettings> s(m_pMadVr);
             const CStringW path = MadVrPath(m_nChoiceMadVr);
             if (s && d.kind == MvKind::Choice && value >= 0 && value < static_cast<int>(d.values.size())) {
-                s->SettingsSetString(path, d.values[value].value);
+                CStringW cur;
+                MadVrGet(m_nChoiceMadVr, cur);
+                s->SettingsSetString(path, MvWriteValue(d, cur, d.values[value].value));
             } else if (s && d.kind == MvKind::List) {
                 if (d.boolList) {
                     s->SettingsSetBoolean(path, value != 0);

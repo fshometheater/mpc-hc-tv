@@ -3242,3 +3242,267 @@ msgstr "הארכת גובה"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "כיווץ רוחב: באותו גודל כמו בלי העדשה. הארכת גובה: גדול יותר כמו שהעדשה מגדילה את התמונה"
+
+msgid "When playback starts"
+msgstr "כשההפעלה מתחילה"
+
+msgid "When the player goes fullscreen"
+msgstr "כשהנגן עובר למסך מלא"
+
+msgid "Restore the display mode"
+msgstr "שחזור מצב התצוגה"
+
+msgid "When the player closes"
+msgstr "כשהנגן נסגר"
+
+msgid "When it leaves fullscreen"
+msgstr "כשהוא יוצא ממסך מלא"
+
+msgid "Treat 25p films as 24p"
+msgstr "התייחסות לסרטי 25p כאל 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "דורש ReClock או VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "תיקון Direct3D עבור 24.000 ו-60.000 הרץ"
+
+msgid "Custom gamut"
+msgstr "מרחב צבע מותאם אישית"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "מיפוי גוונים למרחב הזה: צבעי היסוד של המסך עצמו"
+
+msgid "Pause while the lens moves"
+msgstr "השהיה בזמן שהעדשה זזה"
+
+msgid "Resume when the lens is ready"
+msgstr "המשך כשהעדשה מוכנה"
+
+msgid "Brightness"
+msgstr "בהירות"
+
+msgid "Contrast"
+msgstr "ניגודיות"
+
+msgid "Gamma processing"
+msgstr "עיבוד גמא"
+
+msgid "Deinterlace when needed"
+msgstr "הסרת שזירה לפי הצורך"
+
+msgid "If in doubt"
+msgstr "במקרה של ספק"
+
+msgid "Deinterlace"
+msgstr "הסרת שזירה"
+
+msgid "Don't deinterlace"
+msgstr "ללא הסרת שזירה"
+
+msgid "Source type"
+msgstr "סוג המקור"
+
+msgid "Detect automatically"
+msgstr "זיהוי אוטומטי"
+
+msgid "Film"
+msgstr "סרט"
+
+msgid "Only look at the center of the picture"
+msgstr "בדיקת מרכז התמונה בלבד"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "טוב לשידורים, לא טוב לאנימה"
+
+msgid "Reduce banding"
+msgstr "הפחתת פסים במעברי צבע"
+
+msgid "During fades in and out"
+msgstr "בזמן הופעה ודעיכה"
+
+msgid "Reduce ringing"
+msgstr "הפחתת הדהוד קצוות"
+
+msgid "Dark halos around bright edges too"
+msgstr "גם הילות כהות סביב קצוות בהירים"
+
+msgid "Reduce compression artifacts"
+msgstr "הפחתת עיוותי דחיסה"
+
+msgid "Quality"
+msgstr "איכות"
+
+msgid "Color channels too"
+msgstr "גם ערוצי הצבע"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "רק אם זה בחינם (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "הפחתת רעש אקראי"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "אקראי רועש יותר; פיזור שגיאה הוא הטוב ביותר אך דורש כרטיס מסך DirectX 11"
+
+msgid "Colored noise"
+msgstr "רעש צבעוני"
+
+msgid "Change dither for every frame"
+msgstr "שינוי הדיתרינג בכל פריים"
+
+msgid "Variant"
+msgstr "גרסה"
+
+msgid "Algorithm"
+msgstr "אלגוריתם"
+
+msgid "Sharpness"
+msgstr "חדות"
+
+msgid "Strength"
+msgstr "עוצמה"
+
+msgid "Scale in sigmoidal light"
+msgstr "שינוי גודל באור סיגמואידי"
+
+msgid "Scale in linear light"
+msgstr "שינוי גודל באור ליניארי"
+
+msgid "If any upscaling is needed"
+msgstr "אם נדרשת הגדלה כלשהי"
+
+msgid "Always (supersampling)"
+msgstr "תמיד (דגימת-יתר)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "בכמה צריך להגדיל את התמונה כדי ש-madVR יעשה זאת"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "כשעדיין נדרש שינוי גודל אחרי ההכפלה"
+
+msgid "Doubling"
+msgstr "הכפלה"
+
+msgid "Luma doubling"
+msgstr "הכפלת לומה"
+
+msgid "Luma quadrupling"
+msgstr "הכפלת לומה פי ארבעה"
+
+msgid "Chroma quality"
+msgstr "איכות הכרומה"
+
+msgid "Activate doubling"
+msgstr "הפעלת הכפלה"
+
+msgid "Activate quadrupling"
+msgstr "הפעלת הכפלה פי ארבעה"
+
+msgid "More upscaling"
+msgstr "הגדלה נוספת"
+
+msgid "More downscaling"
+msgstr "הקטנה נוספת"
+
+msgid "Artifact removal"
+msgstr "הסרת עיוותים"
+
+msgid "Scaling"
+msgstr "שינוי גודל"
+
+msgid "Chroma upscaling"
+msgstr "הגדלת כרומה"
+
+msgid "Image upscaling"
+msgstr "הגדלת תמונה"
+
+msgid "Image downscaling"
+msgstr "הקטנת תמונה"
+
+msgid "Rendering"
+msgstr "עיבוד תצוגה"
+
+msgid "Color & gamma"
+msgstr "צבע וגמא"
+
+msgid "normal"
+msgstr "רגילה"
+
+msgid "relaxed"
+msgstr "מתון"
+
+msgid "strict"
+msgstr "מחמיר"
+
+msgid "Like Image downscaling"
+msgstr "כמו בהקטנת תמונה"
+
+msgid "Red x"
+msgstr "אדום x"
+
+msgid "Red y"
+msgstr "אדום y"
+
+msgid "Green x"
+msgstr "ירוק x"
+
+msgid "Green y"
+msgstr "ירוק y"
+
+msgid "Blue x"
+msgstr "כחול x"
+
+msgid "Blue y"
+msgstr "כחול y"
+
+msgid "Error diffusion 1"
+msgstr "פיזור שגיאה 1"
+
+msgid "Error diffusion 2"
+msgstr "פיזור שגיאה 2"
+
+msgid "Double again: low"
+msgstr "הכפלה נוספת: נמוך"
+
+msgid "Double again: medium"
+msgstr "הכפלה נוספת: בינוני"
+
+msgid "Double again: high"
+msgstr "הכפלה נוספת: גבוה"
+
+msgid "Double again: very high"
+msgstr "הכפלה נוספת: גבוה מאוד"
+
+msgid "Direct: low"
+msgstr "ישיר: נמוך"
+
+msgid "Direct: medium"
+msgstr "ישיר: בינוני"
+
+msgid "Direct: high"
+msgstr "ישיר: גבוה"
+
+msgid "Direct: very high"
+msgstr "ישיר: גבוה מאוד"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  הסרת שזירה"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  הסרת עיוותים"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  הגדלת כרומה"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  הגדלת תמונה"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  הקטנת תמונה"
+
+msgid "madVR  Dithering"
+msgstr "madVR  דיתרינג"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  צבע וגמא"

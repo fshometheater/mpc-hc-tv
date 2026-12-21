@@ -3242,3 +3242,267 @@ msgstr "Биеклекне сузу"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Киңлекне кысу: линзасыз кебек зурлыкта. Биеклекне сузу: линза рәсемне күпме зурайта, шулкадәр зуррак"
+
+msgid "When playback starts"
+msgstr "Уйнату башлангач"
+
+msgid "When the player goes fullscreen"
+msgstr "Плеер тулы экранга күчкәч"
+
+msgid "Restore the display mode"
+msgstr "Күрсәтү режимын кайтару"
+
+msgid "When the player closes"
+msgstr "Плеер ябылгач"
+
+msgid "When it leaves fullscreen"
+msgstr "Тулы экраннан чыккач"
+
+msgid "Treat 25p films as 24p"
+msgstr "25p фильмнарны 24p дип санау"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "ReClock яки VideoClock кирәк"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "24,000 һәм 60,000 Гц өчен Direct3D хәйләсе"
+
+msgid "Custom gamut"
+msgstr "Үз төс колачы"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Бу колач өчен тон күчерү: экранның үз төп төсләре"
+
+msgid "Pause while the lens moves"
+msgstr "Линза хәрәкәт иткәндә пауза"
+
+msgid "Resume when the lens is ready"
+msgstr "Линза әзер булгач дәвам итү"
+
+msgid "Brightness"
+msgstr "Яктылык"
+
+msgid "Contrast"
+msgstr "Контраст"
+
+msgid "Gamma processing"
+msgstr "Гамма эшкәртү"
+
+msgid "Deinterlace when needed"
+msgstr "Кирәк булганда деинтерлейсинг"
+
+msgid "If in doubt"
+msgstr "Шик булса"
+
+msgid "Deinterlace"
+msgstr "Деинтерлейсинг ясау"
+
+msgid "Don't deinterlace"
+msgstr "Деинтерлейсинг ясамау"
+
+msgid "Source type"
+msgstr "Чыганак төре"
+
+msgid "Detect automatically"
+msgstr "Автомат билгеләү"
+
+msgid "Film"
+msgstr "Фильм"
+
+msgid "Only look at the center of the picture"
+msgstr "Рәсемнең уртасына гына карау"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Телетапшырулар өчен яхшы, аниме өчен начар"
+
+msgid "Reduce banding"
+msgstr "Төс полосаларын киметү"
+
+msgid "During fades in and out"
+msgstr "Күренгәндә һәм сүнгәндә"
+
+msgid "Reduce ringing"
+msgstr "Рингингны киметү"
+
+msgid "Dark halos around bright edges too"
+msgstr "Якты кырыйлар тирәсендәге кара ореолларны да"
+
+msgid "Reduce compression artifacts"
+msgstr "Кысу артефактларын киметү"
+
+msgid "Quality"
+msgstr "Сыйфат"
+
+msgid "Color channels too"
+msgstr "Төс каналларын да"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Бушлай булса гына (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Очраклы шауны киметү"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Очраклысы шаулырак; хата диффузиясе иң яхшысы, ләкин DirectX 11 видеокартасы кирәк"
+
+msgid "Colored noise"
+msgstr "Төсле шау"
+
+msgid "Change dither for every frame"
+msgstr "Дизерингны һәр кадрда алыштыру"
+
+msgid "Variant"
+msgstr "Вариант"
+
+msgid "Algorithm"
+msgstr "Алгоритм"
+
+msgid "Sharpness"
+msgstr "Кискенлек"
+
+msgid "Strength"
+msgstr "Көч"
+
+msgid "Scale in sigmoidal light"
+msgstr "Сигмоидаль яктылыкта масштаблау"
+
+msgid "Scale in linear light"
+msgstr "Сызыклы яктылыкта масштаблау"
+
+msgid "If any upscaling is needed"
+msgstr "Теләсә нинди зурайту кирәк булса"
+
+msgid "Always (supersampling)"
+msgstr "Һәрвакыт (суперсэмплинг)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "madVR моны эшләсен өчен рәсемне күпме зурайтырга кирәк"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Икеләткәннән соң да масштаблау кирәк булса"
+
+msgid "Doubling"
+msgstr "Икеләтү"
+
+msgid "Luma doubling"
+msgstr "Яктылыкны икеләтү"
+
+msgid "Luma quadrupling"
+msgstr "Яктылыкны дүртләтү"
+
+msgid "Chroma quality"
+msgstr "Хрома сыйфаты"
+
+msgid "Activate doubling"
+msgstr "Икеләтүне кабызу"
+
+msgid "Activate quadrupling"
+msgstr "Дүртләтүне кабызу"
+
+msgid "More upscaling"
+msgstr "Алга таба зурайту"
+
+msgid "More downscaling"
+msgstr "Алга таба кечерәйтү"
+
+msgid "Artifact removal"
+msgstr "Артефактларны бетерү"
+
+msgid "Scaling"
+msgstr "Масштаблау"
+
+msgid "Chroma upscaling"
+msgstr "Хрома зурайту"
+
+msgid "Image upscaling"
+msgstr "Рәсемне зурайту"
+
+msgid "Image downscaling"
+msgstr "Рәсемне кечерәйтү"
+
+msgid "Rendering"
+msgstr "Рендеринг"
+
+msgid "Color & gamma"
+msgstr "Төс һәм гамма"
+
+msgid "normal"
+msgstr "гадәти"
+
+msgid "relaxed"
+msgstr "йомшак"
+
+msgid "strict"
+msgstr "катгый"
+
+msgid "Like Image downscaling"
+msgstr "«Рәсемне кечерәйтү» кебек"
+
+msgid "Red x"
+msgstr "Кызыл x"
+
+msgid "Red y"
+msgstr "Кызыл y"
+
+msgid "Green x"
+msgstr "Яшел x"
+
+msgid "Green y"
+msgstr "Яшел y"
+
+msgid "Blue x"
+msgstr "Зәңгәр x"
+
+msgid "Blue y"
+msgstr "Зәңгәр y"
+
+msgid "Error diffusion 1"
+msgstr "Хата диффузиясе 1"
+
+msgid "Error diffusion 2"
+msgstr "Хата диффузиясе 2"
+
+msgid "Double again: low"
+msgstr "Тагын икеләтү: түбән"
+
+msgid "Double again: medium"
+msgstr "Тагын икеләтү: урта"
+
+msgid "Double again: high"
+msgstr "Тагын икеләтү: югары"
+
+msgid "Double again: very high"
+msgstr "Тагын икеләтү: бик югары"
+
+msgid "Direct: low"
+msgstr "Турыдан-туры: түбән"
+
+msgid "Direct: medium"
+msgstr "Турыдан-туры: урта"
+
+msgid "Direct: high"
+msgstr "Турыдан-туры: югары"
+
+msgid "Direct: very high"
+msgstr "Турыдан-туры: бик югары"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Деинтерлейсинг"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Артефактларны бетерү"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Хрома зурайту"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Рәсемне зурайту"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Рәсемне кечерәйтү"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Дизеринг"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Төс һәм гамма"

@@ -3242,3 +3242,267 @@ msgstr "ਉਚਾਈ ਵਧਾਓ"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "ਚੌੜਾਈ ਘਟਾਓ: ਲੈਂਜ਼ ਤੋਂ ਬਿਨਾਂ ਜਿੰਨਾ ਵੱਡਾ। ਉਚਾਈ ਵਧਾਓ: ਲੈਂਜ਼ ਤਸਵੀਰ ਨੂੰ ਜਿੰਨਾ ਵੱਡਾ ਕਰਦਾ ਹੈ ਓਨਾ ਵੱਡਾ"
+
+msgid "When playback starts"
+msgstr "ਜਦੋਂ ਪਲੇਬੈਕ ਸ਼ੁਰੂ ਹੋਵੇ"
+
+msgid "When the player goes fullscreen"
+msgstr "ਜਦੋਂ ਪਲੇਅਰ ਪੂਰੀ ਸਕ੍ਰੀਨ 'ਤੇ ਜਾਵੇ"
+
+msgid "Restore the display mode"
+msgstr "ਡਿਸਪਲੇ ਮੋਡ ਬਹਾਲ ਕਰੋ"
+
+msgid "When the player closes"
+msgstr "ਜਦੋਂ ਪਲੇਅਰ ਬੰਦ ਹੋਵੇ"
+
+msgid "When it leaves fullscreen"
+msgstr "ਜਦੋਂ ਪੂਰੀ ਸਕ੍ਰੀਨ ਛੱਡੇ"
+
+msgid "Treat 25p films as 24p"
+msgstr "25p ਫ਼ਿਲਮਾਂ ਨੂੰ 24p ਮੰਨੋ"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "ReClock ਜਾਂ VideoClock ਚਾਹੀਦਾ ਹੈ"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "24.000 ਅਤੇ 60.000 Hz ਲਈ Direct3D ਜੁਗਤ"
+
+msgid "Custom gamut"
+msgstr "ਆਪਣੀ ਰੰਗ ਸੀਮਾ"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "ਇਸ ਸੀਮਾ ਲਈ ਟੋਨ ਮੈਪ ਕਰਦਾ ਹੈ: ਡਿਸਪਲੇ ਦੇ ਆਪਣੇ ਮੁੱਖ ਰੰਗ"
+
+msgid "Pause while the lens moves"
+msgstr "ਲੈਂਜ਼ ਹਿੱਲਣ ਵੇਲੇ ਰੋਕੋ"
+
+msgid "Resume when the lens is ready"
+msgstr "ਲੈਂਜ਼ ਤਿਆਰ ਹੋਣ 'ਤੇ ਜਾਰੀ ਰੱਖੋ"
+
+msgid "Brightness"
+msgstr "ਚਮਕ"
+
+msgid "Contrast"
+msgstr "ਕੰਟਰਾਸਟ"
+
+msgid "Gamma processing"
+msgstr "ਗਾਮਾ ਪ੍ਰੋਸੈਸਿੰਗ"
+
+msgid "Deinterlace when needed"
+msgstr "ਲੋੜ ਪੈਣ 'ਤੇ ਡੀਇੰਟਰਲੇਸ ਕਰੋ"
+
+msgid "If in doubt"
+msgstr "ਜੇ ਸ਼ੱਕ ਹੋਵੇ"
+
+msgid "Deinterlace"
+msgstr "ਡੀਇੰਟਰਲੇਸ ਕਰੋ"
+
+msgid "Don't deinterlace"
+msgstr "ਡੀਇੰਟਰਲੇਸ ਨਾ ਕਰੋ"
+
+msgid "Source type"
+msgstr "ਸਰੋਤ ਕਿਸਮ"
+
+msgid "Detect automatically"
+msgstr "ਆਪਣੇ-ਆਪ ਪਛਾਣੋ"
+
+msgid "Film"
+msgstr "ਫ਼ਿਲਮ"
+
+msgid "Only look at the center of the picture"
+msgstr "ਸਿਰਫ਼ ਤਸਵੀਰ ਦਾ ਵਿਚਕਾਰ ਵੇਖੋ"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "ਪ੍ਰਸਾਰਣ ਲਈ ਚੰਗਾ, ਐਨੀਮੇ ਲਈ ਮਾੜਾ"
+
+msgid "Reduce banding"
+msgstr "ਬੈਂਡਿੰਗ ਘਟਾਓ"
+
+msgid "During fades in and out"
+msgstr "ਫੇਡ ਇਨ ਅਤੇ ਆਊਟ ਦੌਰਾਨ"
+
+msgid "Reduce ringing"
+msgstr "ਰਿੰਗਿੰਗ ਘਟਾਓ"
+
+msgid "Dark halos around bright edges too"
+msgstr "ਚਮਕੀਲੇ ਕਿਨਾਰਿਆਂ ਦੁਆਲੇ ਗੂੜ੍ਹੇ ਘੇਰੇ ਵੀ"
+
+msgid "Reduce compression artifacts"
+msgstr "ਕੰਪ੍ਰੈਸ਼ਨ ਨੁਕਸ ਘਟਾਓ"
+
+msgid "Quality"
+msgstr "ਗੁਣਵੱਤਾ"
+
+msgid "Color channels too"
+msgstr "ਰੰਗ ਚੈਨਲ ਵੀ"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "ਸਿਰਫ਼ ਜੇ ਮੁਫ਼ਤ ਹੋਵੇ (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "ਬੇਤਰਤੀਬ ਸ਼ੋਰ ਘਟਾਓ"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "ਬੇਤਰਤੀਬ ਵਿੱਚ ਵੱਧ ਸ਼ੋਰ; ਐਰਰ ਡਿਫਿਊਜ਼ਨ ਸਭ ਤੋਂ ਵਧੀਆ, ਪਰ DirectX 11 ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਚਾਹੀਦਾ ਹੈ"
+
+msgid "Colored noise"
+msgstr "ਰੰਗੀਨ ਸ਼ੋਰ"
+
+msgid "Change dither for every frame"
+msgstr "ਹਰ ਫਰੇਮ 'ਤੇ ਡਿਦਰ ਬਦਲੋ"
+
+msgid "Variant"
+msgstr "ਰੂਪ"
+
+msgid "Algorithm"
+msgstr "ਐਲਗੋਰਿਦਮ"
+
+msgid "Sharpness"
+msgstr "ਤਿੱਖਾਪਣ"
+
+msgid "Strength"
+msgstr "ਤਾਕਤ"
+
+msgid "Scale in sigmoidal light"
+msgstr "ਸਿਗਮੋਇਡਲ ਰੋਸ਼ਨੀ ਵਿੱਚ ਸਕੇਲ ਕਰੋ"
+
+msgid "Scale in linear light"
+msgstr "ਲੀਨੀਅਰ ਰੋਸ਼ਨੀ ਵਿੱਚ ਸਕੇਲ ਕਰੋ"
+
+msgid "If any upscaling is needed"
+msgstr "ਜੇ ਕੋਈ ਵੀ ਅੱਪਸਕੇਲਿੰਗ ਚਾਹੀਦੀ ਹੋਵੇ"
+
+msgid "Always (supersampling)"
+msgstr "ਹਮੇਸ਼ਾ (ਸੁਪਰਸੈਂਪਲਿੰਗ)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "ਤਸਵੀਰ ਕਿੰਨੀ ਵੱਡੀ ਕਰਨੀ ਪਵੇ ਤਾਂ madVR ਇਹ ਕਰੇ"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "ਜਦੋਂ ਦੁੱਗਣਾ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਸਕੇਲਿੰਗ ਚਾਹੀਦੀ ਹੋਵੇ"
+
+msgid "Doubling"
+msgstr "ਦੁੱਗਣਾ ਕਰਨਾ"
+
+msgid "Luma doubling"
+msgstr "ਲੂਮਾ ਦੁੱਗਣਾ"
+
+msgid "Luma quadrupling"
+msgstr "ਲੂਮਾ ਚੌਗੁਣਾ"
+
+msgid "Chroma quality"
+msgstr "ਕ੍ਰੋਮਾ ਗੁਣਵੱਤਾ"
+
+msgid "Activate doubling"
+msgstr "ਦੁੱਗਣਾ ਚਾਲੂ ਕਰੋ"
+
+msgid "Activate quadrupling"
+msgstr "ਚੌਗੁਣਾ ਚਾਲੂ ਕਰੋ"
+
+msgid "More upscaling"
+msgstr "ਹੋਰ ਅੱਪਸਕੇਲਿੰਗ"
+
+msgid "More downscaling"
+msgstr "ਹੋਰ ਡਾਊਨਸਕੇਲਿੰਗ"
+
+msgid "Artifact removal"
+msgstr "ਨੁਕਸ ਹਟਾਉਣਾ"
+
+msgid "Scaling"
+msgstr "ਸਕੇਲਿੰਗ"
+
+msgid "Chroma upscaling"
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ"
+
+msgid "Image upscaling"
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ"
+
+msgid "Image downscaling"
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ"
+
+msgid "Rendering"
+msgstr "ਰੈਂਡਰਿੰਗ"
+
+msgid "Color & gamma"
+msgstr "ਰੰਗ ਅਤੇ ਗਾਮਾ"
+
+msgid "normal"
+msgstr "ਆਮ"
+
+msgid "relaxed"
+msgstr "ਢਿੱਲਾ"
+
+msgid "strict"
+msgstr "ਸਖ਼ਤ"
+
+msgid "Like Image downscaling"
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ ਵਾਂਗ"
+
+msgid "Red x"
+msgstr "ਲਾਲ x"
+
+msgid "Red y"
+msgstr "ਲਾਲ y"
+
+msgid "Green x"
+msgstr "ਹਰਾ x"
+
+msgid "Green y"
+msgstr "ਹਰਾ y"
+
+msgid "Blue x"
+msgstr "ਨੀਲਾ x"
+
+msgid "Blue y"
+msgstr "ਨੀਲਾ y"
+
+msgid "Error diffusion 1"
+msgstr "ਐਰਰ ਡਿਫਿਊਜ਼ਨ 1"
+
+msgid "Error diffusion 2"
+msgstr "ਐਰਰ ਡਿਫਿਊਜ਼ਨ 2"
+
+msgid "Double again: low"
+msgstr "ਫਿਰ ਦੁੱਗਣਾ: ਘੱਟ"
+
+msgid "Double again: medium"
+msgstr "ਫਿਰ ਦੁੱਗਣਾ: ਦਰਮਿਆਨਾ"
+
+msgid "Double again: high"
+msgstr "ਫਿਰ ਦੁੱਗਣਾ: ਉੱਚਾ"
+
+msgid "Double again: very high"
+msgstr "ਫਿਰ ਦੁੱਗਣਾ: ਬਹੁਤ ਉੱਚ"
+
+msgid "Direct: low"
+msgstr "ਸਿੱਧਾ: ਘੱਟ"
+
+msgid "Direct: medium"
+msgstr "ਸਿੱਧਾ: ਦਰਮਿਆਨਾ"
+
+msgid "Direct: high"
+msgstr "ਸਿੱਧਾ: ਉੱਚਾ"
+
+msgid "Direct: very high"
+msgstr "ਸਿੱਧਾ: ਬਹੁਤ ਉੱਚ"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  ਡੀਇੰਟਰਲੇਸਿੰਗ"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  ਨੁਕਸ ਹਟਾਉਣਾ"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ"
+
+msgid "madVR  Dithering"
+msgstr "madVR  ਡਿਦਰਿੰਗ"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  ਰੰਗ ਅਤੇ ਗਾਮਾ"

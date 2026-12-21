@@ -3242,3 +3242,267 @@ msgstr "ยืดความสูง"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "บีบความกว้าง: ขนาดเท่ากับเมื่อไม่มีเลนส์ ยืดความสูง: ใหญ่ขึ้นเท่าที่เลนส์ขยายภาพ"
+
+msgid "When playback starts"
+msgstr "เมื่อเริ่มเล่น"
+
+msgid "When the player goes fullscreen"
+msgstr "เมื่อเครื่องเล่นเข้าสู่โหมดเต็มจอ"
+
+msgid "Restore the display mode"
+msgstr "คืนค่าโหมดการแสดงผล"
+
+msgid "When the player closes"
+msgstr "เมื่อปิดเครื่องเล่น"
+
+msgid "When it leaves fullscreen"
+msgstr "เมื่อออกจากโหมดเต็มจอ"
+
+msgid "Treat 25p films as 24p"
+msgstr "ถือว่าภาพยนตร์ 25p เป็น 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "ต้องใช้ ReClock หรือ VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "เทคนิค Direct3D สำหรับ 24.000 และ 60.000 Hz"
+
+msgid "Custom gamut"
+msgstr "ขอบเขตสีกำหนดเอง"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "แมปโทนสำหรับขอบเขตสีนี้: แม่สีของจอเอง"
+
+msgid "Pause while the lens moves"
+msgstr "หยุดชั่วคราวขณะเลนส์เคลื่อนที่"
+
+msgid "Resume when the lens is ready"
+msgstr "เล่นต่อเมื่อเลนส์พร้อม"
+
+msgid "Brightness"
+msgstr "ความสว่าง"
+
+msgid "Contrast"
+msgstr "คอนทราสต์"
+
+msgid "Gamma processing"
+msgstr "การประมวลผลแกมมา"
+
+msgid "Deinterlace when needed"
+msgstr "ดีอินเตอร์เลซเมื่อจำเป็น"
+
+msgid "If in doubt"
+msgstr "หากไม่แน่ใจ"
+
+msgid "Deinterlace"
+msgstr "ดีอินเตอร์เลซ"
+
+msgid "Don't deinterlace"
+msgstr "ไม่ดีอินเตอร์เลซ"
+
+msgid "Source type"
+msgstr "ชนิดของแหล่งที่มา"
+
+msgid "Detect automatically"
+msgstr "ตรวจหาอัตโนมัติ"
+
+msgid "Film"
+msgstr "ภาพยนตร์"
+
+msgid "Only look at the center of the picture"
+msgstr "ดูเฉพาะกลางภาพ"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "ดีสำหรับรายการออกอากาศ ไม่ดีสำหรับอนิเมะ"
+
+msgid "Reduce banding"
+msgstr "ลดแถบสี"
+
+msgid "During fades in and out"
+msgstr "ระหว่างเฟดเข้าและออก"
+
+msgid "Reduce ringing"
+msgstr "ลดริงกิง"
+
+msgid "Dark halos around bright edges too"
+msgstr "รวมถึงขอบมืดรอบขอบสว่าง"
+
+msgid "Reduce compression artifacts"
+msgstr "ลดความผิดเพี้ยนจากการบีบอัด"
+
+msgid "Quality"
+msgstr "คุณภาพ"
+
+msgid "Color channels too"
+msgstr "รวมช่องสีด้วย"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "เฉพาะเมื่อไม่เสียประสิทธิภาพ (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "ลดสัญญาณรบกวนแบบสุ่ม"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "แบบสุ่มมีสัญญาณรบกวนมากกว่า การแพร่ค่าผิดพลาดดีที่สุดแต่ต้องใช้การ์ดจอ DirectX 11"
+
+msgid "Colored noise"
+msgstr "สัญญาณรบกวนแบบสี"
+
+msgid "Change dither for every frame"
+msgstr "เปลี่ยนดิเทอร์ทุกเฟรม"
+
+msgid "Variant"
+msgstr "รูปแบบ"
+
+msgid "Algorithm"
+msgstr "อัลกอริทึม"
+
+msgid "Sharpness"
+msgstr "ความคมชัด"
+
+msgid "Strength"
+msgstr "ความแรง"
+
+msgid "Scale in sigmoidal light"
+msgstr "ปรับขนาดในแสงซิกมอยด์"
+
+msgid "Scale in linear light"
+msgstr "ปรับขนาดในแสงเชิงเส้น"
+
+msgid "If any upscaling is needed"
+msgstr "หากต้องขยายไม่ว่าเท่าใด"
+
+msgid "Always (supersampling)"
+msgstr "เสมอ (ซูเปอร์แซมปลิง)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "ต้องขยายภาพเท่าใด madVR จึงจะทำ"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "ใช้เมื่อยังต้องปรับขนาดหลังเพิ่มเป็นสองเท่า"
+
+msgid "Doubling"
+msgstr "เพิ่มเป็นสองเท่า"
+
+msgid "Luma doubling"
+msgstr "เพิ่มลูมาสองเท่า"
+
+msgid "Luma quadrupling"
+msgstr "เพิ่มลูมาสี่เท่า"
+
+msgid "Chroma quality"
+msgstr "คุณภาพโครมา"
+
+msgid "Activate doubling"
+msgstr "เปิดใช้การเพิ่มสองเท่า"
+
+msgid "Activate quadrupling"
+msgstr "เปิดใช้การเพิ่มสี่เท่า"
+
+msgid "More upscaling"
+msgstr "การขยายเพิ่มเติม"
+
+msgid "More downscaling"
+msgstr "การย่อเพิ่มเติม"
+
+msgid "Artifact removal"
+msgstr "การลบความผิดเพี้ยน"
+
+msgid "Scaling"
+msgstr "การปรับขนาด"
+
+msgid "Chroma upscaling"
+msgstr "การขยายโครมา"
+
+msgid "Image upscaling"
+msgstr "การขยายภาพ"
+
+msgid "Image downscaling"
+msgstr "การย่อภาพ"
+
+msgid "Rendering"
+msgstr "การเรนเดอร์"
+
+msgid "Color & gamma"
+msgstr "สีและแกมมา"
+
+msgid "normal"
+msgstr "ปกติ"
+
+msgid "relaxed"
+msgstr "ผ่อนปรน"
+
+msgid "strict"
+msgstr "เข้มงวด"
+
+msgid "Like Image downscaling"
+msgstr "เหมือนการย่อภาพ"
+
+msgid "Red x"
+msgstr "แดง x"
+
+msgid "Red y"
+msgstr "แดง y"
+
+msgid "Green x"
+msgstr "เขียว x"
+
+msgid "Green y"
+msgstr "เขียว y"
+
+msgid "Blue x"
+msgstr "น้ำเงิน x"
+
+msgid "Blue y"
+msgstr "น้ำเงิน y"
+
+msgid "Error diffusion 1"
+msgstr "การแพร่ค่าผิดพลาด 1"
+
+msgid "Error diffusion 2"
+msgstr "การแพร่ค่าผิดพลาด 2"
+
+msgid "Double again: low"
+msgstr "เพิ่มสองเท่าอีกครั้ง: ต่ำ"
+
+msgid "Double again: medium"
+msgstr "เพิ่มสองเท่าอีกครั้ง: ปานกลาง"
+
+msgid "Double again: high"
+msgstr "เพิ่มสองเท่าอีกครั้ง: สูง"
+
+msgid "Double again: very high"
+msgstr "เพิ่มสองเท่าอีกครั้ง: สูงมาก"
+
+msgid "Direct: low"
+msgstr "โดยตรง: ต่ำ"
+
+msgid "Direct: medium"
+msgstr "โดยตรง: ปานกลาง"
+
+msgid "Direct: high"
+msgstr "โดยตรง: สูง"
+
+msgid "Direct: very high"
+msgstr "โดยตรง: สูงมาก"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  ดีอินเตอร์เลซ"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  การลบความผิดเพี้ยน"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  การขยายโครมา"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  การขยายภาพ"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  การย่อภาพ"
+
+msgid "madVR  Dithering"
+msgstr "madVR  ดิเทอริง"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  สีและแกมมา"

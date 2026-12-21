@@ -3242,3 +3242,267 @@ msgstr "Επέκταση ύψους"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Συμπίεση πλάτους: ίδιο μέγεθος όπως χωρίς φακό. Επέκταση ύψους: τόσο μεγαλύτερο όσο ο φακός μεγαλώνει την εικόνα"
+
+msgid "When playback starts"
+msgstr "Όταν ξεκινά η αναπαραγωγή"
+
+msgid "When the player goes fullscreen"
+msgstr "Όταν το πρόγραμμα γίνεται πλήρης οθόνη"
+
+msgid "Restore the display mode"
+msgstr "Επαναφορά λειτουργίας οθόνης"
+
+msgid "When the player closes"
+msgstr "Όταν κλείνει το πρόγραμμα"
+
+msgid "When it leaves fullscreen"
+msgstr "Όταν φεύγει από πλήρη οθόνη"
+
+msgid "Treat 25p films as 24p"
+msgstr "Ταινίες 25p ως 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Χρειάζεται ReClock ή VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Τέχνασμα Direct3D για 24,000 και 60,000 Hz"
+
+msgid "Custom gamut"
+msgstr "Προσαρμοσμένο χρωματικό εύρος"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Αντιστοίχιση τόνων για αυτό το εύρος: τα βασικά χρώματα της ίδιας της οθόνης"
+
+msgid "Pause while the lens moves"
+msgstr "Παύση όσο κινείται ο φακός"
+
+msgid "Resume when the lens is ready"
+msgstr "Συνέχεια όταν ο φακός είναι έτοιμος"
+
+msgid "Brightness"
+msgstr "Φωτεινότητα"
+
+msgid "Contrast"
+msgstr "Αντίθεση"
+
+msgid "Gamma processing"
+msgstr "Επεξεργασία γάμμα"
+
+msgid "Deinterlace when needed"
+msgstr "Αποπλέξη όταν χρειάζεται"
+
+msgid "If in doubt"
+msgstr "Σε περίπτωση αμφιβολίας"
+
+msgid "Deinterlace"
+msgstr "Αποπλέξη"
+
+msgid "Don't deinterlace"
+msgstr "Χωρίς αποπλέξη"
+
+msgid "Source type"
+msgstr "Τύπος πηγής"
+
+msgid "Detect automatically"
+msgstr "Αυτόματος εντοπισμός"
+
+msgid "Film"
+msgstr "Ταινία"
+
+msgid "Only look at the center of the picture"
+msgstr "Έλεγχος μόνο στο κέντρο της εικόνας"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Καλό για εκπομπές, κακό για anime"
+
+msgid "Reduce banding"
+msgstr "Μείωση λωρίδων στις διαβαθμίσεις"
+
+msgid "During fades in and out"
+msgstr "Κατά την εμφάνιση και το σβήσιμο"
+
+msgid "Reduce ringing"
+msgstr "Μείωση ringing"
+
+msgid "Dark halos around bright edges too"
+msgstr "Και σκούρα περιγράμματα γύρω από φωτεινές ακμές"
+
+msgid "Reduce compression artifacts"
+msgstr "Μείωση σφαλμάτων συμπίεσης"
+
+msgid "Quality"
+msgstr "Ποιότητα"
+
+msgid "Color channels too"
+msgstr "Και τα κανάλια χρώματος"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Μόνο αν είναι δωρεάν (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Μείωση τυχαίου θορύβου"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Το τυχαίο έχει περισσότερο θόρυβο· η διάχυση σφάλματος είναι η καλύτερη, αλλά θέλει κάρτα γραφικών DirectX 11"
+
+msgid "Colored noise"
+msgstr "Έγχρωμος θόρυβος"
+
+msgid "Change dither for every frame"
+msgstr "Αλλαγή dithering σε κάθε καρέ"
+
+msgid "Variant"
+msgstr "Παραλλαγή"
+
+msgid "Algorithm"
+msgstr "Αλγόριθμος"
+
+msgid "Sharpness"
+msgstr "Οξύτητα"
+
+msgid "Strength"
+msgstr "Ένταση"
+
+msgid "Scale in sigmoidal light"
+msgstr "Κλιμάκωση σε σιγμοειδές φως"
+
+msgid "Scale in linear light"
+msgstr "Κλιμάκωση σε γραμμικό φως"
+
+msgid "If any upscaling is needed"
+msgstr "Αν χρειάζεται οποιαδήποτε μεγέθυνση"
+
+msgid "Always (supersampling)"
+msgstr "Πάντα (υπερδειγματοληψία)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Πόσο πρέπει να μεγεθυνθεί η εικόνα για να το κάνει το madVR"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Όταν χρειάζεται κι άλλη κλιμάκωση μετά τον διπλασιασμό"
+
+msgid "Doubling"
+msgstr "Διπλασιασμός"
+
+msgid "Luma doubling"
+msgstr "Διπλασιασμός luma"
+
+msgid "Luma quadrupling"
+msgstr "Τετραπλασιασμός luma"
+
+msgid "Chroma quality"
+msgstr "Ποιότητα χρωμικότητας"
+
+msgid "Activate doubling"
+msgstr "Ενεργοποίηση διπλασιασμού"
+
+msgid "Activate quadrupling"
+msgstr "Ενεργοποίηση τετραπλασιασμού"
+
+msgid "More upscaling"
+msgstr "Περαιτέρω μεγέθυνση"
+
+msgid "More downscaling"
+msgstr "Περαιτέρω σμίκρυνση"
+
+msgid "Artifact removal"
+msgstr "Αφαίρεση σφαλμάτων"
+
+msgid "Scaling"
+msgstr "Κλιμάκωση"
+
+msgid "Chroma upscaling"
+msgstr "Μεγέθυνση χρωμικότητας"
+
+msgid "Image upscaling"
+msgstr "Μεγέθυνση εικόνας"
+
+msgid "Image downscaling"
+msgstr "Σμίκρυνση εικόνας"
+
+msgid "Rendering"
+msgstr "Απόδοση"
+
+msgid "Color & gamma"
+msgstr "Χρώμα και γάμμα"
+
+msgid "normal"
+msgstr "κανονική"
+
+msgid "relaxed"
+msgstr "χαλαρό"
+
+msgid "strict"
+msgstr "αυστηρό"
+
+msgid "Like Image downscaling"
+msgstr "Όπως στη Σμίκρυνση εικόνας"
+
+msgid "Red x"
+msgstr "Κόκκινο x"
+
+msgid "Red y"
+msgstr "Κόκκινο y"
+
+msgid "Green x"
+msgstr "Πράσινο x"
+
+msgid "Green y"
+msgstr "Πράσινο y"
+
+msgid "Blue x"
+msgstr "Μπλε x"
+
+msgid "Blue y"
+msgstr "Μπλε y"
+
+msgid "Error diffusion 1"
+msgstr "Διάχυση σφάλματος 1"
+
+msgid "Error diffusion 2"
+msgstr "Διάχυση σφάλματος 2"
+
+msgid "Double again: low"
+msgstr "Ξανά διπλασιασμός: χαμηλό"
+
+msgid "Double again: medium"
+msgstr "Ξανά διπλασιασμός: μεσαίο"
+
+msgid "Double again: high"
+msgstr "Ξανά διπλασιασμός: υψηλό"
+
+msgid "Double again: very high"
+msgstr "Ξανά διπλασιασμός: πολύ υψηλό"
+
+msgid "Direct: low"
+msgstr "Απευθείας: χαμηλό"
+
+msgid "Direct: medium"
+msgstr "Απευθείας: μεσαίο"
+
+msgid "Direct: high"
+msgstr "Απευθείας: υψηλό"
+
+msgid "Direct: very high"
+msgstr "Απευθείας: πολύ υψηλό"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Αποπλέξη"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Αφαίρεση σφαλμάτων"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Μεγέθυνση χρωμικότητας"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Μεγέθυνση εικόνας"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Σμίκρυνση εικόνας"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Dithering"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Χρώμα και γάμμα"

@@ -3242,3 +3242,267 @@ msgstr "높이 늘리기"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "폭 줄이기: 렌즈 없이와 같은 크기. 높이 늘리기: 렌즈가 화면을 키우는 만큼 더 크게"
+
+msgid "When playback starts"
+msgstr "재생을 시작할 때"
+
+msgid "When the player goes fullscreen"
+msgstr "플레이어가 전체 화면이 될 때"
+
+msgid "Restore the display mode"
+msgstr "디스플레이 모드 복원"
+
+msgid "When the player closes"
+msgstr "플레이어를 닫을 때"
+
+msgid "When it leaves fullscreen"
+msgstr "전체 화면을 나갈 때"
+
+msgid "Treat 25p films as 24p"
+msgstr "25p 영화를 24p로 처리"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "ReClock 또는 VideoClock 필요"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "24.000 / 60.000 Hz용 Direct3D 핵"
+
+msgid "Custom gamut"
+msgstr "사용자 지정 색 영역"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "이 색 영역에 맞춰 톤 매핑: 디스플레이 자체의 원색"
+
+msgid "Pause while the lens moves"
+msgstr "렌즈가 움직이는 동안 일시 정지"
+
+msgid "Resume when the lens is ready"
+msgstr "렌즈가 준비되면 계속 재생"
+
+msgid "Brightness"
+msgstr "밝기"
+
+msgid "Contrast"
+msgstr "명암"
+
+msgid "Gamma processing"
+msgstr "감마 처리"
+
+msgid "Deinterlace when needed"
+msgstr "필요할 때 디인터레이스"
+
+msgid "If in doubt"
+msgstr "확실하지 않으면"
+
+msgid "Deinterlace"
+msgstr "디인터레이스"
+
+msgid "Don't deinterlace"
+msgstr "디인터레이스 안 함"
+
+msgid "Source type"
+msgstr "소스 유형"
+
+msgid "Detect automatically"
+msgstr "자동 감지"
+
+msgid "Film"
+msgstr "필름"
+
+msgid "Only look at the center of the picture"
+msgstr "화면 가운데만 보기"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "방송에는 좋고 애니메이션에는 나쁨"
+
+msgid "Reduce banding"
+msgstr "밴딩 줄이기"
+
+msgid "During fades in and out"
+msgstr "페이드 인 / 아웃 중"
+
+msgid "Reduce ringing"
+msgstr "링잉 줄이기"
+
+msgid "Dark halos around bright edges too"
+msgstr "밝은 가장자리의 어두운 테두리도"
+
+msgid "Reduce compression artifacts"
+msgstr "압축 노이즈 줄이기"
+
+msgid "Quality"
+msgstr "품질"
+
+msgid "Color channels too"
+msgstr "색 채널도"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "추가 부하가 없을 때만 (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "무작위 노이즈 줄이기"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "무작위는 노이즈가 더 많음. 오차 확산이 가장 좋지만 DirectX 11 그래픽 카드가 필요함"
+
+msgid "Colored noise"
+msgstr "컬러 노이즈"
+
+msgid "Change dither for every frame"
+msgstr "프레임마다 디더 바꾸기"
+
+msgid "Variant"
+msgstr "종류"
+
+msgid "Algorithm"
+msgstr "알고리즘"
+
+msgid "Sharpness"
+msgstr "선명도"
+
+msgid "Strength"
+msgstr "강도"
+
+msgid "Scale in sigmoidal light"
+msgstr "시그모이드 광에서 스케일"
+
+msgid "Scale in linear light"
+msgstr "선형 광에서 스케일"
+
+msgid "If any upscaling is needed"
+msgstr "확대가 필요하면"
+
+msgid "Always (supersampling)"
+msgstr "항상 (슈퍼샘플링)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "madVR이 이를 수행하려면 필요한 확대 비율"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "2배 확대 후에도 스케일이 더 필요할 때 사용"
+
+msgid "Doubling"
+msgstr "2배 확대"
+
+msgid "Luma doubling"
+msgstr "루마 2배 확대"
+
+msgid "Luma quadrupling"
+msgstr "루마 4배 확대"
+
+msgid "Chroma quality"
+msgstr "크로마 품질"
+
+msgid "Activate doubling"
+msgstr "2배 확대 사용 조건"
+
+msgid "Activate quadrupling"
+msgstr "4배 확대 사용 조건"
+
+msgid "More upscaling"
+msgstr "추가 업스케일"
+
+msgid "More downscaling"
+msgstr "추가 다운스케일"
+
+msgid "Artifact removal"
+msgstr "아티팩트 제거"
+
+msgid "Scaling"
+msgstr "스케일링"
+
+msgid "Chroma upscaling"
+msgstr "크로마 업스케일"
+
+msgid "Image upscaling"
+msgstr "영상 업스케일"
+
+msgid "Image downscaling"
+msgstr "영상 다운스케일"
+
+msgid "Rendering"
+msgstr "렌더링"
+
+msgid "Color & gamma"
+msgstr "색상 및 감마"
+
+msgid "normal"
+msgstr "보통"
+
+msgid "relaxed"
+msgstr "느슨하게"
+
+msgid "strict"
+msgstr "엄격하게"
+
+msgid "Like Image downscaling"
+msgstr "영상 다운스케일과 같게"
+
+msgid "Red x"
+msgstr "빨강 x"
+
+msgid "Red y"
+msgstr "빨강 y"
+
+msgid "Green x"
+msgstr "초록 x"
+
+msgid "Green y"
+msgstr "초록 y"
+
+msgid "Blue x"
+msgstr "파랑 x"
+
+msgid "Blue y"
+msgstr "파랑 y"
+
+msgid "Error diffusion 1"
+msgstr "오차 확산 1"
+
+msgid "Error diffusion 2"
+msgstr "오차 확산 2"
+
+msgid "Double again: low"
+msgstr "한 번 더 2배: 낮음"
+
+msgid "Double again: medium"
+msgstr "한 번 더 2배: 중간"
+
+msgid "Double again: high"
+msgstr "한 번 더 2배: 높음"
+
+msgid "Double again: very high"
+msgstr "한 번 더 2배: 매우 높음"
+
+msgid "Direct: low"
+msgstr "직접: 낮음"
+
+msgid "Direct: medium"
+msgstr "직접: 중간"
+
+msgid "Direct: high"
+msgstr "직접: 높음"
+
+msgid "Direct: very high"
+msgstr "직접: 매우 높음"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  디인터레이싱"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  아티팩트 제거"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  크로마 업스케일"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  영상 업스케일"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  영상 다운스케일"
+
+msgid "madVR  Dithering"
+msgstr "madVR  디더링"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  색상 및 감마"

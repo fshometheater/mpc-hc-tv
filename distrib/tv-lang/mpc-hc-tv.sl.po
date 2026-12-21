@@ -3242,3 +3242,267 @@ msgstr "Raztegni višino"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Stisni širino: enako veliko kot brez leče. Raztegni višino: toliko večje, kolikor leča poveča sliko"
+
+msgid "When playback starts"
+msgstr "Ko se predvajanje začne"
+
+msgid "When the player goes fullscreen"
+msgstr "Ko predvajalnik preide na cel zaslon"
+
+msgid "Restore the display mode"
+msgstr "Obnovi način prikaza"
+
+msgid "When the player closes"
+msgstr "Ko se predvajalnik zapre"
+
+msgid "When it leaves fullscreen"
+msgstr "Ko zapusti cel zaslon"
+
+msgid "Treat 25p films as 24p"
+msgstr "Filme 25p obravnavaj kot 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Potrebuje ReClock ali VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Trik Direct3D za 24,000 in 60,000 Hz"
+
+msgid "Custom gamut"
+msgstr "Lasten barvni obseg"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Preslika tone za ta obseg: osnovne barve samega zaslona"
+
+msgid "Pause while the lens moves"
+msgstr "Premor, ko se leča premika"
+
+msgid "Resume when the lens is ready"
+msgstr "Nadaljuj, ko je leča pripravljena"
+
+msgid "Brightness"
+msgstr "Svetlost"
+
+msgid "Contrast"
+msgstr "Kontrast"
+
+msgid "Gamma processing"
+msgstr "Obdelava game"
+
+msgid "Deinterlace when needed"
+msgstr "Odpravi prepletanje po potrebi"
+
+msgid "If in doubt"
+msgstr "V primeru dvoma"
+
+msgid "Deinterlace"
+msgstr "Odpravi prepletanje"
+
+msgid "Don't deinterlace"
+msgstr "Ne odpravi prepletanja"
+
+msgid "Source type"
+msgstr "Vrsta vira"
+
+msgid "Detect automatically"
+msgstr "Zaznaj samodejno"
+
+msgid "Film"
+msgstr "Film"
+
+msgid "Only look at the center of the picture"
+msgstr "Glej samo sredino slike"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Dobro za TV-oddaje, slabo za anime"
+
+msgid "Reduce banding"
+msgstr "Zmanjšaj pasove v prelivih"
+
+msgid "During fades in and out"
+msgstr "Med pojavljanjem in zatemnitvijo"
+
+msgid "Reduce ringing"
+msgstr "Zmanjšaj ringing"
+
+msgid "Dark halos around bright edges too"
+msgstr "Tudi temne obrobe ob svetlih robovih"
+
+msgid "Reduce compression artifacts"
+msgstr "Zmanjšaj napake stiskanja"
+
+msgid "Quality"
+msgstr "Kakovost"
+
+msgid "Color channels too"
+msgstr "Tudi barvne kanale"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Samo če je zastonj (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Zmanjšaj naključni šum"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Naključno ima več šuma; difuzija napake je najboljša, a potrebuje grafično kartico z DirectX 11"
+
+msgid "Colored noise"
+msgstr "Barvni šum"
+
+msgid "Change dither for every frame"
+msgstr "Spremeni trepetanje pri vsaki sličici"
+
+msgid "Variant"
+msgstr "Različica"
+
+msgid "Algorithm"
+msgstr "Algoritem"
+
+msgid "Sharpness"
+msgstr "Ostrina"
+
+msgid "Strength"
+msgstr "Moč"
+
+msgid "Scale in sigmoidal light"
+msgstr "Skaliraj v sigmoidni svetlobi"
+
+msgid "Scale in linear light"
+msgstr "Skaliraj v linearni svetlobi"
+
+msgid "If any upscaling is needed"
+msgstr "Če je potrebna kakršna koli povečava"
+
+msgid "Always (supersampling)"
+msgstr "Vedno (supervzorčenje)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Koliko je treba sliko povečati, da madVR to naredi"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Uporabi se, ko je po podvojitvi še treba skalirati"
+
+msgid "Doubling"
+msgstr "Podvojitev"
+
+msgid "Luma doubling"
+msgstr "Podvojitev lume"
+
+msgid "Luma quadrupling"
+msgstr "Početverjenje lume"
+
+msgid "Chroma quality"
+msgstr "Kakovost krome"
+
+msgid "Activate doubling"
+msgstr "Vklopi podvojitev"
+
+msgid "Activate quadrupling"
+msgstr "Vklopi početverjenje"
+
+msgid "More upscaling"
+msgstr "Nadaljnja povečava"
+
+msgid "More downscaling"
+msgstr "Nadaljnja pomanjšava"
+
+msgid "Artifact removal"
+msgstr "Odstranjevanje napak"
+
+msgid "Scaling"
+msgstr "Skaliranje"
+
+msgid "Chroma upscaling"
+msgstr "Povečava krome"
+
+msgid "Image upscaling"
+msgstr "Povečava slike"
+
+msgid "Image downscaling"
+msgstr "Pomanjšava slike"
+
+msgid "Rendering"
+msgstr "Upodabljanje"
+
+msgid "Color & gamma"
+msgstr "Barva in gama"
+
+msgid "normal"
+msgstr "običajna"
+
+msgid "relaxed"
+msgstr "blag"
+
+msgid "strict"
+msgstr "strog"
+
+msgid "Like Image downscaling"
+msgstr "Kot Pomanjšava slike"
+
+msgid "Red x"
+msgstr "Rdeča x"
+
+msgid "Red y"
+msgstr "Rdeča y"
+
+msgid "Green x"
+msgstr "Zelena x"
+
+msgid "Green y"
+msgstr "Zelena y"
+
+msgid "Blue x"
+msgstr "Modra x"
+
+msgid "Blue y"
+msgstr "Modra y"
+
+msgid "Error diffusion 1"
+msgstr "Difuzija napake 1"
+
+msgid "Error diffusion 2"
+msgstr "Difuzija napake 2"
+
+msgid "Double again: low"
+msgstr "Še enkrat podvoji: nizko"
+
+msgid "Double again: medium"
+msgstr "Še enkrat podvoji: srednje"
+
+msgid "Double again: high"
+msgstr "Še enkrat podvoji: visoko"
+
+msgid "Double again: very high"
+msgstr "Še enkrat podvoji: zelo visoko"
+
+msgid "Direct: low"
+msgstr "Neposredno: nizko"
+
+msgid "Direct: medium"
+msgstr "Neposredno: srednje"
+
+msgid "Direct: high"
+msgstr "Neposredno: visoko"
+
+msgid "Direct: very high"
+msgstr "Neposredno: zelo visoko"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Odpravljanje prepletanja"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Odstranjevanje napak"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Povečava krome"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Povečava slike"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Pomanjšava slike"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Trepetanje"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Barva in gama"

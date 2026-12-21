@@ -3242,3 +3242,267 @@ msgstr "Растянуть по высоте"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Сжать по ширине: того же размера, что и без линзы. Растянуть по высоте: больше настолько, насколько линза увеличивает изображение"
+
+msgid "When playback starts"
+msgstr "Когда начинается воспроизведение"
+
+msgid "When the player goes fullscreen"
+msgstr "Когда плеер переходит в полный экран"
+
+msgid "Restore the display mode"
+msgstr "Восстанавливать режим дисплея"
+
+msgid "When the player closes"
+msgstr "Когда плеер закрывается"
+
+msgid "When it leaves fullscreen"
+msgstr "Когда он выходит из полного экрана"
+
+msgid "Treat 25p films as 24p"
+msgstr "Считать фильмы 25p за 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Нужен ReClock или VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Хак Direct3D для 24,000 и 60,000 Гц"
+
+msgid "Custom gamut"
+msgstr "Свой цветовой охват"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Тональное отображение под этот охват: собственные основные цвета дисплея"
+
+msgid "Pause while the lens moves"
+msgstr "Пауза, пока линза движется"
+
+msgid "Resume when the lens is ready"
+msgstr "Продолжать, когда линза готова"
+
+msgid "Brightness"
+msgstr "Яркость"
+
+msgid "Contrast"
+msgstr "Контрастность"
+
+msgid "Gamma processing"
+msgstr "Обработка гаммы"
+
+msgid "Deinterlace when needed"
+msgstr "Деинтерлейсинг при необходимости"
+
+msgid "If in doubt"
+msgstr "Если есть сомнения"
+
+msgid "Deinterlace"
+msgstr "Делать деинтерлейсинг"
+
+msgid "Don't deinterlace"
+msgstr "Не делать деинтерлейсинг"
+
+msgid "Source type"
+msgstr "Тип источника"
+
+msgid "Detect automatically"
+msgstr "Определять автоматически"
+
+msgid "Film"
+msgstr "Фильм"
+
+msgid "Only look at the center of the picture"
+msgstr "Смотреть только на центр изображения"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Хорошо для телепередач, плохо для аниме"
+
+msgid "Reduce banding"
+msgstr "Уменьшать полосы на градиентах"
+
+msgid "During fades in and out"
+msgstr "При появлении и затухании"
+
+msgid "Reduce ringing"
+msgstr "Уменьшать рингинг"
+
+msgid "Dark halos around bright edges too"
+msgstr "Также тёмные ореолы вокруг ярких краёв"
+
+msgid "Reduce compression artifacts"
+msgstr "Уменьшать артефакты сжатия"
+
+msgid "Quality"
+msgstr "Качество"
+
+msgid "Color channels too"
+msgstr "Также цветовые каналы"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Только если это бесплатно (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Уменьшать случайный шум"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Случайный шумит сильнее; диффузия ошибки лучше всего, но нужна видеокарта с DirectX 11"
+
+msgid "Colored noise"
+msgstr "Цветной шум"
+
+msgid "Change dither for every frame"
+msgstr "Менять дизеринг в каждом кадре"
+
+msgid "Variant"
+msgstr "Вариант"
+
+msgid "Algorithm"
+msgstr "Алгоритм"
+
+msgid "Sharpness"
+msgstr "Резкость"
+
+msgid "Strength"
+msgstr "Сила"
+
+msgid "Scale in sigmoidal light"
+msgstr "Масштабировать в сигмоидальном свете"
+
+msgid "Scale in linear light"
+msgstr "Масштабировать в линейном свете"
+
+msgid "If any upscaling is needed"
+msgstr "Если нужно любое увеличение"
+
+msgid "Always (supersampling)"
+msgstr "Всегда (суперсэмплинг)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Насколько нужно увеличить изображение, чтобы madVR это сделал"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Если после удвоения ещё нужно масштабирование"
+
+msgid "Doubling"
+msgstr "Удвоение"
+
+msgid "Luma doubling"
+msgstr "Удвоение яркости"
+
+msgid "Luma quadrupling"
+msgstr "Учетверение яркости"
+
+msgid "Chroma quality"
+msgstr "Качество цветности"
+
+msgid "Activate doubling"
+msgstr "Включать удвоение"
+
+msgid "Activate quadrupling"
+msgstr "Включать учетверение"
+
+msgid "More upscaling"
+msgstr "Дальнейшее увеличение"
+
+msgid "More downscaling"
+msgstr "Дальнейшее уменьшение"
+
+msgid "Artifact removal"
+msgstr "Удаление артефактов"
+
+msgid "Scaling"
+msgstr "Масштабирование"
+
+msgid "Chroma upscaling"
+msgstr "Увеличение цветности"
+
+msgid "Image upscaling"
+msgstr "Увеличение изображения"
+
+msgid "Image downscaling"
+msgstr "Уменьшение изображения"
+
+msgid "Rendering"
+msgstr "Рендеринг"
+
+msgid "Color & gamma"
+msgstr "Цвет и гамма"
+
+msgid "normal"
+msgstr "обычное"
+
+msgid "relaxed"
+msgstr "мягкий"
+
+msgid "strict"
+msgstr "строгий"
+
+msgid "Like Image downscaling"
+msgstr "Как в «Уменьшение изображения»"
+
+msgid "Red x"
+msgstr "Красный x"
+
+msgid "Red y"
+msgstr "Красный y"
+
+msgid "Green x"
+msgstr "Зелёный x"
+
+msgid "Green y"
+msgstr "Зелёный y"
+
+msgid "Blue x"
+msgstr "Синий x"
+
+msgid "Blue y"
+msgstr "Синий y"
+
+msgid "Error diffusion 1"
+msgstr "Диффузия ошибки 1"
+
+msgid "Error diffusion 2"
+msgstr "Диффузия ошибки 2"
+
+msgid "Double again: low"
+msgstr "Удвоить снова: низкий"
+
+msgid "Double again: medium"
+msgstr "Удвоить снова: средний"
+
+msgid "Double again: high"
+msgstr "Удвоить снова: высокий"
+
+msgid "Double again: very high"
+msgstr "Удвоить снова: очень высокий"
+
+msgid "Direct: low"
+msgstr "Напрямую: низкий"
+
+msgid "Direct: medium"
+msgstr "Напрямую: средний"
+
+msgid "Direct: high"
+msgstr "Напрямую: высокий"
+
+msgid "Direct: very high"
+msgstr "Напрямую: очень высокий"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Деинтерлейсинг"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Удаление артефактов"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Увеличение цветности"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Увеличение изображения"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Уменьшение изображения"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Дизеринг"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Цвет и гамма"

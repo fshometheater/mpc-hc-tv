@@ -3242,3 +3242,267 @@ msgstr "Pidennä korkeutta"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Kavenna leveyttä: yhtä suuri kuin ilman linssiä. Pidennä korkeutta: niin paljon suurempi kuin linssi tekee kuvasta"
+
+msgid "When playback starts"
+msgstr "Kun toisto alkaa"
+
+msgid "When the player goes fullscreen"
+msgstr "Kun soitin siirtyy koko näyttöön"
+
+msgid "Restore the display mode"
+msgstr "Palauta näyttötila"
+
+msgid "When the player closes"
+msgstr "Kun soitin suljetaan"
+
+msgid "When it leaves fullscreen"
+msgstr "Kun se poistuu koko näytöstä"
+
+msgid "Treat 25p films as 24p"
+msgstr "Käsittele 25p-elokuvat 24p:nä"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Vaatii ReClockin tai VideoClockin"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Direct3D-kikka: 24,000 ja 60,000 Hz"
+
+msgid "Custom gamut"
+msgstr "Oma väriavaruus"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Sävykartoitus tälle avaruudelle: näytön omat päävärit"
+
+msgid "Pause while the lens moves"
+msgstr "Tauko, kun linssi liikkuu"
+
+msgid "Resume when the lens is ready"
+msgstr "Jatka, kun linssi on valmis"
+
+msgid "Brightness"
+msgstr "Kirkkaus"
+
+msgid "Contrast"
+msgstr "Kontrasti"
+
+msgid "Gamma processing"
+msgstr "Gammakäsittely"
+
+msgid "Deinterlace when needed"
+msgstr "Poista lomitus tarvittaessa"
+
+msgid "If in doubt"
+msgstr "Epäselvissä tapauksissa"
+
+msgid "Deinterlace"
+msgstr "Poista lomitus"
+
+msgid "Don't deinterlace"
+msgstr "Älä poista lomitusta"
+
+msgid "Source type"
+msgstr "Lähteen tyyppi"
+
+msgid "Detect automatically"
+msgstr "Tunnista automaattisesti"
+
+msgid "Film"
+msgstr "Elokuva"
+
+msgid "Only look at the center of the picture"
+msgstr "Katso vain kuvan keskiosaa"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Hyvä tv-lähetyksille, huono animelle"
+
+msgid "Reduce banding"
+msgstr "Vähennä väriraitoja"
+
+msgid "During fades in and out"
+msgstr "Häivytysten aikana"
+
+msgid "Reduce ringing"
+msgstr "Vähennä rengastumista"
+
+msgid "Dark halos around bright edges too"
+msgstr "Myös tummat kehät kirkkaissa reunoissa"
+
+msgid "Reduce compression artifacts"
+msgstr "Vähennä pakkausvirheitä"
+
+msgid "Quality"
+msgstr "Laatu"
+
+msgid "Color channels too"
+msgstr "Myös värikanavat"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Vain jos se on ilmaista (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Vähennä satunnaiskohinaa"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Satunnainen kohisee enemmän; virhediffuusio on paras, mutta vaatii DirectX 11 -näytönohjaimen"
+
+msgid "Colored noise"
+msgstr "Värillinen kohina"
+
+msgid "Change dither for every frame"
+msgstr "Vaihda ditheröinti joka kuvassa"
+
+msgid "Variant"
+msgstr "Muunnelma"
+
+msgid "Algorithm"
+msgstr "Algoritmi"
+
+msgid "Sharpness"
+msgstr "Terävyys"
+
+msgid "Strength"
+msgstr "Voimakkuus"
+
+msgid "Scale in sigmoidal light"
+msgstr "Skaalaa sigmoidisessa valossa"
+
+msgid "Scale in linear light"
+msgstr "Skaalaa lineaarisessa valossa"
+
+msgid "If any upscaling is needed"
+msgstr "Jos suurennusta tarvitaan"
+
+msgid "Always (supersampling)"
+msgstr "Aina (supersampling)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Kuinka paljon kuvaa on suurennettava, ennen kuin madVR tekee tämän"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Kun skaalausta tarvitaan vielä kahdentamisen jälkeen"
+
+msgid "Doubling"
+msgstr "Kahdennus"
+
+msgid "Luma doubling"
+msgstr "Luman kahdennus"
+
+msgid "Luma quadrupling"
+msgstr "Luman nelinkertaistus"
+
+msgid "Chroma quality"
+msgstr "Kroman laatu"
+
+msgid "Activate doubling"
+msgstr "Käytä kahdennusta"
+
+msgid "Activate quadrupling"
+msgstr "Käytä nelinkertaistusta"
+
+msgid "More upscaling"
+msgstr "Lisäsuurennus"
+
+msgid "More downscaling"
+msgstr "Lisäpienennys"
+
+msgid "Artifact removal"
+msgstr "Virheiden poisto"
+
+msgid "Scaling"
+msgstr "Skaalaus"
+
+msgid "Chroma upscaling"
+msgstr "Kroman suurennus"
+
+msgid "Image upscaling"
+msgstr "Kuvan suurennus"
+
+msgid "Image downscaling"
+msgstr "Kuvan pienennys"
+
+msgid "Rendering"
+msgstr "Renderöinti"
+
+msgid "Color & gamma"
+msgstr "Värit ja gamma"
+
+msgid "normal"
+msgstr "normaali"
+
+msgid "relaxed"
+msgstr "väljä"
+
+msgid "strict"
+msgstr "tiukka"
+
+msgid "Like Image downscaling"
+msgstr "Kuten Kuvan pienennys"
+
+msgid "Red x"
+msgstr "Punainen x"
+
+msgid "Red y"
+msgstr "Punainen y"
+
+msgid "Green x"
+msgstr "Vihreä x"
+
+msgid "Green y"
+msgstr "Vihreä y"
+
+msgid "Blue x"
+msgstr "Sininen x"
+
+msgid "Blue y"
+msgstr "Sininen y"
+
+msgid "Error diffusion 1"
+msgstr "Virhediffuusio 1"
+
+msgid "Error diffusion 2"
+msgstr "Virhediffuusio 2"
+
+msgid "Double again: low"
+msgstr "Kahdenna uudelleen: matala"
+
+msgid "Double again: medium"
+msgstr "Kahdenna uudelleen: keskitaso"
+
+msgid "Double again: high"
+msgstr "Kahdenna uudelleen: korkea"
+
+msgid "Double again: very high"
+msgstr "Kahdenna uudelleen: erittäin korkea"
+
+msgid "Direct: low"
+msgstr "Suoraan: matala"
+
+msgid "Direct: medium"
+msgstr "Suoraan: keskitaso"
+
+msgid "Direct: high"
+msgstr "Suoraan: korkea"
+
+msgid "Direct: very high"
+msgstr "Suoraan: erittäin korkea"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Lomituksen poisto"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Virheiden poisto"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Kroman suurennus"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Kuvan suurennus"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Kuvan pienennys"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Ditheröinti"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Värit ja gamma"

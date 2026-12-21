@@ -3242,3 +3242,267 @@ msgstr "উচ্চতা বাড়ান"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "প্রস্থ চাপুন: লেন্স ছাড়া যত বড় ততটাই। উচ্চতা বাড়ান: লেন্স ছবিকে যতটা বড় করে ততটাই বড়"
+
+msgid "When playback starts"
+msgstr "প্লেব্যাক শুরু হলে"
+
+msgid "When the player goes fullscreen"
+msgstr "প্লেয়ার পূর্ণ পর্দায় গেলে"
+
+msgid "Restore the display mode"
+msgstr "ডিসপ্লে মোড ফিরিয়ে আনুন"
+
+msgid "When the player closes"
+msgstr "প্লেয়ার বন্ধ হলে"
+
+msgid "When it leaves fullscreen"
+msgstr "পূর্ণ পর্দা ছাড়লে"
+
+msgid "Treat 25p films as 24p"
+msgstr "25p চলচ্চিত্রকে 24p ধরুন"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "ReClock বা VideoClock লাগবে"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "24.000 ও 60.000 Hz-এর জন্য Direct3D কৌশল"
+
+msgid "Custom gamut"
+msgstr "নিজস্ব রঙের পরিসর"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "এই পরিসরের জন্য টোন ম্যাপ করে: ডিসপ্লের নিজস্ব মূল রঙ"
+
+msgid "Pause while the lens moves"
+msgstr "লেন্স নড়ার সময় বিরতি"
+
+msgid "Resume when the lens is ready"
+msgstr "লেন্স প্রস্তুত হলে আবার চালু"
+
+msgid "Brightness"
+msgstr "উজ্জ্বলতা"
+
+msgid "Contrast"
+msgstr "কনট্রাস্ট"
+
+msgid "Gamma processing"
+msgstr "গামা প্রক্রিয়াকরণ"
+
+msgid "Deinterlace when needed"
+msgstr "প্রয়োজনে ডিইন্টারলেস করুন"
+
+msgid "If in doubt"
+msgstr "সন্দেহ হলে"
+
+msgid "Deinterlace"
+msgstr "ডিইন্টারলেস করুন"
+
+msgid "Don't deinterlace"
+msgstr "ডিইন্টারলেস করবেন না"
+
+msgid "Source type"
+msgstr "উৎসের ধরন"
+
+msgid "Detect automatically"
+msgstr "স্বয়ংক্রিয়ভাবে শনাক্ত"
+
+msgid "Film"
+msgstr "চলচ্চিত্র"
+
+msgid "Only look at the center of the picture"
+msgstr "শুধু ছবির মাঝখান দেখুন"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "সম্প্রচারের জন্য ভালো, অ্যানিমের জন্য খারাপ"
+
+msgid "Reduce banding"
+msgstr "ব্যান্ডিং কমান"
+
+msgid "During fades in and out"
+msgstr "ফেড ইন ও আউটের সময়"
+
+msgid "Reduce ringing"
+msgstr "রিংগিং কমান"
+
+msgid "Dark halos around bright edges too"
+msgstr "উজ্জ্বল প্রান্তের চারপাশের গাঢ় বলয়ও"
+
+msgid "Reduce compression artifacts"
+msgstr "সংকোচনের ত্রুটি কমান"
+
+msgid "Quality"
+msgstr "মান"
+
+msgid "Color channels too"
+msgstr "রঙের চ্যানেলও"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "শুধু বাড়তি খরচ না হলে (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "এলোমেলো নয়েজ কমান"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "এলোমেলোতে নয়েজ বেশি; এরর ডিফিউশন সেরা, তবে DirectX 11 গ্রাফিক্স কার্ড লাগে"
+
+msgid "Colored noise"
+msgstr "রঙিন নয়েজ"
+
+msgid "Change dither for every frame"
+msgstr "প্রতি ফ্রেমে ডিদার বদলান"
+
+msgid "Variant"
+msgstr "ধরন"
+
+msgid "Algorithm"
+msgstr "অ্যালগরিদম"
+
+msgid "Sharpness"
+msgstr "তীক্ষ্ণতা"
+
+msgid "Strength"
+msgstr "মাত্রা"
+
+msgid "Scale in sigmoidal light"
+msgstr "সিগময়েডাল আলোয় স্কেল করুন"
+
+msgid "Scale in linear light"
+msgstr "লিনিয়ার আলোয় স্কেল করুন"
+
+msgid "If any upscaling is needed"
+msgstr "কোনো আপস্কেলিং লাগলেই"
+
+msgid "Always (supersampling)"
+msgstr "সবসময় (সুপারস্যাম্পলিং)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "ছবি কতটা বড় করতে হলে madVR এটি করবে"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "দ্বিগুণ করার পরও স্কেলিং লাগলে ব্যবহৃত হয়"
+
+msgid "Doubling"
+msgstr "দ্বিগুণ করা"
+
+msgid "Luma doubling"
+msgstr "লুমা দ্বিগুণ"
+
+msgid "Luma quadrupling"
+msgstr "লুমা চারগুণ"
+
+msgid "Chroma quality"
+msgstr "ক্রোমার মান"
+
+msgid "Activate doubling"
+msgstr "দ্বিগুণ চালু করুন"
+
+msgid "Activate quadrupling"
+msgstr "চারগুণ চালু করুন"
+
+msgid "More upscaling"
+msgstr "আরও আপস্কেলিং"
+
+msgid "More downscaling"
+msgstr "আরও ডাউনস্কেলিং"
+
+msgid "Artifact removal"
+msgstr "ত্রুটি অপসারণ"
+
+msgid "Scaling"
+msgstr "স্কেলিং"
+
+msgid "Chroma upscaling"
+msgstr "ক্রোমা আপস্কেলিং"
+
+msgid "Image upscaling"
+msgstr "ছবি আপস্কেলিং"
+
+msgid "Image downscaling"
+msgstr "ছবি ডাউনস্কেলিং"
+
+msgid "Rendering"
+msgstr "রেন্ডারিং"
+
+msgid "Color & gamma"
+msgstr "রঙ ও গামা"
+
+msgid "normal"
+msgstr "সাধারণ"
+
+msgid "relaxed"
+msgstr "শিথিল"
+
+msgid "strict"
+msgstr "কঠোর"
+
+msgid "Like Image downscaling"
+msgstr "ছবি ডাউনস্কেলিংয়ের মতো"
+
+msgid "Red x"
+msgstr "লাল x"
+
+msgid "Red y"
+msgstr "লাল y"
+
+msgid "Green x"
+msgstr "সবুজ x"
+
+msgid "Green y"
+msgstr "সবুজ y"
+
+msgid "Blue x"
+msgstr "নীল x"
+
+msgid "Blue y"
+msgstr "নীল y"
+
+msgid "Error diffusion 1"
+msgstr "এরর ডিফিউশন 1"
+
+msgid "Error diffusion 2"
+msgstr "এরর ডিফিউশন 2"
+
+msgid "Double again: low"
+msgstr "আবার দ্বিগুণ: নিম্ন"
+
+msgid "Double again: medium"
+msgstr "আবার দ্বিগুণ: মাঝারি"
+
+msgid "Double again: high"
+msgstr "আবার দ্বিগুণ: উচ্চ"
+
+msgid "Double again: very high"
+msgstr "আবার দ্বিগুণ: খুব উচ্চ"
+
+msgid "Direct: low"
+msgstr "সরাসরি: নিম্ন"
+
+msgid "Direct: medium"
+msgstr "সরাসরি: মাঝারি"
+
+msgid "Direct: high"
+msgstr "সরাসরি: উচ্চ"
+
+msgid "Direct: very high"
+msgstr "সরাসরি: খুব উচ্চ"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  ডিইন্টারলেসিং"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  ত্রুটি অপসারণ"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  ক্রোমা আপস্কেলিং"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  ছবি আপস্কেলিং"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  ছবি ডাউনস্কেলিং"
+
+msgid "madVR  Dithering"
+msgstr "madVR  ডিদারিং"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  রঙ ও গামা"

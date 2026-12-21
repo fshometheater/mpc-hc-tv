@@ -3242,3 +3242,267 @@ msgstr "مدّ الارتفاع"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "ضغط العرض: بالحجم نفسه كما بدون العدسة. مدّ الارتفاع: أكبر بقدر ما تكبّر العدسة الصورة"
+
+msgid "When playback starts"
+msgstr "عند بدء التشغيل"
+
+msgid "When the player goes fullscreen"
+msgstr "عند انتقال المشغّل إلى ملء الشاشة"
+
+msgid "Restore the display mode"
+msgstr "استعادة وضع العرض"
+
+msgid "When the player closes"
+msgstr "عند إغلاق المشغّل"
+
+msgid "When it leaves fullscreen"
+msgstr "عند مغادرة ملء الشاشة"
+
+msgid "Treat 25p films as 24p"
+msgstr "معاملة أفلام 25p على أنها 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "يتطلب ReClock أو VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "تعديل Direct3D لترددَي 24.000 و60.000 هرتز"
+
+msgid "Custom gamut"
+msgstr "نطاق ألوان مخصص"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "يحوّل النغمات لهذا النطاق: الألوان الأساسية للشاشة نفسها"
+
+msgid "Pause while the lens moves"
+msgstr "إيقاف مؤقت أثناء تحرك العدسة"
+
+msgid "Resume when the lens is ready"
+msgstr "متابعة عندما تصبح العدسة جاهزة"
+
+msgid "Brightness"
+msgstr "السطوع"
+
+msgid "Contrast"
+msgstr "التباين"
+
+msgid "Gamma processing"
+msgstr "معالجة غاما"
+
+msgid "Deinterlace when needed"
+msgstr "إزالة التشابك عند الحاجة"
+
+msgid "If in doubt"
+msgstr "عند الشك"
+
+msgid "Deinterlace"
+msgstr "إزالة التشابك"
+
+msgid "Don't deinterlace"
+msgstr "عدم إزالة التشابك"
+
+msgid "Source type"
+msgstr "نوع المصدر"
+
+msgid "Detect automatically"
+msgstr "كشف تلقائي"
+
+msgid "Film"
+msgstr "فيلم"
+
+msgid "Only look at the center of the picture"
+msgstr "النظر إلى وسط الصورة فقط"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "جيد للبث التلفزيوني، سيئ للأنمي"
+
+msgid "Reduce banding"
+msgstr "تقليل التدرّج الشريطي"
+
+msgid "During fades in and out"
+msgstr "أثناء الظهور والتلاشي"
+
+msgid "Reduce ringing"
+msgstr "تقليل الرنين"
+
+msgid "Dark halos around bright edges too"
+msgstr "الهالات الداكنة حول الحواف الساطعة أيضًا"
+
+msgid "Reduce compression artifacts"
+msgstr "تقليل تشوهات الضغط"
+
+msgid "Quality"
+msgstr "الجودة"
+
+msgid "Color channels too"
+msgstr "قنوات اللون أيضًا"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "فقط إذا كان مجانيًا (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "تقليل الضوضاء العشوائية"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "العشوائي أكثر ضوضاء؛ نشر الخطأ هو الأفضل لكنه يحتاج إلى بطاقة رسومات DirectX 11"
+
+msgid "Colored noise"
+msgstr "ضوضاء ملوّنة"
+
+msgid "Change dither for every frame"
+msgstr "تغيير التنعيم في كل إطار"
+
+msgid "Variant"
+msgstr "النوع"
+
+msgid "Algorithm"
+msgstr "الخوارزمية"
+
+msgid "Sharpness"
+msgstr "الحدّة"
+
+msgid "Strength"
+msgstr "القوة"
+
+msgid "Scale in sigmoidal light"
+msgstr "التحجيم في الضوء السيني"
+
+msgid "Scale in linear light"
+msgstr "التحجيم في الضوء الخطي"
+
+msgid "If any upscaling is needed"
+msgstr "إذا لزم أي تكبير"
+
+msgid "Always (supersampling)"
+msgstr "دائمًا (عينات فائقة)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "مقدار التكبير اللازم للصورة قبل أن يفعل madVR ذلك"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "يُستخدم عندما يلزم تحجيم إضافي بعد المضاعفة"
+
+msgid "Doubling"
+msgstr "المضاعفة"
+
+msgid "Luma doubling"
+msgstr "مضاعفة اللوما"
+
+msgid "Luma quadrupling"
+msgstr "مضاعفة اللوما أربع مرات"
+
+msgid "Chroma quality"
+msgstr "جودة الكروما"
+
+msgid "Activate doubling"
+msgstr "تفعيل المضاعفة"
+
+msgid "Activate quadrupling"
+msgstr "تفعيل المضاعفة الرباعية"
+
+msgid "More upscaling"
+msgstr "تكبير إضافي"
+
+msgid "More downscaling"
+msgstr "تصغير إضافي"
+
+msgid "Artifact removal"
+msgstr "إزالة التشوهات"
+
+msgid "Scaling"
+msgstr "التحجيم"
+
+msgid "Chroma upscaling"
+msgstr "تكبير الكروما"
+
+msgid "Image upscaling"
+msgstr "تكبير الصورة"
+
+msgid "Image downscaling"
+msgstr "تصغير الصورة"
+
+msgid "Rendering"
+msgstr "العرض النهائي"
+
+msgid "Color & gamma"
+msgstr "اللون وغاما"
+
+msgid "normal"
+msgstr "عادية"
+
+msgid "relaxed"
+msgstr "مخفف"
+
+msgid "strict"
+msgstr "صارم"
+
+msgid "Like Image downscaling"
+msgstr "مثل تصغير الصورة"
+
+msgid "Red x"
+msgstr "أحمر x"
+
+msgid "Red y"
+msgstr "أحمر y"
+
+msgid "Green x"
+msgstr "أخضر x"
+
+msgid "Green y"
+msgstr "أخضر y"
+
+msgid "Blue x"
+msgstr "أزرق x"
+
+msgid "Blue y"
+msgstr "أزرق y"
+
+msgid "Error diffusion 1"
+msgstr "نشر الخطأ 1"
+
+msgid "Error diffusion 2"
+msgstr "نشر الخطأ 2"
+
+msgid "Double again: low"
+msgstr "مضاعفة ثانية: منخفض"
+
+msgid "Double again: medium"
+msgstr "مضاعفة ثانية: متوسط"
+
+msgid "Double again: high"
+msgstr "مضاعفة ثانية: مرتفع"
+
+msgid "Double again: very high"
+msgstr "مضاعفة ثانية: عالٍ جدًا"
+
+msgid "Direct: low"
+msgstr "مباشر: منخفض"
+
+msgid "Direct: medium"
+msgstr "مباشر: متوسط"
+
+msgid "Direct: high"
+msgstr "مباشر: مرتفع"
+
+msgid "Direct: very high"
+msgstr "مباشر: عالٍ جدًا"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  إزالة التشابك"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  إزالة التشوهات"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  تكبير الكروما"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  تكبير الصورة"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  تصغير الصورة"
+
+msgid "madVR  Dithering"
+msgstr "madVR  التنعيم اللوني"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  اللون وغاما"

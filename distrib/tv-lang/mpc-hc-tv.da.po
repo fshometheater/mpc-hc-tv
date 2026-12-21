@@ -3242,3 +3242,267 @@ msgstr "Forlæng højden"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Pres bredden: lige så stort som uden linsen. Forlæng højden: lige så meget større, som linsen gør billedet"
+
+msgid "When playback starts"
+msgstr "Når afspilningen starter"
+
+msgid "When the player goes fullscreen"
+msgstr "Når afspilleren går i fuld skærm"
+
+msgid "Restore the display mode"
+msgstr "Gendan skærmtilstanden"
+
+msgid "When the player closes"
+msgstr "Når afspilleren lukkes"
+
+msgid "When it leaves fullscreen"
+msgstr "Når den forlader fuld skærm"
+
+msgid "Treat 25p films as 24p"
+msgstr "Behandl 25p-film som 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Kræver ReClock eller VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Direct3D-hack til 24,000 og 60,000 Hz"
+
+msgid "Custom gamut"
+msgstr "Eget farverum"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Tonemapper til dette farverum: skærmens egne primærfarver"
+
+msgid "Pause while the lens moves"
+msgstr "Pause, mens linsen flytter sig"
+
+msgid "Resume when the lens is ready"
+msgstr "Fortsæt, når linsen er klar"
+
+msgid "Brightness"
+msgstr "Lysstyrke"
+
+msgid "Contrast"
+msgstr "Kontrast"
+
+msgid "Gamma processing"
+msgstr "Gammabehandling"
+
+msgid "Deinterlace when needed"
+msgstr "Deinterlace efter behov"
+
+msgid "If in doubt"
+msgstr "I tvivlstilfælde"
+
+msgid "Deinterlace"
+msgstr "Deinterlace"
+
+msgid "Don't deinterlace"
+msgstr "Deinterlace ikke"
+
+msgid "Source type"
+msgstr "Kildetype"
+
+msgid "Detect automatically"
+msgstr "Registrer automatisk"
+
+msgid "Film"
+msgstr "Film"
+
+msgid "Only look at the center of the picture"
+msgstr "Se kun på midten af billedet"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Godt til tv-udsendelser, skidt til anime"
+
+msgid "Reduce banding"
+msgstr "Reducer striber i farveovergange"
+
+msgid "During fades in and out"
+msgstr "Under ind- og udtoning"
+
+msgid "Reduce ringing"
+msgstr "Reducer ringing"
+
+msgid "Dark halos around bright edges too"
+msgstr "Også mørke glorier om lyse kanter"
+
+msgid "Reduce compression artifacts"
+msgstr "Reducer kompressionsartefakter"
+
+msgid "Quality"
+msgstr "Kvalitet"
+
+msgid "Color channels too"
+msgstr "Også farvekanalerne"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Kun hvis det er gratis (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Reducer tilfældig støj"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Tilfældig støjer mere; fejldiffusion er bedst, men kræver et DirectX 11-grafikkort"
+
+msgid "Colored noise"
+msgstr "Farvet støj"
+
+msgid "Change dither for every frame"
+msgstr "Skift dithering for hvert billede"
+
+msgid "Variant"
+msgstr "Variant"
+
+msgid "Algorithm"
+msgstr "Algoritme"
+
+msgid "Sharpness"
+msgstr "Skarphed"
+
+msgid "Strength"
+msgstr "Styrke"
+
+msgid "Scale in sigmoidal light"
+msgstr "Skaler i sigmoidalt lys"
+
+msgid "Scale in linear light"
+msgstr "Skaler i lineært lys"
+
+msgid "If any upscaling is needed"
+msgstr "Hvis der kræves opskalering"
+
+msgid "Always (supersampling)"
+msgstr "Altid (supersampling)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Hvor meget billedet skal forstørres, før madVR gør dette"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Bruges, når der stadig skal skaleres efter fordobling"
+
+msgid "Doubling"
+msgstr "Fordobling"
+
+msgid "Luma doubling"
+msgstr "Lumafordobling"
+
+msgid "Luma quadrupling"
+msgstr "Lumafirdobling"
+
+msgid "Chroma quality"
+msgstr "Chromakvalitet"
+
+msgid "Activate doubling"
+msgstr "Aktivér fordobling"
+
+msgid "Activate quadrupling"
+msgstr "Aktivér firdobling"
+
+msgid "More upscaling"
+msgstr "Mere opskalering"
+
+msgid "More downscaling"
+msgstr "Mere nedskalering"
+
+msgid "Artifact removal"
+msgstr "Fjernelse af artefakter"
+
+msgid "Scaling"
+msgstr "Skalering"
+
+msgid "Chroma upscaling"
+msgstr "Chromaopskalering"
+
+msgid "Image upscaling"
+msgstr "Billedopskalering"
+
+msgid "Image downscaling"
+msgstr "Billednedskalering"
+
+msgid "Rendering"
+msgstr "Rendering"
+
+msgid "Color & gamma"
+msgstr "Farve og gamma"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "relaxed"
+msgstr "lempelig"
+
+msgid "strict"
+msgstr "streng"
+
+msgid "Like Image downscaling"
+msgstr "Som Billednedskalering"
+
+msgid "Red x"
+msgstr "Rød x"
+
+msgid "Red y"
+msgstr "Rød y"
+
+msgid "Green x"
+msgstr "Grøn x"
+
+msgid "Green y"
+msgstr "Grøn y"
+
+msgid "Blue x"
+msgstr "Blå x"
+
+msgid "Blue y"
+msgstr "Blå y"
+
+msgid "Error diffusion 1"
+msgstr "Fejldiffusion 1"
+
+msgid "Error diffusion 2"
+msgstr "Fejldiffusion 2"
+
+msgid "Double again: low"
+msgstr "Fordobl igen: lav"
+
+msgid "Double again: medium"
+msgstr "Fordobl igen: mellem"
+
+msgid "Double again: high"
+msgstr "Fordobl igen: høj"
+
+msgid "Double again: very high"
+msgstr "Fordobl igen: meget høj"
+
+msgid "Direct: low"
+msgstr "Direkte: lav"
+
+msgid "Direct: medium"
+msgstr "Direkte: mellem"
+
+msgid "Direct: high"
+msgstr "Direkte: høj"
+
+msgid "Direct: very high"
+msgstr "Direkte: meget høj"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Deinterlacing"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Fjernelse af artefakter"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Chromaopskalering"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Billedopskalering"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Billednedskalering"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Dithering"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Farve og gamma"

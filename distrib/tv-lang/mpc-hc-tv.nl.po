@@ -3242,3 +3242,267 @@ msgstr "Hoogte uitrekken"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Breedte samendrukken: even groot als zonder lens. Hoogte uitrekken: zoveel groter als de lens het beeld maakt"
+
+msgid "When playback starts"
+msgstr "Als het afspelen begint"
+
+msgid "When the player goes fullscreen"
+msgstr "Als de speler naar volledig scherm gaat"
+
+msgid "Restore the display mode"
+msgstr "Weergavemodus herstellen"
+
+msgid "When the player closes"
+msgstr "Als de speler sluit"
+
+msgid "When it leaves fullscreen"
+msgstr "Als hij volledig scherm verlaat"
+
+msgid "Treat 25p films as 24p"
+msgstr "25p-films als 24p behandelen"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Vereist ReClock of VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Direct3D-hack voor 24,000 en 60,000 Hz"
+
+msgid "Custom gamut"
+msgstr "Eigen kleurbereik"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Tonemapping voor dit bereik: de eigen primaire kleuren van het scherm"
+
+msgid "Pause while the lens moves"
+msgstr "Pauzeren terwijl de lens beweegt"
+
+msgid "Resume when the lens is ready"
+msgstr "Hervatten als de lens klaar is"
+
+msgid "Brightness"
+msgstr "Helderheid"
+
+msgid "Contrast"
+msgstr "Contrast"
+
+msgid "Gamma processing"
+msgstr "Gammaverwerking"
+
+msgid "Deinterlace when needed"
+msgstr "Deinterlacen indien nodig"
+
+msgid "If in doubt"
+msgstr "Bij twijfel"
+
+msgid "Deinterlace"
+msgstr "Deinterlacen"
+
+msgid "Don't deinterlace"
+msgstr "Niet deinterlacen"
+
+msgid "Source type"
+msgstr "Soort bron"
+
+msgid "Detect automatically"
+msgstr "Automatisch detecteren"
+
+msgid "Film"
+msgstr "Film"
+
+msgid "Only look at the center of the picture"
+msgstr "Alleen naar het midden van het beeld kijken"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Goed voor tv-uitzendingen, slecht voor anime"
+
+msgid "Reduce banding"
+msgstr "Banding verminderen"
+
+msgid "During fades in and out"
+msgstr "Tijdens in- en uitfaden"
+
+msgid "Reduce ringing"
+msgstr "Ringing verminderen"
+
+msgid "Dark halos around bright edges too"
+msgstr "Ook donkere halo's rond lichte randen"
+
+msgid "Reduce compression artifacts"
+msgstr "Compressiefouten verminderen"
+
+msgid "Quality"
+msgstr "Kwaliteit"
+
+msgid "Color channels too"
+msgstr "Ook de kleurkanalen"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Alleen als het gratis is (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Willekeurige ruis verminderen"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Willekeurig geeft meer ruis; foutdiffusie is het best, maar vereist een DirectX 11-videokaart"
+
+msgid "Colored noise"
+msgstr "Gekleurde ruis"
+
+msgid "Change dither for every frame"
+msgstr "Dithering bij elk beeld wijzigen"
+
+msgid "Variant"
+msgstr "Variant"
+
+msgid "Algorithm"
+msgstr "Algoritme"
+
+msgid "Sharpness"
+msgstr "Scherpte"
+
+msgid "Strength"
+msgstr "Sterkte"
+
+msgid "Scale in sigmoidal light"
+msgstr "Schalen in sigmoïdaal licht"
+
+msgid "Scale in linear light"
+msgstr "Schalen in lineair licht"
+
+msgid "If any upscaling is needed"
+msgstr "Als opschalen nodig is"
+
+msgid "Always (supersampling)"
+msgstr "Altijd (supersampling)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Hoeveel het beeld vergroot moet worden voordat madVR dit doet"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Gebruikt als er na het verdubbelen nog geschaald moet worden"
+
+msgid "Doubling"
+msgstr "Verdubbelen"
+
+msgid "Luma doubling"
+msgstr "Luma verdubbelen"
+
+msgid "Luma quadrupling"
+msgstr "Luma verviervoudigen"
+
+msgid "Chroma quality"
+msgstr "Chromakwaliteit"
+
+msgid "Activate doubling"
+msgstr "Verdubbelen activeren"
+
+msgid "Activate quadrupling"
+msgstr "Verviervoudigen activeren"
+
+msgid "More upscaling"
+msgstr "Verder opschalen"
+
+msgid "More downscaling"
+msgstr "Verder neerschalen"
+
+msgid "Artifact removal"
+msgstr "Beeldfouten verwijderen"
+
+msgid "Scaling"
+msgstr "Schalen"
+
+msgid "Chroma upscaling"
+msgstr "Chroma opschalen"
+
+msgid "Image upscaling"
+msgstr "Beeld opschalen"
+
+msgid "Image downscaling"
+msgstr "Beeld neerschalen"
+
+msgid "Rendering"
+msgstr "Rendering"
+
+msgid "Color & gamma"
+msgstr "Kleur en gamma"
+
+msgid "normal"
+msgstr "normaal"
+
+msgid "relaxed"
+msgstr "soepel"
+
+msgid "strict"
+msgstr "streng"
+
+msgid "Like Image downscaling"
+msgstr "Zoals Beeld neerschalen"
+
+msgid "Red x"
+msgstr "Rood x"
+
+msgid "Red y"
+msgstr "Rood y"
+
+msgid "Green x"
+msgstr "Groen x"
+
+msgid "Green y"
+msgstr "Groen y"
+
+msgid "Blue x"
+msgstr "Blauw x"
+
+msgid "Blue y"
+msgstr "Blauw y"
+
+msgid "Error diffusion 1"
+msgstr "Foutdiffusie 1"
+
+msgid "Error diffusion 2"
+msgstr "Foutdiffusie 2"
+
+msgid "Double again: low"
+msgstr "Nogmaals verdubbelen: laag"
+
+msgid "Double again: medium"
+msgstr "Nogmaals verdubbelen: middel"
+
+msgid "Double again: high"
+msgstr "Nogmaals verdubbelen: hoog"
+
+msgid "Double again: very high"
+msgstr "Nogmaals verdubbelen: zeer hoog"
+
+msgid "Direct: low"
+msgstr "Direct: laag"
+
+msgid "Direct: medium"
+msgstr "Direct: middel"
+
+msgid "Direct: high"
+msgstr "Direct: hoog"
+
+msgid "Direct: very high"
+msgstr "Direct: zeer hoog"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Deinterlacing"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Beeldfouten verwijderen"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Chroma opschalen"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Beeld opschalen"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Beeld neerschalen"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Dithering"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Kleur en gamma"

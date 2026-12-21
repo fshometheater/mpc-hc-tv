@@ -3242,3 +3242,267 @@ msgstr "Ištempti aukštį"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Suspausti plotį: tokio pat dydžio kaip be objektyvo. Ištempti aukštį: tiek didesnis, kiek objektyvas padidina vaizdą"
+
+msgid "When playback starts"
+msgstr "Pradėjus leisti"
+
+msgid "When the player goes fullscreen"
+msgstr "Leistuvui perėjus į visą ekraną"
+
+msgid "Restore the display mode"
+msgstr "Atkurti rodymo režimą"
+
+msgid "When the player closes"
+msgstr "Uždarius leistuvą"
+
+msgid "When it leaves fullscreen"
+msgstr "Išėjus iš viso ekrano"
+
+msgid "Treat 25p films as 24p"
+msgstr "25p filmus laikyti 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Reikia „ReClock“ arba „VideoClock“"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Direct3D triukas 24,000 ir 60,000 Hz"
+
+msgid "Custom gamut"
+msgstr "Savas spalvų diapazonas"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Tonus pritaiko šiam diapazonui: paties ekrano pirminėms spalvoms"
+
+msgid "Pause while the lens moves"
+msgstr "Pristabdyti, kol objektyvas juda"
+
+msgid "Resume when the lens is ready"
+msgstr "Tęsti, kai objektyvas paruoštas"
+
+msgid "Brightness"
+msgstr "Ryškumas"
+
+msgid "Contrast"
+msgstr "Kontrastas"
+
+msgid "Gamma processing"
+msgstr "Gamos apdorojimas"
+
+msgid "Deinterlace when needed"
+msgstr "Šalinti pynimą prireikus"
+
+msgid "If in doubt"
+msgstr "Jei abejojama"
+
+msgid "Deinterlace"
+msgstr "Šalinti pynimą"
+
+msgid "Don't deinterlace"
+msgstr "Nešalinti pynimo"
+
+msgid "Source type"
+msgstr "Šaltinio tipas"
+
+msgid "Detect automatically"
+msgstr "Aptikti automatiškai"
+
+msgid "Film"
+msgstr "Filmas"
+
+msgid "Only look at the center of the picture"
+msgstr "Žiūrėti tik į vaizdo centrą"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Tinka transliacijoms, netinka anime"
+
+msgid "Reduce banding"
+msgstr "Mažinti juostas perėjimuose"
+
+msgid "During fades in and out"
+msgstr "Vaizdui atsirandant ir gęstant"
+
+msgid "Reduce ringing"
+msgstr "Mažinti „ringing“"
+
+msgid "Dark halos around bright edges too"
+msgstr "Ir tamsius apvadus prie šviesių kraštų"
+
+msgid "Reduce compression artifacts"
+msgstr "Mažinti glaudinimo defektus"
+
+msgid "Quality"
+msgstr "Kokybė"
+
+msgid "Color channels too"
+msgstr "Ir spalvų kanalus"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Tik jei tai nieko nekainuoja (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Mažinti atsitiktinį triukšmą"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Atsitiktinis triukšmingesnis; klaidos sklaida geriausia, bet reikia DirectX 11 vaizdo plokštės"
+
+msgid "Colored noise"
+msgstr "Spalvotas triukšmas"
+
+msgid "Change dither for every frame"
+msgstr "Keisti ditheringą kas kadrą"
+
+msgid "Variant"
+msgstr "Variantas"
+
+msgid "Algorithm"
+msgstr "Algoritmas"
+
+msgid "Sharpness"
+msgstr "Ryškumas (aštrumas)"
+
+msgid "Strength"
+msgstr "Stiprumas"
+
+msgid "Scale in sigmoidal light"
+msgstr "Keisti mastelį sigmoidinėje šviesoje"
+
+msgid "Scale in linear light"
+msgstr "Keisti mastelį linijinėje šviesoje"
+
+msgid "If any upscaling is needed"
+msgstr "Jei reikia bet kokio didinimo"
+
+msgid "Always (supersampling)"
+msgstr "Visada (supersampling)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Kiek reikia padidinti vaizdą, kad madVR tai darytų"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Kai padvigubinus dar reikia keisti mastelį"
+
+msgid "Doubling"
+msgstr "Dvigubinimas"
+
+msgid "Luma doubling"
+msgstr "Luma dvigubinimas"
+
+msgid "Luma quadrupling"
+msgstr "Luma keturgubinimas"
+
+msgid "Chroma quality"
+msgstr "Chroma kokybė"
+
+msgid "Activate doubling"
+msgstr "Įjungti dvigubinimą"
+
+msgid "Activate quadrupling"
+msgstr "Įjungti keturgubinimą"
+
+msgid "More upscaling"
+msgstr "Tolesnis didinimas"
+
+msgid "More downscaling"
+msgstr "Tolesnis mažinimas"
+
+msgid "Artifact removal"
+msgstr "Defektų šalinimas"
+
+msgid "Scaling"
+msgstr "Mastelio keitimas"
+
+msgid "Chroma upscaling"
+msgstr "Chroma didinimas"
+
+msgid "Image upscaling"
+msgstr "Vaizdo didinimas"
+
+msgid "Image downscaling"
+msgstr "Vaizdo mažinimas"
+
+msgid "Rendering"
+msgstr "Atvaizdavimas"
+
+msgid "Color & gamma"
+msgstr "Spalvos ir gama"
+
+msgid "normal"
+msgstr "įprasta"
+
+msgid "relaxed"
+msgstr "švelnus"
+
+msgid "strict"
+msgstr "griežtas"
+
+msgid "Like Image downscaling"
+msgstr "Kaip „Vaizdo mažinimas“"
+
+msgid "Red x"
+msgstr "Raudona x"
+
+msgid "Red y"
+msgstr "Raudona y"
+
+msgid "Green x"
+msgstr "Žalia x"
+
+msgid "Green y"
+msgstr "Žalia y"
+
+msgid "Blue x"
+msgstr "Mėlyna x"
+
+msgid "Blue y"
+msgstr "Mėlyna y"
+
+msgid "Error diffusion 1"
+msgstr "Klaidos sklaida 1"
+
+msgid "Error diffusion 2"
+msgstr "Klaidos sklaida 2"
+
+msgid "Double again: low"
+msgstr "Dvigubinti dar kartą: žemas"
+
+msgid "Double again: medium"
+msgstr "Dvigubinti dar kartą: vidutinis"
+
+msgid "Double again: high"
+msgstr "Dvigubinti dar kartą: aukštas"
+
+msgid "Double again: very high"
+msgstr "Dvigubinti dar kartą: labai didelis"
+
+msgid "Direct: low"
+msgstr "Tiesiogiai: žemas"
+
+msgid "Direct: medium"
+msgstr "Tiesiogiai: vidutinis"
+
+msgid "Direct: high"
+msgstr "Tiesiogiai: aukštas"
+
+msgid "Direct: very high"
+msgstr "Tiesiogiai: labai didelis"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Pynimo šalinimas"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Defektų šalinimas"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Chroma didinimas"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Vaizdo didinimas"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Vaizdo mažinimas"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Ditheringas"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Spalvos ir gama"

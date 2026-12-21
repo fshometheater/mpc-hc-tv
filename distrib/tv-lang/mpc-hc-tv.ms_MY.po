@@ -3242,3 +3242,267 @@ msgstr "Panjangkan tinggi"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Mampatkan lebar: sama besar seperti tanpa kanta. Panjangkan tinggi: lebih besar sebanyak kanta membesarkan gambar"
+
+msgid "When playback starts"
+msgstr "Apabila main balik bermula"
+
+msgid "When the player goes fullscreen"
+msgstr "Apabila pemain menjadi skrin penuh"
+
+msgid "Restore the display mode"
+msgstr "Pulihkan mod paparan"
+
+msgid "When the player closes"
+msgstr "Apabila pemain ditutup"
+
+msgid "When it leaves fullscreen"
+msgstr "Apabila keluar dari skrin penuh"
+
+msgid "Treat 25p films as 24p"
+msgstr "Anggap filem 25p sebagai 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Perlu ReClock atau VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Helah Direct3D untuk 24.000 dan 60.000 Hz"
+
+msgid "Custom gamut"
+msgstr "Gamut tersuai"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Memetakan ton untuk gamut ini: warna primer skrin sendiri"
+
+msgid "Pause while the lens moves"
+msgstr "Jeda semasa kanta bergerak"
+
+msgid "Resume when the lens is ready"
+msgstr "Sambung apabila kanta sedia"
+
+msgid "Brightness"
+msgstr "Kecerahan"
+
+msgid "Contrast"
+msgstr "Kontras"
+
+msgid "Gamma processing"
+msgstr "Pemprosesan gamma"
+
+msgid "Deinterlace when needed"
+msgstr "Deinterlace apabila perlu"
+
+msgid "If in doubt"
+msgstr "Jika ragu"
+
+msgid "Deinterlace"
+msgstr "Deinterlace"
+
+msgid "Don't deinterlace"
+msgstr "Jangan deinterlace"
+
+msgid "Source type"
+msgstr "Jenis sumber"
+
+msgid "Detect automatically"
+msgstr "Kesan secara automatik"
+
+msgid "Film"
+msgstr "Filem"
+
+msgid "Only look at the center of the picture"
+msgstr "Hanya lihat bahagian tengah gambar"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Baik untuk siaran, buruk untuk anime"
+
+msgid "Reduce banding"
+msgstr "Kurangkan banding"
+
+msgid "During fades in and out"
+msgstr "Semasa fade in dan fade out"
+
+msgid "Reduce ringing"
+msgstr "Kurangkan ringing"
+
+msgid "Dark halos around bright edges too"
+msgstr "Juga halo gelap di sekeliling tepi terang"
+
+msgid "Reduce compression artifacts"
+msgstr "Kurangkan artifak mampatan"
+
+msgid "Quality"
+msgstr "Kualiti"
+
+msgid "Color channels too"
+msgstr "Juga saluran warna"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Hanya jika percuma (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Kurangkan hingar rawak"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Rawak lebih hingar; resapan ralat paling baik tetapi perlu kad grafik DirectX 11"
+
+msgid "Colored noise"
+msgstr "Hingar berwarna"
+
+msgid "Change dither for every frame"
+msgstr "Tukar dithering pada setiap bingkai"
+
+msgid "Variant"
+msgstr "Varian"
+
+msgid "Algorithm"
+msgstr "Algoritma"
+
+msgid "Sharpness"
+msgstr "Ketajaman"
+
+msgid "Strength"
+msgstr "Kekuatan"
+
+msgid "Scale in sigmoidal light"
+msgstr "Skala dalam cahaya sigmoid"
+
+msgid "Scale in linear light"
+msgstr "Skala dalam cahaya linear"
+
+msgid "If any upscaling is needed"
+msgstr "Jika perlu sebarang upscaling"
+
+msgid "Always (supersampling)"
+msgstr "Sentiasa (supersampling)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Berapa banyak gambar mesti dibesarkan sebelum madVR melakukannya"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Digunakan jika masih perlu penskalaan selepas penggandaan"
+
+msgid "Doubling"
+msgstr "Penggandaan"
+
+msgid "Luma doubling"
+msgstr "Gandakan luma"
+
+msgid "Luma quadrupling"
+msgstr "Gandakan luma empat kali"
+
+msgid "Chroma quality"
+msgstr "Kualiti kroma"
+
+msgid "Activate doubling"
+msgstr "Aktifkan penggandaan"
+
+msgid "Activate quadrupling"
+msgstr "Aktifkan penggandaan empat kali"
+
+msgid "More upscaling"
+msgstr "Upscaling lanjutan"
+
+msgid "More downscaling"
+msgstr "Downscaling lanjutan"
+
+msgid "Artifact removal"
+msgstr "Pembuangan artifak"
+
+msgid "Scaling"
+msgstr "Penskalaan"
+
+msgid "Chroma upscaling"
+msgstr "Upscaling kroma"
+
+msgid "Image upscaling"
+msgstr "Upscaling gambar"
+
+msgid "Image downscaling"
+msgstr "Downscaling gambar"
+
+msgid "Rendering"
+msgstr "Rendering"
+
+msgid "Color & gamma"
+msgstr "Warna & gamma"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "relaxed"
+msgstr "longgar"
+
+msgid "strict"
+msgstr "ketat"
+
+msgid "Like Image downscaling"
+msgstr "Seperti Downscaling gambar"
+
+msgid "Red x"
+msgstr "Merah x"
+
+msgid "Red y"
+msgstr "Merah y"
+
+msgid "Green x"
+msgstr "Hijau x"
+
+msgid "Green y"
+msgstr "Hijau y"
+
+msgid "Blue x"
+msgstr "Biru x"
+
+msgid "Blue y"
+msgstr "Biru y"
+
+msgid "Error diffusion 1"
+msgstr "Resapan ralat 1"
+
+msgid "Error diffusion 2"
+msgstr "Resapan ralat 2"
+
+msgid "Double again: low"
+msgstr "Gandakan lagi: rendah"
+
+msgid "Double again: medium"
+msgstr "Gandakan lagi: sedang"
+
+msgid "Double again: high"
+msgstr "Gandakan lagi: tinggi"
+
+msgid "Double again: very high"
+msgstr "Gandakan lagi: sangat tinggi"
+
+msgid "Direct: low"
+msgstr "Terus: rendah"
+
+msgid "Direct: medium"
+msgstr "Terus: sedang"
+
+msgid "Direct: high"
+msgstr "Terus: tinggi"
+
+msgid "Direct: very high"
+msgstr "Terus: sangat tinggi"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Deinterlacing"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Pembuangan artifak"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Upscaling kroma"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Upscaling gambar"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Downscaling gambar"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Dithering"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Warna & gamma"

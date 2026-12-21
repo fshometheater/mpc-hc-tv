@@ -3242,3 +3242,267 @@ msgstr "高さを伸ばす"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "幅を縮める：レンズなしと同じ大きさ。高さを伸ばす：レンズが映像を大きくする分だけ大きく"
+
+msgid "When playback starts"
+msgstr "再生開始時"
+
+msgid "When the player goes fullscreen"
+msgstr "プレーヤーが全画面になったとき"
+
+msgid "Restore the display mode"
+msgstr "表示モードを元に戻す"
+
+msgid "When the player closes"
+msgstr "プレーヤーを閉じるとき"
+
+msgid "When it leaves fullscreen"
+msgstr "全画面を終了するとき"
+
+msgid "Treat 25p films as 24p"
+msgstr "25p の映画を 24p として扱う"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "ReClock または VideoClock が必要"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "24.000 / 60.000 Hz 用の Direct3D ハック"
+
+msgid "Custom gamut"
+msgstr "カスタム色域"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "この色域に合わせてトーンマップ：ディスプレイ自体の原色"
+
+msgid "Pause while the lens moves"
+msgstr "レンズの移動中は一時停止"
+
+msgid "Resume when the lens is ready"
+msgstr "レンズの準備ができたら再開"
+
+msgid "Brightness"
+msgstr "明るさ"
+
+msgid "Contrast"
+msgstr "コントラスト"
+
+msgid "Gamma processing"
+msgstr "ガンマ処理"
+
+msgid "Deinterlace when needed"
+msgstr "必要なときにインターレース解除"
+
+msgid "If in doubt"
+msgstr "判断できないとき"
+
+msgid "Deinterlace"
+msgstr "インターレース解除する"
+
+msgid "Don't deinterlace"
+msgstr "インターレース解除しない"
+
+msgid "Source type"
+msgstr "ソースの種類"
+
+msgid "Detect automatically"
+msgstr "自動検出"
+
+msgid "Film"
+msgstr "フィルム"
+
+msgid "Only look at the center of the picture"
+msgstr "映像の中央だけを見る"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "放送向き、アニメには不向き"
+
+msgid "Reduce banding"
+msgstr "バンディングを減らす"
+
+msgid "During fades in and out"
+msgstr "フェードイン / アウト中"
+
+msgid "Reduce ringing"
+msgstr "リンギングを減らす"
+
+msgid "Dark halos around bright edges too"
+msgstr "明るいエッジ周りの暗い縁も"
+
+msgid "Reduce compression artifacts"
+msgstr "圧縮ノイズを減らす"
+
+msgid "Quality"
+msgstr "品質"
+
+msgid "Color channels too"
+msgstr "色チャンネルも"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "負荷が増えない場合のみ (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "ランダム ノイズを減らす"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "ランダムはノイズが多め。誤差拡散が最良ですが DirectX 11 対応のグラフィックカードが必要です"
+
+msgid "Colored noise"
+msgstr "カラー ノイズ"
+
+msgid "Change dither for every frame"
+msgstr "フレームごとにディザを変える"
+
+msgid "Variant"
+msgstr "種類"
+
+msgid "Algorithm"
+msgstr "アルゴリズム"
+
+msgid "Sharpness"
+msgstr "シャープさ"
+
+msgid "Strength"
+msgstr "強さ"
+
+msgid "Scale in sigmoidal light"
+msgstr "シグモイド光でスケーリング"
+
+msgid "Scale in linear light"
+msgstr "リニア光でスケーリング"
+
+msgid "If any upscaling is needed"
+msgstr "拡大が必要なとき"
+
+msgid "Always (supersampling)"
+msgstr "常に (スーパーサンプリング)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "madVR がこれを行うのに必要な拡大率"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "2 倍化の後もスケーリングが必要なときに使用"
+
+msgid "Doubling"
+msgstr "2 倍化"
+
+msgid "Luma doubling"
+msgstr "輝度の 2 倍化"
+
+msgid "Luma quadrupling"
+msgstr "輝度の 4 倍化"
+
+msgid "Chroma quality"
+msgstr "クロマの品質"
+
+msgid "Activate doubling"
+msgstr "2 倍化を使う条件"
+
+msgid "Activate quadrupling"
+msgstr "4 倍化を使う条件"
+
+msgid "More upscaling"
+msgstr "残りの拡大"
+
+msgid "More downscaling"
+msgstr "残りの縮小"
+
+msgid "Artifact removal"
+msgstr "アーティファクト除去"
+
+msgid "Scaling"
+msgstr "スケーリング"
+
+msgid "Chroma upscaling"
+msgstr "クロマ アップスケール"
+
+msgid "Image upscaling"
+msgstr "映像のアップスケール"
+
+msgid "Image downscaling"
+msgstr "映像のダウンスケール"
+
+msgid "Rendering"
+msgstr "レンダリング"
+
+msgid "Color & gamma"
+msgstr "色とガンマ"
+
+msgid "normal"
+msgstr "標準"
+
+msgid "relaxed"
+msgstr "緩やか"
+
+msgid "strict"
+msgstr "厳密"
+
+msgid "Like Image downscaling"
+msgstr "「映像のダウンスケール」と同じ"
+
+msgid "Red x"
+msgstr "赤 x"
+
+msgid "Red y"
+msgstr "赤 y"
+
+msgid "Green x"
+msgstr "緑 x"
+
+msgid "Green y"
+msgstr "緑 y"
+
+msgid "Blue x"
+msgstr "青 x"
+
+msgid "Blue y"
+msgstr "青 y"
+
+msgid "Error diffusion 1"
+msgstr "誤差拡散 1"
+
+msgid "Error diffusion 2"
+msgstr "誤差拡散 2"
+
+msgid "Double again: low"
+msgstr "もう一度 2 倍：低"
+
+msgid "Double again: medium"
+msgstr "もう一度 2 倍：中"
+
+msgid "Double again: high"
+msgstr "もう一度 2 倍：高"
+
+msgid "Double again: very high"
+msgstr "もう一度 2 倍：非常に高い"
+
+msgid "Direct: low"
+msgstr "直接：低"
+
+msgid "Direct: medium"
+msgstr "直接：中"
+
+msgid "Direct: high"
+msgstr "直接：高"
+
+msgid "Direct: very high"
+msgstr "直接：非常に高い"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  インターレース解除"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  アーティファクト除去"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  クロマ アップスケール"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  映像のアップスケール"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  映像のダウンスケール"
+
+msgid "madVR  Dithering"
+msgstr "madVR  ディザリング"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  色とガンマ"

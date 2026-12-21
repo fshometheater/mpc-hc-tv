@@ -3242,3 +3242,267 @@ msgstr "Երկարացնել բարձրությունը"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Սեղմել լայնությունը՝ նույն չափը, ինչ առանց ոսպնյակի: Երկարացնել բարձրությունը՝ այնքան մեծ, որքան ոսպնյակը մեծացնում է պատկերը"
+
+msgid "When playback starts"
+msgstr "Երբ նվագարկումը սկսվում է"
+
+msgid "When the player goes fullscreen"
+msgstr "Երբ նվագարկիչն անցնում է լիաէկրան"
+
+msgid "Restore the display mode"
+msgstr "Վերականգնել ցուցադրման ռեժիմը"
+
+msgid "When the player closes"
+msgstr "Երբ նվագարկիչը փակվում է"
+
+msgid "When it leaves fullscreen"
+msgstr "Երբ դուրս է գալիս լիաէկրանից"
+
+msgid "Treat 25p films as 24p"
+msgstr "25p ֆիլմերը դիտել որպես 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Պահանջում է ReClock կամ VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Direct3D հնարք 24.000 և 60.000 Հց-ի համար"
+
+msgid "Custom gamut"
+msgstr "Սեփական գունային տիրույթ"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Տոնային արտապատկերում այս տիրույթի համար՝ էկրանի սեփական հիմնական գույները"
+
+msgid "Pause while the lens moves"
+msgstr "Դադար, մինչ ոսպնյակը շարժվում է"
+
+msgid "Resume when the lens is ready"
+msgstr "Շարունակել, երբ ոսպնյակը պատրաստ է"
+
+msgid "Brightness"
+msgstr "Պայծառություն"
+
+msgid "Contrast"
+msgstr "Կոնտրաստ"
+
+msgid "Gamma processing"
+msgstr "Գամմայի մշակում"
+
+msgid "Deinterlace when needed"
+msgstr "Ապամիահյուսել ըստ անհրաժեշտության"
+
+msgid "If in doubt"
+msgstr "Կասկածի դեպքում"
+
+msgid "Deinterlace"
+msgstr "Ապամիահյուսել"
+
+msgid "Don't deinterlace"
+msgstr "Չապամիահյուսել"
+
+msgid "Source type"
+msgstr "Աղբյուրի տեսակ"
+
+msgid "Detect automatically"
+msgstr "Որոշել ինքնաշխատ"
+
+msgid "Film"
+msgstr "Ֆիլմ"
+
+msgid "Only look at the center of the picture"
+msgstr "Նայել միայն պատկերի կենտրոնին"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Լավ է հեռարձակումների, վատ՝ անիմեի համար"
+
+msgid "Reduce banding"
+msgstr "Նվազեցնել շերտավորումը"
+
+msgid "During fades in and out"
+msgstr "Հայտնվելիս և մարելիս"
+
+msgid "Reduce ringing"
+msgstr "Նվազեցնել ռինգինգը"
+
+msgid "Dark halos around bright edges too"
+msgstr "Նաև մուգ եզրագծերը պայծառ եզրերի շուրջ"
+
+msgid "Reduce compression artifacts"
+msgstr "Նվազեցնել սեղմման աղավաղումները"
+
+msgid "Quality"
+msgstr "Որակ"
+
+msgid "Color channels too"
+msgstr "Նաև գույնի ալիքները"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Միայն եթե անվճար է (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Նվազեցնել պատահական աղմուկը"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Պատահականն ավելի աղմկոտ է. սխալի դիֆուզիան լավագույնն է, բայց պահանջում է DirectX 11 տեսաքարտ"
+
+msgid "Colored noise"
+msgstr "Գունավոր աղմուկ"
+
+msgid "Change dither for every frame"
+msgstr "Փոխել դիթերինգը ամեն կադրում"
+
+msgid "Variant"
+msgstr "Տարբերակ"
+
+msgid "Algorithm"
+msgstr "Ալգորիթմ"
+
+msgid "Sharpness"
+msgstr "Հստակություն"
+
+msgid "Strength"
+msgstr "Ուժգնություն"
+
+msgid "Scale in sigmoidal light"
+msgstr "Մասշտաբավորել սիգմոիդ լույսում"
+
+msgid "Scale in linear light"
+msgstr "Մասշտաբավորել գծային լույսում"
+
+msgid "If any upscaling is needed"
+msgstr "Եթե որևէ մեծացում է պետք"
+
+msgid "Always (supersampling)"
+msgstr "Միշտ (գերնմուշառում)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Որքան պետք է մեծացվի պատկերը, որ madVR-ն դա անի"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Երբ կրկնապատկումից հետո դեռ մասշտաբավորում է պետք"
+
+msgid "Doubling"
+msgstr "Կրկնապատկում"
+
+msgid "Luma doubling"
+msgstr "Լումայի կրկնապատկում"
+
+msgid "Luma quadrupling"
+msgstr "Լումայի քառապատկում"
+
+msgid "Chroma quality"
+msgstr "Քրոմայի որակ"
+
+msgid "Activate doubling"
+msgstr "Միացնել կրկնապատկումը"
+
+msgid "Activate quadrupling"
+msgstr "Միացնել քառապատկումը"
+
+msgid "More upscaling"
+msgstr "Հետագա մեծացում"
+
+msgid "More downscaling"
+msgstr "Հետագա փոքրացում"
+
+msgid "Artifact removal"
+msgstr "Աղավաղումների հեռացում"
+
+msgid "Scaling"
+msgstr "Մասշտաբավորում"
+
+msgid "Chroma upscaling"
+msgstr "Քրոմայի մեծացում"
+
+msgid "Image upscaling"
+msgstr "Պատկերի մեծացում"
+
+msgid "Image downscaling"
+msgstr "Պատկերի փոքրացում"
+
+msgid "Rendering"
+msgstr "Ռենդերինգ"
+
+msgid "Color & gamma"
+msgstr "Գույն և գամմա"
+
+msgid "normal"
+msgstr "սովորական"
+
+msgid "relaxed"
+msgstr "մեղմ"
+
+msgid "strict"
+msgstr "խիստ"
+
+msgid "Like Image downscaling"
+msgstr "Ինչպես «Պատկերի փոքրացում»"
+
+msgid "Red x"
+msgstr "Կարմիր x"
+
+msgid "Red y"
+msgstr "Կարմիր y"
+
+msgid "Green x"
+msgstr "Կանաչ x"
+
+msgid "Green y"
+msgstr "Կանաչ y"
+
+msgid "Blue x"
+msgstr "Կապույտ x"
+
+msgid "Blue y"
+msgstr "Կապույտ y"
+
+msgid "Error diffusion 1"
+msgstr "Սխալի դիֆուզիա 1"
+
+msgid "Error diffusion 2"
+msgstr "Սխալի դիֆուզիա 2"
+
+msgid "Double again: low"
+msgstr "Կրկին կրկնապատկել: ցածր"
+
+msgid "Double again: medium"
+msgstr "Կրկին կրկնապատկել: միջին"
+
+msgid "Double again: high"
+msgstr "Կրկին կրկնապատկել: բարձր"
+
+msgid "Double again: very high"
+msgstr "Կրկին կրկնապատկել: շատ բարձր"
+
+msgid "Direct: low"
+msgstr "Ուղղակի: ցածր"
+
+msgid "Direct: medium"
+msgstr "Ուղղակի: միջին"
+
+msgid "Direct: high"
+msgstr "Ուղղակի: բարձր"
+
+msgid "Direct: very high"
+msgstr "Ուղղակի: շատ բարձր"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Ապամիահյուսում"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Աղավաղումների հեռացում"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Քրոմայի մեծացում"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Պատկերի մեծացում"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Պատկերի փոքրացում"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Դիթերինգ"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Գույն և գամմա"

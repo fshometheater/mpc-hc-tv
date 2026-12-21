@@ -3242,3 +3242,267 @@ msgstr "Prodloužit výšku"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Zúžit šířku: stejně velké jako bez objektivu. Prodloužit výšku: o tolik větší, o kolik objektiv zvětší obraz"
+
+msgid "When playback starts"
+msgstr "Při spuštění přehrávání"
+
+msgid "When the player goes fullscreen"
+msgstr "Když přehrávač přejde na celou obrazovku"
+
+msgid "Restore the display mode"
+msgstr "Obnovit režim zobrazení"
+
+msgid "When the player closes"
+msgstr "Při zavření přehrávače"
+
+msgid "When it leaves fullscreen"
+msgstr "Při opuštění celé obrazovky"
+
+msgid "Treat 25p films as 24p"
+msgstr "Filmy 25p brát jako 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Vyžaduje ReClock nebo VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Úprava Direct3D pro 24,000 a 60,000 Hz"
+
+msgid "Custom gamut"
+msgstr "Vlastní gamut"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Mapuje tóny pro tento gamut: základní barvy samotného displeje"
+
+msgid "Pause while the lens moves"
+msgstr "Pozastavit, když se objektiv pohybuje"
+
+msgid "Resume when the lens is ready"
+msgstr "Pokračovat, až bude objektiv připraven"
+
+msgid "Brightness"
+msgstr "Jas"
+
+msgid "Contrast"
+msgstr "Kontrast"
+
+msgid "Gamma processing"
+msgstr "Zpracování gama"
+
+msgid "Deinterlace when needed"
+msgstr "Odstranit prokládání podle potřeby"
+
+msgid "If in doubt"
+msgstr "V případě pochybností"
+
+msgid "Deinterlace"
+msgstr "Odstranit prokládání"
+
+msgid "Don't deinterlace"
+msgstr "Neodstraňovat prokládání"
+
+msgid "Source type"
+msgstr "Typ zdroje"
+
+msgid "Detect automatically"
+msgstr "Zjistit automaticky"
+
+msgid "Film"
+msgstr "Film"
+
+msgid "Only look at the center of the picture"
+msgstr "Sledovat jen střed obrazu"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Dobré pro TV vysílání, špatné pro anime"
+
+msgid "Reduce banding"
+msgstr "Omezit pruhy v přechodech"
+
+msgid "During fades in and out"
+msgstr "Během roztmívání a stmívání"
+
+msgid "Reduce ringing"
+msgstr "Omezit ringing"
+
+msgid "Dark halos around bright edges too"
+msgstr "Také tmavé okraje kolem světlých hran"
+
+msgid "Reduce compression artifacts"
+msgstr "Omezit artefakty komprese"
+
+msgid "Quality"
+msgstr "Kvalita"
+
+msgid "Color channels too"
+msgstr "Také barevné kanály"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Jen pokud je to zdarma (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Omezit náhodný šum"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Náhodný má víc šumu; difuze chyby je nejlepší, ale vyžaduje grafickou kartu s DirectX 11"
+
+msgid "Colored noise"
+msgstr "Barevný šum"
+
+msgid "Change dither for every frame"
+msgstr "Měnit dithering v každém snímku"
+
+msgid "Variant"
+msgstr "Varianta"
+
+msgid "Algorithm"
+msgstr "Algoritmus"
+
+msgid "Sharpness"
+msgstr "Ostrost"
+
+msgid "Strength"
+msgstr "Síla"
+
+msgid "Scale in sigmoidal light"
+msgstr "Škálovat v sigmoidním světle"
+
+msgid "Scale in linear light"
+msgstr "Škálovat v lineárním světle"
+
+msgid "If any upscaling is needed"
+msgstr "Je-li potřeba jakékoli zvětšení"
+
+msgid "Always (supersampling)"
+msgstr "Vždy (supersampling)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "O kolik se musí obraz zvětšit, aby to madVR udělal"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Použije se, když je po zdvojení ještě třeba škálovat"
+
+msgid "Doubling"
+msgstr "Zdvojení"
+
+msgid "Luma doubling"
+msgstr "Zdvojení jasu"
+
+msgid "Luma quadrupling"
+msgstr "Zčtyřnásobení jasu"
+
+msgid "Chroma quality"
+msgstr "Kvalita chroma"
+
+msgid "Activate doubling"
+msgstr "Aktivovat zdvojení"
+
+msgid "Activate quadrupling"
+msgstr "Aktivovat zčtyřnásobení"
+
+msgid "More upscaling"
+msgstr "Další zvětšení"
+
+msgid "More downscaling"
+msgstr "Další zmenšení"
+
+msgid "Artifact removal"
+msgstr "Odstranění artefaktů"
+
+msgid "Scaling"
+msgstr "Škálování"
+
+msgid "Chroma upscaling"
+msgstr "Zvětšení chroma"
+
+msgid "Image upscaling"
+msgstr "Zvětšení obrazu"
+
+msgid "Image downscaling"
+msgstr "Zmenšení obrazu"
+
+msgid "Rendering"
+msgstr "Vykreslování"
+
+msgid "Color & gamma"
+msgstr "Barvy a gama"
+
+msgid "normal"
+msgstr "normální"
+
+msgid "relaxed"
+msgstr "mírný"
+
+msgid "strict"
+msgstr "přísný"
+
+msgid "Like Image downscaling"
+msgstr "Jako Zmenšení obrazu"
+
+msgid "Red x"
+msgstr "Červená x"
+
+msgid "Red y"
+msgstr "Červená y"
+
+msgid "Green x"
+msgstr "Zelená x"
+
+msgid "Green y"
+msgstr "Zelená y"
+
+msgid "Blue x"
+msgstr "Modrá x"
+
+msgid "Blue y"
+msgstr "Modrá y"
+
+msgid "Error diffusion 1"
+msgstr "Difuze chyby 1"
+
+msgid "Error diffusion 2"
+msgstr "Difuze chyby 2"
+
+msgid "Double again: low"
+msgstr "Znovu zdvojit: nízký"
+
+msgid "Double again: medium"
+msgstr "Znovu zdvojit: střední"
+
+msgid "Double again: high"
+msgstr "Znovu zdvojit: vysoký"
+
+msgid "Double again: very high"
+msgstr "Znovu zdvojit: velmi vysoká"
+
+msgid "Direct: low"
+msgstr "Přímo: nízký"
+
+msgid "Direct: medium"
+msgstr "Přímo: střední"
+
+msgid "Direct: high"
+msgstr "Přímo: vysoký"
+
+msgid "Direct: very high"
+msgstr "Přímo: velmi vysoká"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Odstranění prokládání"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Odstranění artefaktů"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Zvětšení chroma"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Zvětšení obrazu"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Zmenšení obrazu"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Dithering"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Barvy a gama"

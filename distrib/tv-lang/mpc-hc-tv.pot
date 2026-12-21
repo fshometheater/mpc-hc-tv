@@ -3240,3 +3240,267 @@ msgstr ""
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr ""
+
+msgid "When playback starts"
+msgstr ""
+
+msgid "When the player goes fullscreen"
+msgstr ""
+
+msgid "Restore the display mode"
+msgstr ""
+
+msgid "When the player closes"
+msgstr ""
+
+msgid "When it leaves fullscreen"
+msgstr ""
+
+msgid "Treat 25p films as 24p"
+msgstr ""
+
+msgid "Needs ReClock or VideoClock"
+msgstr ""
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr ""
+
+msgid "Custom gamut"
+msgstr ""
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr ""
+
+msgid "Pause while the lens moves"
+msgstr ""
+
+msgid "Resume when the lens is ready"
+msgstr ""
+
+msgid "Brightness"
+msgstr ""
+
+msgid "Contrast"
+msgstr ""
+
+msgid "Gamma processing"
+msgstr ""
+
+msgid "Deinterlace when needed"
+msgstr ""
+
+msgid "If in doubt"
+msgstr ""
+
+msgid "Deinterlace"
+msgstr ""
+
+msgid "Don't deinterlace"
+msgstr ""
+
+msgid "Source type"
+msgstr ""
+
+msgid "Detect automatically"
+msgstr ""
+
+msgid "Film"
+msgstr ""
+
+msgid "Only look at the center of the picture"
+msgstr ""
+
+msgid "Good for broadcasts, bad for anime"
+msgstr ""
+
+msgid "Reduce banding"
+msgstr ""
+
+msgid "During fades in and out"
+msgstr ""
+
+msgid "Reduce ringing"
+msgstr ""
+
+msgid "Dark halos around bright edges too"
+msgstr ""
+
+msgid "Reduce compression artifacts"
+msgstr ""
+
+msgid "Quality"
+msgstr ""
+
+msgid "Color channels too"
+msgstr ""
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr ""
+
+msgid "Reduce random noise"
+msgstr ""
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr ""
+
+msgid "Colored noise"
+msgstr ""
+
+msgid "Change dither for every frame"
+msgstr ""
+
+msgid "Variant"
+msgstr ""
+
+msgid "Algorithm"
+msgstr ""
+
+msgid "Sharpness"
+msgstr ""
+
+msgid "Strength"
+msgstr ""
+
+msgid "Scale in sigmoidal light"
+msgstr ""
+
+msgid "Scale in linear light"
+msgstr ""
+
+msgid "If any upscaling is needed"
+msgstr ""
+
+msgid "Always (supersampling)"
+msgstr ""
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr ""
+
+msgid "Used when scaling is still needed after doubling"
+msgstr ""
+
+msgid "Doubling"
+msgstr ""
+
+msgid "Luma doubling"
+msgstr ""
+
+msgid "Luma quadrupling"
+msgstr ""
+
+msgid "Chroma quality"
+msgstr ""
+
+msgid "Activate doubling"
+msgstr ""
+
+msgid "Activate quadrupling"
+msgstr ""
+
+msgid "More upscaling"
+msgstr ""
+
+msgid "More downscaling"
+msgstr ""
+
+msgid "Artifact removal"
+msgstr ""
+
+msgid "Scaling"
+msgstr ""
+
+msgid "Chroma upscaling"
+msgstr ""
+
+msgid "Image upscaling"
+msgstr ""
+
+msgid "Image downscaling"
+msgstr ""
+
+msgid "Rendering"
+msgstr ""
+
+msgid "Color & gamma"
+msgstr ""
+
+msgid "normal"
+msgstr ""
+
+msgid "relaxed"
+msgstr ""
+
+msgid "strict"
+msgstr ""
+
+msgid "Like Image downscaling"
+msgstr ""
+
+msgid "Red x"
+msgstr ""
+
+msgid "Red y"
+msgstr ""
+
+msgid "Green x"
+msgstr ""
+
+msgid "Green y"
+msgstr ""
+
+msgid "Blue x"
+msgstr ""
+
+msgid "Blue y"
+msgstr ""
+
+msgid "Error diffusion 1"
+msgstr ""
+
+msgid "Error diffusion 2"
+msgstr ""
+
+msgid "Double again: low"
+msgstr ""
+
+msgid "Double again: medium"
+msgstr ""
+
+msgid "Double again: high"
+msgstr ""
+
+msgid "Double again: very high"
+msgstr ""
+
+msgid "Direct: low"
+msgstr ""
+
+msgid "Direct: medium"
+msgstr ""
+
+msgid "Direct: high"
+msgstr ""
+
+msgid "Direct: very high"
+msgstr ""
+
+msgid "madVR  Deinterlacing"
+msgstr ""
+
+msgid "madVR  Artifact removal"
+msgstr ""
+
+msgid "madVR  Chroma upscaling"
+msgstr ""
+
+msgid "madVR  Image upscaling"
+msgstr ""
+
+msgid "madVR  Image downscaling"
+msgstr ""
+
+msgid "madVR  Dithering"
+msgstr ""
+
+msgid "madVR  Color & gamma"
+msgstr ""

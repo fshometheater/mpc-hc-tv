@@ -3242,3 +3242,267 @@ msgstr "Altuera luzatu"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Zabalera estutu: lenterik gabe bezain handia. Altuera luzatu: lenteak irudia handitzen duen adina handiago"
+
+msgid "When playback starts"
+msgstr "Erreprodukzioa hastean"
+
+msgid "When the player goes fullscreen"
+msgstr "Erreproduzigailua pantaila osora igarotzean"
+
+msgid "Restore the display mode"
+msgstr "Leheneratu bistaratze-modua"
+
+msgid "When the player closes"
+msgstr "Erreproduzigailua ixtean"
+
+msgid "When it leaves fullscreen"
+msgstr "Pantaila osotik irtetean"
+
+msgid "Treat 25p films as 24p"
+msgstr "Hartu 25p filmak 24p gisa"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "ReClock edo VideoClock behar du"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Direct3D trikimailua 24,000 eta 60,000 Hz-rako"
+
+msgid "Custom gamut"
+msgstr "Gama pertsonalizatua"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Tonuak gama honetarako egokitzen ditu: pantailaren kolore primarioak"
+
+msgid "Pause while the lens moves"
+msgstr "Pausatu lentea mugitzen den bitartean"
+
+msgid "Resume when the lens is ready"
+msgstr "Jarraitu lentea prest dagoenean"
+
+msgid "Brightness"
+msgstr "Distira"
+
+msgid "Contrast"
+msgstr "Kontrastea"
+
+msgid "Gamma processing"
+msgstr "Gamma prozesatzea"
+
+msgid "Deinterlace when needed"
+msgstr "Desgurutzatu behar denean"
+
+msgid "If in doubt"
+msgstr "Zalantzarik bada"
+
+msgid "Deinterlace"
+msgstr "Desgurutzatu"
+
+msgid "Don't deinterlace"
+msgstr "Ez desgurutzatu"
+
+msgid "Source type"
+msgstr "Iturburu mota"
+
+msgid "Detect automatically"
+msgstr "Hauteman automatikoki"
+
+msgid "Film"
+msgstr "Filma"
+
+msgid "Only look at the center of the picture"
+msgstr "Begiratu irudiaren erdigunea soilik"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Ona emankizunetarako, txarra animerako"
+
+msgid "Reduce banding"
+msgstr "Murriztu bandak degradatuetan"
+
+msgid "During fades in and out"
+msgstr "Agertze eta itzaltzeetan"
+
+msgid "Reduce ringing"
+msgstr "Murriztu ringing-a"
+
+msgid "Dark halos around bright edges too"
+msgstr "Baita ertz argien inguruko halo ilunak ere"
+
+msgid "Reduce compression artifacts"
+msgstr "Murriztu konpresio-akatsak"
+
+msgid "Quality"
+msgstr "Kalitatea"
+
+msgid "Color channels too"
+msgstr "Baita kolore-kanalak ere"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Doan bada soilik (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Murriztu ausazko zarata"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "Ausazkoak zarata gehiago du; errore-difusioa da onena, baina DirectX 11 txartel grafikoa behar du"
+
+msgid "Colored noise"
+msgstr "Koloretako zarata"
+
+msgid "Change dither for every frame"
+msgstr "Aldatu dithering-a fotograma bakoitzean"
+
+msgid "Variant"
+msgstr "Aldaera"
+
+msgid "Algorithm"
+msgstr "Algoritmoa"
+
+msgid "Sharpness"
+msgstr "Zorroztasuna"
+
+msgid "Strength"
+msgstr "Indarra"
+
+msgid "Scale in sigmoidal light"
+msgstr "Eskalatu argi sigmoidalean"
+
+msgid "Scale in linear light"
+msgstr "Eskalatu argi linealean"
+
+msgid "If any upscaling is needed"
+msgstr "Edozein handitze behar bada"
+
+msgid "Always (supersampling)"
+msgstr "Beti (supersampling)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Zenbat handitu behar den irudia madVR-k hau egiteko"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Bikoiztu ondoren oraindik eskalatu behar bada"
+
+msgid "Doubling"
+msgstr "Bikoiztea"
+
+msgid "Luma doubling"
+msgstr "Luma bikoiztea"
+
+msgid "Luma quadrupling"
+msgstr "Luma laukoiztea"
+
+msgid "Chroma quality"
+msgstr "Kroma-kalitatea"
+
+msgid "Activate doubling"
+msgstr "Aktibatu bikoiztea"
+
+msgid "Activate quadrupling"
+msgstr "Aktibatu laukoiztea"
+
+msgid "More upscaling"
+msgstr "Handitze gehiago"
+
+msgid "More downscaling"
+msgstr "Txikitze gehiago"
+
+msgid "Artifact removal"
+msgstr "Akatsak kentzea"
+
+msgid "Scaling"
+msgstr "Eskalatzea"
+
+msgid "Chroma upscaling"
+msgstr "Kroma handitzea"
+
+msgid "Image upscaling"
+msgstr "Irudia handitzea"
+
+msgid "Image downscaling"
+msgstr "Irudia txikitzea"
+
+msgid "Rendering"
+msgstr "Errendatzea"
+
+msgid "Color & gamma"
+msgstr "Kolorea eta gamma"
+
+msgid "normal"
+msgstr "normala"
+
+msgid "relaxed"
+msgstr "lasaia"
+
+msgid "strict"
+msgstr "zorrotza"
+
+msgid "Like Image downscaling"
+msgstr "Irudia txikitzea bezala"
+
+msgid "Red x"
+msgstr "Gorria x"
+
+msgid "Red y"
+msgstr "Gorria y"
+
+msgid "Green x"
+msgstr "Berdea x"
+
+msgid "Green y"
+msgstr "Berdea y"
+
+msgid "Blue x"
+msgstr "Urdina x"
+
+msgid "Blue y"
+msgstr "Urdina y"
+
+msgid "Error diffusion 1"
+msgstr "Errore-difusioa 1"
+
+msgid "Error diffusion 2"
+msgstr "Errore-difusioa 2"
+
+msgid "Double again: low"
+msgstr "Bikoiztu berriro: baxua"
+
+msgid "Double again: medium"
+msgstr "Bikoiztu berriro: ertaina"
+
+msgid "Double again: high"
+msgstr "Bikoiztu berriro: altua"
+
+msgid "Double again: very high"
+msgstr "Bikoiztu berriro: oso altua"
+
+msgid "Direct: low"
+msgstr "Zuzenean: baxua"
+
+msgid "Direct: medium"
+msgstr "Zuzenean: ertaina"
+
+msgid "Direct: high"
+msgstr "Zuzenean: altua"
+
+msgid "Direct: very high"
+msgstr "Zuzenean: oso altua"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Desgurutzatzea"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Akatsak kentzea"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Kroma handitzea"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Irudia handitzea"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Irudia txikitzea"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Dithering"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Kolorea eta gamma"

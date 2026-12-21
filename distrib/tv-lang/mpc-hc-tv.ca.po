@@ -3242,3 +3242,267 @@ msgstr "Allarga l'alçada"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Comprimeix l'amplada: tan gran com sense la lent. Allarga l'alçada: tant més gran com la lent fa la imatge"
+
+msgid "When playback starts"
+msgstr "Quan comença la reproducció"
+
+msgid "When the player goes fullscreen"
+msgstr "Quan el reproductor passa a pantalla completa"
+
+msgid "Restore the display mode"
+msgstr "Restaura el mode de pantalla"
+
+msgid "When the player closes"
+msgstr "Quan es tanca el reproductor"
+
+msgid "When it leaves fullscreen"
+msgstr "Quan surt de pantalla completa"
+
+msgid "Treat 25p films as 24p"
+msgstr "Tracta les pel·lícules 25p com a 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "Cal ReClock o VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Truc de Direct3D per a 24,000 i 60,000 Hz"
+
+msgid "Custom gamut"
+msgstr "Gamma de colors pròpia"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Mapa els tons per a aquesta gamma: els primaris de la pantalla mateixa"
+
+msgid "Pause while the lens moves"
+msgstr "Pausa mentre la lent es mou"
+
+msgid "Resume when the lens is ready"
+msgstr "Continua quan la lent està a punt"
+
+msgid "Brightness"
+msgstr "Brillantor"
+
+msgid "Contrast"
+msgstr "Contrast"
+
+msgid "Gamma processing"
+msgstr "Processament de gamma"
+
+msgid "Deinterlace when needed"
+msgstr "Desentrellaça quan calgui"
+
+msgid "If in doubt"
+msgstr "En cas de dubte"
+
+msgid "Deinterlace"
+msgstr "Desentrellaça"
+
+msgid "Don't deinterlace"
+msgstr "No desentrellacis"
+
+msgid "Source type"
+msgstr "Tipus de font"
+
+msgid "Detect automatically"
+msgstr "Detecta automàticament"
+
+msgid "Film"
+msgstr "Pel·lícula"
+
+msgid "Only look at the center of the picture"
+msgstr "Mira només el centre de la imatge"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Bo per a emissions, dolent per a anime"
+
+msgid "Reduce banding"
+msgstr "Redueix les bandes als degradats"
+
+msgid "During fades in and out"
+msgstr "Durant les foses"
+
+msgid "Reduce ringing"
+msgstr "Redueix el ringing"
+
+msgid "Dark halos around bright edges too"
+msgstr "També els halos foscos al voltant de vores clares"
+
+msgid "Reduce compression artifacts"
+msgstr "Redueix els artefactes de compressió"
+
+msgid "Quality"
+msgstr "Qualitat"
+
+msgid "Color channels too"
+msgstr "També els canals de color"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Només si surt gratis (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Redueix el soroll aleatori"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "L'aleatori fa més soroll; la difusió d'error és la millor, però cal una targeta gràfica DirectX 11"
+
+msgid "Colored noise"
+msgstr "Soroll de color"
+
+msgid "Change dither for every frame"
+msgstr "Canvia el tramat a cada fotograma"
+
+msgid "Variant"
+msgstr "Variant"
+
+msgid "Algorithm"
+msgstr "Algorisme"
+
+msgid "Sharpness"
+msgstr "Nitidesa"
+
+msgid "Strength"
+msgstr "Intensitat"
+
+msgid "Scale in sigmoidal light"
+msgstr "Escala en llum sigmoidal"
+
+msgid "Scale in linear light"
+msgstr "Escala en llum lineal"
+
+msgid "If any upscaling is needed"
+msgstr "Si cal qualsevol ampliació"
+
+msgid "Always (supersampling)"
+msgstr "Sempre (supermostreig)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Quant s'ha d'ampliar la imatge perquè madVR ho faci"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "S'usa quan encara cal escalar després de duplicar"
+
+msgid "Doubling"
+msgstr "Duplicació"
+
+msgid "Luma doubling"
+msgstr "Duplicació de luma"
+
+msgid "Luma quadrupling"
+msgstr "Quadruplicació de luma"
+
+msgid "Chroma quality"
+msgstr "Qualitat del croma"
+
+msgid "Activate doubling"
+msgstr "Activa la duplicació"
+
+msgid "Activate quadrupling"
+msgstr "Activa la quadruplicació"
+
+msgid "More upscaling"
+msgstr "Més ampliació"
+
+msgid "More downscaling"
+msgstr "Més reducció"
+
+msgid "Artifact removal"
+msgstr "Eliminació d'artefactes"
+
+msgid "Scaling"
+msgstr "Escalat"
+
+msgid "Chroma upscaling"
+msgstr "Ampliació del croma"
+
+msgid "Image upscaling"
+msgstr "Ampliació de la imatge"
+
+msgid "Image downscaling"
+msgstr "Reducció de la imatge"
+
+msgid "Rendering"
+msgstr "Renderització"
+
+msgid "Color & gamma"
+msgstr "Color i gamma"
+
+msgid "normal"
+msgstr "normal"
+
+msgid "relaxed"
+msgstr "suau"
+
+msgid "strict"
+msgstr "estricte"
+
+msgid "Like Image downscaling"
+msgstr "Com a Reducció de la imatge"
+
+msgid "Red x"
+msgstr "Vermell x"
+
+msgid "Red y"
+msgstr "Vermell y"
+
+msgid "Green x"
+msgstr "Verd x"
+
+msgid "Green y"
+msgstr "Verd y"
+
+msgid "Blue x"
+msgstr "Blau x"
+
+msgid "Blue y"
+msgstr "Blau y"
+
+msgid "Error diffusion 1"
+msgstr "Difusió d'error 1"
+
+msgid "Error diffusion 2"
+msgstr "Difusió d'error 2"
+
+msgid "Double again: low"
+msgstr "Duplica un altre cop: baix"
+
+msgid "Double again: medium"
+msgstr "Duplica un altre cop: mitjà"
+
+msgid "Double again: high"
+msgstr "Duplica un altre cop: alt"
+
+msgid "Double again: very high"
+msgstr "Duplica un altre cop: molt alt"
+
+msgid "Direct: low"
+msgstr "Directe: baix"
+
+msgid "Direct: medium"
+msgstr "Directe: mitjà"
+
+msgid "Direct: high"
+msgstr "Directe: alt"
+
+msgid "Direct: very high"
+msgstr "Directe: molt alt"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Desentrellaçat"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Eliminació d'artefactes"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Ampliació del croma"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Ampliació de la imatge"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Reducció de la imatge"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Tramat"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Color i gamma"

@@ -3242,3 +3242,267 @@ msgstr "Magasság nyújtása"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Szélesség összenyomása: ugyanakkora, mint lencse nélkül. Magasság nyújtása: annyival nagyobb, amennyivel a lencse a képet nagyítja"
+
+msgid "When playback starts"
+msgstr "A lejátszás indulásakor"
+
+msgid "When the player goes fullscreen"
+msgstr "Amikor a lejátszó teljes képernyőre vált"
+
+msgid "Restore the display mode"
+msgstr "Megjelenítési mód visszaállítása"
+
+msgid "When the player closes"
+msgstr "A lejátszó bezárásakor"
+
+msgid "When it leaves fullscreen"
+msgstr "A teljes képernyő elhagyásakor"
+
+msgid "Treat 25p films as 24p"
+msgstr "25p filmek kezelése 24p-ként"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "ReClock vagy VideoClock szükséges"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "Direct3D-trükk a 24,000 és 60,000 Hz-hez"
+
+msgid "Custom gamut"
+msgstr "Egyéni színtér"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "Tónusleképezés erre a színtérre: a kijelző saját alapszínei"
+
+msgid "Pause while the lens moves"
+msgstr "Szünet, amíg a lencse mozog"
+
+msgid "Resume when the lens is ready"
+msgstr "Folytatás, ha a lencse kész"
+
+msgid "Brightness"
+msgstr "Fényerő"
+
+msgid "Contrast"
+msgstr "Kontraszt"
+
+msgid "Gamma processing"
+msgstr "Gamma-feldolgozás"
+
+msgid "Deinterlace when needed"
+msgstr "Váltottsoros megszüntetése szükség esetén"
+
+msgid "If in doubt"
+msgstr "Kétség esetén"
+
+msgid "Deinterlace"
+msgstr "Váltottsoros megszüntetése"
+
+msgid "Don't deinterlace"
+msgstr "Váltottsoros megtartása"
+
+msgid "Source type"
+msgstr "Forrás típusa"
+
+msgid "Detect automatically"
+msgstr "Automatikus felismerés"
+
+msgid "Film"
+msgstr "Film"
+
+msgid "Only look at the center of the picture"
+msgstr "Csak a kép közepének figyelése"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "Tévéadáshoz jó, animéhez rossz"
+
+msgid "Reduce banding"
+msgstr "Színsávosodás csökkentése"
+
+msgid "During fades in and out"
+msgstr "Áttűnések közben"
+
+msgid "Reduce ringing"
+msgstr "Ringing csökkentése"
+
+msgid "Dark halos around bright edges too"
+msgstr "Sötét udvar a világos élek körül is"
+
+msgid "Reduce compression artifacts"
+msgstr "Tömörítési hibák csökkentése"
+
+msgid "Quality"
+msgstr "Minőség"
+
+msgid "Color channels too"
+msgstr "A színcsatornák is"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "Csak ha ingyen van (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "Véletlenszerű zaj csökkentése"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "A véletlenszerű zajosabb; a hibadiffúzió a legjobb, de DirectX 11-es videokártya kell hozzá"
+
+msgid "Colored noise"
+msgstr "Színes zaj"
+
+msgid "Change dither for every frame"
+msgstr "Dithering váltása minden képkockánál"
+
+msgid "Variant"
+msgstr "Változat"
+
+msgid "Algorithm"
+msgstr "Algoritmus"
+
+msgid "Sharpness"
+msgstr "Élesség"
+
+msgid "Strength"
+msgstr "Erősség"
+
+msgid "Scale in sigmoidal light"
+msgstr "Méretezés szigmoid fényben"
+
+msgid "Scale in linear light"
+msgstr "Méretezés lineáris fényben"
+
+msgid "If any upscaling is needed"
+msgstr "Ha bármilyen nagyítás kell"
+
+msgid "Always (supersampling)"
+msgstr "Mindig (szupermintavétel)"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "Mennyire kell nagyítani a képet, hogy a madVR ezt megtegye"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "Ha a duplázás után még méretezni kell"
+
+msgid "Doubling"
+msgstr "Duplázás"
+
+msgid "Luma doubling"
+msgstr "Luma duplázása"
+
+msgid "Luma quadrupling"
+msgstr "Luma négyszerezése"
+
+msgid "Chroma quality"
+msgstr "Kroma minősége"
+
+msgid "Activate doubling"
+msgstr "Duplázás bekapcsolása"
+
+msgid "Activate quadrupling"
+msgstr "Négyszerezés bekapcsolása"
+
+msgid "More upscaling"
+msgstr "További nagyítás"
+
+msgid "More downscaling"
+msgstr "További kicsinyítés"
+
+msgid "Artifact removal"
+msgstr "Képhibák eltávolítása"
+
+msgid "Scaling"
+msgstr "Méretezés"
+
+msgid "Chroma upscaling"
+msgstr "Kroma felskálázása"
+
+msgid "Image upscaling"
+msgstr "Kép felskálázása"
+
+msgid "Image downscaling"
+msgstr "Kép leskálázása"
+
+msgid "Rendering"
+msgstr "Renderelés"
+
+msgid "Color & gamma"
+msgstr "Szín és gamma"
+
+msgid "normal"
+msgstr "normál"
+
+msgid "relaxed"
+msgstr "enyhe"
+
+msgid "strict"
+msgstr "szigorú"
+
+msgid "Like Image downscaling"
+msgstr "Mint a Kép leskálázása"
+
+msgid "Red x"
+msgstr "Piros x"
+
+msgid "Red y"
+msgstr "Piros y"
+
+msgid "Green x"
+msgstr "Zöld x"
+
+msgid "Green y"
+msgstr "Zöld y"
+
+msgid "Blue x"
+msgstr "Kék x"
+
+msgid "Blue y"
+msgstr "Kék y"
+
+msgid "Error diffusion 1"
+msgstr "Hibadiffúzió 1"
+
+msgid "Error diffusion 2"
+msgstr "Hibadiffúzió 2"
+
+msgid "Double again: low"
+msgstr "Újabb duplázás: alacsony"
+
+msgid "Double again: medium"
+msgstr "Újabb duplázás: közepes"
+
+msgid "Double again: high"
+msgstr "Újabb duplázás: magas"
+
+msgid "Double again: very high"
+msgstr "Újabb duplázás: nagyon magas"
+
+msgid "Direct: low"
+msgstr "Közvetlen: alacsony"
+
+msgid "Direct: medium"
+msgstr "Közvetlen: közepes"
+
+msgid "Direct: high"
+msgstr "Közvetlen: magas"
+
+msgid "Direct: very high"
+msgstr "Közvetlen: nagyon magas"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  Váltottsoros-megszüntetés"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  Képhibák eltávolítása"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  Kroma felskálázása"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  Kép felskálázása"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  Kép leskálázása"
+
+msgid "madVR  Dithering"
+msgstr "madVR  Dithering"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  Szín és gamma"

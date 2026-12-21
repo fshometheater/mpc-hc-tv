@@ -3242,3 +3242,267 @@ msgstr "拉长高度"
 
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "压缩宽度：与不用镜头时一样大。拉长高度：按镜头放大画面的比例放大"
+
+msgid "When playback starts"
+msgstr "开始播放时"
+
+msgid "When the player goes fullscreen"
+msgstr "播放器进入全屏时"
+
+msgid "Restore the display mode"
+msgstr "恢复显示模式"
+
+msgid "When the player closes"
+msgstr "播放器关闭时"
+
+msgid "When it leaves fullscreen"
+msgstr "退出全屏时"
+
+msgid "Treat 25p films as 24p"
+msgstr "将 25p 电影视为 24p"
+
+msgid "Needs ReClock or VideoClock"
+msgstr "需要 ReClock 或 VideoClock"
+
+msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgstr "用于 24.000 和 60.000 Hz 的 Direct3D 技巧"
+
+msgid "Custom gamut"
+msgstr "自定义色域"
+
+msgid "Tone maps for this gamut: the display's own primaries"
+msgstr "为此色域做色调映射：显示器自身的基色"
+
+msgid "Pause while the lens moves"
+msgstr "镜头移动时暂停"
+
+msgid "Resume when the lens is ready"
+msgstr "镜头就绪后继续"
+
+msgid "Brightness"
+msgstr "亮度"
+
+msgid "Contrast"
+msgstr "对比度"
+
+msgid "Gamma processing"
+msgstr "伽马处理"
+
+msgid "Deinterlace when needed"
+msgstr "需要时去隔行"
+
+msgid "If in doubt"
+msgstr "不确定时"
+
+msgid "Deinterlace"
+msgstr "去隔行"
+
+msgid "Don't deinterlace"
+msgstr "不去隔行"
+
+msgid "Source type"
+msgstr "片源类型"
+
+msgid "Detect automatically"
+msgstr "自动检测"
+
+msgid "Film"
+msgstr "电影"
+
+msgid "Only look at the center of the picture"
+msgstr "只看画面中央"
+
+msgid "Good for broadcasts, bad for anime"
+msgstr "适合电视节目，不适合动画"
+
+msgid "Reduce banding"
+msgstr "减少色带"
+
+msgid "During fades in and out"
+msgstr "淡入淡出期间"
+
+msgid "Reduce ringing"
+msgstr "减少振铃"
+
+msgid "Dark halos around bright edges too"
+msgstr "也处理亮边周围的暗晕"
+
+msgid "Reduce compression artifacts"
+msgstr "减少压缩伪影"
+
+msgid "Quality"
+msgstr "质量"
+
+msgid "Color channels too"
+msgstr "也处理色彩通道"
+
+msgid "Only if it comes for free (NGU Sharp)"
+msgstr "仅在不增加负担时 (NGU Sharp)"
+
+msgid "Reduce random noise"
+msgstr "减少随机噪点"
+
+msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
+msgstr "随机噪点较多；误差扩散效果最好，但需要 DirectX 11 显卡"
+
+msgid "Colored noise"
+msgstr "彩色噪点"
+
+msgid "Change dither for every frame"
+msgstr "每帧改变抖动"
+
+msgid "Variant"
+msgstr "变体"
+
+msgid "Algorithm"
+msgstr "算法"
+
+msgid "Sharpness"
+msgstr "锐度"
+
+msgid "Strength"
+msgstr "强度"
+
+msgid "Scale in sigmoidal light"
+msgstr "在 S 形光中缩放"
+
+msgid "Scale in linear light"
+msgstr "在线性光中缩放"
+
+msgid "If any upscaling is needed"
+msgstr "只要需要放大"
+
+msgid "Always (supersampling)"
+msgstr "始终（超采样）"
+
+msgid "How much the picture must be enlarged before madVR does this"
+msgstr "画面需要放大多少，madVR 才会这样做"
+
+msgid "Used when scaling is still needed after doubling"
+msgstr "加倍后仍需缩放时使用"
+
+msgid "Doubling"
+msgstr "加倍"
+
+msgid "Luma doubling"
+msgstr "亮度加倍"
+
+msgid "Luma quadrupling"
+msgstr "亮度四倍"
+
+msgid "Chroma quality"
+msgstr "色度质量"
+
+msgid "Activate doubling"
+msgstr "启用加倍"
+
+msgid "Activate quadrupling"
+msgstr "启用四倍"
+
+msgid "More upscaling"
+msgstr "进一步放大"
+
+msgid "More downscaling"
+msgstr "进一步缩小"
+
+msgid "Artifact removal"
+msgstr "去除伪影"
+
+msgid "Scaling"
+msgstr "缩放"
+
+msgid "Chroma upscaling"
+msgstr "色度放大"
+
+msgid "Image upscaling"
+msgstr "图像放大"
+
+msgid "Image downscaling"
+msgstr "图像缩小"
+
+msgid "Rendering"
+msgstr "渲染"
+
+msgid "Color & gamma"
+msgstr "色彩与伽马"
+
+msgid "normal"
+msgstr "普通"
+
+msgid "relaxed"
+msgstr "宽松"
+
+msgid "strict"
+msgstr "严格"
+
+msgid "Like Image downscaling"
+msgstr "与“图像缩小”相同"
+
+msgid "Red x"
+msgstr "红色 x"
+
+msgid "Red y"
+msgstr "红色 y"
+
+msgid "Green x"
+msgstr "绿色 x"
+
+msgid "Green y"
+msgstr "绿色 y"
+
+msgid "Blue x"
+msgstr "蓝色 x"
+
+msgid "Blue y"
+msgstr "蓝色 y"
+
+msgid "Error diffusion 1"
+msgstr "误差扩散 1"
+
+msgid "Error diffusion 2"
+msgstr "误差扩散 2"
+
+msgid "Double again: low"
+msgstr "再次加倍：低"
+
+msgid "Double again: medium"
+msgstr "再次加倍：中"
+
+msgid "Double again: high"
+msgstr "再次加倍：高"
+
+msgid "Double again: very high"
+msgstr "再次加倍：很高"
+
+msgid "Direct: low"
+msgstr "直接：低"
+
+msgid "Direct: medium"
+msgstr "直接：中"
+
+msgid "Direct: high"
+msgstr "直接：高"
+
+msgid "Direct: very high"
+msgstr "直接：很高"
+
+msgid "madVR  Deinterlacing"
+msgstr "madVR  去隔行"
+
+msgid "madVR  Artifact removal"
+msgstr "madVR  去除伪影"
+
+msgid "madVR  Chroma upscaling"
+msgstr "madVR  色度放大"
+
+msgid "madVR  Image upscaling"
+msgstr "madVR  图像放大"
+
+msgid "madVR  Image downscaling"
+msgstr "madVR  图像缩小"
+
+msgid "madVR  Dithering"
+msgstr "madVR  抖动"
+
+msgid "madVR  Color & gamma"
+msgstr "madVR  色彩与伽马"

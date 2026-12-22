@@ -1100,16 +1100,16 @@ msgstr "Туклану менюсы"
 msgid "Frame matching"
 msgstr "Кадр ешлыгын туры китерү"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "madVR үзе хәл итсен"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Экранга турыдан-туры"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Тон мэппинг (пиксель шейдерлары)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Тон мэппинг (тышкы 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Сүндерелгән"
 msgid "this display is already calibrated"
 msgstr "бу экран калибрланган инде"
 
-msgid "Already calibrated"
-msgstr "Калибрланган инде"
-
 msgid "calibrate this display by using yCMS"
 msgstr "бу экранны yCMS белән калибрлау"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "бу экранны тышкы 3DLUT файлы белән калибрлау"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "Тышкы 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "BT.709/601 кәкресе"
 msgid "Gamma value"
 msgstr "Гамма кыйммәте"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Экранга BT.2020 хәбәр итү (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "ТВ дәрәҗәләре (16-235)"
 
 msgid "Custom"
 msgstr "Махсус"
-
-msgid "Custom black"
-msgstr "Махсус кара"
-
-msgid "Custom white"
-msgstr "Махсус ак"
 
 msgid "Native display bitdepth"
 msgstr "Экранның туган бит тирәнлеге"
@@ -1400,7 +1391,7 @@ msgstr "8 бит"
 msgid "9 bit"
 msgstr "9 бит"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 бит һәм күбрәк"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Шома хәрәкәт"
 msgid "Use it"
 msgstr "Куллану"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Тартылулар булса гына"
 
-msgid "Always"
+msgid "always"
+msgstr "Һәрвакыт"
+
+msgid "forever"
 msgstr "Һәрвакыт"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Детальләрне көчәйтү"
 msgid "Enhance detail strength"
 msgstr "Детальләрне көчәйтү көче"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Anti-bloating фильтры"
 
 msgid "Anti-bloating strength"
 msgstr "Anti-bloating көче"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Anti-ringing фильтры"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Бөртеклелек өстәү"
 msgid "Add grain strength"
 msgstr "Бөртеклелек көче"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Зурайтканнан соң бер тапкыр гына камилләштерү"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Махсус пиксель шейдерларын санак дәрәҗ
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Махсус пиксель шейдерлары нәтиҗәләрен 32 бит урынына 16 битлы буферда саклау"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Кулланырга ярамый"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "янәшә"
 msgid "top-and-bottom"
 msgstr "өстә-аста"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... яки яңарту ешлыгы кадр ешлыгына тапкырлы булса"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: тон мэппингта югалган җирле контрас
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Динамик тон мэппинг караңгыландырган күләгә детальләрен яктырта"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Күләгәләрне торгызу ким дигәндә"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Масштаб белән идарә"
 msgid "Move subtitles"
 msgstr "Субтитрларны күчерү"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "Экранның астына"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "Экранның астына"
+
+msgid "to the top of the screen"
 msgstr "Экранның өстенә"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "Актив сурәт эченә"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Кечкенә үзгәрешләрдә масштабламау"
 
 msgid "Black bars"
 msgstr "Кара полосалар"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Видеодагы кара полосаларны табу"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Кара полосаларны кисү"
 msgid "Zoom small black bars away"
 msgstr "Кечкенә полосаларны масштаб белән бетерү"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Зур кара полосаларны кечерәйтү"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Субтитрлы полосаларны калдыру"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Сурәтне күчерү"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Кара полоса кырыйларын чистарту"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Сурәт кырыйларын чистарту"
 
 msgid "Changing black bars"
 msgstr "Үзгәрүчән кара полосалар"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Бөтен видеога бер масштаб"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Тиз үзгәрешләрне чикләү"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Бер уртак масштаб"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Масштабны иң еш үзгәртү вакыты"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Киселгән полосалар турында уйнаткычка хәбәр итү"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Экран көйләнеше"
 msgid "For projectors"
 msgstr "Проекторлар өчен"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Капланган кырыйларны кисү"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Өстә"
 msgid "Bottom"
 msgstr "Аста"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "madVR хәбәрләре ачык өлештә"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Фильмны линза өчен суза. ТВ менюлары һә�
 msgid "Stretch factor"
 msgstr "Сузу коэффициенты"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Линза хәтерен кабызу"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Биеклекне сузу"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Киңлекне кысу: линзасыз кебек зурлыкта. Биеклекне сузу: линза рәсемне күпме зурайта, шулкадәр зуррак"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Уйнату башлангач"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Плеер тулы экранга күчкәч"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Күрсәтү режимын кайтару"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Плеер ябылгач"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Тулы экраннан чыккач"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "25p фильмнарны 24p дип санау"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "ReClock яки VideoClock кирәк"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "24,000 һәм 60,000 Гц өчен Direct3D хәйләсе"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Үз төс колачы"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Бу колач өчен тон күчерү: экранның үз төп төсләре"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Линза хәрәкәт иткәндә пауза"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Линза әзер булгач дәвам итү"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Яктылык"
 msgid "Contrast"
 msgstr "Контраст"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Гамма эшкәртү"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Кирәк булганда деинтерлейсинг"
 
 msgid "If in doubt"
 msgstr "Шик булса"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Деинтерлейсинг ясау"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Деинтерлейсинг ясамау"
 
 msgid "Source type"
 msgstr "Чыганак төре"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Автомат билгеләү"
 
-msgid "Film"
-msgstr "Фильм"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Рәсемнең уртасына гына карау"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Телетапшырулар өчен яхшы, аниме өчен начар"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Төс полосаларын киметү"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Күренгәндә һәм сүнгәндә"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Рингингны киметү"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Якты кырыйлар тирәсендәге кара ореолларны да"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Кысу артефактларын киметү"
 msgid "Quality"
 msgstr "Сыйфат"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Төс каналларын да"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Бушлай булса гына (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Очраклы шауны киметү"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Очраклысы шаулырак; хата диффузиясе иң яхшысы, ләкин DirectX 11 видеокартасы кирәк"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Төсле шау"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Вариант"
 msgid "Algorithm"
 msgstr "Алгоритм"
 
-msgid "Sharpness"
-msgstr "Кискенлек"
-
-msgid "Strength"
-msgstr "Көч"
-
 msgid "Scale in sigmoidal light"
 msgstr "Сигмоидаль яктылыкта масштаблау"
 
 msgid "Scale in linear light"
 msgstr "Сызыклы яктылыкта масштаблау"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Теләсә нинди зурайту кирәк булса"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Һәрвакыт (суперсэмплинг)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "madVR моны эшләсен өчен рәсемне күпме зурайтырга кирәк"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Икеләткәннән соң да масштаблау кирәк булса"
 
 msgid "Doubling"
 msgstr "Икеләтү"
@@ -3390,19 +3369,10 @@ msgstr "Яктылыкны икеләтү"
 msgid "Luma quadrupling"
 msgstr "Яктылыкны дүртләтү"
 
-msgid "Chroma quality"
-msgstr "Хрома сыйфаты"
-
-msgid "Activate doubling"
-msgstr "Икеләтүне кабызу"
-
-msgid "Activate quadrupling"
-msgstr "Дүртләтүне кабызу"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Алга таба зурайту"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Алга таба кечерәйтү"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "гадәти"
 msgid "relaxed"
 msgstr "йомшак"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "катгый"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "«Рәсемне кечерәйтү» кебек"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Зәңгәр x"
 msgid "Blue y"
 msgstr "Зәңгәр y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Хата диффузиясе 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Хата диффузиясе 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Тагын икеләтү: түбән"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Тагын икеләтү: урта"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Тагын икеләтү: югары"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Тагын икеләтү: бик югары"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Турыдан-туры: түбән"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Турыдан-туры: урта"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Турыдан-туры: югары"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Турыдан-туры: бик югары"
 
 msgid "madVR  Deinterlacing"

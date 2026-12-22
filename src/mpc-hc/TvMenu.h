@@ -25,6 +25,7 @@
 #include <array>
 #include "TvInfo.h"
 #include "TvBackup.h"
+#include "TvMadVrProfiles.h"
 #include "TvShape.h"
 
 // Info > Scopes (waveform, tone curve; TvScopes.cpp) is held back from tv-mode for now: 0 = no Scopes
@@ -97,13 +98,14 @@ private:
                       Choices,  // OK on a setting with several values: the list of them
                       About,    // Settings > About: versions and the PC (TvAbout)
                       SubTexture, // Subtitle style > Maximum texture resolution: its sizes
-                      MenuShape }; // Video > Menu shape: for anamorphic lenses (TvShape)
+                      MenuShape, // Video > Menu shape: for anamorphic lenses (TvShape)
+                      Profiles }; // madVR panel > Profiles: madVR's profile groups (TvMadVrProfiles)
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
                p == Page::Chapters ||
                p == Page::Video || p == Page::Advanced || p == Page::Backup || p == Page::BackupFiles || p == Page::BackupRestore ||
-               p == Page::Choices || p == Page::About;
+               p == Page::Choices || p == Page::About || p == Page::Profiles;
     }
     static bool IsInfoPage(Page p) { return p == Page::VideoInfo || p == Page::AudioInfo; }
 
@@ -167,6 +169,8 @@ private:
         OpenShape,       // Video: the Menu shape page
         OpenShapeKeys,   // Menu shape: its keys in Button / key mapping
         ResetShape,      // Menu shape: back to the defaults
+        OpenProfiles,    // madVR panel: the Profiles page
+        ProfileRow,      // Profiles page (data = ProfileAction, data2 = the group, profile, page or name it is for)
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
@@ -195,7 +199,7 @@ private:
     // they need another setting on
     static bool IsSkipped(const Row& r) { return r.kind == RowKind::Heading || r.faded || r.skip; }
     // A switch row's identity across rebuilds (its kind and data), for the slide when it flips
-    static int ToggleKey(const Row& r) { return static_cast<int>(r.kind) * 100000 + r.data; }
+    static int ToggleKey(const Row& r) { return static_cast<int>(r.kind) * 100000 + r.data + (r.kind == RowKind::ProfileRow ? (r.data2 + 1) * 100 : 0); }
     int m_nToggleAnimKey = -1;
     ULONGLONG m_nToggleAnimStart = 0;
     bool m_bTwoColumns = false;  // current page is laid out in two columns
@@ -226,6 +230,28 @@ private:
     CStringW m_strMadVrProblem;                       // why no device was chosen (shown in the panel)
     bool MadVrGet(int index, CStringW& value);
     CStringW MadVrPath(int index);
+    CStringW MadVrEditPath(const CStringW& path, CStringW* profile = nullptr);
+    // Profiles page (madVR's profile groups): the groups, one group, one profile, making a group, picking a name
+    enum class ProfileView { Groups, Group, Profile, NewGroup, Name };
+    enum ProfileAction { ProfOpenGroup, ProfNewGroup, ProfOpenProfile, ProfAutomatic, ProfNew, ProfDeleteGroup, ProfUse, ProfPage, ProfDelete,
+                         ProfPagePick, ProfPagesDone, ProfName };
+    ProfileView m_profileView = ProfileView::Groups;
+    ProfileView m_profileNameFrom = ProfileView::Group; // the view a name was asked from
+    int m_nProfilesFocus = 0;                        // its row on the madVR panel
+    int m_nProfileFocus[5] = {};                     // per view: the row to come back to
+    std::vector<CTvMadVrProfiles::Group> m_profileGroups;
+    CTvMadVrProfiles::Group m_profileGroup;          // the one opened
+    CStringW m_strProfile;                           // the profile opened, or copied from
+    std::vector<int> m_profilePages;                 // a new group: the madVR pages picked (MvSub)
+    std::vector<CStringW> m_profileNames;            // the names offered
+    bool m_bProfileDelete = false;                   // Delete was pressed once: the next OK deletes
+    CStringW m_strEditGroup, m_strEditProfile;       // the profile the madVR pages show and change now; "" = the active ones
+    std::vector<CTvMadVrProfiles::Group> MadVrProfileGroups();
+    void BuildProfileRows();
+    void ShowProfiles(ProfileView view, int focus);
+    void ActivateProfileRow(const Row& row);
+    void BackFromProfiles();
+    int PageKey() const { return m_page == Page::Profiles ? 100 + static_cast<int>(m_profileView) : m_nMadVrSub; } // pages of one type told apart
     int m_nMadVrSub = 0;        // madVR panel submenu (0 = the panel itself)
     int m_nMadVrSubFocus = 0;   // row to return to in the panel
     // Backup and restore (TvBackup): which parts are on for a backup / a restore, what each has, the
@@ -350,6 +376,7 @@ private:
     int MadVrShowState(int index);  // 0 hidden, 1 shown, 2 shown faded (its on / off is off)
     static int MadVrSettingCount();
     static CStringW MadVrLabel(int index);
+    CStringW MadVrHelp(int index);
     CStringW MadVrValueText(int index);
     void StepMadVrSetting(int index, int dir, int multiplier = 1);
     // "Reset this page": every setting of the submenu to madVR's default; the values before it are kept for
@@ -517,6 +544,7 @@ private:
     int m_nChoiceFocus = 0;
     std::vector<CStringW> m_choices;
     std::vector<int> m_choiceValues;     // what each one stands for (option / LAV value, renderer, device index)
+    std::vector<CStringW> m_choiceHelp;  // a help line for each, or empty
     int m_nChoiceCurrent = -1;
     int m_nChoiceMadVr = -1;             // a madVR setting's list: its index
     static bool MadVrHasList(int index); // OK on the value lists its names (3 or more, no slider)

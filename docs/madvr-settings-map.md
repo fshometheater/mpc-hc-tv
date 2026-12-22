@@ -111,11 +111,21 @@ Algorithm and variant are one text. Cubic: Mitchell-Netravali, Catmull-Rom, Bicu
 - lumaDown: also Nearest Neighbor, Dxva, SSIM1D25 .. 100, SSIM2D25 .. 100. lumaDownAntiRinging, lumaDownAntiRingingSoft ("strict"),
   lumaDownLinear, ssimAB (bools), ssimABStrength (25..150 %).
 
+madVR's window greys what an algorithm doesn't use: anti-ringing and linear light for Nearest Neighbor, Bilinear and DXVA2 (chroma
+also for Bilateral, Reconstruction and NGU), anti-bloating for all but SSIM. For NGU and super-xbr, image upscaling has no
+anti-ringing or sigmoidal light at all. NGU's chroma quality needs luma doubling at high or very high. For NGU Anti-Alias the
+window lists the quadrupling qualities as low .. very high (stored as 2xlow .. 2xveryHigh).
+
 NNEDI3 and NEDI are still accepted, but madVR's window doesn't offer them any more; the TV panel shows them when set.
 
 ## Profiles
 A page in a profile group is only found below its profile: `<parent>\ProfileRoot{lumaUp+lumaDown}\Profile2{lumaUp+lumaDown}\lumaUp\...`
-(several pages in one group are joined with `+`).
+(several pages in one group are joined with `+`). By name it is `<parent>\<group>\<profile>\lumaUp\...`, also for a profile that isn't
+in use. A group's pages are all from one parent (processing, scalingParent, rendering, devices\<id>), and a page can be in one group
+only. IMadVRSettings2 creates, copies, activates and deletes them; there is no call to rename one. A group can only be removed with one
+profile left, whose values the pages keep. A new group has no active profile until the next file or until one is activated. The
+rules are the group's value `autoselectRules`.
+
 ## rendering\smoothMotion
 smoothMotionEnabled (bool), smoothMotionMode (avoidJudder | almostAlways | always =
 "only if there would be motion judder without it" / "... or if the display refresh rate is an exact

@@ -1100,16 +1100,16 @@ msgstr "เมนูพลังงาน"
 msgid "Frame matching"
 msgstr "การจับคู่อัตราเฟรม"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "ให้ madVR ตัดสินใจ"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "ส่งผ่านไปยังจอ"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "การแมปโทน (พิกเซลเชดเดอร์)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "การแมปโทน (3DLUT ภายนอก)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "ปิดใช้งาน"
 msgid "this display is already calibrated"
 msgstr "จอนี้ปรับเทียบแล้ว"
 
-msgid "Already calibrated"
-msgstr "ปรับเทียบแล้ว"
-
 msgid "calibrate this display by using yCMS"
 msgstr "ปรับเทียบจอนี้ด้วย yCMS"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "ปรับเทียบจอนี้ด้วยไฟล์ 3DLUT ภายนอก"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "3DLUT ภายนอก"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "เส้นโค้ง BT.709/601"
 msgid "Gamma value"
 msgstr "ค่าแกมมา"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "แจ้ง BT.2020 ไปยังจอ (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "ระดับทีวี (16-235)"
 
 msgid "Custom"
 msgstr "กำหนดเอง"
-
-msgid "Custom black"
-msgstr "สีดำกำหนดเอง"
-
-msgid "Custom white"
-msgstr "สีขาวกำหนดเอง"
 
 msgid "Native display bitdepth"
 msgstr "ความลึกบิตดั้งเดิมของจอ"
@@ -1400,7 +1391,7 @@ msgstr "8 บิต"
 msgid "9 bit"
 msgstr "9 บิต"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 บิตขึ้นไป"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "การเคลื่อนไหวลื่นไหล"
 msgid "Use it"
 msgstr "ใช้"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "เฉพาะเมื่อจะกระตุก"
 
-msgid "Always"
+msgid "always"
+msgstr "เสมอ"
+
+msgid "forever"
 msgstr "เสมอ"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "เพิ่มรายละเอียด"
 msgid "Enhance detail strength"
 msgstr "ความแรงการเพิ่มรายละเอียด"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "ฟิลเตอร์ anti-bloating"
 
 msgid "Anti-bloating strength"
 msgstr "ความแรง anti-bloating"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "ฟิลเตอร์ anti-ringing"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "เพิ่มเกรน"
 msgid "Add grain strength"
 msgstr "ความแรงของเกรน"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "ปรับแต่งเพียงครั้งเดียวหลังขยาย"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "รันพิกเซลเชดเดอร์กำหนดเอ
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "เก็บผลพิกเซลเชดเดอร์กำหนดเองในบัฟเฟอร์ 16 บิตแทน 32 บิต"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "ไม่ควรใช้"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "เคียงข้างกัน"
 msgid "top-and-bottom"
 msgstr "บนและล่าง"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... หรือหากอัตรารีเฟรชเป็นพหุคูณของอัตราเฟรม"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: กู้คืนคอนทราสต์เฉพาะที
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "เพิ่มความสว่างให้รายละเอียดเงาที่การแมปโทนแบบไดนามิกทำให้มืดลง"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "กู้คืนเงาเฉพาะเมื่ออย่างน้อย"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  ควบคุมการซูม"
 msgid "Move subtitles"
 msgstr "ย้ายคำบรรยาย"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "ไปด้านล่างของจอ"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "ไปด้านล่างของจอ"
+
+msgid "to the top of the screen"
 msgstr "ไปด้านบนของจอ"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "เข้าไปในภาพจริง"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "ไม่ปรับขนาดเมื่อเปลี่ยนเล็กน้อย"
 
 msgid "Black bars"
 msgstr "แถบดำ"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "ตรวจหาแถบดำในวิดีโอ"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "ตัดแถบดำ"
 msgid "Zoom small black bars away"
 msgstr "ซูมให้แถบดำเล็กหายไป"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "ลดแถบดำขนาดใหญ่"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "คงแถบที่มีคำบรรยายไว้"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "เลื่อนภาพ"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "เก็บขอบแถบดำให้เรียบร้อย"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "เก็บขอบภาพให้เรียบร้อย"
 
 msgid "Changing black bars"
 msgstr "แถบดำที่เปลี่ยนไปมา"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "ซูมเดียวตลอดทั้งวิดีโอ"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "จำกัดการเปลี่ยนที่รวดเร็ว"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "ซูมร่วมค่าเดียว"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "เปลี่ยนซูมบ่อยสุดทุก"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "แจ้งเครื่องเล่นเรื่องแถบที่ตัด"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "ตั้งค่าจอภาพ"
 msgid "For projectors"
 msgstr "สำหรับโปรเจกเตอร์"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "ตัดขอบที่ถูกบัง"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "ด้านบน"
 msgid "Bottom"
 msgstr "ด้านล่าง"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "ข้อความของ madVR ในส่วนที่เปิดอยู่"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "ยืดภาพยนตร์ให้เข้ากับเลน
 msgid "Stretch factor"
 msgstr "อัตราการยืด"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "เรียกหน่วยความจำเลนส์"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "ยืดความสูง"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "บีบความกว้าง: ขนาดเท่ากับเมื่อไม่มีเลนส์ ยืดความสูง: ใหญ่ขึ้นเท่าที่เลนส์ขยายภาพ"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "เมื่อเริ่มเล่น"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "เมื่อเครื่องเล่นเข้าสู่โหมดเต็มจอ"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "คืนค่าโหมดการแสดงผล"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "เมื่อปิดเครื่องเล่น"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "เมื่อออกจากโหมดเต็มจอ"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "ถือว่าภาพยนตร์ 25p เป็น 24p"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "ต้องใช้ ReClock หรือ VideoClock"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "เทคนิค Direct3D สำหรับ 24.000 และ 60.000 Hz"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "ขอบเขตสีกำหนดเอง"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "แมปโทนสำหรับขอบเขตสีนี้: แม่สีของจอเอง"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "หยุดชั่วคราวขณะเลนส์เคลื่อนที่"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "เล่นต่อเมื่อเลนส์พร้อม"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "ความสว่าง"
 msgid "Contrast"
 msgstr "คอนทราสต์"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "การประมวลผลแกมมา"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "ดีอินเตอร์เลซเมื่อจำเป็น"
 
 msgid "If in doubt"
 msgstr "หากไม่แน่ใจ"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "ดีอินเตอร์เลซ"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "ไม่ดีอินเตอร์เลซ"
 
 msgid "Source type"
 msgstr "ชนิดของแหล่งที่มา"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "ตรวจหาอัตโนมัติ"
 
-msgid "Film"
-msgstr "ภาพยนตร์"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "ดูเฉพาะกลางภาพ"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "ดีสำหรับรายการออกอากาศ ไม่ดีสำหรับอนิเมะ"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "ลดแถบสี"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "ระหว่างเฟดเข้าและออก"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "ลดริงกิง"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "รวมถึงขอบมืดรอบขอบสว่าง"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "ลดความผิดเพี้ยนจากการบีบ
 msgid "Quality"
 msgstr "คุณภาพ"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "รวมช่องสีด้วย"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "เฉพาะเมื่อไม่เสียประสิทธิภาพ (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "ลดสัญญาณรบกวนแบบสุ่ม"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "แบบสุ่มมีสัญญาณรบกวนมากกว่า การแพร่ค่าผิดพลาดดีที่สุดแต่ต้องใช้การ์ดจอ DirectX 11"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "สัญญาณรบกวนแบบสี"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "รูปแบบ"
 msgid "Algorithm"
 msgstr "อัลกอริทึม"
 
-msgid "Sharpness"
-msgstr "ความคมชัด"
-
-msgid "Strength"
-msgstr "ความแรง"
-
 msgid "Scale in sigmoidal light"
 msgstr "ปรับขนาดในแสงซิกมอยด์"
 
 msgid "Scale in linear light"
 msgstr "ปรับขนาดในแสงเชิงเส้น"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "หากต้องขยายไม่ว่าเท่าใด"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "เสมอ (ซูเปอร์แซมปลิง)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "ต้องขยายภาพเท่าใด madVR จึงจะทำ"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "ใช้เมื่อยังต้องปรับขนาดหลังเพิ่มเป็นสองเท่า"
 
 msgid "Doubling"
 msgstr "เพิ่มเป็นสองเท่า"
@@ -3390,19 +3369,10 @@ msgstr "เพิ่มลูมาสองเท่า"
 msgid "Luma quadrupling"
 msgstr "เพิ่มลูมาสี่เท่า"
 
-msgid "Chroma quality"
-msgstr "คุณภาพโครมา"
-
-msgid "Activate doubling"
-msgstr "เปิดใช้การเพิ่มสองเท่า"
-
-msgid "Activate quadrupling"
-msgstr "เปิดใช้การเพิ่มสี่เท่า"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "การขยายเพิ่มเติม"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "การย่อเพิ่มเติม"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "ปกติ"
 msgid "relaxed"
 msgstr "ผ่อนปรน"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "เข้มงวด"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "เหมือนการย่อภาพ"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "น้ำเงิน x"
 msgid "Blue y"
 msgstr "น้ำเงิน y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "การแพร่ค่าผิดพลาด 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "การแพร่ค่าผิดพลาด 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "เพิ่มสองเท่าอีกครั้ง: ต่ำ"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "เพิ่มสองเท่าอีกครั้ง: ปานกลาง"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "เพิ่มสองเท่าอีกครั้ง: สูง"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "เพิ่มสองเท่าอีกครั้ง: สูงมาก"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "โดยตรง: ต่ำ"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "โดยตรง: ปานกลาง"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "โดยตรง: สูง"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "โดยตรง: สูงมาก"
 
 msgid "madVR  Deinterlacing"

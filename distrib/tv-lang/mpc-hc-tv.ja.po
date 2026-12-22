@@ -1100,16 +1100,16 @@ msgstr "電源メニュー"
 msgid "Frame matching"
 msgstr "フレームレートの一致"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "madVR に任せる"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "ディスプレイへパススルー"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "トーン マッピング (ピクセル シェーダー)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "トーン マッピング (外部 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "無効"
 msgid "this display is already calibrated"
 msgstr "このディスプレイはキャリブレーション済み"
 
-msgid "Already calibrated"
-msgstr "キャリブレーション済み"
-
 msgid "calibrate this display by using yCMS"
 msgstr "yCMS でこのディスプレイをキャリブレーション"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "外部 3DLUT ファイルでこのディスプレイをキャリブレーション"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "外部 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "BT.709/601 カーブ"
 msgid "Gamma value"
 msgstr "ガンマ値"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "BT.2020 をディスプレイに通知 (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "TV レベル (16-235)"
 
 msgid "Custom"
 msgstr "カスタム"
-
-msgid "Custom black"
-msgstr "カスタムの黒"
-
-msgid "Custom white"
-msgstr "カスタムの白"
 
 msgid "Native display bitdepth"
 msgstr "ディスプレイのネイティブ ビット深度"
@@ -1400,7 +1391,7 @@ msgstr "8 ビット"
 msgid "9 bit"
 msgstr "9 ビット"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 ビット以上"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "スムーズ モーション"
 msgid "Use it"
 msgstr "使う"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "ジャダーが出る場合のみ"
 
-msgid "Always"
+msgid "always"
+msgstr "常に"
+
+msgid "forever"
 msgstr "常に"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "ディテールを強調"
 msgid "Enhance detail strength"
 msgstr "ディテール強調の強さ"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "アンチブローティング フィルター"
 
 msgid "Anti-bloating strength"
 msgstr "アンチブローティングの強さ"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "アンチリンギング フィルター"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "グレインを追加"
 msgid "Add grain strength"
 msgstr "グレインの強さ"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "アップスケール後に 1 回だけ補正"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "カスタム ピクセル シェーダーを PC レベルではなくビ
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "カスタム ピクセル シェーダーの結果を 32 ビットではなく 16 ビットのバッファーに保存"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "使用すべきではありません"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "サイド バイ サイド"
 msgid "top-and-bottom"
 msgstr "トップ アンド ボトム"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... またはリフレッシュレートがフレームレートの倍数の場合"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: トーン マッピングで失われた局所コントラスト�
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "動的トーン マッピングで暗くなったシャドウの細部を明るくする"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "シャドウの回復は少なくとも次の場合のみ"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  ズーム制御"
 msgid "Move subtitles"
 msgstr "字幕を移動"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "画面の下へ"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "画面の下へ"
+
+msgid "to the top of the screen"
 msgstr "画面の上へ"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "実際の映像の中へ"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "わずかなサイズ変化では拡大縮小しない"
 
 msgid "Black bars"
 msgstr "黒帯"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "映像内の黒帯を検出"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "黒帯を切り取る"
 msgid "Zoom small black bars away"
 msgstr "小さい黒帯をズームで消す"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "大きい黒帯を小さくする"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "字幕のある黒帯を残す"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "映像をずらす"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "黒帯との境界をきれいにする"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "映像の縁をきれいにする"
 
 msgid "Changing black bars"
 msgstr "変化する黒帯"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "動画全体で1つのズーム"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "速い変化を抑える"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "共通のズームを1つ"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "ズーム変更の最短間隔"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "切り取った黒帯をプレーヤーに通知"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "スクリーン設定"
 msgid "For projectors"
 msgstr "プロジェクター用"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "マスクされた端を切り取る"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "上"
 msgid "Bottom"
 msgstr "下"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "madVR のメッセージを開いている部分に表示"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "レンズに合わせて映像を引き伸ばします。TV メニュー
 msgid "Stretch factor"
 msgstr "引き伸ばし倍率"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "レンズメモリーを呼び出す"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "高さを伸ばす"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "幅を縮める：レンズなしと同じ大きさ。高さを伸ばす：レンズが映像を大きくする分だけ大きく"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "再生開始時"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "プレーヤーが全画面になったとき"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "表示モードを元に戻す"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "プレーヤーを閉じるとき"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "全画面を終了するとき"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "25p の映画を 24p として扱う"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "ReClock または VideoClock が必要"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "24.000 / 60.000 Hz 用の Direct3D ハック"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "カスタム色域"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "この色域に合わせてトーンマップ：ディスプレイ自体の原色"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "レンズの移動中は一時停止"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "レンズの準備ができたら再開"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "明るさ"
 msgid "Contrast"
 msgstr "コントラスト"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "ガンマ処理"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "必要なときにインターレース解除"
 
 msgid "If in doubt"
 msgstr "判断できないとき"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "インターレース解除する"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "インターレース解除しない"
 
 msgid "Source type"
 msgstr "ソースの種類"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "自動検出"
 
-msgid "Film"
-msgstr "フィルム"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "映像の中央だけを見る"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "放送向き、アニメには不向き"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "バンディングを減らす"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "フェードイン / アウト中"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "リンギングを減らす"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "明るいエッジ周りの暗い縁も"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "圧縮ノイズを減らす"
 msgid "Quality"
 msgstr "品質"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "色チャンネルも"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "負荷が増えない場合のみ (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "ランダム ノイズを減らす"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "ランダムはノイズが多め。誤差拡散が最良ですが DirectX 11 対応のグラフィックカードが必要です"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "カラー ノイズ"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "種類"
 msgid "Algorithm"
 msgstr "アルゴリズム"
 
-msgid "Sharpness"
-msgstr "シャープさ"
-
-msgid "Strength"
-msgstr "強さ"
-
 msgid "Scale in sigmoidal light"
 msgstr "シグモイド光でスケーリング"
 
 msgid "Scale in linear light"
 msgstr "リニア光でスケーリング"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "拡大が必要なとき"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "常に (スーパーサンプリング)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "madVR がこれを行うのに必要な拡大率"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "2 倍化の後もスケーリングが必要なときに使用"
 
 msgid "Doubling"
 msgstr "2 倍化"
@@ -3390,19 +3369,10 @@ msgstr "輝度の 2 倍化"
 msgid "Luma quadrupling"
 msgstr "輝度の 4 倍化"
 
-msgid "Chroma quality"
-msgstr "クロマの品質"
-
-msgid "Activate doubling"
-msgstr "2 倍化を使う条件"
-
-msgid "Activate quadrupling"
-msgstr "4 倍化を使う条件"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "残りの拡大"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "残りの縮小"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "標準"
 msgid "relaxed"
 msgstr "緩やか"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "厳密"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "「映像のダウンスケール」と同じ"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "青 x"
 msgid "Blue y"
 msgstr "青 y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "誤差拡散 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "誤差拡散 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "もう一度 2 倍：低"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "もう一度 2 倍：中"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "もう一度 2 倍：高"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "もう一度 2 倍：非常に高い"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "直接：低"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "直接：中"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "直接：高"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "直接：非常に高い"
 
 msgid "madVR  Deinterlacing"

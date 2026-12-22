@@ -1100,16 +1100,16 @@ msgstr "Strømmenu"
 msgid "Frame matching"
 msgstr "Frekvenstilpasning"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Lad madVR bestemme"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Videresend til skærmen"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Tonemapping (pixelshaders)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Tonemapping (ekstern 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Deaktiveret"
 msgid "this display is already calibrated"
 msgstr "denne skærm er allerede kalibreret"
 
-msgid "Already calibrated"
-msgstr "Allerede kalibreret"
-
 msgid "calibrate this display by using yCMS"
 msgstr "kalibrér denne skærm med yCMS"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "kalibrér denne skærm med en ekstern 3DLUT-fil"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "Ekstern 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "BT.709/601-kurve"
 msgid "Gamma value"
 msgstr "Gammaværdi"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Rapportér BT.2020 til skærmen (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "TV-niveauer (16-235)"
 
 msgid "Custom"
 msgstr "Brugerdefineret"
-
-msgid "Custom black"
-msgstr "Brugerdefineret sort"
-
-msgid "Custom white"
-msgstr "Brugerdefineret hvid"
 
 msgid "Native display bitdepth"
 msgstr "Skærmens oprindelige bitdybde"
@@ -1400,7 +1391,7 @@ msgstr "8 bit"
 msgid "9 bit"
 msgstr "9 bit"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 bit eller mere"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Jævn bevægelse"
 msgid "Use it"
 msgstr "Brug det"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Kun hvis der ville være hak"
 
-msgid "Always"
+msgid "always"
+msgstr "Altid"
+
+msgid "forever"
 msgstr "Altid"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Forstærk detaljer"
 msgid "Enhance detail strength"
 msgstr "Styrke for forstærkede detaljer"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Anti-bloating-filter"
 
 msgid "Anti-bloating strength"
 msgstr "Anti-bloating-styrke"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Anti-ringing-filter"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Tilføj korn"
 msgid "Add grain strength"
 msgstr "Kornstyrke"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Forfin kun én gang efter opskalering"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Kør brugerdefinerede pixelshaders i videoniveauer i stedet for PC-nivea
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Gem resultater fra brugerdefinerede pixelshaders i 16-bit buffer i stedet for 32-bit"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Bør ikke bruges"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "side om side"
 msgid "top-and-bottom"
 msgstr "over og under"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... eller hvis opdateringshastigheden er et multiplum af billedhastigheden"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: genskaber lokal kontrast og skyggedetaljer, der går tabt ved tone
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Lysner skyggedetaljer, som dynamisk tonemapping gør mørkere"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Skyggegenskabelse kun hvis mindst"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Zoomstyring"
 msgid "Move subtitles"
 msgstr "Flyt undertekster"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "Til bunden af skærmen"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "Til bunden af skærmen"
+
+msgid "to the top of the screen"
 msgstr "Til toppen af skærmen"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "Ind i det aktive billede"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Ingen skalering ved små ændringer"
 
 msgid "Black bars"
 msgstr "Sorte bjælker"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Find sorte bjælker i videoen"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Beskær sorte bjælker"
 msgid "Zoom small black bars away"
 msgstr "Zoom små sorte bjælker væk"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Gør store sorte bjælker mindre"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Behold bjælker med undertekster"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Forskyd billedet"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Rens kanter ved sorte bjælker"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Rens billedets kanter"
 
 msgid "Changing black bars"
 msgstr "Skiftende sorte bjælker"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Én zoom til hele videoen"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Begræns hurtige skift"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Én fælles zoom"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Skift højst zoom hver"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Meld beskårne bjælker til afspilleren"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Skærmopsætning"
 msgid "For projectors"
 msgstr "Til projektorer"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Beskær maskerede kanter"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Top"
 msgid "Bottom"
 msgstr "Bund"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "madVR's beskeder i den åbne del"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Strækker filmen til linsen. TV-menuer og undertekster følger med (Vide
 msgid "Stretch factor"
 msgstr "Strækfaktor"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Aktivér en linsehukommelse"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Forlæng højden"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Pres bredden: lige så stort som uden linsen. Forlæng højden: lige så meget større, som linsen gør billedet"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Når afspilningen starter"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Når afspilleren går i fuld skærm"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Gendan skærmtilstanden"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Når afspilleren lukkes"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Når den forlader fuld skærm"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "Behandl 25p-film som 24p"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "Kræver ReClock eller VideoClock"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Direct3D-hack til 24,000 og 60,000 Hz"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Eget farverum"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Tonemapper til dette farverum: skærmens egne primærfarver"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Pause, mens linsen flytter sig"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Fortsæt, når linsen er klar"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Lysstyrke"
 msgid "Contrast"
 msgstr "Kontrast"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Gammabehandling"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Deinterlace efter behov"
 
 msgid "If in doubt"
 msgstr "I tvivlstilfælde"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Deinterlace"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Deinterlace ikke"
 
 msgid "Source type"
 msgstr "Kildetype"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Registrer automatisk"
 
-msgid "Film"
-msgstr "Film"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Se kun på midten af billedet"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Godt til tv-udsendelser, skidt til anime"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Reducer striber i farveovergange"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Under ind- og udtoning"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Reducer ringing"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Også mørke glorier om lyse kanter"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Reducer kompressionsartefakter"
 msgid "Quality"
 msgstr "Kvalitet"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Også farvekanalerne"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Kun hvis det er gratis (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Reducer tilfældig støj"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Tilfældig støjer mere; fejldiffusion er bedst, men kræver et DirectX 11-grafikkort"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Farvet støj"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Variant"
 msgid "Algorithm"
 msgstr "Algoritme"
 
-msgid "Sharpness"
-msgstr "Skarphed"
-
-msgid "Strength"
-msgstr "Styrke"
-
 msgid "Scale in sigmoidal light"
 msgstr "Skaler i sigmoidalt lys"
 
 msgid "Scale in linear light"
 msgstr "Skaler i lineært lys"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Hvis der kræves opskalering"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Altid (supersampling)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Hvor meget billedet skal forstørres, før madVR gør dette"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Bruges, når der stadig skal skaleres efter fordobling"
 
 msgid "Doubling"
 msgstr "Fordobling"
@@ -3390,19 +3369,10 @@ msgstr "Lumafordobling"
 msgid "Luma quadrupling"
 msgstr "Lumafirdobling"
 
-msgid "Chroma quality"
-msgstr "Chromakvalitet"
-
-msgid "Activate doubling"
-msgstr "Aktivér fordobling"
-
-msgid "Activate quadrupling"
-msgstr "Aktivér firdobling"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Mere opskalering"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Mere nedskalering"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "normal"
 msgid "relaxed"
 msgstr "lempelig"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "streng"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Som Billednedskalering"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Blå x"
 msgid "Blue y"
 msgstr "Blå y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Fejldiffusion 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Fejldiffusion 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Fordobl igen: lav"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Fordobl igen: mellem"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Fordobl igen: høj"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Fordobl igen: meget høj"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Direkte: lav"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Direkte: mellem"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Direkte: høj"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Direkte: meget høj"
 
 msgid "madVR  Deinterlacing"

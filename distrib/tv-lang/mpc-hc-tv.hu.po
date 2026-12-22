@@ -1100,16 +1100,16 @@ msgstr "Energiaellátás menü"
 msgid "Frame matching"
 msgstr "Frekvenciaillesztés"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Döntsön a madVR"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Átadás a kijelzőnek"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Tónusleképezés (pixelshaderek)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Tónusleképezés (külső 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Kikapcsolva"
 msgid "this display is already calibrated"
 msgstr "ez a kijelző már kalibrálva van"
 
-msgid "Already calibrated"
-msgstr "Már kalibrálva"
-
 msgid "calibrate this display by using yCMS"
 msgstr "a kijelző kalibrálása yCMS-sel"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "a kijelző kalibrálása külső 3DLUT fájllal"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "Külső 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "BT.709/601 görbe"
 msgid "Gamma value"
 msgstr "Gammaérték"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "BT.2020 jelzése a kijelzőnek (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "TV szintek (16-235)"
 
 msgid "Custom"
 msgstr "Egyéni"
-
-msgid "Custom black"
-msgstr "Egyéni fekete"
-
-msgid "Custom white"
-msgstr "Egyéni fehér"
 
 msgid "Native display bitdepth"
 msgstr "A kijelző natív bitmélysége"
@@ -1400,7 +1391,7 @@ msgstr "8 bit"
 msgid "9 bit"
 msgstr "9 bit"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 bit vagy több"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Sima mozgás"
 msgid "Use it"
 msgstr "Használat"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Csak ha akadozna"
 
-msgid "Always"
+msgid "always"
+msgstr "Mindig"
+
+msgid "forever"
 msgstr "Mindig"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Részletek erősítése"
 msgid "Enhance detail strength"
 msgstr "Részleterősítés erőssége"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Anti-bloating szűrő"
 
 msgid "Anti-bloating strength"
 msgstr "Anti-bloating erőssége"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Anti-ringing szűrő"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Szemcse hozzáadása"
 msgid "Add grain strength"
 msgstr "Szemcse erőssége"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Csak egyszer finomítson a felskálázás után"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Egyéni pixelshaderek futtatása videoszinteken PC szintek helyett"
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Egyéni pixelshaderek eredményeinek tárolása 16 bites pufferben 32 bites helyett"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Nem ajánlott használni"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "egymás mellett"
 msgid "top-and-bottom"
 msgstr "egymás alatt"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... vagy ha a frissítési gyakoriság a képkockasebesség többszöröse"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: helyreállítja a tónusleképezés miatt elvesző helyi kontraszt
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Világosítja az árnyékrészleteket, amelyeket a dinamikus tónusleképezés sötétít"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Árnyékok helyreállítása csak akkor, ha legalább"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Nagyítás vezérlése"
 msgid "Move subtitles"
 msgstr "Feliratok áthelyezése"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "A képernyő aljára"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "A képernyő aljára"
+
+msgid "to the top of the screen"
 msgstr "A képernyő tetejére"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "Az aktív képbe"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Nincs méretezés kis méretváltozásnál"
 
 msgid "Black bars"
 msgstr "Fekete sávok"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Fekete sávok felismerése a videóban"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Fekete sávok levágása"
 msgid "Zoom small black bars away"
 msgstr "Kis fekete sávok eltüntetése nagyítással"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Nagy fekete sávok csökkentése"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Feliratos sávok megtartása"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Kép eltolása"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Fekete sávok széleinek tisztítása"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Képszélek tisztítása"
 
 msgid "Changing black bars"
 msgstr "Változó fekete sávok"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Egy nagyítás az egész videóhoz"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Gyors változások korlátozása"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Egy közös nagyítás"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Nagyítás váltása legfeljebb ennyi időnként"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Levágott sávok jelentése a lejátszónak"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Vászon beállítása"
 msgid "For projectors"
 msgstr "Projektorokhoz"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Maszkolt szélek levágása"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Fent"
 msgid "Bottom"
 msgstr "Lent"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "A madVR üzenetei a nyitott részben"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Megnyújtja a filmet a lencséhez. A TV-menük és a feliratok követik 
 msgid "Stretch factor"
 msgstr "Nyújtási tényező"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Lencsememória bekapcsolása"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Magasság nyújtása"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Szélesség összenyomása: ugyanakkora, mint lencse nélkül. Magasság nyújtása: annyival nagyobb, amennyivel a lencse a képet nagyítja"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "A lejátszás indulásakor"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Amikor a lejátszó teljes képernyőre vált"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Megjelenítési mód visszaállítása"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "A lejátszó bezárásakor"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "A teljes képernyő elhagyásakor"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "25p filmek kezelése 24p-ként"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "ReClock vagy VideoClock szükséges"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Direct3D-trükk a 24,000 és 60,000 Hz-hez"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Egyéni színtér"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Tónusleképezés erre a színtérre: a kijelző saját alapszínei"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Szünet, amíg a lencse mozog"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Folytatás, ha a lencse kész"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Fényerő"
 msgid "Contrast"
 msgstr "Kontraszt"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Gamma-feldolgozás"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Váltottsoros megszüntetése szükség esetén"
 
 msgid "If in doubt"
 msgstr "Kétség esetén"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Váltottsoros megszüntetése"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Váltottsoros megtartása"
 
 msgid "Source type"
 msgstr "Forrás típusa"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Automatikus felismerés"
 
-msgid "Film"
-msgstr "Film"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Csak a kép közepének figyelése"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Tévéadáshoz jó, animéhez rossz"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Színsávosodás csökkentése"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Áttűnések közben"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Ringing csökkentése"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Sötét udvar a világos élek körül is"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Tömörítési hibák csökkentése"
 msgid "Quality"
 msgstr "Minőség"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "A színcsatornák is"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Csak ha ingyen van (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Véletlenszerű zaj csökkentése"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "A véletlenszerű zajosabb; a hibadiffúzió a legjobb, de DirectX 11-es videokártya kell hozzá"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Színes zaj"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Változat"
 msgid "Algorithm"
 msgstr "Algoritmus"
 
-msgid "Sharpness"
-msgstr "Élesség"
-
-msgid "Strength"
-msgstr "Erősség"
-
 msgid "Scale in sigmoidal light"
 msgstr "Méretezés szigmoid fényben"
 
 msgid "Scale in linear light"
 msgstr "Méretezés lineáris fényben"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Ha bármilyen nagyítás kell"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Mindig (szupermintavétel)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Mennyire kell nagyítani a képet, hogy a madVR ezt megtegye"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Ha a duplázás után még méretezni kell"
 
 msgid "Doubling"
 msgstr "Duplázás"
@@ -3390,19 +3369,10 @@ msgstr "Luma duplázása"
 msgid "Luma quadrupling"
 msgstr "Luma négyszerezése"
 
-msgid "Chroma quality"
-msgstr "Kroma minősége"
-
-msgid "Activate doubling"
-msgstr "Duplázás bekapcsolása"
-
-msgid "Activate quadrupling"
-msgstr "Négyszerezés bekapcsolása"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "További nagyítás"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "További kicsinyítés"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "normál"
 msgid "relaxed"
 msgstr "enyhe"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "szigorú"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Mint a Kép leskálázása"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Kék x"
 msgid "Blue y"
 msgstr "Kék y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Hibadiffúzió 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Hibadiffúzió 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Újabb duplázás: alacsony"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Újabb duplázás: közepes"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Újabb duplázás: magas"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Újabb duplázás: nagyon magas"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Közvetlen: alacsony"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Közvetlen: közepes"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Közvetlen: magas"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Közvetlen: nagyon magas"
 
 msgid "madVR  Deinterlacing"

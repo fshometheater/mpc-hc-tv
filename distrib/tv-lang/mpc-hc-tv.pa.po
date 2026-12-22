@@ -1100,16 +1100,16 @@ msgstr "ਪਾਵਰ ਮੀਨੂ"
 msgid "Frame matching"
 msgstr "ਫ਼੍ਰੇਮ ਦਰ ਮਿਲਾਉਣਾ"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "madVR ਨੂੰ ਫ਼ੈਸਲਾ ਕਰਨ ਦਿਓ"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "ਡਿਸਪਲੇ ਨੂੰ ਪਾਸਥਰੂ"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "ਟੋਨ ਮੈਪਿੰਗ (ਪਿਕਸਲ ਸ਼ੇਡਰ)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "ਟੋਨ ਮੈਪਿੰਗ (ਬਾਹਰੀ 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "ਅਯੋਗ"
 msgid "this display is already calibrated"
 msgstr "ਇਹ ਡਿਸਪਲੇ ਪਹਿਲਾਂ ਹੀ ਕੈਲੀਬ੍ਰੇਟ ਹੈ"
 
-msgid "Already calibrated"
-msgstr "ਪਹਿਲਾਂ ਹੀ ਕੈਲੀਬ੍ਰੇਟ"
-
 msgid "calibrate this display by using yCMS"
 msgstr "ਇਸ ਡਿਸਪਲੇ ਨੂੰ yCMS ਨਾਲ ਕੈਲੀਬ੍ਰੇਟ ਕਰੋ"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "ਇਸ ਡਿਸਪਲੇ ਨੂੰ ਬਾਹਰੀ 3DLUT ਫ਼ਾਈਲ ਨਾਲ ਕੈਲੀਬ੍ਰੇਟ ਕਰੋ"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "ਬਾਹਰੀ 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "BT.709/601 ਕਰਵ"
 msgid "Gamma value"
 msgstr "ਗਾਮਾ ਮੁੱਲ"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "ਡਿਸਪਲੇ ਨੂੰ BT.2020 ਦੱਸੋ (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "ਟੀਵੀ ਪੱਧਰ (16-235)"
 
 msgid "Custom"
 msgstr "ਕਸਟਮ"
-
-msgid "Custom black"
-msgstr "ਕਸਟਮ ਕਾਲਾ"
-
-msgid "Custom white"
-msgstr "ਕਸਟਮ ਚਿੱਟਾ"
 
 msgid "Native display bitdepth"
 msgstr "ਡਿਸਪਲੇ ਦੀ ਮੂਲ ਬਿਟ ਡੂੰਘਾਈ"
@@ -1400,7 +1391,7 @@ msgstr "8 ਬਿਟ"
 msgid "9 bit"
 msgstr "9 ਬਿਟ"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 ਬਿਟ ਜਾਂ ਵੱਧ"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "ਨਿਰਵਿਘਨ ਗਤੀ"
 msgid "Use it"
 msgstr "ਵਰਤੋ"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "ਸਿਰਫ਼ ਜੇ ਝਟਕੇ ਆਉਣ"
 
-msgid "Always"
+msgid "always"
+msgstr "ਹਮੇਸ਼ਾ"
+
+msgid "forever"
 msgstr "ਹਮੇਸ਼ਾ"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "ਵੇਰਵਾ ਵਧਾਓ"
 msgid "Enhance detail strength"
 msgstr "ਵੇਰਵਾ ਵਧਾਉਣ ਦੀ ਤਾਕਤ"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "ਐਂਟੀ-ਬਲੋਟਿੰਗ ਫਿਲਟਰ"
 
 msgid "Anti-bloating strength"
 msgstr "ਐਂਟੀ-ਬਲੋਟਿੰਗ ਤਾਕਤ"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "ਐਂਟੀ-ਰਿੰਗਿੰਗ ਫਿਲਟਰ"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "ਦਾਣੇਦਾਰਤਾ ਜੋੜੋ"
 msgid "Add grain strength"
 msgstr "ਦਾਣੇਦਾਰਤਾ ਦੀ ਤਾਕਤ"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "ਅੱਪਸਕੇਲਿੰਗ ਤੋਂ ਬਾਅਦ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਸੁਧਾਰੋ"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "ਕਸਟਮ ਪਿਕਸਲ ਸ਼ੇਡਰ ਪੀਸੀ ਪੱਧਰ�
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "ਕਸਟਮ ਪਿਕਸਲ ਸ਼ੇਡਰ ਦੇ ਨਤੀਜੇ 32-ਬਿਟ ਦੀ ਬਜਾਏ 16-ਬਿਟ ਬਫ਼ਰ ਵਿੱਚ ਰੱਖੋ"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "ਵਰਤਣਾ ਨਹੀਂ ਚਾਹੀਦਾ"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "ਨਾਲ-ਨਾਲ"
 msgid "top-and-bottom"
 msgstr "ਉੱਪਰ-ਹੇਠਾਂ"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... ਜਾਂ ਜੇ ਰਿਫ੍ਰੈਸ਼ ਦਰ ਫ਼੍ਰੇਮ ਦਰ ਦਾ ਗੁਣਜ ਹੈ"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: ਟੋਨ ਮੈਪਿੰਗ ਵਿੱਚ ਗੁਆਚਿਆ ਸ�
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "ਡਾਇਨੈਮਿਕ ਟੋਨ ਮੈਪਿੰਗ ਜਿਸ ਪਰਛਾਵੇਂ ਦੇ ਵੇਰਵੇ ਨੂੰ ਗੂੜ੍ਹਾ ਕਰਦੀ ਹੈ, ਉਸਨੂੰ ਚਮਕਾਉਂਦਾ ਹੈ"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "ਪਰਛਾਵਾਂ ਬਹਾਲੀ ਸਿਰਫ਼ ਜੇ ਘੱਟੋ-ਘੱਟ"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  ਜ਼ੂਮ ਕੰਟਰੋਲ"
 msgid "Move subtitles"
 msgstr "ਉਪਸਿਰਲੇਖ ਹਿਲਾਓ"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "ਸਕਰੀਨ ਦੇ ਹੇਠਾਂ"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "ਸਕਰੀਨ ਦੇ ਹੇਠਾਂ"
+
+msgid "to the top of the screen"
 msgstr "ਸਕਰੀਨ ਦੇ ਉੱਪਰ"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "ਸਰਗਰਮ ਤਸਵੀਰ ਦੇ ਅੰਦਰ"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "ਛੋਟੀ ਤਬਦੀਲੀ ਤੇ ਸਕੇਲਿੰਗ ਨਹੀਂ"
 
 msgid "Black bars"
 msgstr "ਕਾਲੀਆਂ ਪੱਟੀਆਂ"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "ਵੀਡੀਓ ਵਿੱਚ ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਲੱਭੋ"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਕੱਟੋ"
 msgid "Zoom small black bars away"
 msgstr "ਛੋਟੀਆਂ ਪੱਟੀਆਂ ਜ਼ੂਮ ਨਾਲ ਹਟਾਓ"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "ਵੱਡੀਆਂ ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਘਟਾਓ"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "ਉਪਸਿਰਲੇਖਾਂ ਵਾਲੀਆਂ ਪੱਟੀਆਂ ਰੱਖੋ"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "ਤਸਵੀਰ ਖਿਸਕਾਓ"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਦੇ ਕਿਨਾਰੇ ਸਾਫ਼ ਕਰੋ"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "ਤਸਵੀਰ ਦੇ ਕਿਨਾਰੇ ਸਾਫ਼ ਕਰੋ"
 
 msgid "Changing black bars"
 msgstr "ਬਦਲਦੀਆਂ ਕਾਲੀਆਂ ਪੱਟੀਆਂ"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "ਪੂਰੀ ਵੀਡੀਓ ਲਈ ਇੱਕ ਜ਼ੂਮ"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "ਤੇਜ਼ ਤਬਦੀਲੀਆਂ ਸੀਮਤ ਕਰੋ"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "ਇੱਕ ਸਾਂਝਾ ਜ਼ੂਮ"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "ਜ਼ੂਮ ਵੱਧ ਤੋਂ ਵੱਧ ਬਦਲੋ ਹਰ"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "ਕੱਟੀਆਂ ਪੱਟੀਆਂ ਬਾਰੇ ਪਲੇਅਰ ਨੂੰ ਦੱਸੋ"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "ਸਕਰੀਨ ਸੈੱਟਅੱਪ"
 msgid "For projectors"
 msgstr "ਪ੍ਰੋਜੈਕਟਰਾਂ ਲਈ"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "ਢਕੇ ਕਿਨਾਰੇ ਕੱਟੋ"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "ਉੱਪਰ"
 msgid "Bottom"
 msgstr "ਹੇਠਾਂ"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "madVR ਦੇ ਸੁਨੇਹੇ ਖੁੱਲ੍ਹੇ ਹਿੱਸੇ ਵਿੱਚ"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "ਲੈਂਜ਼ ਲਈ ਫ਼ਿਲਮ ਨੂੰ ਖਿੱਚਦਾ ਹ�
 msgid "Stretch factor"
 msgstr "ਖਿੱਚ ਗੁਣਕ"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "ਲੈਂਜ਼ ਮੈਮਰੀ ਚਲਾਓ"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "ਉਚਾਈ ਵਧਾਓ"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "ਚੌੜਾਈ ਘਟਾਓ: ਲੈਂਜ਼ ਤੋਂ ਬਿਨਾਂ ਜਿੰਨਾ ਵੱਡਾ। ਉਚਾਈ ਵਧਾਓ: ਲੈਂਜ਼ ਤਸਵੀਰ ਨੂੰ ਜਿੰਨਾ ਵੱਡਾ ਕਰਦਾ ਹੈ ਓਨਾ ਵੱਡਾ"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "ਜਦੋਂ ਪਲੇਬੈਕ ਸ਼ੁਰੂ ਹੋਵੇ"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "ਜਦੋਂ ਪਲੇਅਰ ਪੂਰੀ ਸਕ੍ਰੀਨ 'ਤੇ ਜਾਵੇ"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "ਡਿਸਪਲੇ ਮੋਡ ਬਹਾਲ ਕਰੋ"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "ਜਦੋਂ ਪਲੇਅਰ ਬੰਦ ਹੋਵੇ"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "ਜਦੋਂ ਪੂਰੀ ਸਕ੍ਰੀਨ ਛੱਡੇ"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "25p ਫ਼ਿਲਮਾਂ ਨੂੰ 24p ਮੰਨੋ"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "ReClock ਜਾਂ VideoClock ਚਾਹੀਦਾ ਹੈ"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "24.000 ਅਤੇ 60.000 Hz ਲਈ Direct3D ਜੁਗਤ"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "ਆਪਣੀ ਰੰਗ ਸੀਮਾ"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "ਇਸ ਸੀਮਾ ਲਈ ਟੋਨ ਮੈਪ ਕਰਦਾ ਹੈ: ਡਿਸਪਲੇ ਦੇ ਆਪਣੇ ਮੁੱਖ ਰੰਗ"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "ਲੈਂਜ਼ ਹਿੱਲਣ ਵੇਲੇ ਰੋਕੋ"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "ਲੈਂਜ਼ ਤਿਆਰ ਹੋਣ 'ਤੇ ਜਾਰੀ ਰੱਖੋ"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "ਚਮਕ"
 msgid "Contrast"
 msgstr "ਕੰਟਰਾਸਟ"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "ਗਾਮਾ ਪ੍ਰੋਸੈਸਿੰਗ"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "ਲੋੜ ਪੈਣ 'ਤੇ ਡੀਇੰਟਰਲੇਸ ਕਰੋ"
 
 msgid "If in doubt"
 msgstr "ਜੇ ਸ਼ੱਕ ਹੋਵੇ"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "ਡੀਇੰਟਰਲੇਸ ਕਰੋ"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "ਡੀਇੰਟਰਲੇਸ ਨਾ ਕਰੋ"
 
 msgid "Source type"
 msgstr "ਸਰੋਤ ਕਿਸਮ"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "ਆਪਣੇ-ਆਪ ਪਛਾਣੋ"
 
-msgid "Film"
-msgstr "ਫ਼ਿਲਮ"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "ਸਿਰਫ਼ ਤਸਵੀਰ ਦਾ ਵਿਚਕਾਰ ਵੇਖੋ"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "ਪ੍ਰਸਾਰਣ ਲਈ ਚੰਗਾ, ਐਨੀਮੇ ਲਈ ਮਾੜਾ"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "ਬੈਂਡਿੰਗ ਘਟਾਓ"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "ਫੇਡ ਇਨ ਅਤੇ ਆਊਟ ਦੌਰਾਨ"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "ਰਿੰਗਿੰਗ ਘਟਾਓ"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "ਚਮਕੀਲੇ ਕਿਨਾਰਿਆਂ ਦੁਆਲੇ ਗੂੜ੍ਹੇ ਘੇਰੇ ਵੀ"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "ਕੰਪ੍ਰੈਸ਼ਨ ਨੁਕਸ ਘਟਾਓ"
 msgid "Quality"
 msgstr "ਗੁਣਵੱਤਾ"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "ਰੰਗ ਚੈਨਲ ਵੀ"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "ਸਿਰਫ਼ ਜੇ ਮੁਫ਼ਤ ਹੋਵੇ (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "ਬੇਤਰਤੀਬ ਸ਼ੋਰ ਘਟਾਓ"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "ਬੇਤਰਤੀਬ ਵਿੱਚ ਵੱਧ ਸ਼ੋਰ; ਐਰਰ ਡਿਫਿਊਜ਼ਨ ਸਭ ਤੋਂ ਵਧੀਆ, ਪਰ DirectX 11 ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਚਾਹੀਦਾ ਹੈ"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "ਰੰਗੀਨ ਸ਼ੋਰ"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "ਰੂਪ"
 msgid "Algorithm"
 msgstr "ਐਲਗੋਰਿਦਮ"
 
-msgid "Sharpness"
-msgstr "ਤਿੱਖਾਪਣ"
-
-msgid "Strength"
-msgstr "ਤਾਕਤ"
-
 msgid "Scale in sigmoidal light"
 msgstr "ਸਿਗਮੋਇਡਲ ਰੋਸ਼ਨੀ ਵਿੱਚ ਸਕੇਲ ਕਰੋ"
 
 msgid "Scale in linear light"
 msgstr "ਲੀਨੀਅਰ ਰੋਸ਼ਨੀ ਵਿੱਚ ਸਕੇਲ ਕਰੋ"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "ਜੇ ਕੋਈ ਵੀ ਅੱਪਸਕੇਲਿੰਗ ਚਾਹੀਦੀ ਹੋਵੇ"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "ਹਮੇਸ਼ਾ (ਸੁਪਰਸੈਂਪਲਿੰਗ)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "ਤਸਵੀਰ ਕਿੰਨੀ ਵੱਡੀ ਕਰਨੀ ਪਵੇ ਤਾਂ madVR ਇਹ ਕਰੇ"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "ਜਦੋਂ ਦੁੱਗਣਾ ਕਰਨ ਤੋਂ ਬਾਅਦ ਵੀ ਸਕੇਲਿੰਗ ਚਾਹੀਦੀ ਹੋਵੇ"
 
 msgid "Doubling"
 msgstr "ਦੁੱਗਣਾ ਕਰਨਾ"
@@ -3390,19 +3369,10 @@ msgstr "ਲੂਮਾ ਦੁੱਗਣਾ"
 msgid "Luma quadrupling"
 msgstr "ਲੂਮਾ ਚੌਗੁਣਾ"
 
-msgid "Chroma quality"
-msgstr "ਕ੍ਰੋਮਾ ਗੁਣਵੱਤਾ"
-
-msgid "Activate doubling"
-msgstr "ਦੁੱਗਣਾ ਚਾਲੂ ਕਰੋ"
-
-msgid "Activate quadrupling"
-msgstr "ਚੌਗੁਣਾ ਚਾਲੂ ਕਰੋ"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "ਹੋਰ ਅੱਪਸਕੇਲਿੰਗ"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "ਹੋਰ ਡਾਊਨਸਕੇਲਿੰਗ"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "ਆਮ"
 msgid "relaxed"
 msgstr "ਢਿੱਲਾ"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "ਸਖ਼ਤ"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ ਵਾਂਗ"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "ਨੀਲਾ x"
 msgid "Blue y"
 msgstr "ਨੀਲਾ y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "ਐਰਰ ਡਿਫਿਊਜ਼ਨ 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "ਐਰਰ ਡਿਫਿਊਜ਼ਨ 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "ਫਿਰ ਦੁੱਗਣਾ: ਘੱਟ"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "ਫਿਰ ਦੁੱਗਣਾ: ਦਰਮਿਆਨਾ"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "ਫਿਰ ਦੁੱਗਣਾ: ਉੱਚਾ"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "ਫਿਰ ਦੁੱਗਣਾ: ਬਹੁਤ ਉੱਚ"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "ਸਿੱਧਾ: ਘੱਟ"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "ਸਿੱਧਾ: ਦਰਮਿਆਨਾ"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "ਸਿੱਧਾ: ਉੱਚਾ"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "ਸਿੱਧਾ: ਬਹੁਤ ਉੱਚ"
 
 msgid "madVR  Deinterlacing"

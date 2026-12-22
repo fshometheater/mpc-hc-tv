@@ -1100,16 +1100,16 @@ msgstr "Меню питания"
 msgid "Frame matching"
 msgstr "Подгонка частоты"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Пусть решает madVR"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Передавать на дисплей"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Тональная компрессия (пикс. шейдеры)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Тональная компрессия (внешний 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Отключено"
 msgid "this display is already calibrated"
 msgstr "этот дисплей уже откалиброван"
 
-msgid "Already calibrated"
-msgstr "Уже откалиброван"
-
 msgid "calibrate this display by using yCMS"
 msgstr "калибровать этот дисплей через yCMS"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "калибровать этот дисплей внешним файлом 3DLUT"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "Внешний 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "кривая BT.709/601"
 msgid "Gamma value"
 msgstr "Значение гаммы"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Сообщать дисплею BT.2020 (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "Уровни ТВ (16-235)"
 
 msgid "Custom"
 msgstr "Свой"
-
-msgid "Custom black"
-msgstr "Свой чёрный"
-
-msgid "Custom white"
-msgstr "Свой белый"
 
 msgid "Native display bitdepth"
 msgstr "Собственная глубина цвета дисплея"
@@ -1400,7 +1391,7 @@ msgstr "8 бит"
 msgid "9 bit"
 msgstr "9 бит"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 бит и выше"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Плавность движения"
 msgid "Use it"
 msgstr "Использовать"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Только если были бы рывки"
 
-msgid "Always"
+msgid "always"
+msgstr "Всегда"
+
+msgid "forever"
 msgstr "Всегда"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Усиление деталей"
 msgid "Enhance detail strength"
 msgstr "Сила усиления деталей"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Фильтр anti-bloating"
 
 msgid "Anti-bloating strength"
 msgstr "Сила anti-bloating"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Фильтр anti-ringing"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Добавить зерно"
 msgid "Add grain strength"
 msgstr "Сила зерна"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Улучшать только один раз после масштабирования"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Выполнять свои пиксельные шейдеры в ур�
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Хранить результаты своих пиксельных шейдеров в 16-битном буфере вместо 32-битного"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Не следует использовать"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "бок о бок"
 msgid "top-and-bottom"
 msgstr "сверху и снизу"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... или если частота обновления кратна частоте кадров"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: восстанавливает локальный контраст
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Высветляет детали в тенях, которые затемняет динамическая тональная компрессия"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Восстановление теней, только если не менее"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Управление масштабом"
 msgid "Move subtitles"
 msgstr "Перемещать субтитры"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "Вниз экрана"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "Вниз экрана"
+
+msgid "to the top of the screen"
 msgstr "Вверх экрана"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "В активную часть изображения"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Не масштабировать малые изменения"
 
 msgid "Black bars"
 msgstr "Чёрные полосы"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Находить чёрные полосы в видео"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Обрезать чёрные полосы"
 msgid "Zoom small black bars away"
 msgstr "Убирать малые полосы масштабом"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Уменьшать большие чёрные полосы"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Оставлять полосы с субтитрами"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Сдвинуть изображение"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Очищать края чёрных полос"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Очищать края изображения"
 
 msgid "Changing black bars"
 msgstr "Меняющиеся чёрные полосы"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Один масштаб на всё видео"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Ограничить быстрые смены"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Один общий масштаб"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Менять масштаб не чаще чем раз в"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Сообщать плееру об обрезанных полосах"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Настройка экрана"
 msgid "For projectors"
 msgstr "Для проекторов"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Обрезать замаскированные края"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Сверху"
 msgid "Bottom"
 msgstr "Снизу"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "Сообщения madVR в открытой части"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Растягивает фильм для линзы. Меню ТВ и с
 msgid "Stretch factor"
 msgstr "Коэффициент растяжения"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Включить память линзы"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Растянуть по высоте"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Сжать по ширине: того же размера, что и без линзы. Растянуть по высоте: больше настолько, насколько линза увеличивает изображение"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Когда начинается воспроизведение"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Когда плеер переходит в полный экран"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Восстанавливать режим дисплея"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Когда плеер закрывается"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Когда он выходит из полного экрана"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "Считать фильмы 25p за 24p"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "Нужен ReClock или VideoClock"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Хак Direct3D для 24,000 и 60,000 Гц"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Свой цветовой охват"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Тональное отображение под этот охват: собственные основные цвета дисплея"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Пауза, пока линза движется"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Продолжать, когда линза готова"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Яркость"
 msgid "Contrast"
 msgstr "Контрастность"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Обработка гаммы"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Деинтерлейсинг при необходимости"
 
 msgid "If in doubt"
 msgstr "Если есть сомнения"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Делать деинтерлейсинг"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Не делать деинтерлейсинг"
 
 msgid "Source type"
 msgstr "Тип источника"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Определять автоматически"
 
-msgid "Film"
-msgstr "Фильм"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Смотреть только на центр изображения"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Хорошо для телепередач, плохо для аниме"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Уменьшать полосы на градиентах"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "При появлении и затухании"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Уменьшать рингинг"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Также тёмные ореолы вокруг ярких краёв"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Уменьшать артефакты сжатия"
 msgid "Quality"
 msgstr "Качество"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Также цветовые каналы"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Только если это бесплатно (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Уменьшать случайный шум"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Случайный шумит сильнее; диффузия ошибки лучше всего, но нужна видеокарта с DirectX 11"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Цветной шум"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Вариант"
 msgid "Algorithm"
 msgstr "Алгоритм"
 
-msgid "Sharpness"
-msgstr "Резкость"
-
-msgid "Strength"
-msgstr "Сила"
-
 msgid "Scale in sigmoidal light"
 msgstr "Масштабировать в сигмоидальном свете"
 
 msgid "Scale in linear light"
 msgstr "Масштабировать в линейном свете"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Если нужно любое увеличение"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Всегда (суперсэмплинг)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Насколько нужно увеличить изображение, чтобы madVR это сделал"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Если после удвоения ещё нужно масштабирование"
 
 msgid "Doubling"
 msgstr "Удвоение"
@@ -3390,19 +3369,10 @@ msgstr "Удвоение яркости"
 msgid "Luma quadrupling"
 msgstr "Учетверение яркости"
 
-msgid "Chroma quality"
-msgstr "Качество цветности"
-
-msgid "Activate doubling"
-msgstr "Включать удвоение"
-
-msgid "Activate quadrupling"
-msgstr "Включать учетверение"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Дальнейшее увеличение"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Дальнейшее уменьшение"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "обычное"
 msgid "relaxed"
 msgstr "мягкий"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "строгий"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Как в «Уменьшение изображения»"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Синий x"
 msgid "Blue y"
 msgstr "Синий y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Диффузия ошибки 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Диффузия ошибки 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Удвоить снова: низкий"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Удвоить снова: средний"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Удвоить снова: высокий"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Удвоить снова: очень высокий"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Напрямую: низкий"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Напрямую: средний"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Напрямую: высокий"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Напрямую: очень высокий"
 
 msgid "madVR  Deinterlacing"

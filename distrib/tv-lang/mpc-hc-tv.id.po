@@ -1100,16 +1100,16 @@ msgstr "Menu daya"
 msgid "Frame matching"
 msgstr "Penyesuaian laju bingkai"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Biarkan madVR memutuskan"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Passthrough ke layar"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Tone mapping (pixel shader)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Tone mapping (3DLUT eksternal)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Nonaktif"
 msgid "this display is already calibrated"
 msgstr "layar ini sudah dikalibrasi"
 
-msgid "Already calibrated"
-msgstr "Sudah dikalibrasi"
-
 msgid "calibrate this display by using yCMS"
 msgstr "kalibrasi layar ini menggunakan yCMS"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "kalibrasi layar ini menggunakan berkas 3DLUT eksternal"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "3DLUT eksternal"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "kurva BT.709/601"
 msgid "Gamma value"
 msgstr "Nilai gamma"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Laporkan BT.2020 ke layar (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "Level TV (16-235)"
 
 msgid "Custom"
 msgstr "Kustom"
-
-msgid "Custom black"
-msgstr "Hitam kustom"
-
-msgid "Custom white"
-msgstr "Putih kustom"
 
 msgid "Native display bitdepth"
 msgstr "Kedalaman bit asli layar"
@@ -1400,7 +1391,7 @@ msgstr "8 bit"
 msgid "9 bit"
 msgstr "9 bit"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 bit atau lebih"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Gerak halus"
 msgid "Use it"
 msgstr "Gunakan"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Hanya jika akan tersendat"
 
-msgid "Always"
+msgid "always"
+msgstr "Selalu"
+
+msgid "forever"
 msgstr "Selalu"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Tingkatkan detail"
 msgid "Enhance detail strength"
 msgstr "Kekuatan tingkatkan detail"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Filter anti-bloating"
 
 msgid "Anti-bloating strength"
 msgstr "Kekuatan anti-bloating"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Filter anti-ringing"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Tambahkan grain"
 msgid "Add grain strength"
 msgstr "Kekuatan grain"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Perhalus hanya sekali setelah upscaling"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Jalankan pixel shader kustom dalam level video alih-alih level PC"
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Simpan hasil pixel shader kustom dalam buffer 16-bit alih-alih 32-bit"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Sebaiknya tidak dipakai"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "berdampingan"
 msgid "top-and-bottom"
 msgstr "atas dan bawah"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... atau jika laju refresh adalah kelipatan laju bingkai"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: memulihkan kontras lokal dan detail bayangan yang hilang karena to
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Menerangkan detail bayangan yang digelapkan oleh tone mapping dinamis"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Pemulihan bayangan hanya jika setidaknya"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Kontrol zoom"
 msgid "Move subtitles"
 msgstr "Pindahkan subtitel"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "Ke bagian bawah layar"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "Ke bagian bawah layar"
+
+msgid "to the top of the screen"
 msgstr "Ke bagian atas layar"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "Ke dalam gambar aktif"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Tanpa penskalaan untuk perubahan kecil"
 
 msgid "Black bars"
 msgstr "Bilah hitam"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Deteksi bilah hitam di video"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Pangkas bilah hitam"
 msgid "Zoom small black bars away"
 msgstr "Hilangkan bilah hitam kecil dengan zoom"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Kecilkan bilah hitam besar"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Pertahankan bilah berisi subtitel"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Geser gambar"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Bersihkan tepi bilah hitam"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Bersihkan tepi gambar"
 
 msgid "Changing black bars"
 msgstr "Bilah hitam yang berubah"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Satu zoom untuk seluruh video"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Batasi perubahan cepat"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Satu zoom bersama"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Ubah zoom paling sering setiap"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Laporkan bilah terpangkas ke pemutar"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Pengaturan layar"
 msgid "For projectors"
 msgstr "Untuk proyektor"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Potong tepi yang ditutup"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Atas"
 msgid "Bottom"
 msgstr "Bawah"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "Pesan madVR di bagian yang terbuka"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Meregangkan film untuk lensa. Menu TV dan subtitel mengikutinya (Video >
 msgid "Stretch factor"
 msgstr "Faktor regangan"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Aktifkan memori lensa"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Panjangkan tinggi"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Rapatkan lebar: sebesar tanpa lensa. Panjangkan tinggi: lebih besar sebanyak lensa memperbesar gambar"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Saat pemutaran dimulai"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Saat pemutar menjadi layar penuh"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Pulihkan mode tampilan"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Saat pemutar ditutup"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Saat keluar dari layar penuh"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "Anggap film 25p sebagai 24p"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "Perlu ReClock atau VideoClock"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Trik Direct3D untuk 24,000 dan 60,000 Hz"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Gamut kustom"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Memetakan nada untuk gamut ini: warna primer layar sendiri"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Jeda selama lensa bergerak"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Lanjutkan saat lensa siap"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Kecerahan"
 msgid "Contrast"
 msgstr "Kontras"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Pemrosesan gamma"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Deinterlace bila perlu"
 
 msgid "If in doubt"
 msgstr "Jika ragu"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Deinterlace"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Jangan deinterlace"
 
 msgid "Source type"
 msgstr "Jenis sumber"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Deteksi otomatis"
 
-msgid "Film"
-msgstr "Film"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Hanya lihat bagian tengah gambar"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Baik untuk siaran, buruk untuk anime"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Kurangi banding"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Selama fade in dan fade out"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Kurangi ringing"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Juga halo gelap di sekitar tepi terang"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Kurangi artefak kompresi"
 msgid "Quality"
 msgstr "Kualitas"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Juga kanal warna"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Hanya jika gratis (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Kurangi derau acak"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Acak lebih berderau; difusi galat paling baik tetapi perlu kartu grafis DirectX 11"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Derau berwarna"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Varian"
 msgid "Algorithm"
 msgstr "Algoritme"
 
-msgid "Sharpness"
-msgstr "Ketajaman"
-
-msgid "Strength"
-msgstr "Kekuatan"
-
 msgid "Scale in sigmoidal light"
 msgstr "Skala dalam cahaya sigmoid"
 
 msgid "Scale in linear light"
 msgstr "Skala dalam cahaya linear"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Jika perlu upscaling apa pun"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Selalu (supersampling)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Seberapa besar gambar harus diperbesar sebelum madVR melakukannya"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Dipakai jika masih perlu penskalaan setelah penggandaan"
 
 msgid "Doubling"
 msgstr "Penggandaan"
@@ -3390,19 +3369,10 @@ msgstr "Gandakan luma"
 msgid "Luma quadrupling"
 msgstr "Gandakan luma empat kali"
 
-msgid "Chroma quality"
-msgstr "Kualitas kroma"
-
-msgid "Activate doubling"
-msgstr "Aktifkan penggandaan"
-
-msgid "Activate quadrupling"
-msgstr "Aktifkan penggandaan empat kali"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Upscaling lanjutan"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Downscaling lanjutan"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "normal"
 msgid "relaxed"
 msgstr "longgar"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "ketat"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Seperti Downscaling gambar"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Biru x"
 msgid "Blue y"
 msgstr "Biru y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Difusi galat 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Difusi galat 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Gandakan lagi: rendah"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Gandakan lagi: sedang"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Gandakan lagi: tinggi"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Gandakan lagi: sangat tinggi"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Langsung: rendah"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Langsung: sedang"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Langsung: tinggi"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Langsung: sangat tinggi"
 
 msgid "madVR  Deinterlacing"

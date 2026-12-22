@@ -1100,16 +1100,16 @@ msgstr "Energia-menua"
 msgid "Frame matching"
 msgstr "Fotograma-abiadura doitzea"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Utzi madVR-ri erabakitzen"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Pantailara zuzenean"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Tonu-mapaketa (pixel itzaldurak)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Tonu-mapaketa (kanpoko 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Desgaituta"
 msgid "this display is already calibrated"
 msgstr "pantaila hau dagoeneko kalibratuta dago"
 
-msgid "Already calibrated"
-msgstr "Dagoeneko kalibratuta"
-
 msgid "calibrate this display by using yCMS"
 msgstr "kalibratu pantaila hau yCMS erabiliz"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "kalibratu pantaila hau kanpoko 3DLUT fitxategi batekin"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "Kanpoko 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "BT.709/601 kurba"
 msgid "Gamma value"
 msgstr "Gamma-balioa"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Jakinarazi BT.2020 pantailari (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "TB mailak (16-235)"
 
 msgid "Custom"
 msgstr "Pertsonalizatua"
-
-msgid "Custom black"
-msgstr "Beltz pertsonalizatua"
-
-msgid "Custom white"
-msgstr "Zuri pertsonalizatua"
 
 msgid "Native display bitdepth"
 msgstr "Pantailaren jatorrizko bit-sakonera"
@@ -1400,7 +1391,7 @@ msgstr "8 bit"
 msgid "9 bit"
 msgstr "9 bit"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 bit edo gehiago"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Mugimendu leuna"
 msgid "Use it"
 msgstr "Erabili"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Saltoak egongo balira soilik"
 
-msgid "Always"
+msgid "always"
+msgstr "Beti"
+
+msgid "forever"
 msgstr "Beti"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Hobetu xehetasunak"
 msgid "Enhance detail strength"
 msgstr "Xehetasunak hobetzeko indarra"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Anti-bloating iragazkia"
 
 msgid "Anti-bloating strength"
 msgstr "Anti-bloating indarra"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Anti-ringing iragazkia"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Gehitu pikorra"
 msgid "Add grain strength"
 msgstr "Pikorraren indarra"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Fintu behin bakarrik handitu ondoren"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Exekutatu pixel itzaldura pertsonalizatuak bideo-mailetan PC mailen orde
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Gorde pixel itzaldura pertsonalizatuen emaitzak 16 biteko bufferrean 32 bitekoaren ordez"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Ez litzateke erabili behar"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "alboz albo"
 msgid "top-and-bottom"
 msgstr "goian eta behean"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... edo freskatze-abiadura fotograma-abiaduraren multiploa bada"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: tonu-mapaketan galdutako tokiko kontrastea eta itzaletako xehetasu
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Tonu-mapaketa dinamikoak iluntzen duen itzaletako xehetasuna argitzen du"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Itzalen berreskuratzea soilik gutxienez"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Zoomaren kontrola"
 msgid "Move subtitles"
 msgstr "Mugitu azpitituluak"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "Pantailaren behealdera"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "Pantailaren behealdera"
+
+msgid "to the top of the screen"
 msgstr "Pantailaren goialdera"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "Irudi aktiboaren barrura"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Ez eskalatu tamaina-aldaketa txikietan"
 
 msgid "Black bars"
 msgstr "Barra beltzak"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Detektatu barra beltzak bideoan"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Moztu barra beltzak"
 msgid "Zoom small black bars away"
 msgstr "Kendu barra beltz txikiak zoomarekin"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Txikitu barra beltz handiak"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Utzi azpitituludun barrak ikusgai"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Lekualdatu irudia"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Garbitu barra beltzen ertzak"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Garbitu irudiaren ertzak"
 
 msgid "Changing black bars"
 msgstr "Aldatzen diren barra beltzak"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Zoom bakarra bideo osorako"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Mugatu aldaketa azkarrak"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Zoom komun bat"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Aldatu zooma gehienez hau behin"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Jakinarazi moztutako barrak erreproduzigailuari"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Pantailaren konfigurazioa"
 msgid "For projectors"
 msgstr "Proiektoreetarako"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Moztu maskaratutako ertzak"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Goian"
 msgid "Bottom"
 msgstr "Behean"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "madVR-ren mezuak zati irekian"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Filma luzatzen du lenterako. TB menuek eta azpitituluek jarraitzen diote
 msgid "Stretch factor"
 msgstr "Luzatze-faktorea"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Aktibatu lente-memoria bat"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Altuera luzatu"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Zabalera estutu: lenterik gabe bezain handia. Altuera luzatu: lenteak irudia handitzen duen adina handiago"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Erreprodukzioa hastean"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Erreproduzigailua pantaila osora igarotzean"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Leheneratu bistaratze-modua"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Erreproduzigailua ixtean"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Pantaila osotik irtetean"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "Hartu 25p filmak 24p gisa"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "ReClock edo VideoClock behar du"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Direct3D trikimailua 24,000 eta 60,000 Hz-rako"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Gama pertsonalizatua"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Tonuak gama honetarako egokitzen ditu: pantailaren kolore primarioak"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Pausatu lentea mugitzen den bitartean"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Jarraitu lentea prest dagoenean"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Distira"
 msgid "Contrast"
 msgstr "Kontrastea"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Gamma prozesatzea"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Desgurutzatu behar denean"
 
 msgid "If in doubt"
 msgstr "Zalantzarik bada"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Desgurutzatu"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Ez desgurutzatu"
 
 msgid "Source type"
 msgstr "Iturburu mota"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Hauteman automatikoki"
 
-msgid "Film"
-msgstr "Filma"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Begiratu irudiaren erdigunea soilik"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Ona emankizunetarako, txarra animerako"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Murriztu bandak degradatuetan"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Agertze eta itzaltzeetan"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Murriztu ringing-a"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Baita ertz argien inguruko halo ilunak ere"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Murriztu konpresio-akatsak"
 msgid "Quality"
 msgstr "Kalitatea"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Baita kolore-kanalak ere"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Doan bada soilik (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Murriztu ausazko zarata"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Ausazkoak zarata gehiago du; errore-difusioa da onena, baina DirectX 11 txartel grafikoa behar du"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Koloretako zarata"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Aldaera"
 msgid "Algorithm"
 msgstr "Algoritmoa"
 
-msgid "Sharpness"
-msgstr "Zorroztasuna"
-
-msgid "Strength"
-msgstr "Indarra"
-
 msgid "Scale in sigmoidal light"
 msgstr "Eskalatu argi sigmoidalean"
 
 msgid "Scale in linear light"
 msgstr "Eskalatu argi linealean"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Edozein handitze behar bada"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Beti (supersampling)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Zenbat handitu behar den irudia madVR-k hau egiteko"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Bikoiztu ondoren oraindik eskalatu behar bada"
 
 msgid "Doubling"
 msgstr "Bikoiztea"
@@ -3390,19 +3369,10 @@ msgstr "Luma bikoiztea"
 msgid "Luma quadrupling"
 msgstr "Luma laukoiztea"
 
-msgid "Chroma quality"
-msgstr "Kroma-kalitatea"
-
-msgid "Activate doubling"
-msgstr "Aktibatu bikoiztea"
-
-msgid "Activate quadrupling"
-msgstr "Aktibatu laukoiztea"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Handitze gehiago"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Txikitze gehiago"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "normala"
 msgid "relaxed"
 msgstr "lasaia"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "zorrotza"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Irudia txikitzea bezala"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Urdina x"
 msgid "Blue y"
 msgstr "Urdina y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Errore-difusioa 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Errore-difusioa 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Bikoiztu berriro: baxua"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Bikoiztu berriro: ertaina"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Bikoiztu berriro: altua"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Bikoiztu berriro: oso altua"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Zuzenean: baxua"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Zuzenean: ertaina"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Zuzenean: altua"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Zuzenean: oso altua"
 
 msgid "madVR  Deinterlacing"

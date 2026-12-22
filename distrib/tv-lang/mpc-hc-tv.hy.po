@@ -1100,16 +1100,16 @@ msgstr "Սնուցման ընտրացանկ"
 msgid "Frame matching"
 msgstr "Կադրերի հաճախականության համապատասխանեցում"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Թող madVR-ը որոշի"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Անմիջապես դեպի էկրան"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Տոնային քարտեզագրում (պիքսելային շեյդերներ)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Տոնային քարտեզագրում (արտաքին 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Անջատված"
 msgid "this display is already calibrated"
 msgstr "այս էկրանն արդեն չափաճշտված է"
 
-msgid "Already calibrated"
-msgstr "Արդեն չափաճշտված"
-
 msgid "calibrate this display by using yCMS"
 msgstr "չափաճշտել այս էկրանը yCMS-ով"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "չափաճշտել այս էկրանը արտաքին 3DLUT ֆայլով"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "Արտաքին 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "BT.709/601 կոր"
 msgid "Gamma value"
 msgstr "Գամմայի արժեք"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Հաղորդել BT.2020 էկրանին (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "TV մակարդակներ (16-235)"
 
 msgid "Custom"
 msgstr "Հատուկ"
-
-msgid "Custom black"
-msgstr "Հատուկ սև"
-
-msgid "Custom white"
-msgstr "Հատուկ սպիտակ"
 
 msgid "Native display bitdepth"
 msgstr "Էկրանի բնիկ բիթային խորություն"
@@ -1400,7 +1391,7 @@ msgstr "8 բիթ"
 msgid "9 bit"
 msgstr "9 բիթ"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 բիթ կամ ավելի"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Սահուն շարժում"
 msgid "Use it"
 msgstr "Օգտագործել"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Միայն եթե ցնցումներ լինեին"
 
-msgid "Always"
+msgid "always"
+msgstr "Միշտ"
+
+msgid "forever"
 msgstr "Միշտ"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Ուժեղացնել մանրամասները"
 msgid "Enhance detail strength"
 msgstr "Մանրամասների ուժեղացման ուժ"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Anti-bloating զտիչ"
 
 msgid "Anti-bloating strength"
 msgstr "Anti-bloating ուժ"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Anti-ringing զտիչ"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Ավելացնել հատիկավորություն"
 msgid "Add grain strength"
 msgstr "Հատիկավորության ուժ"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Կատարելագործել միայն մեկ անգամ մեծացումից հետո"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Գործարկել հատուկ պիքսելային շեյդերներ�
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Պահել հատուկ պիքսելային շեյդերների արդյունքները 16-բիթանոց բուֆերում՝ 32-բիթանոցի փոխարեն"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Չպետք է օգտագործվի"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "կողք կողքի"
 msgid "top-and-bottom"
 msgstr "վերև և ներքև"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... կամ եթե թարմացման հաճախականությունը կադրերի հաճախականության բազմապատիկ է"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM. վերականգնում է տոնային քարտեզագրմա�
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Լուսավորում է ստվերների մանրամասները, որոնք դինամիկ տոնային քարտեզագրումը մգացնում է"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Ստվերների վերականգնում միայն, եթե առնվազն"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Մասշտաբի կառավարում"
 msgid "Move subtitles"
 msgstr "Տեղափոխել ենթագրերը"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "Էկրանի ներքև"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "Էկրանի ներքև"
+
+msgid "to the top of the screen"
 msgstr "Էկրանի վերև"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "Ակտիվ պատկերի մեջ"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Չմասշտաբել փոքր փոփոխությունների դեպքում"
 
 msgid "Black bars"
 msgstr "Սև շերտեր"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Գտնել սև շերտերը տեսանյութում"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Կտրել սև շերտերը"
 msgid "Zoom small black bars away"
 msgstr "Հեռացնել փոքր սև շերտերը մասշտաբով"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Փոքրացնել մեծ սև շերտերը"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Պահել ենթագրերով շերտերը"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Տեղաշարժել պատկերը"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Մաքրել սև շերտերի եզրերը"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Մաքրել պատկերի եզրերը"
 
 msgid "Changing black bars"
 msgstr "Փոփոխվող սև շերտեր"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Մեկ մասշտաբ ամբողջ տեսանյութի համար"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Սահմանափակել արագ փոփոխությունները"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Մեկ ընդհանուր մասշտաբ"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Փոխել մասշտաբը ոչ հաճախ, քան ամեն"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Հայտնել նվագարկիչին կտրված շերտերի մասին"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Էկրանի կարգավորում"
 msgid "For projectors"
 msgstr "Պրոյեկտորների համար"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Կտրել քողարկված եզրերը"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Վերևում"
 msgid "Bottom"
 msgstr "Ներքևում"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "madVR-ի հաղորդագրությունները բաց մասում"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Ձգում է ֆիլմը ոսպնյակի համար: TV ցանկերը 
 msgid "Stretch factor"
 msgstr "Ձգման գործակից"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Միացնել ոսպնյակի հիշողությունը"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Երկարացնել բարձրությունը"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Սեղմել լայնությունը՝ նույն չափը, ինչ առանց ոսպնյակի: Երկարացնել բարձրությունը՝ այնքան մեծ, որքան ոսպնյակը մեծացնում է պատկերը"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Երբ նվագարկումը սկսվում է"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Երբ նվագարկիչն անցնում է լիաէկրան"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Վերականգնել ցուցադրման ռեժիմը"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Երբ նվագարկիչը փակվում է"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Երբ դուրս է գալիս լիաէկրանից"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "25p ֆիլմերը դիտել որպես 24p"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "Պահանջում է ReClock կամ VideoClock"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Direct3D հնարք 24.000 և 60.000 Հց-ի համար"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Սեփական գունային տիրույթ"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Տոնային արտապատկերում այս տիրույթի համար՝ էկրանի սեփական հիմնական գույները"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Դադար, մինչ ոսպնյակը շարժվում է"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Շարունակել, երբ ոսպնյակը պատրաստ է"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Պայծառություն"
 msgid "Contrast"
 msgstr "Կոնտրաստ"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Գամմայի մշակում"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Ապամիահյուսել ըստ անհրաժեշտության"
 
 msgid "If in doubt"
 msgstr "Կասկածի դեպքում"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Ապամիահյուսել"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Չապամիահյուսել"
 
 msgid "Source type"
 msgstr "Աղբյուրի տեսակ"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Որոշել ինքնաշխատ"
 
-msgid "Film"
-msgstr "Ֆիլմ"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Նայել միայն պատկերի կենտրոնին"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Լավ է հեռարձակումների, վատ՝ անիմեի համար"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Նվազեցնել շերտավորումը"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Հայտնվելիս և մարելիս"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Նվազեցնել ռինգինգը"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Նաև մուգ եզրագծերը պայծառ եզրերի շուրջ"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Նվազեցնել սեղմման աղավաղումները"
 msgid "Quality"
 msgstr "Որակ"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Նաև գույնի ալիքները"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Միայն եթե անվճար է (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Նվազեցնել պատահական աղմուկը"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Պատահականն ավելի աղմկոտ է. սխալի դիֆուզիան լավագույնն է, բայց պահանջում է DirectX 11 տեսաքարտ"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Գունավոր աղմուկ"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Տարբերակ"
 msgid "Algorithm"
 msgstr "Ալգորիթմ"
 
-msgid "Sharpness"
-msgstr "Հստակություն"
-
-msgid "Strength"
-msgstr "Ուժգնություն"
-
 msgid "Scale in sigmoidal light"
 msgstr "Մասշտաբավորել սիգմոիդ լույսում"
 
 msgid "Scale in linear light"
 msgstr "Մասշտաբավորել գծային լույսում"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Եթե որևէ մեծացում է պետք"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Միշտ (գերնմուշառում)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Որքան պետք է մեծացվի պատկերը, որ madVR-ն դա անի"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Երբ կրկնապատկումից հետո դեռ մասշտաբավորում է պետք"
 
 msgid "Doubling"
 msgstr "Կրկնապատկում"
@@ -3390,19 +3369,10 @@ msgstr "Լումայի կրկնապատկում"
 msgid "Luma quadrupling"
 msgstr "Լումայի քառապատկում"
 
-msgid "Chroma quality"
-msgstr "Քրոմայի որակ"
-
-msgid "Activate doubling"
-msgstr "Միացնել կրկնապատկումը"
-
-msgid "Activate quadrupling"
-msgstr "Միացնել քառապատկումը"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Հետագա մեծացում"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Հետագա փոքրացում"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "սովորական"
 msgid "relaxed"
 msgstr "մեղմ"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "խիստ"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Ինչպես «Պատկերի փոքրացում»"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Կապույտ x"
 msgid "Blue y"
 msgstr "Կապույտ y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Սխալի դիֆուզիա 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Սխալի դիֆուզիա 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Կրկին կրկնապատկել: ցածր"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Կրկին կրկնապատկել: միջին"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Կրկին կրկնապատկել: բարձր"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Կրկին կրկնապատկել: շատ բարձր"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Ուղղակի: ցածր"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Ուղղակի: միջին"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Ուղղակի: բարձր"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Ուղղակի: շատ բարձր"
 
 msgid "madVR  Deinterlacing"

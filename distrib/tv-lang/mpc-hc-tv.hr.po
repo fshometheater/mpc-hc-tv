@@ -1100,16 +1100,16 @@ msgstr "Izbornik napajanja"
 msgid "Frame matching"
 msgstr "Usklađivanje frekvencije"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Neka madVR odluči"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Prolaz do zaslona"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Tonsko mapiranje (pikselni shaderi)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Tonsko mapiranje (vanjski 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Isključeno"
 msgid "this display is already calibrated"
 msgstr "ovaj je zaslon već kalibriran"
 
-msgid "Already calibrated"
-msgstr "Već kalibrirano"
-
 msgid "calibrate this display by using yCMS"
 msgstr "kalibriraj ovaj zaslon pomoću yCMS-a"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "kalibriraj ovaj zaslon vanjskom datotekom 3DLUT"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "Vanjski 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "krivulja BT.709/601"
 msgid "Gamma value"
 msgstr "Vrijednost game"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Javi zaslonu BT.2020 (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "TV razine (16-235)"
 
 msgid "Custom"
 msgstr "Prilagođeno"
-
-msgid "Custom black"
-msgstr "Prilagođena crna"
-
-msgid "Custom white"
-msgstr "Prilagođena bijela"
 
 msgid "Native display bitdepth"
 msgstr "Izvorna dubina bitova zaslona"
@@ -1400,7 +1391,7 @@ msgstr "8 bita"
 msgid "9 bit"
 msgstr "9 bita"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 bita ili više"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Glatko kretanje"
 msgid "Use it"
 msgstr "Koristi"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Samo ako bi trzalo"
 
-msgid "Always"
+msgid "always"
+msgstr "Uvijek"
+
+msgid "forever"
 msgstr "Uvijek"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Pojačaj detalje"
 msgid "Enhance detail strength"
 msgstr "Jačina pojačavanja detalja"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Filtar anti-bloating"
 
 msgid "Anti-bloating strength"
 msgstr "Jačina anti-bloating"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Filtar anti-ringing"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Dodaj zrno"
 msgid "Add grain strength"
 msgstr "Jačina zrna"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Poboljšaj samo jednom nakon povećanja"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Pokreći prilagođene pikselne shadere u video razinama umjesto razinama
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Spremaj rezultate prilagođenih pikselnih shadera u 16-bitni međuspremnik umjesto 32-bitnog"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Ne bi se trebalo koristiti"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "jedno uz drugo"
 msgid "top-and-bottom"
 msgstr "jedno iznad drugog"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... ili ako je frekvencija osvježavanja višekratnik brzine slika"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: vraća lokalni kontrast i detalje u sjenama izgubljene tonskim map
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Posvjetljuje detalje u sjenama koje dinamičko tonsko mapiranje zatamni"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Oporavak sjena samo ako barem"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Upravljanje zumom"
 msgid "Move subtitles"
 msgstr "Pomakni titlove"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "Na dno zaslona"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "Na dno zaslona"
+
+msgid "to the top of the screen"
 msgstr "Na vrh zaslona"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "U aktivnu sliku"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Bez skaliranja kod malih promjena"
 
 msgid "Black bars"
 msgstr "Crne trake"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Otkrij crne trake u videu"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Izreži crne trake"
 msgid "Zoom small black bars away"
 msgstr "Ukloni male crne trake zumom"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Smanji velike crne trake"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Zadrži trake s titlovima"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Pomakni sliku"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Očisti rubove crnih traka"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Očisti rubove slike"
 
 msgid "Changing black bars"
 msgstr "Promjenjive crne trake"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Jedan zum za cijeli video"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Ograniči brze promjene"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Jedan zajednički zum"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Mijenjaj zum najviše svakih"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Javi playeru o izrezanim trakama"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Postavke zaslona"
 msgid "For projectors"
 msgstr "Za projektore"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Obreži maskirane rubove"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Gore"
 msgid "Bottom"
 msgstr "Dolje"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "Poruke madVR-a u otvorenom dijelu"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Rasteže film za leću. TV izbornici i titlovi ga prate (Video > Oblik i
 msgid "Stretch factor"
 msgstr "Faktor rastezanja"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Aktiviraj memoriju leće"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Produži visinu"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Suzi širinu: iste veličine kao bez leće. Produži visinu: veće onoliko koliko leća povećava sliku"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Kad reprodukcija počne"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Kad program prijeđe na cijeli zaslon"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Vrati način prikaza"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Kad se program zatvori"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Kad napusti cijeli zaslon"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "Filmove 25p tretiraj kao 24p"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "Potreban je ReClock ili VideoClock"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Direct3D trik za 24,000 i 60,000 Hz"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Vlastiti raspon boja"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Preslikava tonove za ovaj raspon: osnovne boje samog zaslona"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Pauziraj dok se leća pomiče"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Nastavi kad je leća spremna"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Svjetlina"
 msgid "Contrast"
 msgstr "Kontrast"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Obrada game"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Ukloni preplitanje po potrebi"
 
 msgid "If in doubt"
 msgstr "U slučaju sumnje"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Ukloni preplitanje"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Ne uklanjaj preplitanje"
 
 msgid "Source type"
 msgstr "Vrsta izvora"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Otkrij automatski"
 
-msgid "Film"
-msgstr "Film"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Gledaj samo sredinu slike"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Dobro za TV emisije, loše za anime"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Smanji pojavu traka u prijelazima"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Tijekom pojavljivanja i zatamnjenja"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Smanji ringing"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "I tamne oreole oko svijetlih rubova"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Smanji artefakte kompresije"
 msgid "Quality"
 msgstr "Kvaliteta"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "I kanale boje"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Samo ako je besplatno (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Smanji nasumični šum"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Nasumični ima više šuma; difuzija pogreške je najbolja, ali traži grafičku karticu s DirectX 11"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Obojeni šum"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Varijanta"
 msgid "Algorithm"
 msgstr "Algoritam"
 
-msgid "Sharpness"
-msgstr "Oštrina"
-
-msgid "Strength"
-msgstr "Jačina"
-
 msgid "Scale in sigmoidal light"
 msgstr "Skaliraj u sigmoidnom svjetlu"
 
 msgid "Scale in linear light"
 msgstr "Skaliraj u linearnom svjetlu"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Ako je potrebno bilo kakvo povećanje"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Uvijek (supersampling)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Koliko se slika mora povećati da bi madVR ovo učinio"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Koristi se kad je nakon udvostručenja još potrebno skaliranje"
 
 msgid "Doubling"
 msgstr "Udvostručenje"
@@ -3390,19 +3369,10 @@ msgstr "Udvostručenje lume"
 msgid "Luma quadrupling"
 msgstr "Učetverostručenje lume"
 
-msgid "Chroma quality"
-msgstr "Kvaliteta krome"
-
-msgid "Activate doubling"
-msgstr "Aktiviraj udvostručenje"
-
-msgid "Activate quadrupling"
-msgstr "Aktiviraj učetverostručenje"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Dodatno povećanje"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Dodatno smanjenje"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "normalna"
 msgid "relaxed"
 msgstr "blag"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "strog"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Kao „Smanjenje slike”"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Plava x"
 msgid "Blue y"
 msgstr "Plava y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Difuzija pogreške 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Difuzija pogreške 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Još jednom udvostruči: nisko"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Još jednom udvostruči: srednje"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Još jednom udvostruči: visoko"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Još jednom udvostruči: vrlo visoko"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Izravno: nisko"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Izravno: srednje"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Izravno: visoko"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Izravno: vrlo visoko"
 
 msgid "madVR  Deinterlacing"

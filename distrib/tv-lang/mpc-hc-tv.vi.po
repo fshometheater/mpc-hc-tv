@@ -1100,16 +1100,16 @@ msgstr "Menu nguồn"
 msgid "Frame matching"
 msgstr "Khớp tốc độ khung hình"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Để madVR quyết định"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Truyền thẳng tới màn hình"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Ánh xạ tông màu (pixel shader)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Ánh xạ tông màu (3DLUT ngoài)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Đã tắt"
 msgid "this display is already calibrated"
 msgstr "màn hình này đã được hiệu chuẩn"
 
-msgid "Already calibrated"
-msgstr "Đã hiệu chuẩn"
-
 msgid "calibrate this display by using yCMS"
 msgstr "hiệu chuẩn màn hình này bằng yCMS"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "hiệu chuẩn màn hình này bằng tệp 3DLUT ngoài"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "3DLUT ngoài"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "đường cong BT.709/601"
 msgid "Gamma value"
 msgstr "Giá trị gamma"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Báo BT.2020 cho màn hình (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "Mức TV (16-235)"
 
 msgid "Custom"
 msgstr "Tùy chỉnh"
-
-msgid "Custom black"
-msgstr "Màu đen tùy chỉnh"
-
-msgid "Custom white"
-msgstr "Màu trắng tùy chỉnh"
 
 msgid "Native display bitdepth"
 msgstr "Độ sâu bit gốc của màn hình"
@@ -1400,7 +1391,7 @@ msgstr "8 bit"
 msgid "9 bit"
 msgstr "9 bit"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 bit trở lên"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Chuyển động mượt"
 msgid "Use it"
 msgstr "Dùng"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Chỉ khi sẽ bị giật"
 
-msgid "Always"
+msgid "always"
+msgstr "Luôn luôn"
+
+msgid "forever"
 msgstr "Luôn luôn"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Tăng chi tiết"
 msgid "Enhance detail strength"
 msgstr "Cường độ tăng chi tiết"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Bộ lọc anti-bloating"
 
 msgid "Anti-bloating strength"
 msgstr "Cường độ anti-bloating"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Bộ lọc anti-ringing"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Thêm hạt"
 msgid "Add grain strength"
 msgstr "Cường độ hạt"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Chỉ tinh chỉnh một lần sau khi phóng to"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Chạy pixel shader tùy chỉnh ở mức video thay vì mức PC"
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Lưu kết quả pixel shader tùy chỉnh vào bộ đệm 16 bit thay vì 32 bit"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Không nên dùng"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "cạnh nhau"
 msgid "top-and-bottom"
 msgstr "trên và dưới"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... hoặc nếu tần số làm mới là bội số của tốc độ khung hình"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: khôi phục tương phản cục bộ và chi tiết vùng tối 
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Làm sáng chi tiết vùng tối mà ánh xạ tông màu động làm tối đi"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Khôi phục vùng tối chỉ khi ít nhất"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Điều khiển thu phóng"
 msgid "Move subtitles"
 msgstr "Di chuyển phụ đề"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "Xuống cuối màn hình"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "Xuống cuối màn hình"
+
+msgid "to the top of the screen"
 msgstr "Lên đầu màn hình"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "Vào trong hình thực"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Không co giãn khi thay đổi nhỏ"
 
 msgid "Black bars"
 msgstr "Dải đen"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Phát hiện dải đen trong video"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Cắt dải đen"
 msgid "Zoom small black bars away"
 msgstr "Phóng to để bỏ dải đen nhỏ"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Giảm dải đen lớn"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Giữ dải có phụ đề"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Dịch chuyển hình"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Làm sạch mép dải đen"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Làm sạch mép hình"
 
 msgid "Changing black bars"
 msgstr "Dải đen thay đổi"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Một mức thu phóng cho cả video"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Hạn chế thay đổi nhanh"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Một mức thu phóng chung"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Đổi thu phóng nhiều nhất mỗi"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Báo dải đã cắt cho trình phát"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Cấu hình màn chiếu"
 msgid "For projectors"
 msgstr "Cho máy chiếu"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Cắt viền bị che"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Trên"
 msgid "Bottom"
 msgstr "Dưới"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "Thông báo của madVR trong phần để mở"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Kéo giãn phim cho ống kính. Menu TV và phụ đề đi theo (Video
 msgid "Stretch factor"
 msgstr "Hệ số kéo giãn"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Gọi bộ nhớ ống kính"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Kéo dài chiều cao"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Nén chiều rộng: lớn như khi không có ống kính. Kéo dài chiều cao: lớn hơn đúng bằng mức ống kính phóng to hình"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Khi bắt đầu phát"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Khi trình phát sang toàn màn hình"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Khôi phục chế độ hiển thị"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Khi đóng trình phát"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Khi thoát toàn màn hình"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "Coi phim 25p là 24p"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "Cần ReClock hoặc VideoClock"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Mẹo Direct3D cho 24,000 và 60,000 Hz"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Dải màu tùy chỉnh"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Ánh xạ tông cho dải màu này: màu cơ bản của chính màn hình"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Tạm dừng khi ống kính di chuyển"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Tiếp tục khi ống kính sẵn sàng"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Độ sáng"
 msgid "Contrast"
 msgstr "Độ tương phản"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Xử lý gamma"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Khử xen kẽ khi cần"
 
 msgid "If in doubt"
 msgstr "Khi không chắc"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Khử xen kẽ"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Không khử xen kẽ"
 
 msgid "Source type"
 msgstr "Loại nguồn"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Tự động phát hiện"
 
-msgid "Film"
-msgstr "Phim"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Chỉ xét phần giữa hình"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Tốt cho truyền hình, không tốt cho anime"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Giảm dải màu"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Khi hình hiện dần và mờ dần"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Giảm ringing"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Cả quầng tối quanh cạnh sáng"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Giảm lỗi nén"
 msgid "Quality"
 msgstr "Chất lượng"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Cả các kênh màu"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Chỉ khi không tốn thêm (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Giảm nhiễu ngẫu nhiên"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Ngẫu nhiên nhiễu hơn; khuếch tán lỗi tốt nhất nhưng cần card đồ họa DirectX 11"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Nhiễu màu"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Biến thể"
 msgid "Algorithm"
 msgstr "Thuật toán"
 
-msgid "Sharpness"
-msgstr "Độ sắc nét"
-
-msgid "Strength"
-msgstr "Cường độ"
-
 msgid "Scale in sigmoidal light"
 msgstr "Chỉnh cỡ trong ánh sáng sigmoid"
 
 msgid "Scale in linear light"
 msgstr "Chỉnh cỡ trong ánh sáng tuyến tính"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Nếu cần phóng to bất kỳ"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Luôn luôn (siêu lấy mẫu)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Hình phải phóng to bao nhiêu thì madVR mới làm việc này"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Dùng khi vẫn cần chỉnh cỡ sau khi nhân đôi"
 
 msgid "Doubling"
 msgstr "Nhân đôi"
@@ -3390,19 +3369,10 @@ msgstr "Nhân đôi luma"
 msgid "Luma quadrupling"
 msgstr "Nhân bốn luma"
 
-msgid "Chroma quality"
-msgstr "Chất lượng sắc độ"
-
-msgid "Activate doubling"
-msgstr "Bật nhân đôi"
-
-msgid "Activate quadrupling"
-msgstr "Bật nhân bốn"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Phóng to thêm"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Thu nhỏ thêm"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "bình thường"
 msgid "relaxed"
 msgstr "nới lỏng"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "nghiêm ngặt"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Như Thu nhỏ hình"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Xanh dương x"
 msgid "Blue y"
 msgstr "Xanh dương y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Khuếch tán lỗi 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Khuếch tán lỗi 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Nhân đôi lần nữa: thấp"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Nhân đôi lần nữa: trung bình"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Nhân đôi lần nữa: cao"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Nhân đôi lần nữa: rất cao"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Trực tiếp: thấp"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Trực tiếp: trung bình"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Trực tiếp: cao"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Trực tiếp: rất cao"
 
 msgid "madVR  Deinterlacing"

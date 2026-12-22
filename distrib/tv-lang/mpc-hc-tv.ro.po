@@ -1100,16 +1100,16 @@ msgstr "Meniu de alimentare"
 msgid "Frame matching"
 msgstr "Potrivirea cadenței"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Lasă madVR să decidă"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Transmitere către ecran"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Tone mapping (pixel shadere)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Tone mapping (3DLUT extern)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Dezactivat"
 msgid "this display is already calibrated"
 msgstr "acest ecran este deja calibrat"
 
-msgid "Already calibrated"
-msgstr "Deja calibrat"
-
 msgid "calibrate this display by using yCMS"
 msgstr "calibrează acest ecran cu yCMS"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "calibrează acest ecran cu un fișier 3DLUT extern"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "3DLUT extern"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "curbă BT.709/601"
 msgid "Gamma value"
 msgstr "Valoare gamma"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Raportează BT.2020 ecranului (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "Niveluri TV (16-235)"
 
 msgid "Custom"
 msgstr "Personalizat"
-
-msgid "Custom black"
-msgstr "Negru personalizat"
-
-msgid "Custom white"
-msgstr "Alb personalizat"
 
 msgid "Native display bitdepth"
 msgstr "Adâncimea de biți nativă a ecranului"
@@ -1400,7 +1391,7 @@ msgstr "8 biți"
 msgid "9 bit"
 msgstr "9 biți"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 biți sau mai mult"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Mișcare fluidă"
 msgid "Use it"
 msgstr "Folosește"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Doar dacă ar sacada"
 
-msgid "Always"
+msgid "always"
+msgstr "Întotdeauna"
+
+msgid "forever"
 msgstr "Întotdeauna"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Îmbunătățește detaliile"
 msgid "Enhance detail strength"
 msgstr "Intensitatea îmbunătățirii detaliilor"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Filtru anti-bloating"
 
 msgid "Anti-bloating strength"
 msgstr "Intensitate anti-bloating"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Filtru anti-ringing"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Adaugă granulație"
 msgid "Add grain strength"
 msgstr "Intensitatea granulației"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Rafinează o singură dată după mărire"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Rulează pixel shaderele personalizate în niveluri video în loc de PC"
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Stochează rezultatele pixel shaderelor personalizate într-un buffer de 16 biți în loc de 32 biți"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Nu ar trebui folosit"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "unul lângă altul"
 msgid "top-and-bottom"
 msgstr "sus și jos"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... sau dacă rata de reîmprospătare este multiplu al cadenței"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: refă contrastul local și detaliile din umbre pierdute la tone ma
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Luminează detaliile din umbre pe care tone mapping-ul dinamic le întunecă"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Recuperarea umbrelor doar dacă cel puțin"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Controlul zoomului"
 msgid "Move subtitles"
 msgstr "Mută subtitrările"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "În partea de jos a ecranului"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "În partea de jos a ecranului"
+
+msgid "to the top of the screen"
 msgstr "În partea de sus a ecranului"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "În imaginea activă"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Fără scalare la schimbări mici"
 
 msgid "Black bars"
 msgstr "Benzi negre"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Detectează benzile negre din video"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Taie benzile negre"
 msgid "Zoom small black bars away"
 msgstr "Elimină cu zoom benzile mici"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Micșorează benzile negre mari"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Păstrează benzile cu subtitrări"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Deplasează imaginea"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Curăță marginile benzilor negre"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Curăță marginile imaginii"
 
 msgid "Changing black bars"
 msgstr "Benzi negre care se schimbă"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Un singur zoom pentru tot videoul"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Limitează schimbările rapide"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Un zoom comun"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Schimbă zoomul cel mult la fiecare"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Anunță playerul despre benzile tăiate"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Configurare ecran"
 msgid "For projectors"
 msgstr "Pentru proiectoare"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Decupează marginile mascate"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Sus"
 msgid "Bottom"
 msgstr "Jos"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "Mesajele madVR în partea deschisă"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Întinde filmul pentru lentilă. Meniurile TV și subtitrările îl urme
 msgid "Stretch factor"
 msgstr "Factor de întindere"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Activează o memorie de lentilă"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Extinde înălțimea"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Comprimă lățimea: la fel de mare ca fără lentilă. Extinde înălțimea: mai mare cu cât lentila mărește imaginea"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Când începe redarea"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Când playerul trece pe ecran complet"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Restaurează modul de afișare"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Când playerul se închide"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Când iese din ecran complet"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "Tratează filmele 25p ca 24p"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "Necesită ReClock sau VideoClock"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Truc Direct3D pentru 24,000 și 60,000 Hz"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Gamă de culori proprie"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Mapează tonurile pentru această gamă: culorile primare ale ecranului"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Pauză cât timp se mișcă lentila"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Continuă când lentila e gata"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Luminozitate"
 msgid "Contrast"
 msgstr "Contrast"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Procesare gama"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Deîntrețese la nevoie"
 
 msgid "If in doubt"
 msgstr "În caz de îndoială"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Deîntrețese"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Nu deîntrețese"
 
 msgid "Source type"
 msgstr "Tipul sursei"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Detectează automat"
 
-msgid "Film"
-msgstr "Film"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Uită-te doar la centrul imaginii"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Bun pentru emisiuni TV, rău pentru anime"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Reduce benzile din degradeuri"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "În timpul tranzițiilor de fade"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Reduce ringing-ul"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Și halourile întunecate din jurul marginilor luminoase"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Reduce artefactele de compresie"
 msgid "Quality"
 msgstr "Calitate"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Și canalele de culoare"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Doar dacă e gratis (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Reduce zgomotul aleatoriu"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Aleatoriu are mai mult zgomot; difuzia erorii e cea mai bună, dar cere o placă grafică DirectX 11"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Zgomot colorat"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Variantă"
 msgid "Algorithm"
 msgstr "Algoritm"
 
-msgid "Sharpness"
-msgstr "Claritate"
-
-msgid "Strength"
-msgstr "Intensitate"
-
 msgid "Scale in sigmoidal light"
 msgstr "Scalează în lumină sigmoidală"
 
 msgid "Scale in linear light"
 msgstr "Scalează în lumină liniară"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Dacă e nevoie de orice mărire"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Întotdeauna (supereșantionare)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Cât trebuie mărită imaginea ca madVR să facă asta"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Folosit când mai e nevoie de scalare după dublare"
 
 msgid "Doubling"
 msgstr "Dublare"
@@ -3390,19 +3369,10 @@ msgstr "Dublarea lumei"
 msgid "Luma quadrupling"
 msgstr "Cvadruplarea lumei"
 
-msgid "Chroma quality"
-msgstr "Calitatea croma"
-
-msgid "Activate doubling"
-msgstr "Activează dublarea"
-
-msgid "Activate quadrupling"
-msgstr "Activează cvadruplarea"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Mărire suplimentară"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Micșorare suplimentară"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "normală"
 msgid "relaxed"
 msgstr "relaxat"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "strict"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Ca la Micșorarea imaginii"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Albastru x"
 msgid "Blue y"
 msgstr "Albastru y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Difuzia erorii 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Difuzia erorii 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Dublează din nou: scăzut"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Dublează din nou: mediu"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Dublează din nou: ridicat"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Dublează din nou: foarte mare"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Direct: scăzut"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Direct: mediu"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Direct: ridicat"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Direct: foarte mare"
 
 msgid "madVR  Deinterlacing"

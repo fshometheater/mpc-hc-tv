@@ -1100,16 +1100,16 @@ msgstr "Ponuka napájania"
 msgid "Frame matching"
 msgstr "Prispôsobenie frekvencie"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Nechať rozhodnúť madVR"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Priechod do displeja"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Mapovanie tónov (pixel shadery)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Mapovanie tónov (externý 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Vypnuté"
 msgid "this display is already calibrated"
 msgstr "tento displej je už nakalibrovaný"
 
-msgid "Already calibrated"
-msgstr "Už nakalibrované"
-
 msgid "calibrate this display by using yCMS"
 msgstr "kalibrovať tento displej pomocou yCMS"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "kalibrovať tento displej externým súborom 3DLUT"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "Externý 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "krivka BT.709/601"
 msgid "Gamma value"
 msgstr "Hodnota gama"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Hlásiť displeju BT.2020 (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "Úrovne TV (16-235)"
 
 msgid "Custom"
 msgstr "Vlastná"
-
-msgid "Custom black"
-msgstr "Vlastná čierna"
-
-msgid "Custom white"
-msgstr "Vlastná biela"
 
 msgid "Native display bitdepth"
 msgstr "Natívna bitová hĺbka displeja"
@@ -1400,7 +1391,7 @@ msgstr "8 bitov"
 msgid "9 bit"
 msgstr "9 bitov"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 bitov alebo viac"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Plynulý pohyb"
 msgid "Use it"
 msgstr "Použiť"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Len ak by obraz trhal"
 
-msgid "Always"
+msgid "always"
+msgstr "Vždy"
+
+msgid "forever"
 msgstr "Vždy"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Zvýraznenie detailov"
 msgid "Enhance detail strength"
 msgstr "Sila zvýraznenia detailov"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Filter anti-bloating"
 
 msgid "Anti-bloating strength"
 msgstr "Sila anti-bloating"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Filter anti-ringing"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Pridať zrno"
 msgid "Add grain strength"
 msgstr "Sila zrna"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Vylepšiť len raz po zväčšení"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Spúšťať vlastné pixel shadery v úrovniach videa namiesto PC"
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Ukladať výsledky vlastných pixel shaderov do 16-bitového buffera namiesto 32-bitového"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Nemalo by sa používať"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "vedľa seba"
 msgid "top-and-bottom"
 msgstr "nad sebou"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... alebo ak je obnovovacia frekvencia násobkom snímkovej frekvencie"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: obnovuje miestny kontrast a detaily v tieňoch stratené mapovaní
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Zosvetľuje detaily v tieňoch, ktoré dynamické mapovanie tónov stmaví"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Obnova tieňov, len ak aspoň"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Ovládanie zoomu"
 msgid "Move subtitles"
 msgstr "Presunúť titulky"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "K dolnému okraju obrazovky"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "K dolnému okraju obrazovky"
+
+msgid "to the top of the screen"
 msgstr "K hornému okraju obrazovky"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "Do aktívneho obrazu"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Neškálovať pri malých zmenách veľkosti"
 
 msgid "Black bars"
 msgstr "Čierne pruhy"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Nájsť čierne pruhy vo videu"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Orezať čierne pruhy"
 msgid "Zoom small black bars away"
 msgstr "Odstrániť malé pruhy zoomom"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Zmenšiť veľké čierne pruhy"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Ponechať pruhy s titulkami"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Posunúť obraz"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Vyčistiť okraje čiernych pruhov"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Vyčistiť okraje obrazu"
 
 msgid "Changing black bars"
 msgstr "Meniace sa čierne pruhy"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Jeden zoom pre celé video"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Obmedziť rýchle zmeny"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Jeden spoločný zoom"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Meniť zoom najviac každých"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Hlásiť orezané pruhy prehrávaču"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Nastavenie plátna"
 msgid "For projectors"
 msgstr "Pre projektory"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Orezať maskované okraje"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Hore"
 msgid "Bottom"
 msgstr "Dole"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "Správy madVR v odkrytej časti"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Roztiahne film pre objektív. Ponuky TV a titulky ho nasledujú (Video >
 msgid "Stretch factor"
 msgstr "Faktor roztiahnutia"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Aktivovať pamäť objektívu"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Predĺžiť výšku"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Zúžiť šírku: rovnako veľké ako bez objektívu. Predĺžiť výšku: o toľko väčšie, o koľko objektív zväčší obraz"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Pri spustení prehrávania"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Keď prehrávač prejde na celú obrazovku"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Obnoviť režim zobrazenia"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Pri zatvorení prehrávača"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Pri opustení celej obrazovky"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "Filmy 25p brať ako 24p"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "Vyžaduje ReClock alebo VideoClock"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Úprava Direct3D pre 24,000 a 60,000 Hz"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Vlastný gamut"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Mapuje tóny pre tento gamut: základné farby samotného displeja"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Pozastaviť, kým sa objektív hýbe"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Pokračovať, keď je objektív pripravený"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Jas"
 msgid "Contrast"
 msgstr "Kontrast"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Spracovanie gama"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Odstrániť prekladanie podľa potreby"
 
 msgid "If in doubt"
 msgstr "V prípade pochybností"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Odstrániť prekladanie"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Neodstraňovať prekladanie"
 
 msgid "Source type"
 msgstr "Typ zdroja"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Zistiť automaticky"
 
-msgid "Film"
-msgstr "Film"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Sledovať len stred obrazu"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Dobré pre TV vysielanie, zlé pre anime"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Obmedziť pruhy v prechodoch"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Počas objavovania a stmievania"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Obmedziť ringing"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Aj tmavé okraje okolo svetlých hrán"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Obmedziť artefakty kompresie"
 msgid "Quality"
 msgstr "Kvalita"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Aj farebné kanály"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Len ak je to zadarmo (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Obmedziť náhodný šum"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Náhodný má viac šumu; difúzia chyby je najlepšia, ale vyžaduje grafickú kartu s DirectX 11"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Farebný šum"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Variant"
 msgid "Algorithm"
 msgstr "Algoritmus"
 
-msgid "Sharpness"
-msgstr "Ostrosť"
-
-msgid "Strength"
-msgstr "Sila"
-
 msgid "Scale in sigmoidal light"
 msgstr "Škálovať v sigmoidnom svetle"
 
 msgid "Scale in linear light"
 msgstr "Škálovať v lineárnom svetle"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Ak je potrebné akékoľvek zväčšenie"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Vždy (supersampling)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "O koľko sa musí obraz zväčšiť, aby to madVR urobil"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Použije sa, keď po zdvojení ešte treba škálovať"
 
 msgid "Doubling"
 msgstr "Zdvojenie"
@@ -3390,19 +3369,10 @@ msgstr "Zdvojenie jasu"
 msgid "Luma quadrupling"
 msgstr "Zoštvornásobenie jasu"
 
-msgid "Chroma quality"
-msgstr "Kvalita chroma"
-
-msgid "Activate doubling"
-msgstr "Aktivovať zdvojenie"
-
-msgid "Activate quadrupling"
-msgstr "Aktivovať zoštvornásobenie"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Ďalšie zväčšenie"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Ďalšie zmenšenie"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "normálna"
 msgid "relaxed"
 msgstr "mierny"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "prísny"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Ako Zmenšenie obrazu"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Modrá x"
 msgid "Blue y"
 msgstr "Modrá y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Difúzia chyby 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Difúzia chyby 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Znova zdvojiť: nízky"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Znova zdvojiť: stredný"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Znova zdvojiť: vysoký"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Znova zdvojiť: veľmi vysoká"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Priamo: nízky"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Priamo: stredný"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Priamo: vysoký"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Priamo: veľmi vysoká"
 
 msgid "madVR  Deinterlacing"

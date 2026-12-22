@@ -1100,16 +1100,16 @@ msgstr "Μενού τροφοδοσίας"
 msgid "Frame matching"
 msgstr "Αντιστοίχιση ρυθμού καρέ"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Αφήστε το madVR να αποφασίσει"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Διέλευση στην οθόνη"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Tone mapping (pixel shader)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Tone mapping (εξωτερικό 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Ανενεργό"
 msgid "this display is already calibrated"
 msgstr "αυτή η οθόνη είναι ήδη βαθμονομημένη"
 
-msgid "Already calibrated"
-msgstr "Ήδη βαθμονομημένη"
-
 msgid "calibrate this display by using yCMS"
 msgstr "βαθμονόμηση αυτής της οθόνης με yCMS"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "βαθμονόμηση αυτής της οθόνης με εξωτερικό αρχείο 3DLUT"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "Εξωτερικό 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "καμπύλη BT.709/601"
 msgid "Gamma value"
 msgstr "Τιμή γάμμα"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Αναφορά BT.2020 στην οθόνη (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "Επίπεδα TV (16-235)"
 
 msgid "Custom"
 msgstr "Προσαρμοσμένο"
-
-msgid "Custom black"
-msgstr "Προσαρμοσμένο μαύρο"
-
-msgid "Custom white"
-msgstr "Προσαρμοσμένο λευκό"
 
 msgid "Native display bitdepth"
 msgstr "Εγγενές βάθος bit οθόνης"
@@ -1400,7 +1391,7 @@ msgstr "8 bit"
 msgid "9 bit"
 msgstr "9 bit"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 bit ή περισσότερα"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Ομαλή κίνηση"
 msgid "Use it"
 msgstr "Χρήση"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Μόνο αν θα υπήρχε τρέμουλο"
 
-msgid "Always"
+msgid "always"
+msgstr "Πάντα"
+
+msgid "forever"
 msgstr "Πάντα"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Ενίσχυση λεπτομέρειας"
 msgid "Enhance detail strength"
 msgstr "Ένταση ενίσχυσης λεπτομέρειας"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Φίλτρο anti-bloating"
 
 msgid "Anti-bloating strength"
 msgstr "Ένταση anti-bloating"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Φίλτρο anti-ringing"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Προσθήκη κόκκου"
 msgid "Add grain strength"
 msgstr "Ένταση κόκκου"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Βελτίωση μόνο μία φορά μετά τη μεγέθυνση"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Εκτέλεση προσαρμοσμένων pixel shader σε επίπ
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Αποθήκευση αποτελεσμάτων προσαρμοσμένων pixel shader σε buffer 16 bit αντί 32 bit"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Δεν πρέπει να χρησιμοποιείται"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "δίπλα-δίπλα"
 msgid "top-and-bottom"
 msgstr "πάνω-κάτω"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... ή αν ο ρυθμός ανανέωσης είναι πολλαπλάσιο του ρυθμού καρέ"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: επαναφέρει την τοπική αντίθεση και �
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Φωτίζει τη λεπτομέρεια σκιών που σκουραίνει το δυναμικό tone mapping"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Ανάκτηση σκιών μόνο αν τουλάχιστον"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Έλεγχος ζουμ"
 msgid "Move subtitles"
 msgstr "Μετακίνηση υποτίτλων"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "Στο κάτω μέρος της οθόνης"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "Στο κάτω μέρος της οθόνης"
+
+msgid "to the top of the screen"
 msgstr "Στο πάνω μέρος της οθόνης"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "Μέσα στην ενεργή εικόνα"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Χωρίς κλιμάκωση σε μικρές αλλαγές"
 
 msgid "Black bars"
 msgstr "Μαύρες μπάρες"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Εντοπισμός μαύρων μπαρών στο βίντεο"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Περικοπή μαύρων μπαρών"
 msgid "Zoom small black bars away"
 msgstr "Απαλοιφή μικρών μπαρών με ζουμ"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Μείωση μεγάλων μαύρων μπαρών"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Διατήρηση μπαρών με υπότιτλους"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Μετατόπιση εικόνας"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Καθαρισμός άκρων μαύρων μπαρών"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Καθαρισμός άκρων εικόνας"
 
 msgid "Changing black bars"
 msgstr "Μαύρες μπάρες που αλλάζουν"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Ένα ζουμ για όλο το βίντεο"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Περιορισμός γρήγορων αλλαγών"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Ένα κοινό ζουμ"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Αλλαγή ζουμ το πολύ κάθε"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Αναφορά κομμένων μπαρών στο πρόγραμμα"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Ρύθμιση οθόνης"
 msgid "For projectors"
 msgstr "Για προβολείς"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Περικοπή καλυμμένων άκρων"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Πάνω"
 msgid "Bottom"
 msgstr "Κάτω"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "Μηνύματα του madVR στο ανοιχτό μέρος"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Τεντώνει την ταινία για τον φακό. Τα μεν
 msgid "Stretch factor"
 msgstr "Συντελεστής τεντώματος"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Ενεργοποίηση μνήμης φακού"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Επέκταση ύψους"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Συμπίεση πλάτους: ίδιο μέγεθος όπως χωρίς φακό. Επέκταση ύψους: τόσο μεγαλύτερο όσο ο φακός μεγαλώνει την εικόνα"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Όταν ξεκινά η αναπαραγωγή"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Όταν το πρόγραμμα γίνεται πλήρης οθόνη"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Επαναφορά λειτουργίας οθόνης"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Όταν κλείνει το πρόγραμμα"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Όταν φεύγει από πλήρη οθόνη"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "Ταινίες 25p ως 24p"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "Χρειάζεται ReClock ή VideoClock"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Τέχνασμα Direct3D για 24,000 και 60,000 Hz"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Προσαρμοσμένο χρωματικό εύρος"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Αντιστοίχιση τόνων για αυτό το εύρος: τα βασικά χρώματα της ίδιας της οθόνης"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Παύση όσο κινείται ο φακός"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Συνέχεια όταν ο φακός είναι έτοιμος"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Φωτεινότητα"
 msgid "Contrast"
 msgstr "Αντίθεση"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Επεξεργασία γάμμα"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Αποπλέξη όταν χρειάζεται"
 
 msgid "If in doubt"
 msgstr "Σε περίπτωση αμφιβολίας"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Αποπλέξη"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Χωρίς αποπλέξη"
 
 msgid "Source type"
 msgstr "Τύπος πηγής"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Αυτόματος εντοπισμός"
 
-msgid "Film"
-msgstr "Ταινία"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Έλεγχος μόνο στο κέντρο της εικόνας"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Καλό για εκπομπές, κακό για anime"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Μείωση λωρίδων στις διαβαθμίσεις"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Κατά την εμφάνιση και το σβήσιμο"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Μείωση ringing"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Και σκούρα περιγράμματα γύρω από φωτεινές ακμές"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Μείωση σφαλμάτων συμπίεσης"
 msgid "Quality"
 msgstr "Ποιότητα"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Και τα κανάλια χρώματος"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Μόνο αν είναι δωρεάν (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Μείωση τυχαίου θορύβου"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Το τυχαίο έχει περισσότερο θόρυβο· η διάχυση σφάλματος είναι η καλύτερη, αλλά θέλει κάρτα γραφικών DirectX 11"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Έγχρωμος θόρυβος"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Παραλλαγή"
 msgid "Algorithm"
 msgstr "Αλγόριθμος"
 
-msgid "Sharpness"
-msgstr "Οξύτητα"
-
-msgid "Strength"
-msgstr "Ένταση"
-
 msgid "Scale in sigmoidal light"
 msgstr "Κλιμάκωση σε σιγμοειδές φως"
 
 msgid "Scale in linear light"
 msgstr "Κλιμάκωση σε γραμμικό φως"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Αν χρειάζεται οποιαδήποτε μεγέθυνση"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Πάντα (υπερδειγματοληψία)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Πόσο πρέπει να μεγεθυνθεί η εικόνα για να το κάνει το madVR"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Όταν χρειάζεται κι άλλη κλιμάκωση μετά τον διπλασιασμό"
 
 msgid "Doubling"
 msgstr "Διπλασιασμός"
@@ -3390,19 +3369,10 @@ msgstr "Διπλασιασμός luma"
 msgid "Luma quadrupling"
 msgstr "Τετραπλασιασμός luma"
 
-msgid "Chroma quality"
-msgstr "Ποιότητα χρωμικότητας"
-
-msgid "Activate doubling"
-msgstr "Ενεργοποίηση διπλασιασμού"
-
-msgid "Activate quadrupling"
-msgstr "Ενεργοποίηση τετραπλασιασμού"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Περαιτέρω μεγέθυνση"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Περαιτέρω σμίκρυνση"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "κανονική"
 msgid "relaxed"
 msgstr "χαλαρό"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "αυστηρό"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Όπως στη Σμίκρυνση εικόνας"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Μπλε x"
 msgid "Blue y"
 msgstr "Μπλε y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Διάχυση σφάλματος 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Διάχυση σφάλματος 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Ξανά διπλασιασμός: χαμηλό"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Ξανά διπλασιασμός: μεσαίο"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Ξανά διπλασιασμός: υψηλό"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Ξανά διπλασιασμός: πολύ υψηλό"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Απευθείας: χαμηλό"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Απευθείας: μεσαίο"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Απευθείας: υψηλό"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Απευθείας: πολύ υψηλό"
 
 msgid "madVR  Deinterlacing"

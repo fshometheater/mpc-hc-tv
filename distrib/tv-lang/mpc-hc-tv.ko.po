@@ -1100,16 +1100,16 @@ msgstr "전원 메뉴"
 msgid "Frame matching"
 msgstr "프레임 속도 맞춤"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "madVR이 결정"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "디스플레이로 패스스루"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "톤 매핑 (픽셀 셰이더)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "톤 매핑 (외부 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "사용 안 함"
 msgid "this display is already calibrated"
 msgstr "이 디스플레이는 이미 보정됨"
 
-msgid "Already calibrated"
-msgstr "이미 보정됨"
-
 msgid "calibrate this display by using yCMS"
 msgstr "yCMS로 이 디스플레이 보정"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "외부 3DLUT 파일로 이 디스플레이 보정"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "외부 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "BT.709/601 곡선"
 msgid "Gamma value"
 msgstr "감마 값"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "디스플레이에 BT.2020 보고 (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "TV 레벨 (16-235)"
 
 msgid "Custom"
 msgstr "사용자 지정"
-
-msgid "Custom black"
-msgstr "사용자 지정 검정"
-
-msgid "Custom white"
-msgstr "사용자 지정 흰색"
 
 msgid "Native display bitdepth"
 msgstr "디스플레이 기본 비트 심도"
@@ -1400,7 +1391,7 @@ msgstr "8비트"
 msgid "9 bit"
 msgstr "9비트"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10비트 이상"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "부드러운 움직임"
 msgid "Use it"
 msgstr "사용"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "저더가 생길 때만"
 
-msgid "Always"
+msgid "always"
+msgstr "항상"
+
+msgid "forever"
 msgstr "항상"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "디테일 향상"
 msgid "Enhance detail strength"
 msgstr "디테일 향상 강도"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "안티 블로팅 필터"
 
 msgid "Anti-bloating strength"
 msgstr "안티 블로팅 강도"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "안티 링잉 필터"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "그레인 추가"
 msgid "Add grain strength"
 msgstr "그레인 강도"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "업스케일 후 한 번만 보정"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "사용자 지정 픽셀 셰이더를 PC 레벨 대신 비디오 레벨�
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "사용자 지정 픽셀 셰이더 결과를 32비트 대신 16비트 버퍼에 저장"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "사용하지 않는 것이 좋음"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "좌우 배치"
 msgid "top-and-bottom"
 msgstr "상하 배치"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... 또는 주사율이 프레임 속도의 배수일 때"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: 톤 매핑에서 잃은 국부 대비와 그림자 디테일을 �
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "동적 톤 매핑이 어둡게 만든 그림자 디테일을 밝힘"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "그림자 복구는 최소한 다음일 때만"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  확대 제어"
 msgid "Move subtitles"
 msgstr "자막 이동"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "화면 아래로"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "화면 아래로"
+
+msgid "to the top of the screen"
 msgstr "화면 위로"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "실제 영상 안으로"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "작은 크기 변화는 조정 안 함"
 
 msgid "Black bars"
 msgstr "검은 띠"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "영상 속 검은 띠 감지"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "검은 띠 자르기"
 msgid "Zoom small black bars away"
 msgstr "작은 검은 띠를 확대로 없애기"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "큰 검은 띠 줄이기"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "자막이 있는 띠 유지"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "영상 이동"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "검은 띠 경계 정리"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "영상 가장자리 정리"
 
 msgid "Changing black bars"
 msgstr "바뀌는 검은 띠"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "전체 동영상에 하나의 확대"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "빠른 변화 제한"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "하나의 공통 확대"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "확대 변경 최소 간격"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "잘라낸 띠를 플레이어에 알림"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "스크린 설정"
 msgid "For projectors"
 msgstr "프로젝터용"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "가려진 가장자리 자르기"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "위"
 msgid "Bottom"
 msgstr "아래"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "madVR 메시지를 열린 부분에 표시"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "렌즈에 맞게 영상을 늘립니다. TV 메뉴와 자막도 따라�
 msgid "Stretch factor"
 msgstr "늘림 비율"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "렌즈 메모리 실행"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "높이 늘리기"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "폭 줄이기: 렌즈 없이와 같은 크기. 높이 늘리기: 렌즈가 화면을 키우는 만큼 더 크게"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "재생을 시작할 때"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "플레이어가 전체 화면이 될 때"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "디스플레이 모드 복원"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "플레이어를 닫을 때"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "전체 화면을 나갈 때"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "25p 영화를 24p로 처리"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "ReClock 또는 VideoClock 필요"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "24.000 / 60.000 Hz용 Direct3D 핵"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "사용자 지정 색 영역"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "이 색 영역에 맞춰 톤 매핑: 디스플레이 자체의 원색"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "렌즈가 움직이는 동안 일시 정지"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "렌즈가 준비되면 계속 재생"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "밝기"
 msgid "Contrast"
 msgstr "명암"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "감마 처리"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "필요할 때 디인터레이스"
 
 msgid "If in doubt"
 msgstr "확실하지 않으면"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "디인터레이스"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "디인터레이스 안 함"
 
 msgid "Source type"
 msgstr "소스 유형"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "자동 감지"
 
-msgid "Film"
-msgstr "필름"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "화면 가운데만 보기"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "방송에는 좋고 애니메이션에는 나쁨"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "밴딩 줄이기"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "페이드 인 / 아웃 중"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "링잉 줄이기"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "밝은 가장자리의 어두운 테두리도"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "압축 노이즈 줄이기"
 msgid "Quality"
 msgstr "품질"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "색 채널도"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "추가 부하가 없을 때만 (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "무작위 노이즈 줄이기"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "무작위는 노이즈가 더 많음. 오차 확산이 가장 좋지만 DirectX 11 그래픽 카드가 필요함"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "컬러 노이즈"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "종류"
 msgid "Algorithm"
 msgstr "알고리즘"
 
-msgid "Sharpness"
-msgstr "선명도"
-
-msgid "Strength"
-msgstr "강도"
-
 msgid "Scale in sigmoidal light"
 msgstr "시그모이드 광에서 스케일"
 
 msgid "Scale in linear light"
 msgstr "선형 광에서 스케일"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "확대가 필요하면"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "항상 (슈퍼샘플링)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "madVR이 이를 수행하려면 필요한 확대 비율"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "2배 확대 후에도 스케일이 더 필요할 때 사용"
 
 msgid "Doubling"
 msgstr "2배 확대"
@@ -3390,19 +3369,10 @@ msgstr "루마 2배 확대"
 msgid "Luma quadrupling"
 msgstr "루마 4배 확대"
 
-msgid "Chroma quality"
-msgstr "크로마 품질"
-
-msgid "Activate doubling"
-msgstr "2배 확대 사용 조건"
-
-msgid "Activate quadrupling"
-msgstr "4배 확대 사용 조건"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "추가 업스케일"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "추가 다운스케일"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "보통"
 msgid "relaxed"
 msgstr "느슨하게"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "엄격하게"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "영상 다운스케일과 같게"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "파랑 x"
 msgid "Blue y"
 msgstr "파랑 y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "오차 확산 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "오차 확산 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "한 번 더 2배: 낮음"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "한 번 더 2배: 중간"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "한 번 더 2배: 높음"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "한 번 더 2배: 매우 높음"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "직접: 낮음"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "직접: 중간"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "직접: 높음"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "직접: 매우 높음"
 
 msgid "madVR  Deinterlacing"

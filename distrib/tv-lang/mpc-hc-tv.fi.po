@@ -1100,16 +1100,16 @@ msgstr "Virtavalikko"
 msgid "Frame matching"
 msgstr "Taajuuden sovitus"
 
-msgid "Let madVR decide"
+msgid "let madVR decide"
 msgstr "Anna madVR:n päättää"
 
-msgid "Passthrough to display"
+msgid "passthrough HDR to display"
 msgstr "Läpivienti näytölle"
 
-msgid "Tone map (pixel shaders)"
+msgid "tone map HDR using pixel shaders"
 msgstr "Sävykartoitus (pikselivarjostimet)"
 
-msgid "Tone map (external 3DLUT)"
+msgid "tone map HDR using external 3DLUT"
 msgstr "Sävykartoitus (ulkoinen 3DLUT)"
 
 msgid "Send HDR metadata to the display"
@@ -1304,16 +1304,13 @@ msgstr "Ei käytössä"
 msgid "this display is already calibrated"
 msgstr "tämä näyttö on jo kalibroitu"
 
-msgid "Already calibrated"
-msgstr "Jo kalibroitu"
-
 msgid "calibrate this display by using yCMS"
 msgstr "kalibroi tämä näyttö yCMS:llä"
 
 msgid "calibrate this display by using an external 3dlut file"
 msgstr "kalibroi tämä näyttö ulkoisella 3DLUT-tiedostolla"
 
-msgid "External 3DLUT"
+msgid "calibrate this display by using external 3DLUT files"
 msgstr "Ulkoinen 3DLUT"
 
 msgid "Disable GPU gamma ramps"
@@ -1349,7 +1346,7 @@ msgstr "BT.709/601-käyrä"
 msgid "Gamma value"
 msgstr "Gamma-arvo"
 
-msgid "Report BT.2020 to display (Nvidia)"
+msgid "Report BT.2020 to display (Nvidia only)"
 msgstr "Ilmoita näytölle BT.2020 (Nvidia)"
 
 msgid "RGB output levels"
@@ -1369,12 +1366,6 @@ msgstr "TV-tasot (16-235)"
 
 msgid "Custom"
 msgstr "Mukautettu"
-
-msgid "Custom black"
-msgstr "Mukautettu musta"
-
-msgid "Custom white"
-msgstr "Mukautettu valkoinen"
 
 msgid "Native display bitdepth"
 msgstr "Näytön alkuperäinen bittisyvyys"
@@ -1400,7 +1391,7 @@ msgstr "8 bittiä"
 msgid "9 bit"
 msgstr "9 bittiä"
 
-msgid "10 bit or higher"
+msgid "10 bit (or higher)"
 msgstr "10 bittiä tai enemmän"
 
 msgid "3D format"
@@ -1421,10 +1412,13 @@ msgstr "Tasainen liike"
 msgid "Use it"
 msgstr "Käytä"
 
-msgid "Only if there would be judder"
+msgid "only if there would be motion judder without it"
 msgstr "Vain jos kuva nykisi"
 
-msgid "Always"
+msgid "always"
+msgstr "Aina"
+
+msgid "forever"
 msgstr "Aina"
 
 msgid "Sharpen edges"
@@ -1454,13 +1448,13 @@ msgstr "Korosta yksityiskohtia"
 msgid "Enhance detail strength"
 msgstr "Yksityiskohtien korostuksen voimakkuus"
 
-msgid "Anti-bloating filter"
+msgid "Activate anti-bloating filter"
 msgstr "Anti-bloating-suodatin"
 
 msgid "Anti-bloating strength"
 msgstr "Anti-bloating-voimakkuus"
 
-msgid "Anti-ringing filter"
+msgid "Activate anti-ringing filter"
 msgstr "Anti-ringing-suodatin"
 
 msgid "Soften edges"
@@ -1475,7 +1469,7 @@ msgstr "Lisää rakeisuutta"
 msgid "Add grain strength"
 msgstr "Rakeisuuden voimakkuus"
 
-msgid "Refine only once after upscaling"
+msgid "Refine the image only once after upscaling is complete"
 msgstr "Hienosäädä vain kerran skaalauksen jälkeen"
 
 msgid "Optimize subtitles for performance instead of quality"
@@ -1526,7 +1520,7 @@ msgstr "Suorita mukautetut pikselivarjostimet videotasoilla PC-tasojen sijaan"
 msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
 msgstr "Tallenna mukautettujen pikselivarjostimien tulokset 16-bittiseen puskuriin 32-bittisen sijaan"
 
-msgid "Should not be used"
+msgid "These should not be used, but you're the boss"
 msgstr "Ei pitäisi käyttää"
 
 msgid "Use half frame rate for DXVA deinterlacing"
@@ -2751,7 +2745,7 @@ msgstr "vierekkäin"
 msgid "top-and-bottom"
 msgstr "päällekkäin"
 
-msgid "... or if refresh is a multiple of the frame rate"
+msgid "... or if refresh rate is a multiple of the frame rate"
 msgstr "... tai jos virkistystaajuus on kuvataajuuden monikerta"
 
 msgid "Shown"
@@ -2864,7 +2858,7 @@ msgstr "HSTM: palauttaa sävykartoituksessa menetetyn paikallisen kontrastin ja 
 msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Vaalentaa varjojen yksityiskohtia, joita dynaaminen sävykartoitus tummentaa"
 
-msgid "Shadow recovery only if at least"
+msgid "Do shadow recovery only if at least"
 msgstr "Varjojen palautus vain, jos vähintään"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
@@ -3054,22 +3048,25 @@ msgstr "madVR  Zoomauksen hallinta"
 msgid "Move subtitles"
 msgstr "Siirrä tekstityksiä"
 
-msgid "To the bottom of the screen"
+msgid "to the bottom of the screen"
 msgstr "Näytön alareunaan"
 
-msgid "To the top of the screen"
+msgid "to bottom of the screen/window"
+msgstr "Näytön alareunaan"
+
+msgid "to the top of the screen"
 msgstr "Näytön yläreunaan"
 
-msgid "Into the active picture"
+msgid "into active video area"
 msgstr "Aktiivisen kuvan sisään"
 
-msgid "No scaling for small size changes"
+msgid "Disable scaling if image size changes by only"
 msgstr "Ei skaalausta pienissä koon muutoksissa"
 
 msgid "Black bars"
 msgstr "Mustat palkit"
 
-msgid "Detect black bars in the video"
+msgid "Automatically detect hard coded black bars"
 msgstr "Tunnista videon mustat palkit"
 
 msgid "Crop black bars"
@@ -3078,37 +3075,37 @@ msgstr "Rajaa mustat palkit pois"
 msgid "Zoom small black bars away"
 msgstr "Zoomaa pienet mustat palkit pois"
 
-msgid "Reduce big black bars"
+msgid "If there are big black bars, reduce bar size by"
 msgstr "Pienennä suuria mustia palkkeja"
 
-msgid "Keep bars with subtitles visible"
+msgid "Keep bars visible if they contain subtitles"
 msgstr "Säilytä palkit, joissa on tekstitys"
 
-msgid "Shift the picture"
+msgid "Always shift the image"
 msgstr "Siirrä kuvaa"
 
-msgid "Clean up black bar borders"
+msgid "Cleanup black bar borders by cropping"
 msgstr "Siisti mustien palkkien reunat"
 
-msgid "Clean up picture borders"
+msgid "Cleanup all 4 image borders by cropping"
 msgstr "Siisti kuvan reunat"
 
 msgid "Changing black bars"
 msgstr "Muuttuvat mustat palkit"
 
-msgid "One zoom for the whole video"
+msgid "If black bars change pick one zoom factor"
 msgstr "Yksi zoomaus koko videolle"
 
-msgid "Limit quick changes"
+msgid "If black bars change quickly back and forth"
 msgstr "Rajoita nopeita muutoksia"
 
-msgid "One common zoom"
+msgid "Pick one common zoom factor"
 msgstr "Yksi yhteinen zoomaus"
 
-msgid "Change the zoom at most every"
+msgid "Don't switch more often than once every"
 msgstr "Muuta zoomausta enintään joka"
 
-msgid "Report cropped bars to the player"
+msgid "Notify media player about cropped black bars"
 msgstr "Ilmoita rajatut palkit soittimelle"
 
 msgid "Where madVR puts subtitles that can be moved"
@@ -3198,7 +3195,7 @@ msgstr "Kankaan asetukset"
 msgid "For projectors"
 msgstr "Projektoreille"
 
-msgid "Crop masked borders"
+msgid "Define visible screen area by cropping masked borders"
 msgstr "Rajaa maskatut reunat"
 
 msgid "For a screen with masking: the picture stays inside the part that is left open"
@@ -3210,7 +3207,7 @@ msgstr "Ylhäällä"
 msgid "Bottom"
 msgstr "Alhaalla"
 
-msgid "Keep madVR's messages in the open part"
+msgid "Move OSD into active video area"
 msgstr "madVR:n viestit avoimessa osassa"
 
 msgid "Lens"
@@ -3225,7 +3222,7 @@ msgstr "Venyttää elokuvan linssiä varten. TV-valikot ja tekstitykset seuraava
 msgid "Stretch factor"
 msgstr "Venytyskerroin"
 
-msgid "Activate a lens memory"
+msgid "Activate lens memory number"
 msgstr "Ota linssimuisti käyttöön"
 
 msgid "Needs a projector madVR can control (madVR's window > properties)"
@@ -3243,28 +3240,28 @@ msgstr "Pidennä korkeutta"
 msgid "Squeeze width: as big as without the lens. Extend height: as much bigger as the lens makes the picture"
 msgstr "Kavenna leveyttä: yhtä suuri kuin ilman linssiä. Pidennä korkeutta: niin paljon suurempi kuin linssi tekee kuvasta"
 
-msgid "When playback starts"
+msgid "when playback starts"
 msgstr "Kun toisto alkaa"
 
-msgid "When the player goes fullscreen"
+msgid "when media player goes fullscreen"
 msgstr "Kun soitin siirtyy koko näyttöön"
 
-msgid "Restore the display mode"
+msgid "Restore original display mode"
 msgstr "Palauta näyttötila"
 
-msgid "When the player closes"
+msgid "when media player is closed"
 msgstr "Kun soitin suljetaan"
 
-msgid "When it leaves fullscreen"
+msgid "when media player leaves fullscreen"
 msgstr "Kun se poistuu koko näytöstä"
 
-msgid "Treat 25p films as 24p"
+msgid "Treat 25p movies as 24p"
 msgstr "Käsittele 25p-elokuvat 24p:nä"
 
-msgid "Needs ReClock or VideoClock"
+msgid "Requires Reclock or VideoClock"
 msgstr "Vaatii ReClockin tai VideoClockin"
 
-msgid "Direct3D hack for 24.000 and 60.000 Hz"
+msgid "Hack Direct3D to make 24.000Hz and 60.000Hz work"
 msgstr "Direct3D-kikka: 24,000 ja 60,000 Hz"
 
 msgid "Custom gamut"
@@ -3273,10 +3270,10 @@ msgstr "Oma väriavaruus"
 msgid "Tone maps for this gamut: the display's own primaries"
 msgstr "Sävykartoitus tälle avaruudelle: näytön omat päävärit"
 
-msgid "Pause while the lens moves"
+msgid "Pause playback when activating a lens memory"
 msgstr "Tauko, kun linssi liikkuu"
 
-msgid "Resume when the lens is ready"
+msgid "Resume playback when lens memory activation is complete"
 msgstr "Jatka, kun linssi on valmis"
 
 msgid "Brightness"
@@ -3285,46 +3282,43 @@ msgstr "Kirkkaus"
 msgid "Contrast"
 msgstr "Kontrasti"
 
-msgid "Gamma processing"
+msgid "Enable gamma processing"
 msgstr "Gammakäsittely"
 
-msgid "Deinterlace when needed"
+msgid "Automatically activate deinterlacing when needed"
 msgstr "Poista lomitus tarvittaessa"
 
 msgid "If in doubt"
 msgstr "Epäselvissä tapauksissa"
 
-msgid "Deinterlace"
+msgid "activate deinterlacing"
 msgstr "Poista lomitus"
 
-msgid "Don't deinterlace"
+msgid "deactivate deinterlacing"
 msgstr "Älä poista lomitusta"
 
 msgid "Source type"
 msgstr "Lähteen tyyppi"
 
-msgid "Detect automatically"
+msgid "automatic source type detection"
 msgstr "Tunnista automaattisesti"
 
-msgid "Film"
-msgstr "Elokuva"
-
-msgid "Only look at the center of the picture"
+msgid "Only look at pixels in the frame center"
 msgstr "Katso vain kuvan keskiosaa"
 
-msgid "Good for broadcasts, bad for anime"
+msgid "Good for broadcasts, bad for Anime"
 msgstr "Hyvä tv-lähetyksille, huono animelle"
 
-msgid "Reduce banding"
+msgid "Reduce banding artifacts"
 msgstr "Vähennä väriraitoja"
 
-msgid "During fades in and out"
+msgid "Strength during fade in/out"
 msgstr "Häivytysten aikana"
 
-msgid "Reduce ringing"
+msgid "Reduce ringing artifacts"
 msgstr "Vähennä rengastumista"
 
-msgid "Dark halos around bright edges too"
+msgid "Reduce dark halos around bright edges, too"
 msgstr "Myös tummat kehät kirkkaissa reunoissa"
 
 msgid "Reduce compression artifacts"
@@ -3333,19 +3327,16 @@ msgstr "Vähennä pakkausvirheitä"
 msgid "Quality"
 msgstr "Laatu"
 
-msgid "Color channels too"
+msgid "Process chroma channels, too"
 msgstr "Myös värikanavat"
 
-msgid "Only if it comes for free (NGU Sharp)"
+msgid "Activate only if it comes for free (as part of NGU sharp)"
 msgstr "Vain jos se on ilmaista (NGU Sharp)"
 
 msgid "Reduce random noise"
 msgstr "Vähennä satunnaiskohinaa"
 
-msgid "Random is noisier; error diffusion is best but needs a DirectX 11 graphics card"
-msgstr "Satunnainen kohisee enemmän; virhediffuusio on paras, mutta vaatii DirectX 11 -näytönohjaimen"
-
-msgid "Colored noise"
+msgid "Use colored noise"
 msgstr "Värillinen kohina"
 
 msgid "Change dither for every frame"
@@ -3357,29 +3348,17 @@ msgstr "Muunnelma"
 msgid "Algorithm"
 msgstr "Algoritmi"
 
-msgid "Sharpness"
-msgstr "Terävyys"
-
-msgid "Strength"
-msgstr "Voimakkuus"
-
 msgid "Scale in sigmoidal light"
 msgstr "Skaalaa sigmoidisessa valossa"
 
 msgid "Scale in linear light"
 msgstr "Skaalaa lineaarisessa valossa"
 
-msgid "If any upscaling is needed"
+msgid "only if any upscaling is needed"
 msgstr "Jos suurennusta tarvitaan"
 
-msgid "Always (supersampling)"
+msgid "always - supersampling"
 msgstr "Aina (supersampling)"
-
-msgid "How much the picture must be enlarged before madVR does this"
-msgstr "Kuinka paljon kuvaa on suurennettava, ennen kuin madVR tekee tämän"
-
-msgid "Used when scaling is still needed after doubling"
-msgstr "Kun skaalausta tarvitaan vielä kahdentamisen jälkeen"
 
 msgid "Doubling"
 msgstr "Kahdennus"
@@ -3390,19 +3369,10 @@ msgstr "Luman kahdennus"
 msgid "Luma quadrupling"
 msgstr "Luman nelinkertaistus"
 
-msgid "Chroma quality"
-msgstr "Kroman laatu"
-
-msgid "Activate doubling"
-msgstr "Käytä kahdennusta"
-
-msgid "Activate quadrupling"
-msgstr "Käytä nelinkertaistusta"
-
-msgid "More upscaling"
+msgid "Upscaling algo"
 msgstr "Lisäsuurennus"
 
-msgid "More downscaling"
+msgid "Downscaling algo"
 msgstr "Lisäpienennys"
 
 msgid "Artifact removal"
@@ -3432,10 +3402,10 @@ msgstr "normaali"
 msgid "relaxed"
 msgstr "väljä"
 
-msgid "strict"
+msgid "strict (soft)"
 msgstr "tiukka"
 
-msgid "Like Image downscaling"
+msgid "use \"image downscaling\" settings"
 msgstr "Kuten Kuvan pienennys"
 
 msgid "Red x"
@@ -3456,34 +3426,34 @@ msgstr "Sininen x"
 msgid "Blue y"
 msgstr "Sininen y"
 
-msgid "Error diffusion 1"
+msgid "Error Diffusion - option 1"
 msgstr "Virhediffuusio 1"
 
-msgid "Error diffusion 2"
+msgid "Error Diffusion - option 2"
 msgstr "Virhediffuusio 2"
 
-msgid "Double again: low"
+msgid "double again: low"
 msgstr "Kahdenna uudelleen: matala"
 
-msgid "Double again: medium"
+msgid "double again: medium"
 msgstr "Kahdenna uudelleen: keskitaso"
 
-msgid "Double again: high"
+msgid "double again: high"
 msgstr "Kahdenna uudelleen: korkea"
 
-msgid "Double again: very high"
+msgid "double again: very high"
 msgstr "Kahdenna uudelleen: erittäin korkea"
 
-msgid "Direct: low"
+msgid "direct quadruple: low"
 msgstr "Suoraan: matala"
 
-msgid "Direct: medium"
+msgid "direct quadruple: medium"
 msgstr "Suoraan: keskitaso"
 
-msgid "Direct: high"
+msgid "direct quadruple: high"
 msgstr "Suoraan: korkea"
 
-msgid "Direct: very high"
+msgid "direct quadruple: very high"
 msgstr "Suoraan: erittäin korkea"
 
 msgid "madVR  Deinterlacing"

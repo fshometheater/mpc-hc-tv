@@ -38,10 +38,12 @@ What TV mode adds, in short:
   picture, player). Each row offers Set, Set hold (0.6 s; OK can be held too), Edit (the keys as tags,
   OK removes the picked one; only with two or more keys) and Clear, with the current keys beside them.
 - **Holding Back** closes every menu at once, from any depth.
-- **madVR panel** (only when madVR is the renderer), in three groups: *Display* (properties,
-  calibration, frame matching, display mode list: add 2160p / 1440p / 1080p / current modes, remove
-  modes as tags), *Picture* (HDR in two columns like madVR's own page, image enhancements, upscaling refinement, zoom control, smooth
-  motion, trade quality for performance) and *Tools* (statistics Ctrl+J, madVR's own settings window).
+- **madVR panel** (only when madVR is the renderer), with the sections, pages and words of madVR's own window:
+  *Devices* (properties, calibration, display modes, color & gamma, HDR, screen config), *Processing* (deinterlacing,
+  artifact removal, image enhancements, zoom control), *Scaling algorithms*, *Rendering* (general settings, windowed and
+  exclusive mode, stereo 3d, smooth motion, dithering, screenshots, trade quality for performance), *Configuration* (files
+  & folders, keyboard shortcuts) and *Tools* (profiles, statistics, madVR's own settings window, madVR build).
+  Left / Right jump to the next section.
   On / off options are switches; options with an on / off and a value show both on one row (OK flips,
   Up / Down change the value, Back is done).
 - **LAV Audio / LAV Video pages**: bitstreaming, DRC, audio delay, output formats; hardware decoder,
@@ -114,7 +116,7 @@ rate instead of the video rate, so the overlay should update at the display rate
 
 ### Display refresh rate matching limits both modes
 
-With madVR's **Frame matching** / "switch to matching display mode" (or any refresh-rate switching),
+With madVR's **Switch to matching display mode** (or any refresh-rate switching),
 a 23.976 fps film switches the display to 23.976 Hz. The display itself then refreshes 24 times a
 second, so **no overlay mode can animate faster than that**. The own-window mode only helps when the
 display stays at a high refresh rate (e.g. 120 Hz) during playback.

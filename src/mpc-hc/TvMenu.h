@@ -441,6 +441,8 @@ private:
     CStringW MadVrKeyHelp(int index);
     void PickMadVrFolder(int index, bool clear);
     void MoveSection(int dir);
+    bool MadVrBySection() const;
+    bool MadVrSwitchesModes();
     int m_nListenKey = -1;
     CStringW m_strKeyMessage;    // shown in the listening row (e.g. "used by the menus")
     bool HandleKeyCapture(const MSG* pMsg); // true = the key was taken by the listening row

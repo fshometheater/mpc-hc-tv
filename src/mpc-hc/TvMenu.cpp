@@ -1818,18 +1818,18 @@ namespace
             return v;
         };
 
-        // --- root: frame matching (the rest of the root is built in BuildRows)
-        add(MvBool(MvRoot, L"displayModes\\enableDisplayModeChanger", L"Switch to matching display mode")
+        // --- display modes, above the list of modes; what only matters while switching is on is greyed, as in madVR
+        const LPCWSTR switching = L"displayModes\\enableDisplayModeChanger";
+        add(MvBool(MvModes, switching, L"Switch to matching display mode")
                 .Help(L"Frame matching: the display's refresh rate follows the film"));
-        add(MvList(MvRoot, L"displayModes\\changeDisplayModeOnPlay", L"Switch to matching display mode", { 1, 0 },
+        add(MvList(MvModes, L"displayModes\\changeDisplayModeOnPlay", L"Switch to matching display mode", { 1, 0 },
                    Names({ L"when playback starts", L"when media player goes fullscreen" }))
                 .Paired().BoolList());
-        // --- display modes, above the list of modes
-        add(MvBool(MvModes, L"displayModes\\restoreDisplayMode", L"Restore original display mode").Help(L"Goes back to the mode from before playback"));
+        add(MvBool(MvModes, L"displayModes\\restoreDisplayMode", L"Restore original display mode").If(switching, L"true").Help(L"Goes back to the mode from before playback"));
         add(MvList(MvModes, L"displayModes\\restoreDisplayModeOnClose", L"Restore original display mode", { 1, 0 },
                    Names({ L"when media player is closed", L"when media player leaves fullscreen" }))
                 .Paired().BoolList());
-        add(MvBool(MvModes, L"displayModes\\slowdown", L"Treat 25p movies as 24p").Help(L"Requires Reclock or VideoClock"));
+        add(MvBool(MvModes, L"displayModes\\slowdown", L"Treat 25p movies as 24p").If(switching, L"true").Help(L"Requires Reclock or VideoClock"));
         add(MvBool(MvModes, L"displayModes\\hackD3d", L"Hack Direct3D to make 24.000Hz and 60.000Hz work")
                 .Help(L"Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"));
 
@@ -1875,6 +1875,15 @@ namespace
             add(tmOn(MvIndex(MvHdr, L"hdr\\hdrDesatControl", L"Desaturation", std::move(desat)))
                     .Help(L"How much very bright colors lose saturation to keep their brightness"));
         }
+        add(tmOn(MvIndex(MvHdr, L"hdr\\bakedInDesat", L"Global desaturation", pct(0, 200, 10, L" (recommended)"))).Slider()
+                .Help(L"How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"));
+        add(tmOn(MvIndex(MvHdr, L"hdr\\highlightSat", L"Highlight saturation",
+                         Names({ L"-4", L"-3", L"-2", L"-1", L"balanced", L"+1", L"+2", L"+3", L"+4", L"+5" }))).Slider()
+                .Help(L"Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"));
+        add(tmOn(MvIndex(MvHdr, L"hdr\\hdrHueShift", L"Color tweaks for fire & explosions",
+                         Names({ L"high strength", L"balanced", L"disabled" })))
+                .Help(L"Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"));
+        add(tmOn(MvHead(MvHdr, L"Gamut")));
         add(tmOn(MvBool(MvHdr, L"hdr\\hdrLimitGamutBool", L"Limit gamut")).Help(L"Keeps colors inside what the display can show"));
         add(tmOn(MvBool(MvHdr, L"hdr\\customGamut", L"Custom gamut")).Help(L"Tone maps for this gamut: the display's own primaries"));
         {
@@ -1887,14 +1896,6 @@ namespace
                         .Help(L"CIE 1931 x / y of this color, as measured on the display"));
             }
         }
-        add(tmOn(MvIndex(MvHdr, L"hdr\\bakedInDesat", L"Global desaturation", pct(0, 200, 10, L" (recommended)"))).Slider()
-                .Help(L"How much the whole picture is desaturated in tone mapping; madVR recommends 50 %"));
-        add(tmOn(MvIndex(MvHdr, L"hdr\\highlightSat", L"Highlight saturation",
-                         Names({ L"-4", L"-3", L"-2", L"-1", L"balanced", L"+1", L"+2", L"+3", L"+4", L"+5" }))).Slider()
-                .Help(L"Color in bright highlights: higher keeps more; +5 turns the gamut roll-off off"));
-        add(tmOn(MvIndex(MvHdr, L"hdr\\hdrHueShift", L"Color tweaks for fire & explosions",
-                         Names({ L"high strength", L"balanced", L"disabled" })))
-                .Help(L"Shifts bright red / orange toward yellow, so fire and explosions don't turn too red"));
         add(tmOn(MvHead(MvHdr, L"Recovery")));
         // the release calls it "highlight recovery strength" (none ... are you nuts!?), test build 210 "highlight
         // recovery filter"; the same six levels in both
@@ -2428,9 +2429,9 @@ namespace
             add(MvList(MvZoom, L"processing\\zoomControl\\moveSubsUp", L"Move subtitles", { 0, 1 },
                        Names({ L"to bottom of the screen/window", L"into active video area" }), false)
                     .Paired().BoolList());
+            add(MvHead(MvZoom, L"Black bars"));
             add(MvBool(MvZoom, bars, L"Automatically detect hard coded black bars", false)
                     .Help(L"Finds black bars that are part of the video; needs a copy-back or software decoder"));
-            add(MvHead(MvZoom, L"Black bars"));
             add(detected(MvBool(MvZoom, L"processing\\zoomControl\\arChange", L"If black bars change pick one zoom factor", false))
                     .Help(L"0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"));
             add(MvList(MvZoom, L"processing\\zoomControl\\arChangeValue", L"If black bars change pick one zoom factor", { 0, 25, 50, 75, 100 },
@@ -2642,7 +2643,7 @@ namespace
         add(MvBool(MvKeys, L"config\\keys\\keysOnlyIfFocused", L"Use only if media player has keyboard focus", false)
                 .Help(L"Off = the shortcuts also work while another program is in front"));
         const struct { LPCWSTR id, label, normal; } shortcuts[] = {
-            { nullptr, L"Tools", nullptr },
+            { nullptr, L"General", nullptr },
             { L"config\\keys\\keyFreezeReport", L"Create freeze report", L"Ctrl+Alt+Shift+Break" },
             { L"config\\keys\\keySettings", L"Open settings dialog", L"Ctrl+S" },
             { L"config\\keys\\keyDebugOsd", L"Debug OSD - toggle on/off", L"Ctrl+J" },
@@ -2867,6 +2868,7 @@ namespace
             { L"rendering\\screenshots\\dontScreenshotSubtitles", L"false" }, { L"rendering\\screenshots\\dontScreenshotArtifactRemoval", L"false" },
             { L"rendering\\screenshots\\dontScreenshotEnhancements", L"false" }, { L"rendering\\screenshots\\dontScreenshotUpRefinements", L"false" },
             { L"rendering\\screenshots\\dontScreenshotShaders", L"false" },
+            { L"displayModes\\enableDisplayModeChanger", L"true" },
             { L"config\\folders\\ignoreMeasureFiles", L"false" }, { L"config\\keys\\keysOnlyIfFocused", L"true" },
             { L"rendering\\tradeQuality\\fastSubtitles", L"true" },
             { L"rendering\\tradeQuality\\dxvaChromaWhenDecode", L"true" },
@@ -3109,7 +3111,7 @@ namespace
             case MvLumaDown: return L"How the picture is made smaller when it is bigger than the screen";
             case MvDither: return L"Hides rounding errors, so gradients stay smooth";
             case MvColorGamma: return L"Brightness, contrast, saturation, hue and gamma for this display";
-            case MvModes: return L"The refresh rates and resolutions madVR may switch the display to";
+            case MvModes: return L"Whether the display's refresh rate follows the film, and which modes madVR may use";
             case MvTradeQuality: return L"Saves GPU power where it is hardest to see";
             case MvGeneral: return L"How madVR draws on the screen, and how many frames it keeps ready";
             case MvWindowed: return L"Used in a window, and in fullscreen while exclusive mode is off";
@@ -3906,6 +3908,19 @@ namespace
         }
         return s;
     }
+}
+
+// "Switch to matching display mode" is on
+bool CTvMenu::MadVrSwitchesModes()
+{
+    const auto& defs = MadVrDefs();
+    for (int i = 0; i < static_cast<int>(defs.size()); i++) {
+        CStringW v;
+        if (defs[i].sub == MvModes && defs[i].kind == MvKind::Bool && MadVrGet(i, v)) {
+            return v == L"true"; // the page's first setting
+        }
+    }
+    return true;
 }
 
 CStringW CTvMenu::MadVrModesInMadVr()
@@ -5343,7 +5358,7 @@ bool CTvMenu::HandleMadVrKey(UINT vk, bool isRepeat)
             return false;
         }
         if (vk == VK_LEFT || vk == VK_RIGHT) {
-            if (m_nMadVrSub == MvKeys) {
+            if (MadVrBySection() && m_rows[m_nFocus].kind != RowKind::Option && m_rows[m_nFocus].kind != RowKind::MadVrDevice) {
                 MoveSection(vk == VK_RIGHT ? 1 : -1); // a long list: on to the next part
                 return true;
             }
@@ -6093,7 +6108,13 @@ void CTvMenu::PickMadVrFolder(int index, bool clear)
     m_nLastInput = GetTickCount64();
 }
 
-// Left / Right in a long list with headings (madVR's keyboard shortcuts): to the first row of the next / previous part
+// madVR's long lists in one column: the panel itself and the keyboard shortcuts
+bool CTvMenu::MadVrBySection() const
+{
+    return m_page == Page::MadVR && (m_nMadVrSub == MvRoot || m_nMadVrSub == MvKeys) && !m_bTwoColumns && !m_bMadVrCompact;
+}
+
+// Left / Right there: to the first row of the next / previous part
 void CTvMenu::MoveSection(int dir)
 {
     int rows = 0, best = 0; // selectable rows passed on the way, and where the part begins
@@ -6103,8 +6124,11 @@ void CTvMenu::MoveSection(int dir)
             continue;
         }
         rows++;
-        const bool first = i == 0 || m_rows[i - 1].kind == RowKind::Heading;
-        if (first) {
+        int above = i - 1;
+        while (above >= 0 && m_rows[above].kind != RowKind::Heading && IsSkipped(m_rows[above])) {
+            above--; // a line only shown at the top of a part, e.g. the display in use
+        }
+        if (above < 0 || m_rows[above].kind == RowKind::Heading) {
             best = rows;
             found = true;
             break;
@@ -8630,10 +8654,9 @@ void CTvMenu::BuildRowsContent()
             if (!m_strMadVrDevice.IsEmpty()) {
                 addSub(MvProperties, L"Properties");
                 addSub(MvCalibration, L"Calibration");
-                addSettings(MvRoot); // switch to matching display mode
                 addSub(MvModes, L"Display modes");
                 const CStringW modes = MadVrModesInMadVr();
-                m_rows.back().value = modes.IsEmpty() ? CStringW(L"none (no switching)") : modes;
+                m_rows.back().value = !MadVrSwitchesModes() ? CStringW(L"Off") : modes.IsEmpty() ? CStringW(L"none (no switching)") : modes;
                 addSub(MvColorGamma, L"Color & gamma");
                 addSub(MvHdr, L"HDR");
                 m_rows.back().value = MadVrHdrSummary();
@@ -8781,11 +8804,6 @@ void CTvMenu::BuildRowsContent()
                 shaders.faded = true;
             }
             m_rows.push_back(shaders);
-            Row shape;
-            shape.kind = RowKind::OpenShape;
-            shape.text = L"Menu shape";
-            shape.value = CTvMode::ValueText(TvOpt::MenuShape);
-            m_rows.push_back(shape);
             if (shaders.toggle == 1 && pMF->m_shaders.m_bTvShadersFailed) {
                 Row note;
                 note.kind = RowKind::Info;
@@ -8793,6 +8811,11 @@ void CTvMenu::BuildRowsContent()
                 note.skip = true;
                 m_rows.push_back(note);
             }
+            Row shape;
+            shape.kind = RowKind::OpenShape;
+            shape.text = L"Menu shape";
+            shape.value = CTvMode::ValueText(TvOpt::MenuShape);
+            m_rows.push_back(shape);
             break;
         }
         case Page::Lav: {
@@ -12784,7 +12807,7 @@ void CTvMenu::RenderPanel()
                     kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_nMadVrListen >= 0) {
         hint = L"Press the key to use   Back cancel";
-    } else if (m_page == Page::MadVR && m_nMadVrSub == MvKeys && m_nFocus < count) {
+    } else if (MadVrBySection() && m_nFocus < count) {
         hint.Format(TvFmt(L"%s move   %s%s next part   OK %s   Back return"), kArrowUpDown, kTriLeft, kTriRight,
                     TvText(m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select"));
     } else if (m_page == Page::MadVR && m_nFocus < count) {

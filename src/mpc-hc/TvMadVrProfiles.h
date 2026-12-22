@@ -33,6 +33,8 @@ public:
     struct Profile {
         CStringW name;
         bool active = false;
+        CStringW key;                // the shortcut that activates it ("Ctrl+F9")
+        CStringW onActivate, onDeactivate; // command lines madVR runs then
     };
     struct Group {
         CStringW at;                 // the folder it is in
@@ -41,6 +43,7 @@ public:
         std::vector<Profile> profiles;
         bool automatic = false;      // madVR picks the profile (by the rules)
         CStringW rules;
+        CStringW key;                // the shortcut that goes through its profiles
         CStringW Path() const { return at + L"\\" + name; }
         const Profile* Active() const;
         bool Has(LPCWSTR page) const;
@@ -56,4 +59,8 @@ public:
     static bool Delete(IUnknown* madVr, const Group& group, const CStringW& profile); // not the last one
     // Removes the group with all its profiles: the pages keep the values of `keep`
     static bool DeleteGroup(IUnknown* madVr, const Group& group, const CStringW& keep);
+    // Another name for a profile, or for the group itself (profile empty). The rules of the group follow
+    static bool Rename(IUnknown* madVr, const Group& group, const CStringW& profile, const CStringW& name);
+    // "keyActivateProfile", "activateCmdline", "deactivateCmdline" of a profile; "keyToggleProfiles" of the group (profile empty)
+    static bool SetText(IUnknown* madVr, const Group& group, const CStringW& profile, LPCWSTR id, const CStringW& value);
 };

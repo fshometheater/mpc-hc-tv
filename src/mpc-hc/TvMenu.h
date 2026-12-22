@@ -170,6 +170,7 @@ private:
         OpenShapeKeys,   // Menu shape: its keys in Button / key mapping
         ResetShape,      // Menu shape: back to the defaults
         OpenProfiles,    // madVR panel: the Profiles page
+        TypeKeys,        // Profiles page, typing a text: a line of the keyboard (data = the line, -1 = the text so far)
         ProfileRow,      // Profiles page (data = ProfileAction, data2 = the group, profile, page or name it is for)
         MadVrText,       // madVR panel: a keyboard shortcut or a folder (data = index in the list; data2 1 = clear the folder), OK sets it
     };
@@ -233,13 +234,37 @@ private:
     CStringW MadVrPath(int index);
     CStringW MadVrEditPath(const CStringW& path, CStringW* profile = nullptr);
     // Profiles page (madVR's profile groups): the groups, one group, one profile, making a group, picking a name
-    enum class ProfileView { Groups, Group, Profile, NewGroup, Name };
+    enum class ProfileView { Groups, Group, Profile, NewGroup, Name, Typing };
     enum ProfileAction { ProfOpenGroup, ProfNewGroup, ProfOpenProfile, ProfAutomatic, ProfNew, ProfDeleteGroup, ProfUse, ProfPage, ProfDelete,
-                         ProfPagePick, ProfPagesDone, ProfName };
+                         ProfPagePick, ProfPagesDone, ProfName, ProfTypeName, ProfRename, ProfKey, ProfRunOn, ProfRunOff, ProfGroupName, ProfGroupKey };
     ProfileView m_profileView = ProfileView::Groups;
     ProfileView m_profileNameFrom = ProfileView::Group; // the view a name was asked from
     int m_nProfilesFocus = 0;                        // its row on the madVR panel
-    int m_nProfileFocus[5] = {};                     // per view: the row to come back to
+    int m_nProfileFocus[6] = {};                     // per view: the row to come back to
+    bool m_bProfileRename = false;                   // the names offered are for the profile opened, not for a new one
+    CStringW m_strListenId;                          // the shortcut waiting for a key: "keyActivateProfile", "keyToggleProfiles"
+    // Typing a text with the arrows and OK (a real keyboard works too): names and command lines
+    enum class TypeFor { NewName, ProfileName, GroupName, RunOn, RunOff };
+    TypeFor m_typeFor = TypeFor::NewName;
+    CStringW m_strTyped;
+    bool m_bTypeUpper = false, m_bTypeUpperOnce = false; // capitals and more signs; only for the next letter
+    int m_nTypeCol = 0;                              // the key picked in the focused line
+    std::vector<std::pair<RECT, int>> m_hitTypeKeys; // on screen: line * 100 + key
+    bool IsTyping() const { return m_bOpen && m_page == Page::Profiles && m_profileView == ProfileView::Typing; }
+    bool TypingName() const { return m_typeFor != TypeFor::RunOn && m_typeFor != TypeFor::RunOff; }
+    std::vector<CStringW> TypeLine(int line) const;
+    CStringW TypeProblem() const;                    // why the text can't be used ("" = it can)
+    void StartTyping(TypeFor what, const CStringW& text);
+    void AddTyped(const CStringW& text);
+    void PressTypeKey();
+    void PickTypeKey(int line, int key);
+    bool HandleTypingKey(UINT vk, bool isRepeat);
+    bool HandleTypingInput(const MSG* pMsg);
+    void BrowseCommand();
+    void TypingDone();
+    void MakeProfile(const CStringW& name);
+    void RenameProfile(const CStringW& name);
+    void ProfileFailed();
     std::vector<CTvMadVrProfiles::Group> m_profileGroups;
     CTvMadVrProfiles::Group m_profileGroup;          // the one opened
     CStringW m_strProfile;                           // the profile opened, or copied from
@@ -439,6 +464,7 @@ private:
     bool HandleMadVrKeyCapture(const MSG* pMsg);
     static CStringW MadVrKeyName(UINT vk, bool ctrl, bool alt, bool shift);
     CStringW MadVrKeyHelp(int index);
+    CStringW MadVrKeyUse(const CStringW& key, int index = -1);
     void PickMadVrFolder(int index, bool clear);
     void MoveSection(int dir);
     bool MadVrBySection() const;

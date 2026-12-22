@@ -5994,8 +5994,24 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
 // The help line of a madVR keyboard shortcut: whether MPC-HC does something with the same key too
 CStringW CTvMenu::MadVrKeyHelp(int index)
 {
-    CStringW key, help(L"OK: set or clear the key");
-    if (MadVrGet(index, key) && !key.IsEmpty()) {
+    CStringW key;
+    MadVrGet(index, key);
+    return MadVrKeyUse(key, index);
+}
+
+// `index`: the madVR shortcut it is for; -1 = a profile's, which can clash with those
+CStringW CTvMenu::MadVrKeyUse(const CStringW& key, int index)
+{
+    CStringW help(L"OK: set or clear the key");
+    if (!key.IsEmpty()) {
+        const auto& defs = MadVrDefs();
+        for (int i = 0; index < 0 && i < static_cast<int>(defs.size()); i++) {
+            CStringW other;
+            if (defs[i].kind == MvKind::Key && MadVrGet(i, other) && other.CompareNoCase(key) == 0) {
+                help.Format(TvFmt(L"madVR uses this key too, for: %s"), TvText(MadVrLabel(i)));
+                return help;
+            }
+        }
         const CAppSettings& s = AfxGetAppSettings();
         for (POSITION pos = s.wmcmds.GetHeadPosition(); pos;) {
             const wmcmd& wc = s.wmcmds.GetNext(pos);
@@ -6062,10 +6078,18 @@ bool CTvMenu::HandleMadVrKeyCapture(const MSG* pMsg)
     const int index = std::clamp(m_nMadVrListen, 0, MadVrSettingCount() - 1);
     m_nLastInput = GetTickCount64();
     m_strKeyMessage.Empty();
+    const bool ofProfile = !m_strListenId.IsEmpty(); // a profile's or a group's shortcut on the Profiles page
+    const auto set = [&](const CStringW& key) {
+        if (!ofProfile) {
+            MadVrSetRaw(index, key);
+        } else if (!CTvMadVrProfiles::SetText(m_pMadVr, m_profileGroup, m_strListenId == L"keyToggleProfiles" ? CStringW() : m_strProfile, m_strListenId, key)) {
+            ProfileFailed();
+        }
+    };
     if (plain && (vk == VK_ESCAPE || vk == VK_BACK || vk == VK_BROWSER_BACK || (ExtraKey(true) && vk == ExtraKey(true)))) {
         m_nMadVrListen = -1; // cancel
     } else if (plain && (vk == VK_DELETE || vk == VK_RETURN || (ExtraKey(false) && vk == ExtraKey(false)))) {
-        MadVrSetRaw(index, L"");
+        set(L"");
         m_nMadVrListen = -1;
     } else if (plain && (vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT)) {
         m_strKeyMessage = L"Arrows are used by the menus here";
@@ -6074,15 +6098,28 @@ bool CTvMenu::HandleMadVrKeyCapture(const MSG* pMsg)
         if (key.IsEmpty()) {
             m_strKeyMessage = L"madVR can't use this key";
         } else {
-            for (int i = 0; i < static_cast<int>(defs.size()); i++) { // one key, one action
+            if (ofProfile) { // one key, one profile of the group
+                for (const auto& p : m_profileGroup.profiles) {
+                    if (p.key.CompareNoCase(key) == 0) {
+                        CTvMadVrProfiles::SetText(m_pMadVr, m_profileGroup, p.name, L"keyActivateProfile", L"");
+                    }
+                }
+                if (m_profileGroup.key.CompareNoCase(key) == 0) {
+                    CTvMadVrProfiles::SetText(m_pMadVr, m_profileGroup, L"", L"keyToggleProfiles", L"");
+                }
+            }
+            for (int i = 0; !ofProfile && i < static_cast<int>(defs.size()); i++) { // one key, one action
                 CStringW now;
                 if (i != index && defs[i].kind == MvKind::Key && MadVrGet(i, now) && now.CompareNoCase(key) == 0) {
                     MadVrSetRaw(i, L"");
                 }
             }
-            MadVrSetRaw(index, key);
+            set(key);
             m_nMadVrListen = -1;
         }
+    }
+    if (m_nMadVrListen < 0) {
+        m_strListenId.Empty();
     }
     BuildRows();
     m_rowFade.valid = false;
@@ -6191,6 +6228,9 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
     }
     if (m_bOpen && m_nMadVrListen >= 0 && IsTargetWindow(pMainFrame, pMsg->hwnd) && HandleMadVrKeyCapture(pMsg)) {
         return true; // the same on madVR's keyboard shortcuts page
+    }
+    if (IsTyping() && IsTargetWindow(pMainFrame, pMsg->hwnd) && HandleTypingInput(pMsg)) {
+        return true; // a letter of the name or command line being typed
     }
     // After Back held down closed the menu: the rest of that key's repeats (until it's released)
     // must not reach MPC-HC, where Esc would leave fullscreen
@@ -6952,6 +6992,9 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
     if (m_page == Page::MadVR && HandleMadVrKey(vk, isRepeat)) {
         return true;
     }
+    if (IsTyping() && HandleTypingKey(vk, isRepeat)) {
+        return true;
+    }
     const bool moving = (m_nMovingItem >= 0); // Bar buttons submenu: a button is picked up
     switch (vk) {
         case VK_UP:
@@ -7384,6 +7427,12 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 m_nArrowHover = hover;
             } else {
                 const int row = HitRow(pt);
+                for (const auto& k : m_hitTypeKeys) { // the keyboard: the key under the mouse
+                    if (IsTyping() && row >= 0 && PtInRect(&k.first, pt) && (row != m_nFocus || k.second % 100 != m_nTypeCol)) {
+                        m_nTypeCol = k.second % 100;
+                        redraw = true;
+                    }
+                }
                 if (row >= 0 && row != m_nFocus && m_nMovingItem < 0 && m_nMadVrPart < 0 && !(SliderKey() >= 0 && HitSlider(pt))) { // not while a bar button is picked up / a madVR row is edited
                     m_nFocus = row;
                     m_nMadVrCarry = -1;
@@ -7560,7 +7609,15 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 Render();
             } else if (inside) {
                 const int row = HitRow(pt);
-                if (row >= 0 && MadVrClick(row, pt)) {
+                if (IsTyping()) {
+                    for (const auto& k : m_hitTypeKeys) {
+                        if (PtInRect(&k.first, pt)) {
+                            PickTypeKey(k.second / 100, k.second % 100);
+                            PressTypeKey();
+                            break;
+                        }
+                    }
+                } else if (row >= 0 && MadVrClick(row, pt)) {
                     // madVR row: handled (start editing / pick a part / mini view)
                 } else if (row >= 0) {
                     m_nFocus = row;
@@ -7800,6 +7857,7 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_nMovingItem = -1;
     m_nListenKey = -1;
     m_nMadVrListen = -1;
+    m_strListenId.Empty();
     m_bListenHold = false;
     m_nKeyEditRow = -1;
     m_nKeyTag = -1;
@@ -9553,6 +9611,288 @@ namespace
     }
 }
 
+// ---- Typing a name or a command line with a remote: lines of keys, the arrows pick one and OK types it. A real keyboard can be
+// used at any time.
+
+namespace
+{
+    const int kTypeActions = 5; // the last line: Shift, Space ... Done
+    const int kMaxName = 60, kMaxCommand = 1000;
+    const LPCWSTR kNotInNames = L"\\\"{}|"; // they would break madVR's paths and rules
+}
+
+std::vector<CStringW> CTvMenu::TypeLine(int line) const
+{
+    if (line == kTypeActions) {
+        std::vector<CStringW> keys = { TvText(L"Shift"), TvText(L"Space"), TvText(L"Delete"), TvText(L"Clear") };
+        if (!TypingName()) {
+            keys.push_back(TvText(L"Browse"));
+        }
+        keys.push_back(TvText(L"Done"));
+        return keys;
+    }
+    CStringW signs = line == 0 ? L"1234567890" : line == 1 ? L"qwertyuiop" : line == 2 ? L"asdfghjkl-" : line == 3 ? L"zxcvbnm._,"
+                     : TypingName() ? (m_bTypeUpper ? L"?*%$~;/^[]" : L"()&+:!#@='")
+                                    : (m_bTypeUpper ? L"+*?!@#;~[]" : L"\\/:\"'()&%=");
+    if (m_bTypeUpper && line >= 1 && line <= 3) {
+        signs.MakeUpper();
+    }
+    std::vector<CStringW> keys;
+    for (int i = 0; i < signs.GetLength(); i++) {
+        keys.push_back(CStringW(signs[i]));
+    }
+    return keys;
+}
+
+CStringW CTvMenu::TypeProblem() const
+{
+    if (!TypingName()) {
+        return L""; // an empty command line: nothing is run
+    }
+    CStringW name = m_strTyped;
+    name.Trim();
+    if (name.IsEmpty()) {
+        return L"A name is needed";
+    }
+    if (m_typeFor == TypeFor::GroupName) {
+        for (const auto& g : m_profileGroups) {
+            if (g.at == m_profileGroup.at && g.name != m_profileGroup.name && g.name.CompareNoCase(name) == 0) {
+                return L"Another profile group has this name";
+            }
+        }
+    } else if (m_profilePages.empty()) { // not for a new group: that has no profiles yet
+        for (const auto& p : m_profileGroup.profiles) {
+            if (!(m_typeFor == TypeFor::ProfileName && p.name == m_strProfile) && p.name.CompareNoCase(name) == 0) {
+                return L"Another profile has this name";
+            }
+        }
+    }
+    return L"";
+}
+
+void CTvMenu::StartTyping(TypeFor what, const CStringW& text)
+{
+    m_typeFor = what;
+    m_strTyped = text;
+    m_bTypeUpper = m_bTypeUpperOnce = TypingName() && text.IsEmpty();
+    m_nTypeCol = 0;
+    ShowProfiles(ProfileView::Typing, 2); // on the letters
+}
+
+void CTvMenu::AddTyped(const CStringW& text)
+{
+    for (int i = 0; i < text.GetLength() && m_strTyped.GetLength() < (TypingName() ? kMaxName : kMaxCommand); i++) {
+        const wchar_t c = text[i];
+        if (c >= L' ' && c != 0x7F && !(TypingName() && wcschr(kNotInNames, c))) {
+            m_strTyped += c;
+        }
+    }
+    if (m_bTypeUpperOnce) {
+        m_bTypeUpper = m_bTypeUpperOnce = false;
+    }
+}
+
+void CTvMenu::PickTypeKey(int line, int key)
+{
+    for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
+        if (m_rows[i].kind == RowKind::TypeKeys && m_rows[i].data == line) {
+            m_nFocus = i;
+            m_nTypeCol = std::clamp(key, 0, std::max(0, static_cast<int>(TypeLine(line).size()) - 1));
+        }
+    }
+}
+
+void CTvMenu::PressTypeKey()
+{
+    if (m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size()) || m_rows[m_nFocus].kind != RowKind::TypeKeys) {
+        return;
+    }
+    const int line = m_rows[m_nFocus].data;
+    const auto keys = TypeLine(line);
+    m_nTypeCol = std::clamp(m_nTypeCol, 0, std::max(0, static_cast<int>(keys.size()) - 1));
+    if (line != kTypeActions) {
+        AddTyped(keys[m_nTypeCol]);
+    } else if (m_nTypeCol == static_cast<int>(keys.size()) - 1) {
+        if (TypeProblem().IsEmpty()) {
+            TypingDone();
+        }
+        return;
+    } else {
+        switch (m_nTypeCol) {
+            case 0:
+                m_bTypeUpper = !m_bTypeUpper;
+                m_bTypeUpperOnce = false;
+                break;
+            case 1:
+                m_strTyped += m_strTyped.GetLength() < (TypingName() ? kMaxName : kMaxCommand) ? L" " : L"";
+                break;
+            case 2:
+                m_strTyped.Truncate(std::max(0, m_strTyped.GetLength() - 1));
+                break;
+            case 3:
+                m_strTyped.Empty();
+                break;
+            default:
+                BrowseCommand();
+                break;
+        }
+    }
+    BuildRows();
+    m_rowFade.valid = false;
+    Render();
+}
+
+bool CTvMenu::HandleTypingKey(UINT vk, bool isRepeat)
+{
+    if (vk == VK_RETURN) { // held on Delete or Space: repeats
+        const bool repeats = m_nFocus < static_cast<int>(m_rows.size()) && m_rows[m_nFocus].data == kTypeActions && (m_nTypeCol == 1 || m_nTypeCol == 2);
+        if (!isRepeat || repeats) {
+            PressTypeKey();
+        }
+        return true;
+    }
+    if (vk != VK_LEFT && vk != VK_RIGHT && vk != VK_UP && vk != VK_DOWN) {
+        return false;
+    }
+    int line = m_nFocus < static_cast<int>(m_rows.size()) ? std::max(0, m_rows[m_nFocus].data) : 0;
+    const int n = static_cast<int>(TypeLine(line).size());
+    if (vk == VK_LEFT || vk == VK_RIGHT) {
+        PickTypeKey(line, (m_nTypeCol + (vk == VK_RIGHT ? 1 : -1) + n) % n);
+    } else {
+        line = (line + (vk == VK_DOWN ? 1 : -1) + kTypeActions + 1) % (kTypeActions + 1);
+        const int to = static_cast<int>(TypeLine(line).size());
+        PickTypeKey(line, (m_nTypeCol * 2 + 1) * to / (n * 2)); // the key above / below it, also where the keys are wider
+    }
+    m_rowFade.valid = false;
+    Render();
+    return true;
+}
+
+// A real keyboard: letters go into the text, Backspace takes the last one away, Ctrl+V pastes. After that OK / Enter is Done.
+bool CTvMenu::HandleTypingInput(const MSG* pMsg)
+{
+    if (pMsg->message != WM_KEYDOWN) {
+        return false;
+    }
+    const UINT vk = static_cast<UINT>(pMsg->wParam);
+    if ((ExtraKey(true) && vk == ExtraKey(true)) || (ExtraKey(false) && vk == ExtraKey(false))) {
+        return false;
+    }
+    switch (vk) {
+        case VK_LEFT: case VK_RIGHT: case VK_UP: case VK_DOWN: case VK_RETURN: case VK_ESCAPE: case VK_BROWSER_BACK:
+            return false; // the menu's own keys
+        case VK_SHIFT: case VK_CONTROL: case VK_MENU: case VK_CAPITAL:
+            return true;
+    }
+    m_nLastInput = GetTickCount64();
+    const bool ctrl = (GetKeyState(VK_CONTROL) & 0x8000) != 0, alt = (GetKeyState(VK_MENU) & 0x8000) != 0;
+    if (vk == VK_BACK || vk == VK_DELETE) {
+        if (m_strTyped.IsEmpty()) {
+            return vk != VK_BACK || (pMsg->lParam & (1 << 30)) != 0; // a remote's Back with nothing typed: leave
+        }
+        m_strTyped.Truncate(m_strTyped.GetLength() - 1);
+    } else if (ctrl && !alt) {
+        if (vk != L'V' || !::OpenClipboard(m_pMainFrame->m_hWnd)) {
+            return true;
+        }
+        CStringW text;
+        if (HANDLE h = GetClipboardData(CF_UNICODETEXT)) {
+            if (const wchar_t* p = static_cast<const wchar_t*>(GlobalLock(h))) {
+                text = CStringW(p, static_cast<int>(wcsnlen(p, std::min<size_t>(kMaxCommand, GlobalSize(h) / sizeof(wchar_t)))));
+                GlobalUnlock(h);
+            }
+        }
+        CloseClipboard();
+        AddTyped(text);
+    } else if (LOWORD(pMsg->wParam) == VK_PACKET) { // a letter sent by a program, e.g. a phone used as the remote
+        AddTyped(CStringW(static_cast<wchar_t>(HIWORD(pMsg->wParam))));
+    } else {
+        BYTE state[256] = {};
+        GetKeyboardState(state);
+        wchar_t typed[8] = {};
+        const int n = ToUnicode(vk, (pMsg->lParam >> 16) & 0xFF, state, typed, _countof(typed), 4); // 4: accents waiting for a letter stay
+        if (n <= 0 || typed[0] < L' ') {
+            return false; // volume, play ... keep working
+        }
+        AddTyped(CStringW(typed, n));
+    }
+    PickTypeKey(kTypeActions, 99); // Done
+    BuildRows();
+    m_rowFade.valid = false;
+    Render();
+    return true;
+}
+
+void CTvMenu::BrowseCommand()
+{
+    CFileDialog dlg(TRUE, nullptr, nullptr, OFN_FILEMUSTEXIST | OFN_HIDEREADONLY,
+                    CString(TvText(L"Programs")) + _T(" (*.exe;*.bat;*.cmd)|*.exe;*.bat;*.cmd|") + TvText(L"All files") + _T(" (*.*)|*.*||"), m_pMainFrame);
+    // its own last folder, first Program Files: not where the last video was, and the player's Open window keeps its folder
+    CComPtr<IFileOpenDialog> shell;
+    shell.Attach(dlg.GetIFileOpenDialog());
+    if (shell) {
+        static const GUID kPrograms = { 0x6d1c2f0a, 0x3b7e, 0x4c55, { 0x9a, 0x41, 0x5e, 0x0b, 0x7d, 0x92, 0xc3, 0x18 } };
+        shell->SetClientGuid(kPrograms);
+        CComPtr<IShellItem> programs;
+        if (SUCCEEDED(SHGetKnownFolderItem(FOLDERID_ProgramFiles, KF_FLAG_DEFAULT, nullptr, IID_PPV_ARGS(&programs)))) {
+            shell->SetDefaultFolder(programs);
+        }
+    }
+    if (dlg.DoModal() == IDOK) {
+        m_strTyped = CStringW(dlg.GetPathName());
+        if (m_strTyped.Find(L' ') >= 0) {
+            m_strTyped = L'"' + m_strTyped + L'"';
+        }
+        PickTypeKey(kTypeActions, 99);
+    }
+    m_nLastInput = GetTickCount64();
+}
+
+void CTvMenu::TypingDone()
+{
+    CStringW text = m_strTyped;
+    text.Trim();
+    switch (m_typeFor) {
+        case TypeFor::NewName:
+            MakeProfile(text);
+            break;
+        case TypeFor::ProfileName:
+            RenameProfile(text);
+            break;
+        case TypeFor::GroupName:
+            if (CTvMadVrProfiles::Rename(m_pMadVr, m_profileGroup, L"", text)) {
+                m_profileGroup.name = text;
+                g_madVrFolders++;
+            } else {
+                ProfileFailed();
+            }
+            ShowProfiles(ProfileView::Group, m_nProfileFocus[static_cast<int>(ProfileView::Group)]);
+            break;
+        default:
+            if (!CTvMadVrProfiles::SetText(m_pMadVr, m_profileGroup, m_strProfile, m_typeFor == TypeFor::RunOn ? L"activateCmdline" : L"deactivateCmdline", text)) {
+                ProfileFailed();
+            }
+            ShowProfiles(ProfileView::Profile, m_nProfileFocus[static_cast<int>(ProfileView::Profile)]);
+            break;
+    }
+}
+
+void CTvMenu::RenameProfile(const CStringW& name)
+{
+    if (CTvMadVrProfiles::Rename(m_pMadVr, m_profileGroup, m_strProfile, name)) {
+        m_strProfile = name;
+        g_madVrFolders++;
+    } else {
+        ProfileFailed();
+    }
+    ShowProfiles(ProfileView::Profile, m_nProfileFocus[static_cast<int>(ProfileView::Profile)]);
+}
+
+void CTvMenu::ProfileFailed()
+{
+    m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, TvText(L"madVR didn't take the change - nothing was changed"), 4000);
+}
+
 std::vector<CTvMadVrProfiles::Group> CTvMenu::MadVrProfileGroups()
 {
     std::vector<CTvMadVrProfiles::Group> out;
@@ -9593,6 +9933,13 @@ void CTvMenu::BuildProfileRows()
         h.text = text;
         m_rows.push_back(h);
     };
+    auto addKey = [&](int action, LPCWSTR label, LPCWSTR id, const CStringW& key) { // a shortcut; OK waits for the next key pressed
+        Row& r = add(action, label);
+        const bool waits = m_nMadVrListen >= 0 && m_strListenId == id;
+        r.value = !waits ? (key.IsEmpty() ? CStringW(L"None") : key) : !m_strKeyMessage.IsEmpty() ? m_strKeyMessage
+                  : key.IsEmpty() ? CStringW(L"Press a key...") : CStringW(L"Press a key, OK clears it...");
+        r.help = MadVrKeyUse(key);
+    };
     if (m_profileView == ProfileView::Group || m_profileView == ProfileView::Profile) {
         CTvMadVrProfiles::Group now; // as madVR has it now
         if (CTvMadVrProfiles::Find(m_pMadVr, m_profileGroup.at, m_profileGroup.name, now)) {
@@ -9630,6 +9977,7 @@ void CTvMenu::BuildProfileRows()
             for (int i = 0; i < static_cast<int>(g.profiles.size()); i++) {
                 Row& r = add(ProfOpenProfile, g.profiles[i].name, i);
                 r.checked = g.profiles[i].active;
+                r.value = g.profiles[i].key; // its shortcut
                 r.help = r.checked ? L"Active now. OK: its settings, duplicate or delete it" : L"OK: activate it, its settings, duplicate or delete it";
             }
             add(ProfNew, L"Add profile").help = L"Starts as a copy of the active profile";
@@ -9655,6 +10003,10 @@ void CTvMenu::BuildProfileRows()
             pages.text = ProfilePageNames(g.pages, L", ");
             m_rows.push_back(pages);
             heading(L"");
+            Row& name = add(ProfGroupName, L"Profile group name");
+            name.value = g.name;
+            name.help = L"OK: another name";
+            addKey(ProfGroupKey, L"Keyboard shortcut to toggle profiles", L"keyToggleProfiles", g.key);
             Row& r = add(ProfDeleteGroup, m_bProfileDelete ? L"Press OK again to delete the group and its profiles" : L"Delete profile group");
             r.help = L"The pages keep the settings of the active profile";
             break;
@@ -9682,7 +10034,21 @@ void CTvMenu::BuildProfileRows()
                     m_rows.push_back(other);
                 }
             }
-            heading(L"");
+            heading(L"Profile");
+            const auto self = std::find_if(g.profiles.begin(), g.profiles.end(), [this](const auto& p) { return p.name == m_strProfile; });
+            if (self != g.profiles.end()) {
+                Row& name = add(ProfRename, L"Profile name");
+                name.value = self->name;
+                name.help = L"OK: another name; the rules of this group follow";
+                addKey(ProfKey, L"Keyboard shortcut to activate this profile", L"keyActivateProfile", self->key);
+                const auto addCommand = [&](int action, LPCWSTR label, const CStringW& command, LPCWSTR what) {
+                    Row& r = add(action, label);
+                    r.value = command.IsEmpty() ? CStringW(L"None") : command.GetLength() > 36 ? command.Left(35) + L"\x2026" : command;
+                    r.help = command.IsEmpty() ? CStringW(what) : command;
+                };
+                addCommand(ProfRunOn, L"Command line when activated", self->onActivate, L"Command line to execute when this profile is activated");
+                addCommand(ProfRunOff, L"Command line when deactivated", self->onDeactivate, L"Command line to execute when this profile is deactivated");
+            }
             add(ProfNew, L"Duplicate profile").help = L"Starts as a copy of this profile";
             if (g.profiles.size() > 1) {
                 Row& r = add(ProfDelete, m_bProfileDelete ? L"Press OK again to delete this profile" : L"Delete profile");
@@ -9707,7 +10073,30 @@ void CTvMenu::BuildProfileRows()
             r.help = L"Next: a name for its first profile, which gets the settings as they are now";
             break;
         }
+        case ProfileView::Typing: {
+            CStringW help = TypeProblem();
+            if (help.IsEmpty()) {
+                help = TypingName() ? L"A real keyboard can be used too" : L"A program and its options. Browse picks the program; a real keyboard can be used too";
+            }
+            for (int line = -1; line <= kTypeActions; line++) {
+                Row r;
+                r.kind = RowKind::TypeKeys;
+                r.data = line;
+                r.skip = line < 0;
+                r.help = help;
+                if (line < 0) {
+                    r.text = m_strTyped;
+                } else {
+                    for (const auto& k : TypeLine(line)) {
+                        r.text += k;
+                    }
+                }
+                m_rows.push_back(r);
+            }
+            break;
+        }
         case ProfileView::Name:
+            add(ProfTypeName, L"Type a name");
             for (int i = 0; i < static_cast<int>(m_profileNames.size()); i++) {
                 add(ProfName, m_profileNames[i], i);
             }
@@ -9726,6 +10115,14 @@ void CTvMenu::BackFromProfiles()
         case ProfileView::Profile:
             ShowProfiles(ProfileView::Group, focus(ProfileView::Group));
             break;
+        case ProfileView::Typing: // to the names offered, or the row it was asked from
+            if (m_typeFor == TypeFor::NewName || m_typeFor == TypeFor::ProfileName) {
+                ShowProfiles(ProfileView::Name, 0);
+            } else {
+                const ProfileView to = m_typeFor == TypeFor::GroupName ? ProfileView::Group : ProfileView::Profile;
+                ShowProfiles(to, focus(to));
+            }
+            break;
         case ProfileView::Name: // to where it was asked for: a new group, a group or a profile
             if (!m_profilePages.empty()) {
                 ShowProfiles(ProfileView::NewGroup, focus(ProfileView::NewGroup));
@@ -9742,6 +10139,53 @@ void CTvMenu::BackFromProfiles()
     }
 }
 
+// A new profile (a copy of the one opened), or the first one of a new group
+void CTvMenu::MakeProfile(const CStringW& name)
+{
+    if (m_profilePages.empty()) {
+        if (!CTvMadVrProfiles::Copy(m_pMadVr, m_profileGroup, m_strProfile, name)) {
+            ProfileFailed();
+            BackFromProfiles();
+            return;
+        }
+        m_strProfile = name; // straight to the new profile, to change its settings
+        g_madVrFolders++;
+        m_nProfileFocus[static_cast<int>(ProfileView::Group)] = static_cast<int>(m_profileGroup.profiles.size());
+        ShowProfiles(ProfileView::Profile, 0);
+        return;
+    }
+    CTvMadVrProfiles::Group made;
+    std::vector<CStringW> pages;
+    CStringW page;
+    for (int sub : kProfileSubs) { // in madVR's order
+        if (std::find(m_profilePages.begin(), m_profilePages.end(), sub) != m_profilePages.end()) {
+            MadVrSubFolder(sub, made.at, page);
+            pages.push_back(page);
+        }
+    }
+    if (made.at.IsEmpty()) {
+        made.at = m_strMadVrDevice;
+    }
+    // named after its pages; pages can only be in one group, but its name must be new
+    const auto groups = MadVrProfileGroups();
+    const CStringW base = pages.size() > 3 ? ProfilePageNames({ pages.begin(), pages.begin() + 3 }, L" + ") + L" ..." : ProfilePageNames(pages, L" + ");
+    made.name = base;
+    for (int n = 2; std::any_of(groups.begin(), groups.end(), [&](const auto& one) { return one.name.CompareNoCase(made.name) == 0; }); n++) {
+        made.name.Format(L"%s %d", base.GetString(), n);
+    }
+    if (!CTvMadVrProfiles::Create(m_pMadVr, made.at, pages, made.name, name)) {
+        ProfileFailed();
+        BackFromProfiles();
+        return;
+    }
+    CTvMadVrProfiles::Use(m_pMadVr, made, name); // madVR has none in use until the next file
+    g_madVrFolders++;
+    m_profilePages.clear();
+    m_profileGroup = made;
+    m_nProfileFocus[static_cast<int>(ProfileView::Groups)] = 0;
+    ShowProfiles(ProfileView::Group, 0);
+}
+
 void CTvMenu::ActivateProfileRow(const Row& row)
 {
     if (row.faded) {
@@ -9752,9 +10196,7 @@ void CTvMenu::ActivateProfileRow(const Row& row)
     m_nProfileFocus[static_cast<int>(from)] = here;
     const bool asked = m_bProfileDelete;
     m_bProfileDelete = false;
-    const auto failed = [this] {
-        m_pMainFrame->m_OSD.DisplayMessage(OSD_TOPLEFT, TvText(L"madVR didn't take the change - nothing was changed"), 4000);
-    };
+    const auto failed = [this] { ProfileFailed(); };
     const auto rebuild = [this, here] {
         g_madVrFolders++;
         BuildRows();
@@ -9785,7 +10227,14 @@ void CTvMenu::ActivateProfileRow(const Row& row)
             offer(TvText(name));
         }
         m_profileNameFrom = from;
+        m_bProfileRename = row.data == ProfRename;
         ShowProfiles(ProfileView::Name, 0);
+    };
+    const auto listen = [&](LPCWSTR id) { // the next key pressed is taken (HandleMadVrKeyCapture)
+        m_strListenId = id;
+        m_nMadVrListen = 0;
+        m_strKeyMessage.Empty();
+        rebuild();
     };
     switch (row.data) {
         case ProfOpenGroup:
@@ -9833,50 +10282,38 @@ void CTvMenu::ActivateProfileRow(const Row& row)
                 break;
             }
             const CStringW name = m_profileNames[row.data2];
-            if (m_profilePages.empty()) {
-                if (!CTvMadVrProfiles::Copy(m_pMadVr, m_profileGroup, m_strProfile, name)) {
-                    failed();
-                    BackFromProfiles();
-                    break;
-                }
-                m_strProfile = name; // straight to the new profile, to change its settings
-                g_madVrFolders++;
-                m_nProfileFocus[static_cast<int>(ProfileView::Group)] = static_cast<int>(m_profileGroup.profiles.size());
-                ShowProfiles(ProfileView::Profile, 0);
-                break;
+            if (m_bProfileRename) {
+                RenameProfile(name);
+            } else {
+                MakeProfile(name);
             }
-            CTvMadVrProfiles::Group made;
-            std::vector<CStringW> pages;
-            CStringW page;
-            for (int sub : kProfileSubs) { // in madVR's order
-                if (std::find(m_profilePages.begin(), m_profilePages.end(), sub) != m_profilePages.end()) {
-                    MadVrSubFolder(sub, made.at, page);
-                    pages.push_back(page);
-                }
-            }
-            if (made.at.IsEmpty()) {
-                made.at = m_strMadVrDevice;
-            }
-            // named after its pages; pages can only be in one group, but its name must be new
-            const auto groups = MadVrProfileGroups();
-            const CStringW base = pages.size() > 3 ? ProfilePageNames({ pages.begin(), pages.begin() + 3 }, L" + ") + L" ..." : ProfilePageNames(pages, L" + ");
-            made.name = base;
-            for (int n = 2; std::any_of(groups.begin(), groups.end(), [&](const auto& one) { return one.name.CompareNoCase(made.name) == 0; }); n++) {
-                made.name.Format(L"%s %d", base.GetString(), n);
-            }
-            if (!CTvMadVrProfiles::Create(m_pMadVr, made.at, pages, made.name, name)) {
-                failed();
-                BackFromProfiles();
-                break;
-            }
-            CTvMadVrProfiles::Use(m_pMadVr, made, name); // madVR has none in use until the next file
-            g_madVrFolders++;
-            m_profilePages.clear();
-            m_profileGroup = made;
-            m_nProfileFocus[static_cast<int>(ProfileView::Groups)] = 0;
-            ShowProfiles(ProfileView::Group, 0);
             break;
         }
+        case ProfTypeName:
+            StartTyping(m_bProfileRename ? TypeFor::ProfileName : TypeFor::NewName, m_bProfileRename ? m_strProfile : CStringW());
+            break;
+        case ProfRename:
+            m_profilePages.clear();
+            askName(m_profileGroup.profiles);
+            break;
+        case ProfGroupName:
+            StartTyping(TypeFor::GroupName, m_profileGroup.name);
+            break;
+        case ProfKey:
+            listen(L"keyActivateProfile");
+            break;
+        case ProfGroupKey:
+            listen(L"keyToggleProfiles");
+            break;
+        case ProfRunOn:
+        case ProfRunOff:
+            for (const auto& p : m_profileGroup.profiles) {
+                if (p.name == m_strProfile) {
+                    StartTyping(row.data == ProfRunOn ? TypeFor::RunOn : TypeFor::RunOff, CStringW(row.data == ProfRunOn ? p.onActivate : p.onDeactivate));
+                    break;
+                }
+            }
+            break;
         case ProfUse:
             if (!CTvMadVrProfiles::Use(m_pMadVr, m_profileGroup, m_strProfile)) {
                 failed();
@@ -11735,7 +12172,13 @@ void CTvMenu::RenderPanel()
         static intptr_t s_key[5] = {};
         static int s_need = 0;
         const intptr_t which = ((m_page == Page::Choices || m_page == Page::Profiles) && !m_rows.empty())
-                               ? static_cast<intptr_t>(std::hash<std::wstring>()(std::wstring(m_rows.front().text) + L'\x1' + std::wstring(m_rows.back().text)))
+                               ? static_cast<intptr_t>(std::hash<std::wstring>()([this] {
+                                     std::wstring all;
+                                     for (const Row& r : m_rows) {
+                                         all += std::wstring(r.text) + L'\x1' + (m_page == Page::Profiles ? std::wstring(r.value) : std::wstring()) + L'\x1';
+                                     }
+                                     return all;
+                                 }()))
                                : static_cast<intptr_t>(m_nSection * 1000 + m_nMadVrSub);
         const intptr_t key[5] = { static_cast<intptr_t>(m_page), which, fontH, static_cast<intptr_t>(m_rows.size()),
                                   reinterpret_cast<intptr_t>(AfxGetResourceHandle()) };
@@ -11764,6 +12207,10 @@ void CTvMenu::RenderPanel()
                         valueW = std::max(TextWidth(mdc, fRow, rr.value), TextWidth(mdc, fRow, TvShown(L"Press a key, OK clears it..."))) + pad * 2;
                     } else if (m_page == Page::Choices && !rr.text.IsEmpty()) {
                         valueW = pad * 2; // a list of values: each row is one value
+                    } else if (rr.kind == RowKind::TypeKeys) {
+                        continue; // the keys share the width there is
+                    } else if (rr.kind == RowKind::ProfileRow && (rr.data == ProfKey || rr.data == ProfGroupKey)) { // as the shortcuts page
+                        valueW = std::max(TextWidth(mdc, fRow, rr.value), TextWidth(mdc, fRow, TvShown(L"Press a key, OK clears it..."))) + pad * 2;
                     } else if ((m_page == Page::MadVR || m_page == Page::Profiles) && !rr.value.IsEmpty()) {
                         valueW = TextWidth(mdc, fRow, rr.value) + extraW; // e.g. the display modes in use
                     } else {
@@ -12103,7 +12550,13 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::SubTexture ? L"Maximum texture resolution"
                     : m_page == Page::MenuShape ? L"Menu shape"
                     : m_page == Page::MadVR ? MadVrSubTitle(m_nMadVrSub)
-                    : m_page == Page::Profiles ? (m_profileView == ProfileView::NewGroup ? L"Create profile group: which pages?" : m_profileView == ProfileView::Name ? L"Name of the new profile" : L"madVR  Profiles")
+                    : m_page == Page::Profiles ? (m_profileView == ProfileView::NewGroup ? L"Create profile group: which pages?" : m_profileView == ProfileView::Name ? (m_bProfileRename ? L"Profile name" : L"Name of the new profile")
+                                                  : m_profileView != ProfileView::Typing ? L"madVR  Profiles"
+                                                  : m_typeFor == TypeFor::NewName ? L"Name of the new profile"
+                                                  : m_typeFor == TypeFor::ProfileName ? L"Profile name"
+                                                  : m_typeFor == TypeFor::GroupName ? L"Profile group name"
+                                                  : m_typeFor == TypeFor::RunOn ? L"Command line to execute when this profile is activated"
+                                                                                : L"Command line to execute when this profile is deactivated")
                     : m_page == Page::Lav ? (m_nLavPage == 1 ? L"LAV Video decoder" : L"LAV Audio decoder")
                     : m_page == Page::Video ? L"Video"
                     : m_page == Page::Advanced ? L"Advanced (mouse)"
@@ -12147,7 +12600,7 @@ void CTvMenu::RenderPanel()
     // Focus highlight (the move itself crossfades in overlays, see above)
     {
         auto highlight = [&](int row, float amount) {
-            if (row >= 0 && row < count && m_rows[row].kind != RowKind::MadVrModeTags) { // tags light up on their own
+            if (row >= 0 && row < count && m_rows[row].kind != RowKind::MadVrModeTags && m_rows[row].kind != RowKind::TypeKeys) { // tags and keys light up on their own
                 RECT rHi = rowRect(row);
                 if (!IsRectEmpty(&rHi)) {
                     rHi.bottom += row == m_nFocus ? sliderExt : 0;
@@ -12207,6 +12660,7 @@ void CTvMenu::RenderPanel()
     };
 
     // Rows
+    m_hitTypeKeys.clear();
     for (int i = 0; i < count; i++) {
         const RECT r = rowRect(i);
         if (IsRectEmpty(&r)) {
@@ -12255,6 +12709,41 @@ void CTvMenu::RenderPanel()
 
         if (row.kind == RowKind::MadVrModeTags) {
             continue; // drawn below, all lines together
+        }
+
+        if (row.kind == RowKind::TypeKeys) {
+            const RawText typed(row.data < 0 || row.data < kTypeActions);
+            const auto box = [&](const RECT& b, COLORREF fill) {
+                const float l = static_cast<float>(b.left), t = static_cast<float>(b.top), rr = static_cast<float>(b.right), bt = static_cast<float>(b.bottom);
+                canvas.FillRoundPolyAA({ { l, t }, { rr, t }, { rr, bt }, { l, bt } }, rowH * 0.16f, fill);
+            };
+            const int gap = std::max(2, rowH / 14);
+            if (row.data < 0) { // the text so far with a caret; of a long one the end
+                const RECT b = { r.left + gap, r.top + gap, r.right - gap, r.bottom - gap };
+                box(b, Mix(kPanelColor, kTextColor, 0.10f));
+                CStringW shown = m_strTyped + L"\x258F";
+                while (shown.GetLength() > 2 && TextWidth(hdc, fontRow, L"\x2026" + shown) > b.right - b.left - pad * 2) {
+                    shown.Delete(0);
+                }
+                if (shown.GetLength() < m_strTyped.GetLength() + 1) {
+                    shown = L"\x2026" + shown;
+                }
+                RECT rText = { b.left + pad, b.top, b.right - pad, b.bottom };
+                DrawLine(hdc, fontRow, kTextColor, shown, rText, DT_LEFT);
+                continue;
+            }
+            const auto keys = TypeLine(row.data);
+            const bool usable = TypeProblem().IsEmpty();
+            for (int k = 0; k < static_cast<int>(keys.size()); k++) {
+                const int n = static_cast<int>(keys.size());
+                const RECT b = { r.left + (r.right - r.left) * k / n + gap, r.top + gap, r.left + (r.right - r.left) * (k + 1) / n - gap, r.bottom - gap };
+                const bool picked = focused && k == m_nTypeCol, on = row.data == kTypeActions && k == 0 && m_bTypeUpper;
+                box(b, picked ? kFocusColor : Mix(kPanelColor, on ? kFocusColor : kTextColor, on ? 0.45f : 0.10f));
+                const bool off = row.data == kTypeActions && k == n - 1 && !usable;
+                DrawLine(hdc, fontRow, off ? Mix(kTextColor, picked ? kFocusColor : kPanelColor, 0.6f) : kTextColor, keys[k], b, DT_CENTER);
+                m_hitTypeKeys.push_back({ RECT { panelX + b.left, panelY + b.top, panelX + b.right, panelY + b.bottom }, row.data * 100 + k });
+            }
+            continue;
         }
 
         if (m_page == Page::MadVR && row.kind == RowKind::MadVrSetting && row.toggle < 0) { // plain on / off: the switch below
@@ -12519,7 +13008,8 @@ void CTvMenu::RenderPanel()
                 row.kind == RowKind::OpenVideo || row.kind == RowKind::OpenAdvanced || row.kind == RowKind::OpenBackup ||
                 row.kind == RowKind::OpenAbout || row.kind == RowKind::OpenProfiles ||
                 (row.kind == RowKind::ProfileRow && (row.data == ProfOpenGroup || row.data == ProfNewGroup || row.data == ProfOpenProfile || row.data == ProfNew ||
-                                                     row.data == ProfPage || row.data == ProfPagesDone)) ||
+                                                     row.data == ProfPage || row.data == ProfPagesDone || row.data == ProfTypeName || row.data == ProfRename ||
+                                                     row.data == ProfRunOn || row.data == ProfRunOff || row.data == ProfGroupName)) ||
                 (row.kind == RowKind::BackupOpenList && !CTvMode::IsOn(TvOpt::BackupAsk))) {
                 text += L"  ";
                 text += kChevron;
@@ -12805,6 +13295,8 @@ void CTvMenu::RenderPanel()
     } else if (m_nFocus < count && IsChoiceRow(m_rows[m_nFocus]) && m_nListenKey < 0 && m_nKeyEditRow < 0 && m_nMovingItem < 0) {
         hint.Format(HasChoiceList(m_rows[m_nFocus]) ? TvFmt(L"%s move   %s%s change   OK list   Back return") : TvFmt(L"%s move   %s%s change   Back return"),
                     kArrowUpDown, kTriLeft, kTriRight);
+    } else if (IsTyping()) {
+        hint.Format(TvFmt(L"%s%s%s pick   OK type   Back cancel"), kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_nMadVrListen >= 0) {
         hint = L"Press the key to use   Back cancel";
     } else if (MadVrBySection() && m_nFocus < count) {

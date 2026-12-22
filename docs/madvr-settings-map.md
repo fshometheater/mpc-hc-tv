@@ -148,10 +148,14 @@ A key is written as `Ctrl+Alt+Shift+` + its name: letters, digits, F1-F24, NumPa
 Left, Up, Right, Down, Insert, Delete, Pause, Break, Print, Multiply, Add, Substract (madVR's spelling), Decimal, Divide, Volume..., Media...,
 Browser..., Launch... A changed shortcut works at once. Device name and type can't be read or written from outside.
 
-## ProfilesA page in a profile group is only found below its profile: `<parent>\ProfileRoot{lumaUp+lumaDown}\Profile2{lumaUp+lumaDown}\lumaUp\...`
+## Profiles
+A page in a profile group is only found below its profile: `<parent>\ProfileRoot{lumaUp+lumaDown}\Profile2{lumaUp+lumaDown}\lumaUp\...`
 (several pages in one group are joined with `+`). By name it is `<parent>\<group>\<profile>\lumaUp\...`, also for a profile that isn't
 in use. A group's pages are all from one parent (processing, scalingParent, rendering, devices\<id>), and a page can be in one group
-only. IMadVRSettings2 creates, copies, activates and deletes them; there is no call to rename one. A group can only be removed with one
+only. IMadVRSettings2 creates, copies, activates and deletes them. There is no call to rename one: the name is changed in the exported
+record (SettingsExport / SettingsImport; "mcfg", then folders in folders, each with its size in front, then type, id and name with their
+length in bytes), and read back. A copy under a new name would lose the shortcut, the command lines and the place in the list.
+A profile has `keyActivateProfile`, `activateCmdline`, `deactivateCmdline`; a group `keyToggleProfiles`, `autoselectRules`. A group can only be removed with one
 profile left, whose values the pages keep. A new group has no active profile until the next file or until one is activated. The
 rules are the group's value `autoselectRules`.
 

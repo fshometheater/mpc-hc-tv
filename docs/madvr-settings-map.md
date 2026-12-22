@@ -45,7 +45,7 @@ Dropdowns that madVR stores as a number store the item index (0 = first item) un
 | no brightening / no darkening | hstmNoBrighten / hstmNoDarken | bool |
 | flicker protection [x] / milliseconds | flickerProtect / flickerProtectMs | bool / int |
 | do shadow recovery only if at least [x] / % of pixels / below nits | dynShadowBoost / dynShadowBoostPercent / dynShadowBoostNits | bool / ints |
-| custom gamut (not in the TV panel) | customGamut, customGamutRx..By | |
+| custom gamut [x] / primaries | customGamut / customGamutRx, Ry, Gx, Gy, Bx, By | bool / 0..1000000 = 0..1 (DCI-P3 by default) |
 
 ### Only in the 0.92.17 release
 The release (madVR09217.zip, 2018-09-29) has none of the test build's dynamic tone mapping settings above
@@ -68,19 +68,96 @@ calibrate (text: disable calibration controls for this display | this display is
 calibrate this display by using yCMS | calibrate this display by using an external 3dlut file),
 disableGpuGammaRamps (bool), displayPrimaries (BT.709 (HD) | BT.601 (SD) | PAL | BT.2020 (UHD) | DCI-P3 |
 something else | Auto), displayGammaCurve (pure power curve | BT.709/601 curve | something else),
-displayGammaValue (1.60 .. 3.00 step 0.05, as text), report2020 (bool), external3dlutFile* (paths).
+displayGammaValue (1.80 .. 2.80 step 0.05, as text), report2020 (bool), external3dlutFile* (paths).
 
 ## devices\<id>\properties
 levels (TV Levels | PC Levels | Custom | Auto; Custom uses black/white 0..48 / 200..255),
 displayBitdepth (0..10, 0 = auto), 3dFormat (none | auto | side-by-side | top-and-bottom |
 line alternative | column alternative), swapEyes (bool), ipControlType / ipControlAddr, pauseLensMem /
-resumeLensMem.
+resumeLensMem (bools).
 
 ## devices\<id>\displayModes
 enableDisplayModeChanger ("switch to matching display mode..."), changeDisplayModeOnPlay,
 restoreDisplayMode, restoreDisplayModeOnClose, slowdown, hackD3d (bools); the mode list ("list all
 display modes madVR may switch to", e.g. `1080p23, 720p50, 1366x768p59, 1080i29`, OS refresh names)
 is the binary `displayModesData` - format still unknown (empty on both devices so far).
+
+## devices\<id>\colorGamma  (color & gamma)
+brightness, contrast, saturation (-100..100), hue (-180..180), enableGammaProcessing (bool), currentGammaCurve (pure power curve |
+BT.709/601 curve), currentGammaValue (1.80 .. 2.80 step 0.05, as text).
+
+## processing\deinterlacing, processing\artifactRemoval
+autoActivateDeinterlacing, ifInDoubtDeinterlace (bools), contentType (auto | film | video), scanPartialFrame (bool: only look at
+the frame's center). debandActive, debandLevel / debandFadeLevel (0..2 = low, medium, high), deringActive, deringFull (dark halos
+too), deblockLumaActive (the "reduce compression artifacts" switch), deblockChromaActive, deblockStrength (1..14), deblockQuality
+(low | med | high | veryHigh), deblockWhenFree, denoiseLumaActive (the "reduce random noise" switch), denoiseChromaActive,
+denoiseStrength (1..10).
+
+## rendering\dithering
+dontDither (bool, inverted: "None"), ditheringAlgo (random | ordered | errorDifMedNoise = Error Diffusion option 1 |
+errorDifLowNoise = option 2), coloredDither, dynamicDither (bools).
+
+## scalingParent\chromaUp, lumaUp, lumaDown  (chroma upscaling, image upscaling, image downscaling)
+Algorithm and variant are one text. Cubic: Mitchell-Netravali, Catmull-Rom, Bicubic50 | 60 | 75 | 100 | 125 | 150, SoftCubic50 |
+60 | 70 | 80 | 100. All three also have Bilinear, Lanczos3 | 4, Spline36 | 64, Jinc3.
+- chromaUp: also Nearest Neighbor, SuperXbr25 .. 150, ReconSoft | Sharp | Placebo | SharpDenoise | PlaceboDenoise, BilateralOld |
+  Soft | Sharp, NGUAntiAlias | NGUSoft | NGUStandard | NGUSharp + Low | Med | High | VeryHigh. chromaAntiRinging, superChromaRes
+  (bools), superChromaResStrength (1..4).
+- lumaUp: also Dxva, SuperXbr, NGUAntiAlias | NGUSoft | NGUStandard | NGUSharp (their quality is separate). lumaUpAntiRinging,
+  lumaUpSigmoidal (bools). For NGU (`lumaUpNgu...`) and super-xbr (`lumaUpSuperXbr...`): DoubleActivate (auto | 2.0x | 1.5x | 1.2x |
+  always | supersampling), QuadActivate (auto | 4.0x | 3.0x | 2.4x | always), UpscaleAlgo, DownscaleAlgo (the scaling left after
+  doubling); NGU: LumaDoubleQuality, LumaQuadQuality (auto | disabled | 2xlow .. 4xveryHigh), ChromaQuality; super-xbr:
+  DoubleAlgo, QuadAlgo (25 .. 150).
+- lumaDown: also Nearest Neighbor, Dxva, SSIM1D25 .. 100, SSIM2D25 .. 100. lumaDownAntiRinging, lumaDownAntiRingingSoft ("strict"),
+  lumaDownLinear, ssimAB (bools), ssimABStrength (25..150 %).
+
+madVR's window greys what an algorithm doesn't use: anti-ringing and linear light for Nearest Neighbor, Bilinear and DXVA2 (chroma
+also for Bilateral, Reconstruction and NGU), anti-bloating for all but SSIM. For NGU and super-xbr, image upscaling has no
+anti-ringing or sigmoidal light at all. NGU's chroma quality needs luma doubling at high or very high. For NGU Anti-Alias the
+window lists the quadrupling qualities as low .. very high (stored as 2xlow .. 2xveryHigh).
+
+NNEDI3 and NEDI are still accepted, but madVR's window doesn't offer them any more; the TV panel shows them when set.
+
+## rendering\basicRendering, windowedTweaks, exclusiveSettings  (general settings, windowed mode, exclusive mode)
+basicRendering: delayPlaybackStart2, delaySeek (needs it), enableOverlay, enableExclusive, disableAero + disableAeroCfg (while media player
+is in fullscreen mode | always; also while madVR is in exclusive mode | during exclusive - windowed mode switch, not offered by the
+window), useD3d11, d3d11noDelay (needs it), separateDevice, dxvaDevice (bool), cpuQueueSize (4-32, default 16), gpuQueueSize (4-24, 8).
+Not in madVR's window, so not in the panel: managedUpload, uploadInRenderThread, splitNv12ViaOpenCL, autoQueueSize.
+
+| label | windowedTweaks | exclusiveSettings |
+|---|---|---|
+| show seek bar / delay switch to exclusive mode by 3 seconds | - | enableSeekbar / exclusiveDelay |
+| present several frames in advance (inverted) | oldWindowedPath | oldExclusivePath |
+| how many video frames ... in advance (1, 2, 3, 4, 6 ... 16; default 8) | preRenderFramesWindowed | preRenderFrames |
+| number of backbuffers (1-8, default 3; only when not presenting in advance) | backbufferCount | backbufferCountExcl |
+| flush after intermediate render steps / last render step / copy to backbuffer / D3D presentation | flushAfterRenderSteps, flushAfterLastStep, flushAfterBackbuffer, flushAfterPresent | the same + `Excl` |
+
+Flush values: don't flush | flush | flush & wait (sleep) | flush & wait (loop). presentThread, avoidGlitches and overshootMaxLatency (old
+exclusive path only) are not in the panel.
+
+## rendering\3dSettings, rendering\screenshots
+3dSettings (bool): 3d, play2dAction + play2dEnable (enable / disable), play3dAction + play3dEnable, restore3d.
+screenshots: customScreenshotZoom + screenshotZoom (string: 100, encoded, 720, 1080, 2160, 50, 200, 300, 400, 800), screenshotHqScaling +
+screenshotLumaUpAlgo (NguSharp, NguStandard, NguAa, each also with `Grain`), dontScreenshotOsd, -Calibration, -Subtitles,
+-ArtifactRemoval, -Enhancements, -UpRefinements, -Shaders (bool).
+
+## config\folders, config\keys  (files & folders, keyboard shortcuts)
+folders: measurementFolder (string), ignoreMeasureFiles (bool); not in the 0.92.17 release.
+keys: keysOnlyIfFocused (bool) and one string per action, empty = none. The 0.92.17 release has them at `keys\`, without `config\`.
+A key is written as `Ctrl+Alt+Shift+` + its name: letters, digits, F1-F24, NumPad0-9, Back, Tab, Return, Esc, Space, PageUp, PageDown, End, Home,
+Left, Up, Right, Down, Insert, Delete, Pause, Break, Print, Multiply, Add, Substract (madVR's spelling), Decimal, Divide, Volume..., Media...,
+Browser..., Launch... A changed shortcut works at once. Device name and type can't be read or written from outside.
+
+## Profiles
+A page in a profile group is only found below its profile: `<parent>\ProfileRoot{lumaUp+lumaDown}\Profile2{lumaUp+lumaDown}\lumaUp\...`
+(several pages in one group are joined with `+`). By name it is `<parent>\<group>\<profile>\lumaUp\...`, also for a profile that isn't
+in use. A group's pages are all from one parent (processing, scalingParent, rendering, devices\<id>), and a page can be in one group
+only. IMadVRSettings2 creates, copies, activates and deletes them. There is no call to rename one: the name is changed in the exported
+record (SettingsExport / SettingsImport; "mcfg", then folders in folders, each with its size in front, then type, id and name with their
+length in bytes), and read back. A copy under a new name would lose the shortcut, the command lines and the place in the list.
+A profile has `keyActivateProfile`, `activateCmdline`, `deactivateCmdline`; a group `keyToggleProfiles`, `autoselectRules`. A group can only be removed with one
+profile left, whose values the pages keep. A new group has no active profile until the next file or until one is activated. The
+rules are the group's value `autoselectRules`.
 
 ## rendering\smoothMotion
 smoothMotionEnabled (bool), smoothMotionMode (avoidJudder | almostAlways | always =

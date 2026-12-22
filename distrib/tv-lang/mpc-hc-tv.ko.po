@@ -1097,7 +1097,7 @@ msgstr "볼륨"
 msgid "Power menu"
 msgstr "전원 메뉴"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "프레임 속도 맞춤"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "픽셀의 %가 다음일 때만 그림자 복구"
 msgid "Curve"
 msgstr "곡선"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "TM 곡선"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "그레인 강도"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "업스케일 후 한 번만 보정"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "자막을 품질보다 성능 위주로 최적화"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "디더링에 선형 광 사용 안 함"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "디밴딩에서 그라데이션 각도 분석 안 함"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "페이드가 감지되면 프레임을 다시 렌더링하지 않음"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "성능이 좋아지면 BTB와 WTW 포기"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "부드러운 움직임 프레임 혼합에 선형 광 사용 안 함"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "16비트 대신 10비트 크로마 버퍼 사용"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "16비트 대신 10비트 이미지 버퍼 사용"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "사용자 지정 픽셀 셰이더를 PC 레벨 대신 비디오 레벨로 실행"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "사용자 지정 픽셀 셰이더 결과를 32비트 대신 16비트 버퍼에 저장"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "좌우 배치"
 msgid "top-and-bottom"
 msgstr "상하 배치"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... 또는 주사율이 프레임 속도의 배수일 때"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "검은 띠 경계 정리"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "영상 가장자리 정리"
 
-msgid "Changing black bars"
-msgstr "바뀌는 검은 띠"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "전체 동영상에 하나의 확대"
 
@@ -3111,13 +3108,13 @@ msgstr "잘라낸 띠를 플레이어에 알림"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "이동할 수 있는 자막을 madVR이 두는 위치"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "크기가 이 줄 수만큼만 바뀌면 영상 크기를 조정하지 않습니다"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "동영상에 포함된 검은 띠를 찾습니다. 카피백 또는 소프트웨어 디코더가 필요합니다"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "띠가 이만큼 작아질 때까지 확대합니다. 100 % = 띠 없음"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "검은 띠와 맞닿은 영상을 이 줄 수만큼 자릅니다"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "영상의 4면을 이 줄 수만큼 자릅니다"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "띠가 바뀌면: 0 %는 영상을 잃지 않고, 100 %는 띠가 없습니다"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "띠가 빠르게 왔다 갔다 하면: 하나의 공통 확대 또는 더 적은 변경"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "빠른 변화: 0 %는 영상을 잃지 않고, 100 %는 띠가 없습니다"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "madVR이 플레이어에 알리는 빈도. 0 s = 바뀔 때마다"
 
 msgid "Menu shape"
 msgstr "메뉴 모양"
@@ -3378,7 +3366,7 @@ msgstr "추가 다운스케일"
 msgid "Artifact removal"
 msgstr "아티팩트 제거"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "스케일링"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "오차 확산 1"
 msgid "Error Diffusion - option 2"
 msgstr "오차 확산 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "한 번 더 2배: 낮음"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "한 번 더 2배: 중간"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "한 번 더 2배: 높음"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "한 번 더 2배: 매우 높음"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "직접: 낮음"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "직접: 중간"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "직접: 높음"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "직접: 매우 높음"
 
 msgid "madVR  Deinterlacing"

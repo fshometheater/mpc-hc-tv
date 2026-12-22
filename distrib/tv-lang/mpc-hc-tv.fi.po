@@ -1097,7 +1097,7 @@ msgstr "Äänenvoimakkuus"
 msgid "Power menu"
 msgstr "Virtavalikko"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Taajuuden sovitus"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Varjojen palautus vain, jos % pikseleistä"
 msgid "Curve"
 msgstr "Käyrä"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "TM-käyrä"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Rakeisuuden voimakkuus"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Hienosäädä vain kerran skaalauksen jälkeen"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Optimoi tekstitykset suorituskyvyn eikä laadun mukaan"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Älä käytä lineaarista valoa ditheröintiin"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Älä analysoi liukuvärien kulmia debandingissa"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Älä renderöi kuvia uudelleen, kun häivytys havaitaan"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Menetä BTB ja WTW, jos se parantaa suorituskykyä"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Älä käytä lineaarista valoa tasaisen liikkeen kuvien sekoitukseen"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "Käytä 10-bittistä kromapuskuria 16-bittisen sijaan"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "Käytä 10-bittistä kuvapuskuria 16-bittisen sijaan"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Suorita mukautetut pikselivarjostimet videotasoilla PC-tasojen sijaan"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Tallenna mukautettujen pikselivarjostimien tulokset 16-bittiseen puskuriin 32-bittisen sijaan"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "vierekkäin"
 msgid "top-and-bottom"
 msgstr "päällekkäin"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... tai jos virkistystaajuus on kuvataajuuden monikerta"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Siisti mustien palkkien reunat"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Siisti kuvan reunat"
 
-msgid "Changing black bars"
-msgstr "Muuttuvat mustat palkit"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Yksi zoomaus koko videolle"
 
@@ -3111,13 +3108,13 @@ msgstr "Ilmoita rajatut palkit soittimelle"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "Mihin madVR sijoittaa siirrettävät tekstitykset"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Ei skaalaa kuvaa, jos koko muuttuisi vain näin monta riviä"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Löytää mustat palkit, jotka ovat osa videota; vaatii copy-back- tai ohjelmistodekooderin"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Zoomaa, kunnes palkit ovat tämän verran pienemmät; 100 % = ei palkkeja"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Rajaa näin monta riviä kuvasta mustan palkin vierestä"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Rajaa näin monta riviä kuvan kaikilta 4 sivulta"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Jos palkit muuttuvat: 0 % ei menetä kuvaa, 100 % ei näytä palkkeja"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Jos palkit vaihtuvat nopeasti edestakaisin: yksi yhteinen zoomaus tai vähemmän muutoksia"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Nopeissa muutoksissa: 0 % ei menetä kuvaa, 100 % ei näytä palkkeja"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "Kuinka usein madVR ilmoittaa soittimelle; 0 s = jokaisen muutoksen jälkeen"
 
 msgid "Menu shape"
 msgstr "Valikoiden muoto"
@@ -3378,7 +3366,7 @@ msgstr "Lisäpienennys"
 msgid "Artifact removal"
 msgstr "Virheiden poisto"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Skaalaus"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Virhediffuusio 1"
 msgid "Error Diffusion - option 2"
 msgstr "Virhediffuusio 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Kahdenna uudelleen: matala"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Kahdenna uudelleen: keskitaso"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Kahdenna uudelleen: korkea"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Kahdenna uudelleen: erittäin korkea"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Suoraan: matala"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Suoraan: keskitaso"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Suoraan: korkea"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Suoraan: erittäin korkea"
 
 msgid "madVR  Deinterlacing"

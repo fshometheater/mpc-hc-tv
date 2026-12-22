@@ -1097,7 +1097,7 @@ msgstr "Hlasitost"
 msgid "Power menu"
 msgstr "Nabídka napájení"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Přizpůsobení frekvence"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Obnova stínů, jen pokud % pixelů"
 msgid "Curve"
 msgstr "Křivka"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "Křivka TM"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Síla zrna"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Vylepšit jen jednou po zvětšení"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Optimalizovat titulky pro výkon místo kvality"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Nepoužívat lineární světlo pro dithering"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Neanalyzovat úhly přechodů při debandingu"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Nevykreslovat znovu snímky při zjištěném prolínání"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Ztratit BTB a WTW, pokud to zlepší výkon"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Nepoužívat lineární světlo pro prolínání snímků plynulého pohybu"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "Použít 10bitový buffer chroma místo 16bitového"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "Použít 10bitový buffer obrazu místo 16bitového"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Spouštět vlastní pixel shadery v úrovních videa místo PC"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Ukládat výsledky vlastních pixel shaderů do 16bitového bufferu místo 32bitového"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "vedle sebe"
 msgid "top-and-bottom"
 msgstr "nad sebou"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... nebo pokud je obnovovací frekvence násobkem snímkové frekvence"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Vyčistit okraje černých pruhů"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Vyčistit okraje obrazu"
 
-msgid "Changing black bars"
-msgstr "Měnící se černé pruhy"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Jeden zoom pro celé video"
 
@@ -3111,13 +3108,13 @@ msgstr "Hlásit oříznuté pruhy přehrávači"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "Kam madVR umístí titulky, které lze přesunout"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Neškáluje obraz, pokud by se jeho velikost změnila jen o tolik řádků"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Najde černé pruhy, které jsou součástí videa; vyžaduje dekodér copy-back nebo softwarový"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Přiblíží, dokud pruhy nejsou o tolik menší; 100 % = žádné pruhy"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Ořízne tolik řádků obrazu u černého pruhu"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Ořízne tolik řádků na všech 4 stranách obrazu"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Když se pruhy mění: 0 % neztratí nic z obrazu, 100 % bez pruhů"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Když se pruhy rychle mění tam a zpět: jeden společný zoom, nebo méně změn"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Pro rychlé změny: 0 % neztratí nic z obrazu, 100 % bez pruhů"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "Jak často madVR informuje přehrávač; 0 s = po každé změně"
 
 msgid "Menu shape"
 msgstr "Tvar nabídek"
@@ -3378,7 +3366,7 @@ msgstr "Další zmenšení"
 msgid "Artifact removal"
 msgstr "Odstranění artefaktů"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Škálování"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Difuze chyby 1"
 msgid "Error Diffusion - option 2"
 msgstr "Difuze chyby 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Znovu zdvojit: nízký"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Znovu zdvojit: střední"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Znovu zdvojit: vysoký"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Znovu zdvojit: velmi vysoká"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Přímo: nízký"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Přímo: střední"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Přímo: vysoký"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Přímo: velmi vysoká"
 
 msgid "madVR  Deinterlacing"

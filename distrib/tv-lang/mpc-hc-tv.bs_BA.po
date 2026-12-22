@@ -1097,7 +1097,7 @@ msgstr "Glasnoća"
 msgid "Power menu"
 msgstr "Meni napajanja"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Usklađivanje frekvencije"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Oporavak sjena samo ako % piksela"
 msgid "Curve"
 msgstr "Krivulja"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "TM krivulja"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Jačina zrna"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Poboljšaj samo jednom nakon povećanja"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Optimiziraj titlove za performanse umjesto kvalitete"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Ne koristi linearno svjetlo za dithering"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Ne analiziraj kutove prijelaza pri debandingu"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Ne iscrtavaj ponovno slike pri otkrivenom pretapanju"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Izgubi BTB i WTW ako poboljšava performanse"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Ne koristi linearno svjetlo za miješanje slika glatkog kretanja"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "Koristi 10-bitni bafer krome umjesto 16-bitnog"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "Koristi 10-bitni bafer slike umjesto 16-bitnog"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Pokreći prilagođene pikselne shadere u video razinama umjesto razinama računara"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Čuvaj rezultate prilagođenih pikselnih shadera u 16-bitni bafer umjesto 32-bitnog"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "jedno uz drugo"
 msgid "top-and-bottom"
 msgstr "jedno iznad drugog"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... ili ako je frekvencija osvježavanja višekratnik brzine slika"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Očisti ivice crnih traka"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Očisti ivice slike"
 
-msgid "Changing black bars"
-msgstr "Promjenjive crne trake"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Jedan zum za cijeli video"
 
@@ -3111,13 +3108,13 @@ msgstr "Javi playeru o izrezanim trakama"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "Gdje madVR stavlja titlove koji se mogu pomjeriti"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Ne skalira sliku ako bi se njena veličina promijenila samo za ovoliko linija"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Pronalazi crne trake koje su dio videa; treba copy-back ili softverski dekoder"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Zumira dok trake ne budu ovoliko manje; 100 % = bez traka"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Izrezuje ovoliko linija slike uz crnu traku"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Izrezuje ovoliko linija sa sve 4 strane slike"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Ako se trake mijenjaju: 0 % ne gubi sliku, 100 % bez traka"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Ako se trake brzo mijenjaju tamo-amo: jedan zajednički zum ili manje promjena"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Za brze promjene: 0 % ne gubi sliku, 100 % bez traka"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "Koliko često madVR javlja playeru; 0 s = nakon svake promjene"
 
 msgid "Menu shape"
 msgstr "Oblik menija"
@@ -3378,7 +3366,7 @@ msgstr "Dodatno smanjenje"
 msgid "Artifact removal"
 msgstr "Uklanjanje artefakata"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Skaliranje"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Difuzija greške 1"
 msgid "Error Diffusion - option 2"
 msgstr "Difuzija greške 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Još jednom udvostruči: nisko"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Još jednom udvostruči: srednje"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Još jednom udvostruči: visoko"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Još jednom udvostruči: vrlo visoko"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Direktno: nisko"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Direktno: srednje"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Direktno: visoko"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Direktno: vrlo visoko"
 
 msgid "madVR  Deinterlacing"

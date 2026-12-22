@@ -40,6 +40,7 @@
 #include "LAVFilters/src/include/LAVVideoSettings.h"
 #include "LAVFilters/src/include/LAVAudioSettings.h"
 #include <functional>
+#include <map>
 #include <memory>
 #include <windowsx.h>
 
@@ -1570,6 +1571,7 @@ namespace
         LPCWSTR value; // madVR's stored text, or a family of them: "NGU*~NGUAntiAliasLow" = all of them, then the one to start with
         LPCWSTR name;  // shown in the panel
         LPCWSTR help = nullptr; // help line while this value is set (instead of the setting's)
+        LPCWSTR group = nullptr; // a heading above it in the list of values
     };
     // Choice: text value; List: int value with names; Int: number; Bool: on/off; Heading: section title
     enum class MvKind { Choice, List, Int, Bool, Heading };
@@ -1804,9 +1806,9 @@ namespace
         };
 
         // --- root: frame matching (the rest of the root is built in BuildRows)
-        add(MvBool(MvRoot, L"displayModes\\enableDisplayModeChanger", L"Frame matching")
-                .Help(L"madVR's \"switch to matching display mode\": the display's refresh rate follows the film"));
-        add(MvList(MvRoot, L"displayModes\\changeDisplayModeOnPlay", L"Frame matching", { 1, 0 },
+        add(MvBool(MvRoot, L"displayModes\\enableDisplayModeChanger", L"Switch to matching display mode")
+                .Help(L"Frame matching: the display's refresh rate follows the film"));
+        add(MvList(MvRoot, L"displayModes\\changeDisplayModeOnPlay", L"Switch to matching display mode", { 1, 0 },
                    Names({ L"when playback starts", L"when media player goes fullscreen" }))
                 .Paired().BoolList());
         // --- display modes, above the list of modes
@@ -1930,7 +1932,7 @@ namespace
                 .Help(L"Lets differences in average brightness count when finding scene cuts"));
         // right column
         add(tmOn(MvHead(MvHdr, L"Curve")).Col(1));
-        add(tmOn(MvIndex(MvHdr, L"hdr\\tmCurve", L"TM curve",
+        add(tmOn(MvIndex(MvHdr, L"hdr\\tmCurve", L"TM Curve",
                          Names({ L"pluto", L"mars", L"saturn", L"mercury", L"phoebe", L"ganymede", L"luna" }))).Col(1)
                 .Help(L"Shape of the tone mapping curve: each one compresses highlights differently"));
         {
@@ -2061,12 +2063,16 @@ namespace
                        { L"top-and-bottom", L"top-and-bottom" }, { L"line alternative", L"line alternative" },
                        { L"column alternative", L"column alternative" } }).Help(L"How 3D video is sent to this display"));
         add(MvBool(MvProperties, L"properties\\swapEyes", L"Swap left / right eye").Help(L"If the depth of 3D video looks inside out"));
+        add(MvHead(MvProperties, L"IP control"));
+        add(MvBool(MvProperties, L"properties\\pauseLensMem", L"Pause playback when activating a lens memory").Help(L"So nothing is missed while the lens moves"));
+        add(MvBool(MvProperties, L"properties\\resumeLensMem", L"Resume playback when lens memory activation is complete")
+                .If(L"properties\\pauseLensMem", L"true").Help(L"Off: playback stays paused until you press play"));
         // --- Smooth motion (global)
         add(MvBool(MvSmoothMotion, L"rendering\\smoothMotion\\smoothMotionEnabled", L"Smooth motion", false)
-                .Help(L"Frame rate conversion: blends frames when the display's refresh rate doesn't fit the film"));
+                .Help(L"Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"));
         add(MvChoice(MvSmoothMotion, L"rendering\\smoothMotion\\smoothMotionMode", L"Use it",
                      { { L"avoidJudder", L"only if there would be motion judder without it" },
-                       { L"almostAlways", L"... or if refresh rate is a multiple of the frame rate" },
+                       { L"almostAlways", L"... or if the display refresh rate is an exact multiple of the movie frame rate" },
                        { L"always", L"always" } }, {}, false)
                 .Paired());
 
@@ -2089,6 +2095,10 @@ namespace
         add(MvDec(MvUpRefine, U(L"upRefThinEdgesStrength"), L"Thin edges strength", 1, 80, 1, 10, 1, false).Paired());
         add(MvBool(MvUpRefine, U(L"upRefEnhanceDetail"), L"Enhance detail", false).Help(L"Brings out fine texture"));
         add(MvDec(MvUpRefine, U(L"upRefEnhanceDetailStrength"), L"Enhance detail strength", 1, 40, 1, 10, 1, false).Paired());
+        add(MvBool(MvUpRefine, U(L"upRefSoftenEdges"), L"Soften edges", false).Help(L"Softens edges that look too hard after upscaling"));
+        add(MvInt(MvUpRefine, U(L"upRefSoftenEdgesStrength"), L"Soften edges strength", 1, 3, 1, L"", false).Paired());
+        add(MvBool(MvUpRefine, U(L"upRefAddGrain"), L"Add grain", false).Help(L"Adds fine film grain, so upscaled video looks less smooth"));
+        add(MvInt(MvUpRefine, U(L"upRefAddGrainStrength"), L"Add grain strength", 1, 4, 1, L"", false).Paired());
         add(MvBool(MvUpRefine, U(L"upRefLumaSharpen"), L"LumaSharpen", false).Help(L"A simple, fast sharpening filter"));
         add(MvDec(MvUpRefine, U(L"upRefLumaSharpenStrength"), L"LumaSharpen strength", 10, 1000, 5, 100, 2, false).Paired());
         add(MvBool(MvUpRefine, U(L"upRefAdaptiveSharpen"), L"AdaptiveSharpen", false).Help(L"Sharpens soft parts more than parts that are already sharp"));
@@ -2097,17 +2107,13 @@ namespace
         add(MvBool(MvUpRefine, U(L"upRefSharpenAB"), L"Activate anti-bloating filter", false).Help(L"Keeps sharpened lines and edges from getting thicker"));
         add(MvInt(MvUpRefine, U(L"upRefSharpenABStrength"), L"Anti-bloating strength", 25, 150, 25, L" %", false).Paired());
         add(MvBool(MvUpRefine, U(L"upRefSharpenAR"), L"Activate anti-ringing filter", false).Help(L"Removes the halos sharpening leaves around edges"));
-        add(MvBool(MvUpRefine, U(L"upRefSoftenEdges"), L"Soften edges", false).Help(L"Softens edges that look too hard after upscaling"));
-        add(MvInt(MvUpRefine, U(L"upRefSoftenEdgesStrength"), L"Soften edges strength", 1, 3, 1, L"", false).Paired());
-        add(MvBool(MvUpRefine, U(L"upRefAddGrain"), L"Add grain", false).Help(L"Adds fine film grain, so upscaled video looks less smooth"));
-        add(MvInt(MvUpRefine, U(L"upRefAddGrainStrength"), L"Add grain strength", 1, 4, 1, L"", false).Paired());
         add(MvBool(MvUpRefine, U(L"superRes"), L"SuperRes", false).Help(L"Refines the upscaled picture so it matches the original more closely"));
         add(MvInt(MvUpRefine, U(L"superResStrength"), L"SuperRes strength", 1, 4, 1, L"", false).Paired());
         add(MvBool(MvUpRefine, U(L"superResLinear"), L"SuperRes in linear light", false).If(U(L"superRes"), L"true").Help(L"Evens out how strongly bright and dark edges are sharpened"));
         add(MvBool(MvUpRefine, U(L"superResAB"), L"SuperRes anti-bloating", false).If(U(L"superRes"), L"true").Help(L"Keeps sharpened lines and edges from getting thicker"));
         add(MvInt(MvUpRefine, U(L"superResABStrength"), L"SuperRes anti-bloating strength", 25, 150, 25, L" %", false).Paired());
         add(MvBool(MvUpRefine, U(L"superResAR"), L"SuperRes anti-ringing", false).If(U(L"superRes"), L"true").Help(L"Removes the halos sharpening leaves around edges"));
-        add(MvBool(MvUpRefine, U(L"refineOnce"), L"Refine the image only once after upscaling is complete", false).Help(L"Off: after every ~2x upscaling step (better, but slower)"));
+        add(MvBool(MvUpRefine, U(L"refineOnce"), L"Refine the image only once after upscaling is complete", false).Help(L"Off: refine the image after every ~2x upscaling step (better, but slower)"));
 
         // --- Image enhancements (global, active profile): the same sharpeners as upscaling refinement,
         // applied to the picture at its own size (before upscaling); madVR's names without "upRef"
@@ -2149,6 +2155,9 @@ namespace
             add(MvInt(MvScreen, L"screenConfig\\maskBottom", L"Bottom", 0, 2160, 1, L" px").If(mask, L"true").Help(L"How much of the picture the mask covers on this side"));
             add(MvBool(MvScreen, L"screenConfig\\moveOsd", L"Move OSD into active video area").If(mask, L"true").Help(L"madVR's own messages, e.g. its statistics"));
             add(MvHead(MvScreen, L"Lens"));
+            add(MvBool(MvScreen, L"screenConfig\\setLensMem", L"Activate lens memory number")
+                    .Help(L"Needs a projector madVR can control (madVR's window > properties)"));
+            add(MvIndex(MvScreen, L"screenConfig\\lensMemNum", L"Activate lens memory number", Names({ L"1", L"2", L"3", L"4", L"5", L"6", L"7", L"8", L"9", L"10" })).Paired());
             add(MvBool(MvScreen, L"screenConfig\\anamorphLens", L"Anamorphic lens")
                     .Help(L"Stretches the film for the lens. The TV menus and subtitles follow it (Video > Menu shape)"));
             static const LPCWSTR factors[] = { L"1.20", L"1.21", L"1.22", L"1.23", L"1.24", L"1.25", L"1.26", L"1.27", L"1.28", L"1.29", L"1.30", L"1.31", L"1.32",
@@ -2159,12 +2168,6 @@ namespace
             }
             add(MvChoice(MvScreen, L"screenConfig\\anamorphStretch", L"Stretch factor", stretch, { { L"5 / 4", L"1.25 (5 / 4)" } })
                     .If(L"screenConfig\\anamorphLens", L"true").Help(L"How much the lens widens the picture"));
-            add(MvBool(MvScreen, L"screenConfig\\setLensMem", L"Activate lens memory number")
-                    .Help(L"Needs a projector madVR can control (madVR's window > properties)"));
-            add(MvIndex(MvScreen, L"screenConfig\\lensMemNum", L"Activate lens memory number", Names({ L"1", L"2", L"3", L"4", L"5", L"6", L"7", L"8", L"9", L"10" })).Paired());
-            add(MvBool(MvScreen, L"properties\\pauseLensMem", L"Pause playback when activating a lens memory").Help(L"So nothing is missed while the lens moves"));
-            add(MvBool(MvScreen, L"properties\\resumeLensMem", L"Resume playback when lens memory activation is complete")
-                    .If(L"properties\\pauseLensMem", L"true").Help(L"Off: playback stays paused until you press play"));
         }
 
         // --- Color & gamma (per display). The labels on all pages are madVR's own (first letter capital)
@@ -2175,7 +2178,7 @@ namespace
         add(MvInt(MvColorGamma, L"colorGamma\\hue", L"Hue", -180, 180, 1).Help(L"0 = unchanged. Usually better set on the display itself"));
         add(MvBool(MvColorGamma, L"colorGamma\\enableGammaProcessing", L"Enable gamma processing")
                 .Help(L"Changes the picture to the display gamma / transfer function picked below"));
-        add(MvChoice(MvColorGamma, L"colorGamma\\currentGammaCurve", L"Transfer function / gamma",
+        add(MvChoice(MvColorGamma, L"colorGamma\\currentGammaCurve", L"Desired display gamma / transfer function",
                      { { L"pure power curve", L"pure power curve" }, { L"BT.709/601 curve", L"BT.709/601 curve" } })
                 .If(L"colorGamma\\enableGammaProcessing", L"true").Help(L"The shape of the curve from dark to bright; pure power curve is the usual one"));
         add(MvChoice(MvColorGamma, L"colorGamma\\currentGammaValue", L"Gamma value", MvGammaValues())
@@ -2200,7 +2203,8 @@ namespace
             const LPCWSTR deband = L"processing\\artifactRemoval\\debandActive", dering = L"processing\\artifactRemoval\\deringActive",
                           deblock = L"processing\\artifactRemoval\\deblockLumaActive", denoise = L"processing\\artifactRemoval\\denoiseLumaActive";
             add(MvBool(MvArtifacts, deband, L"Reduce banding artifacts", false).Help(L"Smooths visible steps in skies and other soft gradients"));
-            add(MvIndex(MvArtifacts, L"processing\\artifactRemoval\\debandLevel", L"Reduce banding artifacts", levels, false).Paired());
+            add(MvIndex(MvArtifacts, L"processing\\artifactRemoval\\debandLevel", L"Default debanding strength", levels, false).If(deband, L"true")
+                    .Help(L"Higher removes more banding, but also more fine detail"));
             add(MvIndex(MvArtifacts, L"processing\\artifactRemoval\\debandFadeLevel", L"Strength during fade in/out", levels, false).If(deband, L"true")
                     .Help(L"Fades show banding the most, so they have their own strength"));
             add(MvBool(MvArtifacts, dering, L"Reduce ringing artifacts", false).Help(L"Removes halos around edges that are part of the video; not recommended for Anime"));
@@ -2227,6 +2231,7 @@ namespace
                            { L"errorDifMedNoise", L"Error Diffusion - option 1", L"Mid noise level, no dither patterns (requires DX11 GPU)" },
                            { L"errorDifLowNoise", L"Error Diffusion - option 2", L"Low noise level, mild dither patterns (requires DX11 GPU)" } }, {}, false)
                     .Paired());
+            add(MvHead(MvDither, L"Options"));
             add(MvBool(MvDither, L"rendering\\dithering\\coloredDither", L"Use colored noise", false).If(dither, L"false")
                     .Help(L"Lowers luma noise, increases chroma noise"));
             add(MvBool(MvDither, L"rendering\\dithering\\dynamicDither", L"Change dither for every frame", false).If(dither, L"false")
@@ -2257,10 +2262,11 @@ namespace
             const Family bilinear = { L"Bilinear", L"Bilinear", L"The fastest, but soft and with jagged edges", nullptr, {} };
             const Family dxva = { L"Dxva", L"DXVA2", L"Done by the graphics card's video logic; the quality depends on its driver", nullptr, {} };
             const Family jinc = { L"Jinc3", L"Jinc", L"Smooth edges and diagonal lines, a little softer than Lanczos", nullptr, {} };
-            const auto addScaler = [&](int sub, LPCWSTR id, const std::vector<Family>& families) {
+            const auto addScaler = [&](int sub, LPCWSTR id, const std::vector<Family>& families, const std::map<LPCWSTR, LPCWSTR>& groups) {
                 std::vector<MadVrChoice> list;
                 for (const Family& f : families) {
-                    list.push_back({ f.value, f.name, f.help });
+                    const auto group = std::find_if(groups.begin(), groups.end(), [&](const auto& g) { return wcscmp(g.first, f.name) == 0; });
+                    list.push_back({ f.value, f.name, f.help, group == groups.end() ? nullptr : group->second });
                 }
                 add(MvChoice(sub, id, L"Algorithm", list, {}, false));
                 static std::vector<CStringW> keep; // the families' patterns: must outlive the defs (never reallocates)
@@ -2279,6 +2285,8 @@ namespace
             const LPCWSTR antiRinging = L"Activate anti-ringing filter", arHelp = L"Removes the halos sharp scaling leaves around edges";
             const LPCWSTR xbrHelp = L"Sharp, clean edges with few artifacts", fromLumaHelp = L"Rebuilds the color edges from the sharper brightness part of the picture";
 
+            const LPCWSTR byTexture = L"Processing done by GPU texture units", byVideo = L"Processing done by GPU video logic",
+                          byShader = L"Processing done by custom pixel shader code";
             const LPCWSTR chroma = L"scalingParent\\chromaUp\\chromaUp";
             addScaler(MvChroma, chroma, {
                 nearest, bilinear, cubic(cubic60), lanczos, spline, jinc,
@@ -2297,7 +2305,7 @@ namespace
                     { L"NGUStandardHigh", L"Standard, high quality" }, { L"NGUStandardVeryHigh", L"Standard, very high quality" },
                     { L"NGUSharpLow", L"Sharp, low quality" }, { L"NGUSharpMed", L"Sharp, medium quality" },
                     { L"NGUSharpHigh", L"Sharp, high quality" }, { L"NGUSharpVeryHigh", L"Sharp, very high quality" } } },
-            });
+            }, { { L"Nearest Neighbor", byTexture }, { L"Cubic", byShader } });
             add(MvBool(MvChroma, L"scalingParent\\chromaUp\\chromaAntiRinging", antiRinging, false).If(chroma, L"Mitchell-Netravali|Catmull-Rom|Bicubic*|SoftCubic*|Lanczos*|Spline*|Jinc*|SuperXbr*").Fade().Help(arHelp));
             add(MvBool(MvChroma, L"scalingParent\\chromaUp\\superChromaRes", L"Activate SuperRes filter", false)
                     .Help(L"Sharpens the color edges to match the brightness part of the picture"));
@@ -2307,15 +2315,15 @@ namespace
             const LPCWSTR doubled = L"NGU*|SuperXbr"; // these double / quadruple the picture; the others scale straight to the size
             addScaler(MvLumaUp, up2, {
                 bilinear, dxva, cubic(cubic60), lanczos, spline, jinc,
-                { L"NGUAntiAlias", L"NGU Anti-Alias", L"Clean, natural lines; hides jagged edges of the source" },
                 { L"SuperXbr", L"super-xbr", xbrHelp },
+                { L"NGUAntiAlias", L"NGU Anti-Alias", L"Clean, natural lines; hides jagged edges of the source" },
                 { L"NGUSoft", L"NGU Soft", L"The softest NGU: for video with visible artifacts" },
                 { L"NGUStandard", L"NGU Standard", L"Between NGU Soft and NGU Sharp: sharp, but not artificial" },
                 { L"NGUSharp", L"NGU Sharp", L"The sharpest: for good, clean video" },
-            });
+            }, { { L"Bilinear", L"Upscaling" }, { L"super-xbr", L"Doubling" } });
+            add(MvBool(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpAntiRinging", antiRinging, false).If(up2, shaderScalers).Fade(L"Bilinear|Dxva").Help(arHelp));
             add(MvBool(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSigmoidal", L"Scale in sigmoidal light", false).If(up2, shaderScalers).Fade(L"Bilinear|Dxva")
                     .Help(L"Less ringing at very bright and very dark edges"));
-            add(MvBool(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpAntiRinging", antiRinging, false).If(up2, shaderScalers).Fade(L"Bilinear|Dxva").Help(arHelp));
             const std::vector<MadVrChoice> whenDouble = { { L"auto", L"let madVR decide" }, { L"2.0x", L"only if scaling factor is 2.0x (or bigger)" },
                                                           { L"1.5x", L"only if scaling factor is 1.5x (or bigger)" }, { L"1.2x", L"only if scaling factor is 1.2x (or bigger)" },
                                                           { L"always", L"only if any upscaling is needed" }, { L"supersampling", L"always - supersampling" } };
@@ -2344,9 +2352,9 @@ namespace
                                      { L"2xveryHigh", L"very high" } },
                                    { { L"4xlow", L"low" }, { L"4xmed", L"medium" }, { L"4xhigh", L"high" }, { L"4xveryHigh", L"very high" } }, false).Help(lumaQuadHelp)));
             add(on(nguOther, MvChoice(MvLumaUp, nguQuad, L"Luma quadrupling",
-                                      { { L"auto", L"let madVR decide" }, { L"disabled", L"disabled" }, { L"2xlow", L"double again: low" }, { L"2xmed", L"double again: medium" },
-                                        { L"2xhigh", L"double again: high" }, { L"2xveryHigh", L"double again: very high" }, { L"4xlow", L"direct quadruple: low" },
-                                        { L"4xmed", L"direct quadruple: medium" }, { L"4xhigh", L"direct quadruple: high" }, { L"4xveryHigh", L"direct quadruple: very high" } },
+                                      { { L"auto", L"let madVR decide" }, { L"disabled", L"disabled" }, { L"2xlow", L"double again -> low" }, { L"2xmed", L"double again -> medium" },
+                                        { L"2xhigh", L"double again -> high" }, { L"2xveryHigh", L"double again -> very high" }, { L"4xlow", L"direct quadruple -> low" },
+                                        { L"4xmed", L"direct quadruple -> medium" }, { L"4xhigh", L"direct quadruple -> high" }, { L"4xveryHigh", L"direct quadruple -> very high" } },
                                       {}, false).Help(lumaQuadHelp)));
             add(MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguChromaQuality", L"Chroma",
                          { { L"auto", L"let madVR decide" }, { L"normal", L"normal" }, { L"high", L"high" }, { L"veryHigh", L"very high" } }, {}, false)
@@ -2356,24 +2364,24 @@ namespace
             add(on(sx, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrDoubleAlgo", L"Luma doubling", xbr, {}, false).Help(L"Higher is sharper")));
             xbr.insert(xbr.begin(), { { L"auto", L"let madVR decide" }, { L"disabled", L"disabled" } });
             add(on(sx, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrQuadAlgo", L"Luma quadrupling", xbr, {}, false).Help(lumaQuadHelp)));
-            add(on(doubled, MvHead(MvLumaUp, L"If any (more) scaling needs to be done")));
-            add(on(ngu, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguUpscaleAlgo", L"Upscaling algo", thenUp, {}, false).Help(upHelp)));
-            add(on(sx, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrUpscaleAlgo", L"Upscaling algo", thenUp, {}, false).Help(upHelp)));
-            add(on(ngu, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguDownscaleAlgo", L"Downscaling algo", thenDown, {}, false).Help(downHelp)));
-            add(on(sx, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrDownscaleAlgo", L"Downscaling algo", thenDown, {}, false).Help(downHelp)));
             add(on(doubled, MvHead(MvLumaUp, L"Activate doubling / quadrupling")));
             add(on(ngu, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguDoubleActivate", L"Doubling", whenDouble, {}, false).Help(doubleHelp)));
             add(on(sx, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrDoubleActivate", L"Doubling", whenDouble, {}, false).Help(doubleHelp)));
             add(on(ngu, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguQuadActivate", L"Quadrupling", whenQuad, {}, false).Help(quadHelp)));
             add(on(sx, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrQuadActivate", L"Quadrupling", whenQuad, {}, false).Help(quadHelp)));
+            add(on(doubled, MvHead(MvLumaUp, L"If any (more) scaling needs to be done")));
+            add(on(ngu, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguUpscaleAlgo", L"Upscaling algo", thenUp, {}, false).Help(upHelp)));
+            add(on(sx, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrUpscaleAlgo", L"Upscaling algo", thenUp, {}, false).Help(upHelp)));
+            add(on(ngu, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpNguDownscaleAlgo", L"Downscaling algo", thenDown, {}, false).Help(downHelp)));
+            add(on(sx, MvChoice(MvLumaUp, L"scalingParent\\lumaUp\\lumaUpSuperXbrDownscaleAlgo", L"Downscaling algo", thenDown, {}, false).Help(downHelp)));
 
             const LPCWSTR down = L"scalingParent\\lumaDown\\lumaDown";
             addScaler(MvLumaDown, down, {
                 nearest, bilinear, dxva, cubic(cubic150), lanczos, spline, jinc,
                 { L"SSIM*~SSIM1D100", L"SSIM", L"Keeps the most detail and sharpness of the bigger picture", L"Higher is sharper; 2D is slower than 1D",
-                  { { L"SSIM1D25", L"1D - 25%" }, { L"SSIM1D50", L"1D - 50%" }, { L"SSIM1D75", L"1D - 75%" }, { L"SSIM1D100", L"1D - 100%" },
-                    { L"SSIM2D25", L"2D - 25%" }, { L"SSIM2D50", L"2D - 50%" }, { L"SSIM2D75", L"2D - 75%" }, { L"SSIM2D100", L"2D - 100%" } } },
-            });
+                  { { L"SSIM1D25", L"1D - strength: 25%" }, { L"SSIM1D50", L"1D - strength: 50%" }, { L"SSIM1D75", L"1D - strength: 75%" }, { L"SSIM1D100", L"1D - strength: 100%" },
+                    { L"SSIM2D25", L"2D - strength: 25%" }, { L"SSIM2D50", L"2D - strength: 50%" }, { L"SSIM2D75", L"2D - strength: 75%" }, { L"SSIM2D100", L"2D - strength: 100%" } } },
+            }, { { L"Nearest Neighbor", byTexture }, { L"DXVA2", byVideo }, { L"Cubic", byShader } });
             add(MvBool(MvLumaDown, L"scalingParent\\lumaDown\\lumaDownLinear", L"Scale in linear light", false).If(down, shaderScalers).Fade()
                     .Help(L"Keeps the brightness of fine detail right, but can add ringing"));
             add(MvBool(MvLumaDown, L"scalingParent\\lumaDown\\lumaDownAntiRinging", antiRinging, false).If(down, shaderScalers).Fade().Help(arHelp));
@@ -2397,26 +2405,46 @@ namespace
             };
             const LPCWSTR bars = L"processing\\zoomControl\\detectBars";
             const auto detected = [&](MadVrSettingDef d) { return d.If(bars, L"true"); };
+            add(MvBool(MvZoom, L"processing\\zoomControl\\noSmallScaling", L"Disable scaling if image size changes by only", false)
+                    .Help(L"Doesn't scale the picture when its size would change by this many lines or less"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\noSmallScalingValue", L"Disable scaling if image size changes by only",
+                       { 1, 2, 3, 5, 7, 10, 15, 25, 50 }, Names({ L"1 line", L"2 lines", L"3 lines", L"5 lines", L"7 lines", L"10 lines", L"15 lines", L"25 lines", L"50 lines" }), false)
+                    .Paired().Slider());
             add(MvBool(MvZoom, L"processing\\zoomControl\\moveSubs", L"Move subtitles", false)
                     .Help(L"Where madVR puts subtitles that can be moved"));
             add(MvList(MvZoom, L"processing\\zoomControl\\moveSubsUp", L"Move subtitles", { 0, 1 },
                        Names({ L"to bottom of the screen/window", L"into active video area" }), false)
                     .Paired().BoolList());
-            add(MvBool(MvZoom, L"processing\\zoomControl\\noSmallScaling", L"Disable scaling if image size changes by only", false)
-                    .Help(L"Doesn't scale the picture when its size would only change by this many lines"));
-            add(MvList(MvZoom, L"processing\\zoomControl\\noSmallScalingValue", L"Disable scaling if image size changes by only",
-                       { 1, 2, 3, 5, 7, 10, 15, 25, 50 }, numbers({ 1, 2, 3, 5, 7, 10, 15, 25, 50 }, L" px"), false)
-                    .Paired().Slider());
-            add(MvHead(MvZoom, L"Black bars"));
             add(MvBool(MvZoom, bars, L"Automatically detect hard coded black bars", false)
                     .Help(L"Finds black bars that are part of the video; needs a copy-back or software decoder"));
-            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\cropBars", L"Crop black bars", false)).Help(L"Leaves detected bars out, so subtitles and zoom go by the real picture"));
-            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\cropSmallBars", L"Zoom small black bars away", false)).Help(L"Enlarges the picture a little when only thin bars are left"));
-            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\reduceBigBars", L"If there are big black bars, reduce bar size by", false))
-                    .Help(L"Zooms in until the bars are this much smaller; 100 % = no bars left"));
-            add(MvList(MvZoom, L"processing\\zoomControl\\reduceBigBarsValue", L"If there are big black bars, reduce bar size by",
-                       { 5, 10, 15, 20, 25, 30, 40, 50, 75, 100 }, numbers({ 5, 10, 15, 20, 25, 30, 40, 50, 75, 100 }, L" %"), false)
+            add(MvHead(MvZoom, L"Black bars"));
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\arChange", L"If black bars change pick one zoom factor", false))
+                    .Help(L"0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\arChangeValue", L"If black bars change pick one zoom factor", { 0, 25, 50, 75, 100 },
+                       numbers({ 0, 25, 50, 75, 100 }, L" %"), false)
                     .Paired().Slider());
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\quickArChange", L"If black bars change quickly back and forth", false))
+                    .Help(L"If the bars change back and forth quickly: one common zoom, or fewer changes"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\quickArChangeDelayValue", L"Don't switch more often than once every", { 2, 5, 15, 45 },
+                       numbers({ 2, 5, 15, 45 }, L" s"), false)
+                    .If(L"processing\\zoomControl\\quickArChangeZoom", L"false").Slider().Help(L"For quick changes: the zoom stays the same for at least this long"));
+            add(MvBool(MvZoom, L"processing\\zoomControl\\quickArChangeZoom", L"Pick one common zoom factor", false)
+                    .If(L"processing\\zoomControl\\quickArChange", L"true")
+                    .Help(L"0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\quickArChangeZoomValue", L"Pick one common zoom factor", { 0, 25, 50, 75, 100 },
+                       numbers({ 0, 25, 50, 75, 100 }, L" %"), false)
+                    .Paired().Slider());
+            std::vector<CStringW> reports = numbers({ 2, 5, 15, 45 }, L" s");
+            reports.insert(reports.begin(), L"after every change");
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\reportBars", L"Notify media player about cropped black bars", false))
+                    .Help(L"How often madVR tells the player; else no more than once in this time"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\reportBarsValue", L"Notify media player about cropped black bars", { 0, 2, 5, 15, 45 },
+                       reports, false)
+                    .Paired().Slider());
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\shiftImage", L"Always shift the image", false)).Help(L"Moves the picture to one edge, so both bars become one"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\shiftImageUp", L"Always shift the image", { 1, 0 },
+                       Names({ L"to the top of the screen", L"to the bottom of the screen" }), false)
+                    .Paired().BoolList());
             add(detected(MvBool(MvZoom, L"processing\\zoomControl\\dontCropSubs", L"Keep bars visible if they contain subtitles", false))
                     .Help(L"How long bars stay after a subtitle that is part of the video was seen in them"));
             {
@@ -2429,44 +2457,25 @@ namespace
                            { 5, 15, 45, 180, 600, 1800, 5400, 0 }, times, false)
                         .Paired());
             }
-            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\shiftImage", L"Always shift the image", false)).Help(L"Moves the picture to one edge, so both bars become one"));
-            add(MvList(MvZoom, L"processing\\zoomControl\\shiftImageUp", L"Always shift the image", { 1, 0 },
-                       Names({ L"to the top of the screen", L"to the bottom of the screen" }), false)
-                    .Paired().BoolList());
             add(detected(MvBool(MvZoom, L"processing\\zoomControl\\cleanBarsBorders", L"Cleanup black bar borders by cropping", false))
                     .Excludes(L"processing\\zoomControl\\cleanImageBorders")
                     .Help(L"Crops this many lines of the picture where it meets a black bar"));
             add(MvList(MvZoom, L"processing\\zoomControl\\cleanBarsBordersValue", L"Cleanup black bar borders by cropping",
-                       { 1, 2, 3, 4, 5, 7 }, numbers({ 1, 2, 3, 4, 5, 7 }, L" px"), false)
+                       { 1, 2, 3, 4, 5, 7 }, Names({ L"1 line", L"2 lines", L"3 lines", L"4 lines", L"5 lines", L"7 lines" }), false)
                     .Paired().Slider());
             add(detected(MvBool(MvZoom, L"processing\\zoomControl\\cleanImageBorders", L"Cleanup all 4 image borders by cropping", false))
                     .Excludes(L"processing\\zoomControl\\cleanBarsBorders")
                     .Help(L"Crops this many lines on all 4 sides of the picture"));
             add(MvList(MvZoom, L"processing\\zoomControl\\cleanImageBordersValue", L"Cleanup all 4 image borders by cropping",
-                       { 1, 2, 3, 4, 5, 7 }, numbers({ 1, 2, 3, 4, 5, 7 }, L" px"), false)
+                       { 1, 2, 3, 4, 5, 7 }, Names({ L"1 line", L"2 lines", L"3 lines", L"4 lines", L"5 lines", L"7 lines" }), false)
                     .Paired().Slider());
-            add(MvHead(MvZoom, L"Changing black bars"));
-            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\arChange", L"If black bars change pick one zoom factor", false))
-                    .Help(L"If the bars change: 0 % loses none of the picture, 100 % shows no bars"));
-            add(MvList(MvZoom, L"processing\\zoomControl\\arChangeValue", L"If black bars change pick one zoom factor", { 0, 25, 50, 75, 100 },
-                       numbers({ 0, 25, 50, 75, 100 }, L" %"), false)
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\reduceBigBars", L"If there are big black bars, reduce bar size by", false))
+                    .Help(L"Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"));
+            add(MvList(MvZoom, L"processing\\zoomControl\\reduceBigBarsValue", L"If there are big black bars, reduce bar size by",
+                       { 5, 10, 15, 20, 25, 30, 40, 50, 75, 100 }, numbers({ 5, 10, 15, 20, 25, 30, 40, 50, 75, 100 }, L" %"), false)
                     .Paired().Slider());
-            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\quickArChange", L"If black bars change quickly back and forth", false))
-                    .Help(L"If the bars change back and forth quickly: one common zoom, or fewer changes"));
-            add(MvBool(MvZoom, L"processing\\zoomControl\\quickArChangeZoom", L"Pick one common zoom factor", false)
-                    .If(L"processing\\zoomControl\\quickArChange", L"true")
-                    .Help(L"For quick changes: 0 % loses none of the picture, 100 % shows no bars"));
-            add(MvList(MvZoom, L"processing\\zoomControl\\quickArChangeZoomValue", L"Pick one common zoom factor", { 0, 25, 50, 75, 100 },
-                       numbers({ 0, 25, 50, 75, 100 }, L" %"), false)
-                    .Paired().Slider());
-            add(MvList(MvZoom, L"processing\\zoomControl\\quickArChangeDelayValue", L"Don't switch more often than once every", { 2, 5, 15, 45 },
-                       numbers({ 2, 5, 15, 45 }, L" s"), false)
-                    .If(L"processing\\zoomControl\\quickArChangeZoom", L"false").Slider().Help(L"For quick changes: the zoom stays the same for at least this long"));
-            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\reportBars", L"Notify media player about cropped black bars", false))
-                    .Help(L"How often madVR tells the player; 0 s = after every change"));
-            add(MvList(MvZoom, L"processing\\zoomControl\\reportBarsValue", L"Notify media player about cropped black bars", { 0, 2, 5, 15, 45 },
-                       numbers({ 0, 2, 5, 15, 45 }, L" s"), false)
-                    .Paired().Slider());
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\cropSmallBars", L"Zoom small black bars away", false)).Help(L"Enlarges the picture a little when only thin bars are left"));
+            add(detected(MvBool(MvZoom, L"processing\\zoomControl\\cropBars", L"Crop black bars", false)).Help(L"Leaves detected bars out, so subtitles and zoom go by the real picture"));
         }
 
         // --- trade quality for performance (rendering\tradeQuality, global): madVR's own page and order;
@@ -2474,22 +2483,23 @@ namespace
         const auto T = [](LPCWSTR id) { return CStringW(L"rendering\\tradeQuality\\") + id; };
         static std::vector<CStringW> tq; // ids must outlive the defs (LPCWSTR)
         const std::pair<LPCWSTR, LPCWSTR> tradeOptions[] = {
-            { L"fastSubtitles", L"Optimize subtitles for performance instead of quality" },
+            { nullptr, L"These may give a performance advantage for a small loss in quality" },
+            { L"fastSubtitles", L"Optimize subtitle quality for performance instead of quality" },
             { L"dxvaChromaWhenDecode", L"Use DXVA chroma upscaling when doing native DXVA decoding" },
             { L"dxvaChromaWhenDeint", L"Use DXVA chroma upscaling when doing DXVA deinterlacing" },
             { L"gammaDithering", L"Don't use linear light for dithering" },
             { L"noGradientAngles", L"Don't analyze gradient angles for debanding" },
-            { L"dontRerenderFades", L"Don't rerender frames when fade in / out is detected" },
+            { L"dontRerenderFades", L"Don't rerender frames when fade in/out is detected" },
             { L"downscalePath", L"Scale chroma separately, if it saves performance" },
             { L"dumbToneMapping", L"Compromise on HDR tone & gamut mapping accuracy" },
             { L"fastRepair", L"Compromise on HDR luminance channel quality" },
             { L"staticHdr", L"Don't measure HDR frame peak luminance" },
             { L"mayLoseBtb", L"Lose BTB and WTW if it improves performance" },
             { L"gammaBlending", L"Don't use linear light for smooth motion frame blending" },
-            { L"10bitChroma", L"Use 10-bit chroma buffer instead of 16-bit" },
-            { L"10bitLuma", L"Use 10-bit image buffer instead of 16-bit" },
+            { L"10bitChroma", L"Use 10bit chroma buffer instead of 16bit" },
+            { L"10bitLuma", L"Use 10bit image buffer instead of 16bit" },
             { L"customShadersTv", L"Run custom pixel shaders in video levels instead of PC levels" },
-            { L"customShaders16f", L"Store custom pixel shader results in 16-bit buffer instead of 32-bit" }, // release 0.92.17 only
+            { L"customShaders16f", L"Store custom pixel shader results in 16bit buffer instead of 32bit" }, // release 0.92.17 only
             { nullptr, L"These should not be used, but you're the boss" },
             { L"halfDxvaDeintFramerate", L"Use half frame rate for DXVA deinterlacing" },
             { L"dxvaTrustMatrix", L"Trust DXVA color & levels conversion" },
@@ -2498,7 +2508,7 @@ namespace
         bool risky = false; // below the second heading
         for (const auto& o : tradeOptions) {
             if (!o.first) {
-                risky = true;
+                risky = !tq.empty();
                 add(MvHead(MvTradeQuality, o.second));
                 continue;
             }
@@ -2824,7 +2834,7 @@ namespace
         switch (sub) {
             case MvHdr: return L"How HDR video is shown: tone mapping, or passed to the display";
             case MvCalibration: return L"What the display is calibrated to, so the colors come out right";
-            case MvProperties: return L"What the display is: levels, bitdepth, 3D";
+            case MvProperties: return L"What the display is: levels, bitdepth, 3D, projector control";
             case MvSmoothMotion: return L"Blends frames when the refresh rate doesn't fit the film";
             case MvUpRefine: return L"Sharpens the picture after it was enlarged";
             case MvEnhance: return L"Sharpens the picture at its original size, before scaling";
@@ -7647,6 +7657,12 @@ void CTvMenu::BuildRowsContent()
         }
         case Page::Choices: {
             for (int i = 0; i < static_cast<int>(m_choices.size()); i++) {
+                if (i < static_cast<int>(m_choiceGroups.size()) && !m_choiceGroups[i].IsEmpty()) {
+                    Row group;
+                    group.kind = RowKind::Heading;
+                    group.text = m_choiceGroups[i];
+                    m_rows.push_back(group);
+                }
                 Row r;
                 r.kind = RowKind::ChoiceItem;
                 r.data = i;
@@ -8077,8 +8093,8 @@ void CTvMenu::BuildRowsContent()
                 m_rows.push_back(reset);
                 break;
             }
-            // The panel: Picture (how the video is processed), Display (the display in use = madVR's
-            // bold device, and its own settings), Tools
+            // The panel: madVR's own sections and pages in its order: Devices (the display in use = madVR's bold
+            // device, and its settings), Processing, Scaling algorithms, Rendering; then Tools
             auto addSub = [&](int sub, LPCWSTR text) {
                 Row r;
                 r.kind = RowKind::MadVrOpenSub;
@@ -8093,36 +8109,7 @@ void CTvMenu::BuildRowsContent()
                 h.text = text;
                 m_rows.push_back(h);
             };
-            if (CComQIPtr<IMadVRSettings>(m_pMadVr)) {
-                heading(L"Picture");
-                if (!m_strMadVrDevice.IsEmpty()) {
-                    addSub(MvHdr, L"HDR");
-                    m_rows.back().value = MadVrHdrSummary();
-                }
-                addSub(MvDeint, L"Deinterlacing"); // madVR's order: the picture at its own size, scaling, rendering
-                addSub(MvArtifacts, L"Artifact removal");
-                addSub(MvEnhance, L"Image enhancements");
-                addSub(MvZoom, L"Zoom control");
-                heading(L"Scaling");
-                for (const auto& p : { std::make_pair(MvChroma, L"Chroma upscaling"), std::make_pair(MvLumaUp, L"Image upscaling"), std::make_pair(MvLumaDown, L"Image downscaling") }) {
-                    addSub(p.first, p.second);
-                    const auto& defs = MadVrDefs(); // the algorithm in use: the page's first row
-                    const auto first = std::find_if(defs.begin(), defs.end(), [&](const MadVrSettingDef& d) { return d.sub == p.first; });
-                    m_rows.back().value = MadVrValueText(static_cast<int>(first - defs.begin()));
-                }
-                addSub(MvUpRefine, L"Upscaling refinement");
-                heading(L"Rendering");
-                addSettings(MvSmoothMotion); // one on / off + mode row: right here, no submenu
-                addSub(MvDither, L"Dithering");
-                addSub(MvTradeQuality, L"Trade quality for performance");
-                const int tradeOn = MadVrTradeQualityCount(m_pMadVr);
-                m_rows.back().value = tradeOn < 0 ? CStringW() : tradeOn == 0 ? CStringW(L"None") : [tradeOn] {
-                    CStringW v;
-                    v.Format(TvFmt(L"%d on"), tradeOn);
-                    return v;
-                }();
-            }
-            heading(L"Display");
+            heading(L"Devices");
             // The display in use; with more than one display connected, Left / Right pick which
             // madVR device the settings below are for. With one it's just shown (not selectable).
             Row display;
@@ -8145,13 +8132,40 @@ void CTvMenu::BuildRowsContent()
             if (!m_strMadVrDevice.IsEmpty()) {
                 addSub(MvProperties, L"Properties");
                 addSub(MvCalibration, L"Calibration");
-                addSub(MvColorGamma, L"Color & gamma");
-                addSub(MvScreen, L"Screen config");
-                m_rows.back().value = L"For projectors";
-                addSettings(MvRoot); // Frame matching
+                addSettings(MvRoot); // switch to matching display mode
                 addSub(MvModes, L"Display modes");
                 const CStringW modes = MadVrModesInMadVr();
                 m_rows.back().value = modes.IsEmpty() ? CStringW(L"none (no switching)") : modes;
+                addSub(MvColorGamma, L"Color & gamma");
+                addSub(MvHdr, L"HDR");
+                m_rows.back().value = MadVrHdrSummary();
+                addSub(MvScreen, L"Screen config");
+                m_rows.back().value = L"For projectors";
+            }
+            if (CComQIPtr<IMadVRSettings>(m_pMadVr)) {
+                heading(L"Processing");
+                addSub(MvDeint, L"Deinterlacing");
+                addSub(MvArtifacts, L"Artifact removal");
+                addSub(MvEnhance, L"Image enhancements");
+                addSub(MvZoom, L"Zoom control");
+                heading(L"Scaling algorithms");
+                for (const auto& p : { std::make_pair(MvChroma, L"Chroma upscaling"), std::make_pair(MvLumaDown, L"Image downscaling"), std::make_pair(MvLumaUp, L"Image upscaling") }) {
+                    addSub(p.first, p.second);
+                    const auto& defs = MadVrDefs(); // the algorithm in use: the page's first row
+                    const auto first = std::find_if(defs.begin(), defs.end(), [&](const MadVrSettingDef& d) { return d.sub == p.first; });
+                    m_rows.back().value = MadVrValueText(static_cast<int>(first - defs.begin()));
+                }
+                addSub(MvUpRefine, L"Upscaling refinement");
+                heading(L"Rendering");
+                addSettings(MvSmoothMotion); // one on / off + mode row: right here, no submenu
+                addSub(MvDither, L"Dithering");
+                addSub(MvTradeQuality, L"Trade quality for performance");
+                const int tradeOn = MadVrTradeQualityCount(m_pMadVr);
+                m_rows.back().value = tradeOn < 0 ? CStringW() : tradeOn == 0 ? CStringW(L"None") : [tradeOn] {
+                    CStringW v;
+                    v.Format(TvFmt(L"%d on"), tradeOn);
+                    return v;
+                }();
             }
             heading(L"Tools");
             if (CComQIPtr<IMadVRSettings2>(m_pMadVr)) {
@@ -8944,8 +8958,21 @@ bool CTvMenu::HasChoiceList(const Row& row)
 namespace
 {
     // the madVR pages a group can hold, by folder in madVR's order
-    const int kProfileSubs[] = { MvDeint, MvArtifacts, MvEnhance, MvZoom, MvChroma, MvLumaUp, MvLumaDown, MvUpRefine, MvSmoothMotion, MvDither, MvTradeQuality,
-                                 MvProperties, MvCalibration, MvColorGamma, MvHdr, MvScreen, MvModes };
+    const int kProfileSubs[] = { MvDeint, MvArtifacts, MvEnhance, MvZoom, MvChroma, MvLumaDown, MvLumaUp, MvUpRefine, MvSmoothMotion, MvDither, MvTradeQuality,
+                                 MvProperties, MvCalibration, MvModes, MvColorGamma, MvHdr, MvScreen };
+
+    // madVR's sections in its order: a profile group holds pages of one of them
+    const struct { LPCWSTR at, name; } kProfileSections[] = {
+        { L"", L"Devices" }, { L"processing", L"Processing" }, { L"scalingParent", L"Scaling algorithms" }, { L"rendering", L"Rendering" },
+    };
+
+    // a page of that section which isn't in a group yet
+    bool ProfileSubFree(int sub, int section, const std::vector<CTvMadVrProfiles::Group>& groups)
+    {
+        CStringW at, page;
+        return MadVrSubFolder(sub, at, page) && at == kProfileSections[section].at &&
+               std::none_of(groups.begin(), groups.end(), [&](const auto& one) { return one.Has(page); });
+    }
 
     LPCWSTR MadVrSubName(int sub)
     {
@@ -8985,6 +9012,12 @@ std::vector<CTvMadVrProfiles::Group> CTvMenu::MadVrProfileGroups()
     return out;
 }
 
+// where a section's groups are in madVR's settings; the first one is the display in use (empty: none)
+CStringW CTvMenu::ProfileSection(int section) const
+{
+    return section == 0 ? m_strMadVrDevice : CStringW(kProfileSections[section].at);
+}
+
 void CTvMenu::ShowProfiles(ProfileView view, int focus)
 {
     m_profileView = view;
@@ -9019,37 +9052,41 @@ void CTvMenu::BuildProfileRows()
     const auto active = g.Active();
     switch (m_profileView) {
         case ProfileView::Groups: {
+            // as in madVR's window: its sections, each with its groups and a button to create one
             m_profileGroups = MadVrProfileGroups();
-            for (int i = 0; i < static_cast<int>(m_profileGroups.size()); i++) {
-                const auto& one = m_profileGroups[i];
-                Row& r = add(ProfOpenGroup, one.name, i);
-                const auto use = one.Active();
-                r.value = use ? use->name : CStringW();
-                r.help = ProfilePageNames(one.pages, L", ");
+            const auto& groups = m_profileGroups;
+            for (int section = 0; section < static_cast<int>(_countof(kProfileSections)); section++) {
+                const CStringW at = ProfileSection(section);
+                if (at.IsEmpty()) {
+                    continue; // no display known to madVR
+                }
+                heading(section == 0 ? m_strMadVrDeviceName : CStringW(kProfileSections[section].name));
+                for (int i = 0; i < static_cast<int>(groups.size()); i++) {
+                    if (groups[i].at == at) {
+                        Row& r = add(ProfOpenGroup, groups[i].name, i);
+                        const auto use = groups[i].Active();
+                        r.value = use ? use->name : CStringW();
+                        r.help = ProfilePageNames(groups[i].pages, L", ");
+                    }
+                }
+                if (std::any_of(std::begin(kProfileSubs), std::end(kProfileSubs), [&](int sub) { return ProfileSubFree(sub, section, groups); })) {
+                    add(ProfNewGroup, L"Create profile group", section).help = L"Pick the madVR pages that should have several sets of values";
+                }
             }
-            if (m_profileGroups.empty()) {
-                Row none;
-                none.kind = RowKind::Info;
-                none.skip = true;
-                none.text = L"No profile groups yet";
-                m_rows.push_back(none);
-            }
-            heading(L"");
-            add(ProfNewGroup, L"New profile group").help = L"Pick the madVR pages that should have several sets of values";
             break;
         }
         case ProfileView::Group: {
             for (int i = 0; i < static_cast<int>(g.profiles.size()); i++) {
                 Row& r = add(ProfOpenProfile, g.profiles[i].name, i);
                 r.checked = g.profiles[i].active;
-                r.help = r.checked ? L"In use now. OK: its settings, copy or delete it" : L"OK: use it, its settings, copy or delete it";
+                r.help = r.checked ? L"Active now. OK: its settings, duplicate or delete it" : L"OK: activate it, its settings, duplicate or delete it";
             }
-            add(ProfNew, L"New profile").help = L"Starts as a copy of the profile in use";
+            add(ProfNew, L"Add profile").help = L"Starts as a copy of the active profile";
             if (!g.rules.IsEmpty()) {
-                Row& r = add(ProfAutomatic, L"Pick the profile automatically");
+                Row& r = add(ProfAutomatic, L"Auto select the profile");
                 r.toggle = g.automatic ? 1 : 0;
-                r.help = L"By the rules below; picking a profile yourself turns it off";
-                heading(L"Rules (change them in madVR's window)");
+                r.help = L"By the rules below; activating a profile yourself turns it off";
+                heading(L"Profile auto select rules (change them in madVR's window)");
                 int pos = 0;
                 for (CStringW line = g.rules.Tokenize(L"\r\n", pos); pos >= 0; line = g.rules.Tokenize(L"\r\n", pos)) {
                     Row text;
@@ -9067,24 +9104,24 @@ void CTvMenu::BuildProfileRows()
             pages.text = ProfilePageNames(g.pages, L", ");
             m_rows.push_back(pages);
             heading(L"");
-            Row& r = add(ProfDeleteGroup, m_bProfileDelete ? L"Press OK again to delete the group and its profiles" : L"Delete this group");
-            r.help = L"The pages keep the settings of the profile in use";
+            Row& r = add(ProfDeleteGroup, m_bProfileDelete ? L"Press OK again to delete the group and its profiles" : L"Delete profile group");
+            r.help = L"The pages keep the settings of the active profile";
             break;
         }
         case ProfileView::Profile: {
             const bool inUse = active && active->name == m_strProfile;
-            Row& use = add(ProfUse, inUse ? L"In use now" : L"Use this profile");
+            Row& use = add(ProfUse, inUse ? L"Active now" : L"Activate this profile");
             use.checked = false;
             use.faded = inUse && !(g.automatic && !g.rules.IsEmpty());
-            use.help = !g.rules.IsEmpty() ? L"Instead of what the rules pick, until automatic is turned on again" : L"madVR changes to it right away";
+            use.help = !g.rules.IsEmpty() ? L"Instead of what the rules select, until auto select is turned on again" : L"madVR changes to it right away";
             if (inUse && !use.faded) {
-                use.text = L"Always use this profile";
+                use.text = L"Keep this profile active";
             }
             heading(L"Its settings");
             for (const CStringW& p : g.pages) {
                 const int sub = MadVrSubOf(p);
                 if (sub != MvRoot) {
-                    add(ProfPage, MadVrSubName(sub), sub).help = inUse ? L"Changes show right away" : L"Changes show when this profile is in use";
+                    add(ProfPage, MadVrSubName(sub), sub).help = inUse ? L"Changes show right away" : L"Changes show when this profile is active";
                 } else {
                     Row other;
                     other.kind = RowKind::Info;
@@ -9095,38 +9132,26 @@ void CTvMenu::BuildProfileRows()
                 }
             }
             heading(L"");
-            add(ProfNew, L"New profile from this one").help = L"Starts as a copy of this profile";
+            add(ProfNew, L"Duplicate profile").help = L"Starts as a copy of this profile";
             if (g.profiles.size() > 1) {
-                Row& r = add(ProfDelete, m_bProfileDelete ? L"Press OK again to delete this profile" : L"Delete this profile");
+                Row& r = add(ProfDelete, m_bProfileDelete ? L"Press OK again to delete this profile" : L"Delete profile");
                 r.help = g.rules.Find(L'"' + m_strProfile + L'"') >= 0 ? L"The rules of this group use it: change them in madVR's window" : L"Its settings are lost";
             }
             break;
         }
         case ProfileView::NewGroup: {
             const auto groups = MadVrProfileGroups();
-            CStringW picked, at, page, last; // the pages of a group are all in one folder of madVR's settings
-            bool offered = false;
-            if (!m_profilePages.empty()) {
-                MadVrSubFolder(m_profilePages.front(), picked, page);
-            }
+            heading(m_nProfileSection == 0 ? m_strMadVrDeviceName : CStringW(kProfileSections[m_nProfileSection].name)); // a group's pages are all from one section
             for (int sub : kProfileSubs) {
-                if (!MadVrSubFolder(sub, at, page) || (at.IsEmpty() && m_strMadVrDevice.IsEmpty()) ||
-                        std::any_of(groups.begin(), groups.end(), [&](const auto& one) { return one.Has(page); })) {
+                if (!ProfileSubFree(sub, m_nProfileSection, groups)) {
                     continue;
-                }
-                if (!offered || at != last) {
-                    heading(at == L"processing" ? CStringW(L"Processing") : at == L"scalingParent" ? CStringW(L"Scaling algorithms")
-                            : at == L"rendering" ? CStringW(L"Rendering") : m_strMadVrDeviceName);
-                    last = at;
-                    offered = true;
                 }
                 Row& r = add(ProfPagePick, MadVrSubName(sub), sub);
                 r.toggle = std::find(m_profilePages.begin(), m_profilePages.end(), sub) != m_profilePages.end() ? 1 : 0;
-                r.faded = !m_profilePages.empty() && at != picked;
                 r.help = MadVrSubHelp(sub);
             }
             heading(L"");
-            Row& r = add(ProfPagesDone, L"Create the group");
+            Row& r = add(ProfPagesDone, L"Create profile group");
             r.faded = m_profilePages.empty();
             r.help = L"Next: a name for its first profile, which gets the settings as they are now";
             break;
@@ -9222,6 +9247,7 @@ void CTvMenu::ActivateProfileRow(const Row& row)
             break;
         case ProfNewGroup:
             m_profilePages.clear();
+            m_nProfileSection = std::clamp(row.data2, 0, static_cast<int>(_countof(kProfileSections)) - 1);
             ShowProfiles(ProfileView::NewGroup, 0);
             break;
         case ProfPagePick: {
@@ -9362,6 +9388,7 @@ void CTvMenu::OpenChoices(const Row& row)
     m_choices.clear();
     m_choiceValues.clear();
     m_choiceHelp.clear();
+    m_choiceGroups.clear();
     int current = -1; // the value now
     auto add = [this](int value, const CStringW& text) {
         m_choiceValues.push_back(value);
@@ -9417,6 +9444,7 @@ void CTvMenu::OpenChoices(const Row& row)
                 }
                 add(i, d.values[i].name);
                 m_choiceHelp.push_back(d.values[i].help ? d.values[i].help : L"");
+                m_choiceGroups.push_back(d.values[i].group ? d.values[i].group : L"");
             }
             if (std::none_of(m_choiceHelp.begin(), m_choiceHelp.end(), [](const CStringW& t) { return !t.IsEmpty(); })) {
                 m_choiceHelp.clear();
@@ -11510,7 +11538,7 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::SubTexture ? L"Maximum texture resolution"
                     : m_page == Page::MenuShape ? L"Menu shape"
                     : m_page == Page::MadVR ? MadVrSubTitle(m_nMadVrSub)
-                    : m_page == Page::Profiles ? (m_profileView == ProfileView::NewGroup ? L"New profile group: which pages?" : m_profileView == ProfileView::Name ? L"Name of the new profile" : L"madVR  Profiles")
+                    : m_page == Page::Profiles ? (m_profileView == ProfileView::NewGroup ? L"Create profile group: which pages?" : m_profileView == ProfileView::Name ? L"Name of the new profile" : L"madVR  Profiles")
                     : m_page == Page::Lav ? (m_nLavPage == 1 ? L"LAV Video decoder" : L"LAV Audio decoder")
                     : m_page == Page::Video ? L"Video"
                     : m_page == Page::Advanced ? L"Advanced (mouse)"

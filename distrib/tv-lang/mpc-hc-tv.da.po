@@ -1097,7 +1097,7 @@ msgstr "Lydstyrke"
 msgid "Power menu"
 msgstr "Strømmenu"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Frekvenstilpasning"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Skyggegenskabelse kun hvis % af pixels"
 msgid "Curve"
 msgstr "Kurve"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "TM-kurve"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Kornstyrke"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Forfin kun én gang efter opskalering"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Optimér undertekster til ydeevne frem for kvalitet"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Brug ikke lineært lys til dithering"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Analysér ikke gradientvinkler ved debanding"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Gengiv ikke billeder igen, når en overtoning registreres"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Mist BTB og WTW, hvis det forbedrer ydeevnen"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Brug ikke lineært lys til billedblanding ved jævn bevægelse"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "Brug 10-bit chromabuffer i stedet for 16-bit"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "Brug 10-bit billedbuffer i stedet for 16-bit"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Kør brugerdefinerede pixelshaders i videoniveauer i stedet for PC-niveauer"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Gem resultater fra brugerdefinerede pixelshaders i 16-bit buffer i stedet for 32-bit"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "side om side"
 msgid "top-and-bottom"
 msgstr "over og under"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... eller hvis opdateringshastigheden er et multiplum af billedhastigheden"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Rens kanter ved sorte bjælker"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Rens billedets kanter"
 
-msgid "Changing black bars"
-msgstr "Skiftende sorte bjælker"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Én zoom til hele videoen"
 
@@ -3111,13 +3108,13 @@ msgstr "Meld beskårne bjælker til afspilleren"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "Hvor madVR placerer undertekster, der kan flyttes"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Skalerer ikke billedet, når størrelsen kun ændres med så mange linjer"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Finder sorte bjælker, der er en del af videoen; kræver en copy-back- eller softwaredekoder"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Zoomer ind, til bjælkerne er så meget mindre; 100 % = ingen bjælker"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Beskærer så mange linjer af billedet ved en sort bjælke"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Beskærer så mange linjer på alle 4 sider af billedet"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Hvis bjælkerne skifter: 0 % mister intet billede, 100 % viser ingen bjælker"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Hvis bjælkerne skifter hurtigt frem og tilbage: én fælles zoom eller færre skift"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Ved hurtige skift: 0 % mister intet billede, 100 % viser ingen bjælker"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "Hvor ofte madVR giver afspilleren besked; 0 s = efter hver ændring"
 
 msgid "Menu shape"
 msgstr "Menuernes form"
@@ -3378,7 +3366,7 @@ msgstr "Mere nedskalering"
 msgid "Artifact removal"
 msgstr "Fjernelse af artefakter"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Skalering"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Fejldiffusion 1"
 msgid "Error Diffusion - option 2"
 msgstr "Fejldiffusion 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Fordobl igen: lav"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Fordobl igen: mellem"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Fordobl igen: høj"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Fordobl igen: meget høj"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Direkte: lav"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Direkte: mellem"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Direkte: høj"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Direkte: meget høj"
 
 msgid "madVR  Deinterlacing"

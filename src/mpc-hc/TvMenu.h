@@ -242,6 +242,8 @@ private:
     std::vector<CTvMadVrProfiles::Group> m_profileGroups;
     CTvMadVrProfiles::Group m_profileGroup;          // the one opened
     CStringW m_strProfile;                           // the profile opened, or copied from
+    int m_nProfileSection = 0;                       // a new group: the section of madVR's window it is for
+    CStringW ProfileSection(int section) const;
     std::vector<int> m_profilePages;                 // a new group: the madVR pages picked (MvSub)
     std::vector<CStringW> m_profileNames;            // the names offered
     bool m_bProfileDelete = false;                   // Delete was pressed once: the next OK deletes
@@ -545,6 +547,7 @@ private:
     std::vector<CStringW> m_choices;
     std::vector<int> m_choiceValues;     // what each one stands for (option / LAV value, renderer, device index)
     std::vector<CStringW> m_choiceHelp;  // a help line for each, or empty
+    std::vector<CStringW> m_choiceGroups; // ... and a heading above some of them, or empty
     int m_nChoiceCurrent = -1;
     int m_nChoiceMadVr = -1;             // a madVR setting's list: its index
     static bool MadVrHasList(int index); // OK on the value lists its names (3 or more, no slider)

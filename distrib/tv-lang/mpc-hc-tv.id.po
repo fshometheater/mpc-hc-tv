@@ -1097,7 +1097,7 @@ msgstr "Volume"
 msgid "Power menu"
 msgstr "Menu daya"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Penyesuaian laju bingkai"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Pemulihan bayangan hanya jika % piksel"
 msgid "Curve"
 msgstr "Kurva"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "Kurva TM"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Kekuatan grain"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Perhalus hanya sekali setelah upscaling"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Optimalkan subtitel untuk kinerja, bukan kualitas"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Jangan gunakan cahaya linear untuk dithering"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Jangan analisis sudut gradien untuk debanding"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Jangan render ulang bingkai saat pudar terdeteksi"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Kehilangan BTB dan WTW jika meningkatkan kinerja"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Jangan gunakan cahaya linear untuk pencampuran bingkai gerak halus"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "Gunakan buffer kroma 10-bit alih-alih 16-bit"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "Gunakan buffer gambar 10-bit alih-alih 16-bit"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Jalankan pixel shader kustom dalam level video alih-alih level PC"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Simpan hasil pixel shader kustom dalam buffer 16-bit alih-alih 32-bit"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "berdampingan"
 msgid "top-and-bottom"
 msgstr "atas dan bawah"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... atau jika laju refresh adalah kelipatan laju bingkai"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Bersihkan tepi bilah hitam"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Bersihkan tepi gambar"
 
-msgid "Changing black bars"
-msgstr "Bilah hitam yang berubah"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Satu zoom untuk seluruh video"
 
@@ -3111,13 +3108,13 @@ msgstr "Laporkan bilah terpangkas ke pemutar"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "Tempat madVR menaruh subtitel yang bisa dipindah"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Tidak menskalakan gambar jika ukurannya hanya berubah sebanyak baris ini"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Menemukan bilah hitam yang menjadi bagian video; perlu dekoder copy-back atau perangkat lunak"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Memperbesar sampai bilah mengecil sebanyak ini; 100 % = tanpa bilah"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Memangkas sebanyak ini baris gambar di tepi bilah hitam"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Memangkas sebanyak ini baris di keempat sisi gambar"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Jika bilah berubah: 0 % tidak kehilangan gambar, 100 % tanpa bilah"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Jika bilah cepat berubah bolak-balik: satu zoom bersama atau lebih sedikit perubahan"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Untuk perubahan cepat: 0 % tidak kehilangan gambar, 100 % tanpa bilah"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "Seberapa sering madVR memberi tahu pemutar; 0 s = setelah setiap perubahan"
 
 msgid "Menu shape"
 msgstr "Bentuk menu"
@@ -3378,7 +3366,7 @@ msgstr "Downscaling lanjutan"
 msgid "Artifact removal"
 msgstr "Penghapusan artefak"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Penskalaan"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Difusi galat 1"
 msgid "Error Diffusion - option 2"
 msgstr "Difusi galat 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Gandakan lagi: rendah"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Gandakan lagi: sedang"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Gandakan lagi: tinggi"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Gandakan lagi: sangat tinggi"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Langsung: rendah"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Langsung: sedang"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Langsung: tinggi"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Langsung: sangat tinggi"
 
 msgid "madVR  Deinterlacing"

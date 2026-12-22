@@ -1097,7 +1097,7 @@ msgstr "Volum"
 msgid "Power menu"
 msgstr "Meniu de alimentare"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Potrivirea cadenței"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Recuperarea umbrelor doar dacă % din pixeli"
 msgid "Curve"
 msgstr "Curbă"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "Curbă TM"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Intensitatea granulației"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Rafinează o singură dată după mărire"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Optimizează subtitrările pentru performanță în loc de calitate"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Nu folosi lumină liniară pentru dithering"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Nu analiza unghiurile gradienților la debanding"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Nu reda din nou cadrele când se detectează o estompare"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Pierde BTB și WTW dacă îmbunătățește performanța"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Nu folosi lumină liniară pentru amestecarea cadrelor la mișcarea fluidă"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "Folosește un buffer croma de 10 biți în loc de 16 biți"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "Folosește un buffer de imagine de 10 biți în loc de 16 biți"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Rulează pixel shaderele personalizate în niveluri video în loc de PC"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Stochează rezultatele pixel shaderelor personalizate într-un buffer de 16 biți în loc de 32 biți"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "unul lângă altul"
 msgid "top-and-bottom"
 msgstr "sus și jos"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... sau dacă rata de reîmprospătare este multiplu al cadenței"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Curăță marginile benzilor negre"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Curăță marginile imaginii"
 
-msgid "Changing black bars"
-msgstr "Benzi negre care se schimbă"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Un singur zoom pentru tot videoul"
 
@@ -3111,13 +3108,13 @@ msgstr "Anunță playerul despre benzile tăiate"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "Unde pune madVR subtitrările care pot fi mutate"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Nu scalează imaginea dacă dimensiunea s-ar schimba doar cu atâtea linii"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Găsește benzile negre care fac parte din video; necesită un decodor copy-back sau software"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Mărește până când benzile sunt cu atât mai mici; 100 % = fără benzi"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Taie atâtea linii din imagine lângă o bandă neagră"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Taie atâtea linii pe toate cele 4 laturi ale imaginii"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Dacă benzile se schimbă: 0 % nu pierde imagine, 100 % fără benzi"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Dacă benzile se schimbă rapid înainte și înapoi: un zoom comun sau mai puține schimbări"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Pentru schimbări rapide: 0 % nu pierde imagine, 100 % fără benzi"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "Cât de des anunță madVR playerul; 0 s = după fiecare schimbare"
 
 msgid "Menu shape"
 msgstr "Forma meniurilor"
@@ -3378,7 +3366,7 @@ msgstr "Micșorare suplimentară"
 msgid "Artifact removal"
 msgstr "Eliminarea artefactelor"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Scalare"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Difuzia erorii 1"
 msgid "Error Diffusion - option 2"
 msgstr "Difuzia erorii 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Dublează din nou: scăzut"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Dublează din nou: mediu"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Dublează din nou: ridicat"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Dublează din nou: foarte mare"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Direct: scăzut"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Direct: mediu"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Direct: ridicat"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Direct: foarte mare"
 
 msgid "madVR  Deinterlacing"

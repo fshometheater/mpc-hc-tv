@@ -1097,7 +1097,7 @@ msgstr "音量"
 msgid "Power menu"
 msgstr "電源メニュー"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "フレームレートの一致"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "% のピクセルが次の場合のみシャドウ回復"
 msgid "Curve"
 msgstr "カーブ"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "TM カーブ"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "グレインの強さ"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "アップスケール後に 1 回だけ補正"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "字幕を品質よりパフォーマンス優先で処理"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "ディザリングにリニア光を使わない"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "デバンディングでグラデーションの角度を解析しない"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "フェード検出時にフレームを再描画しない"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "パフォーマンスが向上するなら BTB と WTW を失う"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "スムーズ モーションのフレーム合成にリニア光を使わない"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "16 ビットの代わりに 10 ビットのクロマ バッファーを使う"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "16 ビットの代わりに 10 ビットの画像バッファーを使う"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "カスタム ピクセル シェーダーを PC レベルではなくビデオ レベルで実行"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "カスタム ピクセル シェーダーの結果を 32 ビットではなく 16 ビットのバッファーに保存"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "サイド バイ サイド"
 msgid "top-and-bottom"
 msgstr "トップ アンド ボトム"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... またはリフレッシュレートがフレームレートの倍数の場合"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "黒帯との境界をきれいにする"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "映像の縁をきれいにする"
 
-msgid "Changing black bars"
-msgstr "変化する黒帯"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "動画全体で1つのズーム"
 
@@ -3111,13 +3108,13 @@ msgstr "切り取った黒帯をプレーヤーに通知"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "移動できる字幕をmadVRがどこに置くか"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "サイズの変化がこのライン数以内なら映像を拡大縮小しません"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "動画に含まれる黒帯を見つけます。コピーバックまたはソフトウェアデコーダーが必要です"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "黒帯がこの割合だけ小さくなるまで拡大します。100 % = 黒帯なし"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "黒帯に接する映像をこのライン数だけ切り取ります"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "映像の4辺をこのライン数だけ切り取ります"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "黒帯が変わる場合: 0 % は映像を失わず、100 % は黒帯なし"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "黒帯が頻繁に切り替わる場合: 共通のズーム、または変更を減らす"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "速い変化の場合: 0 % は映像を失わず、100 % は黒帯なし"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "madVRがプレーヤーに知らせる頻度。0 s = 変化のたび"
 
 msgid "Menu shape"
 msgstr "メニューの形"
@@ -3378,7 +3366,7 @@ msgstr "残りの縮小"
 msgid "Artifact removal"
 msgstr "アーティファクト除去"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "スケーリング"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "誤差拡散 1"
 msgid "Error Diffusion - option 2"
 msgstr "誤差拡散 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "もう一度 2 倍：低"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "もう一度 2 倍：中"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "もう一度 2 倍：高"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "もう一度 2 倍：非常に高い"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "直接：低"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "直接：中"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "直接：高"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "直接：非常に高い"
 
 msgid "madVR  Deinterlacing"

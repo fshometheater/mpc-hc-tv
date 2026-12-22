@@ -1097,7 +1097,7 @@ msgstr "音量"
 msgid "Power menu"
 msgstr "電源選單"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "影格速率匹配"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "僅當 % 的像素"
 msgid "Curve"
 msgstr "曲線"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "TM 曲線"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "顆粒強度"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "放大後僅優化一次"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "字幕優先性能而非品質"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "抖動時不使用線性光"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "去色帶時不分析漸變角度"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "檢測到淡入淡出時不重新渲染影格"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "如能提升性能, 則舍棄 BTB 和 WTW"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "平滑運動的影格混合不使用線性光"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "使用 10 位元而非 16 位元色度緩衝"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "使用 10 位元而非 16 位元圖像緩衝"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "以視訊範圍而非 PC 範圍運行自訂像素著色器"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "將自訂像素著色器結果存入 16 位元而非 32 位元緩衝"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "左右並排"
 msgid "top-and-bottom"
 msgstr "上下排列"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... 或刷新率是影格速率的整數倍時"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "清理黑邊交界處"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "清理畫面邊緣"
 
-msgid "Changing black bars"
-msgstr "變化的黑邊"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "整部影片使用一個縮放"
 
@@ -3111,13 +3108,13 @@ msgstr "向播放器回報裁剪的黑邊"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "madVR 將可移動的字幕放在哪裡"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "尺寸只相差這麼多行時不縮放畫面"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "尋找屬於影片一部分的黑邊；需要 copy-back 或軟體解碼器"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "放大直到黑邊縮小這麼多；100 % = 沒有黑邊"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "裁剪畫面與黑邊相接處這麼多行"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "裁剪畫面四邊這麼多行"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "黑邊變化時：0 % 不損失畫面，100 % 不顯示黑邊"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "黑邊快速來回變化時：一個共用縮放，或減少變化"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "快速變化時：0 % 不損失畫面，100 % 不顯示黑邊"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "madVR 通知播放器的頻率；0 s = 每次變化後"
 
 msgid "Menu shape"
 msgstr "選單形狀"
@@ -3378,7 +3366,7 @@ msgstr "進一步縮小"
 msgid "Artifact removal"
 msgstr "去除失真"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "縮放"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "誤差擴散 1"
 msgid "Error Diffusion - option 2"
 msgstr "誤差擴散 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "再次加倍：低"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "再次加倍：中"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "再次加倍：高"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "再次加倍：很高"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "直接：低"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "直接：中"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "直接：高"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "直接：很高"
 
 msgid "madVR  Deinterlacing"

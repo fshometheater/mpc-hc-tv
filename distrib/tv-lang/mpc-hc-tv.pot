@@ -1095,7 +1095,7 @@ msgstr ""
 msgid "Power menu"
 msgstr ""
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr ""
 
 msgid "let madVR decide"
@@ -1224,7 +1224,7 @@ msgstr ""
 msgid "Curve"
 msgstr ""
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr ""
 
 msgid "Punch"
@@ -1470,7 +1470,7 @@ msgstr ""
 msgid "Refine the image only once after upscaling is complete"
 msgstr ""
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr ""
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1485,7 +1485,7 @@ msgstr ""
 msgid "Don't analyze gradient angles for debanding"
 msgstr ""
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr ""
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1506,16 +1506,16 @@ msgstr ""
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr ""
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr ""
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr ""
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr ""
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr ""
 
 msgid "These should not be used, but you're the boss"
@@ -2743,7 +2743,7 @@ msgstr ""
 msgid "top-and-bottom"
 msgstr ""
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr ""
 
 msgid "Shown"
@@ -3088,9 +3088,6 @@ msgstr ""
 msgid "Cleanup all 4 image borders by cropping"
 msgstr ""
 
-msgid "Changing black bars"
-msgstr ""
-
 msgid "If black bars change pick one zoom factor"
 msgstr ""
 
@@ -3109,13 +3106,13 @@ msgstr ""
 msgid "Where madVR puts subtitles that can be moved"
 msgstr ""
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr ""
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr ""
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr ""
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3127,16 +3124,7 @@ msgstr ""
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr ""
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr ""
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
-msgstr ""
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr ""
-
-msgid "How often madVR tells the player; 0 s = after every change"
 msgstr ""
 
 msgid "Menu shape"
@@ -3376,7 +3364,7 @@ msgstr ""
 msgid "Artifact removal"
 msgstr ""
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr ""
 
 msgid "Chroma upscaling"
@@ -3430,28 +3418,28 @@ msgstr ""
 msgid "Error Diffusion - option 2"
 msgstr ""
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr ""
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr ""
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr ""
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr ""
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr ""
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr ""
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr ""
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr ""
 
 msgid "madVR  Deinterlacing"

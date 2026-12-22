@@ -1097,7 +1097,7 @@ msgstr "Bolumena"
 msgid "Power menu"
 msgstr "Energia-menua"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Fotograma-abiadura doitzea"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Itzalen berreskuratzea soilik pixelen % hau bada"
 msgid "Curve"
 msgstr "Kurba"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "TM kurba"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Pikorraren indarra"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Fintu behin bakarrik handitu ondoren"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Optimizatu azpitituluak errendimendurako, ez kalitaterako"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Ez erabili argi lineala dithering-erako"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Ez aztertu gradienteen angeluak debanding-ean"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Ez errendatu berriro fotogramak iraungitze bat detektatzean"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Galdu BTB eta WTW errendimendua hobetzen badu"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Ez erabili argi lineala mugimendu leunaren fotogramak nahasteko"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "Erabili 10 biteko kroma-bufferra 16 bitekoaren ordez"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "Erabili 10 biteko irudi-bufferra 16 bitekoaren ordez"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Exekutatu pixel itzaldura pertsonalizatuak bideo-mailetan PC mailen ordez"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Gorde pixel itzaldura pertsonalizatuen emaitzak 16 biteko bufferrean 32 bitekoaren ordez"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "alboz albo"
 msgid "top-and-bottom"
 msgstr "goian eta behean"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... edo freskatze-abiadura fotograma-abiaduraren multiploa bada"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Garbitu barra beltzen ertzak"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Garbitu irudiaren ertzak"
 
-msgid "Changing black bars"
-msgstr "Aldatzen diren barra beltzak"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Zoom bakarra bideo osorako"
 
@@ -3111,13 +3108,13 @@ msgstr "Jakinarazi moztutako barrak erreproduzigailuari"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "Non jartzen dituen madVR-k mugi daitezkeen azpitituluak"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Ez du irudia eskalatzen tamaina lerro kopuru hau bakarrik aldatuko balitz"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Bideoaren parte diren barra beltzak aurkitzen ditu; copy-back edo software deskodetzailea behar du"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Handitu egiten du barrak hainbeste txikitu arte; 100 % = barrarik ez"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Irudiaren lerro kopuru hau mozten du barra beltzaren ondoan"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Lerro kopuru hau mozten du irudiaren 4 aldeetan"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Barrak aldatzen badira: 0 % ez du irudirik galtzen, 100 % barrarik ez"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Barrak azkar aldatzen badira joan-etorrian: zoom komun bat edo aldaketa gutxiago"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Aldaketa azkarretarako: 0 % ez du irudirik galtzen, 100 % barrarik ez"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "Zenbatero jakinarazten dion madVR-k erreproduzigailuari; 0 s = aldaketa bakoitzaren ondoren"
 
 msgid "Menu shape"
 msgstr "Menuen forma"
@@ -3378,7 +3366,7 @@ msgstr "Txikitze gehiago"
 msgid "Artifact removal"
 msgstr "Akatsak kentzea"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Eskalatzea"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Errore-difusioa 1"
 msgid "Error Diffusion - option 2"
 msgstr "Errore-difusioa 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Bikoiztu berriro: baxua"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Bikoiztu berriro: ertaina"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Bikoiztu berriro: altua"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Bikoiztu berriro: oso altua"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Zuzenean: baxua"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Zuzenean: ertaina"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Zuzenean: altua"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Zuzenean: oso altua"
 
 msgid "madVR  Deinterlacing"

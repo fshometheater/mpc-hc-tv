@@ -1097,7 +1097,7 @@ msgstr "Lautstärke"
 msgid "Power menu"
 msgstr "Ein/Aus-Menü"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Bildratenanpassung"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Schattenwiederherstellung nur, wenn % der Pixel"
 msgid "Curve"
 msgstr "Kurve"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "TM-Kurve"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Stärke der Körnung"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Nur einmal nach dem Hochskalieren verfeinern"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Untertitel auf Leistung statt Qualität optimieren"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Kein lineares Licht beim Dithering verwenden"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Verlaufswinkel beim Debanding nicht analysieren"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Bilder bei erkannten Ein- / Ausblendungen nicht neu rendern"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "BTB und WTW verlieren, wenn es die Leistung verbessert"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Kein lineares Licht für das Überblenden bei der Bewegungsglättung verwenden"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "10-Bit- statt 16-Bit-Chroma-Puffer verwenden"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "10-Bit- statt 16-Bit-Bildpuffer verwenden"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Eigene Pixel-Shader mit Videopegeln statt PC-Pegeln ausführen"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Ergebnisse eigener Pixel-Shader in 16-Bit- statt 32-Bit-Puffer speichern"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "nebeneinander"
 msgid "top-and-bottom"
 msgstr "übereinander"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... oder wenn die Bildwiederholrate ein Vielfaches der Bildrate ist"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Ränder an schwarzen Balken säubern"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Bildränder säubern"
 
-msgid "Changing black bars"
-msgstr "Wechselnde schwarze Balken"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Ein Zoom für das ganze Video"
 
@@ -3111,13 +3108,13 @@ msgstr "Abgeschnittene Balken dem Player melden"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "Wohin madVR Untertitel setzt, die verschoben werden können"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Skaliert das Bild nicht, wenn sich seine Größe nur um so viele Zeilen ändern würde"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Findet schwarze Balken, die Teil des Videos sind; braucht einen Copy-back- oder Software-Decoder"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Vergrößert, bis die Balken um so viel kleiner sind; 100 % = keine Balken mehr"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Schneidet so viele Zeilen des Bildes an schwarzen Balken ab"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Schneidet so viele Zeilen an allen 4 Seiten des Bildes ab"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Wenn sich die Balken ändern: 0 % verliert nichts vom Bild, 100 % zeigt keine Balken"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Wenn die Balken schnell hin und her wechseln: ein gemeinsamer Zoom oder weniger Wechsel"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Bei schnellen Wechseln: 0 % verliert nichts vom Bild, 100 % zeigt keine Balken"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "Wie oft madVR dem Player Bescheid gibt; 0 s = nach jeder Änderung"
 
 msgid "Menu shape"
 msgstr "Menüform"
@@ -3378,7 +3366,7 @@ msgstr "Weiteres Herunterskalieren"
 msgid "Artifact removal"
 msgstr "Artefakte entfernen"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Skalierung"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Fehlerdiffusion 1"
 msgid "Error Diffusion - option 2"
 msgstr "Fehlerdiffusion 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Nochmals verdoppeln: niedrig"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Nochmals verdoppeln: mittel"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Nochmals verdoppeln: hoch"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Nochmals verdoppeln: sehr hoch"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Direkt: niedrig"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Direkt: mittel"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Direkt: hoch"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Direkt: sehr hoch"
 
 msgid "madVR  Deinterlacing"

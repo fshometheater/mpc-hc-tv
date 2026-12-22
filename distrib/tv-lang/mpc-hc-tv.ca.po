@@ -1097,7 +1097,7 @@ msgstr "Volum"
 msgid "Power menu"
 msgstr "Menú d'energia"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Ajust de freqüència"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Recuperació de les ombres només si el % de píxels"
 msgid "Curve"
 msgstr "Corba"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "Corba TM"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Intensitat del gra"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Refina només una vegada després de l'escalat"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Optimitza els subtítols per al rendiment en lloc de la qualitat"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "No facis servir llum lineal per al tramat"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "No analitzis els angles dels degradats per al debanding"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "No tornis a renderitzar fotogrames quan es detecta un fos"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Perd BTB i WTW si millora el rendiment"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "No facis servir llum lineal per barrejar fotogrames en el moviment suau"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "Fes servir una memòria intermèdia de croma de 10 bits en lloc de 16 bits"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "Fes servir una memòria intermèdia d'imatge de 10 bits en lloc de 16 bits"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Executa els ombrejadors de píxels personalitzats en nivells de vídeo en lloc de PC"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Desa els resultats dels ombrejadors de píxels personalitzats en una memòria de 16 bits en lloc de 32 bits"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "un al costat de l'altre"
 msgid "top-and-bottom"
 msgstr "a dalt i a baix"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... o si la freqüència de refresc és un múltiple dels fotogrames per segon"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Neteja les vores de les barres negres"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Neteja les vores de la imatge"
 
-msgid "Changing black bars"
-msgstr "Barres negres que canvien"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Un sol zoom per a tot el vídeo"
 
@@ -3111,13 +3108,13 @@ msgstr "Informa el reproductor de les barres retallades"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "On posa madVR els subtítols que es poden moure"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "No escala la imatge si la mida només canviaria en aquestes línies"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Troba barres negres que formen part del vídeo; cal un descodificador copy-back o per programari"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Amplia fins que les barres són així de més petites; 100 % = sense barres"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Retalla aquestes línies de la imatge on toca una barra negra"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Retalla aquestes línies als 4 costats de la imatge"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Si les barres canvien: 0 % no perd imatge, 100 % sense barres"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Si les barres canvien ràpidament d'anada i tornada: un zoom comú o menys canvis"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Per a canvis ràpids: 0 % no perd imatge, 100 % sense barres"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "Cada quant madVR informa el reproductor; 0 s = després de cada canvi"
 
 msgid "Menu shape"
 msgstr "Forma dels menús"
@@ -3378,7 +3366,7 @@ msgstr "Més reducció"
 msgid "Artifact removal"
 msgstr "Eliminació d'artefactes"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Escalat"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Difusió d'error 1"
 msgid "Error Diffusion - option 2"
 msgstr "Difusió d'error 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Duplica un altre cop: baix"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Duplica un altre cop: mitjà"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Duplica un altre cop: alt"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Duplica un altre cop: molt alt"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Directe: baix"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Directe: mitjà"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Directe: alt"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Directe: molt alt"
 
 msgid "madVR  Deinterlacing"

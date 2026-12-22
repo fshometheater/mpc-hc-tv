@@ -1097,7 +1097,7 @@ msgstr "Сила на звука"
 msgid "Power menu"
 msgstr "Меню за захранване"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Съгласуване на честотата"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Възстановяване на сенките само ако % от 
 msgid "Curve"
 msgstr "Крива"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "Крива TM"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Сила на зърното"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Подобряване само веднъж след увеличаване"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Оптимизиране на субтитрите за скорост вместо качество"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Без линейна светлина за дитеринг"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Без анализ на ъглите на преходите при дебандинг"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Без повторно изобразяване на кадри при открито затихване"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Загуба на BTB и WTW, ако подобрява скоростт
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Без линейна светлина за смесване на кадри при плавно движение"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "10-битов буфер за цветност вместо 16-битов"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "10-битов буфер за изображение вместо 16-битов"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Изпълнение на персонализираните пикселни шейдъри във видеонива вместо компютърни"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Съхраняване на резултатите от персонализираните пикселни шейдъри в 16-битов буфер вместо 32-битов"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "един до друг"
 msgid "top-and-bottom"
 msgstr "един над друг"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... или ако честотата на опресняване е кратна на кадровата честота"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Почистване на ръбовете на лентите"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Почистване на ръбовете на картината"
 
-msgid "Changing black bars"
-msgstr "Променящи се черни ленти"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Един мащаб за цялото видео"
 
@@ -3111,13 +3108,13 @@ msgstr "Съобщаване на плейъра за изрязани лент�
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "Къде madVR поставя субтитрите, които могат да се местят"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Не мащабира картината, ако размерът ѝ би се променил само с толкова реда"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Открива черни ленти, които са част от видеото; нужен е copy-back или софтуерен декодер"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Увеличава, докато лентите станат с толкова по-малки; 100 % = без ленти"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Изрязва толкова реда от картината до че
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Изрязва толкова реда от 4-те страни на картината"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Ако лентите се променят: 0 % не губи картина, 100 % без ленти"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Ако лентите бързо се сменят напред-назад: един общ мащаб или по-малко промени"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "При бързи промени: 0 % не губи картина, 100 % без ленти"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "Колко често madVR съобщава на плейъра; 0 s = след всяка промяна"
 
 msgid "Menu shape"
 msgstr "Форма на менютата"
@@ -3378,7 +3366,7 @@ msgstr "Още намаляване"
 msgid "Artifact removal"
 msgstr "Премахване на артефакти"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Мащабиране"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Дифузия на грешката 1"
 msgid "Error Diffusion - option 2"
 msgstr "Дифузия на грешката 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Второ удвояване: нисък"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Второ удвояване: среден"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Второ удвояване: висок"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Второ удвояване: много високо"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Директно: нисък"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Директно: среден"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Директно: висок"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Директно: много високо"
 
 msgid "madVR  Deinterlacing"

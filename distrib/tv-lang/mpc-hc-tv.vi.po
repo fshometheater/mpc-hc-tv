@@ -1097,7 +1097,7 @@ msgstr "Âm lượng"
 msgid "Power menu"
 msgstr "Menu nguồn"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Khớp tốc độ khung hình"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Khôi phục vùng tối chỉ khi % điểm ảnh"
 msgid "Curve"
 msgstr "Đường cong"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "Đường cong TM"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Cường độ hạt"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Chỉ tinh chỉnh một lần sau khi phóng to"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Tối ưu phụ đề cho hiệu năng thay vì chất lượng"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Không dùng ánh sáng tuyến tính để dithering"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Không phân tích góc chuyển màu khi debanding"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Không kết xuất lại khung hình khi phát hiện mờ dần"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Mất BTB và WTW nếu cải thiện hiệu năng"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Không dùng ánh sáng tuyến tính để trộn khung hình chuyển động mượt"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "Dùng bộ đệm sắc độ 10 bit thay vì 16 bit"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "Dùng bộ đệm hình ảnh 10 bit thay vì 16 bit"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Chạy pixel shader tùy chỉnh ở mức video thay vì mức PC"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Lưu kết quả pixel shader tùy chỉnh vào bộ đệm 16 bit thay vì 32 bit"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "cạnh nhau"
 msgid "top-and-bottom"
 msgstr "trên và dưới"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... hoặc nếu tần số làm mới là bội số của tốc độ khung hình"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Làm sạch mép dải đen"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Làm sạch mép hình"
 
-msgid "Changing black bars"
-msgstr "Dải đen thay đổi"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Một mức thu phóng cho cả video"
 
@@ -3111,13 +3108,13 @@ msgstr "Báo dải đã cắt cho trình phát"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "Nơi madVR đặt phụ đề có thể di chuyển"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Không co giãn hình khi kích thước chỉ thay đổi chừng này dòng"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Tìm dải đen là một phần của video; cần bộ giải mã copy-back hoặc phần mềm"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Phóng to đến khi dải nhỏ đi chừng này; 100 % = không còn dải"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Cắt chừng này dòng của hình ở chỗ giáp dải đen"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Cắt chừng này dòng ở cả 4 cạnh hình"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Nếu dải thay đổi: 0 % không mất hình, 100 % không có dải"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Nếu dải đổi qua đổi lại nhanh: một mức thu phóng chung hoặc ít thay đổi hơn"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Khi thay đổi nhanh: 0 % không mất hình, 100 % không có dải"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "madVR báo cho trình phát bao lâu một lần; 0 s = sau mỗi thay đổi"
 
 msgid "Menu shape"
 msgstr "Hình dạng menu"
@@ -3378,7 +3366,7 @@ msgstr "Thu nhỏ thêm"
 msgid "Artifact removal"
 msgstr "Loại bỏ lỗi hình"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Chỉnh cỡ"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Khuếch tán lỗi 1"
 msgid "Error Diffusion - option 2"
 msgstr "Khuếch tán lỗi 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Nhân đôi lần nữa: thấp"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Nhân đôi lần nữa: trung bình"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Nhân đôi lần nữa: cao"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Nhân đôi lần nữa: rất cao"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Trực tiếp: thấp"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Trực tiếp: trung bình"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Trực tiếp: cao"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Trực tiếp: rất cao"
 
 msgid "madVR  Deinterlacing"

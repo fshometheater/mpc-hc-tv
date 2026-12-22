@@ -1097,7 +1097,7 @@ msgstr "ভলিউম"
 msgid "Power menu"
 msgstr "পাওয়ার মেনু"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "ফ্রেম রেট মেলানো"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "ছায়া পুনরুদ্ধার শুধু যদি �
 msgid "Curve"
 msgstr "কার্ভ"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "TM কার্ভ"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "গ্রেনের শক্তি"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "আপস্কেলিংয়ের পর শুধু একবার পরিমার্জন"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "মানের বদলে পারফরম্যান্সের জন্য সাবটাইটেল অপ্টিমাইজ করুন"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "ডিদারিংয়ের জন্য লিনিয়ার 
 msgid "Don't analyze gradient angles for debanding"
 msgstr "ডিব্যান্ডিংয়ে গ্রেডিয়েন্টের কোণ বিশ্লেষণ করবেন না"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "ফেড শনাক্ত হলে ফ্রেম পুনরায় রেন্ডার করবেন না"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "পারফরম্যান্স বাড়লে BTB ও WTW ব�
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "মসৃণ গতির ফ্রেম মেশাতে লিনিয়ার আলো ব্যবহার করবেন না"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "১৬-বিটের বদলে ১০-বিট ক্রোমা বাফার ব্যবহার করুন"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "১৬-বিটের বদলে ১০-বিট ইমেজ বাফার ব্যবহার করুন"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "কাস্টম পিক্সেল শেডার পিসি লেভেলের বদলে ভিডিও লেভেলে চালান"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "কাস্টম পিক্সেল শেডারের ফল ৩২-বিটের বদলে ১৬-বিট বাফারে রাখুন"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "পাশাপাশি"
 msgid "top-and-bottom"
 msgstr "উপর-নিচ"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... বা যদি রিফ্রেশ রেট ফ্রেম রেটের গুণিতক হয়"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "কালো বারের কিনারা পরিষ্কার
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "ছবির কিনারা পরিষ্কার করুন"
 
-msgid "Changing black bars"
-msgstr "পরিবর্তনশীল কালো বার"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "পুরো ভিডিওর জন্য একটি জুম"
 
@@ -3111,13 +3108,13 @@ msgstr "ছাঁটা বারের কথা প্লেয়ারকে
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "সরানো যায় এমন সাবটাইটেল madVR কোথায় রাখে"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "আকার কেবল এত লাইন বদলালে ছবি স্কেল করে না"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "ভিডিওর অংশ এমন কালো বার খুঁজে পায়; copy-back বা সফটওয়্যার ডিকোডার লাগে"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "বার এতটা ছোট না হওয়া পর্যন্ত জুম করে; 100 % = কোনো বার থাকে না"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "কালো বারের পাশে ছবির এত লাই�
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "ছবির ৪ দিক থেকে এত লাইন ছাঁটে"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "বার বদলালে: 0 % ছবির কিছু হারায় না, 100 % কোনো বার দেখায় না"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "বার দ্রুত এদিক-ওদিক বদলালে: একটি সাধারণ জুম বা কম পরিবর্তন"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "দ্রুত পরিবর্তনে: 0 % ছবির কিছু হারায় না, 100 % কোনো বার দেখায় না"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "madVR কত ঘন ঘন প্লেয়ারকে জানায়; 0 s = প্রতিটি পরিবর্তনের পর"
 
 msgid "Menu shape"
 msgstr "মেনুর আকার"
@@ -3378,7 +3366,7 @@ msgstr "আরও ডাউনস্কেলিং"
 msgid "Artifact removal"
 msgstr "ত্রুটি অপসারণ"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "স্কেলিং"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "এরর ডিফিউশন 1"
 msgid "Error Diffusion - option 2"
 msgstr "এরর ডিফিউশন 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "আবার দ্বিগুণ: নিম্ন"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "আবার দ্বিগুণ: মাঝারি"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "আবার দ্বিগুণ: উচ্চ"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "আবার দ্বিগুণ: খুব উচ্চ"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "সরাসরি: নিম্ন"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "সরাসরি: মাঝারি"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "সরাসরি: উচ্চ"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "সরাসরি: খুব উচ্চ"
 
 msgid "madVR  Deinterlacing"

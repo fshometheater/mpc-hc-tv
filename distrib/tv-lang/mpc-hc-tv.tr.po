@@ -1097,7 +1097,7 @@ msgstr "Ses düzeyi"
 msgid "Power menu"
 msgstr "Güç menüsü"
 
-msgid "Frame matching"
+msgid "Switch to matching display mode"
 msgstr "Kare hızı eşleme"
 
 msgid "let madVR decide"
@@ -1226,7 +1226,7 @@ msgstr "Gölge kurtarma yalnızca piksellerin %'si"
 msgid "Curve"
 msgstr "Eğri"
 
-msgid "TM curve"
+msgid "TM Curve"
 msgstr "TM eğrisi"
 
 msgid "Punch"
@@ -1472,7 +1472,7 @@ msgstr "Gren gücü"
 msgid "Refine the image only once after upscaling is complete"
 msgstr "Büyütmeden sonra yalnızca bir kez iyileştir"
 
-msgid "Optimize subtitles for performance instead of quality"
+msgid "Optimize subtitle quality for performance instead of quality"
 msgstr "Altyazıları kalite yerine performans için iyileştir"
 
 msgid "Use DXVA chroma upscaling when doing native DXVA decoding"
@@ -1487,7 +1487,7 @@ msgstr "Titreklik (dithering) için doğrusal ışık kullanma"
 msgid "Don't analyze gradient angles for debanding"
 msgstr "Debanding için geçiş açılarını analiz etme"
 
-msgid "Don't rerender frames when fade in / out is detected"
+msgid "Don't rerender frames when fade in/out is detected"
 msgstr "Geçiş algılandığında kareleri yeniden işleme"
 
 msgid "Scale chroma separately, if it saves performance"
@@ -1508,16 +1508,16 @@ msgstr "Performansı artırırsa BTB ve WTW'yi kaybet"
 msgid "Don't use linear light for smooth motion frame blending"
 msgstr "Akıcı hareket kare karıştırması için doğrusal ışık kullanma"
 
-msgid "Use 10-bit chroma buffer instead of 16-bit"
+msgid "Use 10bit chroma buffer instead of 16bit"
 msgstr "16 bit yerine 10 bit kroma arabelleği kullan"
 
-msgid "Use 10-bit image buffer instead of 16-bit"
+msgid "Use 10bit image buffer instead of 16bit"
 msgstr "16 bit yerine 10 bit görüntü arabelleği kullan"
 
 msgid "Run custom pixel shaders in video levels instead of PC levels"
 msgstr "Özel piksel gölgelendiricileri PC düzeyleri yerine video düzeylerinde çalıştır"
 
-msgid "Store custom pixel shader results in 16-bit buffer instead of 32-bit"
+msgid "Store custom pixel shader results in 16bit buffer instead of 32bit"
 msgstr "Özel piksel gölgelendirici sonuçlarını 32 bit yerine 16 bit arabellekte sakla"
 
 msgid "These should not be used, but you're the boss"
@@ -2745,7 +2745,7 @@ msgstr "yan yana"
 msgid "top-and-bottom"
 msgstr "üst üste"
 
-msgid "... or if refresh rate is a multiple of the frame rate"
+msgid "... or if the display refresh rate is an exact multiple of the movie frame rate"
 msgstr "... veya yenileme hızı kare hızının katıysa"
 
 msgid "Shown"
@@ -3090,9 +3090,6 @@ msgstr "Siyah çubuk kenarlarını temizle"
 msgid "Cleanup all 4 image borders by cropping"
 msgstr "Görüntü kenarlarını temizle"
 
-msgid "Changing black bars"
-msgstr "Değişen siyah çubuklar"
-
 msgid "If black bars change pick one zoom factor"
 msgstr "Tüm video için tek yakınlaştırma"
 
@@ -3111,13 +3108,13 @@ msgstr "Kırpılan çubukları oynatıcıya bildir"
 msgid "Where madVR puts subtitles that can be moved"
 msgstr "madVR taşınabilen altyazıları nereye koyar"
 
-msgid "Doesn't scale the picture when its size would only change by this many lines"
+msgid "Doesn't scale the picture when its size would change by this many lines or less"
 msgstr "Boyut yalnızca bu kadar satır değişecekse görüntüyü ölçeklemez"
 
 msgid "Finds black bars that are part of the video; needs a copy-back or software decoder"
 msgstr "Videonun parçası olan siyah çubukları bulur; copy-back veya yazılım kod çözücüsü gerekir"
 
-msgid "Zooms in until the bars are this much smaller; 100 % = no bars left"
+msgid "Zooms in until the bars are this much smaller; 100 % = zoom the bars away completely"
 msgstr "Çubuklar bu kadar küçülene dek yakınlaştırır; 100 % = çubuk kalmaz"
 
 msgid "How long bars stay after a subtitle that is part of the video was seen in them"
@@ -3129,17 +3126,8 @@ msgstr "Siyah çubuğun yanında görüntüden bu kadar satır kırpar"
 msgid "Crops this many lines on all 4 sides of the picture"
 msgstr "Görüntünün 4 kenarından bu kadar satır kırpar"
 
-msgid "If the bars change: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Çubuklar değişirse: 0 % görüntü kaybetmez, 100 % çubuk göstermez"
-
 msgid "If the bars change back and forth quickly: one common zoom, or fewer changes"
 msgstr "Çubuklar hızla gidip gelirse: tek ortak yakınlaştırma veya daha az değişiklik"
-
-msgid "For quick changes: 0 % loses none of the picture, 100 % shows no bars"
-msgstr "Hızlı değişikliklerde: 0 % görüntü kaybetmez, 100 % çubuk göstermez"
-
-msgid "How often madVR tells the player; 0 s = after every change"
-msgstr "madVR oynatıcıya ne sıklıkta bildirir; 0 s = her değişiklikten sonra"
 
 msgid "Menu shape"
 msgstr "Menü biçimi"
@@ -3378,7 +3366,7 @@ msgstr "Ek küçültme"
 msgid "Artifact removal"
 msgstr "Bozulma giderme"
 
-msgid "Scaling"
+msgid "Scaling algorithms"
 msgstr "Ölçekleme"
 
 msgid "Chroma upscaling"
@@ -3432,28 +3420,28 @@ msgstr "Hata yayılımı 1"
 msgid "Error Diffusion - option 2"
 msgstr "Hata yayılımı 2"
 
-msgid "double again: low"
+msgid "double again -> low"
 msgstr "Yeniden ikiye katla: düşük"
 
-msgid "double again: medium"
+msgid "double again -> medium"
 msgstr "Yeniden ikiye katla: orta"
 
-msgid "double again: high"
+msgid "double again -> high"
 msgstr "Yeniden ikiye katla: yüksek"
 
-msgid "double again: very high"
+msgid "double again -> very high"
 msgstr "Yeniden ikiye katla: çok yüksek"
 
-msgid "direct quadruple: low"
+msgid "direct quadruple -> low"
 msgstr "Doğrudan: düşük"
 
-msgid "direct quadruple: medium"
+msgid "direct quadruple -> medium"
 msgstr "Doğrudan: orta"
 
-msgid "direct quadruple: high"
+msgid "direct quadruple -> high"
 msgstr "Doğrudan: yüksek"
 
-msgid "direct quadruple: very high"
+msgid "direct quadruple -> very high"
 msgstr "Doğrudan: çok yüksek"
 
 msgid "madVR  Deinterlacing"

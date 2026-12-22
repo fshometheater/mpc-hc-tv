@@ -3464,3 +3464,1431 @@ msgstr "madVR  Tramado"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  Cor e gamma"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "madVR non ten tecla para as estatísticas (Atallos de teclado > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "madVR tamén usa esta tecla, para: %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "MPC-HC tamén usa esta tecla, para: %s"
+
+msgid "%d group"
+msgstr "Grupos: %d"
+
+msgid "%d groups"
+msgstr "Grupos: %d"
+
+msgid "Shift"
+msgstr "Maiús"
+
+msgid "Browse"
+msgstr "Examinar"
+
+msgid "Done"
+msgstr "Feito"
+
+msgid "Programs"
+msgstr "Programas"
+
+msgid "All files"
+msgstr "Todos os ficheiros"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "madVR non aceptou o cambio - non se cambiou nada"
+
+msgid "Profile %d"
+msgstr "Perfil %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s escoller   OK escribir   Atrás cancelar"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s mover   %s%s parte seguinte   OK %s   Atrás saír"
+
+msgid "video"
+msgstr "Vídeo"
+
+msgid "audio"
+msgstr "Audio"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "Axuste de frecuencia: a frecuencia da pantalla segue a película"
+
+msgid "Goes back to the mode from before playback"
+msgstr "Volve ao modo de antes da reprodución"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Direct3D non os pode distinguir por si só de 23,976 Hz e 59,94 Hz"
+
+msgid "Gamut"
+msgstr "Gama"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "CIE 1931 x / y desta cor, medido na pantalla"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "Dille a madVR como está axustada a pantalla, para que as cores saian ben"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "Ignora as curvas de calibración cargadas na tarxeta gráfica, p. ex. por Windows"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "As primarias / a gama ás que está calibrada a pantalla; madVR converte o vídeo a elas"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "A función de transferencia / o gamma aos que está calibrada a pantalla"
+
+msgid "The gamma the display is calibrated to"
+msgstr "A función de transferencia / o gamma aos que está calibrada a pantalla"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "A pantalla cambia entón soa a BT.2020, se pode"
+
+msgid "custom levels"
+msgstr "niveis propios"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "O que espera a pantalla. Mal: o negro vese gris ou desaparece o detalle escuro"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "O nivel que a pantalla mostra como negro: 0 para niveis PC, 16 para niveis TV"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "O nivel que a pantalla mostra como branco: 255 para niveis PC, 235 para niveis TV"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "Os bits por cor que ten de verdade o panel; auto serve para a maioría"
+
+msgid "How 3D video is sent to this display"
+msgstr "Como se envía o vídeo 3D a esta pantalla"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "Se a profundidade do vídeo 3D parece invertida"
+
+msgid "IP control"
+msgstr "Control por IP"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "Para non perder nada mentres se move a lente"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "Non: a reprodución segue en pausa ata que prema reproducir"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "Movemento suave: Mestura fotogramas cando a frecuencia da pantalla non encaixa coa película"
+
+msgid "Makes edges sharper"
+msgstr "Fai os bordos máis nítidos"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "Fai os bordos máis definidos; tamén resalta o gran"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "Iguala canto se enfocan os bordos claros e escuros"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "Fai as liñas máis finas, p. ex. para anime ou vídeo ampliado"
+
+msgid "Brings out fine texture"
+msgstr "Resalta a textura fina"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "Suaviza os bordos que se ven duros de máis tras ampliar"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "Engade gran fino, para que o vídeo ampliado se vexa menos liso"
+
+msgid "A simple, fast sharpening filter"
+msgstr "Un filtro de enfoque sinxelo e rápido"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "Enfoca máis as partes suaves que as que xa son nítidas"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "Evita que as liñas e bordos enfocados engrosen"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "Quita os halos que deixa o enfoque arredor dos bordos"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "Refina a imaxe ampliada para que se pareza máis ao orixinal"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "Non: refinar tras cada paso de ampliación de ~2x (mellor, pero máis lento)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "Canta imaxe cobre a máscara neste lado"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "As mensaxes de madVR, p. ex. as estatísticas"
+
+msgid "How much the lens widens the picture"
+msgstr "Canto ensancha a lente a imaxe"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = sen cambios. Adoita ser mellor axustalo na propia pantalla"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "Cambia a imaxe ao gamma / á función de transferencia escollidos abaixo"
+
+msgid "Desired display gamma / transfer function"
+msgstr "Gamma / función de transferencia desexados da pantalla"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "A forma da curva de escuro a claro; a curva de potencia pura é a habitual"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "Máis alto = tons medios máis escuros; 2,20 é habitual, 2,40 para unha sala escura"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "Para vídeo entrelazado, como gravacións de TV e DVD"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "Cando madVR non sabe se o vídeo está entrelazado"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "madVR examina o vídeo para distinguir película de vídeo"
+
+msgid "force film mode"
+msgstr "forzar modo película"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "Para películas e series gardadas como vídeo entrelazado: recupera os fotogramas orixinais"
+
+msgid "force video mode"
+msgstr "forzar modo vídeo"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "Para vídeo entrelazado de verdade, como deportes e TV en directo"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "Suaviza os chanzos visibles en ceos e outros degradados"
+
+msgid "Default debanding strength"
+msgstr "Intensidade normal contra as bandas"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "Máis alto quita máis bandas, pero tamén máis detalle fino"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "Nos fundidos é onde máis se ven as bandas, por iso teñen intensidade propia"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "Quita os halos arredor dos bordos que veñen no vídeo; non recomendado para anime"
+
+msgid "Not recommended for Anime"
+msgstr "Non recomendado para anime"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "Quita bloques e manchas do vídeo moi comprimido; precisa unha tarxeta gráfica rápida"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "Máis alto vese mellor e consome máis GPU"
+
+msgid "Chroma = the color part of the picture"
+msgstr "Croma = a parte de cor da imaxe"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "Só cando NGU Sharp xa amplía a imaxe"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "Quita ruído e gran; os valores altos tamén custan detalle fino"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "Non = «None» en madVR: simple redondeo, non recomendado"
+
+msgid "Random Dithering"
+msgstr "Tramado aleatorio"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "Con ruído, rápido, sen patróns de tramado"
+
+msgid "Ordered Dithering"
+msgstr "Tramado ordenado"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "Alternativa rápida á difusión de erro"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "Ruído medio, sen patróns de tramado (require GPU DX11)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "Pouco ruído, patróns de tramado leves (require GPU DX11)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "Baixa o ruído de luma, sobe o de croma"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "Oculta os patróns de tramado, pero parece ter máis ruído"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "Nítido ou suave, segundo a variante de abaixo"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic: máis alto é máis nítido, con máis ringing. SoftCubic: máis alto é máis suave"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "4 taps é máis nítido, con máis ringing"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "Nítido, pero pode deixar halos arredor dos bordos (ringing)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "Como Lanczos: algo máis suave, con menos ringing"
+
+msgid "Not recommended: blocky edges"
+msgstr "Non recomendado: bordos en bloques"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "O máis rápido, pero suave e con bordos dentados"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "Faino a lóxica de vídeo da tarxeta gráfica; a calidade depende do controlador"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "Bordos e diagonais lisos, algo máis suave ca Lanczos"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "Quita os halos que o escalado nítido deixa arredor dos bordos"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "Bordos nítidos e limpos con poucos artefactos"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "Reconstrúe os bordos de cor a partir da parte de brillo, máis nítida"
+
+msgid "Processing done by GPU texture units"
+msgstr "Procesado polas unidades de textura da GPU"
+
+msgid "Processing done by GPU video logic"
+msgstr "Procesado pola lóxica de vídeo da GPU"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "Procesado por código propio de sombreadores de píxeles"
+
+msgid "old"
+msgstr "antigo"
+
+msgid "soft"
+msgstr "suave"
+
+msgid "sharp"
+msgstr "nítido"
+
+msgid "sharp AR"
+msgstr "nítido AR"
+
+msgid "Higher is sharper"
+msgstr "Máis alto é máis nítido"
+
+msgid "sharpness: 25"
+msgstr "Nitidez: 25"
+
+msgid "sharpness: 50"
+msgstr "Nitidez: 50"
+
+msgid "sharpness: 75"
+msgstr "Nitidez: 75"
+
+msgid "sharpness: 100"
+msgstr "Nitidez: 100"
+
+msgid "sharpness: 125"
+msgstr "Nitidez: 125"
+
+msgid "sharpness: 150"
+msgstr "Nitidez: 150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "O mellor escalado de madVR: limpo e nítido, pero o que máis GPU consome"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - Calidade: baixo"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - Calidade: medio"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - Calidade: alto"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - Calidade: moi alto"
+
+msgid "Soft, low quality"
+msgstr "Soft - Calidade: baixo"
+
+msgid "Soft, medium quality"
+msgstr "Soft - Calidade: medio"
+
+msgid "Soft, high quality"
+msgstr "Soft - Calidade: alto"
+
+msgid "Soft, very high quality"
+msgstr "Soft - Calidade: moi alto"
+
+msgid "Standard, low quality"
+msgstr "Standard - Calidade: baixo"
+
+msgid "Standard, medium quality"
+msgstr "Standard - Calidade: medio"
+
+msgid "Standard, high quality"
+msgstr "Standard - Calidade: alto"
+
+msgid "Standard, very high quality"
+msgstr "Standard - Calidade: moi alto"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - Calidade: baixo"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - Calidade: medio"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - Calidade: alto"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - Calidade: moi alto"
+
+msgid "Activate SuperRes filter"
+msgstr "Activar filtro SuperRes"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "Enfoca os bordos de cor para igualalos á parte de brillo"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "Liñas limpas e naturais; oculta os bordos dentados da fonte"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "O NGU máis suave: para vídeo con artefactos visibles"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "Entre NGU Soft e NGU Sharp: nítido, pero non artificial"
+
+msgid "The sharpest: for good, clean video"
+msgstr "O máis nítido: para vídeo bo e limpo"
+
+msgid "Upscaling"
+msgstr "Ampliación"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "Menos ringing en bordos moi claros e moi escuros"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "só se o factor de escala é 2.0x (ou maior)"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "só se o factor de escala é 1.5x (ou maior)"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "só se o factor de escala é 1.2x (ou maior)"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "só se o factor de escala é 4.0x (ou maior)"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "só se o factor de escala é 3.0x (ou maior)"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "só se o factor de escala é 2.4x (ou maior)"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "Se a imaxe duplicada aínda é pequena para a pantalla. AR = con filtro anti-ringing"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "Se a imaxe duplicada é grande de máis para a pantalla. AR = con filtro anti-ringing"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "Duplica o ancho e o alto da imaxe. 2.0x: p. ex. 1080p nunha pantalla 4K"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "Catro veces o ancho e o alto. 4.0x: p. ex. 540p nunha pantalla 4K"
+
+msgid "Algorithm quality"
+msgstr "Calidade do algoritmo"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "Para vídeo pequeno nunha pantalla grande, p. ex. SD nunha pantalla 4K"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "Para a parte de cor; precisa duplicar luma en alta ou moi alta"
+
+msgid "Activate doubling / quadrupling"
+msgstr "Activar duplicación / cuadriplicación"
+
+msgid "Quadrupling"
+msgstr "Cuadriplicar"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "Se hai que escalar (máis)"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "Conserva o máximo detalle e nitidez da imaxe grande"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "Máis alto é máis nítido; 2D é máis lento ca 1D"
+
+msgid "1D - strength: 25%"
+msgstr "1D - Intensidade: 25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - Intensidade: 50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - Intensidade: 75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - Intensidade: 100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - Intensidade: 25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - Intensidade: 50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - Intensidade: 75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - Intensidade: 100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "Mantén ben o brillo do detalle fino, pero pode engadir ringing"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "Para SSIM: evita que liñas e bordos engrosen"
+
+msgid "1 line"
+msgstr "1 liña"
+
+msgid "2 lines"
+msgstr "2 liñas"
+
+msgid "3 lines"
+msgstr "3 liñas"
+
+msgid "5 lines"
+msgstr "5 liñas"
+
+msgid "7 lines"
+msgstr "7 liñas"
+
+msgid "10 lines"
+msgstr "10 liñas"
+
+msgid "15 lines"
+msgstr "15 liñas"
+
+msgid "25 lines"
+msgstr "25 liñas"
+
+msgid "50 lines"
+msgstr "50 liñas"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = non se perde imaxe; se non, reduce así as barras negras; 100 % = sen barras negras"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "Para cambios rápidos: o zoom mantense igual polo menos este tempo"
+
+msgid "after every change"
+msgstr "tras cada cambio"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "Cada canto avisa madVR o reprodutor; se non, como moito unha vez neste tempo"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "Move a imaxe a un bordo, para que as dúas barras sexan unha"
+
+msgid "4 lines"
+msgstr "4 liñas"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "Amplía un pouco a imaxe cando só quedan barras finas"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "Omite as barras detectadas, para que subtítulos e zoom sigan a imaxe real"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "Poden mellorar o rendemento cunha pequena perda de calidade"
+
+msgid "Can visibly hurt the picture"
+msgstr "Pode danar a imaxe de forma visible"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "Si = máis rápido, cunha pequena perda de calidade"
+
+msgid "Delay playback start until render queue is full"
+msgstr "Atrasar o inicio ata encher a cola de renderizado"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "Agarda un momento ao inicio, para que os primeiros fotogramas non vaian a saltos"
+
+msgid "Delay playback start after seeking, too"
+msgstr "Atrasar o inicio tamén ao saltar"
+
+msgid "Waits the same way after every jump"
+msgstr "Agarda igual despois de cada salto"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "Activar superposición en xanela (Windows 7 e posteriores)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "Mostra o vídeo nunha superposición por hardware en vez de no escritorio"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "Activar modo exclusivo automático a pantalla completa"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "A pantalla completa, madVR toma toda a pantalla en vez de debuxar nunha xanela"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "Desactivar composición do escritorio (Vista e Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "Só fai algo en Windows Vista e 7"
+
+msgid "while media player is in fullscreen mode"
+msgstr "mentres o reprodutor está a pantalla completa"
+
+msgid "only in fullscreen mode"
+msgstr "só a pantalla completa"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "ao cambiar entre modo exclusivo e xanela"
+
+msgid "while madVR is in exclusive mode"
+msgstr "mentres madVR está en modo exclusivo"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "Usar Direct3D 11 para a presentación (Windows 7 e posteriores)"
+
+msgid "Needed for 10bit output"
+msgstr "Necesario para saída de 10 bits"
+
+msgid "Present a frame for every VSync"
+msgstr "Presentar un fotograma en cada VSync"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "Envía un fotograma en cada refresco, tamén cando a imaxe non cambia"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "Usar un dispositivo aparte para a presentación (Vista e posteriores)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "Pode axudar ou prexudicar segundo a tarxeta gráfica; na dúbida, déixeo en non"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "Usar un dispositivo aparte para o proceso DXVA (Vista e posteriores)"
+
+msgid "CPU queue size"
+msgstr "Tamaño da cola de CPU"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "Fotogramas descodificados listos; máis precisa máis memoria"
+
+msgid "GPU queue size"
+msgstr "Tamaño da cola de GPU"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "Fotogramas listos na tarxeta gráfica; máis precisa máis memoria de vídeo"
+
+msgid "Show seek bar"
+msgstr "Mostrar barra de busca"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "A barra de busca de madVR abaixo na pantalla, para o rato"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "Atrasar 3 segundos o paso ao modo exclusivo"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "Agarda tras pasar a pantalla completa antes de que madVR tome a pantalla"
+
+msgid "Present several frames in advance"
+msgstr "Presentar varios fotogramas por adiantado"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "Os fotogramas entréganse antes, así non se nota un atraso curto"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "Cantos fotogramas se presentan por adiantado"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "Máis: máis seguro contra fotogramas perdidos. Menos: próbeo se hai fallos"
+
+msgid "Number of backbuffers"
+msgstr "Número de backbuffers"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "Cando e como se baleira a GPU (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... tras pasos de render intermedios"
+
+msgid "... after last render step"
+msgstr "... tras o último paso de render"
+
+msgid "... after copy to backbuffer"
+msgstr "... tras copiar ao backbuffer"
+
+msgid "... after D3D presentation"
+msgstr "... tras a presentación D3D"
+
+msgid "don't flush"
+msgstr "non baleirar"
+
+msgid "flush & wait (sleep)"
+msgstr "baleirar e agardar (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "baleirar e agardar (bucle)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "Cando debe rematar o seu traballo a tarxeta gráfica; na dúbida, deixe o valor de madVR"
+
+msgid "Enable stereo 3d playback"
+msgstr "Activar reprodución estéreo 3D"
+
+msgid "Off = 3D films play in 2D"
+msgstr "Non = as películas 3D vense en 2D"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "Con contido 2D: estéreo 3D de Windows en todas as pantallas"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "Cambia o axuste estéreo 3D de Windows ao comezar unha película 2D"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "Con contido 3D: estéreo 3D de Windows en todas as pantallas"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "Cambia o axuste estéreo 3D de Windows ao comezar unha película 3D"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "Restaurar o estéreo 3D de Windows ao pechar o reprodutor"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "Só importa cun dos dous axustes de arriba activado"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "Crear capturas cun factor de zoom propio"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "Non = tan grande como o vídeo na pantalla"
+
+msgid "100% view"
+msgstr "vista ao 100%"
+
+msgid "encoded video size"
+msgstr "tamaño do vídeo codificado"
+
+msgid "50% view"
+msgstr "vista ao 50%"
+
+msgid "200% view"
+msgstr "vista ao 200%"
+
+msgid "300% view"
+msgstr "vista ao 300%"
+
+msgid "400% view"
+msgstr "vista ao 400%"
+
+msgid "800% view"
+msgstr "vista ao 800%"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "Usar escalado de alta calidade - Ampliación da imaxe"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "As capturas teñen tempo: un algoritmo mellor ca ao reproducir"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp con algo de gran"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard con algo de gran"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias con algo de gran"
+
+msgid "Don't draw OSD"
+msgstr "Non debuxar o OSD"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "Non aplicar cor e gamma, calibración, etc."
+
+msgid "Don't draw subtitles"
+msgstr "Non debuxar subtítulos"
+
+msgid "Don't perform artifact removal processing"
+msgstr "Non eliminar artefactos"
+
+msgid "Don't perform image enhancement processing"
+msgstr "Non aplicar melloras de imaxe"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "Non aplicar o refinado da ampliación"
+
+msgid "Don't execute custom shaders"
+msgstr "Non executar sombreadores propios"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "Si = fóra das capturas; a reprodución non cambia"
+
+msgid "Central measurement file folder"
+msgstr "Cartafol central de ficheiros de medición"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "Un cartafol para os ficheiros de medición de madVR, en vez de xunto a cada vídeo"
+
+msgid "Ignore all measurement files"
+msgstr "Ignorar todos os ficheiros de medición"
+
+msgid "Plays as if no video had been measured"
+msgstr "Reproduce coma se non se medise ningún vídeo"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "Usar só se o reprodutor ten o foco do teclado"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "Non = os atallos funcionan tamén con outro programa diante"
+
+msgid "Create freeze report"
+msgstr "Crear informe de bloqueo"
+
+msgid "Open settings dialog"
+msgstr "Abrir a xanela de configuración"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - si / non"
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - borrar estatísticas"
+
+msgid "Seekbar - toggle"
+msgstr "Barra de busca - cambiar"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "Barra de busca - mostrar 5 segundos"
+
+msgid "Source"
+msgstr "Fonte"
+
+msgid "Output levels - toggle"
+msgstr "Niveis de saída - cambiar"
+
+msgid "Source levels - toggle"
+msgstr "Fonte: niveis - cambiar"
+
+msgid "Source black level - increase"
+msgstr "Fonte: nivel de negro - aumentar"
+
+msgid "Source black level - decrease"
+msgstr "Fonte: nivel de negro - reducir"
+
+msgid "Source white level - increase"
+msgstr "Fonte: nivel de branco - aumentar"
+
+msgid "Source white level - decrease"
+msgstr "Fonte: nivel de branco - reducir"
+
+msgid "Source brightness - increase"
+msgstr "Fonte: Brillo - aumentar"
+
+msgid "Source brightness - decrease"
+msgstr "Fonte: Brillo - reducir"
+
+msgid "Source contrast - increase"
+msgstr "Fonte: Contraste - aumentar"
+
+msgid "Source contrast - decrease"
+msgstr "Fonte: Contraste - reducir"
+
+msgid "Source saturation - increase"
+msgstr "Fonte: Saturación - aumentar"
+
+msgid "Source saturation - decrease"
+msgstr "Fonte: Saturación - reducir"
+
+msgid "Source hue - increase"
+msgstr "Fonte: Ton - aumentar"
+
+msgid "Source hue - decrease"
+msgstr "Fonte: Ton - reducir"
+
+msgid "Source color control - reset"
+msgstr "Fonte: control de cor - restablecer"
+
+msgid "Source decoding matrix - toggle"
+msgstr "Fonte: matriz de descodificación - cambiar"
+
+msgid "Source primaries - toggle"
+msgstr "Fonte: Primarias de cor - cambiar"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "Fonte: Primarias de cor - poñer en «EBU/PAL»"
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "Fonte: Primarias de cor - poñer en «BT.709»"
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "Fonte: Primarias de cor - poñer en «SMPTE C»"
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "Fonte: Primarias de cor - poñer en «BT.2020»"
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "Fonte: Primarias de cor - poñer en «DCI-P3»"
+
+msgid "Processing"
+msgstr "Procesado"
+
+msgid "Deinterlacing - toggle"
+msgstr "Desentrelazado - cambiar"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "Desentrelazado: orde de campos - cambiar"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "Desentrelazado: tipo de contido - cambiar"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "Desentrelazado: tipo de contido - poñer en «Película»"
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "Desentrelazado: tipo de contido - poñer en «Vídeo»"
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "Desentrelazado: tipo de contido - poñer en «Detectar automaticamente»"
+
+msgid "Debanding - toggle strength"
+msgstr "Contra bandas: Intensidade - cambiar"
+
+msgid "Debanding - toggle on/off"
+msgstr "Contra bandas - si / non"
+
+msgid "Debanding custom settings - toggle"
+msgstr "Contra bandas: axustes propios - cambiar"
+
+msgid "Deringing - toggle"
+msgstr "Contra ringing - cambiar"
+
+msgid "Deblocking - toggle"
+msgstr "Contra bloques - cambiar"
+
+msgid "Deblocking strength - increase"
+msgstr "Contra bloques: Intensidade - aumentar"
+
+msgid "Deblocking strength - decrease"
+msgstr "Contra bloques: Intensidade - reducir"
+
+msgid "Denoising - toggle"
+msgstr "Redución de ruído - cambiar"
+
+msgid "Denoising strength - increase"
+msgstr "Redución de ruído: Intensidade - aumentar"
+
+msgid "Denoising strength - decrease"
+msgstr "Redución de ruído: Intensidade - reducir"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "Gamma de pantalla desexado: Curva - cambiar"
+
+msgid "Desired display gamma value - increase"
+msgstr "Gamma de pantalla desexado: valor - aumentar"
+
+msgid "Desired display gamma value - decrease"
+msgstr "Gamma de pantalla desexado: valor - reducir"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "Modo exclusivo automático a pantalla completa - activar"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "Modo exclusivo automático a pantalla completa - desactivar"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "Modo exclusivo automático a pantalla completa - desactivar 10 segundos"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "Movemento suave - activar"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "Movemento suave - desactivar"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "Ampliación do croma: Algoritmo - cambiar"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Ampliación do croma: Algoritmo - poñer en «Nearest Neighbor»"
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "Ampliación do croma: Algoritmo - poñer en «Bilinear»"
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "Ampliación do croma: Algoritmo - poñer en «Cubic»"
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "Ampliación do croma: Algoritmo - poñer en «Lanczos»"
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "Ampliación do croma: Algoritmo - poñer en «Spline»"
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "Ampliación do croma: Algoritmo - poñer en «Jinc»"
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "Ampliación do croma: Algoritmo - poñer en «NGU»"
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "Ampliación do croma: parámetro do algoritmo - aumentar"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "Ampliación do croma: parámetro do algoritmo - reducir"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "Ampliación do croma: filtro anti-ringing - si / non"
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "Ampliación da imaxe: Algoritmo - cambiar"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Ampliación da imaxe: Algoritmo - poñer en «Nearest Neighbor»"
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "Ampliación da imaxe: Algoritmo - poñer en «Bilinear»"
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "Ampliación da imaxe: Algoritmo - poñer en «DXVA2»"
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "Ampliación da imaxe: Algoritmo - poñer en «Cubic»"
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "Ampliación da imaxe: Algoritmo - poñer en «Lanczos»"
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "Ampliación da imaxe: Algoritmo - poñer en «Spline»"
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "Ampliación da imaxe: Algoritmo - poñer en «Jinc»"
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "Ampliación da imaxe: parámetro do algoritmo - aumentar"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "Ampliación da imaxe: parámetro do algoritmo - reducir"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "Ampliación da imaxe: filtro anti-ringing - si / non"
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "Ampliación da imaxe: Escalar en luz sigmoidal - si / non"
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "Redución da imaxe: Algoritmo - cambiar"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Redución da imaxe: Algoritmo - poñer en «Nearest Neighbor»"
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "Redución da imaxe: Algoritmo - poñer en «Bilinear»"
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "Redución da imaxe: Algoritmo - poñer en «DXVA2»"
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "Redución da imaxe: Algoritmo - poñer en «Cubic»"
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "Redución da imaxe: Algoritmo - poñer en «Lanczos»"
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "Redución da imaxe: Algoritmo - poñer en «Spline»"
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "Redución da imaxe: parámetro do algoritmo - aumentar"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "Redución da imaxe: parámetro do algoritmo - reducir"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "Redución da imaxe: filtro anti-ringing - si / non"
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "Redución da imaxe: Escalar en luz lineal - si / non"
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "Cambio de modo de pantalla - si / non"
+
+msgid "Display bitdepth - toggle"
+msgstr "Pantalla: Profundidade de bits - cambiar"
+
+msgid "Dithering - toggle on/off"
+msgstr "Tramado - si / non"
+
+msgid "Other"
+msgstr "Outros"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "Xirar o vídeo 90° á dereita"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "Xirar o vídeo 90° á esquerda"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - si / non"
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT: pantalla dividida - si / non"
+
+msgid "Take raw screenshot"
+msgstr "Facer captura sen procesar"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "Como se mostra o vídeo HDR: mapeamento de tons ou enviado á pantalla"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "A que está calibrada a pantalla, para que as cores saian ben"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "Que é a pantalla: niveis, profundidade de bits, 3D, control do proxector"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "Mestura fotogramas cando a frecuencia da pantalla non encaixa coa película"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "Enfoca a imaxe despois de ampliala"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "Enfoca a imaxe no seu tamaño orixinal, antes de escalar"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "Barras negras: detectar, recortar ou quitar con zoom"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "Pantallas con máscara, lentes anamórficas e memorias de lente"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "Repara defectos do vídeo: bandas, ringing, compresión, ruído"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "Como se amplía a parte de cor, gardada a menor resolución"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "Como se amplía a imaxe cando é menor ca a pantalla"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "Como se reduce a imaxe cando é maior ca a pantalla"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "Oculta erros de redondeo, para que os degradados sexan suaves"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "Brillo, contraste, saturación, ton e gamma desta pantalla"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "Se a frecuencia da pantalla segue a película, e que modos pode usar madVR"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "Aforra GPU onde menos se nota"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "Como debuxa madVR na pantalla e cantos fotogramas ten listos"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "Úsase en xanela, e a pantalla completa co modo exclusivo desactivado"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "Úsase a pantalla completa co modo exclusivo automático activado (Axustes xerais)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "Películas 3D e o axuste estéreo 3D de Windows"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "Como se ven as capturas feitas con madVR"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "Ficheiros de medición de madVR, feitos para o mapeamento de tons HDR"
+
+msgid "Keys for madVR's own actions"
+msgstr "Teclas para as accións de madVR"
+
+msgid "madVR  General settings"
+msgstr "madVR  Axustes xerais"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  Modo xanela"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  Modo exclusivo"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  Estéreo 3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  Capturas"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  Ficheiros e cartafoles"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  Atallos de teclado"
+
+msgid "OK: set or clear the key"
+msgstr "OK: poñer ou borrar a tecla"
+
+msgid "madVR can't use this key"
+msgstr "madVR non pode usar esta tecla"
+
+msgid "Press a key, OK clears it..."
+msgstr "Prema unha tecla, OK bórraa..."
+
+msgid "Clear the folder"
+msgstr "Baleirar o cartafol"
+
+msgid "Measurement files are next to each video again"
+msgstr "Os ficheiros de medición volven estar xunto a cada vídeo"
+
+msgid "Devices"
+msgstr "Dispositivos"
+
+msgid "General settings"
+msgstr "Axustes xerais"
+
+msgid "Windowed mode"
+msgstr "Modo xanela"
+
+msgid "Exclusive mode"
+msgstr "Modo exclusivo"
+
+msgid "Stereo 3d"
+msgstr "Estéreo 3D"
+
+msgid "Screenshots"
+msgstr "Capturas"
+
+msgid "Configuration"
+msgstr "Configuración"
+
+msgid "Files & folders"
+msgstr "Ficheiros e cartafoles"
+
+msgid "Keyboard shortcuts"
+msgstr "Atallos de teclado"
+
+msgid "Profiles"
+msgstr "Perfís"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "Varios xogos de valores para as mesmas páxinas de madVR, escollidos por regras ou á man"
+
+msgid "Statistics"
+msgstr "Estatísticas"
+
+msgid "No key set"
+msgstr "Sen tecla"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "As estatísticas de madVR sobre a imaxe: que está a facer agora"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "Todos os axustes de madVR, na súa propia xanela"
+
+msgid "A name is needed"
+msgstr "Fai falta un nome"
+
+msgid "Another profile group has this name"
+msgstr "Outro grupo de perfís ten este nome"
+
+msgid "Another profile has this name"
+msgstr "Outro perfil ten este nome"
+
+msgid "Create profile group"
+msgstr "Crear grupo de perfís"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "Escolla as páxinas de madVR que terán varios xogos de valores"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "Activo agora. OK: os seus axustes, duplicar ou eliminar"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK: activalo, os seus axustes, duplicar ou eliminar"
+
+msgid "Add profile"
+msgstr "Engadir perfil"
+
+msgid "Starts as a copy of the active profile"
+msgstr "Comeza como copia do perfil activo"
+
+msgid "Auto select the profile"
+msgstr "Escoller o perfil automaticamente"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "Segundo as regras de abaixo; se activa un perfil á man, desactívase"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "Regras de escolla automática (cámbianse na xanela de madVR)"
+
+msgid "Pages in this group"
+msgstr "Páxinas deste grupo"
+
+msgid "Profile group name"
+msgstr "Nome do grupo de perfís"
+
+msgid "OK: another name"
+msgstr "OK: outro nome"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "Atallo de teclado para cambiar de perfil"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "Prema OK outra vez para eliminar o grupo e os seus perfís"
+
+msgid "Delete profile group"
+msgstr "Eliminar grupo de perfís"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "As páxinas conservan os axustes do perfil activo"
+
+msgid "Active now"
+msgstr "Activo agora"
+
+msgid "Activate this profile"
+msgstr "Activar este perfil"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "En vez do que escollen as regras, ata volver activar a escolla automática"
+
+msgid "madVR changes to it right away"
+msgstr "madVR cambia a el axiña"
+
+msgid "Keep this profile active"
+msgstr "Manter activo este perfil"
+
+msgid "Its settings"
+msgstr "Os seus axustes"
+
+msgid "Changes show right away"
+msgstr "Os cambios vense axiña"
+
+msgid "Changes show when this profile is active"
+msgstr "Os cambios vense cando este perfil está activo"
+
+msgid "in madVR's window"
+msgstr "na xanela de madVR"
+
+msgid "Profile"
+msgstr "Perfil"
+
+msgid "Profile name"
+msgstr "Nome do perfil"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK: outro nome; as regras deste grupo ségueno"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "Atallo de teclado para activar este perfil"
+
+msgid "Command line when activated"
+msgstr "Comando ao activar"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "Liña de comandos que se executa ao activar este perfil"
+
+msgid "Command line when deactivated"
+msgstr "Comando ao desactivar"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "Liña de comandos que se executa ao desactivar este perfil"
+
+msgid "Duplicate profile"
+msgstr "Duplicar perfil"
+
+msgid "Starts as a copy of this profile"
+msgstr "Comeza como copia deste perfil"
+
+msgid "Press OK again to delete this profile"
+msgstr "Prema OK outra vez para eliminar este perfil"
+
+msgid "Delete profile"
+msgstr "Eliminar perfil"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "As regras deste grupo úsano: cámbieas na xanela de madVR"
+
+msgid "Its settings are lost"
+msgstr "Pérdense os seus axustes"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "Despois: un nome para o seu primeiro perfil, que recibe os axustes actuais"
+
+msgid "A real keyboard can be used too"
+msgstr "Tamén se pode usar un teclado real"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "Un programa e as súas opcións. Examinar escolle o programa; tamén se pode usar un teclado real"
+
+msgid "Type a name"
+msgstr "Escribir un nome"
+
+msgid "Movies"
+msgstr "Películas"
+
+msgid "TV series"
+msgstr "Series"
+
+msgid "Sports"
+msgstr "Deportes"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Day"
+msgstr "Día"
+
+msgid "Night"
+msgstr "Noite"
+
+msgid "Best quality"
+msgstr "Mellor calidade"
+
+msgid "Create profile group: which pages?"
+msgstr "Crear grupo de perfís: que páxinas?"
+
+msgid "Name of the new profile"
+msgstr "Nome do novo perfil"
+
+msgid "madVR  Profiles"
+msgstr "madVR  Perfís"
+
+msgid "PLAYBACK"
+msgstr "REPRODUCIÓN"
+
+msgid "General"
+msgstr "Xeral"
+
+msgid "flush"
+msgstr "baleirar"
+
+msgid "enable"
+msgstr "activar"
+
+msgid "disable"
+msgstr "desactivar"
+
+msgid "Space"
+msgstr "Espazo"
+
+msgid "Delete"
+msgstr "Eliminar"

@@ -3464,3 +3464,1431 @@ msgstr "madVR  ਡਿਦਰਿੰਗ"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  ਰੰਗ ਅਤੇ ਗਾਮਾ"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "madVR ਕੋਲ ਅੰਕੜਿਆਂ ਲਈ ਕੋਈ ਕੁੰਜੀ ਨਹੀਂ (ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "madVR ਵੀ ਇਹ ਕੁੰਜੀ ਵਰਤਦਾ ਹੈ: %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "MPC-HC ਵੀ ਇਹ ਕੁੰਜੀ ਵਰਤਦਾ ਹੈ: %s"
+
+msgid "%d group"
+msgstr "ਗਰੁੱਪ: %d"
+
+msgid "%d groups"
+msgstr "ਗਰੁੱਪ: %d"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Browse"
+msgstr "ਬ੍ਰਾਊਜ਼"
+
+msgid "Done"
+msgstr "ਹੋ ਗਿਆ"
+
+msgid "Programs"
+msgstr "ਪ੍ਰੋਗਰਾਮ"
+
+msgid "All files"
+msgstr "ਸਾਰੀਆਂ ਫ਼ਾਈਲਾਂ"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "madVR ਨੇ ਤਬਦੀਲੀ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤੀ - ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ"
+
+msgid "Profile %d"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s ਚੁਣੋ   OK ਲਿਖੋ   ਪਿੱਛੇ ਰੱਦ"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s ਹਿਲਾਓ   %s%s ਅਗਲਾ ਹਿੱਸਾ   OK %s   ਪਿੱਛੇ ਬੰਦ"
+
+msgid "video"
+msgstr "ਵੀਡੀਓ"
+
+msgid "audio"
+msgstr "ਆਡੀਓ"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "ਫ਼੍ਰੇਮ ਮਿਲਾਨ: ਡਿਸਪਲੇ ਦੀ ਰਿਫ੍ਰੈਸ਼ ਦਰ ਫ਼ਿਲਮ ਦੇ ਨਾਲ ਚੱਲਦੀ ਹੈ"
+
+msgid "Goes back to the mode from before playback"
+msgstr "ਪਲੇਬੈਕ ਤੋਂ ਪਹਿਲਾਂ ਵਾਲੇ ਮੋਡ 'ਤੇ ਵਾਪਸ ਜਾਂਦਾ ਹੈ"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Direct3D ਆਪਣੇ ਆਪ ਇਹਨਾਂ ਨੂੰ 23.976 Hz ਅਤੇ 59.94 Hz ਤੋਂ ਵੱਖ ਨਹੀਂ ਕਰ ਸਕਦਾ"
+
+msgid "Gamut"
+msgstr "ਗੈਮਟ"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "ਇਸ ਰੰਗ ਦਾ CIE 1931 x / y, ਡਿਸਪਲੇ 'ਤੇ ਮਾਪਿਆ"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "madVR ਨੂੰ ਡਿਸਪਲੇ ਦੀ ਸੈਟਿੰਗ ਦੱਸਦਾ ਹੈ, ਤਾਂ ਜੋ ਰੰਗ ਸਹੀ ਆਉਣ"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਵਿੱਚ ਲੋਡ ਕੀਤੇ ਕੈਲੀਬ੍ਰੇਸ਼ਨ ਕਰਵ ਅਣਡਿੱਠ ਕਰਦਾ ਹੈ, ਜਿਵੇਂ Windows ਦੇ"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "ਪ੍ਰਾਇਮਰੀ / ਗੈਮਟ ਜਿਸ 'ਤੇ ਡਿਸਪਲੇ ਕੈਲੀਬ੍ਰੇਟ ਹੈ; madVR ਵੀਡੀਓ ਨੂੰ ਇਸ ਵਿੱਚ ਬਦਲਦਾ ਹੈ"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "ਟ੍ਰਾਂਸਫਰ ਫੰਕਸ਼ਨ / ਗਾਮਾ ਜਿਸ 'ਤੇ ਡਿਸਪਲੇ ਕੈਲੀਬ੍ਰੇਟ ਹੈ"
+
+msgid "The gamma the display is calibrated to"
+msgstr "ਟ੍ਰਾਂਸਫਰ ਫੰਕਸ਼ਨ / ਗਾਮਾ ਜਿਸ 'ਤੇ ਡਿਸਪਲੇ ਕੈਲੀਬ੍ਰੇਟ ਹੈ"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "ਜੇ ਹੋ ਸਕੇ ਤਾਂ ਡਿਸਪਲੇ ਆਪਣੇ ਆਪ BT.2020 'ਤੇ ਚਲਾ ਜਾਂਦਾ ਹੈ"
+
+msgid "custom levels"
+msgstr "ਆਪਣੇ ਪੱਧਰ"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "ਡਿਸਪਲੇ ਕੀ ਉਮੀਦ ਕਰਦਾ ਹੈ। ਗਲਤ: ਕਾਲਾ ਸਲੇਟੀ ਦਿਸਦਾ ਹੈ, ਜਾਂ ਗੂੜ੍ਹੇ ਵੇਰਵੇ ਗਾਇਬ"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "ਪੱਧਰ ਜੋ ਡਿਸਪਲੇ ਕਾਲਾ ਦਿਖਾਉਂਦਾ ਹੈ: ਪੀਸੀ ਪੱਧਰਾਂ ਲਈ 0, ਟੀਵੀ ਲਈ 16"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "ਪੱਧਰ ਜੋ ਡਿਸਪਲੇ ਚਿੱਟਾ ਦਿਖਾਉਂਦਾ ਹੈ: ਪੀਸੀ ਪੱਧਰਾਂ ਲਈ 255, ਟੀਵੀ ਲਈ 235"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "ਪੈਨਲ ਦੇ ਅਸਲ ਪ੍ਰਤੀ-ਰੰਗ ਬਿੱਟ; ਬਹੁਤਿਆਂ ਲਈ ਆਟੋ ਸਹੀ ਹੈ"
+
+msgid "How 3D video is sent to this display"
+msgstr "3D ਵੀਡੀਓ ਇਸ ਡਿਸਪਲੇ ਨੂੰ ਕਿਵੇਂ ਭੇਜੀ ਜਾਂਦੀ ਹੈ"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "ਜੇ 3D ਵੀਡੀਓ ਦੀ ਡੂੰਘਾਈ ਉਲਟੀ ਦਿਸੇ"
+
+msgid "IP control"
+msgstr "IP ਕੰਟਰੋਲ"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "ਤਾਂ ਜੋ ਲੈਂਜ਼ ਹਿੱਲਣ ਵੇਲੇ ਕੁਝ ਨਾ ਖੁੰਝੇ"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "ਬੰਦ: ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਪਲੇ ਨਹੀਂ ਦਬਾਉਂਦੇ, ਰੁਕਿਆ ਰਹਿੰਦਾ ਹੈ"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "ਨਿਰਵਿਘਨ ਗਤੀ: ਰਿਫ੍ਰੈਸ਼ ਦਰ ਫ਼ਿਲਮ ਨਾਲ ਨਾ ਮਿਲੇ ਤਾਂ ਫ਼੍ਰੇਮ ਮਿਲਾਉਂਦਾ ਹੈ"
+
+msgid "Makes edges sharper"
+msgstr "ਕਿਨਾਰੇ ਹੋਰ ਤਿੱਖੇ ਕਰਦਾ ਹੈ"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "ਕਿਨਾਰੇ ਹੋਰ ਸਾਫ਼ ਕਰਦਾ ਹੈ; ਫ਼ਿਲਮ ਦੇ ਦਾਣੇ ਵੀ ਉਭਾਰਦਾ ਹੈ"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "ਚਮਕਦਾਰ ਅਤੇ ਗੂੜ੍ਹੇ ਕਿਨਾਰਿਆਂ ਦੀ ਤਿੱਖਾਪਣ ਬਰਾਬਰ ਕਰਦਾ ਹੈ"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "ਲਾਈਨਾਂ ਪਤਲੀਆਂ ਕਰਦਾ ਹੈ, ਜਿਵੇਂ ਐਨੀਮੇ ਜਾਂ ਵੱਡੀ ਕੀਤੀ ਵੀਡੀਓ ਲਈ"
+
+msgid "Brings out fine texture"
+msgstr "ਬਾਰੀਕ ਬਣਤਰ ਉਭਾਰਦਾ ਹੈ"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "ਵੱਡਾ ਕਰਨ ਤੋਂ ਬਾਅਦ ਬਹੁਤ ਸਖ਼ਤ ਕਿਨਾਰੇ ਨਰਮ ਕਰਦਾ ਹੈ"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "ਬਾਰੀਕ ਦਾਣੇ ਜੋੜਦਾ ਹੈ, ਤਾਂ ਜੋ ਵੱਡੀ ਕੀਤੀ ਵੀਡੀਓ ਘੱਟ ਮੁਲਾਇਮ ਲੱਗੇ"
+
+msgid "A simple, fast sharpening filter"
+msgstr "ਸਾਦਾ, ਤੇਜ਼ ਤਿੱਖਾ ਕਰਨ ਵਾਲਾ ਫਿਲਟਰ"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "ਪਹਿਲਾਂ ਤੋਂ ਤਿੱਖੇ ਹਿੱਸਿਆਂ ਨਾਲੋਂ ਨਰਮ ਹਿੱਸੇ ਵੱਧ ਤਿੱਖੇ ਕਰਦਾ ਹੈ"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "ਤਿੱਖੀਆਂ ਲਾਈਨਾਂ ਅਤੇ ਕਿਨਾਰੇ ਮੋਟੇ ਨਹੀਂ ਹੋਣ ਦਿੰਦਾ"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "ਤਿੱਖਾ ਕਰਨ ਨਾਲ ਕਿਨਾਰਿਆਂ ਦੁਆਲੇ ਬਣੇ ਪਰਛਾਵੇਂ ਹਟਾਉਂਦਾ ਹੈ"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "ਵੱਡੀ ਕੀਤੀ ਤਸਵੀਰ ਨੂੰ ਅਸਲ ਦੇ ਹੋਰ ਨੇੜੇ ਲਿਆਉਂਦਾ ਹੈ"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "ਬੰਦ: ਹਰ ~2x ਵਾਧੇ ਤੋਂ ਬਾਅਦ ਸੁਧਾਰੋ (ਬਿਹਤਰ, ਪਰ ਹੌਲੀ)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "ਇਸ ਪਾਸੇ ਮਾਸਕ ਤਸਵੀਰ ਦਾ ਕਿੰਨਾ ਹਿੱਸਾ ਢੱਕਦਾ ਹੈ"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "madVR ਦੇ ਆਪਣੇ ਸੁਨੇਹੇ, ਜਿਵੇਂ ਅੰਕੜੇ"
+
+msgid "How much the lens widens the picture"
+msgstr "ਲੈਂਜ਼ ਤਸਵੀਰ ਨੂੰ ਕਿੰਨਾ ਚੌੜਾ ਕਰਦਾ ਹੈ"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ। ਆਮ ਤੌਰ 'ਤੇ ਡਿਸਪਲੇ 'ਤੇ ਹੀ ਸੈੱਟ ਕਰਨਾ ਵਧੀਆ"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "ਤਸਵੀਰ ਨੂੰ ਹੇਠਾਂ ਚੁਣੇ ਗਾਮਾ / ਟ੍ਰਾਂਸਫਰ ਫੰਕਸ਼ਨ ਵਿੱਚ ਬਦਲਦਾ ਹੈ"
+
+msgid "Desired display gamma / transfer function"
+msgstr "ਚਾਹੀਦਾ ਡਿਸਪਲੇ ਗਾਮਾ / ਟ੍ਰਾਂਸਫਰ ਫੰਕਸ਼ਨ"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "ਗੂੜ੍ਹੇ ਤੋਂ ਚਮਕਦਾਰ ਤੱਕ ਕਰਵ ਦਾ ਆਕਾਰ; ਆਮ ਤੌਰ 'ਤੇ ਸ਼ੁੱਧ ਪਾਵਰ ਕਰਵ"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "ਵੱਧ = ਵਿਚਕਾਰਲੇ ਟੋਨ ਗੂੜ੍ਹੇ; ਆਮ 2.20, ਹਨੇਰੇ ਕਮਰੇ ਲਈ 2.40"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "ਇੰਟਰਲੇਸਡ ਵੀਡੀਓ ਲਈ, ਜਿਵੇਂ ਟੀਵੀ ਰਿਕਾਰਡਿੰਗ ਅਤੇ DVD"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "ਜਦੋਂ madVR ਨੂੰ ਪਤਾ ਨਾ ਲੱਗੇ ਕਿ ਵੀਡੀਓ ਇੰਟਰਲੇਸਡ ਹੈ"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "ਫ਼ਿਲਮ ਅਤੇ ਵੀਡੀਓ ਵੱਖ ਕਰਨ ਲਈ madVR ਤਸਵੀਰ ਦੇਖਦਾ ਹੈ"
+
+msgid "force film mode"
+msgstr "ਫ਼ਿਲਮ ਮੋਡ ਲਾਜ਼ਮੀ ਕਰੋ"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "ਇੰਟਰਲੇਸਡ ਰੱਖੀਆਂ ਫ਼ਿਲਮਾਂ ਅਤੇ ਲੜੀਵਾਰਾਂ ਲਈ: ਅਸਲ ਫ਼੍ਰੇਮ ਵਾਪਸ ਲਿਆਉਂਦਾ ਹੈ"
+
+msgid "force video mode"
+msgstr "ਵੀਡੀਓ ਮੋਡ ਲਾਜ਼ਮੀ ਕਰੋ"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "ਅਸਲ ਇੰਟਰਲੇਸਡ ਵੀਡੀਓ ਲਈ, ਜਿਵੇਂ ਖੇਡਾਂ ਅਤੇ ਲਾਈਵ ਟੀਵੀ"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "ਅਸਮਾਨ ਅਤੇ ਹੋਰ ਰੰਗ ਢਲਾਣਾਂ ਵਿੱਚ ਦਿਸਦੇ ਪੌਡੇ ਮੁਲਾਇਮ ਕਰਦਾ ਹੈ"
+
+msgid "Default debanding strength"
+msgstr "ਬੈਂਡਿੰਗ ਹਟਾਉਣ ਦੀ ਡਿਫੌਲਟ ਤਾਕਤ"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "ਵੱਧ ਨਾਲ ਵੱਧ ਬੈਂਡਿੰਗ ਹਟਦੀ ਹੈ, ਪਰ ਬਾਰੀਕ ਵੇਰਵੇ ਵੀ"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "ਫੇਡ ਵੇਲੇ ਬੈਂਡਿੰਗ ਸਭ ਤੋਂ ਵੱਧ ਦਿਸਦੀ ਹੈ, ਇਸ ਲਈ ਵੱਖਰੀ ਤਾਕਤ ਹੈ"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "ਵੀਡੀਓ ਵਿੱਚ ਹੀ ਮੌਜੂਦ ਕਿਨਾਰਿਆਂ ਦੇ ਪਰਛਾਵੇਂ ਹਟਾਉਂਦਾ ਹੈ; ਐਨੀਮੇ ਲਈ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ"
+
+msgid "Not recommended for Anime"
+msgstr "ਐਨੀਮੇ ਲਈ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "ਬਹੁਤ ਸੰਕੁਚਿਤ ਵੀਡੀਓ ਦੇ ਬਲਾਕ ਅਤੇ ਧੱਬੇ ਹਟਾਉਂਦਾ ਹੈ; ਤੇਜ਼ ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਚਾਹੀਦਾ ਹੈ"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "ਵੱਧ ਬਿਹਤਰ ਦਿਸਦਾ ਹੈ ਅਤੇ ਵੱਧ GPU ਲੈਂਦਾ ਹੈ"
+
+msgid "Chroma = the color part of the picture"
+msgstr "ਕ੍ਰੋਮਾ = ਤਸਵੀਰ ਦਾ ਰੰਗ ਵਾਲਾ ਹਿੱਸਾ"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "ਸਿਰਫ਼ ਜਦੋਂ NGU Sharp ਪਹਿਲਾਂ ਹੀ ਤਸਵੀਰ ਵੱਡੀ ਕਰਦਾ ਹੈ"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "ਸ਼ੋਰ ਅਤੇ ਫ਼ਿਲਮ ਦੇ ਦਾਣੇ ਹਟਾਉਂਦਾ ਹੈ; ਵੱਧ ਮੁੱਲ ਬਾਰੀਕ ਵੇਰਵੇ ਵੀ ਲੈ ਜਾਂਦੇ ਹਨ"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "ਬੰਦ = madVR ਦਾ \"None\": ਸਾਦਾ ਰਾਊਂਡਿੰਗ, ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ"
+
+msgid "Random Dithering"
+msgstr "ਬੇਤਰਤੀਬ ਡਿਦਰਿੰਗ"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "ਸ਼ੋਰ ਵਾਲਾ, ਤੇਜ਼, ਡਿਦਰ ਨਮੂਨੇ ਨਹੀਂ"
+
+msgid "Ordered Dithering"
+msgstr "ਤਰਤੀਬਵਾਰ ਡਿਦਰਿੰਗ"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "ਐਰਰ ਡਿਫਿਊਜ਼ਨ ਦਾ ਤੇਜ਼ ਬਦਲ"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "ਦਰਮਿਆਨਾ ਸ਼ੋਰ, ਡਿਦਰ ਨਮੂਨੇ ਨਹੀਂ (DX11 GPU ਚਾਹੀਦਾ)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "ਘੱਟ ਸ਼ੋਰ, ਹਲਕੇ ਡਿਦਰ ਨਮੂਨੇ (DX11 GPU ਚਾਹੀਦਾ)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "ਲੂਮਾ ਸ਼ੋਰ ਘਟਾਉਂਦਾ ਹੈ, ਕ੍ਰੋਮਾ ਸ਼ੋਰ ਵਧਾਉਂਦਾ ਹੈ"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "ਡਿਦਰ ਨਮੂਨੇ ਲੁਕਾਉਂਦਾ ਹੈ, ਪਰ ਵੱਧ ਸ਼ੋਰ ਵਾਲਾ ਲੱਗਦਾ ਹੈ"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "ਹੇਠਲੀ ਕਿਸਮ ਮੁਤਾਬਕ ਤਿੱਖਾ ਜਾਂ ਨਰਮ"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic: ਵੱਧ ਤਿੱਖਾ, ਵੱਧ ਰਿੰਗਿੰਗ। SoftCubic: ਵੱਧ ਨਰਮ"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "4 taps ਵੱਧ ਤਿੱਖਾ, ਵੱਧ ਰਿੰਗਿੰਗ"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "ਤਿੱਖਾ, ਪਰ ਕਿਨਾਰਿਆਂ ਦੁਆਲੇ ਪਰਛਾਵੇਂ ਛੱਡ ਸਕਦਾ ਹੈ (ਰਿੰਗਿੰਗ)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "Lanczos ਵਰਗਾ: ਥੋੜ੍ਹਾ ਨਰਮ, ਘੱਟ ਰਿੰਗਿੰਗ"
+
+msgid "Not recommended: blocky edges"
+msgstr "ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ: ਬਲਾਕਾਂ ਵਾਲੇ ਕਿਨਾਰੇ"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "ਸਭ ਤੋਂ ਤੇਜ਼, ਪਰ ਨਰਮ ਅਤੇ ਦੰਦੇਦਾਰ ਕਿਨਾਰੇ"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਦਾ ਵੀਡੀਓ ਤਰਕ ਕਰਦਾ ਹੈ; ਗੁਣਵੱਤਾ ਡਰਾਈਵਰ 'ਤੇ ਨਿਰਭਰ"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "ਮੁਲਾਇਮ ਕਿਨਾਰੇ ਅਤੇ ਤਿਰਛੀਆਂ ਲਾਈਨਾਂ, Lanczos ਤੋਂ ਥੋੜ੍ਹਾ ਨਰਮ"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "ਤਿੱਖੀ ਸਕੇਲਿੰਗ ਦੇ ਕਿਨਾਰਿਆਂ ਦੁਆਲੇ ਛੱਡੇ ਪਰਛਾਵੇਂ ਹਟਾਉਂਦਾ ਹੈ"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "ਤਿੱਖੇ, ਸਾਫ਼ ਕਿਨਾਰੇ, ਘੱਟ ਨੁਕਸ"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "ਤਸਵੀਰ ਦੇ ਵੱਧ ਤਿੱਖੇ ਚਮਕ ਵਾਲੇ ਹਿੱਸੇ ਤੋਂ ਰੰਗ ਦੇ ਕਿਨਾਰੇ ਮੁੜ ਬਣਾਉਂਦਾ ਹੈ"
+
+msgid "Processing done by GPU texture units"
+msgstr "GPU ਟੈਕਸਚਰ ਯੂਨਿਟਾਂ ਨਾਲ ਪ੍ਰੋਸੈਸਿੰਗ"
+
+msgid "Processing done by GPU video logic"
+msgstr "GPU ਵੀਡੀਓ ਤਰਕ ਨਾਲ ਪ੍ਰੋਸੈਸਿੰਗ"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "ਆਪਣੇ ਪਿਕਸਲ ਸ਼ੇਡਰ ਕੋਡ ਨਾਲ ਪ੍ਰੋਸੈਸਿੰਗ"
+
+msgid "old"
+msgstr "ਪੁਰਾਣਾ"
+
+msgid "soft"
+msgstr "ਨਰਮ"
+
+msgid "sharp"
+msgstr "ਤਿੱਖਾ"
+
+msgid "sharp AR"
+msgstr "ਤਿੱਖਾ AR"
+
+msgid "Higher is sharper"
+msgstr "ਵੱਧ ਵੱਧ ਤਿੱਖਾ ਹੈ"
+
+msgid "sharpness: 25"
+msgstr "ਤਿੱਖਾਪਣ: 25"
+
+msgid "sharpness: 50"
+msgstr "ਤਿੱਖਾਪਣ: 50"
+
+msgid "sharpness: 75"
+msgstr "ਤਿੱਖਾਪਣ: 75"
+
+msgid "sharpness: 100"
+msgstr "ਤਿੱਖਾਪਣ: 100"
+
+msgid "sharpness: 125"
+msgstr "ਤਿੱਖਾਪਣ: 125"
+
+msgid "sharpness: 150"
+msgstr "ਤਿੱਖਾਪਣ: 150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "madVR ਦੀ ਸਭ ਤੋਂ ਵਧੀਆ ਸਕੇਲਿੰਗ: ਸਾਫ਼ ਅਤੇ ਤਿੱਖੀ, ਪਰ ਸਭ ਤੋਂ ਵੱਧ GPU ਲੈਂਦੀ ਹੈ"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - ਗੁਣਵੱਤਾ: ਘੱਟ"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - ਗੁਣਵੱਤਾ: ਦਰਮਿਆਨਾ"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - ਗੁਣਵੱਤਾ: ਉੱਚਾ"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - ਗੁਣਵੱਤਾ: ਬਹੁਤ ਉੱਚ"
+
+msgid "Soft, low quality"
+msgstr "Soft - ਗੁਣਵੱਤਾ: ਘੱਟ"
+
+msgid "Soft, medium quality"
+msgstr "Soft - ਗੁਣਵੱਤਾ: ਦਰਮਿਆਨਾ"
+
+msgid "Soft, high quality"
+msgstr "Soft - ਗੁਣਵੱਤਾ: ਉੱਚਾ"
+
+msgid "Soft, very high quality"
+msgstr "Soft - ਗੁਣਵੱਤਾ: ਬਹੁਤ ਉੱਚ"
+
+msgid "Standard, low quality"
+msgstr "Standard - ਗੁਣਵੱਤਾ: ਘੱਟ"
+
+msgid "Standard, medium quality"
+msgstr "Standard - ਗੁਣਵੱਤਾ: ਦਰਮਿਆਨਾ"
+
+msgid "Standard, high quality"
+msgstr "Standard - ਗੁਣਵੱਤਾ: ਉੱਚਾ"
+
+msgid "Standard, very high quality"
+msgstr "Standard - ਗੁਣਵੱਤਾ: ਬਹੁਤ ਉੱਚ"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - ਗੁਣਵੱਤਾ: ਘੱਟ"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - ਗੁਣਵੱਤਾ: ਦਰਮਿਆਨਾ"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - ਗੁਣਵੱਤਾ: ਉੱਚਾ"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - ਗੁਣਵੱਤਾ: ਬਹੁਤ ਉੱਚ"
+
+msgid "Activate SuperRes filter"
+msgstr "SuperRes ਫਿਲਟਰ ਚਾਲੂ ਕਰੋ"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "ਰੰਗ ਦੇ ਕਿਨਾਰੇ ਚਮਕ ਵਾਲੇ ਹਿੱਸੇ ਨਾਲ ਮਿਲਾ ਕੇ ਤਿੱਖੇ ਕਰਦਾ ਹੈ"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "ਸਾਫ਼, ਕੁਦਰਤੀ ਲਾਈਨਾਂ; ਸਰੋਤ ਦੇ ਦੰਦੇਦਾਰ ਕਿਨਾਰੇ ਲੁਕਾਉਂਦਾ ਹੈ"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "ਸਭ ਤੋਂ ਨਰਮ NGU: ਦਿਸਦੇ ਨੁਕਸਾਂ ਵਾਲੀ ਵੀਡੀਓ ਲਈ"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "NGU Soft ਅਤੇ NGU Sharp ਦੇ ਵਿਚਕਾਰ: ਤਿੱਖਾ, ਪਰ ਬਣਾਵਟੀ ਨਹੀਂ"
+
+msgid "The sharpest: for good, clean video"
+msgstr "ਸਭ ਤੋਂ ਤਿੱਖਾ: ਚੰਗੀ, ਸਾਫ਼ ਵੀਡੀਓ ਲਈ"
+
+msgid "Upscaling"
+msgstr "ਅੱਪਸਕੇਲਿੰਗ"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "ਬਹੁਤ ਚਮਕਦਾਰ ਅਤੇ ਬਹੁਤ ਗੂੜ੍ਹੇ ਕਿਨਾਰਿਆਂ 'ਤੇ ਘੱਟ ਰਿੰਗਿੰਗ"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "ਸਿਰਫ਼ ਜੇ ਸਕੇਲਿੰਗ 2.0x (ਜਾਂ ਵੱਧ) ਹੋਵੇ"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "ਸਿਰਫ਼ ਜੇ ਸਕੇਲਿੰਗ 1.5x (ਜਾਂ ਵੱਧ) ਹੋਵੇ"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "ਸਿਰਫ਼ ਜੇ ਸਕੇਲਿੰਗ 1.2x (ਜਾਂ ਵੱਧ) ਹੋਵੇ"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "ਸਿਰਫ਼ ਜੇ ਸਕੇਲਿੰਗ 4.0x (ਜਾਂ ਵੱਧ) ਹੋਵੇ"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "ਸਿਰਫ਼ ਜੇ ਸਕੇਲਿੰਗ 3.0x (ਜਾਂ ਵੱਧ) ਹੋਵੇ"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "ਸਿਰਫ਼ ਜੇ ਸਕੇਲਿੰਗ 2.4x (ਜਾਂ ਵੱਧ) ਹੋਵੇ"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "ਜੇ ਦੁੱਗਣੀ ਤਸਵੀਰ ਅਜੇ ਵੀ ਸਕਰੀਨ ਤੋਂ ਛੋਟੀ ਹੈ। AR = ਰਿੰਗਿੰਗ-ਰੋਕੂ ਫਿਲਟਰ ਨਾਲ"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "ਜੇ ਦੁੱਗਣੀ ਤਸਵੀਰ ਸਕਰੀਨ ਤੋਂ ਵੱਡੀ ਹੈ। AR = ਰਿੰਗਿੰਗ-ਰੋਕੂ ਫਿਲਟਰ ਨਾਲ"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "ਤਸਵੀਰ ਦੀ ਚੌੜਾਈ ਅਤੇ ਉਚਾਈ ਦੁੱਗਣੀ ਕਰਦਾ ਹੈ। 2.0x: ਜਿਵੇਂ 1080p, 4K ਡਿਸਪਲੇ 'ਤੇ"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "ਚੌੜਾਈ ਅਤੇ ਉਚਾਈ ਚਾਰ ਗੁਣਾ। 4.0x: ਜਿਵੇਂ 540p, 4K ਡਿਸਪਲੇ 'ਤੇ"
+
+msgid "Algorithm quality"
+msgstr "ਐਲਗੋਰਿਦਮ ਦੀ ਗੁਣਵੱਤਾ"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "ਵੱਡੀ ਸਕਰੀਨ 'ਤੇ ਛੋਟੀ ਵੀਡੀਓ ਲਈ, ਜਿਵੇਂ 4K ਡਿਸਪਲੇ 'ਤੇ SD"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "ਰੰਗ ਵਾਲੇ ਹਿੱਸੇ ਲਈ; ਲੂਮਾ ਦੁੱਗਣਾ ਉੱਚ ਜਾਂ ਬਹੁਤ ਉੱਚ ਚਾਹੀਦਾ ਹੈ"
+
+msgid "Activate doubling / quadrupling"
+msgstr "ਦੁੱਗਣਾ / ਚਾਰ ਗੁਣਾ ਚਾਲੂ ਕਰੋ"
+
+msgid "Quadrupling"
+msgstr "ਚਾਰ ਗੁਣਾ"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "ਜੇ (ਹੋਰ) ਸਕੇਲਿੰਗ ਦੀ ਲੋੜ ਹੋਵੇ"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "ਵੱਡੀ ਤਸਵੀਰ ਦੇ ਸਭ ਤੋਂ ਵੱਧ ਵੇਰਵੇ ਅਤੇ ਤਿੱਖਾਪਣ ਰੱਖਦਾ ਹੈ"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "ਵੱਧ ਤਿੱਖਾ ਹੈ; 2D, 1D ਤੋਂ ਹੌਲੀ ਹੈ"
+
+msgid "1D - strength: 25%"
+msgstr "1D - ਤਾਕਤ: 25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - ਤਾਕਤ: 50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - ਤਾਕਤ: 75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - ਤਾਕਤ: 100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - ਤਾਕਤ: 25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - ਤਾਕਤ: 50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - ਤਾਕਤ: 75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - ਤਾਕਤ: 100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "ਬਾਰੀਕ ਵੇਰਵਿਆਂ ਦੀ ਚਮਕ ਸਹੀ ਰੱਖਦਾ ਹੈ, ਪਰ ਰਿੰਗਿੰਗ ਜੋੜ ਸਕਦਾ ਹੈ"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "SSIM ਲਈ: ਲਾਈਨਾਂ ਅਤੇ ਕਿਨਾਰੇ ਮੋਟੇ ਨਹੀਂ ਹੋਣ ਦਿੰਦਾ"
+
+msgid "1 line"
+msgstr "1 ਲਾਈਨ"
+
+msgid "2 lines"
+msgstr "2 ਲਾਈਨਾਂ"
+
+msgid "3 lines"
+msgstr "3 ਲਾਈਨਾਂ"
+
+msgid "5 lines"
+msgstr "5 ਲਾਈਨਾਂ"
+
+msgid "7 lines"
+msgstr "7 ਲਾਈਨਾਂ"
+
+msgid "10 lines"
+msgstr "10 ਲਾਈਨਾਂ"
+
+msgid "15 lines"
+msgstr "15 ਲਾਈਨਾਂ"
+
+msgid "25 lines"
+msgstr "25 ਲਾਈਨਾਂ"
+
+msgid "50 lines"
+msgstr "50 ਲਾਈਨਾਂ"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = ਤਸਵੀਰ ਦਾ ਕੁਝ ਨਹੀਂ ਗੁਆਚਦਾ; ਨਹੀਂ ਤਾਂ ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਇੰਨੀਆਂ ਘਟਾਉਂਦਾ ਹੈ; 100 % = ਕੋਈ ਕਾਲੀ ਪੱਟੀ ਨਹੀਂ"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "ਤੇਜ਼ ਬਦਲਾਵਾਂ ਲਈ: ਜ਼ੂਮ ਘੱਟੋ-ਘੱਟ ਇੰਨਾ ਸਮਾਂ ਉਹੀ ਰਹਿੰਦਾ ਹੈ"
+
+msgid "after every change"
+msgstr "ਹਰ ਬਦਲਾਅ ਤੋਂ ਬਾਅਦ"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "madVR ਪਲੇਅਰ ਨੂੰ ਕਿੰਨੀ ਵਾਰ ਦੱਸਦਾ ਹੈ; ਨਹੀਂ ਤਾਂ ਇਸ ਸਮੇਂ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਇੱਕ ਵਾਰ"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "ਤਸਵੀਰ ਨੂੰ ਇੱਕ ਪਾਸੇ ਲਿਜਾਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਦੋਵੇਂ ਪੱਟੀਆਂ ਇੱਕ ਹੋ ਜਾਣ"
+
+msgid "4 lines"
+msgstr "4 ਲਾਈਨਾਂ"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "ਜਦੋਂ ਸਿਰਫ਼ ਪਤਲੀਆਂ ਪੱਟੀਆਂ ਬਚਣ ਤਾਂ ਤਸਵੀਰ ਥੋੜ੍ਹੀ ਵੱਡੀ ਕਰਦਾ ਹੈ"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "ਲੱਭੀਆਂ ਪੱਟੀਆਂ ਛੱਡ ਦਿੰਦਾ ਹੈ, ਤਾਂ ਜੋ ਉਪਸਿਰਲੇਖ ਅਤੇ ਜ਼ੂਮ ਅਸਲ ਤਸਵੀਰ ਮੁਤਾਬਕ ਹੋਣ"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "ਇਹ ਥੋੜ੍ਹੀ ਗੁਣਵੱਤਾ ਗੁਆ ਕੇ ਕਾਰਗੁਜ਼ਾਰੀ ਵਧਾ ਸਕਦੇ ਹਨ"
+
+msgid "Can visibly hurt the picture"
+msgstr "ਤਸਵੀਰ ਨੂੰ ਦਿਸਣਯੋਗ ਨੁਕਸਾਨ ਹੋ ਸਕਦਾ ਹੈ"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "ਚਾਲੂ = ਤੇਜ਼, ਥੋੜ੍ਹੀ ਗੁਣਵੱਤਾ ਗੁਆ ਕੇ"
+
+msgid "Delay playback start until render queue is full"
+msgstr "ਰੈਂਡਰ ਕਤਾਰ ਭਰਨ ਤੱਕ ਪਲੇਬੈਕ ਸ਼ੁਰੂ ਕਰਨ ਵਿੱਚ ਦੇਰੀ"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "ਸ਼ੁਰੂ ਵਿੱਚ ਥੋੜ੍ਹਾ ਉਡੀਕਦਾ ਹੈ, ਤਾਂ ਜੋ ਪਹਿਲੇ ਫ਼੍ਰੇਮ ਨਾ ਅਟਕਣ"
+
+msgid "Delay playback start after seeking, too"
+msgstr "ਖੋਜਣ ਤੋਂ ਬਾਅਦ ਵੀ ਦੇਰੀ"
+
+msgid "Waits the same way after every jump"
+msgstr "ਹਰ ਛਾਲ ਤੋਂ ਬਾਅਦ ਇਸੇ ਤਰ੍ਹਾਂ ਉਡੀਕਦਾ ਹੈ"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "ਵਿੰਡੋ ਓਵਰਲੇ ਚਾਲੂ ਕਰੋ (Windows 7 ਅਤੇ ਨਵੇਂ)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "ਵੀਡੀਓ ਨੂੰ ਡੈਸਕਟਾਪ ਦੀ ਥਾਂ ਹਾਰਡਵੇਅਰ ਓਵਰਲੇ ਵਿੱਚ ਦਿਖਾਉਂਦਾ ਹੈ"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "ਆਟੋਮੈਟਿਕ ਪੂਰੀ ਸਕਰੀਨ ਵਿਸ਼ੇਸ਼ ਮੋਡ ਚਾਲੂ ਕਰੋ"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "ਪੂਰੀ ਸਕਰੀਨ 'ਤੇ madVR ਵਿੰਡੋ ਦੀ ਥਾਂ ਸਾਰੀ ਸਕਰੀਨ ਲੈ ਲੈਂਦਾ ਹੈ"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "ਡੈਸਕਟਾਪ ਕੰਪੋਜ਼ੀਸ਼ਨ ਬੰਦ ਕਰੋ (Vista ਅਤੇ Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "ਸਿਰਫ਼ Windows Vista ਅਤੇ 7 'ਤੇ ਅਸਰ ਕਰਦਾ ਹੈ"
+
+msgid "while media player is in fullscreen mode"
+msgstr "ਜਦੋਂ ਪਲੇਅਰ ਪੂਰੀ ਸਕਰੀਨ 'ਤੇ ਹੋਵੇ"
+
+msgid "only in fullscreen mode"
+msgstr "ਸਿਰਫ਼ ਪੂਰੀ ਸਕਰੀਨ 'ਤੇ"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "ਵਿਸ਼ੇਸ਼ ਅਤੇ ਵਿੰਡੋ ਮੋਡ ਬਦਲਣ ਵੇਲੇ"
+
+msgid "while madVR is in exclusive mode"
+msgstr "ਜਦੋਂ madVR ਵਿਸ਼ੇਸ਼ ਮੋਡ ਵਿੱਚ ਹੋਵੇ"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "ਦਿਖਾਉਣ ਲਈ Direct3D 11 ਵਰਤੋ (Windows 7 ਅਤੇ ਨਵੇਂ)"
+
+msgid "Needed for 10bit output"
+msgstr "10 ਬਿੱਟ ਆਉਟਪੁੱਟ ਲਈ ਲੋੜੀਂਦਾ"
+
+msgid "Present a frame for every VSync"
+msgstr "ਹਰ VSync 'ਤੇ ਇੱਕ ਫ਼੍ਰੇਮ ਦਿਖਾਓ"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "ਤਸਵੀਰ ਨਾ ਬਦਲੇ ਤਾਂ ਵੀ ਹਰ ਰਿਫ੍ਰੈਸ਼ 'ਤੇ ਫ਼੍ਰੇਮ ਭੇਜਦਾ ਹੈ"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "ਦਿਖਾਉਣ ਲਈ ਵੱਖਰਾ ਡਿਵਾਈਸ (Vista ਅਤੇ ਨਵੇਂ)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਮੁਤਾਬਕ ਫਾਇਦਾ ਜਾਂ ਨੁਕਸਾਨ ਹੋ ਸਕਦਾ ਹੈ; ਸ਼ੱਕ ਹੋਵੇ ਤਾਂ ਬੰਦ ਰੱਖੋ"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "DXVA ਪ੍ਰੋਸੈਸਿੰਗ ਲਈ ਵੱਖਰਾ ਡਿਵਾਈਸ (Vista ਅਤੇ ਨਵੇਂ)"
+
+msgid "CPU queue size"
+msgstr "CPU ਕਤਾਰ ਦਾ ਆਕਾਰ"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "ਤਿਆਰ ਡੀਕੋਡ ਕੀਤੇ ਫ਼੍ਰੇਮ; ਵੱਧ ਲਈ ਵੱਧ ਮੈਮੋਰੀ ਚਾਹੀਦੀ ਹੈ"
+
+msgid "GPU queue size"
+msgstr "GPU ਕਤਾਰ ਦਾ ਆਕਾਰ"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ 'ਤੇ ਤਿਆਰ ਫ਼੍ਰੇਮ; ਵੱਧ ਲਈ ਵੱਧ ਵੀਡੀਓ ਮੈਮੋਰੀ ਚਾਹੀਦੀ ਹੈ"
+
+msgid "Show seek bar"
+msgstr "ਖੋਜ ਪੱਟੀ ਦਿਖਾਓ"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "ਸਕਰੀਨ ਦੇ ਹੇਠਾਂ madVR ਦੀ ਆਪਣੀ ਖੋਜ ਪੱਟੀ, ਮਾਊਸ ਲਈ"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "ਵਿਸ਼ੇਸ਼ ਮੋਡ 'ਤੇ ਜਾਣ ਵਿੱਚ 3 ਸਕਿੰਟ ਦੇਰੀ"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "ਪੂਰੀ ਸਕਰੀਨ ਤੋਂ ਬਾਅਦ madVR ਦੇ ਸਕਰੀਨ ਲੈਣ ਤੋਂ ਪਹਿਲਾਂ ਉਡੀਕਦਾ ਹੈ"
+
+msgid "Present several frames in advance"
+msgstr "ਕਈ ਫ਼੍ਰੇਮ ਪਹਿਲਾਂ ਹੀ ਦਿਖਾਓ"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "ਫ਼੍ਰੇਮ ਪਹਿਲਾਂ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ, ਇਸ ਲਈ ਛੋਟੀ ਦੇਰੀ ਨਹੀਂ ਦਿਸਦੀ"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "ਕਿੰਨੇ ਫ਼੍ਰੇਮ ਪਹਿਲਾਂ ਦਿਖਾਏ ਜਾਣ"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "ਵੱਧ: ਫ਼੍ਰੇਮ ਛੁੱਟਣ ਤੋਂ ਵੱਧ ਸੁਰੱਖਿਅਤ। ਘੱਟ: ਅਟਕੇ ਤਾਂ ਅਜ਼ਮਾਓ"
+
+msgid "Number of backbuffers"
+msgstr "ਬੈਕਬਫਰਾਂ ਦੀ ਗਿਣਤੀ"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "GPU ਕਦੋਂ ਅਤੇ ਕਿਵੇਂ ਖਾਲੀ ਹੋਵੇ (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... ਵਿਚਕਾਰਲੇ ਰੈਂਡਰ ਕਦਮਾਂ ਤੋਂ ਬਾਅਦ"
+
+msgid "... after last render step"
+msgstr "... ਆਖਰੀ ਰੈਂਡਰ ਕਦਮ ਤੋਂ ਬਾਅਦ"
+
+msgid "... after copy to backbuffer"
+msgstr "... ਬੈਕਬਫਰ ਵਿੱਚ ਕਾਪੀ ਤੋਂ ਬਾਅਦ"
+
+msgid "... after D3D presentation"
+msgstr "... D3D ਦਿਖਾਉਣ ਤੋਂ ਬਾਅਦ"
+
+msgid "don't flush"
+msgstr "ਖਾਲੀ ਨਾ ਕਰੋ"
+
+msgid "flush & wait (sleep)"
+msgstr "ਖਾਲੀ ਕਰੋ ਅਤੇ ਉਡੀਕੋ (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "ਖਾਲੀ ਕਰੋ ਅਤੇ ਉਡੀਕੋ (ਲੂਪ)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ ਨੇ ਕੰਮ ਕਦੋਂ ਪੂਰਾ ਕਰਨਾ ਹੈ; ਸ਼ੱਕ ਹੋਵੇ ਤਾਂ madVR ਦਾ ਡਿਫੌਲਟ ਰੱਖੋ"
+
+msgid "Enable stereo 3d playback"
+msgstr "ਸਟੀਰੀਓ 3D ਪਲੇਬੈਕ ਚਾਲੂ ਕਰੋ"
+
+msgid "Off = 3D films play in 2D"
+msgstr "ਬੰਦ = 3D ਫ਼ਿਲਮਾਂ 2D ਵਿੱਚ ਚੱਲਦੀਆਂ ਹਨ"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "2D ਸਮੱਗਰੀ ਵੇਲੇ: ਸਾਰੇ ਡਿਸਪਲੇ ਲਈ Windows ਸਟੀਰੀਓ 3D"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "2D ਫ਼ਿਲਮ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ Windows ਦੀ ਸਟੀਰੀਓ 3D ਸੈਟਿੰਗ ਬਦਲਦਾ ਹੈ"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "3D ਸਮੱਗਰੀ ਵੇਲੇ: ਸਾਰੇ ਡਿਸਪਲੇ ਲਈ Windows ਸਟੀਰੀਓ 3D"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "3D ਫ਼ਿਲਮ ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ Windows ਦੀ ਸਟੀਰੀਓ 3D ਸੈਟਿੰਗ ਬਦਲਦਾ ਹੈ"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "ਪਲੇਅਰ ਬੰਦ ਹੋਣ 'ਤੇ Windows ਸਟੀਰੀਓ 3D ਬਹਾਲ ਕਰੋ"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "ਸਿਰਫ਼ ਉੱਪਰਲੀਆਂ ਦੋ ਸੈਟਿੰਗਾਂ ਵਿੱਚੋਂ ਇੱਕ ਚਾਲੂ ਹੋਣ 'ਤੇ ਮਾਇਨੇ ਰੱਖਦਾ ਹੈ"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "ਆਪਣੇ ਜ਼ੂਮ ਨਾਲ ਸਕਰੀਨਸ਼ਾਟ ਬਣਾਓ"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "ਬੰਦ = ਸਕਰੀਨ 'ਤੇ ਵੀਡੀਓ ਜਿੰਨਾ ਵੱਡਾ"
+
+msgid "100% view"
+msgstr "100% ਦ੍ਰਿਸ਼"
+
+msgid "encoded video size"
+msgstr "ਏਨਕੋਡ ਕੀਤੀ ਵੀਡੀਓ ਦਾ ਆਕਾਰ"
+
+msgid "50% view"
+msgstr "50% ਦ੍ਰਿਸ਼"
+
+msgid "200% view"
+msgstr "200% ਦ੍ਰਿਸ਼"
+
+msgid "300% view"
+msgstr "300% ਦ੍ਰਿਸ਼"
+
+msgid "400% view"
+msgstr "400% ਦ੍ਰਿਸ਼"
+
+msgid "800% view"
+msgstr "800% ਦ੍ਰਿਸ਼"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "ਉੱਚ ਗੁਣਵੱਤਾ ਵਾਲੀ ਸਕੇਲਿੰਗ ਵਰਤੋ - ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "ਸਕਰੀਨਸ਼ਾਟ ਕੋਲ ਸਮਾਂ ਹੈ: ਪਲੇਬੈਕ ਨਾਲੋਂ ਵਧੀਆ ਐਲਗੋਰਿਦਮ"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp, ਥੋੜ੍ਹੇ ਦਾਣਿਆਂ ਨਾਲ"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard, ਥੋੜ੍ਹੇ ਦਾਣਿਆਂ ਨਾਲ"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias, ਥੋੜ੍ਹੇ ਦਾਣਿਆਂ ਨਾਲ"
+
+msgid "Don't draw OSD"
+msgstr "OSD ਨਾ ਬਣਾਓ"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "ਰੰਗ ਅਤੇ ਗਾਮਾ, ਕੈਲੀਬ੍ਰੇਸ਼ਨ ਆਦਿ ਨਾ ਕਰੋ"
+
+msgid "Don't draw subtitles"
+msgstr "ਉਪਸਿਰਲੇਖ ਨਾ ਬਣਾਓ"
+
+msgid "Don't perform artifact removal processing"
+msgstr "ਨੁਕਸ ਨਾ ਹਟਾਓ"
+
+msgid "Don't perform image enhancement processing"
+msgstr "ਤਸਵੀਰ ਸੁਧਾਰ ਨਾ ਕਰੋ"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "ਅੱਪਸਕੇਲਿੰਗ ਸੁਧਾਰ ਨਾ ਕਰੋ"
+
+msgid "Don't execute custom shaders"
+msgstr "ਆਪਣੇ ਸ਼ੇਡਰ ਨਾ ਚਲਾਓ"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "ਚਾਲੂ = ਸਕਰੀਨਸ਼ਾਟ ਵਿੱਚ ਨਹੀਂ; ਪਲੇਬੈਕ ਨਹੀਂ ਬਦਲਦਾ"
+
+msgid "Central measurement file folder"
+msgstr "ਮਾਪ ਫ਼ਾਈਲਾਂ ਦਾ ਕੇਂਦਰੀ ਫੋਲਡਰ"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "ਹਰ ਵੀਡੀਓ ਦੇ ਕੋਲ ਦੀ ਥਾਂ madVR ਦੀਆਂ ਮਾਪ ਫ਼ਾਈਲਾਂ ਲਈ ਇੱਕ ਫੋਲਡਰ"
+
+msgid "Ignore all measurement files"
+msgstr "ਸਾਰੀਆਂ ਮਾਪ ਫ਼ਾਈਲਾਂ ਅਣਡਿੱਠ ਕਰੋ"
+
+msgid "Plays as if no video had been measured"
+msgstr "ਇਵੇਂ ਚਲਾਉਂਦਾ ਹੈ ਜਿਵੇਂ ਕੋਈ ਵੀਡੀਓ ਨਾ ਮਾਪੀ ਹੋਵੇ"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "ਸਿਰਫ਼ ਜਦੋਂ ਕੀਬੋਰਡ ਫੋਕਸ ਪਲੇਅਰ 'ਤੇ ਹੋਵੇ"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "ਬੰਦ = ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਅੱਗੇ ਹੋਣ 'ਤੇ ਵੀ ਸ਼ਾਰਟਕੱਟ ਚੱਲਦੇ ਹਨ"
+
+msgid "Create freeze report"
+msgstr "ਫ੍ਰੀਜ਼ ਰਿਪੋਰਟ ਬਣਾਓ"
+
+msgid "Open settings dialog"
+msgstr "ਸੈਟਿੰਗਾਂ ਵਿੰਡੋ ਖੋਲ੍ਹੋ"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - ਚਾਲੂ / ਬੰਦ"
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - ਅੰਕੜੇ ਰੀਸੈੱਟ"
+
+msgid "Seekbar - toggle"
+msgstr "ਖੋਜ ਪੱਟੀ - ਬਦਲੋ"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "ਖੋਜ ਪੱਟੀ - 5 ਸਕਿੰਟ ਦਿਖਾਓ"
+
+msgid "Source"
+msgstr "ਸਰੋਤ"
+
+msgid "Output levels - toggle"
+msgstr "ਆਉਟਪੁੱਟ ਪੱਧਰ - ਬਦਲੋ"
+
+msgid "Source levels - toggle"
+msgstr "ਸਰੋਤ: ਪੱਧਰ - ਬਦਲੋ"
+
+msgid "Source black level - increase"
+msgstr "ਸਰੋਤ: ਕਾਲਾ ਪੱਧਰ - ਵਧਾਓ"
+
+msgid "Source black level - decrease"
+msgstr "ਸਰੋਤ: ਕਾਲਾ ਪੱਧਰ - ਘਟਾਓ"
+
+msgid "Source white level - increase"
+msgstr "ਸਰੋਤ: ਚਿੱਟਾ ਪੱਧਰ - ਵਧਾਓ"
+
+msgid "Source white level - decrease"
+msgstr "ਸਰੋਤ: ਚਿੱਟਾ ਪੱਧਰ - ਘਟਾਓ"
+
+msgid "Source brightness - increase"
+msgstr "ਸਰੋਤ: ਚਮਕ - ਵਧਾਓ"
+
+msgid "Source brightness - decrease"
+msgstr "ਸਰੋਤ: ਚਮਕ - ਘਟਾਓ"
+
+msgid "Source contrast - increase"
+msgstr "ਸਰੋਤ: ਕੰਟਰਾਸਟ - ਵਧਾਓ"
+
+msgid "Source contrast - decrease"
+msgstr "ਸਰੋਤ: ਕੰਟਰਾਸਟ - ਘਟਾਓ"
+
+msgid "Source saturation - increase"
+msgstr "ਸਰੋਤ: ਸੰਤ੍ਰਿਪਤਾ - ਵਧਾਓ"
+
+msgid "Source saturation - decrease"
+msgstr "ਸਰੋਤ: ਸੰਤ੍ਰਿਪਤਾ - ਘਟਾਓ"
+
+msgid "Source hue - increase"
+msgstr "ਸਰੋਤ: ਰੰਗਤ - ਵਧਾਓ"
+
+msgid "Source hue - decrease"
+msgstr "ਸਰੋਤ: ਰੰਗਤ - ਘਟਾਓ"
+
+msgid "Source color control - reset"
+msgstr "ਸਰੋਤ: ਰੰਗ ਕੰਟਰੋਲ - ਰੀਸੈੱਟ"
+
+msgid "Source decoding matrix - toggle"
+msgstr "ਸਰੋਤ: ਡੀਕੋਡਿੰਗ ਮੈਟ੍ਰਿਕਸ - ਬਦਲੋ"
+
+msgid "Source primaries - toggle"
+msgstr "ਸਰੋਤ: ਪ੍ਰਾਇਮਰੀ - ਬਦਲੋ"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "ਸਰੋਤ: ਪ੍ਰਾਇਮਰੀ - \"EBU/PAL\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "ਸਰੋਤ: ਪ੍ਰਾਇਮਰੀ - \"BT.709\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "ਸਰੋਤ: ਪ੍ਰਾਇਮਰੀ - \"SMPTE C\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "ਸਰੋਤ: ਪ੍ਰਾਇਮਰੀ - \"BT.2020\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "ਸਰੋਤ: ਪ੍ਰਾਇਮਰੀ - \"DCI-P3\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Processing"
+msgstr "ਪ੍ਰੋਸੈਸਿੰਗ"
+
+msgid "Deinterlacing - toggle"
+msgstr "ਡੀਇੰਟਰਲੇਸਿੰਗ - ਬਦਲੋ"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "ਡੀਇੰਟਰਲੇਸਿੰਗ: ਫੀਲਡ ਤਰਤੀਬ - ਬਦਲੋ"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "ਡੀਇੰਟਰਲੇਸਿੰਗ: ਸਮੱਗਰੀ ਦੀ ਕਿਸਮ - ਬਦਲੋ"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "ਡੀਇੰਟਰਲੇਸਿੰਗ: ਸਮੱਗਰੀ ਦੀ ਕਿਸਮ - \"ਫ਼ਿਲਮ\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "ਡੀਇੰਟਰਲੇਸਿੰਗ: ਸਮੱਗਰੀ ਦੀ ਕਿਸਮ - \"ਵੀਡੀਓ\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "ਡੀਇੰਟਰਲੇਸਿੰਗ: ਸਮੱਗਰੀ ਦੀ ਕਿਸਮ - \"ਆਪਣੇ-ਆਪ ਪਛਾਣੋ\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Debanding - toggle strength"
+msgstr "ਬੈਂਡਿੰਗ ਹਟਾਉਣਾ: ਤਾਕਤ - ਬਦਲੋ"
+
+msgid "Debanding - toggle on/off"
+msgstr "ਬੈਂਡਿੰਗ ਹਟਾਉਣਾ - ਚਾਲੂ / ਬੰਦ"
+
+msgid "Debanding custom settings - toggle"
+msgstr "ਬੈਂਡਿੰਗ ਹਟਾਉਣਾ: ਆਪਣੀਆਂ ਸੈਟਿੰਗਾਂ - ਬਦਲੋ"
+
+msgid "Deringing - toggle"
+msgstr "ਰਿੰਗਿੰਗ ਹਟਾਉਣਾ - ਬਦਲੋ"
+
+msgid "Deblocking - toggle"
+msgstr "ਬਲਾਕ ਹਟਾਉਣਾ - ਬਦਲੋ"
+
+msgid "Deblocking strength - increase"
+msgstr "ਬਲਾਕ ਹਟਾਉਣਾ: ਤਾਕਤ - ਵਧਾਓ"
+
+msgid "Deblocking strength - decrease"
+msgstr "ਬਲਾਕ ਹਟਾਉਣਾ: ਤਾਕਤ - ਘਟਾਓ"
+
+msgid "Denoising - toggle"
+msgstr "ਸ਼ੋਰ ਘਟਾਉਣਾ - ਬਦਲੋ"
+
+msgid "Denoising strength - increase"
+msgstr "ਸ਼ੋਰ ਘਟਾਉਣਾ: ਤਾਕਤ - ਵਧਾਓ"
+
+msgid "Denoising strength - decrease"
+msgstr "ਸ਼ੋਰ ਘਟਾਉਣਾ: ਤਾਕਤ - ਘਟਾਓ"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "ਚਾਹੀਦਾ ਡਿਸਪਲੇ ਗਾਮਾ: ਕਰਵ - ਬਦਲੋ"
+
+msgid "Desired display gamma value - increase"
+msgstr "ਚਾਹੀਦਾ ਡਿਸਪਲੇ ਗਾਮਾ: ਮੁੱਲ - ਵਧਾਓ"
+
+msgid "Desired display gamma value - decrease"
+msgstr "ਚਾਹੀਦਾ ਡਿਸਪਲੇ ਗਾਮਾ: ਮੁੱਲ - ਘਟਾਓ"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "ਆਟੋਮੈਟਿਕ ਪੂਰੀ ਸਕਰੀਨ ਵਿਸ਼ੇਸ਼ ਮੋਡ - ਚਾਲੂ ਕਰੋ"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "ਆਟੋਮੈਟਿਕ ਪੂਰੀ ਸਕਰੀਨ ਵਿਸ਼ੇਸ਼ ਮੋਡ - ਬੰਦ ਕਰੋ"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "ਆਟੋਮੈਟਿਕ ਪੂਰੀ ਸਕਰੀਨ ਵਿਸ਼ੇਸ਼ ਮੋਡ - 10 ਸਕਿੰਟ ਬੰਦ ਰੱਖੋ"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "ਨਿਰਵਿਘਨ ਗਤੀ - ਚਾਲੂ ਕਰੋ"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "ਨਿਰਵਿਘਨ ਗਤੀ - ਬੰਦ ਕਰੋ"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - ਬਦਲੋ"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Nearest Neighbor\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Bilinear\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Cubic\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Lanczos\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Spline\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Jinc\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"NGU\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ ਪੈਰਾਮੀਟਰ - ਵਧਾਓ"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ ਪੈਰਾਮੀਟਰ - ਘਟਾਓ"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "ਕ੍ਰੋਮਾ ਅੱਪਸਕੇਲਿੰਗ: ਰਿੰਗਿੰਗ-ਰੋਕੂ ਫਿਲਟਰ - ਚਾਲੂ / ਬੰਦ"
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - ਬਦਲੋ"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Nearest Neighbor\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Bilinear\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"DXVA2\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Cubic\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Lanczos\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Spline\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Jinc\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ ਪੈਰਾਮੀਟਰ - ਵਧਾਓ"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ ਪੈਰਾਮੀਟਰ - ਘਟਾਓ"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਰਿੰਗਿੰਗ-ਰੋਕੂ ਫਿਲਟਰ - ਚਾਲੂ / ਬੰਦ"
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "ਤਸਵੀਰ ਅੱਪਸਕੇਲਿੰਗ: ਸਿਗਮੋਇਡਲ ਰੋਸ਼ਨੀ ਵਿੱਚ ਸਕੇਲ ਕਰੋ - ਚਾਲੂ / ਬੰਦ"
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - ਬਦਲੋ"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Nearest Neighbor\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Bilinear\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"DXVA2\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Cubic\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Lanczos\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ - \"Spline\" 'ਤੇ ਸੈੱਟ ਕਰੋ"
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ ਪੈਰਾਮੀਟਰ - ਵਧਾਓ"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਐਲਗੋਰਿਦਮ ਪੈਰਾਮੀਟਰ - ਘਟਾਓ"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਰਿੰਗਿੰਗ-ਰੋਕੂ ਫਿਲਟਰ - ਚਾਲੂ / ਬੰਦ"
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "ਤਸਵੀਰ ਡਾਊਨਸਕੇਲਿੰਗ: ਲੀਨੀਅਰ ਰੋਸ਼ਨੀ ਵਿੱਚ ਸਕੇਲ ਕਰੋ - ਚਾਲੂ / ਬੰਦ"
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "ਡਿਸਪਲੇ ਮੋਡ ਬਦਲਣਾ - ਚਾਲੂ / ਬੰਦ"
+
+msgid "Display bitdepth - toggle"
+msgstr "ਡਿਸਪਲੇ: ਬਿਟ ਡੂੰਘਾਈ - ਬਦਲੋ"
+
+msgid "Dithering - toggle on/off"
+msgstr "ਡਿਦਰਿੰਗ - ਚਾਲੂ / ਬੰਦ"
+
+msgid "Other"
+msgstr "ਹੋਰ"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "ਵੀਡੀਓ ਘੜੀ ਦੀ ਦਿਸ਼ਾ ਵਿੱਚ 90° ਘੁਮਾਓ"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "ਵੀਡੀਓ ਘੜੀ ਦੇ ਉਲਟ 90° ਘੁਮਾਓ"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - ਚਾਲੂ / ਬੰਦ"
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT: ਵੰਡੀ ਸਕਰੀਨ - ਚਾਲੂ / ਬੰਦ"
+
+msgid "Take raw screenshot"
+msgstr "ਕੱਚਾ ਸਕਰੀਨਸ਼ਾਟ ਲਓ"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "HDR ਵੀਡੀਓ ਕਿਵੇਂ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ: ਟੋਨ ਮੈਪਿੰਗ, ਜਾਂ ਡਿਸਪਲੇ ਨੂੰ ਭੇਜੀ"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "ਡਿਸਪਲੇ ਕਿਸ 'ਤੇ ਕੈਲੀਬ੍ਰੇਟ ਹੈ, ਤਾਂ ਜੋ ਰੰਗ ਸਹੀ ਆਉਣ"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "ਡਿਸਪਲੇ ਕਿਹੋ ਜਿਹਾ ਹੈ: ਪੱਧਰ, ਬਿੱਟ ਡੂੰਘਾਈ, 3D, ਪ੍ਰੋਜੈਕਟਰ ਕੰਟਰੋਲ"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "ਰਿਫ੍ਰੈਸ਼ ਦਰ ਫ਼ਿਲਮ ਨਾਲ ਨਾ ਮਿਲੇ ਤਾਂ ਫ਼੍ਰੇਮ ਮਿਲਾਉਂਦਾ ਹੈ"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "ਵੱਡੀ ਕਰਨ ਤੋਂ ਬਾਅਦ ਤਸਵੀਰ ਤਿੱਖੀ ਕਰਦਾ ਹੈ"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "ਸਕੇਲਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਅਸਲ ਆਕਾਰ 'ਤੇ ਤਸਵੀਰ ਤਿੱਖੀ ਕਰਦਾ ਹੈ"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "ਕਾਲੀਆਂ ਪੱਟੀਆਂ: ਲੱਭੋ, ਕੱਟੋ ਜਾਂ ਜ਼ੂਮ ਨਾਲ ਹਟਾਓ"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "ਮਾਸਕ ਵਾਲੀਆਂ ਸਕਰੀਨਾਂ, ਐਨਾਮੋਰਫਿਕ ਲੈਂਜ਼ ਅਤੇ ਲੈਂਜ਼ ਮੈਮੋਰੀ"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "ਵੀਡੀਓ ਦੇ ਨੁਕਸ ਠੀਕ ਕਰਦਾ ਹੈ: ਬੈਂਡਿੰਗ, ਰਿੰਗਿੰਗ, ਸੰਕੁਚਨ, ਸ਼ੋਰ"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "ਘੱਟ ਰੈਜ਼ੋਲੂਸ਼ਨ 'ਤੇ ਰੱਖਿਆ ਰੰਗ ਵਾਲਾ ਹਿੱਸਾ ਕਿਵੇਂ ਵੱਡਾ ਹੁੰਦਾ ਹੈ"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "ਸਕਰੀਨ ਤੋਂ ਛੋਟੀ ਤਸਵੀਰ ਕਿਵੇਂ ਵੱਡੀ ਹੁੰਦੀ ਹੈ"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "ਸਕਰੀਨ ਤੋਂ ਵੱਡੀ ਤਸਵੀਰ ਕਿਵੇਂ ਛੋਟੀ ਹੁੰਦੀ ਹੈ"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "ਰਾਊਂਡਿੰਗ ਗਲਤੀਆਂ ਲੁਕਾਉਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਰੰਗ ਢਲਾਣਾਂ ਮੁਲਾਇਮ ਰਹਿਣ"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "ਇਸ ਡਿਸਪਲੇ ਲਈ ਚਮਕ, ਕੰਟ੍ਰਾਸਟ, ਸੰਤ੍ਰਿਪਤਾ, ਰੰਗਤ ਅਤੇ ਗਾਮਾ"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "ਕੀ ਰਿਫ੍ਰੈਸ਼ ਦਰ ਫ਼ਿਲਮ ਦੇ ਨਾਲ ਚੱਲਦੀ ਹੈ, ਅਤੇ madVR ਕਿਹੜੇ ਮੋਡ ਵਰਤ ਸਕਦਾ ਹੈ"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "ਜਿੱਥੇ ਸਭ ਤੋਂ ਘੱਟ ਦਿਸੇ ਉੱਥੇ GPU ਬਚਾਉਂਦਾ ਹੈ"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "madVR ਸਕਰੀਨ 'ਤੇ ਕਿਵੇਂ ਬਣਾਉਂਦਾ ਹੈ, ਅਤੇ ਕਿੰਨੇ ਫ਼੍ਰੇਮ ਤਿਆਰ ਰੱਖਦਾ ਹੈ"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "ਵਿੰਡੋ ਵਿੱਚ, ਅਤੇ ਵਿਸ਼ੇਸ਼ ਮੋਡ ਬੰਦ ਹੋਣ 'ਤੇ ਪੂਰੀ ਸਕਰੀਨ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "ਆਟੋਮੈਟਿਕ ਵਿਸ਼ੇਸ਼ ਮੋਡ ਚਾਲੂ ਹੋਣ 'ਤੇ ਪੂਰੀ ਸਕਰੀਨ ਵਿੱਚ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ (ਆਮ ਸੈਟਿੰਗਾਂ)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "3D ਫ਼ਿਲਮਾਂ, ਅਤੇ Windows ਦੀ ਸਟੀਰੀਓ 3D ਸੈਟਿੰਗ"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "madVR ਨਾਲ ਲਏ ਸਕਰੀਨਸ਼ਾਟ ਕਿਹੋ ਜਿਹੇ ਦਿਸਦੇ ਹਨ"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "HDR ਟੋਨ ਮੈਪਿੰਗ ਲਈ madVR ਦੀਆਂ ਮਾਪ ਫ਼ਾਈਲਾਂ"
+
+msgid "Keys for madVR's own actions"
+msgstr "madVR ਦੀਆਂ ਆਪਣੀਆਂ ਕਾਰਵਾਈਆਂ ਲਈ ਕੁੰਜੀਆਂ"
+
+msgid "madVR  General settings"
+msgstr "madVR  ਆਮ ਸੈਟਿੰਗਾਂ"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  ਵਿੰਡੋ ਮੋਡ"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  ਵਿਸ਼ੇਸ਼ ਮੋਡ"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  ਸਟੀਰੀਓ 3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  ਸਕਰੀਨਸ਼ਾਟ"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  ਫ਼ਾਈਲਾਂ ਅਤੇ ਫੋਲਡਰ"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ"
+
+msgid "OK: set or clear the key"
+msgstr "OK: ਕੁੰਜੀ ਸੈੱਟ ਕਰੋ ਜਾਂ ਸਾਫ਼ ਕਰੋ"
+
+msgid "madVR can't use this key"
+msgstr "madVR ਇਹ ਕੁੰਜੀ ਨਹੀਂ ਵਰਤ ਸਕਦਾ"
+
+msgid "Press a key, OK clears it..."
+msgstr "ਕੋਈ ਕੁੰਜੀ ਦਬਾਓ, OK ਉਸਨੂੰ ਸਾਫ਼ ਕਰਦਾ ਹੈ..."
+
+msgid "Clear the folder"
+msgstr "ਫੋਲਡਰ ਸਾਫ਼ ਕਰੋ"
+
+msgid "Measurement files are next to each video again"
+msgstr "ਮਾਪ ਫ਼ਾਈਲਾਂ ਫਿਰ ਹਰ ਵੀਡੀਓ ਦੇ ਕੋਲ ਹਨ"
+
+msgid "Devices"
+msgstr "ਡਿਵਾਈਸ"
+
+msgid "General settings"
+msgstr "ਆਮ ਸੈਟਿੰਗਾਂ"
+
+msgid "Windowed mode"
+msgstr "ਵਿੰਡੋ ਮੋਡ"
+
+msgid "Exclusive mode"
+msgstr "ਵਿਸ਼ੇਸ਼ ਮੋਡ"
+
+msgid "Stereo 3d"
+msgstr "ਸਟੀਰੀਓ 3D"
+
+msgid "Screenshots"
+msgstr "ਸਕਰੀਨਸ਼ਾਟ"
+
+msgid "Configuration"
+msgstr "ਸੰਰਚਨਾ"
+
+msgid "Files & folders"
+msgstr "ਫ਼ਾਈਲਾਂ ਅਤੇ ਫੋਲਡਰ"
+
+msgid "Keyboard shortcuts"
+msgstr "ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ"
+
+msgid "Profiles"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲਾਂ"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "ਇੱਕੋ madVR ਪੰਨਿਆਂ ਲਈ ਮੁੱਲਾਂ ਦੇ ਕਈ ਸੈੱਟ, ਨਿਯਮਾਂ ਨਾਲ ਜਾਂ ਹੱਥੀਂ ਚੁਣੇ"
+
+msgid "Statistics"
+msgstr "ਅੰਕੜੇ"
+
+msgid "No key set"
+msgstr "ਕੋਈ ਕੁੰਜੀ ਨਹੀਂ"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "ਤਸਵੀਰ ਉੱਤੇ madVR ਦੇ ਅੰਕੜੇ: ਇਹ ਹੁਣ ਕੀ ਕਰ ਰਿਹਾ ਹੈ"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "madVR ਦੀਆਂ ਸਾਰੀਆਂ ਸੈਟਿੰਗਾਂ, ਉਸਦੀ ਆਪਣੀ ਵਿੰਡੋ ਵਿੱਚ"
+
+msgid "A name is needed"
+msgstr "ਨਾਂ ਚਾਹੀਦਾ ਹੈ"
+
+msgid "Another profile group has this name"
+msgstr "ਹੋਰ ਪ੍ਰੋਫ਼ਾਈਲ ਗਰੁੱਪ ਦਾ ਇਹ ਨਾਂ ਹੈ"
+
+msgid "Another profile has this name"
+msgstr "ਹੋਰ ਪ੍ਰੋਫ਼ਾਈਲ ਦਾ ਇਹ ਨਾਂ ਹੈ"
+
+msgid "Create profile group"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਗਰੁੱਪ ਬਣਾਓ"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "ਉਹ madVR ਪੰਨੇ ਚੁਣੋ ਜਿਨ੍ਹਾਂ ਲਈ ਮੁੱਲਾਂ ਦੇ ਕਈ ਸੈੱਟ ਹੋਣ"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "ਹੁਣ ਸਰਗਰਮ। OK: ਸੈਟਿੰਗਾਂ, ਨਕਲ ਜਾਂ ਮਿਟਾਓ"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK: ਸਰਗਰਮ ਕਰੋ, ਸੈਟਿੰਗਾਂ, ਨਕਲ ਜਾਂ ਮਿਟਾਓ"
+
+msgid "Add profile"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਜੋੜੋ"
+
+msgid "Starts as a copy of the active profile"
+msgstr "ਸਰਗਰਮ ਪ੍ਰੋਫ਼ਾਈਲ ਦੀ ਕਾਪੀ ਵਜੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ"
+
+msgid "Auto select the profile"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਆਪਣੇ ਆਪ ਚੁਣੋ"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "ਹੇਠਲੇ ਨਿਯਮਾਂ ਨਾਲ; ਆਪ ਪ੍ਰੋਫ਼ਾਈਲ ਸਰਗਰਮ ਕਰਨ ਨਾਲ ਇਹ ਬੰਦ ਹੁੰਦਾ ਹੈ"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "ਆਟੋਮੈਟਿਕ ਚੋਣ ਦੇ ਨਿਯਮ (madVR ਦੀ ਵਿੰਡੋ ਵਿੱਚ ਬਦਲੋ)"
+
+msgid "Pages in this group"
+msgstr "ਇਸ ਗਰੁੱਪ ਦੇ ਪੰਨੇ"
+
+msgid "Profile group name"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਗਰੁੱਪ ਦਾ ਨਾਂ"
+
+msgid "OK: another name"
+msgstr "OK: ਹੋਰ ਨਾਂ"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਬਦਲਣ ਦਾ ਸ਼ਾਰਟਕੱਟ"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "ਗਰੁੱਪ ਅਤੇ ਇਸਦੇ ਪ੍ਰੋਫ਼ਾਈਲ ਮਿਟਾਉਣ ਲਈ ਮੁੜ OK ਦਬਾਓ"
+
+msgid "Delete profile group"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਗਰੁੱਪ ਮਿਟਾਓ"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "ਪੰਨੇ ਸਰਗਰਮ ਪ੍ਰੋਫ਼ਾਈਲ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਰੱਖਦੇ ਹਨ"
+
+msgid "Active now"
+msgstr "ਹੁਣ ਸਰਗਰਮ"
+
+msgid "Activate this profile"
+msgstr "ਇਹ ਪ੍ਰੋਫ਼ਾਈਲ ਸਰਗਰਮ ਕਰੋ"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "ਨਿਯਮਾਂ ਦੀ ਚੋਣ ਦੀ ਥਾਂ, ਜਦੋਂ ਤੱਕ ਆਟੋਮੈਟਿਕ ਚੋਣ ਮੁੜ ਚਾਲੂ ਨਹੀਂ ਹੁੰਦੀ"
+
+msgid "madVR changes to it right away"
+msgstr "madVR ਤੁਰੰਤ ਇਸ 'ਤੇ ਬਦਲ ਜਾਂਦਾ ਹੈ"
+
+msgid "Keep this profile active"
+msgstr "ਇਹ ਪ੍ਰੋਫ਼ਾਈਲ ਸਰਗਰਮ ਰੱਖੋ"
+
+msgid "Its settings"
+msgstr "ਇਸਦੀਆਂ ਸੈਟਿੰਗਾਂ"
+
+msgid "Changes show right away"
+msgstr "ਬਦਲਾਅ ਤੁਰੰਤ ਦਿਸਦੇ ਹਨ"
+
+msgid "Changes show when this profile is active"
+msgstr "ਬਦਲਾਅ ਉਦੋਂ ਦਿਸਦੇ ਹਨ ਜਦੋਂ ਇਹ ਪ੍ਰੋਫ਼ਾਈਲ ਸਰਗਰਮ ਹੋਵੇ"
+
+msgid "in madVR's window"
+msgstr "madVR ਦੀ ਵਿੰਡੋ ਵਿੱਚ"
+
+msgid "Profile"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ"
+
+msgid "Profile name"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਦਾ ਨਾਂ"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK: ਹੋਰ ਨਾਂ; ਇਸ ਗਰੁੱਪ ਦੇ ਨਿਯਮ ਵੀ ਬਦਲਦੇ ਹਨ"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "ਇਹ ਪ੍ਰੋਫ਼ਾਈਲ ਸਰਗਰਮ ਕਰਨ ਦਾ ਸ਼ਾਰਟਕੱਟ"
+
+msgid "Command line when activated"
+msgstr "ਸਰਗਰਮ ਹੋਣ 'ਤੇ ਕਮਾਂਡ"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "ਇਹ ਪ੍ਰੋਫ਼ਾਈਲ ਸਰਗਰਮ ਹੋਣ 'ਤੇ ਚੱਲਣ ਵਾਲੀ ਕਮਾਂਡ ਲਾਈਨ"
+
+msgid "Command line when deactivated"
+msgstr "ਬੰਦ ਹੋਣ 'ਤੇ ਕਮਾਂਡ"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "ਇਹ ਪ੍ਰੋਫ਼ਾਈਲ ਬੰਦ ਹੋਣ 'ਤੇ ਚੱਲਣ ਵਾਲੀ ਕਮਾਂਡ ਲਾਈਨ"
+
+msgid "Duplicate profile"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਦੀ ਨਕਲ"
+
+msgid "Starts as a copy of this profile"
+msgstr "ਇਸ ਪ੍ਰੋਫ਼ਾਈਲ ਦੀ ਕਾਪੀ ਵਜੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ"
+
+msgid "Press OK again to delete this profile"
+msgstr "ਇਹ ਪ੍ਰੋਫ਼ਾਈਲ ਮਿਟਾਉਣ ਲਈ ਮੁੜ OK ਦਬਾਓ"
+
+msgid "Delete profile"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਮਿਟਾਓ"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "ਇਸ ਗਰੁੱਪ ਦੇ ਨਿਯਮ ਇਸਨੂੰ ਵਰਤਦੇ ਹਨ: madVR ਦੀ ਵਿੰਡੋ ਵਿੱਚ ਬਦਲੋ"
+
+msgid "Its settings are lost"
+msgstr "ਇਸਦੀਆਂ ਸੈਟਿੰਗਾਂ ਗੁਆਚ ਜਾਣਗੀਆਂ"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "ਅੱਗੇ: ਪਹਿਲੀ ਪ੍ਰੋਫ਼ਾਈਲ ਦਾ ਨਾਂ, ਜਿਸਨੂੰ ਮੌਜੂਦਾ ਸੈਟਿੰਗਾਂ ਮਿਲਣਗੀਆਂ"
+
+msgid "A real keyboard can be used too"
+msgstr "ਅਸਲ ਕੀਬੋਰਡ ਵੀ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "ਇੱਕ ਪ੍ਰੋਗਰਾਮ ਅਤੇ ਉਸਦੇ ਵਿਕਲਪ। ਬ੍ਰਾਊਜ਼ ਪ੍ਰੋਗਰਾਮ ਚੁਣਦਾ ਹੈ; ਅਸਲ ਕੀਬੋਰਡ ਵੀ ਵਰਤਿਆ ਜਾ ਸਕਦਾ ਹੈ"
+
+msgid "Type a name"
+msgstr "ਨਾਂ ਲਿਖੋ"
+
+msgid "Movies"
+msgstr "ਫ਼ਿਲਮਾਂ"
+
+msgid "TV series"
+msgstr "ਟੀਵੀ ਲੜੀਵਾਰ"
+
+msgid "Sports"
+msgstr "ਖੇਡਾਂ"
+
+msgid "Anime"
+msgstr "ਐਨੀਮੇ"
+
+msgid "Day"
+msgstr "ਦਿਨ"
+
+msgid "Night"
+msgstr "ਰਾਤ"
+
+msgid "Best quality"
+msgstr "ਸਭ ਤੋਂ ਵਧੀਆ ਗੁਣਵੱਤਾ"
+
+msgid "Create profile group: which pages?"
+msgstr "ਪ੍ਰੋਫ਼ਾਈਲ ਗਰੁੱਪ ਬਣਾਓ: ਕਿਹੜੇ ਪੰਨੇ?"
+
+msgid "Name of the new profile"
+msgstr "ਨਵੀਂ ਪ੍ਰੋਫ਼ਾਈਲ ਦਾ ਨਾਂ"
+
+msgid "madVR  Profiles"
+msgstr "madVR  ਪ੍ਰੋਫ਼ਾਈਲਾਂ"
+
+msgid "PLAYBACK"
+msgstr "ਪਲੇਬੈਕ"
+
+msgid "General"
+msgstr "ਆਮ"
+
+msgid "flush"
+msgstr "ਖਾਲੀ ਕਰੋ"
+
+msgid "enable"
+msgstr "ਚਾਲੂ ਕਰੋ"
+
+msgid "disable"
+msgstr "ਬੰਦ ਕਰੋ"
+
+msgid "Space"
+msgstr "ਸਪੇਸ"
+
+msgid "Delete"
+msgstr "ਮਿਟਾਓ"

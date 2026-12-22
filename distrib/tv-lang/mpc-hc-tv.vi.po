@@ -3464,3 +3464,1431 @@ msgstr "madVR  Dithering"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  Màu và gamma"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "madVR chưa có phím cho thống kê (Phím tắt > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "madVR cũng dùng phím này, cho: %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "MPC-HC cũng dùng phím này, cho: %s"
+
+msgid "%d group"
+msgstr "Nhóm: %d"
+
+msgid "%d groups"
+msgstr "Nhóm: %d"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Browse"
+msgstr "Duyệt"
+
+msgid "Done"
+msgstr "Xong"
+
+msgid "Programs"
+msgstr "Chương trình"
+
+msgid "All files"
+msgstr "Tất cả tệp"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "madVR không nhận thay đổi - không có gì thay đổi"
+
+msgid "Profile %d"
+msgstr "Hồ sơ %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s chọn   OK gõ   Quay lại hủy"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s di chuyển   %s%s phần tiếp theo   OK %s   Quay lại đóng"
+
+msgid "video"
+msgstr "Video"
+
+msgid "audio"
+msgstr "Âm thanh"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "Khớp khung hình: tần số quét của màn hình theo phim"
+
+msgid "Goes back to the mode from before playback"
+msgstr "Trở về chế độ trước khi phát"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Direct3D không tự phân biệt được chúng với 23,976 Hz và 59,94 Hz"
+
+msgid "Gamut"
+msgstr "Gam màu"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "CIE 1931 x / y của màu này, đo trên màn hình"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "Cho madVR biết màn hình được đặt thế nào, để màu hiện đúng"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "Bỏ qua đường cong hiệu chuẩn nạp vào card đồ họa, vd. bởi Windows"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "Màu cơ bản / gam màu mà màn hình được hiệu chuẩn; madVR chuyển video sang đó"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "Hàm truyền / gamma mà màn hình được hiệu chuẩn"
+
+msgid "The gamma the display is calibrated to"
+msgstr "Hàm truyền / gamma mà màn hình được hiệu chuẩn"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "Khi đó màn hình tự chuyển sang BT.2020, nếu có thể"
+
+msgid "custom levels"
+msgstr "mức riêng"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "Điều màn hình mong đợi. Sai: màu đen trông xám, hoặc mất chi tiết tối"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "Mức mà màn hình hiện là đen: 0 với mức PC, 16 với mức TV"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "Mức mà màn hình hiện là trắng: 255 với mức PC, 235 với mức TV"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "Số bit mỗi màu thật sự của tấm nền; tự động là đúng với đa số"
+
+msgid "How 3D video is sent to this display"
+msgstr "Cách gửi video 3D đến màn hình này"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "Nếu chiều sâu của video 3D trông bị ngược"
+
+msgid "IP control"
+msgstr "Điều khiển qua IP"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "Để không bỏ lỡ gì khi ống kính di chuyển"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "Tắt: tạm dừng cho đến khi bạn bấm phát"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "Chuyển động mượt: Trộn khung hình khi tần số quét không hợp với phim"
+
+msgid "Makes edges sharper"
+msgstr "Làm cạnh sắc hơn"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "Làm cạnh rõ nét hơn; cũng làm nổi hạt phim"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "Cân bằng độ làm sắc giữa cạnh sáng và cạnh tối"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "Làm nét vẽ mảnh hơn, vd. với anime hoặc video được phóng to"
+
+msgid "Brings out fine texture"
+msgstr "Làm nổi kết cấu nhỏ"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "Làm mềm các cạnh trông quá gắt sau khi phóng to"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "Thêm hạt phim mịn, để video phóng to bớt trơn nhẵn"
+
+msgid "A simple, fast sharpening filter"
+msgstr "Bộ lọc làm sắc đơn giản, nhanh"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "Làm sắc phần mềm nhiều hơn phần đã sắc"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "Giữ cho đường nét và cạnh đã làm sắc không dày lên"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "Bỏ quầng sáng mà việc làm sắc để lại quanh cạnh"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "Tinh chỉnh ảnh phóng to để gần với bản gốc hơn"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "Tắt: tinh chỉnh sau mỗi bước phóng to ~2x (tốt hơn, nhưng chậm hơn)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "Mặt nạ che bao nhiêu ảnh ở phía này"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "Thông báo của madVR, vd. thống kê"
+
+msgid "How much the lens widens the picture"
+msgstr "Ống kính làm ảnh rộng ra bao nhiêu"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = không đổi. Thường nên chỉnh ngay trên màn hình"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "Đổi ảnh theo gamma / hàm truyền chọn bên dưới"
+
+msgid "Desired display gamma / transfer function"
+msgstr "Gamma / hàm truyền mong muốn của màn hình"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "Hình dạng đường cong từ tối đến sáng; thường dùng đường cong lũy thừa thuần"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "Cao hơn = vùng trung tối hơn; thường là 2,20, phòng tối là 2,40"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "Cho video xen kẽ, như bản ghi TV và DVD"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "Khi madVR không biết video có xen kẽ hay không"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "madVR xem video để phân biệt phim và video"
+
+msgid "force film mode"
+msgstr "ép chế độ phim"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "Cho phim và loạt phim lưu dạng xen kẽ: lấy lại khung hình gốc"
+
+msgid "force video mode"
+msgstr "ép chế độ video"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "Cho video xen kẽ thật, như thể thao và TV trực tiếp"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "Làm mịn các bậc thấy được trên bầu trời và vùng chuyển màu"
+
+msgid "Default debanding strength"
+msgstr "Độ mạnh khử dải màu mặc định"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "Cao hơn bỏ nhiều dải hơn, nhưng cũng mất nhiều chi tiết nhỏ hơn"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "Dải màu dễ thấy nhất khi mờ dần, nên có độ mạnh riêng"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "Bỏ quầng sáng quanh cạnh có sẵn trong video; không nên dùng cho anime"
+
+msgid "Not recommended for Anime"
+msgstr "Không nên dùng cho anime"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "Bỏ khối vuông và vệt nhòe của video nén mạnh; cần card đồ họa nhanh"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "Cao hơn đẹp hơn và tốn GPU hơn"
+
+msgid "Chroma = the color part of the picture"
+msgstr "Sắc độ (chroma) = phần màu của ảnh"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "Chỉ khi NGU Sharp vốn đang phóng to ảnh"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "Bỏ nhiễu và hạt phim; giá trị cao cũng làm mất chi tiết nhỏ"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "Tắt = \"None\" của madVR: làm tròn đơn giản, không nên dùng"
+
+msgid "Random Dithering"
+msgstr "Dithering ngẫu nhiên"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "Nhiễu, nhanh, không có hoa văn dither"
+
+msgid "Ordered Dithering"
+msgstr "Dithering có thứ tự"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "Thay thế nhanh cho khuếch tán lỗi"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "Nhiễu vừa, không có hoa văn dither (cần GPU DX11)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "Nhiễu thấp, hoa văn dither nhẹ (cần GPU DX11)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "Giảm nhiễu luma, tăng nhiễu chroma"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "Che hoa văn dither, nhưng cảm giác nhiễu hơn"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "Sắc hoặc mềm, tùy biến thể bên dưới"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic: cao hơn thì sắc hơn, nhiều ringing hơn. SoftCubic: cao hơn thì mềm hơn"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "4 taps sắc hơn, nhiều ringing hơn"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "Sắc, nhưng có thể để lại quầng sáng quanh cạnh (ringing)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "Như Lanczos: mềm hơn một chút, ít ringing hơn"
+
+msgid "Not recommended: blocky edges"
+msgstr "Không nên dùng: cạnh bị vuông khối"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "Nhanh nhất, nhưng mềm và cạnh răng cưa"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "Do mạch video của card đồ họa làm; chất lượng tùy trình điều khiển"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "Cạnh và đường chéo mượt, mềm hơn Lanczos một chút"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "Bỏ quầng sáng mà việc co giãn sắc nét để lại quanh cạnh"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "Cạnh sắc, sạch, ít lỗi hình"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "Dựng lại cạnh màu từ phần độ sáng sắc nét hơn của ảnh"
+
+msgid "Processing done by GPU texture units"
+msgstr "Xử lý bằng khối texture của GPU"
+
+msgid "Processing done by GPU video logic"
+msgstr "Xử lý bằng mạch video của GPU"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "Xử lý bằng mã pixel shader riêng"
+
+msgid "old"
+msgstr "cũ"
+
+msgid "soft"
+msgstr "mềm"
+
+msgid "sharp"
+msgstr "sắc"
+
+msgid "sharp AR"
+msgstr "sắc AR"
+
+msgid "Higher is sharper"
+msgstr "Cao hơn thì sắc hơn"
+
+msgid "sharpness: 25"
+msgstr "Độ sắc nét: 25"
+
+msgid "sharpness: 50"
+msgstr "Độ sắc nét: 50"
+
+msgid "sharpness: 75"
+msgstr "Độ sắc nét: 75"
+
+msgid "sharpness: 100"
+msgstr "Độ sắc nét: 100"
+
+msgid "sharpness: 125"
+msgstr "Độ sắc nét: 125"
+
+msgid "sharpness: 150"
+msgstr "Độ sắc nét: 150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "Cách co giãn tốt nhất của madVR: sạch và sắc, nhưng tốn GPU nhất"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - Chất lượng: thấp"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - Chất lượng: trung bình"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - Chất lượng: cao"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - Chất lượng: rất cao"
+
+msgid "Soft, low quality"
+msgstr "Soft - Chất lượng: thấp"
+
+msgid "Soft, medium quality"
+msgstr "Soft - Chất lượng: trung bình"
+
+msgid "Soft, high quality"
+msgstr "Soft - Chất lượng: cao"
+
+msgid "Soft, very high quality"
+msgstr "Soft - Chất lượng: rất cao"
+
+msgid "Standard, low quality"
+msgstr "Standard - Chất lượng: thấp"
+
+msgid "Standard, medium quality"
+msgstr "Standard - Chất lượng: trung bình"
+
+msgid "Standard, high quality"
+msgstr "Standard - Chất lượng: cao"
+
+msgid "Standard, very high quality"
+msgstr "Standard - Chất lượng: rất cao"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - Chất lượng: thấp"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - Chất lượng: trung bình"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - Chất lượng: cao"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - Chất lượng: rất cao"
+
+msgid "Activate SuperRes filter"
+msgstr "Bật bộ lọc SuperRes"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "Làm sắc cạnh màu cho khớp với phần độ sáng của ảnh"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "Đường nét sạch, tự nhiên; che cạnh răng cưa của nguồn"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "NGU mềm nhất: cho video có lỗi hình thấy rõ"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "Giữa NGU Soft và NGU Sharp: sắc, nhưng không giả tạo"
+
+msgid "The sharpest: for good, clean video"
+msgstr "Sắc nhất: cho video tốt, sạch"
+
+msgid "Upscaling"
+msgstr "Phóng to"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "Ít ringing hơn ở cạnh rất sáng và rất tối"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "chỉ khi tỷ lệ là 2.0x (hoặc lớn hơn)"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "chỉ khi tỷ lệ là 1.5x (hoặc lớn hơn)"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "chỉ khi tỷ lệ là 1.2x (hoặc lớn hơn)"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "chỉ khi tỷ lệ là 4.0x (hoặc lớn hơn)"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "chỉ khi tỷ lệ là 3.0x (hoặc lớn hơn)"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "chỉ khi tỷ lệ là 2.4x (hoặc lớn hơn)"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "Nếu ảnh nhân đôi vẫn còn nhỏ so với màn hình. AR = có bộ lọc chống ringing"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "Nếu ảnh nhân đôi quá lớn so với màn hình. AR = có bộ lọc chống ringing"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "Nhân đôi chiều rộng và chiều cao. 2.0x: vd. 1080p trên màn hình 4K"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "Gấp bốn chiều rộng và chiều cao. 4.0x: vd. 540p trên màn hình 4K"
+
+msgid "Algorithm quality"
+msgstr "Chất lượng thuật toán"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "Cho video nhỏ trên màn hình lớn, vd. SD trên màn hình 4K"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "Cho phần màu; cần nhân đôi luma ở mức cao hoặc rất cao"
+
+msgid "Activate doubling / quadrupling"
+msgstr "Bật nhân đôi / nhân bốn"
+
+msgid "Quadrupling"
+msgstr "Nhân bốn"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "Nếu còn cần co giãn (thêm)"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "Giữ nhiều chi tiết và độ nét của ảnh lớn nhất"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "Cao hơn thì sắc hơn; 2D chậm hơn 1D"
+
+msgid "1D - strength: 25%"
+msgstr "1D - Cường độ: 25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - Cường độ: 50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - Cường độ: 75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - Cường độ: 100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - Cường độ: 25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - Cường độ: 50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - Cường độ: 75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - Cường độ: 100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "Giữ đúng độ sáng của chi tiết nhỏ, nhưng có thể thêm ringing"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "Cho SSIM: giữ đường nét và cạnh không dày lên"
+
+msgid "1 line"
+msgstr "1 dòng"
+
+msgid "2 lines"
+msgstr "2 dòng"
+
+msgid "3 lines"
+msgstr "3 dòng"
+
+msgid "5 lines"
+msgstr "5 dòng"
+
+msgid "7 lines"
+msgstr "7 dòng"
+
+msgid "10 lines"
+msgstr "10 dòng"
+
+msgid "15 lines"
+msgstr "15 dòng"
+
+msgid "25 lines"
+msgstr "25 dòng"
+
+msgid "50 lines"
+msgstr "50 dòng"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = không mất phần ảnh nào; nếu không thì thu dải đen chừng này; 100 % = không có dải đen"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "Với thay đổi nhanh: mức phóng giữ nguyên ít nhất chừng này"
+
+msgid "after every change"
+msgstr "sau mỗi thay đổi"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "madVR báo cho trình phát bao lâu một lần; nếu không thì tối đa một lần trong thời gian này"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "Dời ảnh về một cạnh, để hai dải đen thành một"
+
+msgid "4 lines"
+msgstr "4 dòng"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "Phóng ảnh lên một chút khi chỉ còn dải đen mỏng"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "Bỏ các dải đen tìm thấy, để phụ đề và phóng to theo ảnh thật"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "Có thể tăng hiệu năng, đổi lại giảm chất lượng một chút"
+
+msgid "Can visibly hurt the picture"
+msgstr "Có thể làm ảnh xấu đi thấy rõ"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "Bật = nhanh hơn, giảm chất lượng một chút"
+
+msgid "Delay playback start until render queue is full"
+msgstr "Hoãn phát cho đến khi hàng đợi kết xuất đầy"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "Chờ một chút lúc bắt đầu, để các khung hình đầu không giật"
+
+msgid "Delay playback start after seeking, too"
+msgstr "Cũng hoãn sau khi tua"
+
+msgid "Waits the same way after every jump"
+msgstr "Chờ tương tự sau mỗi lần nhảy"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "Bật lớp phủ cửa sổ (Windows 7 trở lên)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "Hiện video trong lớp phủ phần cứng thay vì trên màn hình nền"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "Bật chế độ độc quyền toàn màn hình tự động"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "Khi toàn màn hình, madVR chiếm cả màn hình thay vì vẽ trong cửa sổ"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "Tắt kết hợp màn hình nền (Vista và Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "Chỉ có tác dụng trên Windows Vista và 7"
+
+msgid "while media player is in fullscreen mode"
+msgstr "khi trình phát ở toàn màn hình"
+
+msgid "only in fullscreen mode"
+msgstr "chỉ khi toàn màn hình"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "khi chuyển giữa chế độ độc quyền và cửa sổ"
+
+msgid "while madVR is in exclusive mode"
+msgstr "khi madVR ở chế độ độc quyền"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "Dùng Direct3D 11 để trình bày (Windows 7 trở lên)"
+
+msgid "Needed for 10bit output"
+msgstr "Cần cho đầu ra 10 bit"
+
+msgid "Present a frame for every VSync"
+msgstr "Trình bày một khung hình mỗi VSync"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "Gửi khung hình ở mỗi lần làm mới, cả khi ảnh không đổi"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "Dùng thiết bị riêng để trình bày (Vista trở lên)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "Có thể lợi hoặc hại, tùy card đồ họa; nếu không chắc, cứ để tắt"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "Dùng thiết bị riêng cho xử lý DXVA (Vista trở lên)"
+
+msgid "CPU queue size"
+msgstr "Kích thước hàng đợi CPU"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "Khung hình đã giải mã chờ sẵn; nhiều hơn cần nhiều bộ nhớ hơn"
+
+msgid "GPU queue size"
+msgstr "Kích thước hàng đợi GPU"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "Khung hình chờ sẵn trên card đồ họa; nhiều hơn cần nhiều bộ nhớ video hơn"
+
+msgid "Show seek bar"
+msgstr "Hiện thanh tua"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "Thanh tua riêng của madVR ở cuối màn hình, cho chuột"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "Hoãn chuyển sang chế độ độc quyền 3 giây"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "Chờ sau khi vào toàn màn hình rồi madVR mới chiếm màn hình"
+
+msgid "Present several frames in advance"
+msgstr "Trình bày trước vài khung hình"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "Khung hình được giao sớm, nên trễ ngắn không bị thấy"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "Trình bày trước bao nhiêu khung hình"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "Nhiều hơn: ít rớt khung hình hơn. Ít hơn: thử nếu bị giật"
+
+msgid "Number of backbuffers"
+msgstr "Số backbuffer"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "Khi nào và cách làm trống GPU (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... sau các bước kết xuất trung gian"
+
+msgid "... after last render step"
+msgstr "... sau bước kết xuất cuối"
+
+msgid "... after copy to backbuffer"
+msgstr "... sau khi chép vào backbuffer"
+
+msgid "... after D3D presentation"
+msgstr "... sau khi D3D trình bày"
+
+msgid "don't flush"
+msgstr "không làm trống"
+
+msgid "flush & wait (sleep)"
+msgstr "làm trống & chờ (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "làm trống & chờ (vòng lặp)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "Khi nào card đồ họa phải xong việc; nếu không chắc, giữ mặc định của madVR"
+
+msgid "Enable stereo 3d playback"
+msgstr "Bật phát stereo 3D"
+
+msgid "Off = 3D films play in 2D"
+msgstr "Tắt = phim 3D phát ở 2D"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "Khi phát nội dung 2D: stereo 3D của Windows cho mọi màn hình"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "Đổi cài đặt stereo 3D của Windows khi phim 2D bắt đầu"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "Khi phát nội dung 3D: stereo 3D của Windows cho mọi màn hình"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "Đổi cài đặt stereo 3D của Windows khi phim 3D bắt đầu"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "Khôi phục stereo 3D của Windows khi đóng trình phát"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "Chỉ quan trọng khi một trong hai cài đặt trên đang bật"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "Tạo ảnh chụp với mức phóng riêng"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "Tắt = lớn bằng video trên màn hình"
+
+msgid "100% view"
+msgstr "chế độ xem 100%"
+
+msgid "encoded video size"
+msgstr "kích thước video mã hóa"
+
+msgid "50% view"
+msgstr "chế độ xem 50%"
+
+msgid "200% view"
+msgstr "chế độ xem 200%"
+
+msgid "300% view"
+msgstr "chế độ xem 300%"
+
+msgid "400% view"
+msgstr "chế độ xem 400%"
+
+msgid "800% view"
+msgstr "chế độ xem 800%"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "Dùng co giãn chất lượng cao - Phóng to hình"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "Ảnh chụp có thời gian: thuật toán tốt hơn khi phát"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp với một chút hạt"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard với một chút hạt"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias với một chút hạt"
+
+msgid "Don't draw OSD"
+msgstr "Không vẽ OSD"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "Không áp dụng màu & gamma, hiệu chuẩn, v.v."
+
+msgid "Don't draw subtitles"
+msgstr "Không vẽ phụ đề"
+
+msgid "Don't perform artifact removal processing"
+msgstr "Không loại bỏ lỗi hình"
+
+msgid "Don't perform image enhancement processing"
+msgstr "Không áp dụng cải thiện ảnh"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "Không áp dụng tinh chỉnh phóng to"
+
+msgid "Don't execute custom shaders"
+msgstr "Không chạy shader riêng"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "Bật = không có trong ảnh chụp; phát lại không đổi"
+
+msgid "Central measurement file folder"
+msgstr "Thư mục chung cho tệp đo"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "Một thư mục cho các tệp đo của madVR, thay vì cạnh mỗi video"
+
+msgid "Ignore all measurement files"
+msgstr "Bỏ qua mọi tệp đo"
+
+msgid "Plays as if no video had been measured"
+msgstr "Phát như thể chưa đo video nào"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "Chỉ khi trình phát có tiêu điểm bàn phím"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "Tắt = phím tắt vẫn chạy khi chương trình khác ở trước"
+
+msgid "Create freeze report"
+msgstr "Tạo báo cáo treo máy"
+
+msgid "Open settings dialog"
+msgstr "Mở cửa sổ cài đặt"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - bật / tắt"
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - đặt lại thống kê"
+
+msgid "Seekbar - toggle"
+msgstr "Thanh tua - chuyển đổi"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "Thanh tua - hiện trong 5 giây"
+
+msgid "Source"
+msgstr "Nguồn"
+
+msgid "Output levels - toggle"
+msgstr "Mức đầu ra - chuyển đổi"
+
+msgid "Source levels - toggle"
+msgstr "Nguồn: mức - chuyển đổi"
+
+msgid "Source black level - increase"
+msgstr "Nguồn: mức đen - tăng"
+
+msgid "Source black level - decrease"
+msgstr "Nguồn: mức đen - giảm"
+
+msgid "Source white level - increase"
+msgstr "Nguồn: mức trắng - tăng"
+
+msgid "Source white level - decrease"
+msgstr "Nguồn: mức trắng - giảm"
+
+msgid "Source brightness - increase"
+msgstr "Nguồn: Độ sáng - tăng"
+
+msgid "Source brightness - decrease"
+msgstr "Nguồn: Độ sáng - giảm"
+
+msgid "Source contrast - increase"
+msgstr "Nguồn: Độ tương phản - tăng"
+
+msgid "Source contrast - decrease"
+msgstr "Nguồn: Độ tương phản - giảm"
+
+msgid "Source saturation - increase"
+msgstr "Nguồn: Độ bão hòa - tăng"
+
+msgid "Source saturation - decrease"
+msgstr "Nguồn: Độ bão hòa - giảm"
+
+msgid "Source hue - increase"
+msgstr "Nguồn: Sắc màu - tăng"
+
+msgid "Source hue - decrease"
+msgstr "Nguồn: Sắc màu - giảm"
+
+msgid "Source color control - reset"
+msgstr "Nguồn: điều chỉnh màu - đặt lại"
+
+msgid "Source decoding matrix - toggle"
+msgstr "Nguồn: ma trận giải mã - chuyển đổi"
+
+msgid "Source primaries - toggle"
+msgstr "Nguồn: Màu cơ bản - chuyển đổi"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "Nguồn: Màu cơ bản - đặt thành \"EBU/PAL\""
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "Nguồn: Màu cơ bản - đặt thành \"BT.709\""
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "Nguồn: Màu cơ bản - đặt thành \"SMPTE C\""
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "Nguồn: Màu cơ bản - đặt thành \"BT.2020\""
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "Nguồn: Màu cơ bản - đặt thành \"DCI-P3\""
+
+msgid "Processing"
+msgstr "Xử lý"
+
+msgid "Deinterlacing - toggle"
+msgstr "Khử xen kẽ - chuyển đổi"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "Khử xen kẽ: thứ tự trường - chuyển đổi"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "Khử xen kẽ: loại nội dung - chuyển đổi"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "Khử xen kẽ: loại nội dung - đặt thành \"Phim\""
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "Khử xen kẽ: loại nội dung - đặt thành \"Video\""
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "Khử xen kẽ: loại nội dung - đặt thành \"Tự động phát hiện\""
+
+msgid "Debanding - toggle strength"
+msgstr "Khử dải màu: Cường độ - chuyển đổi"
+
+msgid "Debanding - toggle on/off"
+msgstr "Khử dải màu - bật / tắt"
+
+msgid "Debanding custom settings - toggle"
+msgstr "Khử dải màu: cài đặt riêng - chuyển đổi"
+
+msgid "Deringing - toggle"
+msgstr "Khử ringing - chuyển đổi"
+
+msgid "Deblocking - toggle"
+msgstr "Khử khối - chuyển đổi"
+
+msgid "Deblocking strength - increase"
+msgstr "Khử khối: Cường độ - tăng"
+
+msgid "Deblocking strength - decrease"
+msgstr "Khử khối: Cường độ - giảm"
+
+msgid "Denoising - toggle"
+msgstr "Khử nhiễu - chuyển đổi"
+
+msgid "Denoising strength - increase"
+msgstr "Khử nhiễu: Cường độ - tăng"
+
+msgid "Denoising strength - decrease"
+msgstr "Khử nhiễu: Cường độ - giảm"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "Gamma màn hình mong muốn: Đường cong - chuyển đổi"
+
+msgid "Desired display gamma value - increase"
+msgstr "Gamma màn hình mong muốn: giá trị - tăng"
+
+msgid "Desired display gamma value - decrease"
+msgstr "Gamma màn hình mong muốn: giá trị - giảm"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "Chế độ độc quyền toàn màn hình tự động - bật"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "Chế độ độc quyền toàn màn hình tự động - tắt"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "Chế độ độc quyền toàn màn hình tự động - tắt trong 10 giây"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "Chuyển động mượt - bật"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "Chuyển động mượt - tắt"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "Phóng to sắc độ: Thuật toán - chuyển đổi"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Phóng to sắc độ: Thuật toán - đặt thành \"Nearest Neighbor\""
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "Phóng to sắc độ: Thuật toán - đặt thành \"Bilinear\""
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "Phóng to sắc độ: Thuật toán - đặt thành \"Cubic\""
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "Phóng to sắc độ: Thuật toán - đặt thành \"Lanczos\""
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "Phóng to sắc độ: Thuật toán - đặt thành \"Spline\""
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "Phóng to sắc độ: Thuật toán - đặt thành \"Jinc\""
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "Phóng to sắc độ: Thuật toán - đặt thành \"NGU\""
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "Phóng to sắc độ: tham số thuật toán - tăng"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "Phóng to sắc độ: tham số thuật toán - giảm"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "Phóng to sắc độ: bộ lọc chống ringing - bật / tắt"
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "Phóng to hình: Thuật toán - chuyển đổi"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Phóng to hình: Thuật toán - đặt thành \"Nearest Neighbor\""
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "Phóng to hình: Thuật toán - đặt thành \"Bilinear\""
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "Phóng to hình: Thuật toán - đặt thành \"DXVA2\""
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "Phóng to hình: Thuật toán - đặt thành \"Cubic\""
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "Phóng to hình: Thuật toán - đặt thành \"Lanczos\""
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "Phóng to hình: Thuật toán - đặt thành \"Spline\""
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "Phóng to hình: Thuật toán - đặt thành \"Jinc\""
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "Phóng to hình: tham số thuật toán - tăng"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "Phóng to hình: tham số thuật toán - giảm"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "Phóng to hình: bộ lọc chống ringing - bật / tắt"
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "Phóng to hình: Chỉnh cỡ trong ánh sáng sigmoid - bật / tắt"
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "Thu nhỏ hình: Thuật toán - chuyển đổi"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Thu nhỏ hình: Thuật toán - đặt thành \"Nearest Neighbor\""
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "Thu nhỏ hình: Thuật toán - đặt thành \"Bilinear\""
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "Thu nhỏ hình: Thuật toán - đặt thành \"DXVA2\""
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "Thu nhỏ hình: Thuật toán - đặt thành \"Cubic\""
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "Thu nhỏ hình: Thuật toán - đặt thành \"Lanczos\""
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "Thu nhỏ hình: Thuật toán - đặt thành \"Spline\""
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "Thu nhỏ hình: tham số thuật toán - tăng"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "Thu nhỏ hình: tham số thuật toán - giảm"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "Thu nhỏ hình: bộ lọc chống ringing - bật / tắt"
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "Thu nhỏ hình: Chỉnh cỡ trong ánh sáng tuyến tính - bật / tắt"
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "Chuyển chế độ hiển thị - bật / tắt"
+
+msgid "Display bitdepth - toggle"
+msgstr "Màn hình: Độ sâu bit - chuyển đổi"
+
+msgid "Dithering - toggle on/off"
+msgstr "Dithering - bật / tắt"
+
+msgid "Other"
+msgstr "Khác"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "Xoay video 90° theo chiều kim đồng hồ"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "Xoay video 90° ngược chiều kim đồng hồ"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - bật / tắt"
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT: chia đôi màn hình - bật / tắt"
+
+msgid "Take raw screenshot"
+msgstr "Chụp ảnh thô"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "Cách hiện video HDR: ánh xạ tông màu, hoặc chuyển cho màn hình"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "Màn hình được hiệu chuẩn theo gì, để màu hiện đúng"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "Màn hình là gì: mức, độ sâu bit, 3D, điều khiển máy chiếu"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "Trộn khung hình khi tần số quét không hợp với phim"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "Làm sắc ảnh sau khi phóng to"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "Làm sắc ảnh ở kích thước gốc, trước khi co giãn"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "Dải đen: phát hiện, cắt hoặc phóng to để bỏ"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "Màn chiếu có mặt nạ, ống kính anamorphic và bộ nhớ ống kính"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "Sửa lỗi của video: dải màu, ringing, nén, nhiễu"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "Cách phóng to phần màu, vốn lưu ở độ phân giải thấp hơn"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "Cách phóng to ảnh khi nhỏ hơn màn hình"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "Cách thu nhỏ ảnh khi lớn hơn màn hình"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "Che lỗi làm tròn, để vùng chuyển màu vẫn mịn"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "Độ sáng, tương phản, bão hòa, sắc và gamma cho màn hình này"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "Tần số quét có theo phim không, và madVR được dùng chế độ nào"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "Tiết kiệm GPU ở nơi khó thấy nhất"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "Cách madVR vẽ lên màn hình, và giữ sẵn bao nhiêu khung hình"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "Dùng trong cửa sổ, và toàn màn hình khi tắt chế độ độc quyền"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "Dùng khi toàn màn hình và chế độ độc quyền tự động bật (Cài đặt chung)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "Phim 3D, và cài đặt stereo 3D của Windows"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "Ảnh chụp bằng madVR trông thế nào"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "Tệp đo của madVR, dùng cho ánh xạ tông màu HDR"
+
+msgid "Keys for madVR's own actions"
+msgstr "Phím cho các thao tác của madVR"
+
+msgid "madVR  General settings"
+msgstr "madVR  Cài đặt chung"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  Chế độ cửa sổ"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  Chế độ độc quyền"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  Stereo 3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  Ảnh chụp"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  Tệp & thư mục"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  Phím tắt"
+
+msgid "OK: set or clear the key"
+msgstr "OK: đặt hoặc xóa phím"
+
+msgid "madVR can't use this key"
+msgstr "madVR không dùng được phím này"
+
+msgid "Press a key, OK clears it..."
+msgstr "Bấm một phím, OK để xóa..."
+
+msgid "Clear the folder"
+msgstr "Xóa thư mục"
+
+msgid "Measurement files are next to each video again"
+msgstr "Tệp đo lại nằm cạnh mỗi video"
+
+msgid "Devices"
+msgstr "Thiết bị"
+
+msgid "General settings"
+msgstr "Cài đặt chung"
+
+msgid "Windowed mode"
+msgstr "Chế độ cửa sổ"
+
+msgid "Exclusive mode"
+msgstr "Chế độ độc quyền"
+
+msgid "Stereo 3d"
+msgstr "Stereo 3D"
+
+msgid "Screenshots"
+msgstr "Ảnh chụp"
+
+msgid "Configuration"
+msgstr "Cấu hình"
+
+msgid "Files & folders"
+msgstr "Tệp & thư mục"
+
+msgid "Keyboard shortcuts"
+msgstr "Phím tắt"
+
+msgid "Profiles"
+msgstr "Hồ sơ"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "Nhiều bộ giá trị cho cùng các trang madVR, chọn theo quy tắc hoặc bằng tay"
+
+msgid "Statistics"
+msgstr "Thống kê"
+
+msgid "No key set"
+msgstr "Chưa đặt phím"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "Thống kê của madVR trên ảnh: nó đang làm gì"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "Mọi cài đặt của madVR, trong cửa sổ của nó"
+
+msgid "A name is needed"
+msgstr "Cần có tên"
+
+msgid "Another profile group has this name"
+msgstr "Nhóm hồ sơ khác đã có tên này"
+
+msgid "Another profile has this name"
+msgstr "Hồ sơ khác đã có tên này"
+
+msgid "Create profile group"
+msgstr "Tạo nhóm hồ sơ"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "Chọn các trang madVR cần có nhiều bộ giá trị"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "Đang dùng. OK: cài đặt, nhân bản hoặc xóa"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK: kích hoạt, cài đặt, nhân bản hoặc xóa"
+
+msgid "Add profile"
+msgstr "Thêm hồ sơ"
+
+msgid "Starts as a copy of the active profile"
+msgstr "Bắt đầu là bản sao của hồ sơ đang dùng"
+
+msgid "Auto select the profile"
+msgstr "Tự động chọn hồ sơ"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "Theo các quy tắc bên dưới; tự kích hoạt một hồ sơ sẽ tắt nó"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "Quy tắc tự động chọn (đổi trong cửa sổ madVR)"
+
+msgid "Pages in this group"
+msgstr "Các trang trong nhóm này"
+
+msgid "Profile group name"
+msgstr "Tên nhóm hồ sơ"
+
+msgid "OK: another name"
+msgstr "OK: tên khác"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "Phím tắt để đổi hồ sơ"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "Bấm OK lần nữa để xóa nhóm và các hồ sơ của nó"
+
+msgid "Delete profile group"
+msgstr "Xóa nhóm hồ sơ"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "Các trang giữ cài đặt của hồ sơ đang dùng"
+
+msgid "Active now"
+msgstr "Đang dùng"
+
+msgid "Activate this profile"
+msgstr "Kích hoạt hồ sơ này"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "Thay cho lựa chọn của quy tắc, đến khi bật lại tự động chọn"
+
+msgid "madVR changes to it right away"
+msgstr "madVR chuyển sang nó ngay"
+
+msgid "Keep this profile active"
+msgstr "Giữ hồ sơ này hoạt động"
+
+msgid "Its settings"
+msgstr "Cài đặt của nó"
+
+msgid "Changes show right away"
+msgstr "Thay đổi hiện ngay"
+
+msgid "Changes show when this profile is active"
+msgstr "Thay đổi hiện khi hồ sơ này đang dùng"
+
+msgid "in madVR's window"
+msgstr "trong cửa sổ madVR"
+
+msgid "Profile"
+msgstr "Hồ sơ"
+
+msgid "Profile name"
+msgstr "Tên hồ sơ"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK: tên khác; quy tắc của nhóm này đổi theo"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "Phím tắt kích hoạt hồ sơ này"
+
+msgid "Command line when activated"
+msgstr "Lệnh khi kích hoạt"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "Dòng lệnh chạy khi hồ sơ này được kích hoạt"
+
+msgid "Command line when deactivated"
+msgstr "Lệnh khi ngừng dùng"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "Dòng lệnh chạy khi hồ sơ này ngừng dùng"
+
+msgid "Duplicate profile"
+msgstr "Nhân bản hồ sơ"
+
+msgid "Starts as a copy of this profile"
+msgstr "Bắt đầu là bản sao của hồ sơ này"
+
+msgid "Press OK again to delete this profile"
+msgstr "Bấm OK lần nữa để xóa hồ sơ này"
+
+msgid "Delete profile"
+msgstr "Xóa hồ sơ"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "Quy tắc của nhóm này dùng nó: đổi trong cửa sổ madVR"
+
+msgid "Its settings are lost"
+msgstr "Cài đặt của nó sẽ mất"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "Tiếp theo: tên cho hồ sơ đầu tiên, sẽ nhận các cài đặt hiện tại"
+
+msgid "A real keyboard can be used too"
+msgstr "Cũng có thể dùng bàn phím thật"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "Một chương trình và tùy chọn của nó. Duyệt để chọn chương trình; cũng có thể dùng bàn phím thật"
+
+msgid "Type a name"
+msgstr "Gõ tên"
+
+msgid "Movies"
+msgstr "Phim"
+
+msgid "TV series"
+msgstr "Phim bộ"
+
+msgid "Sports"
+msgstr "Thể thao"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Day"
+msgstr "Ngày"
+
+msgid "Night"
+msgstr "Đêm"
+
+msgid "Best quality"
+msgstr "Chất lượng tốt nhất"
+
+msgid "Create profile group: which pages?"
+msgstr "Tạo nhóm hồ sơ: những trang nào?"
+
+msgid "Name of the new profile"
+msgstr "Tên hồ sơ mới"
+
+msgid "madVR  Profiles"
+msgstr "madVR  Hồ sơ"
+
+msgid "PLAYBACK"
+msgstr "PHÁT LẠI"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "flush"
+msgstr "làm trống"
+
+msgid "enable"
+msgstr "bật"
+
+msgid "disable"
+msgstr "tắt"
+
+msgid "Space"
+msgstr "Dấu cách"
+
+msgid "Delete"
+msgstr "Xóa lùi"

@@ -3464,3 +3464,1431 @@ msgstr "madVR  Դիթերինգ"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  Գույն և գամմա"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "madVR-ը վիճակագրության ստեղն չունի (Ստեղնաշարի դյուրանցումներ > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "madVR-ն էլ է օգտագործում այս ստեղնը՝ %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "MPC-HC-ն էլ է օգտագործում այս ստեղնը՝ %s"
+
+msgid "%d group"
+msgstr "Խմբեր՝ %d"
+
+msgid "%d groups"
+msgstr "Խմբեր՝ %d"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Browse"
+msgstr "Ընտրել"
+
+msgid "Done"
+msgstr "Պատրաստ է"
+
+msgid "Programs"
+msgstr "Ծրագրեր"
+
+msgid "All files"
+msgstr "Բոլոր ֆայլերը"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "madVR-ը չընդունեց փոփոխությունը - ոչինչ չփոխվեց"
+
+msgid "Profile %d"
+msgstr "Պրոֆիլ %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s ընտրել   OK մուտքագրել   Հետ չեղարկել"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s տեղափոխել   %s%s հաջորդ մասը   OK %s   Հետ փակել"
+
+msgid "video"
+msgstr "Տեսանյութ"
+
+msgid "audio"
+msgstr "Ձայն"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "Հաճախականության համապատասխանեցում. էկրանը հետևում է ֆիլմին"
+
+msgid "Goes back to the mode from before playback"
+msgstr "Վերադառնում է նվագարկումից առաջվա ռեժիմին"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Direct3D-ն ինքն իրեն չի տարբերում դրանք 23,976 Hz-ից և 59,94 Hz-ից"
+
+msgid "Gamut"
+msgstr "Գամուտ"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "Այս գույնի CIE 1931 x / y-ը՝ չափված էկրանին"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "Հայտնում է madVR-ին էկրանի կարգավորումը, որ գույները ճիշտ լինեն"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "Անտեսում է տեսաքարտում բեռնված չափաճշտման կորերը, օր. Windows-ի"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "Հիմնական գույները / գամուտը, որին չափաճշտված է էկրանը. madVR-ը տեսանյութը բերում է դրան"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "Փոխանցման ֆունկցիան / գաման, որին չափաճշտված է էկրանը"
+
+msgid "The gamma the display is calibrated to"
+msgstr "Փոխանցման ֆունկցիան / գաման, որին չափաճշտված է էկրանը"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "Այդ դեպքում էկրանն ինքն է անցնում BT.2020-ի, եթե կարող է"
+
+msgid "custom levels"
+msgstr "սեփական մակարդակներ"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "Այն, ինչ սպասում է էկրանը։ Սխալ. սևը մոխրագույն է կամ մութ մանրամասները կորչում են"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "Մակարդակը, որ էկրանը ցույց է տալիս սև՝ 0 համակարգչի, 16 հեռուստացույցի համար"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "Մակարդակը, որ էկրանը ցույց է տալիս սպիտակ՝ 255 համակարգչի, 235 հեռուստացույցի համար"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "Վահանակի իրական բիթերը մեկ գույնի համար. ավտոմատը հիմնականում ճիշտ է"
+
+msgid "How 3D video is sent to this display"
+msgstr "Ինչպես է 3D տեսանյութն ուղարկվում այս էկրանին"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "Եթե 3D տեսանյութի խորությունը շրջված է թվում"
+
+msgid "IP control"
+msgstr "IP կառավարում"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "Որ ոչինչ բաց չթողնվի, քանի դեռ ոսպնյակը շարժվում է"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "Անջ. դադարի մեջ է մնում, մինչև սեղմեք նվագարկել"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "Սահուն շարժում: Խառնում է կադրերը, երբ հաճախականությունը չի համապատասխանում ֆիլմին"
+
+msgid "Makes edges sharper"
+msgstr "Եզրերն ավելի սուր է դարձնում"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "Եզրերն ավելի հստակ է դարձնում. ընդգծում է նաև հատիկավորությունը"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "Հավասարեցնում է բաց և մուգ եզրերի սրման ուժը"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "Գծերն ավելի բարակ է դարձնում, օր. անիմեի կամ մեծացված տեսանյութի համար"
+
+msgid "Brings out fine texture"
+msgstr "Ընդգծում է նուրբ հյուսվածքը"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "Մեղմացնում է մեծացումից հետո չափազանց կոշտ եզրերը"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "Ավելացնում է նուրբ հատիկներ, որ մեծացված տեսանյութն այդքան հարթ չլինի"
+
+msgid "A simple, fast sharpening filter"
+msgstr "Պարզ, արագ սրման ֆիլտր"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "Փափուկ մասերն ավելի ուժեղ է սրում, քան արդեն սուրերը"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "Թույլ չի տալիս, որ սրված գծերն ու եզրերը հաստանան"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "Հեռացնում է լուսապսակները, որ սրումը թողնում է եզրերի շուրջ"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "Մշակում է մեծացված պատկերը, որ ավելի մոտ լինի բնօրինակին"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "Անջ. մշակել ամեն ~2x մեծացումից հետո (ավելի լավ, բայց դանդաղ)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "Որքան պատկեր է ծածկում դիմակն այս կողմից"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "madVR-ի սեփական հաղորդագրությունները, օր. վիճակագրությունը"
+
+msgid "How much the lens widens the picture"
+msgstr "Որքան է ոսպնյակը լայնացնում պատկերը"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = անփոփոխ։ Սովորաբար ավելի լավ է կարգավորել հենց էկրանին"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "Պատկերը բերում է ներքևում ընտրված գամային / փոխանցման ֆունկցիային"
+
+msgid "Desired display gamma / transfer function"
+msgstr "Էկրանի ցանկալի գամա / փոխանցման ֆունկցիա"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "Կորի ձևը մութից դեպի լուսավոր. սովորաբար մաքուր աստիճանային կոր"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "Բարձր = ավելի մուգ միջին երանգներ. սովորաբար 2,20, մութ սենյակի համար 2,40"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "Միահյուսված տեսանյութի համար, օր. հեռուստաձայնագրություններ և DVD"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "Երբ madVR-ը չի կարող որոշել՝ տեսանյութը միահյուսված է, թե ոչ"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "madVR-ը պատկերով տարբերում է ֆիլմը տեսագրությունից"
+
+msgid "force film mode"
+msgstr "պարտադրել ֆիլմի ռեժիմ"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "Միահյուսված պահված ֆիլմերի և սերիալների համար. վերականգնում է սկզբնական կադրերը"
+
+msgid "force video mode"
+msgstr "պարտադրել տեսանյութի ռեժիմ"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "Իսկական միահյուսված տեսանյութի համար, օր. սպորտ և ուղիղ եթեր"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "Հարթեցնում է երկնքի և այլ անցումների տեսանելի աստիճանները"
+
+msgid "Default debanding strength"
+msgstr "Շերտավորման դեմ սովորական ուժը"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "Բարձրը հեռացնում է ավելի շատ շերտեր, բայց նաև մանրամասներ"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "Շերտերն ամենից լավ երևում են մարումներում, ուստի դրանք ունեն իրենց ուժը"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "Հեռացնում է տեսանյութում եղած եզրերի լուսապսակները. անիմեի համար խորհուրդ չի տրվում"
+
+msgid "Not recommended for Anime"
+msgstr "Անիմեի համար խորհուրդ չի տրվում"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "Հեռացնում է խիստ սեղմված տեսանյութի բլոկներն ու քսվածքները. պետք է արագ տեսաքարտ"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "Բարձրն ավելի լավ տեսք ունի և ավելի շատ է ծանրաբեռնում GPU-ն"
+
+msgid "Chroma = the color part of the picture"
+msgstr "Քրոմա = պատկերի գունային մասը"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "Միայն երբ NGU Sharp-ն արդեն մեծացնում է պատկերը"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "Հեռացնում է աղմուկն ու հատիկները. բարձր արժեքները տանում են նաև մանրամասներ"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "Անջ. = madVR-ի «None»՝ պարզ կլորացում, խորհուրդ չի տրվում"
+
+msgid "Random Dithering"
+msgstr "Պատահական դիթերինգ"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "Աղմկոտ, արագ, առանց դիթերինգի նախշերի"
+
+msgid "Ordered Dithering"
+msgstr "Կարգավորված դիթերինգ"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "Սխալի ցրման արագ այլընտրանք"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "Միջին աղմուկ, առանց դիթերինգի նախշերի (պետք է DX11 GPU)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "Քիչ աղմուկ, թույլ դիթերինգի նախշեր (պետք է DX11 GPU)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "Նվազեցնում է լումայի աղմուկը, մեծացնում քրոմայինը"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "Թաքցնում է դիթերինգի նախշերը, բայց ավելի աղմկոտ է թվում"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "Սուր կամ փափուկ՝ ըստ ներքևի տարբերակի"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic. բարձրն ավելի սուր է, ռինգինգն ավելի շատ։ SoftCubic. բարձրն ավելի փափուկ է"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "4 taps-ն ավելի սուր է, ռինգինգն ավելի շատ"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "Սուր է, բայց կարող է լուսապսակներ թողնել եզրերի շուրջ (ռինգինգ)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "Lanczos-ի նման. մի փոքր ավելի փափուկ, ռինգինգը քիչ"
+
+msgid "Not recommended: blocky edges"
+msgstr "Խորհուրդ չի տրվում. քառակուսի եզրեր"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "Ամենաարագը, բայց փափուկ և ատամնավոր եզրերով"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "Կատարում է տեսաքարտի վիդեո տրամաբանությունը. որակը կախված է դրայվերից"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "Հարթ եզրեր և թեք գծեր, մի փոքր ավելի փափուկ, քան Lanczos-ը"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "Հեռացնում է լուսապսակները, որ սուր մասշտաբավորումը թողնում է եզրերի շուրջ"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "Սուր, մաքուր եզրեր, քիչ աղավաղումներ"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "Վերականգնում է գունային եզրերը պատկերի ավելի սուր պայծառության մասից"
+
+msgid "Processing done by GPU texture units"
+msgstr "Մշակում են GPU-ի տեքստուրային բլոկները"
+
+msgid "Processing done by GPU video logic"
+msgstr "Մշակում է GPU-ի վիդեո տրամաբանությունը"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "Մշակում է սեփական շեյդերի կոդը"
+
+msgid "old"
+msgstr "հին"
+
+msgid "soft"
+msgstr "փափուկ"
+
+msgid "sharp"
+msgstr "սուր"
+
+msgid "sharp AR"
+msgstr "սուր AR"
+
+msgid "Higher is sharper"
+msgstr "Բարձրն ավելի սուր է"
+
+msgid "sharpness: 25"
+msgstr "Հստակություն: 25"
+
+msgid "sharpness: 50"
+msgstr "Հստակություն: 50"
+
+msgid "sharpness: 75"
+msgstr "Հստակություն: 75"
+
+msgid "sharpness: 100"
+msgstr "Հստակություն: 100"
+
+msgid "sharpness: 125"
+msgstr "Հստակություն: 125"
+
+msgid "sharpness: 150"
+msgstr "Հստակություն: 150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "madVR-ի լավագույն մասշտաբավորումը. մաքուր և սուր, բայց ամենաշատն է ծանրաբեռնում GPU-ն"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - Որակ: ցածր"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - Որակ: միջին"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - Որակ: բարձր"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - Որակ: շատ բարձր"
+
+msgid "Soft, low quality"
+msgstr "Soft - Որակ: ցածր"
+
+msgid "Soft, medium quality"
+msgstr "Soft - Որակ: միջին"
+
+msgid "Soft, high quality"
+msgstr "Soft - Որակ: բարձր"
+
+msgid "Soft, very high quality"
+msgstr "Soft - Որակ: շատ բարձր"
+
+msgid "Standard, low quality"
+msgstr "Standard - Որակ: ցածր"
+
+msgid "Standard, medium quality"
+msgstr "Standard - Որակ: միջին"
+
+msgid "Standard, high quality"
+msgstr "Standard - Որակ: բարձր"
+
+msgid "Standard, very high quality"
+msgstr "Standard - Որակ: շատ բարձր"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - Որակ: ցածր"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - Որակ: միջին"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - Որակ: բարձր"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - Որակ: շատ բարձր"
+
+msgid "Activate SuperRes filter"
+msgstr "Միացնել SuperRes ֆիլտրը"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "Սրում է գունային եզրերը՝ պայծառության մասին համապատասխան"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "Մաքուր, բնական գծեր. թաքցնում է աղբյուրի ատամնավոր եզրերը"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "Ամենափափուկ NGU-ն՝ տեսանելի աղավաղումներով տեսանյութի համար"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "NGU Soft-ի և NGU Sharp-ի միջև. սուր, բայց ոչ արհեստական"
+
+msgid "The sharpest: for good, clean video"
+msgstr "Ամենասուրը՝ լավ, մաքուր տեսանյութի համար"
+
+msgid "Upscaling"
+msgstr "Մեծացում"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "Ավելի քիչ ռինգինգ շատ բաց և շատ մուգ եզրերին"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "միայն եթե մասշտաբը 2.0x է (կամ ավելի)"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "միայն եթե մասշտաբը 1.5x է (կամ ավելի)"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "միայն եթե մասշտաբը 1.2x է (կամ ավելի)"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "միայն եթե մասշտաբը 4.0x է (կամ ավելի)"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "միայն եթե մասշտաբը 3.0x է (կամ ավելի)"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "միայն եթե մասշտաբը 2.4x է (կամ ավելի)"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "Եթե կրկնապատկված պատկերը դեռ փոքր է էկրանի համար։ AR = ռինգինգի դեմ ֆիլտրով"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "Եթե կրկնապատկված պատկերը չափազանց մեծ է էկրանի համար։ AR = ռինգինգի դեմ ֆիլտրով"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "Կրկնապատկում է պատկերի լայնությունն ու բարձրությունը։ 2.0x՝ օր. 1080p 4K էկրանին"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "Քառապատիկ լայնություն և բարձրություն։ 4.0x՝ օր. 540p 4K էկրանին"
+
+msgid "Algorithm quality"
+msgstr "Ալգորիթմի որակը"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "Մեծ էկրանին փոքր տեսանյութի համար, օր. SD 4K էկրանին"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "Գունային մասի համար. պետք է լումայի բարձր կամ շատ բարձր կրկնապատկում"
+
+msgid "Activate doubling / quadrupling"
+msgstr "Միացնել կրկնապատկումը / քառապատկումը"
+
+msgid "Quadrupling"
+msgstr "Քառապատկում"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "Եթե (դեռ) պետք է մասշտաբավորել"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "Պահում է մեծ պատկերի առավելագույն մանրամասներն ու սրությունը"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "Բարձրն ավելի սուր է. 2D-ն դանդաղ է 1D-ից"
+
+msgid "1D - strength: 25%"
+msgstr "1D - Ուժգնություն: 25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - Ուժգնություն: 50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - Ուժգնություն: 75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - Ուժգնություն: 100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - Ուժգնություն: 25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - Ուժգնություն: 50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - Ուժգնություն: 75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - Ուժգնություն: 100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "Պահում է մանրամասների ճիշտ պայծառությունը, բայց կարող է ռինգինգ ավելացնել"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "SSIM-ի համար. թույլ չի տալիս, որ գծերն ու եզրերը հաստանան"
+
+msgid "1 line"
+msgstr "1 տող"
+
+msgid "2 lines"
+msgstr "2 տող"
+
+msgid "3 lines"
+msgstr "3 տող"
+
+msgid "5 lines"
+msgstr "5 տող"
+
+msgid "7 lines"
+msgstr "7 տող"
+
+msgid "10 lines"
+msgstr "10 տող"
+
+msgid "15 lines"
+msgstr "15 տող"
+
+msgid "25 lines"
+msgstr "25 տող"
+
+msgid "50 lines"
+msgstr "50 տող"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = պատկերից ոչինչ չի կորչում. այլապես այսքան փոքրացնում է սև շերտերը. 100 % = առանց սև շերտերի"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "Արագ փոփոխությունների համար. մասշտաբը նույնն է մնում առնվազն այսքան"
+
+msgid "after every change"
+msgstr "ամեն փոփոխությունից հետո"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "Որքան հաճախ է madVR-ը տեղեկացնում նվագարկիչին. այլապես առավելագույնը մեկ անգամ այս ընթացքում"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "Պատկերը տանում է մի եզր, որ երկու շերտը դառնա մեկը"
+
+msgid "4 lines"
+msgstr "4 տող"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "Մի փոքր մեծացնում է պատկերը, երբ մնում են միայն բարակ շերտեր"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "Հաշվի չի առնում գտնված շերտերը, որ ենթագրերն ու մասշտաբը հետևեն իրական պատկերին"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "Կարող են արագացնել՝ որակի փոքր կորստով"
+
+msgid "Can visibly hurt the picture"
+msgstr "Կարող է տեսանելիորեն վատացնել պատկերը"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "Միաց. = ավելի արագ, որակի փոքր կորստով"
+
+msgid "Delay playback start until render queue is full"
+msgstr "Հետաձգել սկիզբը, մինչև լցվի մշակման հերթը"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "Սկզբում մի փոքր սպասում է, որ առաջին կադրերը չընդհատվեն"
+
+msgid "Delay playback start after seeking, too"
+msgstr "Հետաձգել սկիզբը նաև անցումից հետո"
+
+msgid "Waits the same way after every jump"
+msgstr "Նույն կերպ սպասում է ամեն թռիչքից հետո"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "Միացնել պատուհանային վերադրումը (Windows 7 և ավելի նոր)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "Տեսանյութը ցույց է տալիս սարքային վերադրմամբ, ոչ թե աշխատասեղանին"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "Միացնել ավտոմատ լիաէկրան բացառիկ ռեժիմը"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "Լիաէկրան madVR-ն զբաղեցնում է ամբողջ էկրանը, ոչ թե նկարում պատուհանում"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "Անջատել աշխատասեղանի կոմպոզիցիան (Vista և Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "Գործում է միայն Windows Vista-ում և 7-ում"
+
+msgid "while media player is in fullscreen mode"
+msgstr "քանի դեռ նվագարկիչը լիաէկրան է"
+
+msgid "only in fullscreen mode"
+msgstr "միայն լիաէկրան"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "բացառիկ և պատուհանային ռեժիմների փոխարկման ժամանակ"
+
+msgid "while madVR is in exclusive mode"
+msgstr "քանի դեռ madVR-ը բացառիկ ռեժիմում է"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "Օգտագործել Direct3D 11 ելքի համար (Windows 7 և ավելի նոր)"
+
+msgid "Needed for 10bit output"
+msgstr "Պետք է 10 բիթ ելքի համար"
+
+msgid "Present a frame for every VSync"
+msgstr "Կադր ցույց տալ ամեն VSync-ին"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "Կադր է ուղարկում ամեն թարմացման, նույնիսկ եթե պատկերը չի փոխվում"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "Առանձին սարք ելքի համար (Vista և ավելի նոր)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "Կարող է օգնել կամ վնասել՝ ըստ տեսաքարտի. կասկածի դեպքում թողեք անջատված"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "Առանձին սարք DXVA մշակման համար (Vista և ավելի նոր)"
+
+msgid "CPU queue size"
+msgstr "CPU հերթի չափը"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "Պատրաստի ապակոդավորված կադրեր. շատն ավելի շատ հիշողություն է պահանջում"
+
+msgid "GPU queue size"
+msgstr "GPU հերթի չափը"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "Տեսաքարտում պատրաստի կադրեր. շատն ավելի շատ տեսահիշողություն է պահանջում"
+
+msgid "Show seek bar"
+msgstr "Ցույց տալ որոնման գոտին"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "madVR-ի սեփական գոտին էկրանի ներքևում՝ մկնիկի համար"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "3 վայրկյանով հետաձգել անցումը բացառիկ ռեժիմի"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "Լիաէկրան անցնելուց հետո սպասում է, մինչև madVR-ը զբաղեցնի էկրանը"
+
+msgid "Present several frames in advance"
+msgstr "Մի քանի կադր նախապես ցույց տալ"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "Կադրերը շուտ են փոխանցվում, ուստի կարճ ուշացումը չի երևում"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "Քանի կադր ցույց տալ նախապես"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "Շատ՝ ավելի ապահով կադրերի կորստից։ Քիչ՝ փորձեք, եթե ընդհատվում է"
+
+msgid "Number of backbuffers"
+msgstr "Backbuffer-ների քանակը"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "Երբ և ինչպես դատարկել GPU-ն (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... միջանկյալ մշակման քայլերից հետո"
+
+msgid "... after last render step"
+msgstr "... վերջին մշակման քայլից հետո"
+
+msgid "... after copy to backbuffer"
+msgstr "... backbuffer պատճենելուց հետո"
+
+msgid "... after D3D presentation"
+msgstr "... D3D ելքից հետո"
+
+msgid "don't flush"
+msgstr "չդատարկել"
+
+msgid "flush & wait (sleep)"
+msgstr "դատարկել և սպասել (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "դատարկել և սպասել (ցիկլ)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "Երբ պետք է տեսաքարտն ավարտի աշխատանքը. կասկածի դեպքում թողեք madVR-ի լռելյայնը"
+
+msgid "Enable stereo 3d playback"
+msgstr "Միացնել ստերեո 3D-ն"
+
+msgid "Off = 3D films play in 2D"
+msgstr "Անջ. = 3D ֆիլմերը ցուցադրվում են 2D"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "2D բովանդակության դեպքում՝ Windows-ի ստերեո 3D բոլոր էկրանների համար"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "Փոխում է Windows-ի ստերեո 3D կարգավորումը, երբ սկսվում է 2D ֆիլմ"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "3D բովանդակության դեպքում՝ Windows-ի ստերեո 3D բոլոր էկրանների համար"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "Փոխում է Windows-ի ստերեո 3D կարգավորումը, երբ սկսվում է 3D ֆիլմ"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "Վերականգնել Windows-ի ստերեո 3D-ն նվագարկիչը փակելիս"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "Կարևոր է միայն, եթե վերևի երկու կարգավորումներից մեկը միացված է"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "Ստեղծել էկրանի պատկերներ սեփական մասշտաբով"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "Անջ. = այնքան մեծ, որքան տեսանյութն էկրանին"
+
+msgid "100% view"
+msgstr "100% տեսք"
+
+msgid "encoded video size"
+msgstr "կոդավորված տեսանյութի չափը"
+
+msgid "50% view"
+msgstr "50% տեսք"
+
+msgid "200% view"
+msgstr "200% տեսք"
+
+msgid "300% view"
+msgstr "300% տեսք"
+
+msgid "400% view"
+msgstr "400% տեսք"
+
+msgid "800% view"
+msgstr "800% տեսք"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "Օգտագործել բարձրորակ մասշտաբավորում - Պատկերի մեծացում"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "Պատկերների համար ժամանակ կա. ավելի լավ ալգորիթմ, քան նվագարկման ժամանակ"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp՝ մի քիչ հատիկներով"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard՝ մի քիչ հատիկներով"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias՝ մի քիչ հատիկներով"
+
+msgid "Don't draw OSD"
+msgstr "Չնկարել OSD-ն"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "Չկիրառել գույն և գամա, չափաճշտում և այլն"
+
+msgid "Don't draw subtitles"
+msgstr "Չնկարել ենթագրերը"
+
+msgid "Don't perform artifact removal processing"
+msgstr "Չհեռացնել աղավաղումները"
+
+msgid "Don't perform image enhancement processing"
+msgstr "Չկիրառել պատկերի բարելավումներ"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "Չկիրառել մեծացման մշակում"
+
+msgid "Don't execute custom shaders"
+msgstr "Չաշխատեցնել սեփական շեյդերները"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "Միաց. = չկա պատկերներում. նվագարկումը չի փոխվում"
+
+msgid "Central measurement file folder"
+msgstr "Չափման ֆայլերի ընդհանուր պանակ"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "Մեկ պանակ madVR-ի չափման ֆայլերի համար՝ ամեն տեսանյութի կողքի փոխարեն"
+
+msgid "Ignore all measurement files"
+msgstr "Անտեսել բոլոր չափման ֆայլերը"
+
+msgid "Plays as if no video had been measured"
+msgstr "Նվագարկում է այնպես, ասես ոչ մի տեսանյութ չի չափվել"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "Միայն եթե նվագարկիչն ունի ստեղնաշարի ֆոկուսը"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "Անջ. = դյուրանցումները գործում են նաև, երբ առջևում այլ ծրագիր է"
+
+msgid "Create freeze report"
+msgstr "Ստեղծել սառեցման հաշվետվություն"
+
+msgid "Open settings dialog"
+msgstr "Բացել կարգավորումների պատուհանը"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - միաց. / անջ."
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - վերակայել վիճակագրությունը"
+
+msgid "Seekbar - toggle"
+msgstr "Որոնման գոտի - փոխարկել"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "Որոնման գոտի - ցույց տալ 5 վայրկյան"
+
+msgid "Source"
+msgstr "Աղբյուր"
+
+msgid "Output levels - toggle"
+msgstr "Ելքի մակարդակներ - փոխարկել"
+
+msgid "Source levels - toggle"
+msgstr "Աղբյուր: մակարդակներ - փոխարկել"
+
+msgid "Source black level - increase"
+msgstr "Աղբյուր: սևի մակարդակ - մեծացնել"
+
+msgid "Source black level - decrease"
+msgstr "Աղբյուր: սևի մակարդակ - փոքրացնել"
+
+msgid "Source white level - increase"
+msgstr "Աղբյուր: սպիտակի մակարդակ - մեծացնել"
+
+msgid "Source white level - decrease"
+msgstr "Աղբյուր: սպիտակի մակարդակ - փոքրացնել"
+
+msgid "Source brightness - increase"
+msgstr "Աղբյուր: Պայծառություն - մեծացնել"
+
+msgid "Source brightness - decrease"
+msgstr "Աղբյուր: Պայծառություն - փոքրացնել"
+
+msgid "Source contrast - increase"
+msgstr "Աղբյուր: Կոնտրաստ - մեծացնել"
+
+msgid "Source contrast - decrease"
+msgstr "Աղբյուր: Կոնտրաստ - փոքրացնել"
+
+msgid "Source saturation - increase"
+msgstr "Աղբյուր: Հագեցվածություն - մեծացնել"
+
+msgid "Source saturation - decrease"
+msgstr "Աղբյուր: Հագեցվածություն - փոքրացնել"
+
+msgid "Source hue - increase"
+msgstr "Աղբյուր: Երանգ - մեծացնել"
+
+msgid "Source hue - decrease"
+msgstr "Աղբյուր: Երանգ - փոքրացնել"
+
+msgid "Source color control - reset"
+msgstr "Աղբյուր: գույնի կառավարում - վերակայել"
+
+msgid "Source decoding matrix - toggle"
+msgstr "Աղբյուր: ապակոդավորման մատրից - փոխարկել"
+
+msgid "Source primaries - toggle"
+msgstr "Աղբյուր: Հիմնական գույներ - փոխարկել"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "Աղբյուր: Հիմնական գույներ - սահմանել «EBU/PAL»"
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "Աղբյուր: Հիմնական գույներ - սահմանել «BT.709»"
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "Աղբյուր: Հիմնական գույներ - սահմանել «SMPTE C»"
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "Աղբյուր: Հիմնական գույներ - սահմանել «BT.2020»"
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "Աղբյուր: Հիմնական գույներ - սահմանել «DCI-P3»"
+
+msgid "Processing"
+msgstr "Մշակում"
+
+msgid "Deinterlacing - toggle"
+msgstr "Ապամիահյուսում - փոխարկել"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "Ապամիահյուսում: դաշտերի կարգը - փոխարկել"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "Ապամիահյուսում: բովանդակության տեսակը - փոխարկել"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "Ապամիահյուսում: բովանդակության տեսակը - սահմանել «Ֆիլմ»"
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "Ապամիահյուսում: բովանդակության տեսակը - սահմանել «Տեսանյութ»"
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "Ապամիահյուսում: բովանդակության տեսակը - սահմանել «Որոշել ինքնաշխատ»"
+
+msgid "Debanding - toggle strength"
+msgstr "Շերտերի հեռացում: Ուժգնություն - փոխարկել"
+
+msgid "Debanding - toggle on/off"
+msgstr "Շերտերի հեռացում - միաց. / անջ."
+
+msgid "Debanding custom settings - toggle"
+msgstr "Շերտերի հեռացում: սեփական կարգավորումներ - փոխարկել"
+
+msgid "Deringing - toggle"
+msgstr "Ռինգինգի հեռացում - փոխարկել"
+
+msgid "Deblocking - toggle"
+msgstr "Բլոկների հեռացում - փոխարկել"
+
+msgid "Deblocking strength - increase"
+msgstr "Բլոկների հեռացում: Ուժգնություն - մեծացնել"
+
+msgid "Deblocking strength - decrease"
+msgstr "Բլոկների հեռացում: Ուժգնություն - փոքրացնել"
+
+msgid "Denoising - toggle"
+msgstr "Աղմուկի նվազեցում - փոխարկել"
+
+msgid "Denoising strength - increase"
+msgstr "Աղմուկի նվազեցում: Ուժգնություն - մեծացնել"
+
+msgid "Denoising strength - decrease"
+msgstr "Աղմուկի նվազեցում: Ուժգնություն - փոքրացնել"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "Էկրանի ցանկալի գամա: Կոր - փոխարկել"
+
+msgid "Desired display gamma value - increase"
+msgstr "Էկրանի ցանկալի գամա: արժեք - մեծացնել"
+
+msgid "Desired display gamma value - decrease"
+msgstr "Էկրանի ցանկալի գամա: արժեք - փոքրացնել"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "Ավտոմատ լիաէկրան բացառիկ ռեժիմ - միացնել"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "Ավտոմատ լիաէկրան բացառիկ ռեժիմ - անջատել"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "Ավտոմատ լիաէկրան բացառիկ ռեժիմ - անջատել 10 վայրկյանով"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "Սահուն շարժում - միացնել"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "Սահուն շարժում - անջատել"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "Քրոմայի մեծացում: Ալգորիթմ - փոխարկել"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Քրոմայի մեծացում: Ալգորիթմ - սահմանել «Nearest Neighbor»"
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "Քրոմայի մեծացում: Ալգորիթմ - սահմանել «Bilinear»"
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "Քրոմայի մեծացում: Ալգորիթմ - սահմանել «Cubic»"
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "Քրոմայի մեծացում: Ալգորիթմ - սահմանել «Lanczos»"
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "Քրոմայի մեծացում: Ալգորիթմ - սահմանել «Spline»"
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "Քրոմայի մեծացում: Ալգորիթմ - սահմանել «Jinc»"
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "Քրոմայի մեծացում: Ալգորիթմ - սահմանել «NGU»"
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "Քրոմայի մեծացում: ալգորիթմի պարամետր - մեծացնել"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "Քրոմայի մեծացում: ալգորիթմի պարամետր - փոքրացնել"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "Քրոմայի մեծացում: ռինգինգի դեմ ֆիլտր - միաց. / անջ."
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "Պատկերի մեծացում: Ալգորիթմ - փոխարկել"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Պատկերի մեծացում: Ալգորիթմ - սահմանել «Nearest Neighbor»"
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "Պատկերի մեծացում: Ալգորիթմ - սահմանել «Bilinear»"
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "Պատկերի մեծացում: Ալգորիթմ - սահմանել «DXVA2»"
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "Պատկերի մեծացում: Ալգորիթմ - սահմանել «Cubic»"
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "Պատկերի մեծացում: Ալգորիթմ - սահմանել «Lanczos»"
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "Պատկերի մեծացում: Ալգորիթմ - սահմանել «Spline»"
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "Պատկերի մեծացում: Ալգորիթմ - սահմանել «Jinc»"
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "Պատկերի մեծացում: ալգորիթմի պարամետր - մեծացնել"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "Պատկերի մեծացում: ալգորիթմի պարամետր - փոքրացնել"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "Պատկերի մեծացում: ռինգինգի դեմ ֆիլտր - միաց. / անջ."
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "Պատկերի մեծացում: Մասշտաբավորել սիգմոիդ լույսում - միաց. / անջ."
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "Պատկերի փոքրացում: Ալգորիթմ - փոխարկել"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Պատկերի փոքրացում: Ալգորիթմ - սահմանել «Nearest Neighbor»"
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "Պատկերի փոքրացում: Ալգորիթմ - սահմանել «Bilinear»"
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "Պատկերի փոքրացում: Ալգորիթմ - սահմանել «DXVA2»"
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "Պատկերի փոքրացում: Ալգորիթմ - սահմանել «Cubic»"
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "Պատկերի փոքրացում: Ալգորիթմ - սահմանել «Lanczos»"
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "Պատկերի փոքրացում: Ալգորիթմ - սահմանել «Spline»"
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "Պատկերի փոքրացում: ալգորիթմի պարամետր - մեծացնել"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "Պատկերի փոքրացում: ալգորիթմի պարամետր - փոքրացնել"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "Պատկերի փոքրացում: ռինգինգի դեմ ֆիլտր - միաց. / անջ."
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "Պատկերի փոքրացում: Մասշտաբավորել գծային լույսում - միաց. / անջ."
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "Ցուցադրման ռեժիմի փոխարկում - միաց. / անջ."
+
+msgid "Display bitdepth - toggle"
+msgstr "Էկրան: Բիթային խորություն - փոխարկել"
+
+msgid "Dithering - toggle on/off"
+msgstr "Դիթերինգ - միաց. / անջ."
+
+msgid "Other"
+msgstr "Այլ"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "Պտտել տեսանյութը 90° ժամսլաքի ուղղությամբ"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "Պտտել տեսանյութը 90° ժամսլաքին հակառակ"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - միաց. / անջ."
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT: բաժանված էկրան - միաց. / անջ."
+
+msgid "Take raw screenshot"
+msgstr "Անել չմշակված էկրանի պատկեր"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "Ինչպես է ցուցադրվում HDR-ը. տոնային քարտեզագրում կամ փոխանցում էկրանին"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "Ինչին է չափաճշտված էկրանը, որ գույները ճիշտ լինեն"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "Ինչպիսին է էկրանը. մակարդակներ, բիթերի խորություն, 3D, պրոյեկտորի կառավարում"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "Խառնում է կադրերը, երբ հաճախականությունը չի համապատասխանում ֆիլմին"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "Սրում է պատկերը մեծացնելուց հետո"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "Սրում է պատկերը սկզբնական չափով՝ մասշտաբավորումից առաջ"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "Սև շերտեր. գտնել, կտրել կամ հեռացնել մասշտաբով"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "Դիմակով էկրաններ, անամորֆ ոսպնյակներ և ոսպնյակի հիշողություններ"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "Ուղղում է տեսանյութի թերությունները. շերտեր, ռինգինգ, սեղմում, աղմուկ"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "Ինչպես է մեծացվում ցածր լուծաչափով պահված գունային մասը"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "Ինչպես է մեծացվում էկրանից փոքր պատկերը"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "Ինչպես է փոքրացվում էկրանից մեծ պատկերը"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "Թաքցնում է կլորացման սխալները, որ անցումները հարթ մնան"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "Այս էկրանի պայծառությունը, կոնտրաստը, հագեցվածությունը, երանգը և գաման"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "Արդյոք հաճախականությունը հետևում է ֆիլմին, և ինչ ռեժիմներ կարող է օգտագործել madVR-ը"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "Խնայում է GPU-ն այնտեղ, որտեղ դա ամենաքիչն է երևում"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "Ինչպես է madVR-ը նկարում էկրանին և քանի կադր է պատրաստ պահում"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "Պատուհանում, և լիաէկրան, երբ բացառիկ ռեժիմն անջատված է"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "Լիաէկրան, երբ միացված է ավտոմատ բացառիկ ռեժիմը (Ընդհանուր կարգավորումներ)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "3D ֆիլմեր և Windows-ի ստերեո 3D կարգավորումը"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "Ինչպիսին են madVR-ով արված պատկերները"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "madVR-ի չափման ֆայլերը HDR տոնային քարտեզագրման համար"
+
+msgid "Keys for madVR's own actions"
+msgstr "Ստեղներ madVR-ի գործողությունների համար"
+
+msgid "madVR  General settings"
+msgstr "madVR  Ընդհանուր կարգավորումներ"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  Պատուհանային ռեժիմ"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  Բացառիկ ռեժիմ"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  Ստերեո 3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  Էկրանի պատկերներ"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  Ֆայլեր և պանակներ"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  Ստեղնաշարի դյուրանցումներ"
+
+msgid "OK: set or clear the key"
+msgstr "OK՝ նշանակել կամ մաքրել ստեղնը"
+
+msgid "madVR can't use this key"
+msgstr "madVR-ը չի կարող օգտագործել այս ստեղնը"
+
+msgid "Press a key, OK clears it..."
+msgstr "Սեղմեք ստեղն, OK-ը մաքրում է..."
+
+msgid "Clear the folder"
+msgstr "Մաքրել պանակը"
+
+msgid "Measurement files are next to each video again"
+msgstr "Չափման ֆայլերը նորից ամեն տեսանյութի կողքին են"
+
+msgid "Devices"
+msgstr "Սարքեր"
+
+msgid "General settings"
+msgstr "Ընդհանուր կարգավորումներ"
+
+msgid "Windowed mode"
+msgstr "Պատուհանային ռեժիմ"
+
+msgid "Exclusive mode"
+msgstr "Բացառիկ ռեժիմ"
+
+msgid "Stereo 3d"
+msgstr "Ստերեո 3D"
+
+msgid "Screenshots"
+msgstr "Էկրանի պատկերներ"
+
+msgid "Configuration"
+msgstr "Կազմաձև"
+
+msgid "Files & folders"
+msgstr "Ֆայլեր և պանակներ"
+
+msgid "Keyboard shortcuts"
+msgstr "Ստեղնաշարի դյուրանցումներ"
+
+msgid "Profiles"
+msgstr "Պրոֆիլներ"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "Մի քանի արժեքների հավաքածու madVR-ի նույն էջերի համար՝ կանոններով կամ ձեռքով ընտրված"
+
+msgid "Statistics"
+msgstr "Վիճակագրություն"
+
+msgid "No key set"
+msgstr "Ստեղն չկա"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "madVR-ի վիճակագրությունը պատկերի վրա. ինչ է անում հիմա"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "madVR-ի բոլոր կարգավորումները՝ իր պատուհանում"
+
+msgid "A name is needed"
+msgstr "Անուն է պետք"
+
+msgid "Another profile group has this name"
+msgstr "Մեկ այլ պրոֆիլների խումբ ունի այս անունը"
+
+msgid "Another profile has this name"
+msgstr "Մեկ այլ պրոֆիլ ունի այս անունը"
+
+msgid "Create profile group"
+msgstr "Ստեղծել պրոֆիլների խումբ"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "Ընտրեք madVR-ի էջերը, որոնք կունենան մի քանի հավաքածու"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "Հիմա ակտիվ է։ OK՝ կարգավորումներ, կրկնօրինակել կամ ջնջել"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK՝ ակտիվացնել, կարգավորումներ, կրկնօրինակել կամ ջնջել"
+
+msgid "Add profile"
+msgstr "Ավելացնել պրոֆիլ"
+
+msgid "Starts as a copy of the active profile"
+msgstr "Սկսվում է որպես ակտիվ պրոֆիլի պատճեն"
+
+msgid "Auto select the profile"
+msgstr "Ավտոմատ ընտրել պրոֆիլը"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "Ներքևի կանոններով. պրոֆիլը ձեռքով ակտիվացնելն անջատում է սա"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "Ավտոմատ ընտրության կանոններ (փոխվում են madVR-ի պատուհանում)"
+
+msgid "Pages in this group"
+msgstr "Այս խմբի էջերը"
+
+msgid "Profile group name"
+msgstr "Պրոֆիլների խմբի անունը"
+
+msgid "OK: another name"
+msgstr "OK՝ այլ անուն"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "Պրոֆիլը փոխելու դյուրանցում"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "Նորից սեղմեք OK՝ խումբն ու նրա պրոֆիլները ջնջելու համար"
+
+msgid "Delete profile group"
+msgstr "Ջնջել պրոֆիլների խումբը"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "Էջերը պահում են ակտիվ պրոֆիլի կարգավորումները"
+
+msgid "Active now"
+msgstr "Հիմա ակտիվ է"
+
+msgid "Activate this profile"
+msgstr "Ակտիվացնել այս պրոֆիլը"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "Կանոնների ընտրածի փոխարեն, մինչև նորից միացվի ավտոմատ ընտրությունը"
+
+msgid "madVR changes to it right away"
+msgstr "madVR-ն անմիջապես անցնում է դրան"
+
+msgid "Keep this profile active"
+msgstr "Թողնել այս պրոֆիլն ակտիվ"
+
+msgid "Its settings"
+msgstr "Նրա կարգավորումները"
+
+msgid "Changes show right away"
+msgstr "Փոփոխություններն անմիջապես երևում են"
+
+msgid "Changes show when this profile is active"
+msgstr "Փոփոխությունները երևում են, երբ այս պրոֆիլն ակտիվ է"
+
+msgid "in madVR's window"
+msgstr "madVR-ի պատուհանում"
+
+msgid "Profile"
+msgstr "Պրոֆիլ"
+
+msgid "Profile name"
+msgstr "Պրոֆիլի անունը"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK՝ այլ անուն. խմբի կանոնները հետևում են"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "Այս պրոֆիլն ակտիվացնելու դյուրանցում"
+
+msgid "Command line when activated"
+msgstr "Հրաման ակտիվացնելիս"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "Հրամանի տող, որ կատարվում է այս պրոֆիլն ակտիվանալիս"
+
+msgid "Command line when deactivated"
+msgstr "Հրաման անջատելիս"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "Հրամանի տող, որ կատարվում է այս պրոֆիլն անջատվելիս"
+
+msgid "Duplicate profile"
+msgstr "Կրկնօրինակել պրոֆիլը"
+
+msgid "Starts as a copy of this profile"
+msgstr "Սկսվում է որպես այս պրոֆիլի պատճեն"
+
+msgid "Press OK again to delete this profile"
+msgstr "Նորից սեղմեք OK՝ այս պրոֆիլը ջնջելու համար"
+
+msgid "Delete profile"
+msgstr "Ջնջել պրոֆիլը"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "Խմբի կանոններն օգտագործում են այն. փոխեք madVR-ի պատուհանում"
+
+msgid "Its settings are lost"
+msgstr "Նրա կարգավորումները կկորչեն"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "Հաջորդը՝ առաջին պրոֆիլի անունը, որը կստանա ներկա կարգավորումները"
+
+msgid "A real keyboard can be used too"
+msgstr "Կարելի է օգտագործել նաև իսկական ստեղնաշար"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "Ծրագիր և նրա պարամետրերը։ «Ընտրել»-ը գտնում է ծրագիրը. կարելի է նաև իսկական ստեղնաշարով"
+
+msgid "Type a name"
+msgstr "Մուտքագրեք անուն"
+
+msgid "Movies"
+msgstr "Ֆիլմեր"
+
+msgid "TV series"
+msgstr "Սերիալներ"
+
+msgid "Sports"
+msgstr "Սպորտ"
+
+msgid "Anime"
+msgstr "Անիմե"
+
+msgid "Day"
+msgstr "Ցերեկ"
+
+msgid "Night"
+msgstr "Գիշեր"
+
+msgid "Best quality"
+msgstr "Լավագույն որակ"
+
+msgid "Create profile group: which pages?"
+msgstr "Ստեղծել պրոֆիլների խումբ. ո՞ր էջերը"
+
+msgid "Name of the new profile"
+msgstr "Նոր պրոֆիլի անունը"
+
+msgid "madVR  Profiles"
+msgstr "madVR  Պրոֆիլներ"
+
+msgid "PLAYBACK"
+msgstr "ՆՎԱԳԱՐԿՈՒՄ"
+
+msgid "General"
+msgstr "Ընդհանուր"
+
+msgid "flush"
+msgstr "դատարկել"
+
+msgid "enable"
+msgstr "միացնել"
+
+msgid "disable"
+msgstr "անջատել"
+
+msgid "Space"
+msgstr "Բացատ"
+
+msgid "Delete"
+msgstr "Ջնջել"

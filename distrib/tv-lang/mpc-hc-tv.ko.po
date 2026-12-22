@@ -3464,3 +3464,1431 @@ msgstr "madVR  디더링"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  색상 및 감마"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "madVR 통계용 키가 없습니다 (키보드 단축키 > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "madVR도 이 키를 사용합니다: %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "MPC-HC도 이 키를 사용합니다: %s"
+
+msgid "%d group"
+msgstr "그룹: %d"
+
+msgid "%d groups"
+msgstr "그룹: %d"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Browse"
+msgstr "찾아보기"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "Programs"
+msgstr "프로그램"
+
+msgid "All files"
+msgstr "모든 파일"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "madVR이 변경을 받아들이지 않았습니다 - 아무것도 변경되지 않았습니다"
+
+msgid "Profile %d"
+msgstr "프로필 %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s 선택   OK 입력   뒤로 취소"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s 이동   %s%s 다음 부분   OK %s   뒤로 나가기"
+
+msgid "video"
+msgstr "비디오"
+
+msgid "audio"
+msgstr "오디오"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "프레임 맞춤: 디스플레이 주사율이 영화를 따라갑니다"
+
+msgid "Goes back to the mode from before playback"
+msgstr "재생 전 모드로 돌아갑니다"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Direct3D 혼자서는 23.976 Hz, 59.94 Hz와 구분하지 못합니다"
+
+msgid "Gamut"
+msgstr "색역"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "이 색의 CIE 1931 x / y (디스플레이 측정값)"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "디스플레이 설정을 madVR에 알려 색이 바르게 나오게 합니다"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "Windows 등이 그래픽 카드에 불러온 보정 곡선을 무시합니다"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "디스플레이가 보정된 원색 / 색역. madVR이 영상을 이에 맞게 변환합니다"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "디스플레이가 보정된 전달 함수 / 감마"
+
+msgid "The gamma the display is calibrated to"
+msgstr "디스플레이가 보정된 전달 함수 / 감마"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "가능하면 디스플레이가 스스로 BT.2020으로 전환됩니다"
+
+msgid "custom levels"
+msgstr "사용자 지정 레벨"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "디스플레이가 기대하는 레벨. 틀리면 검정이 회색이 되거나 어두운 세부가 사라집니다"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "디스플레이가 검정으로 표시하는 레벨: PC 레벨 0, TV 레벨 16"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "디스플레이가 흰색으로 표시하는 레벨: PC 레벨 255, TV 레벨 235"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "패널의 실제 색상당 비트. 대부분 자동이 맞습니다"
+
+msgid "How 3D video is sent to this display"
+msgstr "이 디스플레이로 3D 영상을 보내는 방식"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "3D 영상의 깊이가 뒤집혀 보일 때"
+
+msgid "IP control"
+msgstr "IP 제어"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "렌즈가 움직이는 동안 놓치는 장면이 없습니다"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "끔: 재생을 누를 때까지 일시정지 상태입니다"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "부드러운 움직임: 주사율이 영화와 맞지 않을 때 프레임을 섞습니다"
+
+msgid "Makes edges sharper"
+msgstr "가장자리를 더 선명하게 합니다"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "가장자리를 또렷하게 합니다. 필름 그레인도 두드러집니다"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "밝은 가장자리와 어두운 가장자리의 선명도를 고르게 합니다"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "선을 가늘게 합니다 (애니메이션이나 확대한 영상 등)"
+
+msgid "Brings out fine texture"
+msgstr "미세한 질감을 살립니다"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "확대 후 너무 딱딱한 가장자리를 부드럽게 합니다"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "미세한 그레인을 더해 확대한 영상이 덜 매끈해 보입니다"
+
+msgid "A simple, fast sharpening filter"
+msgstr "단순하고 빠른 선명 필터"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "이미 선명한 부분보다 흐린 부분을 더 선명하게 합니다"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "선명해진 선과 가장자리가 굵어지지 않게 합니다"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "선명 처리로 가장자리에 생기는 후광을 없앱니다"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "확대한 화면을 원본에 더 가깝게 다듬습니다"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "끔: 약 2x 확대마다 다듬기 (더 좋지만 느림)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "이쪽에서 마스크가 화면을 가리는 양"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "madVR 자체 메시지 (통계 등)"
+
+msgid "How much the lens widens the picture"
+msgstr "렌즈가 화면을 넓히는 정도"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = 그대로. 보통 디스플레이에서 설정하는 것이 좋습니다"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "아래에서 고른 감마 / 전달 함수에 화면을 맞춥니다"
+
+msgid "Desired display gamma / transfer function"
+msgstr "원하는 디스플레이 감마 / 전달 함수"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "어두운 곳에서 밝은 곳까지의 곡선 모양. 보통 순수 거듭제곱 곡선"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "높을수록 중간 톤이 어두움. 보통 2.20, 어두운 방은 2.40"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "TV 녹화나 DVD 같은 인터레이스 영상용"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "영상이 인터레이스인지 madVR이 알 수 없을 때"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "madVR이 영상을 보고 필름과 비디오를 구분합니다"
+
+msgid "force film mode"
+msgstr "필름 모드 강제"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "인터레이스로 저장된 영화와 시리즈용: 원래 프레임을 되살립니다"
+
+msgid "force video mode"
+msgstr "비디오 모드 강제"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "스포츠나 생방송 같은 실제 인터레이스 영상용"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "하늘 같은 부드러운 그라데이션의 계단을 매끄럽게 합니다"
+
+msgid "Default debanding strength"
+msgstr "기본 밴딩 제거 강도"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "높을수록 밴딩이 줄지만 미세한 세부도 줄어듭니다"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "밴딩은 페이드에서 가장 잘 보여 강도가 따로 있습니다"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "영상 자체에 있는 가장자리 후광을 없앱니다. 애니메이션에는 권장하지 않음"
+
+msgid "Not recommended for Anime"
+msgstr "애니메이션에는 권장하지 않음"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "심하게 압축된 영상의 블록과 번짐을 없앱니다. 빠른 그래픽 카드 필요"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "높을수록 보기 좋지만 GPU를 더 씁니다"
+
+msgid "Chroma = the color part of the picture"
+msgstr "크로마 = 화면의 색 부분"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "NGU Sharp가 어차피 화면을 확대할 때만"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "노이즈와 필름 그레인을 없앱니다. 값이 높으면 미세한 세부도 사라집니다"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "끔 = madVR의 \"None\": 단순 반올림, 권장하지 않음"
+
+msgid "Random Dithering"
+msgstr "무작위 디더링"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "노이즈 많음, 빠름, 디더 무늬 없음"
+
+msgid "Ordered Dithering"
+msgstr "순서형 디더링"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "오차 확산의 빠른 대안"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "노이즈 중간, 디더 무늬 없음 (DX11 GPU 필요)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "노이즈 적음, 약한 디더 무늬 (DX11 GPU 필요)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "루마 노이즈는 줄고 크로마 노이즈는 늘어납니다"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "디더 무늬를 숨기지만 노이즈가 더 많아 보입니다"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "아래 종류에 따라 선명하거나 부드러움"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic: 높을수록 선명, 링잉 증가. SoftCubic: 높을수록 부드러움"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "4 taps가 더 선명하고 링잉도 많습니다"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "선명하지만 가장자리에 후광이 남을 수 있음 (링잉)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "Lanczos와 비슷: 조금 더 부드럽고 링잉이 적음"
+
+msgid "Not recommended: blocky edges"
+msgstr "권장하지 않음: 가장자리가 각져 보임"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "가장 빠르지만 흐리고 가장자리가 들쭉날쭉함"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "그래픽 카드의 비디오 로직이 처리. 품질은 드라이버에 따라 다름"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "가장자리와 대각선이 매끄럽고 Lanczos보다 조금 부드러움"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "선명한 스케일링으로 가장자리에 생기는 후광을 없앱니다"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "선명하고 깨끗한 가장자리, 아티팩트 적음"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "더 선명한 밝기 부분에서 색 가장자리를 다시 만듭니다"
+
+msgid "Processing done by GPU texture units"
+msgstr "GPU 텍스처 유닛으로 처리"
+
+msgid "Processing done by GPU video logic"
+msgstr "GPU 비디오 로직으로 처리"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "자체 픽셀 셰이더 코드로 처리"
+
+msgid "old"
+msgstr "이전"
+
+msgid "soft"
+msgstr "부드러움"
+
+msgid "sharp"
+msgstr "선명함"
+
+msgid "sharp AR"
+msgstr "선명함 AR"
+
+msgid "Higher is sharper"
+msgstr "높을수록 선명"
+
+msgid "sharpness: 25"
+msgstr "선명도: 25"
+
+msgid "sharpness: 50"
+msgstr "선명도: 50"
+
+msgid "sharpness: 75"
+msgstr "선명도: 75"
+
+msgid "sharpness: 100"
+msgstr "선명도: 100"
+
+msgid "sharpness: 125"
+msgstr "선명도: 125"
+
+msgid "sharpness: 150"
+msgstr "선명도: 150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "madVR 최고의 스케일링: 깨끗하고 선명하지만 GPU를 가장 많이 씁니다"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - 품질: 낮음"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - 품질: 중간"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - 품질: 높음"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - 품질: 매우 높음"
+
+msgid "Soft, low quality"
+msgstr "Soft - 품질: 낮음"
+
+msgid "Soft, medium quality"
+msgstr "Soft - 품질: 중간"
+
+msgid "Soft, high quality"
+msgstr "Soft - 품질: 높음"
+
+msgid "Soft, very high quality"
+msgstr "Soft - 품질: 매우 높음"
+
+msgid "Standard, low quality"
+msgstr "Standard - 품질: 낮음"
+
+msgid "Standard, medium quality"
+msgstr "Standard - 품질: 중간"
+
+msgid "Standard, high quality"
+msgstr "Standard - 품질: 높음"
+
+msgid "Standard, very high quality"
+msgstr "Standard - 품질: 매우 높음"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - 품질: 낮음"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - 품질: 중간"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - 품질: 높음"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - 품질: 매우 높음"
+
+msgid "Activate SuperRes filter"
+msgstr "SuperRes 필터 사용"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "색 가장자리를 밝기 부분에 맞춰 선명하게 합니다"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "깨끗하고 자연스러운 선. 원본의 들쭉날쭉한 가장자리를 숨깁니다"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "가장 부드러운 NGU: 아티팩트가 보이는 영상용"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "NGU Soft와 NGU Sharp 사이: 선명하지만 인위적이지 않음"
+
+msgid "The sharpest: for good, clean video"
+msgstr "가장 선명함: 좋고 깨끗한 영상용"
+
+msgid "Upscaling"
+msgstr "확대"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "아주 밝거나 어두운 가장자리의 링잉을 줄입니다"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "배율이 2.0x 이상일 때만"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "배율이 1.5x 이상일 때만"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "배율이 1.2x 이상일 때만"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "배율이 4.0x 이상일 때만"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "배율이 3.0x 이상일 때만"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "배율이 2.4x 이상일 때만"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "2배로 키워도 화면보다 작을 때. AR = 링잉 방지 필터 포함"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "2배로 키우면 화면보다 클 때. AR = 링잉 방지 필터 포함"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "화면의 너비와 높이를 2배로. 2.0x: 예: 1080p를 4K 디스플레이에서"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "너비와 높이를 4배로. 4.0x: 예: 540p를 4K 디스플레이에서"
+
+msgid "Algorithm quality"
+msgstr "알고리즘 품질"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "큰 화면의 작은 영상용 (예: 4K 디스플레이의 SD)"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "화면의 색 부분용. 루마 2배 확대가 높음 이상이어야 함"
+
+msgid "Activate doubling / quadrupling"
+msgstr "2배 / 4배 확대 사용"
+
+msgid "Quadrupling"
+msgstr "4배 확대"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "스케일링이 더 필요할 때"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "큰 화면의 세부와 선명도를 가장 많이 유지합니다"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "높을수록 선명. 2D는 1D보다 느림"
+
+msgid "1D - strength: 25%"
+msgstr "1D - 강도: 25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - 강도: 50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - 강도: 75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - 강도: 100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - 강도: 25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - 강도: 50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - 강도: 75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - 강도: 100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "미세한 세부의 밝기를 바르게 유지하지만 링잉이 늘 수 있음"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "SSIM용: 선과 가장자리가 굵어지지 않게 합니다"
+
+msgid "1 line"
+msgstr "1줄"
+
+msgid "2 lines"
+msgstr "2줄"
+
+msgid "3 lines"
+msgstr "3줄"
+
+msgid "5 lines"
+msgstr "5줄"
+
+msgid "7 lines"
+msgstr "7줄"
+
+msgid "10 lines"
+msgstr "10줄"
+
+msgid "15 lines"
+msgstr "15줄"
+
+msgid "25 lines"
+msgstr "25줄"
+
+msgid "50 lines"
+msgstr "50줄"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = 화면이 잘리지 않음. 그 외에는 검은 띠를 이만큼 줄임. 100 % = 검은 띠 없음"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "빠른 변화용: 확대가 적어도 이 시간 동안 유지됩니다"
+
+msgid "after every change"
+msgstr "변경될 때마다"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "madVR이 플레이어에 알리는 빈도. 그 외에는 이 시간에 한 번까지"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "화면을 한쪽으로 옮겨 두 띠를 하나로 합칩니다"
+
+msgid "4 lines"
+msgstr "4줄"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "얇은 띠만 남으면 화면을 조금 확대합니다"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "찾은 띠를 제외해 자막과 확대가 실제 화면을 따릅니다"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "화질이 조금 떨어지는 대신 성능이 좋아질 수 있습니다"
+
+msgid "Can visibly hurt the picture"
+msgstr "화면이 눈에 띄게 나빠질 수 있습니다"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "켬 = 더 빠름, 화질이 조금 떨어짐"
+
+msgid "Delay playback start until render queue is full"
+msgstr "렌더 대기열이 찰 때까지 재생 시작 지연"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "첫 프레임이 끊기지 않도록 시작할 때 잠시 기다립니다"
+
+msgid "Delay playback start after seeking, too"
+msgstr "탐색 후에도 재생 시작 지연"
+
+msgid "Waits the same way after every jump"
+msgstr "이동할 때마다 똑같이 기다립니다"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "창 오버레이 사용 (Windows 7 이상)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "바탕 화면 대신 하드웨어 오버레이에 영상을 표시합니다"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "자동 전체 화면 독점 모드 사용"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "전체 화면에서 madVR이 창에 그리지 않고 화면 전체를 차지합니다"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "데스크톱 컴포지션 끄기 (Vista, Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "Windows Vista와 7에서만 효과가 있습니다"
+
+msgid "while media player is in fullscreen mode"
+msgstr "플레이어가 전체 화면인 동안"
+
+msgid "only in fullscreen mode"
+msgstr "전체 화면에서만"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "독점 모드와 창 모드 전환 중"
+
+msgid "while madVR is in exclusive mode"
+msgstr "madVR이 독점 모드인 동안"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "출력에 Direct3D 11 사용 (Windows 7 이상)"
+
+msgid "Needed for 10bit output"
+msgstr "10비트 출력에 필요합니다"
+
+msgid "Present a frame for every VSync"
+msgstr "VSync마다 프레임 표시"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "화면이 그대로여도 새로 고칠 때마다 프레임을 보냅니다"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "출력에 별도 장치 사용 (Vista 이상)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "그래픽 카드에 따라 도움이 되거나 해가 됩니다. 잘 모르면 끄세요"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "DXVA 처리에 별도 장치 사용 (Vista 이상)"
+
+msgid "CPU queue size"
+msgstr "CPU 대기열 크기"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "준비해 두는 디코딩된 프레임. 많을수록 메모리가 더 필요"
+
+msgid "GPU queue size"
+msgstr "GPU 대기열 크기"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "그래픽 카드에 준비된 프레임. 많을수록 비디오 메모리가 더 필요"
+
+msgid "Show seek bar"
+msgstr "탐색 막대 표시"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "화면 아래의 madVR 자체 탐색 막대 (마우스용)"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "독점 모드 전환을 3초 지연"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "전체 화면이 된 뒤 madVR이 화면을 차지하기 전에 기다립니다"
+
+msgid "Present several frames in advance"
+msgstr "여러 프레임을 미리 표시"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "프레임을 일찍 넘겨 짧은 지연은 보이지 않습니다"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "미리 표시할 프레임 수"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "많게: 프레임 누락에 더 안전. 적게: 재생이 끊기면 시도하세요"
+
+msgid "Number of backbuffers"
+msgstr "백버퍼 수"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "GPU를 비우는 시점과 방법 (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... 중간 렌더 단계 후"
+
+msgid "... after last render step"
+msgstr "... 마지막 렌더 단계 후"
+
+msgid "... after copy to backbuffer"
+msgstr "... 백버퍼로 복사한 후"
+
+msgid "... after D3D presentation"
+msgstr "... D3D 출력 후"
+
+msgid "don't flush"
+msgstr "비우지 않음"
+
+msgid "flush & wait (sleep)"
+msgstr "비우고 기다림 (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "비우고 기다림 (루프)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "그래픽 카드가 작업을 끝내야 하는 시점. 잘 모르면 madVR 기본값을 유지하세요"
+
+msgid "Enable stereo 3d playback"
+msgstr "스테레오 3D 재생 사용"
+
+msgid "Off = 3D films play in 2D"
+msgstr "끔 = 3D 영화를 2D로 재생"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "2D 재생 시: 모든 디스플레이의 Windows 스테레오 3D"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "2D 영화가 시작되면 Windows의 스테레오 3D 설정을 바꿉니다"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "3D 재생 시: 모든 디스플레이의 Windows 스테레오 3D"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "3D 영화가 시작되면 Windows의 스테레오 3D 설정을 바꿉니다"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "플레이어를 닫으면 Windows 스테레오 3D 설정 복원"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "위의 두 설정 중 하나가 켜져 있을 때만 의미가 있습니다"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "사용자 지정 배율로 스크린샷 만들기"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "끔 = 화면에 보이는 영상 크기"
+
+msgid "100% view"
+msgstr "100% 보기"
+
+msgid "encoded video size"
+msgstr "원본 영상 크기"
+
+msgid "50% view"
+msgstr "50% 보기"
+
+msgid "200% view"
+msgstr "200% 보기"
+
+msgid "300% view"
+msgstr "300% 보기"
+
+msgid "400% view"
+msgstr "400% 보기"
+
+msgid "800% view"
+msgstr "800% 보기"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "고품질 스케일링 사용 - 영상 업스케일"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "스크린샷은 시간이 넉넉해 재생 때보다 좋은 알고리즘을 씁니다"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp, 그레인 약간 추가"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard, 그레인 약간 추가"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias, 그레인 약간 추가"
+
+msgid "Don't draw OSD"
+msgstr "OSD 그리지 않음"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "색과 감마, 보정 등을 적용하지 않음"
+
+msgid "Don't draw subtitles"
+msgstr "자막 그리지 않음"
+
+msgid "Don't perform artifact removal processing"
+msgstr "아티팩트 제거 안 함"
+
+msgid "Don't perform image enhancement processing"
+msgstr "화면 향상 안 함"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "확대 다듬기 안 함"
+
+msgid "Don't execute custom shaders"
+msgstr "사용자 셰이더 실행 안 함"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "켬 = 스크린샷에서 제외. 재생은 그대로"
+
+msgid "Central measurement file folder"
+msgstr "측정 파일 공용 폴더"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "madVR 측정 파일을 각 영상 옆이 아니라 한 폴더에 둡니다"
+
+msgid "Ignore all measurement files"
+msgstr "모든 측정 파일 무시"
+
+msgid "Plays as if no video had been measured"
+msgstr "어떤 영상도 측정되지 않은 것처럼 재생합니다"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "플레이어에 키보드 포커스가 있을 때만"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "끔 = 다른 프로그램이 앞에 있어도 단축키가 작동합니다"
+
+msgid "Create freeze report"
+msgstr "멈춤 보고서 만들기"
+
+msgid "Open settings dialog"
+msgstr "설정 창 열기"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - 켬 / 끔"
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - 통계 초기화"
+
+msgid "Seekbar - toggle"
+msgstr "탐색 막대 - 전환"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "탐색 막대 - 5초 동안 표시"
+
+msgid "Source"
+msgstr "소스"
+
+msgid "Output levels - toggle"
+msgstr "출력 레벨 - 전환"
+
+msgid "Source levels - toggle"
+msgstr "소스: 레벨 - 전환"
+
+msgid "Source black level - increase"
+msgstr "소스: 검정 레벨 - 높이기"
+
+msgid "Source black level - decrease"
+msgstr "소스: 검정 레벨 - 낮추기"
+
+msgid "Source white level - increase"
+msgstr "소스: 흰색 레벨 - 높이기"
+
+msgid "Source white level - decrease"
+msgstr "소스: 흰색 레벨 - 낮추기"
+
+msgid "Source brightness - increase"
+msgstr "소스: 밝기 - 높이기"
+
+msgid "Source brightness - decrease"
+msgstr "소스: 밝기 - 낮추기"
+
+msgid "Source contrast - increase"
+msgstr "소스: 명암 - 높이기"
+
+msgid "Source contrast - decrease"
+msgstr "소스: 명암 - 낮추기"
+
+msgid "Source saturation - increase"
+msgstr "소스: 채도 - 높이기"
+
+msgid "Source saturation - decrease"
+msgstr "소스: 채도 - 낮추기"
+
+msgid "Source hue - increase"
+msgstr "소스: 색조 - 높이기"
+
+msgid "Source hue - decrease"
+msgstr "소스: 색조 - 낮추기"
+
+msgid "Source color control - reset"
+msgstr "소스: 색 조절 - 초기화"
+
+msgid "Source decoding matrix - toggle"
+msgstr "소스: 디코딩 매트릭스 - 전환"
+
+msgid "Source primaries - toggle"
+msgstr "소스: 원색 - 전환"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "소스: 원색 - \"EBU/PAL\"(으)로 설정"
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "소스: 원색 - \"BT.709\"(으)로 설정"
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "소스: 원색 - \"SMPTE C\"(으)로 설정"
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "소스: 원색 - \"BT.2020\"(으)로 설정"
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "소스: 원색 - \"DCI-P3\"(으)로 설정"
+
+msgid "Processing"
+msgstr "처리"
+
+msgid "Deinterlacing - toggle"
+msgstr "디인터레이싱 - 전환"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "디인터레이싱: 필드 순서 - 전환"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "디인터레이싱: 콘텐츠 유형 - 전환"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "디인터레이싱: 콘텐츠 유형 - \"필름\"(으)로 설정"
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "디인터레이싱: 콘텐츠 유형 - \"비디오\"(으)로 설정"
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "디인터레이싱: 콘텐츠 유형 - \"자동 감지\"(으)로 설정"
+
+msgid "Debanding - toggle strength"
+msgstr "밴딩 제거: 강도 - 전환"
+
+msgid "Debanding - toggle on/off"
+msgstr "밴딩 제거 - 켬 / 끔"
+
+msgid "Debanding custom settings - toggle"
+msgstr "밴딩 제거: 사용자 설정 - 전환"
+
+msgid "Deringing - toggle"
+msgstr "링잉 제거 - 전환"
+
+msgid "Deblocking - toggle"
+msgstr "블록 제거 - 전환"
+
+msgid "Deblocking strength - increase"
+msgstr "블록 제거: 강도 - 높이기"
+
+msgid "Deblocking strength - decrease"
+msgstr "블록 제거: 강도 - 낮추기"
+
+msgid "Denoising - toggle"
+msgstr "노이즈 제거 - 전환"
+
+msgid "Denoising strength - increase"
+msgstr "노이즈 제거: 강도 - 높이기"
+
+msgid "Denoising strength - decrease"
+msgstr "노이즈 제거: 강도 - 낮추기"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "원하는 디스플레이 감마: 곡선 - 전환"
+
+msgid "Desired display gamma value - increase"
+msgstr "원하는 디스플레이 감마: 값 - 높이기"
+
+msgid "Desired display gamma value - decrease"
+msgstr "원하는 디스플레이 감마: 값 - 낮추기"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "자동 전체 화면 독점 모드 - 사용"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "자동 전체 화면 독점 모드 - 사용 안 함"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "자동 전체 화면 독점 모드 - 10초 동안 끄기"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "부드러운 움직임 - 사용"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "부드러운 움직임 - 사용 안 함"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "크로마 업스케일: 알고리즘 - 전환"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "크로마 업스케일: 알고리즘 - \"Nearest Neighbor\"(으)로 설정"
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "크로마 업스케일: 알고리즘 - \"Bilinear\"(으)로 설정"
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "크로마 업스케일: 알고리즘 - \"Cubic\"(으)로 설정"
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "크로마 업스케일: 알고리즘 - \"Lanczos\"(으)로 설정"
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "크로마 업스케일: 알고리즘 - \"Spline\"(으)로 설정"
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "크로마 업스케일: 알고리즘 - \"Jinc\"(으)로 설정"
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "크로마 업스케일: 알고리즘 - \"NGU\"(으)로 설정"
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "크로마 업스케일: 알고리즘 매개 변수 - 높이기"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "크로마 업스케일: 알고리즘 매개 변수 - 낮추기"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "크로마 업스케일: 링잉 방지 필터 - 켬 / 끔"
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "영상 업스케일: 알고리즘 - 전환"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "영상 업스케일: 알고리즘 - \"Nearest Neighbor\"(으)로 설정"
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "영상 업스케일: 알고리즘 - \"Bilinear\"(으)로 설정"
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "영상 업스케일: 알고리즘 - \"DXVA2\"(으)로 설정"
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "영상 업스케일: 알고리즘 - \"Cubic\"(으)로 설정"
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "영상 업스케일: 알고리즘 - \"Lanczos\"(으)로 설정"
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "영상 업스케일: 알고리즘 - \"Spline\"(으)로 설정"
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "영상 업스케일: 알고리즘 - \"Jinc\"(으)로 설정"
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "영상 업스케일: 알고리즘 매개 변수 - 높이기"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "영상 업스케일: 알고리즘 매개 변수 - 낮추기"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "영상 업스케일: 링잉 방지 필터 - 켬 / 끔"
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "영상 업스케일: 시그모이드 광에서 스케일 - 켬 / 끔"
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "영상 다운스케일: 알고리즘 - 전환"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "영상 다운스케일: 알고리즘 - \"Nearest Neighbor\"(으)로 설정"
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "영상 다운스케일: 알고리즘 - \"Bilinear\"(으)로 설정"
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "영상 다운스케일: 알고리즘 - \"DXVA2\"(으)로 설정"
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "영상 다운스케일: 알고리즘 - \"Cubic\"(으)로 설정"
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "영상 다운스케일: 알고리즘 - \"Lanczos\"(으)로 설정"
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "영상 다운스케일: 알고리즘 - \"Spline\"(으)로 설정"
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "영상 다운스케일: 알고리즘 매개 변수 - 높이기"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "영상 다운스케일: 알고리즘 매개 변수 - 낮추기"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "영상 다운스케일: 링잉 방지 필터 - 켬 / 끔"
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "영상 다운스케일: 선형 광에서 스케일 - 켬 / 끔"
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "디스플레이 모드 전환 - 켬 / 끔"
+
+msgid "Display bitdepth - toggle"
+msgstr "디스플레이: 비트 심도 - 전환"
+
+msgid "Dithering - toggle on/off"
+msgstr "디더링 - 켬 / 끔"
+
+msgid "Other"
+msgstr "기타"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "영상을 시계 방향으로 90° 회전"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "영상을 시계 반대 방향으로 90° 회전"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - 켬 / 끔"
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT: 분할 화면 - 켬 / 끔"
+
+msgid "Take raw screenshot"
+msgstr "원본 스크린샷 찍기"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "HDR 영상 표시 방식: 톤 매핑 또는 디스플레이로 전달"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "색이 바르게 나오도록, 디스플레이가 무엇에 맞게 보정되었는지"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "디스플레이 정보: 레벨, 비트 심도, 3D, 프로젝터 제어"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "주사율이 영화와 맞지 않을 때 프레임을 섞습니다"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "확대한 뒤 화면을 선명하게 합니다"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "스케일링 전 원래 크기에서 선명하게 합니다"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "검은 띠: 감지, 자르기 또는 확대로 없애기"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "마스크 스크린, 애너모픽 렌즈, 렌즈 메모리"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "영상의 결함을 고칩니다: 밴딩, 링잉, 압축, 노이즈"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "낮은 해상도로 저장된 색 부분을 확대하는 방법"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "화면보다 작은 영상을 확대하는 방법"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "화면보다 큰 영상을 줄이는 방법"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "반올림 오차를 숨겨 그라데이션을 매끄럽게 유지합니다"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "이 디스플레이의 밝기, 대비, 채도, 색조, 감마"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "주사율이 영화를 따라갈지, madVR이 쓸 수 있는 모드"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "가장 눈에 띄지 않는 곳에서 GPU를 아낍니다"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "madVR이 화면에 그리는 방법과 준비해 두는 프레임 수"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "창 모드, 그리고 독점 모드가 꺼진 전체 화면에서 사용"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "자동 독점 모드가 켜진 전체 화면에서 사용 (일반 설정)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "3D 영화와 Windows의 스테레오 3D 설정"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "madVR로 찍은 스크린샷의 모습"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "HDR 톤 매핑용 madVR 측정 파일"
+
+msgid "Keys for madVR's own actions"
+msgstr "madVR 자체 동작용 키"
+
+msgid "madVR  General settings"
+msgstr "madVR  일반 설정"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  창 모드"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  독점 모드"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  스테레오 3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  스크린샷"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  파일 및 폴더"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  키보드 단축키"
+
+msgid "OK: set or clear the key"
+msgstr "OK: 키 설정 또는 지우기"
+
+msgid "madVR can't use this key"
+msgstr "madVR이 이 키를 사용할 수 없습니다"
+
+msgid "Press a key, OK clears it..."
+msgstr "키를 누르세요. OK는 지우기..."
+
+msgid "Clear the folder"
+msgstr "폴더 지우기"
+
+msgid "Measurement files are next to each video again"
+msgstr "측정 파일이 다시 각 영상 옆에 있습니다"
+
+msgid "Devices"
+msgstr "장치"
+
+msgid "General settings"
+msgstr "일반 설정"
+
+msgid "Windowed mode"
+msgstr "창 모드"
+
+msgid "Exclusive mode"
+msgstr "독점 모드"
+
+msgid "Stereo 3d"
+msgstr "스테레오 3D"
+
+msgid "Screenshots"
+msgstr "스크린샷"
+
+msgid "Configuration"
+msgstr "구성"
+
+msgid "Files & folders"
+msgstr "파일 및 폴더"
+
+msgid "Keyboard shortcuts"
+msgstr "키보드 단축키"
+
+msgid "Profiles"
+msgstr "프로필"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "같은 madVR 페이지에 여러 값 세트를 두고 규칙이나 직접 선택으로 고릅니다"
+
+msgid "Statistics"
+msgstr "통계"
+
+msgid "No key set"
+msgstr "키 없음"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "화면 위의 madVR 통계: 지금 하고 있는 일"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "madVR의 모든 설정, madVR 창에서"
+
+msgid "A name is needed"
+msgstr "이름이 필요합니다"
+
+msgid "Another profile group has this name"
+msgstr "다른 프로필 그룹이 이 이름을 씁니다"
+
+msgid "Another profile has this name"
+msgstr "다른 프로필이 이 이름을 씁니다"
+
+msgid "Create profile group"
+msgstr "프로필 그룹 만들기"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "여러 값 세트를 가질 madVR 페이지를 고르세요"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "현재 활성. OK: 설정, 복제 또는 삭제"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK: 활성화, 설정, 복제 또는 삭제"
+
+msgid "Add profile"
+msgstr "프로필 추가"
+
+msgid "Starts as a copy of the active profile"
+msgstr "활성 프로필의 복사본으로 시작합니다"
+
+msgid "Auto select the profile"
+msgstr "프로필 자동 선택"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "아래 규칙에 따름. 프로필을 직접 활성화하면 꺼집니다"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "자동 선택 규칙 (madVR 창에서 변경)"
+
+msgid "Pages in this group"
+msgstr "이 그룹의 페이지"
+
+msgid "Profile group name"
+msgstr "프로필 그룹 이름"
+
+msgid "OK: another name"
+msgstr "OK: 다른 이름"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "프로필 전환 단축키"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "그룹과 프로필을 삭제하려면 OK를 다시 누르세요"
+
+msgid "Delete profile group"
+msgstr "프로필 그룹 삭제"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "페이지는 활성 프로필의 설정을 유지합니다"
+
+msgid "Active now"
+msgstr "현재 활성"
+
+msgid "Activate this profile"
+msgstr "이 프로필 활성화"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "자동 선택을 다시 켤 때까지 규칙 대신 사용합니다"
+
+msgid "madVR changes to it right away"
+msgstr "madVR이 바로 바꿉니다"
+
+msgid "Keep this profile active"
+msgstr "이 프로필을 활성 상태로 유지"
+
+msgid "Its settings"
+msgstr "이 프로필의 설정"
+
+msgid "Changes show right away"
+msgstr "변경이 바로 보입니다"
+
+msgid "Changes show when this profile is active"
+msgstr "이 프로필이 활성일 때 변경이 보입니다"
+
+msgid "in madVR's window"
+msgstr "madVR 창에서"
+
+msgid "Profile"
+msgstr "프로필"
+
+msgid "Profile name"
+msgstr "프로필 이름"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK: 다른 이름. 이 그룹의 규칙도 따라 바뀝니다"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "이 프로필을 활성화하는 단축키"
+
+msgid "Command line when activated"
+msgstr "활성화 시 명령"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "이 프로필이 활성화될 때 실행할 명령줄"
+
+msgid "Command line when deactivated"
+msgstr "비활성화 시 명령"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "이 프로필이 비활성화될 때 실행할 명령줄"
+
+msgid "Duplicate profile"
+msgstr "프로필 복제"
+
+msgid "Starts as a copy of this profile"
+msgstr "이 프로필의 복사본으로 시작합니다"
+
+msgid "Press OK again to delete this profile"
+msgstr "이 프로필을 삭제하려면 OK를 다시 누르세요"
+
+msgid "Delete profile"
+msgstr "프로필 삭제"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "이 그룹의 규칙이 사용 중입니다. madVR 창에서 바꾸세요"
+
+msgid "Its settings are lost"
+msgstr "이 프로필의 설정이 사라집니다"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "다음: 현재 설정을 받을 첫 프로필의 이름"
+
+msgid "A real keyboard can be used too"
+msgstr "실제 키보드도 쓸 수 있습니다"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "프로그램과 옵션. 찾아보기로 프로그램을 고릅니다. 실제 키보드도 쓸 수 있습니다"
+
+msgid "Type a name"
+msgstr "이름 입력"
+
+msgid "Movies"
+msgstr "영화"
+
+msgid "TV series"
+msgstr "TV 시리즈"
+
+msgid "Sports"
+msgstr "스포츠"
+
+msgid "Anime"
+msgstr "애니메이션"
+
+msgid "Day"
+msgstr "낮"
+
+msgid "Night"
+msgstr "밤"
+
+msgid "Best quality"
+msgstr "최고 품질"
+
+msgid "Create profile group: which pages?"
+msgstr "프로필 그룹 만들기: 어떤 페이지?"
+
+msgid "Name of the new profile"
+msgstr "새 프로필의 이름"
+
+msgid "madVR  Profiles"
+msgstr "madVR  프로필"
+
+msgid "PLAYBACK"
+msgstr "재생"
+
+msgid "General"
+msgstr "일반"
+
+msgid "flush"
+msgstr "비우기"
+
+msgid "enable"
+msgstr "사용"
+
+msgid "disable"
+msgstr "사용 안 함"
+
+msgid "Space"
+msgstr "스페이스"
+
+msgid "Delete"
+msgstr "삭제"

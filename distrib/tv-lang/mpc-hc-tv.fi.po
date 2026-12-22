@@ -3464,3 +3464,1431 @@ msgstr "madVR  Ditheröinti"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  Värit ja gamma"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "madVR:n tilastoilla ei ole näppäintä (Pikanäppäimet > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "Myös madVR käyttää tätä näppäintä: %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "Myös MPC-HC käyttää tätä näppäintä: %s"
+
+msgid "%d group"
+msgstr "Ryhmät: %d"
+
+msgid "%d groups"
+msgstr "Ryhmät: %d"
+
+msgid "Shift"
+msgstr "Vaihto"
+
+msgid "Browse"
+msgstr "Selaa"
+
+msgid "Done"
+msgstr "Valmis"
+
+msgid "Programs"
+msgstr "Ohjelmat"
+
+msgid "All files"
+msgstr "Kaikki tiedostot"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "madVR ei hyväksynyt muutosta - mitään ei muutettu"
+
+msgid "Profile %d"
+msgstr "Profiili %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s valitse   OK kirjoita   Takaisin peruuta"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s siirrä   %s%s seuraava osa   OK %s   Takaisin sulje"
+
+msgid "video"
+msgstr "Video"
+
+msgid "audio"
+msgstr "Ääni"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "Kuvataajuuden sovitus: näytön virkistystaajuus seuraa elokuvaa"
+
+msgid "Goes back to the mode from before playback"
+msgstr "Palaa toistoa edeltäneeseen tilaan"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Direct3D ei erota niitä itse taajuuksista 23,976 Hz ja 59,94 Hz"
+
+msgid "Gamut"
+msgstr "Väriala"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "CIE 1931 x / y tälle värille, mitattuna näytöltä"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "Kertoo madVR:lle näytön asetukset, jotta värit ovat oikein"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "Ohittaa näytönohjaimeen ladatut kalibrointikäyrät, esim. Windowsin lataamat"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "Päävärit / väriala, johon näyttö on kalibroitu; madVR muuntaa videon siihen"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "Siirtofunktio / gamma, johon näyttö on kalibroitu"
+
+msgid "The gamma the display is calibrated to"
+msgstr "Siirtofunktio / gamma, johon näyttö on kalibroitu"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "Näyttö vaihtaa silloin itse BT.2020-tilaan, jos osaa"
+
+msgid "custom levels"
+msgstr "omat tasot"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "Mitä näyttö odottaa. Väärin: musta näyttää harmaalta tai tummat yksityiskohdat katoavat"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "Taso, jonka näyttö esittää mustana: 0 PC-tasoilla, 16 TV-tasoilla"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "Taso, jonka näyttö esittää valkoisena: 255 PC-tasoilla, 235 TV-tasoilla"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "Näytön paneelin todelliset bitit väriä kohti; automaattinen sopii useimmille"
+
+msgid "How 3D video is sent to this display"
+msgstr "Miten 3D-video lähetetään tälle näytölle"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "Jos 3D-videon syvyys näyttää nurinkuriselta"
+
+msgid "IP control"
+msgstr "IP-ohjaus"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "Jotta mitään ei mene ohi linssin liikkuessa"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "Pois: toisto pysyy tauolla, kunnes painat toistoa"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "Tasainen liike: Sekoittaa kuvia, kun virkistystaajuus ei sovi elokuvaan"
+
+msgid "Makes edges sharper"
+msgstr "Terävöittää reunoja"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "Tekee reunoista napakampia; korostaa myös filmin rakeisuutta"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "Tasaa kirkkaiden ja tummien reunojen terävöinnin voimakkuutta"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "Ohentaa viivoja, esim. animessa tai suurennetussa videossa"
+
+msgid "Brings out fine texture"
+msgstr "Korostaa hienoa pintarakennetta"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "Pehmentää reunoja, jotka ovat suurennuksen jälkeen liian kovia"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "Lisää hienoa rakeisuutta, jotta suurennettu video ei ole liian sileä"
+
+msgid "A simple, fast sharpening filter"
+msgstr "Yksinkertainen, nopea terävöintisuodin"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "Terävöittää pehmeitä kohtia enemmän kuin jo teräviä"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "Estää terävöitettyjä viivoja ja reunoja paksuuntumasta"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "Poistaa terävöinnin reunoihin jättämät kehät"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "Viimeistelee suurennetun kuvan lähemmäs alkuperäistä"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "Pois: viimeistele jokaisen ~2x-suurennuksen jälkeen (parempi, mutta hitaampi)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "Kuinka paljon kuvasta maski peittää tältä puolelta"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "madVR:n omat viestit, esim. tilastot"
+
+msgid "How much the lens widens the picture"
+msgstr "Kuinka paljon linssi leventää kuvaa"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = ei muutosta. Yleensä parempi säätää näytöstä itsestään"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "Muuttaa kuvan alla valittuun gammaan / siirtofunktioon"
+
+msgid "Desired display gamma / transfer function"
+msgstr "Haluttu näytön gamma / siirtofunktio"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "Käyrän muoto tummasta kirkkaaseen; tavallisin on puhdas potenssikäyrä"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "Suurempi = tummemmat keskisävyt; yleensä 2,20, pimeään huoneeseen 2,40"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "Lomitetulle videolle, kuten TV-tallenteille ja DVD-levyille"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "Kun madVR ei tiedä, onko video lomitettu"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "madVR tutkii videota erottaakseen elokuvan videosta"
+
+msgid "force film mode"
+msgstr "pakota elokuvatila"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "Lomitettuna tallennetuille elokuville ja sarjoille: palauttaa alkuperäiset kuvat"
+
+msgid "force video mode"
+msgstr "pakota videotila"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "Aidosti lomitetulle videolle, kuten urheilulle ja suorille lähetyksille"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "Tasoittaa näkyviä portaita taivaassa ja muissa liukumissa"
+
+msgid "Default debanding strength"
+msgstr "Väriraitojen poiston oletusvoimakkuus"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "Suurempi poistaa enemmän raitoja mutta myös hienoja yksityiskohtia"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "Raidat näkyvät eniten häivytyksissä, joten niillä on oma voimakkuus"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "Poistaa reunojen kehät, jotka kuuluvat videoon; ei suositella animelle"
+
+msgid "Not recommended for Anime"
+msgstr "Ei suositella animelle"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "Poistaa voimakkaasti pakatun videon palikoita ja suttuisuutta; vaatii nopean näytönohjaimen"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "Suurempi näyttää paremmalta ja kuormittaa GPU:ta enemmän"
+
+msgid "Chroma = the color part of the picture"
+msgstr "Kroma = kuvan väriosa"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "Vain kun NGU Sharp suurentaa kuvaa muutenkin"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "Poistaa kohinaa ja rakeisuutta; suuret arvot vievät myös hienoja yksityiskohtia"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "Pois = madVR:n ”None”: pelkkä pyöristys, ei suositella"
+
+msgid "Random Dithering"
+msgstr "Satunnainen ditheröinti"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "Kohiseva, nopea, ei ditherkuvioita"
+
+msgid "Ordered Dithering"
+msgstr "Järjestetty ditheröinti"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "Nopea vaihtoehto virhediffuusiolle"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "Keskitason kohina, ei ditherkuvioita (vaatii DX11-GPU:n)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "Vähän kohinaa, lieviä ditherkuvioita (vaatii DX11-GPU:n)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "Vähentää luman kohinaa, lisää kroman kohinaa"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "Piilottaa ditherkuviot, mutta vaikuttaa kohisevammalta"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "Terävä tai pehmeä alla olevan version mukaan"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic: suurempi on terävämpi, mutta rengastumista on enemmän. SoftCubic: suurempi on pehmeämpi"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "4 taps on terävämpi, mutta rengastumista on enemmän"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "Terävä, mutta voi jättää kehiä reunoihin (rengastuminen)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "Kuin Lanczos: hieman pehmeämpi, vähemmän rengastumista"
+
+msgid "Not recommended: blocky edges"
+msgstr "Ei suositella: palikkamaiset reunat"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "Nopein, mutta pehmeä ja sahareunainen"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "Näytönohjaimen videologiikka tekee tämän; laatu riippuu ajurista"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "Sileät reunat ja vinot viivat, hieman pehmeämpi kuin Lanczos"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "Poistaa terävän skaalauksen reunoihin jättämät kehät"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "Terävät, puhtaat reunat ja vähän virheitä"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "Rakentaa värireunat kuvan terävämmästä kirkkausosasta"
+
+msgid "Processing done by GPU texture units"
+msgstr "Käsittely GPU:n tekstuuriyksiköillä"
+
+msgid "Processing done by GPU video logic"
+msgstr "Käsittely GPU:n videologiikalla"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "Käsittely omalla pikselivarjostinkoodilla"
+
+msgid "old"
+msgstr "vanha"
+
+msgid "soft"
+msgstr "pehmeä"
+
+msgid "sharp"
+msgstr "terävä"
+
+msgid "sharp AR"
+msgstr "terävä AR"
+
+msgid "Higher is sharper"
+msgstr "Suurempi on terävämpi"
+
+msgid "sharpness: 25"
+msgstr "Terävyys: 25"
+
+msgid "sharpness: 50"
+msgstr "Terävyys: 50"
+
+msgid "sharpness: 75"
+msgstr "Terävyys: 75"
+
+msgid "sharpness: 100"
+msgstr "Terävyys: 100"
+
+msgid "sharpness: 125"
+msgstr "Terävyys: 125"
+
+msgid "sharpness: 150"
+msgstr "Terävyys: 150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "madVR:n paras skaalaus: puhdas ja terävä, mutta kuormittaa GPU:ta eniten"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - Laatu: matala"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - Laatu: keskitaso"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - Laatu: korkea"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - Laatu: erittäin korkea"
+
+msgid "Soft, low quality"
+msgstr "Soft - Laatu: matala"
+
+msgid "Soft, medium quality"
+msgstr "Soft - Laatu: keskitaso"
+
+msgid "Soft, high quality"
+msgstr "Soft - Laatu: korkea"
+
+msgid "Soft, very high quality"
+msgstr "Soft - Laatu: erittäin korkea"
+
+msgid "Standard, low quality"
+msgstr "Standard - Laatu: matala"
+
+msgid "Standard, medium quality"
+msgstr "Standard - Laatu: keskitaso"
+
+msgid "Standard, high quality"
+msgstr "Standard - Laatu: korkea"
+
+msgid "Standard, very high quality"
+msgstr "Standard - Laatu: erittäin korkea"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - Laatu: matala"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - Laatu: keskitaso"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - Laatu: korkea"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - Laatu: erittäin korkea"
+
+msgid "Activate SuperRes filter"
+msgstr "Ota SuperRes-suodin käyttöön"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "Terävöittää värireunat vastaamaan kuvan kirkkausosaa"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "Puhtaat, luonnolliset viivat; piilottaa lähteen sahareunat"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "Pehmein NGU: videolle, jossa on näkyviä virheitä"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "NGU Softin ja NGU Sharpin väliltä: terävä, mutta ei keinotekoinen"
+
+msgid "The sharpest: for good, clean video"
+msgstr "Terävin: hyvälle, puhtaalle videolle"
+
+msgid "Upscaling"
+msgstr "Suurennus"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "Vähemmän rengastumista hyvin kirkkaissa ja tummissa reunoissa"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "vain jos skaalauskerroin on 2.0x (tai suurempi)"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "vain jos skaalauskerroin on 1.5x (tai suurempi)"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "vain jos skaalauskerroin on 1.2x (tai suurempi)"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "vain jos skaalauskerroin on 4.0x (tai suurempi)"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "vain jos skaalauskerroin on 3.0x (tai suurempi)"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "vain jos skaalauskerroin on 2.4x (tai suurempi)"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "Jos kahdennettu kuva on yhä liian pieni näytölle. AR = rengastumisen eston kanssa"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "Jos kahdennettu kuva on liian suuri näytölle. AR = rengastumisen eston kanssa"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "Kaksinkertaistaa kuvan leveyden ja korkeuden. 2.0x: esim. 1080p 4K-näytöllä"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "Nelinkertainen leveys ja korkeus. 4.0x: esim. 540p 4K-näytöllä"
+
+msgid "Algorithm quality"
+msgstr "Algoritmin laatu"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "Pienelle videolle suurella näytöllä, esim. SD 4K-näytöllä"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "Kuvan väriosalle; vaatii luman kahdennuksen korkealla tai erittäin korkealla"
+
+msgid "Activate doubling / quadrupling"
+msgstr "Ota kahdennus / nelinkertaistus käyttöön"
+
+msgid "Quadrupling"
+msgstr "Nelinkertaistus"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "Jos skaalausta tarvitaan (lisää)"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "Säilyttää eniten suuremman kuvan yksityiskohtia ja terävyyttä"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "Suurempi on terävämpi; 2D on hitaampi kuin 1D"
+
+msgid "1D - strength: 25%"
+msgstr "1D - Voimakkuus: 25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - Voimakkuus: 50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - Voimakkuus: 75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - Voimakkuus: 100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - Voimakkuus: 25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - Voimakkuus: 50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - Voimakkuus: 75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - Voimakkuus: 100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "Säilyttää hienojen yksityiskohtien kirkkauden, mutta voi lisätä rengastumista"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "SSIM:lle: estää viivoja ja reunoja paksuuntumasta"
+
+msgid "1 line"
+msgstr "1 rivi"
+
+msgid "2 lines"
+msgstr "2 riviä"
+
+msgid "3 lines"
+msgstr "3 riviä"
+
+msgid "5 lines"
+msgstr "5 riviä"
+
+msgid "7 lines"
+msgstr "7 riviä"
+
+msgid "10 lines"
+msgstr "10 riviä"
+
+msgid "15 lines"
+msgstr "15 riviä"
+
+msgid "25 lines"
+msgstr "25 riviä"
+
+msgid "50 lines"
+msgstr "50 riviä"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = kuvasta ei katoa mitään; muuten pienentää palkkeja näin paljon; 100 % = ei mustia palkkeja"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "Nopeisiin vaihtoihin: zoomaus pysyy samana vähintään näin kauan"
+
+msgid "after every change"
+msgstr "jokaisen muutoksen jälkeen"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "Kuinka usein madVR ilmoittaa soittimelle; muuten enintään kerran tässä ajassa"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "Siirtää kuvan yhteen reunaan, jolloin palkeista tulee yksi"
+
+msgid "4 lines"
+msgstr "4 riviä"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "Suurentaa kuvaa hieman, kun jäljellä on vain ohuet palkit"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "Jättää havaitut palkit pois, joten tekstitys ja zoomaus noudattavat oikeaa kuvaa"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "Nämä voivat nopeuttaa toistoa pienellä laadun heikennyksellä"
+
+msgid "Can visibly hurt the picture"
+msgstr "Voi heikentää kuvaa näkyvästi"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "Päällä = nopeampi, pienellä laadun heikennyksellä"
+
+msgid "Delay playback start until render queue is full"
+msgstr "Viivytä toiston alkua, kunnes renderöintijono on täynnä"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "Odottaa hetken alussa, jotta ensimmäiset kuvat eivät nyi"
+
+msgid "Delay playback start after seeking, too"
+msgstr "Viivytä alkua myös siirtymisen jälkeen"
+
+msgid "Waits the same way after every jump"
+msgstr "Odottaa samoin jokaisen hypyn jälkeen"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "Käytä ikkunan overlaytä (Windows 7 ja uudemmat)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "Näyttää videon laitteiston overlayssä työpöydän sijaan"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "Käytä automaattista koko näytön yksinoikeustilaa"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "Koko näytöllä madVR ottaa koko näytön haltuunsa eikä piirrä ikkunaan"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "Poista työpöydän koostaminen käytöstä (Vista ja Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "Vaikuttaa vain Windows Vistassa ja 7:ssä"
+
+msgid "while media player is in fullscreen mode"
+msgstr "kun soitin on koko näytöllä"
+
+msgid "only in fullscreen mode"
+msgstr "vain koko näytöllä"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "yksinoikeus- ja ikkunatilan vaihdossa"
+
+msgid "while madVR is in exclusive mode"
+msgstr "kun madVR on yksinoikeustilassa"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "Käytä esitykseen Direct3D 11:tä (Windows 7 ja uudemmat)"
+
+msgid "Needed for 10bit output"
+msgstr "Tarvitaan 10-bittiseen ulostuloon"
+
+msgid "Present a frame for every VSync"
+msgstr "Esitä kuva jokaisella VSyncillä"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "Lähettää näytölle kuvan jokaisella virkistyksellä, vaikka kuva ei muutu"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "Käytä esitykseen erillistä laitetta (Vista ja uudemmat)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "Voi auttaa tai haitata näytönohjaimesta riippuen; jätä pois, jos et ole varma"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "Käytä DXVA-käsittelyyn erillistä laitetta (Vista ja uudemmat)"
+
+msgid "CPU queue size"
+msgstr "CPU-jonon koko"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "Valmiina pidettävät puretut kuvat; useampi vaatii enemmän muistia"
+
+msgid "GPU queue size"
+msgstr "GPU-jonon koko"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "Näytönohjaimessa valmiina olevat kuvat; useampi vaatii enemmän näyttömuistia"
+
+msgid "Show seek bar"
+msgstr "Näytä hakupalkki"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "madVR:n oma hakupalkki näytön alareunassa, hiirelle"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "Viivytä yksinoikeustilaan siirtymistä 3 sekuntia"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "Odottaa koko näyttöön siirtymisen jälkeen, ennen kuin madVR ottaa näytön"
+
+msgid "Present several frames in advance"
+msgstr "Esitä useita kuvia etukäteen"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "Kuvat luovutetaan ajoissa, joten lyhyt viive ei näy"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "Montako kuvaa esitetään etukäteen"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "Enemmän: varmempi pudonneita kuvia vastaan. Vähemmän: kokeile, jos toisto pätkii"
+
+msgid "Number of backbuffers"
+msgstr "Backbuffereiden määrä"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "Milloin ja miten GPU tyhjennetään (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... välivaiheiden renderöinnin jälkeen"
+
+msgid "... after last render step"
+msgstr "... viimeisen renderöintivaiheen jälkeen"
+
+msgid "... after copy to backbuffer"
+msgstr "... backbufferiin kopioinnin jälkeen"
+
+msgid "... after D3D presentation"
+msgstr "... D3D-esityksen jälkeen"
+
+msgid "don't flush"
+msgstr "älä tyhjennä"
+
+msgid "flush & wait (sleep)"
+msgstr "tyhjennä ja odota (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "tyhjennä ja odota (silmukka)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "Milloin näytönohjaimen on saatava työnsä valmiiksi; jätä madVR:n oletus, jos et ole varma"
+
+msgid "Enable stereo 3d playback"
+msgstr "Ota stereo-3D-toisto käyttöön"
+
+msgid "Off = 3D films play in 2D"
+msgstr "Pois = 3D-elokuvat toistetaan 2D:nä"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "2D-sisältö: Windowsin stereo-3D kaikille näytöille"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "Vaihtaa Windowsin stereo-3D-asetuksen, kun 2D-elokuva alkaa"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "3D-sisältö: Windowsin stereo-3D kaikille näytöille"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "Vaihtaa Windowsin stereo-3D-asetuksen, kun 3D-elokuva alkaa"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "Palauta Windowsin stereo-3D, kun soitin suljetaan"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "Merkitystä vain, jos jompikumpi yllä olevista asetuksista on päällä"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "Luo kuvakaappaukset omalla zoomauskertoimella"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "Pois = yhtä suuri kuin video näytöllä"
+
+msgid "100% view"
+msgstr "näkymä 100%"
+
+msgid "encoded video size"
+msgstr "koodatun videon koko"
+
+msgid "50% view"
+msgstr "näkymä 50%"
+
+msgid "200% view"
+msgstr "näkymä 200%"
+
+msgid "300% view"
+msgstr "näkymä 300%"
+
+msgid "400% view"
+msgstr "näkymä 400%"
+
+msgid "800% view"
+msgstr "näkymä 800%"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "Käytä korkealaatuista skaalausta - Kuvan suurennus"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "Kuvakaappauksilla on aikaa: parempi algoritmi kuin toistossa"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp ja hieman rakeisuutta"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard ja hieman rakeisuutta"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias ja hieman rakeisuutta"
+
+msgid "Don't draw OSD"
+msgstr "Älä piirrä OSD:tä"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "Älä käytä värejä ja gammaa, kalibrointia jne."
+
+msgid "Don't draw subtitles"
+msgstr "Älä piirrä tekstitystä"
+
+msgid "Don't perform artifact removal processing"
+msgstr "Älä poista virheitä"
+
+msgid "Don't perform image enhancement processing"
+msgstr "Älä käytä kuvan parannuksia"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "Älä käytä suurennuksen viimeistelyä"
+
+msgid "Don't execute custom shaders"
+msgstr "Älä aja omia varjostimia"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "Päällä = puuttuu kuvakaappauksista; toisto ei muutu"
+
+msgid "Central measurement file folder"
+msgstr "Yhteinen mittaustiedostojen kansio"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "Yksi kansio madVR:n mittaustiedostoille jokaisen videon vieressä olevien sijaan"
+
+msgid "Ignore all measurement files"
+msgstr "Ohita kaikki mittaustiedostot"
+
+msgid "Plays as if no video had been measured"
+msgstr "Toistaa kuin mitään videota ei olisi mitattu"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "Vain kun soittimella on näppäimistökohdistus"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "Pois = pikanäppäimet toimivat myös toisen ohjelman ollessa päällimmäisenä"
+
+msgid "Create freeze report"
+msgstr "Luo jumiutumisraportti"
+
+msgid "Open settings dialog"
+msgstr "Avaa asetusikkuna"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - päälle / pois"
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - nollaa tilastot"
+
+msgid "Seekbar - toggle"
+msgstr "Hakupalkki - vaihda"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "Hakupalkki - näytä 5 sekuntia"
+
+msgid "Source"
+msgstr "Lähde"
+
+msgid "Output levels - toggle"
+msgstr "Ulostulotasot - vaihda"
+
+msgid "Source levels - toggle"
+msgstr "Lähde: tasot - vaihda"
+
+msgid "Source black level - increase"
+msgstr "Lähde: mustan taso - lisää"
+
+msgid "Source black level - decrease"
+msgstr "Lähde: mustan taso - vähennä"
+
+msgid "Source white level - increase"
+msgstr "Lähde: valkoisen taso - lisää"
+
+msgid "Source white level - decrease"
+msgstr "Lähde: valkoisen taso - vähennä"
+
+msgid "Source brightness - increase"
+msgstr "Lähde: Kirkkaus - lisää"
+
+msgid "Source brightness - decrease"
+msgstr "Lähde: Kirkkaus - vähennä"
+
+msgid "Source contrast - increase"
+msgstr "Lähde: Kontrasti - lisää"
+
+msgid "Source contrast - decrease"
+msgstr "Lähde: Kontrasti - vähennä"
+
+msgid "Source saturation - increase"
+msgstr "Lähde: Kylläisyys - lisää"
+
+msgid "Source saturation - decrease"
+msgstr "Lähde: Kylläisyys - vähennä"
+
+msgid "Source hue - increase"
+msgstr "Lähde: Sävy - lisää"
+
+msgid "Source hue - decrease"
+msgstr "Lähde: Sävy - vähennä"
+
+msgid "Source color control - reset"
+msgstr "Lähde: värinsäätö - palauta"
+
+msgid "Source decoding matrix - toggle"
+msgstr "Lähde: purkumatriisi - vaihda"
+
+msgid "Source primaries - toggle"
+msgstr "Lähde: Päävärit - vaihda"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "Lähde: Päävärit - aseta: ”EBU/PAL”"
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "Lähde: Päävärit - aseta: ”BT.709”"
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "Lähde: Päävärit - aseta: ”SMPTE C”"
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "Lähde: Päävärit - aseta: ”BT.2020”"
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "Lähde: Päävärit - aseta: ”DCI-P3”"
+
+msgid "Processing"
+msgstr "Käsittely"
+
+msgid "Deinterlacing - toggle"
+msgstr "Lomituksen poisto - vaihda"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "Lomituksen poisto: kenttien järjestys - vaihda"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "Lomituksen poisto: sisällön tyyppi - vaihda"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "Lomituksen poisto: sisällön tyyppi - aseta: ”Elokuva”"
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "Lomituksen poisto: sisällön tyyppi - aseta: ”Video”"
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "Lomituksen poisto: sisällön tyyppi - aseta: ”Tunnista automaattisesti”"
+
+msgid "Debanding - toggle strength"
+msgstr "Raitojen poisto: Voimakkuus - vaihda"
+
+msgid "Debanding - toggle on/off"
+msgstr "Raitojen poisto - päälle / pois"
+
+msgid "Debanding custom settings - toggle"
+msgstr "Raitojen poisto: omat asetukset - vaihda"
+
+msgid "Deringing - toggle"
+msgstr "Rengastumisen poisto - vaihda"
+
+msgid "Deblocking - toggle"
+msgstr "Palikoiden poisto - vaihda"
+
+msgid "Deblocking strength - increase"
+msgstr "Palikoiden poisto: Voimakkuus - lisää"
+
+msgid "Deblocking strength - decrease"
+msgstr "Palikoiden poisto: Voimakkuus - vähennä"
+
+msgid "Denoising - toggle"
+msgstr "Kohinanpoisto - vaihda"
+
+msgid "Denoising strength - increase"
+msgstr "Kohinanpoisto: Voimakkuus - lisää"
+
+msgid "Denoising strength - decrease"
+msgstr "Kohinanpoisto: Voimakkuus - vähennä"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "Haluttu näytön gamma: Käyrä - vaihda"
+
+msgid "Desired display gamma value - increase"
+msgstr "Haluttu näytön gamma: arvo - lisää"
+
+msgid "Desired display gamma value - decrease"
+msgstr "Haluttu näytön gamma: arvo - vähennä"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "Automaattinen koko näytön yksinoikeustila - ota käyttöön"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "Automaattinen koko näytön yksinoikeustila - poista käytöstä"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "Automaattinen koko näytön yksinoikeustila - poista käytöstä 10 sekunniksi"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "Tasainen liike - ota käyttöön"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "Tasainen liike - poista käytöstä"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "Kroman suurennus: Algoritmi - vaihda"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Kroman suurennus: Algoritmi - aseta: ”Nearest Neighbor”"
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "Kroman suurennus: Algoritmi - aseta: ”Bilinear”"
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "Kroman suurennus: Algoritmi - aseta: ”Cubic”"
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "Kroman suurennus: Algoritmi - aseta: ”Lanczos”"
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "Kroman suurennus: Algoritmi - aseta: ”Spline”"
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "Kroman suurennus: Algoritmi - aseta: ”Jinc”"
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "Kroman suurennus: Algoritmi - aseta: ”NGU”"
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "Kroman suurennus: algoritmin parametri - lisää"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "Kroman suurennus: algoritmin parametri - vähennä"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "Kroman suurennus: rengastumisen esto - päälle / pois"
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "Kuvan suurennus: Algoritmi - vaihda"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Kuvan suurennus: Algoritmi - aseta: ”Nearest Neighbor”"
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "Kuvan suurennus: Algoritmi - aseta: ”Bilinear”"
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "Kuvan suurennus: Algoritmi - aseta: ”DXVA2”"
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "Kuvan suurennus: Algoritmi - aseta: ”Cubic”"
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "Kuvan suurennus: Algoritmi - aseta: ”Lanczos”"
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "Kuvan suurennus: Algoritmi - aseta: ”Spline”"
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "Kuvan suurennus: Algoritmi - aseta: ”Jinc”"
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "Kuvan suurennus: algoritmin parametri - lisää"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "Kuvan suurennus: algoritmin parametri - vähennä"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "Kuvan suurennus: rengastumisen esto - päälle / pois"
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "Kuvan suurennus: Skaalaa sigmoidisessa valossa - päälle / pois"
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "Kuvan pienennys: Algoritmi - vaihda"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Kuvan pienennys: Algoritmi - aseta: ”Nearest Neighbor”"
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "Kuvan pienennys: Algoritmi - aseta: ”Bilinear”"
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "Kuvan pienennys: Algoritmi - aseta: ”DXVA2”"
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "Kuvan pienennys: Algoritmi - aseta: ”Cubic”"
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "Kuvan pienennys: Algoritmi - aseta: ”Lanczos”"
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "Kuvan pienennys: Algoritmi - aseta: ”Spline”"
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "Kuvan pienennys: algoritmin parametri - lisää"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "Kuvan pienennys: algoritmin parametri - vähennä"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "Kuvan pienennys: rengastumisen esto - päälle / pois"
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "Kuvan pienennys: Skaalaa lineaarisessa valossa - päälle / pois"
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "Näyttötilan vaihto - päälle / pois"
+
+msgid "Display bitdepth - toggle"
+msgstr "Näyttö: Bittisyvyys - vaihda"
+
+msgid "Dithering - toggle on/off"
+msgstr "Ditheröinti - päälle / pois"
+
+msgid "Other"
+msgstr "Muut"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "Kierrä videota 90° myötäpäivään"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "Kierrä videota 90° vastapäivään"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - päälle / pois"
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT: jaettu näyttö - päälle / pois"
+
+msgid "Take raw screenshot"
+msgstr "Ota raaka kuvakaappaus"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "Miten HDR-video näytetään: sävykartoitus tai välitys näytölle"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "Mihin näyttö on kalibroitu, jotta värit ovat oikein"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "Millainen näyttö on: tasot, bittisyvyys, 3D, projektorin ohjaus"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "Sekoittaa kuvia, kun virkistystaajuus ei sovi elokuvaan"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "Terävöittää kuvaa suurennuksen jälkeen"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "Terävöittää kuvaa alkuperäisessä koossa ennen skaalausta"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "Mustat palkit: tunnista, rajaa tai zoomaa pois"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "Maskatut kankaat, anamorfiset linssit ja linssimuistit"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "Korjaa videon vikoja: raidat, rengastuminen, pakkaus, kohina"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "Miten pienempänä tallennettu väriosa suurennetaan"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "Miten näyttöä pienempi kuva suurennetaan"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "Miten näyttöä suurempi kuva pienennetään"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "Piilottaa pyöristysvirheet, jotta liukumat pysyvät sileinä"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "Tämän näytön kirkkaus, kontrasti, värikylläisyys, sävy ja gamma"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "Seuraako virkistystaajuus elokuvaa ja mitä tiloja madVR saa käyttää"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "Säästää GPU:n tehoa siellä, missä se näkyy vähiten"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "Miten madVR piirtää näytölle ja montako kuvaa se pitää valmiina"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "Käytössä ikkunassa ja koko näytöllä, kun yksinoikeustila on pois"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "Käytössä koko näytöllä, kun automaattinen yksinoikeustila on päällä (Yleiset asetukset)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "3D-elokuvat ja Windowsin stereo-3D-asetus"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "Miltä madVR:llä otetut kuvakaappaukset näyttävät"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "madVR:n mittaustiedostot HDR-sävykartoitusta varten"
+
+msgid "Keys for madVR's own actions"
+msgstr "madVR:n toimintojen näppäimet"
+
+msgid "madVR  General settings"
+msgstr "madVR  Yleiset asetukset"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  Ikkunatila"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  Yksinoikeustila"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  Stereo-3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  Kuvakaappaukset"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  Tiedostot ja kansiot"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  Pikanäppäimet"
+
+msgid "OK: set or clear the key"
+msgstr "OK: aseta tai tyhjennä näppäin"
+
+msgid "madVR can't use this key"
+msgstr "madVR ei voi käyttää tätä näppäintä"
+
+msgid "Press a key, OK clears it..."
+msgstr "Paina näppäintä, OK tyhjentää sen..."
+
+msgid "Clear the folder"
+msgstr "Tyhjennä kansio"
+
+msgid "Measurement files are next to each video again"
+msgstr "Mittaustiedostot ovat taas jokaisen videon vieressä"
+
+msgid "Devices"
+msgstr "Laitteet"
+
+msgid "General settings"
+msgstr "Yleiset asetukset"
+
+msgid "Windowed mode"
+msgstr "Ikkunatila"
+
+msgid "Exclusive mode"
+msgstr "Yksinoikeustila"
+
+msgid "Stereo 3d"
+msgstr "Stereo-3D"
+
+msgid "Screenshots"
+msgstr "Kuvakaappaukset"
+
+msgid "Configuration"
+msgstr "Määritykset"
+
+msgid "Files & folders"
+msgstr "Tiedostot ja kansiot"
+
+msgid "Keyboard shortcuts"
+msgstr "Pikanäppäimet"
+
+msgid "Profiles"
+msgstr "Profiilit"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "Useita arvosarjoja samoille madVR-sivuille, säännöillä tai käsin valittuna"
+
+msgid "Statistics"
+msgstr "Tilastot"
+
+msgid "No key set"
+msgstr "Ei näppäintä"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "madVR:n tilastot kuvan päällä: mitä se juuri nyt tekee"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "Kaikki madVR:n asetukset, sen omassa ikkunassa"
+
+msgid "A name is needed"
+msgstr "Nimi tarvitaan"
+
+msgid "Another profile group has this name"
+msgstr "Toisella profiiliryhmällä on tämä nimi"
+
+msgid "Another profile has this name"
+msgstr "Toisella profiililla on tämä nimi"
+
+msgid "Create profile group"
+msgstr "Luo profiiliryhmä"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "Valitse madVR-sivut, joille tulee useita arvosarjoja"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "Käytössä nyt. OK: sen asetukset, monista tai poista"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK: ota käyttöön, sen asetukset, monista tai poista"
+
+msgid "Add profile"
+msgstr "Lisää profiili"
+
+msgid "Starts as a copy of the active profile"
+msgstr "Alkaa käytössä olevan profiilin kopiona"
+
+msgid "Auto select the profile"
+msgstr "Valitse profiili automaattisesti"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "Alla olevien sääntöjen mukaan; profiilin ottaminen käyttöön itse poistaa tämän"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "Automaattisen valinnan säännöt (muuta madVR:n ikkunassa)"
+
+msgid "Pages in this group"
+msgstr "Tämän ryhmän sivut"
+
+msgid "Profile group name"
+msgstr "Profiiliryhmän nimi"
+
+msgid "OK: another name"
+msgstr "OK: toinen nimi"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "Pikanäppäin profiilin vaihtoon"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "Poista ryhmä ja sen profiilit painamalla OK uudelleen"
+
+msgid "Delete profile group"
+msgstr "Poista profiiliryhmä"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "Sivut säilyttävät käytössä olevan profiilin asetukset"
+
+msgid "Active now"
+msgstr "Käytössä nyt"
+
+msgid "Activate this profile"
+msgstr "Ota tämä profiili käyttöön"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "Sääntöjen valinnan sijaan, kunnes automaattinen valinta otetaan taas käyttöön"
+
+msgid "madVR changes to it right away"
+msgstr "madVR vaihtaa siihen heti"
+
+msgid "Keep this profile active"
+msgstr "Pidä tämä profiili käytössä"
+
+msgid "Its settings"
+msgstr "Sen asetukset"
+
+msgid "Changes show right away"
+msgstr "Muutokset näkyvät heti"
+
+msgid "Changes show when this profile is active"
+msgstr "Muutokset näkyvät, kun tämä profiili on käytössä"
+
+msgid "in madVR's window"
+msgstr "madVR:n ikkunassa"
+
+msgid "Profile"
+msgstr "Profiili"
+
+msgid "Profile name"
+msgstr "Profiilin nimi"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK: toinen nimi; ryhmän säännöt seuraavat"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "Pikanäppäin tämän profiilin käyttöönottoon"
+
+msgid "Command line when activated"
+msgstr "Komento käyttöönotettaessa"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "Komentorivi, joka suoritetaan, kun tämä profiili otetaan käyttöön"
+
+msgid "Command line when deactivated"
+msgstr "Komento käytöstä poistettaessa"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "Komentorivi, joka suoritetaan, kun tämä profiili poistuu käytöstä"
+
+msgid "Duplicate profile"
+msgstr "Monista profiili"
+
+msgid "Starts as a copy of this profile"
+msgstr "Alkaa tämän profiilin kopiona"
+
+msgid "Press OK again to delete this profile"
+msgstr "Poista tämä profiili painamalla OK uudelleen"
+
+msgid "Delete profile"
+msgstr "Poista profiili"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "Ryhmän säännöt käyttävät sitä: muuta ne madVR:n ikkunassa"
+
+msgid "Its settings are lost"
+msgstr "Sen asetukset menetetään"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "Seuraavaksi: nimi ensimmäiselle profiilille, joka saa nykyiset asetukset"
+
+msgid "A real keyboard can be used too"
+msgstr "Myös oikeaa näppäimistöä voi käyttää"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "Ohjelma ja sen valinnat. Selaa valitsee ohjelman; myös oikeaa näppäimistöä voi käyttää"
+
+msgid "Type a name"
+msgstr "Kirjoita nimi"
+
+msgid "Movies"
+msgstr "Elokuvat"
+
+msgid "TV series"
+msgstr "Sarjat"
+
+msgid "Sports"
+msgstr "Urheilu"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Day"
+msgstr "Päivä"
+
+msgid "Night"
+msgstr "Yö"
+
+msgid "Best quality"
+msgstr "Paras laatu"
+
+msgid "Create profile group: which pages?"
+msgstr "Luo profiiliryhmä: mitkä sivut?"
+
+msgid "Name of the new profile"
+msgstr "Uuden profiilin nimi"
+
+msgid "madVR  Profiles"
+msgstr "madVR  Profiilit"
+
+msgid "PLAYBACK"
+msgstr "TOISTO"
+
+msgid "General"
+msgstr "Yleiset"
+
+msgid "flush"
+msgstr "tyhjennä"
+
+msgid "enable"
+msgstr "ota käyttöön"
+
+msgid "disable"
+msgstr "poista käytöstä"
+
+msgid "Space"
+msgstr "Välilyönti"
+
+msgid "Delete"
+msgstr "Poista"

@@ -3464,3 +3464,1431 @@ msgstr "madVR  Dithering"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  Χρώμα και γάμμα"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "Το madVR δεν έχει πλήκτρο για τα στατιστικά (Συντομεύσεις πληκτρολογίου > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "Το madVR χρησιμοποιεί κι αυτό το πλήκτρο, για: %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "Το MPC-HC χρησιμοποιεί κι αυτό το πλήκτρο, για: %s"
+
+msgid "%d group"
+msgstr "Ομάδες: %d"
+
+msgid "%d groups"
+msgstr "Ομάδες: %d"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Browse"
+msgstr "Αναζήτηση"
+
+msgid "Done"
+msgstr "Έτοιμο"
+
+msgid "Programs"
+msgstr "Προγράμματα"
+
+msgid "All files"
+msgstr "Όλα τα αρχεία"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "Το madVR δεν δέχτηκε την αλλαγή - δεν άλλαξε τίποτα"
+
+msgid "Profile %d"
+msgstr "Προφίλ %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s επιλογή   OK πληκτρολόγηση   Πίσω ακύρωση"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s μετακίνηση   %s%s επόμενο τμήμα   OK %s   Πίσω κλείσιμο"
+
+msgid "video"
+msgstr "Βίντεο"
+
+msgid "audio"
+msgstr "Ήχος"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "Ταίριασμα καρέ: ο ρυθμός ανανέωσης ακολουθεί την ταινία"
+
+msgid "Goes back to the mode from before playback"
+msgstr "Επιστρέφει στη λειτουργία πριν από την αναπαραγωγή"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Το Direct3D δεν τις ξεχωρίζει μόνο του από τα 23,976 Hz και 59,94 Hz"
+
+msgid "Gamut"
+msgstr "Γκάμα χρωμάτων"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "CIE 1931 x / y αυτού του χρώματος, μετρημένο στην οθόνη"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "Λέει στο madVR πώς είναι ρυθμισμένη η οθόνη, για σωστά χρώματα"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "Αγνοεί καμπύλες βαθμονόμησης φορτωμένες στην κάρτα γραφικών, π.χ. από τα Windows"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "Τα βασικά χρώματα / η γκάμα στα οποία έχει βαθμονομηθεί η οθόνη· εκεί μετατρέπει το madVR την εικόνα"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "Η συνάρτηση μεταφοράς / το γάμμα στα οποία έχει βαθμονομηθεί η οθόνη"
+
+msgid "The gamma the display is calibrated to"
+msgstr "Η συνάρτηση μεταφοράς / το γάμμα στα οποία έχει βαθμονομηθεί η οθόνη"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "Η οθόνη αλλάζει τότε μόνη της σε BT.2020, αν μπορεί"
+
+msgid "custom levels"
+msgstr "δικά σας επίπεδα"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "Τι περιμένει η οθόνη. Λάθος: το μαύρο φαίνεται γκρι ή χάνονται σκούρες λεπτομέρειες"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "Το επίπεδο που η οθόνη δείχνει ως μαύρο: 0 για επίπεδα PC, 16 για επίπεδα TV"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "Το επίπεδο που η οθόνη δείχνει ως λευκό: 255 για επίπεδα PC, 235 για επίπεδα TV"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "Τα πραγματικά bit ανά χρώμα του πάνελ· το αυτόματο ταιριάζει συνήθως"
+
+msgid "How 3D video is sent to this display"
+msgstr "Πώς στέλνεται η εικόνα 3D σε αυτή την οθόνη"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "Αν το βάθος της εικόνας 3D φαίνεται ανάποδο"
+
+msgid "IP control"
+msgstr "Έλεγχος μέσω IP"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "Για να μη χαθεί τίποτα όσο κινείται ο φακός"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "Όχι: μένει σε παύση μέχρι να πατήσετε αναπαραγωγή"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "Ομαλή κίνηση: Αναμειγνύει καρέ όταν ο ρυθμός ανανέωσης δεν ταιριάζει στην ταινία"
+
+msgid "Makes edges sharper"
+msgstr "Κάνει τις ακμές πιο οξείες"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "Κάνει τις ακμές πιο καθαρές· τονίζει και τον κόκκο του φιλμ"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "Εξισορροπεί πόσο οξύνονται οι φωτεινές και οι σκούρες ακμές"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "Λεπταίνει τις γραμμές, π.χ. για anime ή μεγεθυμένη εικόνα"
+
+msgid "Brings out fine texture"
+msgstr "Τονίζει τη λεπτή υφή"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "Μαλακώνει ακμές που δείχνουν πολύ σκληρές μετά τη μεγέθυνση"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "Προσθέτει λεπτό κόκκο, ώστε η μεγεθυμένη εικόνα να μην είναι τόσο λεία"
+
+msgid "A simple, fast sharpening filter"
+msgstr "Απλό, γρήγορο φίλτρο όξυνσης"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "Οξύνει τα απαλά μέρη περισσότερο από τα ήδη οξεία"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "Εμποδίζει τις οξυμένες γραμμές και ακμές να παχύνουν"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "Αφαιρεί τα φωτοστέφανα που αφήνει η όξυνση γύρω από τις ακμές"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "Βελτιώνει τη μεγεθυμένη εικόνα ώστε να πλησιάζει το πρωτότυπο"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "Όχι: βελτίωση μετά από κάθε βήμα μεγέθυνσης ~2x (καλύτερα, αλλά πιο αργά)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "Πόση εικόνα καλύπτει η μάσκα από αυτή την πλευρά"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "Τα μηνύματα του madVR, π.χ. τα στατιστικά"
+
+msgid "How much the lens widens the picture"
+msgstr "Πόσο πλαταίνει ο φακός την εικόνα"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = χωρίς αλλαγή. Συνήθως καλύτερα να ρυθμιστεί στην οθόνη"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "Προσαρμόζει την εικόνα στο γάμμα / στη συνάρτηση μεταφοράς που επιλέγετε κάτω"
+
+msgid "Desired display gamma / transfer function"
+msgstr "Επιθυμητό γάμμα / συνάρτηση μεταφοράς οθόνης"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "Το σχήμα της καμπύλης από το σκούρο στο φωτεινό· συνήθως καθαρή εκθετική καμπύλη"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "Μεγαλύτερο = πιο σκούροι μεσαίοι τόνοι· συνήθως 2,20, για σκοτεινό δωμάτιο 2,40"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "Για πεπλεγμένη εικόνα, όπως εγγραφές TV και DVD"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "Όταν το madVR δεν ξέρει αν η εικόνα είναι πεπλεγμένη"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "Το madVR εξετάζει την εικόνα για να ξεχωρίσει ταινία από βίντεο"
+
+msgid "force film mode"
+msgstr "επιβολή λειτουργίας ταινίας"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "Για ταινίες και σειρές αποθηκευμένες πεπλεγμένα: επαναφέρει τα αρχικά καρέ"
+
+msgid "force video mode"
+msgstr "επιβολή λειτουργίας βίντεο"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "Για πραγματικά πεπλεγμένη εικόνα, όπως αθλητικά και ζωντανή TV"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "Εξομαλύνει ορατά σκαλοπάτια σε ουρανούς και άλλες διαβαθμίσεις"
+
+msgid "Default debanding strength"
+msgstr "Προεπιλεγμένη ένταση κατά των λωρίδων"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "Μεγαλύτερο αφαιρεί περισσότερες λωρίδες, αλλά και λεπτομέρειες"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "Οι λωρίδες φαίνονται πιο πολύ στα σβησίματα, γι' αυτό έχουν δική τους ένταση"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "Αφαιρεί φωτοστέφανα ακμών που υπάρχουν στο βίντεο· δεν συνιστάται για anime"
+
+msgid "Not recommended for Anime"
+msgstr "Δεν συνιστάται για anime"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "Αφαιρεί μπλοκ και μουτζούρες από πολύ συμπιεσμένο βίντεο· θέλει γρήγορη κάρτα γραφικών"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "Μεγαλύτερο δείχνει καλύτερα και θέλει περισσότερη GPU"
+
+msgid "Chroma = the color part of the picture"
+msgstr "Χρωμικότητα = το χρωματικό μέρος της εικόνας"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "Μόνο όταν το NGU Sharp μεγεθύνει ήδη την εικόνα"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "Αφαιρεί θόρυβο και κόκκο· οι μεγάλες τιμές κοστίζουν και λεπτομέρειες"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "Όχι = «None» του madVR: απλή στρογγυλοποίηση, δεν συνιστάται"
+
+msgid "Random Dithering"
+msgstr "Τυχαίο dithering"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "Θορυβώδες, γρήγορο, χωρίς μοτίβα dither"
+
+msgid "Ordered Dithering"
+msgstr "Διατεταγμένο dithering"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "Γρήγορη εναλλακτική στη διάχυση σφάλματος"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "Μέτριος θόρυβος, χωρίς μοτίβα dither (θέλει GPU DX11)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "Λίγος θόρυβος, ήπια μοτίβα dither (θέλει GPU DX11)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "Μειώνει τον θόρυβο luma, αυξάνει της χρωμικότητας"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "Κρύβει τα μοτίβα dither, αλλά φαίνεται πιο θορυβώδες"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "Οξύ ή απαλό, ανάλογα με την παραλλαγή κάτω"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic: μεγαλύτερο = πιο οξύ, με περισσότερο ringing. SoftCubic: μεγαλύτερο = πιο απαλό"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "Το 4 taps είναι πιο οξύ, με περισσότερο ringing"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "Οξύ, αλλά μπορεί να αφήσει φωτοστέφανα γύρω από ακμές (ringing)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "Όπως το Lanczos: λίγο πιο απαλό, με λιγότερο ringing"
+
+msgid "Not recommended: blocky edges"
+msgstr "Δεν συνιστάται: ακμές με μπλοκ"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "Το πιο γρήγορο, αλλά απαλό και με οδοντωτές ακμές"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "Το κάνει η λογική βίντεο της κάρτας γραφικών· η ποιότητα εξαρτάται από τον οδηγό"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "Λείες ακμές και διαγώνιοι, λίγο πιο απαλό από το Lanczos"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "Αφαιρεί τα φωτοστέφανα που αφήνει η οξεία κλιμάκωση γύρω από τις ακμές"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "Οξείες, καθαρές ακμές με λίγα σφάλματα"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "Ξαναχτίζει τις ακμές χρώματος από το πιο οξύ μέρος φωτεινότητας"
+
+msgid "Processing done by GPU texture units"
+msgstr "Επεξεργασία από μονάδες υφής της GPU"
+
+msgid "Processing done by GPU video logic"
+msgstr "Επεξεργασία από τη λογική βίντεο της GPU"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "Επεξεργασία από δικό του κώδικα pixel shader"
+
+msgid "old"
+msgstr "παλιό"
+
+msgid "soft"
+msgstr "απαλό"
+
+msgid "sharp"
+msgstr "οξύ"
+
+msgid "sharp AR"
+msgstr "οξύ AR"
+
+msgid "Higher is sharper"
+msgstr "Μεγαλύτερο = πιο οξύ"
+
+msgid "sharpness: 25"
+msgstr "Οξύτητα: 25"
+
+msgid "sharpness: 50"
+msgstr "Οξύτητα: 50"
+
+msgid "sharpness: 75"
+msgstr "Οξύτητα: 75"
+
+msgid "sharpness: 100"
+msgstr "Οξύτητα: 100"
+
+msgid "sharpness: 125"
+msgstr "Οξύτητα: 125"
+
+msgid "sharpness: 150"
+msgstr "Οξύτητα: 150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "Η καλύτερη κλιμάκωση του madVR: καθαρή και οξεία, αλλά θέλει την περισσότερη GPU"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - Ποιότητα: χαμηλό"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - Ποιότητα: μεσαίο"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - Ποιότητα: υψηλό"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - Ποιότητα: πολύ υψηλό"
+
+msgid "Soft, low quality"
+msgstr "Soft - Ποιότητα: χαμηλό"
+
+msgid "Soft, medium quality"
+msgstr "Soft - Ποιότητα: μεσαίο"
+
+msgid "Soft, high quality"
+msgstr "Soft - Ποιότητα: υψηλό"
+
+msgid "Soft, very high quality"
+msgstr "Soft - Ποιότητα: πολύ υψηλό"
+
+msgid "Standard, low quality"
+msgstr "Standard - Ποιότητα: χαμηλό"
+
+msgid "Standard, medium quality"
+msgstr "Standard - Ποιότητα: μεσαίο"
+
+msgid "Standard, high quality"
+msgstr "Standard - Ποιότητα: υψηλό"
+
+msgid "Standard, very high quality"
+msgstr "Standard - Ποιότητα: πολύ υψηλό"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - Ποιότητα: χαμηλό"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - Ποιότητα: μεσαίο"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - Ποιότητα: υψηλό"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - Ποιότητα: πολύ υψηλό"
+
+msgid "Activate SuperRes filter"
+msgstr "Ενεργοποίηση φίλτρου SuperRes"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "Οξύνει τις ακμές χρώματος ώστε να ταιριάζουν με τη φωτεινότητα"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "Καθαρές, φυσικές γραμμές· κρύβει οδοντωτές ακμές της πηγής"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "Το πιο απαλό NGU: για βίντεο με ορατά σφάλματα"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "Ανάμεσα σε NGU Soft και NGU Sharp: οξύ, αλλά όχι τεχνητό"
+
+msgid "The sharpest: for good, clean video"
+msgstr "Το πιο οξύ: για καλό, καθαρό βίντεο"
+
+msgid "Upscaling"
+msgstr "Μεγέθυνση"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "Λιγότερο ringing σε πολύ φωτεινές και πολύ σκούρες ακμές"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "μόνο αν ο συντελεστής είναι 2.0x (ή μεγαλύτερος)"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "μόνο αν ο συντελεστής είναι 1.5x (ή μεγαλύτερος)"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "μόνο αν ο συντελεστής είναι 1.2x (ή μεγαλύτερος)"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "μόνο αν ο συντελεστής είναι 4.0x (ή μεγαλύτερος)"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "μόνο αν ο συντελεστής είναι 3.0x (ή μεγαλύτερος)"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "μόνο αν ο συντελεστής είναι 2.4x (ή μεγαλύτερος)"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "Αν η διπλασιασμένη εικόνα είναι ακόμη μικρή για την οθόνη. AR = με φίλτρο κατά του ringing"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "Αν η διπλασιασμένη εικόνα είναι πολύ μεγάλη για την οθόνη. AR = με φίλτρο κατά του ringing"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "Διπλασιάζει πλάτος και ύψος της εικόνας. 2.0x: π.χ. 1080p σε οθόνη 4K"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "Τετραπλάσιο πλάτος και ύψος. 4.0x: π.χ. 540p σε οθόνη 4K"
+
+msgid "Algorithm quality"
+msgstr "Ποιότητα αλγορίθμου"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "Για μικρό βίντεο σε μεγάλη οθόνη, π.χ. SD σε οθόνη 4K"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "Για το χρωματικό μέρος· θέλει διπλασιασμό luma σε υψηλή ή πολύ υψηλή"
+
+msgid "Activate doubling / quadrupling"
+msgstr "Ενεργοποίηση διπλασιασμού / τετραπλασιασμού"
+
+msgid "Quadrupling"
+msgstr "Τετραπλασιασμός"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "Αν χρειάζεται (κι άλλη) κλιμάκωση"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "Κρατά την περισσότερη λεπτομέρεια και οξύτητα της μεγάλης εικόνας"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "Μεγαλύτερο = πιο οξύ· το 2D είναι πιο αργό από το 1D"
+
+msgid "1D - strength: 25%"
+msgstr "1D - Ένταση: 25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - Ένταση: 50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - Ένταση: 75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - Ένταση: 100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - Ένταση: 25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - Ένταση: 50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - Ένταση: 75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - Ένταση: 100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "Κρατά σωστή τη φωτεινότητα των λεπτομερειών, αλλά μπορεί να προσθέσει ringing"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "Για SSIM: εμποδίζει γραμμές και ακμές να παχύνουν"
+
+msgid "1 line"
+msgstr "1 γραμμή"
+
+msgid "2 lines"
+msgstr "2 γραμμές"
+
+msgid "3 lines"
+msgstr "3 γραμμές"
+
+msgid "5 lines"
+msgstr "5 γραμμές"
+
+msgid "7 lines"
+msgstr "7 γραμμές"
+
+msgid "10 lines"
+msgstr "10 γραμμές"
+
+msgid "15 lines"
+msgstr "15 γραμμές"
+
+msgid "25 lines"
+msgstr "25 γραμμές"
+
+msgid "50 lines"
+msgstr "50 γραμμές"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = δεν χάνεται εικόνα· αλλιώς μειώνει τόσο τις μαύρες μπάρες· 100 % = καμία μαύρη μπάρα"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "Για γρήγορες αλλαγές: το ζουμ μένει ίδιο τουλάχιστον τόσο"
+
+msgid "after every change"
+msgstr "μετά από κάθε αλλαγή"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "Πόσο συχνά ενημερώνει το madVR το πρόγραμμα· αλλιώς το πολύ μία φορά σε αυτόν τον χρόνο"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "Μετακινεί την εικόνα σε μία άκρη, ώστε οι δύο μπάρες να γίνουν μία"
+
+msgid "4 lines"
+msgstr "4 γραμμές"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "Μεγεθύνει λίγο την εικόνα όταν μένουν μόνο λεπτές μπάρες"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "Εξαιρεί τις μπάρες που βρέθηκαν, ώστε υπότιτλοι και ζουμ να ακολουθούν την πραγματική εικόνα"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "Μπορεί να δώσουν ταχύτητα με μικρή απώλεια ποιότητας"
+
+msgid "Can visibly hurt the picture"
+msgstr "Μπορεί να χαλάσει ορατά την εικόνα"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "Ναι = πιο γρήγορα, με μικρή απώλεια ποιότητας"
+
+msgid "Delay playback start until render queue is full"
+msgstr "Καθυστέρηση έναρξης μέχρι να γεμίσει η ουρά απόδοσης"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "Περιμένει λίγο στην αρχή, ώστε τα πρώτα καρέ να μην κολλάνε"
+
+msgid "Delay playback start after seeking, too"
+msgstr "Καθυστέρηση έναρξης και μετά από μετακίνηση"
+
+msgid "Waits the same way after every jump"
+msgstr "Περιμένει το ίδιο μετά από κάθε άλμα"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "Ενεργοποίηση επικάλυψης παραθύρου (Windows 7 και νεότερα)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "Δείχνει το βίντεο σε επικάλυψη υλικού αντί στην επιφάνεια εργασίας"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "Ενεργοποίηση αυτόματης αποκλειστικής πλήρους οθόνης"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "Σε πλήρη οθόνη, το madVR παίρνει όλη την οθόνη αντί να σχεδιάζει σε παράθυρο"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "Απενεργοποίηση σύνθεσης επιφάνειας εργασίας (Vista και Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "Έχει αποτέλεσμα μόνο στα Windows Vista και 7"
+
+msgid "while media player is in fullscreen mode"
+msgstr "όσο το πρόγραμμα είναι σε πλήρη οθόνη"
+
+msgid "only in fullscreen mode"
+msgstr "μόνο σε πλήρη οθόνη"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "στην αλλαγή αποκλειστικής λειτουργίας και παραθύρου"
+
+msgid "while madVR is in exclusive mode"
+msgstr "όσο το madVR είναι σε αποκλειστική λειτουργία"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "Χρήση Direct3D 11 για την παρουσίαση (Windows 7 και νεότερα)"
+
+msgid "Needed for 10bit output"
+msgstr "Χρειάζεται για έξοδο 10 bit"
+
+msgid "Present a frame for every VSync"
+msgstr "Παρουσίαση καρέ σε κάθε VSync"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "Στέλνει καρέ σε κάθε ανανέωση, ακόμη κι όταν η εικόνα δεν αλλάζει"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "Χρήση χωριστής συσκευής για την παρουσίαση (Vista και νεότερα)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "Μπορεί να βοηθήσει ή να βλάψει, ανάλογα με την κάρτα· αν δεν είστε σίγουροι, αφήστε το όχι"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "Χρήση χωριστής συσκευής για επεξεργασία DXVA (Vista και νεότερα)"
+
+msgid "CPU queue size"
+msgstr "Μέγεθος ουράς CPU"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "Έτοιμα αποκωδικοποιημένα καρέ· περισσότερα θέλουν περισσότερη μνήμη"
+
+msgid "GPU queue size"
+msgstr "Μέγεθος ουράς GPU"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "Καρέ έτοιμα στην κάρτα γραφικών· περισσότερα θέλουν περισσότερη μνήμη γραφικών"
+
+msgid "Show seek bar"
+msgstr "Εμφάνιση γραμμής αναζήτησης"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "Η γραμμή αναζήτησης του madVR στο κάτω μέρος, για το ποντίκι"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "Καθυστέρηση 3 δευτερολέπτων για την αποκλειστική λειτουργία"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "Περιμένει μετά την πλήρη οθόνη πριν το madVR πάρει την οθόνη"
+
+msgid "Present several frames in advance"
+msgstr "Παρουσίαση πολλών καρέ εκ των προτέρων"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "Τα καρέ δίνονται νωρίς, ώστε μια μικρή καθυστέρηση να μη φαίνεται"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "Πόσα καρέ παρουσιάζονται εκ των προτέρων"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "Περισσότερα: πιο ασφαλές για χαμένα καρέ. Λιγότερα: δοκιμάστε αν κολλάει"
+
+msgid "Number of backbuffers"
+msgstr "Πλήθος backbuffer"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "Πότε και πώς αδειάζει η GPU (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... μετά από ενδιάμεσα βήματα απόδοσης"
+
+msgid "... after last render step"
+msgstr "... μετά το τελευταίο βήμα απόδοσης"
+
+msgid "... after copy to backbuffer"
+msgstr "... μετά την αντιγραφή στο backbuffer"
+
+msgid "... after D3D presentation"
+msgstr "... μετά την παρουσίαση D3D"
+
+msgid "don't flush"
+msgstr "χωρίς άδειασμα"
+
+msgid "flush & wait (sleep)"
+msgstr "άδειασμα και αναμονή (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "άδειασμα και αναμονή (βρόχος)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "Πότε πρέπει να τελειώσει η κάρτα γραφικών· αν δεν είστε σίγουροι, κρατήστε την προεπιλογή του madVR"
+
+msgid "Enable stereo 3d playback"
+msgstr "Ενεργοποίηση στερεοσκοπικού 3D"
+
+msgid "Off = 3D films play in 2D"
+msgstr "Όχι = οι ταινίες 3D παίζουν σε 2D"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "Με περιεχόμενο 2D: στερεοσκοπικό 3D των Windows σε όλες τις οθόνες"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "Αλλάζει τη ρύθμιση στερεοσκοπικού 3D των Windows όταν αρχίζει ταινία 2D"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "Με περιεχόμενο 3D: στερεοσκοπικό 3D των Windows σε όλες τις οθόνες"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "Αλλάζει τη ρύθμιση στερεοσκοπικού 3D των Windows όταν αρχίζει ταινία 3D"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "Επαναφορά στερεοσκοπικού 3D των Windows στο κλείσιμο"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "Έχει σημασία μόνο αν μία από τις δύο παραπάνω ρυθμίσεις είναι ενεργή"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "Στιγμιότυπα με δικό σας συντελεστή ζουμ"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "Όχι = όσο το βίντεο στην οθόνη"
+
+msgid "100% view"
+msgstr "προβολή 100%"
+
+msgid "encoded video size"
+msgstr "μέγεθος κωδικοποιημένου βίντεο"
+
+msgid "50% view"
+msgstr "προβολή 50%"
+
+msgid "200% view"
+msgstr "προβολή 200%"
+
+msgid "300% view"
+msgstr "προβολή 300%"
+
+msgid "400% view"
+msgstr "προβολή 400%"
+
+msgid "800% view"
+msgstr "προβολή 800%"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "Χρήση κλιμάκωσης υψηλής ποιότητας - Μεγέθυνση εικόνας"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "Τα στιγμιότυπα έχουν χρόνο: καλύτερος αλγόριθμος απ' ό,τι στην αναπαραγωγή"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp με λίγο κόκκο"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard με λίγο κόκκο"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias με λίγο κόκκο"
+
+msgid "Don't draw OSD"
+msgstr "Χωρίς OSD"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "Χωρίς χρώμα και γάμμα, βαθμονόμηση κ.λπ."
+
+msgid "Don't draw subtitles"
+msgstr "Χωρίς υπότιτλους"
+
+msgid "Don't perform artifact removal processing"
+msgstr "Χωρίς αφαίρεση σφαλμάτων"
+
+msgid "Don't perform image enhancement processing"
+msgstr "Χωρίς βελτιώσεις εικόνας"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "Χωρίς βελτίωση της μεγέθυνσης"
+
+msgid "Don't execute custom shaders"
+msgstr "Χωρίς δικούς σας shader"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "Ναι = λείπει από τα στιγμιότυπα· η αναπαραγωγή δεν αλλάζει"
+
+msgid "Central measurement file folder"
+msgstr "Κοινός φάκελος αρχείων μέτρησης"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "Ένας φάκελος για τα αρχεία μέτρησης του madVR, αντί δίπλα σε κάθε βίντεο"
+
+msgid "Ignore all measurement files"
+msgstr "Παράβλεψη όλων των αρχείων μέτρησης"
+
+msgid "Plays as if no video had been measured"
+msgstr "Παίζει σαν να μην έχει μετρηθεί κανένα βίντεο"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "Μόνο όταν το πρόγραμμα έχει την εστίαση πληκτρολογίου"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "Όχι = οι συντομεύσεις λειτουργούν και με άλλο πρόγραμμα μπροστά"
+
+msgid "Create freeze report"
+msgstr "Δημιουργία αναφοράς παγώματος"
+
+msgid "Open settings dialog"
+msgstr "Άνοιγμα παραθύρου ρυθμίσεων"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - ναι / όχι"
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - μηδενισμός στατιστικών"
+
+msgid "Seekbar - toggle"
+msgstr "Γραμμή αναζήτησης - εναλλαγή"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "Γραμμή αναζήτησης - εμφάνιση για 5 δευτερόλεπτα"
+
+msgid "Source"
+msgstr "Πηγή"
+
+msgid "Output levels - toggle"
+msgstr "Επίπεδα εξόδου - εναλλαγή"
+
+msgid "Source levels - toggle"
+msgstr "Πηγή: επίπεδα - εναλλαγή"
+
+msgid "Source black level - increase"
+msgstr "Πηγή: επίπεδο μαύρου - αύξηση"
+
+msgid "Source black level - decrease"
+msgstr "Πηγή: επίπεδο μαύρου - μείωση"
+
+msgid "Source white level - increase"
+msgstr "Πηγή: επίπεδο λευκού - αύξηση"
+
+msgid "Source white level - decrease"
+msgstr "Πηγή: επίπεδο λευκού - μείωση"
+
+msgid "Source brightness - increase"
+msgstr "Πηγή: Φωτεινότητα - αύξηση"
+
+msgid "Source brightness - decrease"
+msgstr "Πηγή: Φωτεινότητα - μείωση"
+
+msgid "Source contrast - increase"
+msgstr "Πηγή: Αντίθεση - αύξηση"
+
+msgid "Source contrast - decrease"
+msgstr "Πηγή: Αντίθεση - μείωση"
+
+msgid "Source saturation - increase"
+msgstr "Πηγή: Κορεσμός - αύξηση"
+
+msgid "Source saturation - decrease"
+msgstr "Πηγή: Κορεσμός - μείωση"
+
+msgid "Source hue - increase"
+msgstr "Πηγή: Απόχρωση - αύξηση"
+
+msgid "Source hue - decrease"
+msgstr "Πηγή: Απόχρωση - μείωση"
+
+msgid "Source color control - reset"
+msgstr "Πηγή: έλεγχος χρώματος - επαναφορά"
+
+msgid "Source decoding matrix - toggle"
+msgstr "Πηγή: πίνακας αποκωδικοποίησης - εναλλαγή"
+
+msgid "Source primaries - toggle"
+msgstr "Πηγή: Βασικά χρώματα - εναλλαγή"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "Πηγή: Βασικά χρώματα - ορισμός σε «EBU/PAL»"
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "Πηγή: Βασικά χρώματα - ορισμός σε «BT.709»"
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "Πηγή: Βασικά χρώματα - ορισμός σε «SMPTE C»"
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "Πηγή: Βασικά χρώματα - ορισμός σε «BT.2020»"
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "Πηγή: Βασικά χρώματα - ορισμός σε «DCI-P3»"
+
+msgid "Processing"
+msgstr "Επεξεργασία"
+
+msgid "Deinterlacing - toggle"
+msgstr "Αποπλέξη - εναλλαγή"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "Αποπλέξη: σειρά πεδίων - εναλλαγή"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "Αποπλέξη: τύπος περιεχομένου - εναλλαγή"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "Αποπλέξη: τύπος περιεχομένου - ορισμός σε «Ταινία»"
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "Αποπλέξη: τύπος περιεχομένου - ορισμός σε «Βίντεο»"
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "Αποπλέξη: τύπος περιεχομένου - ορισμός σε «Αυτόματος εντοπισμός»"
+
+msgid "Debanding - toggle strength"
+msgstr "Κατά των λωρίδων: Ένταση - εναλλαγή"
+
+msgid "Debanding - toggle on/off"
+msgstr "Κατά των λωρίδων - ναι / όχι"
+
+msgid "Debanding custom settings - toggle"
+msgstr "Κατά των λωρίδων: δικές σας ρυθμίσεις - εναλλαγή"
+
+msgid "Deringing - toggle"
+msgstr "Κατά του ringing - εναλλαγή"
+
+msgid "Deblocking - toggle"
+msgstr "Κατά των μπλοκ - εναλλαγή"
+
+msgid "Deblocking strength - increase"
+msgstr "Κατά των μπλοκ: Ένταση - αύξηση"
+
+msgid "Deblocking strength - decrease"
+msgstr "Κατά των μπλοκ: Ένταση - μείωση"
+
+msgid "Denoising - toggle"
+msgstr "Μείωση θορύβου - εναλλαγή"
+
+msgid "Denoising strength - increase"
+msgstr "Μείωση θορύβου: Ένταση - αύξηση"
+
+msgid "Denoising strength - decrease"
+msgstr "Μείωση θορύβου: Ένταση - μείωση"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "Επιθυμητό γάμμα οθόνης: Καμπύλη - εναλλαγή"
+
+msgid "Desired display gamma value - increase"
+msgstr "Επιθυμητό γάμμα οθόνης: τιμή - αύξηση"
+
+msgid "Desired display gamma value - decrease"
+msgstr "Επιθυμητό γάμμα οθόνης: τιμή - μείωση"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "Αυτόματη αποκλειστική πλήρης οθόνη - ενεργοποίηση"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "Αυτόματη αποκλειστική πλήρης οθόνη - απενεργοποίηση"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "Αυτόματη αποκλειστική πλήρης οθόνη - απενεργοποίηση για 10 δευτερόλεπτα"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "Ομαλή κίνηση - ενεργοποίηση"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "Ομαλή κίνηση - απενεργοποίηση"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "Μεγέθυνση χρωμικότητας: Αλγόριθμος - εναλλαγή"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Μεγέθυνση χρωμικότητας: Αλγόριθμος - ορισμός σε «Nearest Neighbor»"
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "Μεγέθυνση χρωμικότητας: Αλγόριθμος - ορισμός σε «Bilinear»"
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "Μεγέθυνση χρωμικότητας: Αλγόριθμος - ορισμός σε «Cubic»"
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "Μεγέθυνση χρωμικότητας: Αλγόριθμος - ορισμός σε «Lanczos»"
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "Μεγέθυνση χρωμικότητας: Αλγόριθμος - ορισμός σε «Spline»"
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "Μεγέθυνση χρωμικότητας: Αλγόριθμος - ορισμός σε «Jinc»"
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "Μεγέθυνση χρωμικότητας: Αλγόριθμος - ορισμός σε «NGU»"
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "Μεγέθυνση χρωμικότητας: παράμετρος αλγορίθμου - αύξηση"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "Μεγέθυνση χρωμικότητας: παράμετρος αλγορίθμου - μείωση"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "Μεγέθυνση χρωμικότητας: φίλτρο κατά του ringing - ναι / όχι"
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "Μεγέθυνση εικόνας: Αλγόριθμος - εναλλαγή"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Μεγέθυνση εικόνας: Αλγόριθμος - ορισμός σε «Nearest Neighbor»"
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "Μεγέθυνση εικόνας: Αλγόριθμος - ορισμός σε «Bilinear»"
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "Μεγέθυνση εικόνας: Αλγόριθμος - ορισμός σε «DXVA2»"
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "Μεγέθυνση εικόνας: Αλγόριθμος - ορισμός σε «Cubic»"
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "Μεγέθυνση εικόνας: Αλγόριθμος - ορισμός σε «Lanczos»"
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "Μεγέθυνση εικόνας: Αλγόριθμος - ορισμός σε «Spline»"
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "Μεγέθυνση εικόνας: Αλγόριθμος - ορισμός σε «Jinc»"
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "Μεγέθυνση εικόνας: παράμετρος αλγορίθμου - αύξηση"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "Μεγέθυνση εικόνας: παράμετρος αλγορίθμου - μείωση"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "Μεγέθυνση εικόνας: φίλτρο κατά του ringing - ναι / όχι"
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "Μεγέθυνση εικόνας: Κλιμάκωση σε σιγμοειδές φως - ναι / όχι"
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "Σμίκρυνση εικόνας: Αλγόριθμος - εναλλαγή"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Σμίκρυνση εικόνας: Αλγόριθμος - ορισμός σε «Nearest Neighbor»"
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "Σμίκρυνση εικόνας: Αλγόριθμος - ορισμός σε «Bilinear»"
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "Σμίκρυνση εικόνας: Αλγόριθμος - ορισμός σε «DXVA2»"
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "Σμίκρυνση εικόνας: Αλγόριθμος - ορισμός σε «Cubic»"
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "Σμίκρυνση εικόνας: Αλγόριθμος - ορισμός σε «Lanczos»"
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "Σμίκρυνση εικόνας: Αλγόριθμος - ορισμός σε «Spline»"
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "Σμίκρυνση εικόνας: παράμετρος αλγορίθμου - αύξηση"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "Σμίκρυνση εικόνας: παράμετρος αλγορίθμου - μείωση"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "Σμίκρυνση εικόνας: φίλτρο κατά του ringing - ναι / όχι"
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "Σμίκρυνση εικόνας: Κλιμάκωση σε γραμμικό φως - ναι / όχι"
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "Αλλαγή λειτουργίας οθόνης - ναι / όχι"
+
+msgid "Display bitdepth - toggle"
+msgstr "Οθόνη: Βάθος bit - εναλλαγή"
+
+msgid "Dithering - toggle on/off"
+msgstr "Dithering - ναι / όχι"
+
+msgid "Other"
+msgstr "Άλλα"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "Περιστροφή βίντεο 90° δεξιόστροφα"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "Περιστροφή βίντεο 90° αριστερόστροφα"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - ναι / όχι"
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT: διαιρεμένη οθόνη - ναι / όχι"
+
+msgid "Take raw screenshot"
+msgstr "Λήψη ακατέργαστου στιγμιότυπου"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "Πώς εμφανίζεται η εικόνα HDR: tone mapping ή μεταφορά στην οθόνη"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "Σε τι έχει βαθμονομηθεί η οθόνη, για σωστά χρώματα"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "Τι είναι η οθόνη: επίπεδα, βάθος bit, 3D, έλεγχος βιντεοπροβολέα"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "Αναμειγνύει καρέ όταν ο ρυθμός ανανέωσης δεν ταιριάζει στην ταινία"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "Οξύνει την εικόνα μετά τη μεγέθυνση"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "Οξύνει την εικόνα στο αρχικό μέγεθος, πριν από την κλιμάκωση"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "Μαύρες μπάρες: εντοπισμός, περικοπή ή απαλοιφή με ζουμ"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "Οθόνες με μάσκα, αναμορφικοί φακοί και μνήμες φακού"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "Διορθώνει ατέλειες του βίντεο: λωρίδες, ringing, συμπίεση, θόρυβο"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "Πώς μεγεθύνεται το χρωματικό μέρος, αποθηκευμένο σε μικρότερη ανάλυση"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "Πώς μεγεθύνεται εικόνα μικρότερη από την οθόνη"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "Πώς μικραίνει εικόνα μεγαλύτερη από την οθόνη"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "Κρύβει σφάλματα στρογγυλοποίησης, ώστε οι διαβαθμίσεις να μένουν ομαλές"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "Φωτεινότητα, αντίθεση, κορεσμός, απόχρωση και γάμμα αυτής της οθόνης"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "Αν ο ρυθμός ανανέωσης ακολουθεί την ταινία, και ποιες λειτουργίες επιτρέπονται στο madVR"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "Εξοικονομεί GPU εκεί όπου φαίνεται λιγότερο"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "Πώς σχεδιάζει το madVR στην οθόνη και πόσα καρέ κρατά έτοιμα"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "Σε παράθυρο, και σε πλήρη οθόνη όταν η αποκλειστική λειτουργία είναι ανενεργή"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "Σε πλήρη οθόνη όταν η αυτόματη αποκλειστική λειτουργία είναι ενεργή (Γενικές ρυθμίσεις)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "Ταινίες 3D και η ρύθμιση στερεοσκοπικού 3D των Windows"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "Πώς φαίνονται τα στιγμιότυπα του madVR"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "Αρχεία μέτρησης του madVR για tone mapping HDR"
+
+msgid "Keys for madVR's own actions"
+msgstr "Πλήκτρα για τις ενέργειες του madVR"
+
+msgid "madVR  General settings"
+msgstr "madVR  Γενικές ρυθμίσεις"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  Λειτουργία παραθύρου"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  Αποκλειστική λειτουργία"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  Στερεοσκοπικό 3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  Στιγμιότυπα"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  Αρχεία και φάκελοι"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  Συντομεύσεις πληκτρολογίου"
+
+msgid "OK: set or clear the key"
+msgstr "OK: ορισμός ή διαγραφή πλήκτρου"
+
+msgid "madVR can't use this key"
+msgstr "Το madVR δεν μπορεί να χρησιμοποιήσει αυτό το πλήκτρο"
+
+msgid "Press a key, OK clears it..."
+msgstr "Πατήστε ένα πλήκτρο, το OK το διαγράφει..."
+
+msgid "Clear the folder"
+msgstr "Εκκαθάριση φακέλου"
+
+msgid "Measurement files are next to each video again"
+msgstr "Τα αρχεία μέτρησης είναι πάλι δίπλα σε κάθε βίντεο"
+
+msgid "Devices"
+msgstr "Συσκευές"
+
+msgid "General settings"
+msgstr "Γενικές ρυθμίσεις"
+
+msgid "Windowed mode"
+msgstr "Λειτουργία παραθύρου"
+
+msgid "Exclusive mode"
+msgstr "Αποκλειστική λειτουργία"
+
+msgid "Stereo 3d"
+msgstr "Στερεοσκοπικό 3D"
+
+msgid "Screenshots"
+msgstr "Στιγμιότυπα"
+
+msgid "Configuration"
+msgstr "Διαμόρφωση"
+
+msgid "Files & folders"
+msgstr "Αρχεία και φάκελοι"
+
+msgid "Keyboard shortcuts"
+msgstr "Συντομεύσεις πληκτρολογίου"
+
+msgid "Profiles"
+msgstr "Προφίλ"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "Πολλά σύνολα τιμών για τις ίδιες σελίδες του madVR, με κανόνες ή με το χέρι"
+
+msgid "Statistics"
+msgstr "Στατιστικά"
+
+msgid "No key set"
+msgstr "Χωρίς πλήκτρο"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "Στατιστικά του madVR πάνω στην εικόνα: τι κάνει τώρα"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "Όλες οι ρυθμίσεις του madVR, στο δικό του παράθυρο"
+
+msgid "A name is needed"
+msgstr "Χρειάζεται όνομα"
+
+msgid "Another profile group has this name"
+msgstr "Άλλη ομάδα προφίλ έχει αυτό το όνομα"
+
+msgid "Another profile has this name"
+msgstr "Άλλο προφίλ έχει αυτό το όνομα"
+
+msgid "Create profile group"
+msgstr "Δημιουργία ομάδας προφίλ"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "Επιλέξτε τις σελίδες του madVR που θα έχουν πολλά σύνολα τιμών"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "Ενεργό τώρα. OK: ρυθμίσεις, αντίγραφο ή διαγραφή"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK: ενεργοποίηση, ρυθμίσεις, αντίγραφο ή διαγραφή"
+
+msgid "Add profile"
+msgstr "Προσθήκη προφίλ"
+
+msgid "Starts as a copy of the active profile"
+msgstr "Ξεκινά ως αντίγραφο του ενεργού προφίλ"
+
+msgid "Auto select the profile"
+msgstr "Αυτόματη επιλογή προφίλ"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "Με τους παρακάτω κανόνες· αν ενεργοποιήσετε προφίλ με το χέρι, απενεργοποιείται"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "Κανόνες αυτόματης επιλογής (αλλάζουν στο παράθυρο του madVR)"
+
+msgid "Pages in this group"
+msgstr "Σελίδες σε αυτή την ομάδα"
+
+msgid "Profile group name"
+msgstr "Όνομα ομάδας προφίλ"
+
+msgid "OK: another name"
+msgstr "OK: άλλο όνομα"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "Συντόμευση για αλλαγή προφίλ"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "Πατήστε ξανά OK για διαγραφή της ομάδας και των προφίλ της"
+
+msgid "Delete profile group"
+msgstr "Διαγραφή ομάδας προφίλ"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "Οι σελίδες κρατούν τις ρυθμίσεις του ενεργού προφίλ"
+
+msgid "Active now"
+msgstr "Ενεργό τώρα"
+
+msgid "Activate this profile"
+msgstr "Ενεργοποίηση αυτού του προφίλ"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "Αντί για την επιλογή των κανόνων, μέχρι να ενεργοποιηθεί ξανά η αυτόματη επιλογή"
+
+msgid "madVR changes to it right away"
+msgstr "Το madVR αλλάζει σε αυτό αμέσως"
+
+msgid "Keep this profile active"
+msgstr "Διατήρηση αυτού του προφίλ ενεργού"
+
+msgid "Its settings"
+msgstr "Οι ρυθμίσεις του"
+
+msgid "Changes show right away"
+msgstr "Οι αλλαγές φαίνονται αμέσως"
+
+msgid "Changes show when this profile is active"
+msgstr "Οι αλλαγές φαίνονται όταν αυτό το προφίλ είναι ενεργό"
+
+msgid "in madVR's window"
+msgstr "στο παράθυρο του madVR"
+
+msgid "Profile"
+msgstr "Προφίλ"
+
+msgid "Profile name"
+msgstr "Όνομα προφίλ"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK: άλλο όνομα· οι κανόνες της ομάδας ακολουθούν"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "Συντόμευση ενεργοποίησης αυτού του προφίλ"
+
+msgid "Command line when activated"
+msgstr "Εντολή στην ενεργοποίηση"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "Γραμμή εντολών που εκτελείται όταν ενεργοποιείται αυτό το προφίλ"
+
+msgid "Command line when deactivated"
+msgstr "Εντολή στην απενεργοποίηση"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "Γραμμή εντολών που εκτελείται όταν απενεργοποιείται αυτό το προφίλ"
+
+msgid "Duplicate profile"
+msgstr "Αντίγραφο προφίλ"
+
+msgid "Starts as a copy of this profile"
+msgstr "Ξεκινά ως αντίγραφο αυτού του προφίλ"
+
+msgid "Press OK again to delete this profile"
+msgstr "Πατήστε ξανά OK για διαγραφή αυτού του προφίλ"
+
+msgid "Delete profile"
+msgstr "Διαγραφή προφίλ"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "Το χρησιμοποιούν οι κανόνες της ομάδας: αλλάξτε τους στο παράθυρο του madVR"
+
+msgid "Its settings are lost"
+msgstr "Οι ρυθμίσεις του χάνονται"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "Μετά: όνομα για το πρώτο προφίλ, που παίρνει τις τωρινές ρυθμίσεις"
+
+msgid "A real keyboard can be used too"
+msgstr "Λειτουργεί και πραγματικό πληκτρολόγιο"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "Πρόγραμμα και επιλογές του. Η Αναζήτηση διαλέγει το πρόγραμμα· λειτουργεί και πραγματικό πληκτρολόγιο"
+
+msgid "Type a name"
+msgstr "Πληκτρολογήστε όνομα"
+
+msgid "Movies"
+msgstr "Ταινίες"
+
+msgid "TV series"
+msgstr "Σειρές"
+
+msgid "Sports"
+msgstr "Αθλητικά"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Day"
+msgstr "Ημέρα"
+
+msgid "Night"
+msgstr "Νύχτα"
+
+msgid "Best quality"
+msgstr "Καλύτερη ποιότητα"
+
+msgid "Create profile group: which pages?"
+msgstr "Δημιουργία ομάδας προφίλ: ποιες σελίδες;"
+
+msgid "Name of the new profile"
+msgstr "Όνομα του νέου προφίλ"
+
+msgid "madVR  Profiles"
+msgstr "madVR  Προφίλ"
+
+msgid "PLAYBACK"
+msgstr "ΑΝΑΠΑΡΑΓΩΓΗ"
+
+msgid "General"
+msgstr "Γενικά"
+
+msgid "flush"
+msgstr "άδειασμα"
+
+msgid "enable"
+msgstr "ενεργοποίηση"
+
+msgid "disable"
+msgstr "απενεργοποίηση"
+
+msgid "Space"
+msgstr "Κενό"
+
+msgid "Delete"
+msgstr "Διαγραφή"

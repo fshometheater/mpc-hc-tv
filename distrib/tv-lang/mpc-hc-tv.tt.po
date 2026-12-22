@@ -3464,3 +3464,1431 @@ msgstr "madVR  Дизеринг"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  Төс һәм гамма"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "madVR статистикасы өчен төймә юк (Төймә кушылмалары > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "madVR да бу төймәне куллана, моның өчен: %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "MPC-HC да бу төймәне куллана, моның өчен: %s"
+
+msgid "%d group"
+msgstr "Төркемнәр: %d"
+
+msgid "%d groups"
+msgstr "Төркемнәр: %d"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Browse"
+msgstr "Карау"
+
+msgid "Done"
+msgstr "Әзер"
+
+msgid "Programs"
+msgstr "Программалар"
+
+msgid "All files"
+msgstr "Барлык файллар"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "madVR үзгәрешне кабул итмәде - бернәрсә дә үзгәрмәде"
+
+msgid "Profile %d"
+msgstr "Профиль %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s сайлау   OK язу   Артка баш тарту"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s күчерү   %s%s чираттагы өлеш   OK %s   Артка ябу"
+
+msgid "video"
+msgstr "Видео"
+
+msgid "audio"
+msgstr "Аудио"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "Ешлыкны туры китерү: дисплей ешлыгы фильмга ияра"
+
+msgid "Goes back to the mode from before playback"
+msgstr "Уйнатуга кадәрге режимга кайта"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Direct3D аларны 23,976 Hz һәм 59,94 Hz ешлыкларыннан үзе аера алмый"
+
+msgid "Gamut"
+msgstr "Гамут"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "Бу төснең CIE 1931 x / y кыйммәте, дисплейда үлчәнгән"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "Төсләр дөрес чыксын өчен, madVR'га дисплей ничек көйләнгәнен әйтә"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "Видеокартага, мәс. Windows тарафыннан, йөкләнгән калибрлау кәкреләрен исәпкә алмый"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "Дисплей калибрланган төп төсләр / гамут; madVR видеоны аларга күчерә"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "Дисплей калибрланган күчерү функциясе / гамма"
+
+msgid "The gamma the display is calibrated to"
+msgstr "Дисплей калибрланган күчерү функциясе / гамма"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "Дисплей булдыра алса, үзе BT.2020 режимына күчә"
+
+msgid "custom levels"
+msgstr "үз дәрәҗәләре"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "Дисплей нәрсә көтә. Ялгыш: кара төс соры күренә яки караңгы детальләр югала"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "Дисплей кара итеп күрсәткән дәрәҗә: санак дәрәҗәләре өчен 0, ТВ өчен 16"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "Дисплей ак итеп күрсәткән дәрәҗә: санак дәрәҗәләре өчен 255, ТВ өчен 235"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "Панельнең чын бит саны (төс саен); күпчелеккә авто туры килә"
+
+msgid "How 3D video is sent to this display"
+msgstr "3D видео бу дисплейга ничек җибәрелә"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "3D видеоның тирәнлеге кирегә әйләнгән күренсә"
+
+msgid "IP control"
+msgstr "IP аша идарә"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "Объектив хәрәкәт иткәндә бернәрсә дә калмасын өчен"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "Сүнд.: сез уйнатуга басканчы туктап тора"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "Шома хәрәкәт: Ешлык фильмга туры килмәгәндә кадрларны куша"
+
+msgid "Makes edges sharper"
+msgstr "Кырыйларны үткенрәк итә"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "Кырыйларны ачыграк итә; фильм бөртеген дә күрсәтә"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "Якты һәм караңгы кырыйларның үткенләшү көчен тигезли"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "Сызыкларны нечкәрәк итә, мәс. аниме яки зурайтылган видео өчен"
+
+msgid "Brings out fine texture"
+msgstr "Вак текстураны ачыграк күрсәтә"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "Зурайтудан соң артык каты кырыйларны йомшарта"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "Зурайтылган видео артык шома булмасын өчен вак бөртек өсти"
+
+msgid "A simple, fast sharpening filter"
+msgstr "Гади, тиз үткенләштерү фильтры"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "Йомшак урыннарны инде үткен урыннардан көчлерәк үткенләштерә"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "Үткенләштерелгән сызык һәм кырыйларның калынаюын тоткарлый"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "Үткенләштерү кырыйлар янында калдырган яктылыкны бетерә"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "Зурайтылган сурәтне төп нөсхәгә якынрак итеп эшкәртә"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "Сүнд.: һәр ~2x зурайту адымыннан соң эшкәртү (яхшырак, ләкин акрынрак)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "Битлек бу яктан сурәтнең күпме өлешен каплый"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "madVR'ның үз хәбәрләре, мәс. статистика"
+
+msgid "How much the lens widens the picture"
+msgstr "Линза сурәтне күпмегә киңәйтә"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = үзгәрешсез. Гадәттә дисплейның үзендә көйләү яхшырак"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "Сурәтне аста сайланган гаммага / күчерү функциясенә китерә"
+
+msgid "Desired display gamma / transfer function"
+msgstr "Теләнгән дисплей гаммасы / күчерү функциясе"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "Кәкренең караңгыдан яктыга рәвеше; гадәттә саф дәрәҗә кәкресе"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "Югарырак = урта төсләр караңгырак; гадәттә 2,20, караңгы бүлмә өчен 2,40"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "Чиратлы (interlaced) видео өчен, мәс. ТВ язмалары һәм DVD"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "madVR видеоның чиратлы икәнен белә алмаганда"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "madVR фильмны видеодан аеру өчен сурәткә карый"
+
+msgid "force film mode"
+msgstr "фильм режимын көчләп кую"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "Чиратлы сакланган фильм һәм сериаллар өчен: төп кадрларны кайтара"
+
+msgid "force video mode"
+msgstr "видео режимын көчләп кую"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "Чын чиратлы видео өчен, мәс. спорт һәм туры эфир"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "Күк йөзендә һәм башка күчешләрдә күренгән баскычларны шомарта"
+
+msgid "Default debanding strength"
+msgstr "Полосаларны бетерүнең гадәти көче"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "Югарырак күбрәк полоса бетерә, ләкин вак детальләрне дә"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "Полосалар сүнү-кабыну вакытында иң нык күренә, шуңа аерым көч бар"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "Видеоның үзендә булган кырый яктылыгын бетерә; аниме өчен киңәш ителми"
+
+msgid "Not recommended for Anime"
+msgstr "Аниме өчен киңәш ителми"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "Нык кысылган видеоның блокларын һәм таушалуын бетерә; тиз видеокарта кирәк"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "Югарырак яхшырак күренә һәм GPU'ны күбрәк йөкли"
+
+msgid "Chroma = the color part of the picture"
+msgstr "Хрома = сурәтнең төс өлеше"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "NGU Sharp сурәтне болай да зурайтканда гына"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "Шау һәм бөртекне бетерә; югары кыйммәтләр вак детальләрне дә ала"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "Сүнд. = madVR'дагы «None»: гади түгәрәкләү, киңәш ителми"
+
+msgid "Random Dithering"
+msgstr "Очраклы дизеринг"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "Шаулы, тиз, дизеринг бизәкләре юк"
+
+msgid "Ordered Dithering"
+msgstr "Тәртипле дизеринг"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "Хата таратуның тиз алмашы"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "Уртача шау, дизеринг бизәкләре юк (DX11 GPU кирәк)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "Аз шау, җиңел дизеринг бизәкләре (DX11 GPU кирәк)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "Яктылык шауын киметә, хрома шауын арттыра"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "Дизеринг бизәкләрен яшерә, ләкин шаулырак тоела"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "Үткен яки йомшак, астагы вариантка карап"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic: югарырак = үткенрәк, рингинг күбрәк. SoftCubic: югарырак = йомшаграк"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "4 taps үткенрәк, рингинг күбрәк"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "Үткен, ләкин кырыйлар янында яктылык калдыра ала (рингинг)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "Lanczos кебек: бераз йомшаграк, рингинг азрак"
+
+msgid "Not recommended: blocky edges"
+msgstr "Киңәш ителми: шакмаклы кырыйлар"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "Иң тизе, ләкин йомшак һәм тешле кырыйлы"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "Видеокартаның видео логикасы эшли; сыйфат драйверга бәйле"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "Шома кырыйлар һәм авыш сызыклар, Lanczos'тан бераз йомшаграк"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "Үткен масштаблау кырыйлар янында калдырган яктылыкны бетерә"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "Үткен, чиста кырыйлар, артефактлар аз"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "Төсле кырыйларны сурәтнең үткенрәк яктылык өлешеннән торгыза"
+
+msgid "Processing done by GPU texture units"
+msgstr "GPU текстура блоклары эшкәртә"
+
+msgid "Processing done by GPU video logic"
+msgstr "GPU видео логикасы эшкәртә"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "Үз шейдер коды эшкәртә"
+
+msgid "old"
+msgstr "иске"
+
+msgid "soft"
+msgstr "йомшак"
+
+msgid "sharp"
+msgstr "үткен"
+
+msgid "sharp AR"
+msgstr "үткен AR"
+
+msgid "Higher is sharper"
+msgstr "Югарырак = үткенрәк"
+
+msgid "sharpness: 25"
+msgstr "Кискенлек: 25"
+
+msgid "sharpness: 50"
+msgstr "Кискенлек: 50"
+
+msgid "sharpness: 75"
+msgstr "Кискенлек: 75"
+
+msgid "sharpness: 100"
+msgstr "Кискенлек: 100"
+
+msgid "sharpness: 125"
+msgstr "Кискенлек: 125"
+
+msgid "sharpness: 150"
+msgstr "Кискенлек: 150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "madVR'ның иң яхшы масштаблавы: чиста һәм үткен, ләкин GPU'ны иң нык йөкли"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - Сыйфат: түбән"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - Сыйфат: урта"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - Сыйфат: югары"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - Сыйфат: бик югары"
+
+msgid "Soft, low quality"
+msgstr "Soft - Сыйфат: түбән"
+
+msgid "Soft, medium quality"
+msgstr "Soft - Сыйфат: урта"
+
+msgid "Soft, high quality"
+msgstr "Soft - Сыйфат: югары"
+
+msgid "Soft, very high quality"
+msgstr "Soft - Сыйфат: бик югары"
+
+msgid "Standard, low quality"
+msgstr "Standard - Сыйфат: түбән"
+
+msgid "Standard, medium quality"
+msgstr "Standard - Сыйфат: урта"
+
+msgid "Standard, high quality"
+msgstr "Standard - Сыйфат: югары"
+
+msgid "Standard, very high quality"
+msgstr "Standard - Сыйфат: бик югары"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - Сыйфат: түбән"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - Сыйфат: урта"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - Сыйфат: югары"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - Сыйфат: бик югары"
+
+msgid "Activate SuperRes filter"
+msgstr "SuperRes фильтрын кабызу"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "Төсле кырыйларны яктылык өлешенә туры китереп үткенләштерә"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "Чиста, табигый сызыклар; чыганакның тешле кырыйларын яшерә"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "Иң йомшак NGU: артефактлары күренгән видео өчен"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "NGU Soft белән NGU Sharp арасында: үткен, ләкин ясалма түгел"
+
+msgid "The sharpest: for good, clean video"
+msgstr "Иң үткене: яхшы, чиста видео өчен"
+
+msgid "Upscaling"
+msgstr "Зурайту"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "Бик якты һәм бик караңгы кырыйларда рингинг азрак"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "масштаб 2.0x (яки зуррак) булганда гына"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "масштаб 1.5x (яки зуррак) булганда гына"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "масштаб 1.2x (яки зуррак) булганда гына"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "масштаб 4.0x (яки зуррак) булганда гына"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "масштаб 3.0x (яки зуррак) булганда гына"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "масштаб 2.4x (яки зуррак) булганда гына"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "Икеләтелгән сурәт экран өчен һаман кечкенә булса. AR = рингинг фильтры белән"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "Икеләтелгән сурәт экран өчен артык зур булса. AR = рингинг фильтры белән"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "Сурәтнең киңлеген һәм биеклеген икеләтә. 2.0x: мәс. 4K дисплейда 1080p"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "Киңлек һәм биеклек дүрт тапкыр. 4.0x: мәс. 4K дисплейда 540p"
+
+msgid "Algorithm quality"
+msgstr "Алгоритм сыйфаты"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "Зур экрандагы кечкенә видео өчен, мәс. 4K дисплейда SD"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "Төс өлеше өчен; яктылыкны югары яки бик югары сыйфатта икеләтү кирәк"
+
+msgid "Activate doubling / quadrupling"
+msgstr "Икеләтү / дүртләтүне кабызу"
+
+msgid "Quadrupling"
+msgstr "Дүртләтү"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "Тагын масштаблау кирәк булса"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "Зур сурәтнең детальләрен һәм үткенлеген иң күп саклый"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "Югарырак = үткенрәк; 2D 1D'дан акрынрак"
+
+msgid "1D - strength: 25%"
+msgstr "1D - Көч: 25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - Көч: 50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - Көч: 75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - Көч: 100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - Көч: 25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - Көч: 50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - Көч: 75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - Көч: 100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "Вак детальләрнең яктылыгын дөрес саклый, ләкин рингинг өсти ала"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "SSIM өчен: сызык һәм кырыйларның калынаюын тоткарлый"
+
+msgid "1 line"
+msgstr "1 юл"
+
+msgid "2 lines"
+msgstr "2 юл"
+
+msgid "3 lines"
+msgstr "3 юл"
+
+msgid "5 lines"
+msgstr "5 юл"
+
+msgid "7 lines"
+msgstr "7 юл"
+
+msgid "10 lines"
+msgstr "10 юл"
+
+msgid "15 lines"
+msgstr "15 юл"
+
+msgid "25 lines"
+msgstr "25 юл"
+
+msgid "50 lines"
+msgstr "50 юл"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = сурәттән бернәрсә дә югалмый; югыйсә кара полосаларны шулкадәр киметә; 100 % = кара полосалар юк"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "Тиз үзгәрешләрдә: масштаб ким дигәндә шулкадәр вакыт үзгәрми"
+
+msgid "after every change"
+msgstr "һәр үзгәрештән соң"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "madVR плеерга ничә тапкыр хәбәр итә; югыйсә бу вакытта бер тапкырдан артык түгел"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "Сурәтне бер кырыйга күчерә, ике полоса бергә кушыла"
+
+msgid "4 lines"
+msgstr "4 юл"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "Нечкә полосалар гына калганда сурәтне бераз зурайта"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "Табылган полосаларны исәпкә алмый, субтитрлар һәм масштаб чын сурәткә ияра"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "Сыйфатны бераз киметеп, эшне тизләтә алалар"
+
+msgid "Can visibly hurt the picture"
+msgstr "Сурәтне күренерлек боза ала"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "Каб. = тизрәк, сыйфат бераз кими"
+
+msgid "Delay playback start until render queue is full"
+msgstr "Рендер чираты тулганчы башламау"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "Беренче кадрлар тартышмасын өчен, башта бераз көтә"
+
+msgid "Delay playback start after seeking, too"
+msgstr "Күчергәннән соң да көтү"
+
+msgid "Waits the same way after every jump"
+msgstr "Һәр сикерүдән соң шулай ук көтә"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "Тәрәзәле оверлейны кабызу (Windows 7 һәм яңарак)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "Видеоны эш өстәлендә түгел, аппарат оверлеенда күрсәтә"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "Тулы экранда автоматик эксклюзив режимны кабызу"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "Тулы экранда madVR тәрәзәдә ясамый, бөтен экранны ала"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "Эш өстәле композициясен сүндерү (Vista һәм Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "Windows Vista һәм 7'дә генә эшли"
+
+msgid "while media player is in fullscreen mode"
+msgstr "плеер тулы экранда булганда"
+
+msgid "only in fullscreen mode"
+msgstr "тулы экранда гына"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "эксклюзив һәм тәрәзәле режим алмашканда"
+
+msgid "while madVR is in exclusive mode"
+msgstr "madVR эксклюзив режимда булганда"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "Чыгару өчен Direct3D 11 куллану (Windows 7 һәм яңарак)"
+
+msgid "Needed for 10bit output"
+msgstr "10 битлы чыгару өчен кирәк"
+
+msgid "Present a frame for every VSync"
+msgstr "Һәр VSync саен кадр чыгару"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "Сурәт үзгәрмәсә дә, һәр яңаруда кадр җибәрә"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "Чыгару өчен аерым җайланма (Vista һәм яңарак)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "Видеокартага карап ярдәм итә яки зыян китерә ала; белмәсәгез, сүнгән калсын"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "DXVA эшкәртү өчен аерым җайланма (Vista һәм яңарак)"
+
+msgid "CPU queue size"
+msgstr "CPU чираты зурлыгы"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "Әзер декодланган кадрлар; күбрәк булса, хәтер күбрәк кирәк"
+
+msgid "GPU queue size"
+msgstr "GPU чираты зурлыгы"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "Видеокартада әзер кадрлар; күбрәк булса, видеохәтер күбрәк кирәк"
+
+msgid "Show seek bar"
+msgstr "Күчерү полосасын күрсәтү"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "madVR'ның үз полосасы экран астында, тычкан өчен"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "Эксклюзив режимга күчүне 3 секундка тоткарлау"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "Тулы экранга күчкәч, madVR экранны алганчы көтә"
+
+msgid "Present several frames in advance"
+msgstr "Берничә кадрны алдан чыгару"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "Кадрлар алдан тапшырыла, шуңа кыска тоткарлык күренми"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "Ничә кадрны алдан чыгарырга"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "Күбрәк: кадр югалудан ышанычлырак. Азрак: өзелсә, сынап карагыз"
+
+msgid "Number of backbuffers"
+msgstr "Бэкбуферлар саны"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "GPU'ны кайчан һәм ничек бушатырга (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... арадаш рендер адымнарыннан соң"
+
+msgid "... after last render step"
+msgstr "... соңгы рендер адымыннан соң"
+
+msgid "... after copy to backbuffer"
+msgstr "... бэкбуферга күчергәннән соң"
+
+msgid "... after D3D presentation"
+msgstr "... D3D чыгарганнан соң"
+
+msgid "don't flush"
+msgstr "бушатмау"
+
+msgid "flush & wait (sleep)"
+msgstr "бушату һәм көтү (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "бушату һәм көтү (цикл)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "Видеокарта эшен кайчан бетерергә тиеш; белмәсәгез, madVR кыйммәтен калдырыгыз"
+
+msgid "Enable stereo 3d playback"
+msgstr "Стерео 3D уйнатуны кабызу"
+
+msgid "Off = 3D films play in 2D"
+msgstr "Сүнд. = 3D фильмнар 2D уйнатыла"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "2D эчтәлектә: барлык дисплейлар өчен Windows стерео 3D"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "2D фильм башланганда Windows'ның стерео 3D көйләвен күчерә"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "3D эчтәлектә: барлык дисплейлар өчен Windows стерео 3D"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "3D фильм башланганда Windows'ның стерео 3D көйләвен күчерә"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "Плеер ябылганда Windows стерео 3D'сын кайтару"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "Өстәге ике көйләүнең берсе кабынган булса гына мөһим"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "Экран рәсемнәрен үз масштабы белән ясау"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "Сүнд. = экрандагы видео зурлыгында"
+
+msgid "100% view"
+msgstr "100% күренеш"
+
+msgid "encoded video size"
+msgstr "кодланган видео зурлыгы"
+
+msgid "50% view"
+msgstr "50% күренеш"
+
+msgid "200% view"
+msgstr "200% күренеш"
+
+msgid "300% view"
+msgstr "300% күренеш"
+
+msgid "400% view"
+msgstr "400% күренеш"
+
+msgid "800% view"
+msgstr "800% күренеш"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "Югары сыйфатлы масштаблау - Рәсемне зурайту"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "Рәсемнәр өчен вакыт бар: уйнатудагыдан яхшырак алгоритм"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp, бераз бөртек белән"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard, бераз бөртек белән"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias, бераз бөртек белән"
+
+msgid "Don't draw OSD"
+msgstr "OSD ясамау"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "Төс һәм гамма, калибрлау һ.б. кулланмау"
+
+msgid "Don't draw subtitles"
+msgstr "Субтитрлар ясамау"
+
+msgid "Don't perform artifact removal processing"
+msgstr "Артефактларны бетермәү"
+
+msgid "Don't perform image enhancement processing"
+msgstr "Сурәтне яхшыртуны кулланмау"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "Зурайтуны эшкәртүне кулланмау"
+
+msgid "Don't execute custom shaders"
+msgstr "Үз шейдерларны эшләтмәү"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "Каб. = рәсемнәрдә юк; уйнату үзгәрми"
+
+msgid "Central measurement file folder"
+msgstr "Үлчәү файллары өчен уртак папка"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "madVR үлчәү файллары өчен һәр видео янында түгел, бер папка"
+
+msgid "Ignore all measurement files"
+msgstr "Барлык үлчәү файлларын исәпкә алмау"
+
+msgid "Plays as if no video had been measured"
+msgstr "Бер видео да үлчәнмәгән кебек уйната"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "Плеерда клавиатура фокусы булганда гына"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "Сүнд. = алда башка программа булса да, төймәләр эшли"
+
+msgid "Create freeze report"
+msgstr "Катып калу турында хисап ясау"
+
+msgid "Open settings dialog"
+msgstr "Көйләүләр тәрәзәсен ачу"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - каб. / сүнд."
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - статистиканы ташлату"
+
+msgid "Seekbar - toggle"
+msgstr "Күчерү полосасы - күчерү"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "Күчерү полосасы - 5 секунд күрсәтү"
+
+msgid "Source"
+msgstr "Чыганак"
+
+msgid "Output levels - toggle"
+msgstr "Чыгару дәрәҗәләре - күчерү"
+
+msgid "Source levels - toggle"
+msgstr "Чыганак: дәрәҗәләр - күчерү"
+
+msgid "Source black level - increase"
+msgstr "Чыганак: кара дәрәҗәсе - арттыру"
+
+msgid "Source black level - decrease"
+msgstr "Чыганак: кара дәрәҗәсе - киметү"
+
+msgid "Source white level - increase"
+msgstr "Чыганак: ак дәрәҗәсе - арттыру"
+
+msgid "Source white level - decrease"
+msgstr "Чыганак: ак дәрәҗәсе - киметү"
+
+msgid "Source brightness - increase"
+msgstr "Чыганак: Яктылык - арттыру"
+
+msgid "Source brightness - decrease"
+msgstr "Чыганак: Яктылык - киметү"
+
+msgid "Source contrast - increase"
+msgstr "Чыганак: Контраст - арттыру"
+
+msgid "Source contrast - decrease"
+msgstr "Чыганак: Контраст - киметү"
+
+msgid "Source saturation - increase"
+msgstr "Чыганак: Куелык - арттыру"
+
+msgid "Source saturation - decrease"
+msgstr "Чыганак: Куелык - киметү"
+
+msgid "Source hue - increase"
+msgstr "Чыганак: Төсмер - арттыру"
+
+msgid "Source hue - decrease"
+msgstr "Чыганак: Төсмер - киметү"
+
+msgid "Source color control - reset"
+msgstr "Чыганак: төс көйләү - ташлату"
+
+msgid "Source decoding matrix - toggle"
+msgstr "Чыганак: декодлау матрицасы - күчерү"
+
+msgid "Source primaries - toggle"
+msgstr "Чыганак: Төп төсләр - күчерү"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "Чыганак: Төп төсләр - «EBU/PAL» итеп кую"
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "Чыганак: Төп төсләр - «BT.709» итеп кую"
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "Чыганак: Төп төсләр - «SMPTE C» итеп кую"
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "Чыганак: Төп төсләр - «BT.2020» итеп кую"
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "Чыганак: Төп төсләр - «DCI-P3» итеп кую"
+
+msgid "Processing"
+msgstr "Эшкәртү"
+
+msgid "Deinterlacing - toggle"
+msgstr "Деинтерлейсинг - күчерү"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "Деинтерлейсинг: кырлар тәртибе - күчерү"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "Деинтерлейсинг: эчтәлек төре - күчерү"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "Деинтерлейсинг: эчтәлек төре - «Фильм» итеп кую"
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "Деинтерлейсинг: эчтәлек төре - «Видео» итеп кую"
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "Деинтерлейсинг: эчтәлек төре - «Автомат билгеләү» итеп кую"
+
+msgid "Debanding - toggle strength"
+msgstr "Полосаларны бетерү: Көч - күчерү"
+
+msgid "Debanding - toggle on/off"
+msgstr "Полосаларны бетерү - каб. / сүнд."
+
+msgid "Debanding custom settings - toggle"
+msgstr "Полосаларны бетерү: үз көйләүләре - күчерү"
+
+msgid "Deringing - toggle"
+msgstr "Рингингны бетерү - күчерү"
+
+msgid "Deblocking - toggle"
+msgstr "Блокларны бетерү - күчерү"
+
+msgid "Deblocking strength - increase"
+msgstr "Блокларны бетерү: Көч - арттыру"
+
+msgid "Deblocking strength - decrease"
+msgstr "Блокларны бетерү: Көч - киметү"
+
+msgid "Denoising - toggle"
+msgstr "Шауны бетерү - күчерү"
+
+msgid "Denoising strength - increase"
+msgstr "Шауны бетерү: Көч - арттыру"
+
+msgid "Denoising strength - decrease"
+msgstr "Шауны бетерү: Көч - киметү"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "Теләнгән дисплей гаммасы: Кәкре - күчерү"
+
+msgid "Desired display gamma value - increase"
+msgstr "Теләнгән дисплей гаммасы: кыйммәт - арттыру"
+
+msgid "Desired display gamma value - decrease"
+msgstr "Теләнгән дисплей гаммасы: кыйммәт - киметү"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "Тулы экранда автоматик эксклюзив режим - кабызу"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "Тулы экранда автоматик эксклюзив режим - сүндерү"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "Тулы экранда автоматик эксклюзив режим - 10 секундка сүндерү"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "Шома хәрәкәт - кабызу"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "Шома хәрәкәт - сүндерү"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "Хрома зурайту: Алгоритм - күчерү"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Хрома зурайту: Алгоритм - «Nearest Neighbor» итеп кую"
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "Хрома зурайту: Алгоритм - «Bilinear» итеп кую"
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "Хрома зурайту: Алгоритм - «Cubic» итеп кую"
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "Хрома зурайту: Алгоритм - «Lanczos» итеп кую"
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "Хрома зурайту: Алгоритм - «Spline» итеп кую"
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "Хрома зурайту: Алгоритм - «Jinc» итеп кую"
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "Хрома зурайту: Алгоритм - «NGU» итеп кую"
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "Хрома зурайту: алгоритм параметры - арттыру"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "Хрома зурайту: алгоритм параметры - киметү"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "Хрома зурайту: рингинг фильтры - каб. / сүнд."
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "Рәсемне зурайту: Алгоритм - күчерү"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Рәсемне зурайту: Алгоритм - «Nearest Neighbor» итеп кую"
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "Рәсемне зурайту: Алгоритм - «Bilinear» итеп кую"
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "Рәсемне зурайту: Алгоритм - «DXVA2» итеп кую"
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "Рәсемне зурайту: Алгоритм - «Cubic» итеп кую"
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "Рәсемне зурайту: Алгоритм - «Lanczos» итеп кую"
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "Рәсемне зурайту: Алгоритм - «Spline» итеп кую"
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "Рәсемне зурайту: Алгоритм - «Jinc» итеп кую"
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "Рәсемне зурайту: алгоритм параметры - арттыру"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "Рәсемне зурайту: алгоритм параметры - киметү"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "Рәсемне зурайту: рингинг фильтры - каб. / сүнд."
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "Рәсемне зурайту: Сигмоидаль яктылыкта масштаблау - каб. / сүнд."
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "Рәсемне кечерәйтү: Алгоритм - күчерү"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Рәсемне кечерәйтү: Алгоритм - «Nearest Neighbor» итеп кую"
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "Рәсемне кечерәйтү: Алгоритм - «Bilinear» итеп кую"
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "Рәсемне кечерәйтү: Алгоритм - «DXVA2» итеп кую"
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "Рәсемне кечерәйтү: Алгоритм - «Cubic» итеп кую"
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "Рәсемне кечерәйтү: Алгоритм - «Lanczos» итеп кую"
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "Рәсемне кечерәйтү: Алгоритм - «Spline» итеп кую"
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "Рәсемне кечерәйтү: алгоритм параметры - арттыру"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "Рәсемне кечерәйтү: алгоритм параметры - киметү"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "Рәсемне кечерәйтү: рингинг фильтры - каб. / сүнд."
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "Рәсемне кечерәйтү: Сызыклы яктылыкта масштаблау - каб. / сүнд."
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "Күрсәтү режимын алмаштыру - каб. / сүнд."
+
+msgid "Display bitdepth - toggle"
+msgstr "Экран: Бит тирәнлеге - күчерү"
+
+msgid "Dithering - toggle on/off"
+msgstr "Дизеринг - каб. / сүнд."
+
+msgid "Other"
+msgstr "Башка"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "Видеоны сәгать угы буенча 90° бору"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "Видеоны сәгать угына каршы 90° бору"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - каб. / сүнд."
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT: бүленгән экран - каб. / сүнд."
+
+msgid "Take raw screenshot"
+msgstr "Эшкәртелмәгән рәсем ясау"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "HDR видео ничек күрсәтелә: тон мэппинг яки дисплейга тапшыру"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "Төсләр дөрес чыксын өчен, дисплей нәрсәгә калибрланган"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "Дисплей нинди: дәрәҗәләр, бит тирәнлеге, 3D, проектор белән идарә"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "Ешлык фильмга туры килмәгәндә кадрларны куша"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "Сурәтне зурайтканнан соң үткенләштерә"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "Сурәтне төп зурлыгында, масштаблауга кадәр үткенләштерә"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "Кара полосалар: табу, кисү яки масштаб белән бетерү"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "Битлекле экраннар, анаморф линзалар һәм объектив хәтере"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "Видео җитешсезлекләрен төзәтә: полосалар, рингинг, кысу, шау"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "Түбәнрәк ачыклыкта сакланган төс өлеше ничек зурайтыла"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "Экраннан кечерәк сурәт ничек зурайтыла"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "Экраннан зуррак сурәт ничек кечерәйтелә"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "Күчешләр шома калсын өчен, түгәрәкләү хаталарын яшерә"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "Бу дисплей өчен яктылык, контраст, туенганлык, төсмер һәм гамма"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "Дисплей ешлыгы фильмга иярәме һәм madVR нинди режимнар куллана ала"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "Иң аз күренгән урында GPU'ны саклый"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "madVR экранга ничек ясый һәм ничә кадрны әзер тота"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "Тәрәзәдә, һәм эксклюзив режим сүнгәндә тулы экранда кулланыла"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "Автоматик эксклюзив режим кабынганда тулы экранда кулланыла (Гомуми көйләүләр)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "3D фильмнар һәм Windows'ның стерео 3D көйләве"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "madVR белән ясалган рәсемнәр ничек күренә"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "HDR тон мэппинг өчен madVR үлчәү файллары"
+
+msgid "Keys for madVR's own actions"
+msgstr "madVR гамәлләре өчен төймәләр"
+
+msgid "madVR  General settings"
+msgstr "madVR  Гомуми көйләүләр"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  Тәрәзәле режим"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  Эксклюзив режим"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  Стерео 3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  Экран рәсемнәре"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  Файллар һәм папкалар"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  Төймә кушылмалары"
+
+msgid "OK: set or clear the key"
+msgstr "OK: төймәне кую яки чистарту"
+
+msgid "madVR can't use this key"
+msgstr "madVR бу төймәне куллана алмый"
+
+msgid "Press a key, OK clears it..."
+msgstr "Төймәгә басыгыз, OK аны чистарта..."
+
+msgid "Clear the folder"
+msgstr "Папканы чистарту"
+
+msgid "Measurement files are next to each video again"
+msgstr "Үлчәү файллары янә һәр видео янында"
+
+msgid "Devices"
+msgstr "Җайланмалар"
+
+msgid "General settings"
+msgstr "Гомуми көйләүләр"
+
+msgid "Windowed mode"
+msgstr "Тәрәзәле режим"
+
+msgid "Exclusive mode"
+msgstr "Эксклюзив режим"
+
+msgid "Stereo 3d"
+msgstr "Стерео 3D"
+
+msgid "Screenshots"
+msgstr "Экран рәсемнәре"
+
+msgid "Configuration"
+msgstr "Конфигурация"
+
+msgid "Files & folders"
+msgstr "Файллар һәм папкалар"
+
+msgid "Keyboard shortcuts"
+msgstr "Төймә кушылмалары"
+
+msgid "Profiles"
+msgstr "Профильләр"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "Бер үк madVR битләре өчен берничә кыйммәтләр җыелмасы, кагыйдә яки кул белән сайлана"
+
+msgid "Statistics"
+msgstr "Статистика"
+
+msgid "No key set"
+msgstr "Төймә куелмаган"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "Сурәт өстендә madVR статистикасы: хәзер нәрсә эшли"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "madVR'ның барлык көйләүләре, үз тәрәзәсендә"
+
+msgid "A name is needed"
+msgstr "Исем кирәк"
+
+msgid "Another profile group has this name"
+msgstr "Бу исем башка профильләр төркемендә бар"
+
+msgid "Another profile has this name"
+msgstr "Бу исем башка профильдә бар"
+
+msgid "Create profile group"
+msgstr "Профильләр төркемен ясау"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "Берничә кыйммәтләр җыелмасы булачак madVR битләрен сайлагыз"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "Хәзер актив. OK: көйләүләре, күчермә ясау яки бетерү"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK: активлаштыру, көйләүләре, күчермә ясау яки бетерү"
+
+msgid "Add profile"
+msgstr "Профиль өстәү"
+
+msgid "Starts as a copy of the active profile"
+msgstr "Актив профильнең күчермәсе булып башлана"
+
+msgid "Auto select the profile"
+msgstr "Профильне автоматик сайлау"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "Астагы кагыйдәләр буенча; профильне кул белән активлаштыру моны сүндерә"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "Автосайлау кагыйдәләре (madVR тәрәзәсендә үзгәртелә)"
+
+msgid "Pages in this group"
+msgstr "Бу төркемдәге битләр"
+
+msgid "Profile group name"
+msgstr "Профильләр төркеме исеме"
+
+msgid "OK: another name"
+msgstr "OK: башка исем"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "Профиль алмаштыру төймәсе"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "Төркемне һәм профильләрен бетерү өчен OK тагын басыгыз"
+
+msgid "Delete profile group"
+msgstr "Профильләр төркемен бетерү"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "Битләр актив профиль көйләүләрен саклый"
+
+msgid "Active now"
+msgstr "Хәзер актив"
+
+msgid "Activate this profile"
+msgstr "Бу профильне активлаштыру"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "Автосайлау яңадан кабызылганчы, кагыйдәләр сайлавы урынына"
+
+msgid "madVR changes to it right away"
+msgstr "madVR аңа шунда ук күчә"
+
+msgid "Keep this profile active"
+msgstr "Бу профильне актив калдыру"
+
+msgid "Its settings"
+msgstr "Көйләүләре"
+
+msgid "Changes show right away"
+msgstr "Үзгәрешләр шунда ук күренә"
+
+msgid "Changes show when this profile is active"
+msgstr "Үзгәрешләр бу профиль актив булганда күренә"
+
+msgid "in madVR's window"
+msgstr "madVR тәрәзәсендә"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Profile name"
+msgstr "Профиль исеме"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK: башка исем; төркем кагыйдәләре аңа ияра"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "Бу профильне активлаштыру төймәсе"
+
+msgid "Command line when activated"
+msgstr "Активлашкандагы команда"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "Бу профиль активлашканда эшләтелә торган команда юлы"
+
+msgid "Command line when deactivated"
+msgstr "Сүнгәндәге команда"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "Бу профиль сүнгәндә эшләтелә торган команда юлы"
+
+msgid "Duplicate profile"
+msgstr "Профиль күчермәсен ясау"
+
+msgid "Starts as a copy of this profile"
+msgstr "Бу профильнең күчермәсе булып башлана"
+
+msgid "Press OK again to delete this profile"
+msgstr "Бу профильне бетерү өчен OK тагын басыгыз"
+
+msgid "Delete profile"
+msgstr "Профильне бетерү"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "Төркем кагыйдәләре аны куллана: madVR тәрәзәсендә үзгәртегез"
+
+msgid "Its settings are lost"
+msgstr "Көйләүләре югала"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "Аннары: хәзерге көйләүләрне алачак беренче профильнең исеме"
+
+msgid "A real keyboard can be used too"
+msgstr "Гади клавиатураны да кулланып була"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "Программа һәм аның параметрлары. «Карау» программаны сайлый; гади клавиатураны да кулланып була"
+
+msgid "Type a name"
+msgstr "Исем языгыз"
+
+msgid "Movies"
+msgstr "Фильмнар"
+
+msgid "TV series"
+msgstr "Сериаллар"
+
+msgid "Sports"
+msgstr "Спорт"
+
+msgid "Anime"
+msgstr "Аниме"
+
+msgid "Day"
+msgstr "Көн"
+
+msgid "Night"
+msgstr "Төн"
+
+msgid "Best quality"
+msgstr "Иң яхшы сыйфат"
+
+msgid "Create profile group: which pages?"
+msgstr "Профильләр төркемен ясау: нинди битләр?"
+
+msgid "Name of the new profile"
+msgstr "Яңа профиль исеме"
+
+msgid "madVR  Profiles"
+msgstr "madVR  Профильләр"
+
+msgid "PLAYBACK"
+msgstr "УЙНАТУ"
+
+msgid "General"
+msgstr "Гомуми"
+
+msgid "flush"
+msgstr "бушату"
+
+msgid "enable"
+msgstr "кабызу"
+
+msgid "disable"
+msgstr "сүндерү"
+
+msgid "Space"
+msgstr "Буш ара"
+
+msgid "Delete"
+msgstr "Бетерү"

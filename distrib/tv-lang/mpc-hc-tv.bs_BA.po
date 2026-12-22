@@ -3464,3 +3464,1431 @@ msgstr "madVR  Dithering"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  Boja i gama"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "madVR nema tipku za svoju statistiku (Prečice na tastaturi > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "I madVR koristi ovu tipku, za: %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "I MPC-HC koristi ovu tipku, za: %s"
+
+msgid "%d group"
+msgstr "Grupe: %d"
+
+msgid "%d groups"
+msgstr "Grupe: %d"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Browse"
+msgstr "Pregledaj"
+
+msgid "Done"
+msgstr "Gotovo"
+
+msgid "Programs"
+msgstr "Programi"
+
+msgid "All files"
+msgstr "Sve datoteke"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "madVR nije prihvatio promjenu - ništa nije promijenjeno"
+
+msgid "Profile %d"
+msgstr "Profil %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s odaberi   OK piši   Nazad odustani"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s pomak   %s%s sljedeći dio   OK %s   Nazad zatvori"
+
+msgid "video"
+msgstr "Video"
+
+msgid "audio"
+msgstr "Zvuk"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "Usklađivanje brzine: osvježavanje ekrana prati film"
+
+msgid "Goes back to the mode from before playback"
+msgstr "Vraća se na način prije reprodukcije"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Direct3D ih sam ne razlikuje od 23,976 Hz i 59,94 Hz"
+
+msgid "Gamut"
+msgstr "Gamut"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "CIE 1931 x / y ove boje, izmjereno na ekranu"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "Govori madVR-u na šta je ekran postavljen, da boje budu tačne"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "Zanemaruje kalibracione krive učitane u grafičku karticu, npr. iz Windowsa"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "Primarne boje / gamut na koje je ekran kalibriran; madVR sliku pretvara u njih"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "Prijenosna funkcija / gama na koju je ekran kalibriran"
+
+msgid "The gamma the display is calibrated to"
+msgstr "Prijenosna funkcija / gama na koju je ekran kalibriran"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "Ekran se tada sam prebacuje na BT.2020, ako može"
+
+msgid "custom levels"
+msgstr "vlastite razine"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "Šta ekran očekuje. Pogrešno: crna je siva ili nestaju tamni detalji"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "Razina koju ekran prikazuje kao crnu: 0 za PC razine, 16 za TV razine"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "Razina koju ekran prikazuje kao bijelu: 255 za PC razine, 235 za TV razine"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "Bitovi po boji koje panel stvarno ima; auto je najčešće dobro"
+
+msgid "How 3D video is sent to this display"
+msgstr "Kako se 3D slika šalje na ovaj ekran"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "Ako dubina 3D slike izgleda obrnuto"
+
+msgid "IP control"
+msgstr "Upravljanje putem IP-a"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "Da se ništa ne propusti dok se leća pomiče"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "Isklj.: reprodukcija ostaje pauzirana dok ne pritisnete reprodukciju"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "Glatko kretanje: Stapa sličice kad osvježavanje ne odgovara filmu"
+
+msgid "Makes edges sharper"
+msgstr "Čini rubove oštrijima"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "Čini rubove izraženijima; ističe i filmsko zrno"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "Ujednačuje koliko se oštre svijetli i tamni rubovi"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "Stanjuje linije, npr. za anime ili uvećanu sliku"
+
+msgid "Brings out fine texture"
+msgstr "Ističe finu teksturu"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "Omekšava rubove koji su nakon uvećanja pretvrdi"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "Dodaje fino filmsko zrno, da uvećana slika ne bude preglatka"
+
+msgid "A simple, fast sharpening filter"
+msgstr "Jednostavan, brz filter za oštrenje"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "Mekane dijelove oštri više od onih koji su već oštri"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "Sprječava da izoštrene linije i rubovi postanu deblji"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "Uklanja sjaj koji oštrenje ostavlja oko rubova"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "Dorađuje uvećanu sliku da bolje odgovara originalu"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "Isklj.: doradi nakon svakog koraka uvećanja ~2x (bolje, ali sporije)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "Koliki dio slike maska pokriva s ove strane"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "Vlastite poruke madVR-a, npr. statistika"
+
+msgid "How much the lens widens the picture"
+msgstr "Koliko leća širi sliku"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = bez promjene. Obično je bolje postaviti na samom ekranu"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "Mijenja sliku na gamu / prijenosnu funkciju odabranu dolje"
+
+msgid "Desired display gamma / transfer function"
+msgstr "Željena gama / prijenosna funkcija ekrana"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "Oblik krive od tamnog do svijetlog; uobičajena je čista stepena kriva"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "Više = tamniji srednji tonovi; uobičajeno je 2,20, za tamnu sobu 2,40"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "Za isprepletenu sliku, kao što su TV snimke i DVD-ovi"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "Kad madVR ne može odrediti je li slika isprepletena"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "madVR po slici razlikuje film od videa"
+
+msgid "force film mode"
+msgstr "prisili filmski način"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "Za filmove i serije sačuvane isprepleteno: vraća originalne sličice"
+
+msgid "force video mode"
+msgstr "prisili video način"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "Za stvarno isprepletenu sliku, kao što su sport i TV uživo"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "Zaglađuje vidljive stepenice na nebu i drugim prijelazima"
+
+msgid "Default debanding strength"
+msgstr "Zadana jačina protiv traka"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "Više uklanja više traka, ali i više finih detalja"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "Trake se najviše vide pri zatamnjenju, pa imaju vlastitu jačinu"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "Uklanja sjaj oko rubova koji je dio slike; ne preporučuje se za anime"
+
+msgid "Not recommended for Anime"
+msgstr "Ne preporučuje se za anime"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "Uklanja blokove i mrlje jako komprimirane slike; treba brzu grafičku karticu"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "Više izgleda bolje i više opterećuje GPU"
+
+msgid "Chroma = the color part of the picture"
+msgstr "Kroma = dio slike s bojom"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "Samo dok NGU Sharp ionako uvećava sliku"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "Uklanja šum i filmsko zrno; visoke vrijednosti odnose i fine detalje"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "Isklj. = „None” u madVR-u: obično zaokruživanje, ne preporučuje se"
+
+msgid "Random Dithering"
+msgstr "Nasumični dithering"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "Šuman, brz, bez uzoraka ditheringa"
+
+msgid "Ordered Dithering"
+msgstr "Uređeni dithering"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "Brza zamjena za difuziju greške"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "Srednji šum, bez uzoraka ditheringa (treba DX11 GPU)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "Malo šuma, blagi uzorci ditheringa (treba DX11 GPU)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "Smanjuje šum lume, povećava šum krome"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "Skriva uzorke ditheringa, ali djeluje šumnije"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "Oštro ili mekano, zavisno od varijante dolje"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic: više je oštrije, s više ringinga. SoftCubic: više je mekše"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "4 taps je oštrije, s više ringinga"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "Oštro, ali može ostaviti sjaj oko rubova (ringing)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "Kao Lanczos: malo mekše, s manje ringinga"
+
+msgid "Not recommended: blocky edges"
+msgstr "Ne preporučuje se: kockasti rubovi"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "Najbrže, ali mekano i s nazubljenim rubovima"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "Radi video logika grafičke kartice; kvalitet zavisi od drajvera"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "Glatki rubovi i kose linije, malo mekše od Lanczos"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "Uklanja sjaj koji oštro skaliranje ostavlja oko rubova"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "Oštri, čisti rubovi s malo artefakata"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "Obnavlja rubove boje iz oštrijeg, svjetlosnog dijela slike"
+
+msgid "Processing done by GPU texture units"
+msgstr "Obrađuju teksturne jedinice GPU-a"
+
+msgid "Processing done by GPU video logic"
+msgstr "Obrađuje video logika GPU-a"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "Obrađuje vlastiti kod shadera"
+
+msgid "old"
+msgstr "staro"
+
+msgid "soft"
+msgstr "mekano"
+
+msgid "sharp"
+msgstr "oštro"
+
+msgid "sharp AR"
+msgstr "oštro AR"
+
+msgid "Higher is sharper"
+msgstr "Više je oštrije"
+
+msgid "sharpness: 25"
+msgstr "Oštrina: 25"
+
+msgid "sharpness: 50"
+msgstr "Oštrina: 50"
+
+msgid "sharpness: 75"
+msgstr "Oštrina: 75"
+
+msgid "sharpness: 100"
+msgstr "Oštrina: 100"
+
+msgid "sharpness: 125"
+msgstr "Oštrina: 125"
+
+msgid "sharpness: 150"
+msgstr "Oštrina: 150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "Najbolje skaliranje madVR-a: čisto i oštro, ali najviše opterećuje GPU"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - Kvalitet: nisko"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - Kvalitet: srednje"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - Kvalitet: visoko"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - Kvalitet: vrlo visoko"
+
+msgid "Soft, low quality"
+msgstr "Soft - Kvalitet: nisko"
+
+msgid "Soft, medium quality"
+msgstr "Soft - Kvalitet: srednje"
+
+msgid "Soft, high quality"
+msgstr "Soft - Kvalitet: visoko"
+
+msgid "Soft, very high quality"
+msgstr "Soft - Kvalitet: vrlo visoko"
+
+msgid "Standard, low quality"
+msgstr "Standard - Kvalitet: nisko"
+
+msgid "Standard, medium quality"
+msgstr "Standard - Kvalitet: srednje"
+
+msgid "Standard, high quality"
+msgstr "Standard - Kvalitet: visoko"
+
+msgid "Standard, very high quality"
+msgstr "Standard - Kvalitet: vrlo visoko"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - Kvalitet: nisko"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - Kvalitet: srednje"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - Kvalitet: visoko"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - Kvalitet: vrlo visoko"
+
+msgid "Activate SuperRes filter"
+msgstr "Uključi filter SuperRes"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "Izoštrava rubove boje da odgovaraju svjetlosnom dijelu slike"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "Čiste, prirodne linije; skriva nazubljene rubove izvora"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "Najmekši NGU: za sliku s vidljivim artefaktima"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "Između NGU Soft i NGU Sharp: oštro, ali ne vještačko"
+
+msgid "The sharpest: for good, clean video"
+msgstr "Najoštriji: za dobru, čistu sliku"
+
+msgid "Upscaling"
+msgstr "Uvećanje"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "Manje ringinga na vrlo svijetlim i vrlo tamnim rubovima"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "samo ako je faktor skaliranja 2.0x (ili veći)"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "samo ako je faktor skaliranja 1.5x (ili veći)"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "samo ako je faktor skaliranja 1.2x (ili veći)"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "samo ako je faktor skaliranja 4.0x (ili veći)"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "samo ako je faktor skaliranja 3.0x (ili veći)"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "samo ako je faktor skaliranja 2.4x (ili veći)"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "Ako je udvostručena slika još premala za ekran. AR = s filterom anti-ringing"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "Ako je udvostručena slika prevelika za ekran. AR = s filterom anti-ringing"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "Udvostručuje širinu i visinu slike. 2.0x: npr. 1080p na 4K ekranu"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "Četiri puta veća širina i visina. 4.0x: npr. 540p na 4K ekranu"
+
+msgid "Algorithm quality"
+msgstr "Kvalitet algoritma"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "Za malu sliku na velikom ekranu, npr. SD na 4K ekranu"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "Za dio slike s bojom; treba udvostručenje lume na visoko ili vrlo visoko"
+
+msgid "Activate doubling / quadrupling"
+msgstr "Uključi udvostručenje / učetverostručenje"
+
+msgid "Quadrupling"
+msgstr "Učetverostručenje"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "Ako treba (još) skalirati"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "Zadržava najviše detalja i oštrine veće slike"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "Više je oštrije; 2D je sporiji od 1D"
+
+msgid "1D - strength: 25%"
+msgstr "1D - Jačina: 25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - Jačina: 50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - Jačina: 75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - Jačina: 100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - Jačina: 25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - Jačina: 50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - Jačina: 75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - Jačina: 100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "Zadržava svjetlinu finih detalja, ali može dodati ringing"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "Za SSIM: sprječava da linije i rubovi postanu deblji"
+
+msgid "1 line"
+msgstr "1 linija"
+
+msgid "2 lines"
+msgstr "2 linije"
+
+msgid "3 lines"
+msgstr "3 linije"
+
+msgid "5 lines"
+msgstr "5 linija"
+
+msgid "7 lines"
+msgstr "7 linija"
+
+msgid "10 lines"
+msgstr "10 linija"
+
+msgid "15 lines"
+msgstr "15 linija"
+
+msgid "25 lines"
+msgstr "25 linija"
+
+msgid "50 lines"
+msgstr "50 linija"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = ništa se od slike ne gubi; inače za toliko smanjuje crne trake; 100 % = bez crnih traka"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "Pri brzim promjenama: zum ostaje isti barem ovoliko"
+
+msgid "after every change"
+msgstr "nakon svake promjene"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "Koliko često madVR javlja playeru; inače najviše jednom u tom vremenu"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "Pomiče sliku na jedan rub, pa obje trake postaju jedna"
+
+msgid "4 lines"
+msgstr "4 linije"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "Malo uvećava sliku kad ostanu samo tanke trake"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "Izostavlja otkrivene trake, pa titlovi i zum prate pravu sliku"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "Mogu ubrzati rad uz mali gubitak kvaliteta"
+
+msgid "Can visibly hurt the picture"
+msgstr "Može vidljivo pokvariti sliku"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "Uklj. = brže, uz mali gubitak kvaliteta"
+
+msgid "Delay playback start until render queue is full"
+msgstr "Odgodi početak dok se red iscrtavanja ne napuni"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "Na početku malo pričeka, da prve sličice ne zapinju"
+
+msgid "Delay playback start after seeking, too"
+msgstr "Odgodi početak i nakon premotavanja"
+
+msgid "Waits the same way after every jump"
+msgstr "Jednako čeka nakon svakog skoka"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "Uključi prekrivanje u prozoru (Windows 7 i noviji)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "Prikazuje sliku u hardverskom prekrivanju umjesto na radnoj površini"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "Uključi automatski isključivi način preko cijelog ekrana"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "Preko cijelog ekrana madVR preuzima cijeli ekran umjesto crtanja u prozoru"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "Isključi kompoziciju radne površine (Vista i Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "Djeluje samo na sistemima Windows Vista i 7"
+
+msgid "while media player is in fullscreen mode"
+msgstr "dok je player preko cijelog ekrana"
+
+msgid "only in fullscreen mode"
+msgstr "samo preko cijelog ekrana"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "pri prebacivanju između isključivog načina i prozora"
+
+msgid "while madVR is in exclusive mode"
+msgstr "dok je madVR u isključivom načinu"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "Koristi Direct3D 11 za prikaz (Windows 7 i noviji)"
+
+msgid "Needed for 10bit output"
+msgstr "Potrebno za 10-bitni izlaz"
+
+msgid "Present a frame for every VSync"
+msgstr "Prikaži sličicu na svaki VSync"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "Šalje sličicu pri svakom osvježavanju, i kad se slika ne mijenja"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "Koristi zaseban uređaj za prikaz (Vista i noviji)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "Može pomoći ili štetiti, zavisno od grafičke kartice; ako niste sigurni, ostavite isključeno"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "Koristi zaseban uređaj za DXVA obradu (Vista i noviji)"
+
+msgid "CPU queue size"
+msgstr "Veličina CPU reda"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "Pripremljene dekodirane sličice; više treba više memorije"
+
+msgid "GPU queue size"
+msgstr "Veličina GPU reda"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "Sličice spremne na grafičkoj kartici; više treba više videomemorije"
+
+msgid "Show seek bar"
+msgstr "Prikaži traku za premotavanje"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "Vlastita traka madVR-a na dnu ekrana, za miš"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "Odgodi prelazak u isključivi način za 3 sekunde"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "Nakon prelaska na cijeli ekran čeka prije nego što ga madVR preuzme"
+
+msgid "Present several frames in advance"
+msgstr "Prikaži nekoliko sličica unaprijed"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "Sličice se predaju ranije, pa se kratko kašnjenje ne vidi"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "Koliko se sličica prikazuje unaprijed"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "Više: sigurnije od gubitka sličica. Manje: pokušajte ako zapinje"
+
+msgid "Number of backbuffers"
+msgstr "Broj backbuffera"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "Kada i kako isprazniti GPU (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... nakon međukoraka iscrtavanja"
+
+msgid "... after last render step"
+msgstr "... nakon zadnjeg koraka iscrtavanja"
+
+msgid "... after copy to backbuffer"
+msgstr "... nakon kopiranja u backbuffer"
+
+msgid "... after D3D presentation"
+msgstr "... nakon D3D prikaza"
+
+msgid "don't flush"
+msgstr "ne prazni"
+
+msgid "flush & wait (sleep)"
+msgstr "isprazni i čekaj (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "isprazni i čekaj (petlja)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "Kada grafička kartica mora završiti posao; ako niste sigurni, ostavite zadano madVR-a"
+
+msgid "Enable stereo 3d playback"
+msgstr "Uključi stereo 3D reprodukciju"
+
+msgid "Off = 3D films play in 2D"
+msgstr "Isklj. = 3D filmovi idu u 2D"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "Uz 2D sadržaj: Windows stereo 3D za sve ekrane"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "Prebacuje Windows postavku stereo 3D kad krene 2D film"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "Uz 3D sadržaj: Windows stereo 3D za sve ekrane"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "Prebacuje Windows postavku stereo 3D kad krene 3D film"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "Vrati Windows stereo 3D kad se player zatvori"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "Važno samo ako je jedna od dvije postavke gore uključena"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "Napravi snimke ekrana s vlastitim uvećanjem"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "Isklj. = velike kao slika na ekranu"
+
+msgid "100% view"
+msgstr "prikaz 100%"
+
+msgid "encoded video size"
+msgstr "veličina kodirane slike"
+
+msgid "50% view"
+msgstr "prikaz 50%"
+
+msgid "200% view"
+msgstr "prikaz 200%"
+
+msgid "300% view"
+msgstr "prikaz 300%"
+
+msgid "400% view"
+msgstr "prikaz 400%"
+
+msgid "800% view"
+msgstr "prikaz 800%"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "Koristi visokokvalitetno skaliranje - Povećanje slike"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "Snimke ekrana imaju vremena: bolji algoritam nego pri reprodukciji"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp s malo zrna"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard s malo zrna"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias s malo zrna"
+
+msgid "Don't draw OSD"
+msgstr "Ne crtaj OSD"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "Ne primjenjuj boju i gamu, kalibraciju itd."
+
+msgid "Don't draw subtitles"
+msgstr "Ne crtaj titlove"
+
+msgid "Don't perform artifact removal processing"
+msgstr "Ne uklanjaj artefakte"
+
+msgid "Don't perform image enhancement processing"
+msgstr "Ne primjenjuj poboljšanja slike"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "Ne primjenjuj doradu uvećanja"
+
+msgid "Don't execute custom shaders"
+msgstr "Ne pokreći vlastite shadere"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "Uklj. = izostavljeno na snimkama; reprodukcija se ne mijenja"
+
+msgid "Central measurement file folder"
+msgstr "Zajednički folder za mjerne datoteke"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "Jedan folder za mjerne datoteke madVR-a umjesto pored svakog videa"
+
+msgid "Ignore all measurement files"
+msgstr "Zanemari sve mjerne datoteke"
+
+msgid "Plays as if no video had been measured"
+msgstr "Reproducira kao da nijedan video nije izmjeren"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "Samo ako player ima fokus tastature"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "Isklj. = prečice rade i kad je drugi program ispred"
+
+msgid "Create freeze report"
+msgstr "Napravi izvještaj o zamrzavanju"
+
+msgid "Open settings dialog"
+msgstr "Otvori prozor postavki"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - uklj. / isklj."
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - poništi statistiku"
+
+msgid "Seekbar - toggle"
+msgstr "Traka za premotavanje - prebaci"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "Traka za premotavanje - prikaži 5 sekundi"
+
+msgid "Source"
+msgstr "Izvor"
+
+msgid "Output levels - toggle"
+msgstr "Izlazne razine - prebaci"
+
+msgid "Source levels - toggle"
+msgstr "Izvor: razine - prebaci"
+
+msgid "Source black level - increase"
+msgstr "Izvor: razina crne - povećaj"
+
+msgid "Source black level - decrease"
+msgstr "Izvor: razina crne - smanji"
+
+msgid "Source white level - increase"
+msgstr "Izvor: razina bijele - povećaj"
+
+msgid "Source white level - decrease"
+msgstr "Izvor: razina bijele - smanji"
+
+msgid "Source brightness - increase"
+msgstr "Izvor: Svjetlina - povećaj"
+
+msgid "Source brightness - decrease"
+msgstr "Izvor: Svjetlina - smanji"
+
+msgid "Source contrast - increase"
+msgstr "Izvor: Kontrast - povećaj"
+
+msgid "Source contrast - decrease"
+msgstr "Izvor: Kontrast - smanji"
+
+msgid "Source saturation - increase"
+msgstr "Izvor: Zasićenost - povećaj"
+
+msgid "Source saturation - decrease"
+msgstr "Izvor: Zasićenost - smanji"
+
+msgid "Source hue - increase"
+msgstr "Izvor: Nijansa - povećaj"
+
+msgid "Source hue - decrease"
+msgstr "Izvor: Nijansa - smanji"
+
+msgid "Source color control - reset"
+msgstr "Izvor: kontrola boje - vrati"
+
+msgid "Source decoding matrix - toggle"
+msgstr "Izvor: matrica dekodiranja - prebaci"
+
+msgid "Source primaries - toggle"
+msgstr "Izvor: Primarne boje - prebaci"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "Izvor: Primarne boje - postavi na „EBU/PAL”"
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "Izvor: Primarne boje - postavi na „BT.709”"
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "Izvor: Primarne boje - postavi na „SMPTE C”"
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "Izvor: Primarne boje - postavi na „BT.2020”"
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "Izvor: Primarne boje - postavi na „DCI-P3”"
+
+msgid "Processing"
+msgstr "Obrada"
+
+msgid "Deinterlacing - toggle"
+msgstr "Uklanjanje preplitanja - prebaci"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "Uklanjanje preplitanja: redoslijed polja - prebaci"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "Uklanjanje preplitanja: vrsta sadržaja - prebaci"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "Uklanjanje preplitanja: vrsta sadržaja - postavi na „Film”"
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "Uklanjanje preplitanja: vrsta sadržaja - postavi na „Video”"
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "Uklanjanje preplitanja: vrsta sadržaja - postavi na „Otkrij automatski”"
+
+msgid "Debanding - toggle strength"
+msgstr "Uklanjanje traka: Jačina - prebaci"
+
+msgid "Debanding - toggle on/off"
+msgstr "Uklanjanje traka - uklj. / isklj."
+
+msgid "Debanding custom settings - toggle"
+msgstr "Uklanjanje traka: vlastite postavke - prebaci"
+
+msgid "Deringing - toggle"
+msgstr "Uklanjanje ringinga - prebaci"
+
+msgid "Deblocking - toggle"
+msgstr "Uklanjanje blokova - prebaci"
+
+msgid "Deblocking strength - increase"
+msgstr "Uklanjanje blokova: Jačina - povećaj"
+
+msgid "Deblocking strength - decrease"
+msgstr "Uklanjanje blokova: Jačina - smanji"
+
+msgid "Denoising - toggle"
+msgstr "Uklanjanje šuma - prebaci"
+
+msgid "Denoising strength - increase"
+msgstr "Uklanjanje šuma: Jačina - povećaj"
+
+msgid "Denoising strength - decrease"
+msgstr "Uklanjanje šuma: Jačina - smanji"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "Željena gama ekrana: Krivulja - prebaci"
+
+msgid "Desired display gamma value - increase"
+msgstr "Željena gama ekrana: vrijednost - povećaj"
+
+msgid "Desired display gamma value - decrease"
+msgstr "Željena gama ekrana: vrijednost - smanji"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "Automatski isključivi način preko cijelog ekrana - uključi"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "Automatski isključivi način preko cijelog ekrana - isključi"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "Automatski isključivi način preko cijelog ekrana - isključi na 10 sekundi"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "Glatko kretanje - uključi"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "Glatko kretanje - isključi"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "Povećanje krome: Algoritam - prebaci"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Povećanje krome: Algoritam - postavi na „Nearest Neighbor”"
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "Povećanje krome: Algoritam - postavi na „Bilinear”"
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "Povećanje krome: Algoritam - postavi na „Cubic”"
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "Povećanje krome: Algoritam - postavi na „Lanczos”"
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "Povećanje krome: Algoritam - postavi na „Spline”"
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "Povećanje krome: Algoritam - postavi na „Jinc”"
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "Povećanje krome: Algoritam - postavi na „NGU”"
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "Povećanje krome: parametar algoritma - povećaj"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "Povećanje krome: parametar algoritma - smanji"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "Povećanje krome: filter anti-ringing - uklj. / isklj."
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "Povećanje slike: Algoritam - prebaci"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Povećanje slike: Algoritam - postavi na „Nearest Neighbor”"
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "Povećanje slike: Algoritam - postavi na „Bilinear”"
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "Povećanje slike: Algoritam - postavi na „DXVA2”"
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "Povećanje slike: Algoritam - postavi na „Cubic”"
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "Povećanje slike: Algoritam - postavi na „Lanczos”"
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "Povećanje slike: Algoritam - postavi na „Spline”"
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "Povećanje slike: Algoritam - postavi na „Jinc”"
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "Povećanje slike: parametar algoritma - povećaj"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "Povećanje slike: parametar algoritma - smanji"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "Povećanje slike: filter anti-ringing - uklj. / isklj."
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "Povećanje slike: Skaliraj u sigmoidnom svjetlu - uklj. / isklj."
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "Smanjenje slike: Algoritam - prebaci"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Smanjenje slike: Algoritam - postavi na „Nearest Neighbor”"
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "Smanjenje slike: Algoritam - postavi na „Bilinear”"
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "Smanjenje slike: Algoritam - postavi na „DXVA2”"
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "Smanjenje slike: Algoritam - postavi na „Cubic”"
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "Smanjenje slike: Algoritam - postavi na „Lanczos”"
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "Smanjenje slike: Algoritam - postavi na „Spline”"
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "Smanjenje slike: parametar algoritma - povećaj"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "Smanjenje slike: parametar algoritma - smanji"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "Smanjenje slike: filter anti-ringing - uklj. / isklj."
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "Smanjenje slike: Skaliraj u linearnom svjetlu - uklj. / isklj."
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "Prebacivanje načina prikaza - uklj. / isklj."
+
+msgid "Display bitdepth - toggle"
+msgstr "Zaslon: Dubina bitova - prebaci"
+
+msgid "Dithering - toggle on/off"
+msgstr "Dithering - uklj. / isklj."
+
+msgid "Other"
+msgstr "Ostalo"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "Zakreni sliku za 90° udesno"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "Zakreni sliku za 90° ulijevo"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - uklj. / isklj."
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT: podijeljeni ekran - uklj. / isklj."
+
+msgid "Take raw screenshot"
+msgstr "Napravi neobrađenu snimku"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "Kako se prikazuje HDR slika: tonsko mapiranje ili prosljeđivanje ekranu"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "Na šta je ekran kalibriran, da boje budu tačne"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "Kakav je ekran: razine, dubina bita, 3D, upravljanje projektorom"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "Stapa sličice kad osvježavanje ne odgovara filmu"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "Izoštrava sliku nakon uvećanja"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "Izoštrava sliku u originalnoj veličini, prije skaliranja"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "Crne trake: otkrij, obreži ili ukloni zumom"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "Platna s maskom, anamorfne leće i memorije leće"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "Popravlja greške slike: trake, ringing, kompresiju, šum"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "Kako se uvećava dio s bojom, sačuvan u nižoj rezoluciji"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "Kako se uvećava slika manja od ekrana"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "Kako se smanjuje slika veća od ekrana"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "Skriva greške zaokruživanja, da prijelazi ostanu glatki"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "Svjetlina, kontrast, zasićenost, nijansa i gama za ovaj ekran"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "Prati li osvježavanje film i koje načine madVR smije koristiti"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "Štedi GPU ondje gdje se najmanje vidi"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "Kako madVR crta na ekran i koliko sličica drži spremnim"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "Koristi se u prozoru i preko cijelog ekrana dok je isključivi način isključen"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "Koristi se preko cijelog ekrana kad je automatski isključivi način uključen (Opće postavke)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "3D filmovi i Windows postavka stereo 3D"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "Kako izgledaju snimke napravljene madVR-om"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "Mjerne datoteke madVR-a za HDR tonsko mapiranje"
+
+msgid "Keys for madVR's own actions"
+msgstr "Tipke za radnje madVR-a"
+
+msgid "madVR  General settings"
+msgstr "madVR  Opće postavke"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  Način u prozoru"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  Isključivi način"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  Stereo 3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  Snimke ekrana"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  Datoteke i folderi"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  Prečice na tastaturi"
+
+msgid "OK: set or clear the key"
+msgstr "OK: postavi ili obriši tipku"
+
+msgid "madVR can't use this key"
+msgstr "madVR ne može koristiti ovu tipku"
+
+msgid "Press a key, OK clears it..."
+msgstr "Pritisnite tipku, OK je briše..."
+
+msgid "Clear the folder"
+msgstr "Obriši folder"
+
+msgid "Measurement files are next to each video again"
+msgstr "Mjerne datoteke opet su pored svakog videa"
+
+msgid "Devices"
+msgstr "Uređaji"
+
+msgid "General settings"
+msgstr "Opće postavke"
+
+msgid "Windowed mode"
+msgstr "Način u prozoru"
+
+msgid "Exclusive mode"
+msgstr "Isključivi način"
+
+msgid "Stereo 3d"
+msgstr "Stereo 3D"
+
+msgid "Screenshots"
+msgstr "Snimke ekrana"
+
+msgid "Configuration"
+msgstr "Konfiguracija"
+
+msgid "Files & folders"
+msgstr "Datoteke i folderi"
+
+msgid "Keyboard shortcuts"
+msgstr "Prečice na tastaturi"
+
+msgid "Profiles"
+msgstr "Profili"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "Više skupova vrijednosti za iste stranice madVR-a, odabranih pravilima ili ručno"
+
+msgid "Statistics"
+msgstr "Statistika"
+
+msgid "No key set"
+msgstr "Nema tipke"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "Statistika madVR-a preko slike: šta upravo radi"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "Sve postavke madVR-a, u njegovu prozoru"
+
+msgid "A name is needed"
+msgstr "Potreban je naziv"
+
+msgid "Another profile group has this name"
+msgstr "Druga grupa profila ima ovaj naziv"
+
+msgid "Another profile has this name"
+msgstr "Drugi profil ima ovaj naziv"
+
+msgid "Create profile group"
+msgstr "Napravi grupu profila"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "Odaberite stranice madVR-a koje trebaju imati više skupova vrijednosti"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "Sada aktivan. OK: postavke, dupliciraj ili izbriši"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK: aktiviraj, postavke, dupliciraj ili izbriši"
+
+msgid "Add profile"
+msgstr "Dodaj profil"
+
+msgid "Starts as a copy of the active profile"
+msgstr "Počinje kao kopija aktivnog profila"
+
+msgid "Auto select the profile"
+msgstr "Automatski odaberi profil"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "Prema pravilima dolje; ručna aktivacija profila to isključuje"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "Pravila automatskog odabira (mijenjaju se u prozoru madVR-a)"
+
+msgid "Pages in this group"
+msgstr "Stranice u ovoj grupi"
+
+msgid "Profile group name"
+msgstr "Naziv grupe profila"
+
+msgid "OK: another name"
+msgstr "OK: drugi naziv"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "Prečica na tastaturi za promjenu profila"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "Ponovno pritisnite OK za brisanje grupe i njezinih profila"
+
+msgid "Delete profile group"
+msgstr "Izbriši grupu profila"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "Stranice zadržavaju postavke aktivnog profila"
+
+msgid "Active now"
+msgstr "Sada aktivan"
+
+msgid "Activate this profile"
+msgstr "Aktiviraj ovaj profil"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "Umjesto odabira pravila, dok se automatski odabir opet ne uključi"
+
+msgid "madVR changes to it right away"
+msgstr "madVR odmah prelazi na njega"
+
+msgid "Keep this profile active"
+msgstr "Zadrži ovaj profil aktivnim"
+
+msgid "Its settings"
+msgstr "Njegove postavke"
+
+msgid "Changes show right away"
+msgstr "Promjene se odmah vide"
+
+msgid "Changes show when this profile is active"
+msgstr "Promjene se vide kad je ovaj profil aktivan"
+
+msgid "in madVR's window"
+msgstr "u prozoru madVR-a"
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Profile name"
+msgstr "Naziv profila"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK: drugi naziv; pravila ove grupe ga prate"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "Prečica na tastaturi za aktivaciju ovog profila"
+
+msgid "Command line when activated"
+msgstr "Komanda pri aktivaciji"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "Komandna linija koja se izvršava pri aktivaciji ovog profila"
+
+msgid "Command line when deactivated"
+msgstr "Komanda pri deaktivaciji"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "Komandna linija koja se izvršava pri deaktivaciji ovog profila"
+
+msgid "Duplicate profile"
+msgstr "Dupliciraj profil"
+
+msgid "Starts as a copy of this profile"
+msgstr "Počinje kao kopija ovog profila"
+
+msgid "Press OK again to delete this profile"
+msgstr "Ponovno pritisnite OK za brisanje ovog profila"
+
+msgid "Delete profile"
+msgstr "Izbriši profil"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "Pravila ove grupe ga koriste: promijenite ih u prozoru madVR-a"
+
+msgid "Its settings are lost"
+msgstr "Njegove se postavke gube"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "Zatim: naziv prvog profila, koji dobiva sadašnje postavke"
+
+msgid "A real keyboard can be used too"
+msgstr "Može se koristiti i prava tastatura"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "Program i njegove opcije. Pregledaj bira program; može se koristiti i prava tastatura"
+
+msgid "Type a name"
+msgstr "Upišite naziv"
+
+msgid "Movies"
+msgstr "Filmovi"
+
+msgid "TV series"
+msgstr "Serije"
+
+msgid "Sports"
+msgstr "Sport"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Day"
+msgstr "Dan"
+
+msgid "Night"
+msgstr "Noć"
+
+msgid "Best quality"
+msgstr "Najbolji kvalitet"
+
+msgid "Create profile group: which pages?"
+msgstr "Napravi grupu profila: koje stranice?"
+
+msgid "Name of the new profile"
+msgstr "Naziv novog profila"
+
+msgid "madVR  Profiles"
+msgstr "madVR  Profili"
+
+msgid "PLAYBACK"
+msgstr "REPRODUKCIJA"
+
+msgid "General"
+msgstr "Općenito"
+
+msgid "flush"
+msgstr "isprazni"
+
+msgid "enable"
+msgstr "uključi"
+
+msgid "disable"
+msgstr "isključi"
+
+msgid "Space"
+msgstr "Razmak"
+
+msgid "Delete"
+msgstr "Izbriši"

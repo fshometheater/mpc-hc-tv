@@ -3464,3 +3464,1431 @@ msgstr "madVR  抖动"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  色彩与伽马"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "madVR 没有设置统计信息的按键 (键盘快捷键 > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "madVR 也使用此键: %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "MPC-HC 也使用此键: %s"
+
+msgid "%d group"
+msgstr "组: %d"
+
+msgid "%d groups"
+msgstr "组: %d"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Browse"
+msgstr "浏览"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Programs"
+msgstr "程序"
+
+msgid "All files"
+msgstr "所有文件"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "madVR 未接受更改 - 未做任何更改"
+
+msgid "Profile %d"
+msgstr "配置文件 %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s 选择   OK 输入   返回 取消"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s 移动   %s%s 下一部分   OK %s   返回 退出"
+
+msgid "video"
+msgstr "视频"
+
+msgid "audio"
+msgstr "音频"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "帧率匹配: 显示器刷新率跟随影片"
+
+msgid "Goes back to the mode from before playback"
+msgstr "恢复到播放前的模式"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Direct3D 自身无法将其与 23.976 Hz 和 59.94 Hz 区分"
+
+msgid "Gamut"
+msgstr "色域"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "此颜色的 CIE 1931 x / y，在显示器上测得"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "告诉 madVR 显示器的设置，使颜色正确"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "忽略载入显卡的校准曲线，例如由 Windows 载入的"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "显示器校准到的原色 / 色域；madVR 将视频转换到它"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "显示器校准到的传递函数 / 伽马"
+
+msgid "The gamma the display is calibrated to"
+msgstr "显示器校准到的传递函数 / 伽马"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "如果支持，显示器会自行切换到 BT.2020"
+
+msgid "custom levels"
+msgstr "自定义范围"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "显示器期望的范围。设错时黑色发灰，或暗部细节消失"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "显示器显示为黑色的电平: PC 范围为 0，TV 范围为 16"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "显示器显示为白色的电平: PC 范围为 255，TV 范围为 235"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "面板每种颜色的真实位数；大多数情况自动即可"
+
+msgid "How 3D video is sent to this display"
+msgstr "3D 视频如何发送到此显示器"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "当 3D 视频的深度看起来相反时"
+
+msgid "IP control"
+msgstr "IP 控制"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "镜头移动时不会错过内容"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "关: 保持暂停，直到您按播放"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "平滑运动：刷新率与影片不符时混合帧"
+
+msgid "Makes edges sharper"
+msgstr "使边缘更锐利"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "使边缘更清晰；也会突出胶片颗粒"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "使明暗边缘的锐化强度均衡"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "使线条更细，例如用于动画或放大的视频"
+
+msgid "Brings out fine texture"
+msgstr "突出细微纹理"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "柔化放大后过硬的边缘"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "添加细微胶片颗粒，使放大的视频不那么平滑"
+
+msgid "A simple, fast sharpening filter"
+msgstr "简单快速的锐化滤镜"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "对柔和部分的锐化强于已经清晰的部分"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "防止锐化后的线条和边缘变粗"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "去除锐化在边缘周围留下的光晕"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "细化放大后的图像，使其更接近原图"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "关: 每次约 2x 放大后细化一次 (更好，但更慢)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "此侧遮幅遮住图像的多少"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "madVR 自己的消息，例如统计信息"
+
+msgid "How much the lens widens the picture"
+msgstr "镜头将图像加宽多少"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = 不变。通常最好在显示器上设置"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "将图像调整为下面所选的伽马 / 传递函数"
+
+msgid "Desired display gamma / transfer function"
+msgstr "期望的显示器伽马 / 传递函数"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "从暗到亮的曲线形状；通常为纯幂曲线"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "越高 = 中间调越暗；常用 2.20，暗室用 2.40"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "用于隔行视频，例如电视录像和 DVD"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "当 madVR 无法判断视频是否隔行时"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "madVR 通过画面区分胶片和视频"
+
+msgid "force film mode"
+msgstr "强制胶片模式"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "用于以隔行方式存储的电影和剧集: 恢复原始帧"
+
+msgid "force video mode"
+msgstr "强制视频模式"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "用于真正的隔行视频，例如体育和电视直播"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "平滑天空和其他渐变中可见的台阶"
+
+msgid "Default debanding strength"
+msgstr "默认去色带强度"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "越高去除的色带越多，但细节损失也越多"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "淡入淡出时色带最明显，因此有单独的强度"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "去除视频自带的边缘光晕；不建议用于动画"
+
+msgid "Not recommended for Anime"
+msgstr "不建议用于动画"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "去除高压缩视频的方块和涂抹；需要快速显卡"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "越高效果越好，GPU 占用也越高"
+
+msgid "Chroma = the color part of the picture"
+msgstr "色度 = 图像的颜色部分"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "仅在 NGU Sharp 本来就放大图像时"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "去除噪点和胶片颗粒；数值高也会损失细节"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "关 = madVR 的“None”: 简单舍入，不建议"
+
+msgid "Random Dithering"
+msgstr "随机抖动"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "噪点多，速度快，无抖动图案"
+
+msgid "Ordered Dithering"
+msgstr "有序抖动"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "误差扩散的快速替代"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "噪点中等，无抖动图案 (需要 DX11 GPU)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "噪点低，轻微抖动图案 (需要 DX11 GPU)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "降低亮度噪点，增加色度噪点"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "隐藏抖动图案，但主观上噪点更多"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "锐利或柔和，取决于下面的变体"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic: 越高越锐利，振铃越多。SoftCubic: 越高越柔和"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "4 taps 更锐利，振铃更多"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "锐利，但可能在边缘留下光晕 (振铃)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "类似 Lanczos: 稍柔和，振铃较少"
+
+msgid "Not recommended: blocky edges"
+msgstr "不建议: 边缘有方块感"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "最快，但柔和且边缘有锯齿"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "由显卡的视频逻辑完成；质量取决于驱动程序"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "边缘和斜线平滑，比 Lanczos 稍柔和"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "去除锐利缩放在边缘周围留下的光晕"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "边缘锐利干净，伪影少"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "根据更清晰的亮度部分重建颜色边缘"
+
+msgid "Processing done by GPU texture units"
+msgstr "由 GPU 纹理单元处理"
+
+msgid "Processing done by GPU video logic"
+msgstr "由 GPU 视频逻辑处理"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "由自定义像素着色器代码处理"
+
+msgid "old"
+msgstr "旧"
+
+msgid "soft"
+msgstr "柔和"
+
+msgid "sharp"
+msgstr "锐利"
+
+msgid "sharp AR"
+msgstr "锐利 AR"
+
+msgid "Higher is sharper"
+msgstr "越高越锐利"
+
+msgid "sharpness: 25"
+msgstr "锐度：25"
+
+msgid "sharpness: 50"
+msgstr "锐度：50"
+
+msgid "sharpness: 75"
+msgstr "锐度：75"
+
+msgid "sharpness: 100"
+msgstr "锐度：100"
+
+msgid "sharpness: 125"
+msgstr "锐度：125"
+
+msgid "sharpness: 150"
+msgstr "锐度：150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "madVR 最好的缩放: 干净锐利，但 GPU 占用最高"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - 质量：低"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - 质量：中"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - 质量：高"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - 质量：很高"
+
+msgid "Soft, low quality"
+msgstr "Soft - 质量：低"
+
+msgid "Soft, medium quality"
+msgstr "Soft - 质量：中"
+
+msgid "Soft, high quality"
+msgstr "Soft - 质量：高"
+
+msgid "Soft, very high quality"
+msgstr "Soft - 质量：很高"
+
+msgid "Standard, low quality"
+msgstr "Standard - 质量：低"
+
+msgid "Standard, medium quality"
+msgstr "Standard - 质量：中"
+
+msgid "Standard, high quality"
+msgstr "Standard - 质量：高"
+
+msgid "Standard, very high quality"
+msgstr "Standard - 质量：很高"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - 质量：低"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - 质量：中"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - 质量：高"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - 质量：很高"
+
+msgid "Activate SuperRes filter"
+msgstr "启用 SuperRes 滤镜"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "锐化颜色边缘，使其与亮度部分一致"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "干净自然的线条；隐藏片源的锯齿边缘"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "最柔和的 NGU: 用于有明显伪影的视频"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "介于 NGU Soft 和 NGU Sharp 之间: 锐利但不做作"
+
+msgid "The sharpest: for good, clean video"
+msgstr "最锐利: 用于优质、干净的视频"
+
+msgid "Upscaling"
+msgstr "放大"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "减少极亮和极暗边缘的振铃"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "仅当缩放倍数为 2.0x (或更大) 时"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "仅当缩放倍数为 1.5x (或更大) 时"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "仅当缩放倍数为 1.2x (或更大) 时"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "仅当缩放倍数为 4.0x (或更大) 时"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "仅当缩放倍数为 3.0x (或更大) 时"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "仅当缩放倍数为 2.4x (或更大) 时"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "如果加倍后的图像仍小于屏幕。AR = 带抗振铃滤镜"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "如果加倍后的图像大于屏幕。AR = 带抗振铃滤镜"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "将图像的宽和高加倍。2.0x: 例如 1080p 在 4K 显示器上"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "宽和高变为四倍。4.0x: 例如 540p 在 4K 显示器上"
+
+msgid "Algorithm quality"
+msgstr "算法质量"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "用于大屏幕上的小视频，例如 4K 显示器上的 SD"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "用于图像的颜色部分；需要亮度加倍为高或很高"
+
+msgid "Activate doubling / quadrupling"
+msgstr "启用加倍 / 四倍"
+
+msgid "Quadrupling"
+msgstr "四倍放大"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "如果还需要缩放"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "最大限度保留大图像的细节和锐度"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "越高越锐利；2D 比 1D 慢"
+
+msgid "1D - strength: 25%"
+msgstr "1D - 强度：25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - 强度：50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - 强度：75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - 强度：100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - 强度：25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - 强度：50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - 强度：75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - 强度：100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "保持细节的亮度正确，但可能增加振铃"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "用于 SSIM: 防止线条和边缘变粗"
+
+msgid "1 line"
+msgstr "1 行"
+
+msgid "2 lines"
+msgstr "2 行"
+
+msgid "3 lines"
+msgstr "3 行"
+
+msgid "5 lines"
+msgstr "5 行"
+
+msgid "7 lines"
+msgstr "7 行"
+
+msgid "10 lines"
+msgstr "10 行"
+
+msgid "15 lines"
+msgstr "15 行"
+
+msgid "25 lines"
+msgstr "25 行"
+
+msgid "50 lines"
+msgstr "50 行"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = 不损失任何画面；否则按此比例缩小黑边；100 % = 没有黑边"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "用于快速变化: 缩放至少保持这么久"
+
+msgid "after every change"
+msgstr "每次变化后"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "madVR 通知播放器的频率；否则在此时间内最多一次"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "将图像移到一侧，使两条黑边合为一条"
+
+msgid "4 lines"
+msgstr "4 行"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "只剩细黑边时，将图像稍微放大"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "排除检测到的黑边，使字幕和缩放以真实画面为准"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "可以提升性能，质量略有损失"
+
+msgid "Can visibly hurt the picture"
+msgstr "可能明显损害画面"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "开 = 更快，质量略有损失"
+
+msgid "Delay playback start until render queue is full"
+msgstr "延迟开始播放，直到渲染队列填满"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "开始时稍等片刻，使最初的帧不卡顿"
+
+msgid "Delay playback start after seeking, too"
+msgstr "跳转后也延迟播放"
+
+msgid "Waits the same way after every jump"
+msgstr "每次跳转后同样等待"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "启用窗口覆盖 (Windows 7 及更新版本)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "在硬件覆盖层中显示视频，而不是在桌面上"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "启用自动全屏独占模式"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "全屏时 madVR 接管整个屏幕，而不是在窗口中绘制"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "禁用桌面合成 (Vista 和 Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "仅在 Windows Vista 和 7 上有效"
+
+msgid "while media player is in fullscreen mode"
+msgstr "播放器全屏时"
+
+msgid "only in fullscreen mode"
+msgstr "仅全屏时"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "独占与窗口模式切换时"
+
+msgid "while madVR is in exclusive mode"
+msgstr "madVR 处于独占模式时"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "使用 Direct3D 11 呈现 (Windows 7 及更新版本)"
+
+msgid "Needed for 10bit output"
+msgstr "10 位输出需要此项"
+
+msgid "Present a frame for every VSync"
+msgstr "每个 VSync 呈现一帧"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "每次刷新都发送一帧，即使画面不变"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "使用单独的设备呈现 (Vista 及更新版本)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "可能有益或有害，取决于显卡；如不确定，请保持关闭"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "使用单独的设备进行 DXVA 处理 (Vista 及更新版本)"
+
+msgid "CPU queue size"
+msgstr "CPU 队列大小"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "预备的已解码帧；越多占用内存越多"
+
+msgid "GPU queue size"
+msgstr "GPU 队列大小"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "显卡上预备的帧；越多占用显存越多"
+
+msgid "Show seek bar"
+msgstr "显示进度条"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "madVR 自己的进度条，位于屏幕底部，供鼠标使用"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "延迟 3 秒切换到独占模式"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "进入全屏后，等待片刻再由 madVR 接管屏幕"
+
+msgid "Present several frames in advance"
+msgstr "提前呈现多帧"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "提前交付帧，短暂的延迟不会被看到"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "提前呈现多少帧"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "更多: 更不易丢帧。更少: 播放异常时可尝试"
+
+msgid "Number of backbuffers"
+msgstr "后台缓冲区数量"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "何时以及如何刷新 GPU (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... 中间渲染步骤之后"
+
+msgid "... after last render step"
+msgstr "... 最后渲染步骤之后"
+
+msgid "... after copy to backbuffer"
+msgstr "... 复制到后台缓冲区之后"
+
+msgid "... after D3D presentation"
+msgstr "... D3D 呈现之后"
+
+msgid "don't flush"
+msgstr "不刷新"
+
+msgid "flush & wait (sleep)"
+msgstr "刷新并等待 (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "刷新并等待 (循环)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "显卡必须完成工作的时间；如不确定，请保留 madVR 的默认值"
+
+msgid "Enable stereo 3d playback"
+msgstr "启用立体 3D 播放"
+
+msgid "Off = 3D films play in 2D"
+msgstr "关 = 3D 影片以 2D 播放"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "播放 2D 内容时: 所有显示器的 Windows 立体 3D"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "2D 影片开始时切换 Windows 的立体 3D 设置"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "播放 3D 内容时: 所有显示器的 Windows 立体 3D"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "3D 影片开始时切换 Windows 的立体 3D 设置"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "播放器关闭时恢复 Windows 立体 3D 设置"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "仅当上面两项设置之一开启时才有意义"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "以自定义缩放倍数截图"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "关 = 与屏幕上的视频一样大"
+
+msgid "100% view"
+msgstr "100% 视图"
+
+msgid "encoded video size"
+msgstr "编码视频大小"
+
+msgid "50% view"
+msgstr "50% 视图"
+
+msgid "200% view"
+msgstr "200% 视图"
+
+msgid "300% view"
+msgstr "300% 视图"
+
+msgid "400% view"
+msgstr "400% 视图"
+
+msgid "800% view"
+msgstr "800% 视图"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "使用高质量缩放 - 图像放大"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "截图时间充裕: 可用比播放时更好的算法"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp，添加少许颗粒"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard，添加少许颗粒"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias，添加少许颗粒"
+
+msgid "Don't draw OSD"
+msgstr "不绘制 OSD"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "不进行颜色和伽马处理、校准等"
+
+msgid "Don't draw subtitles"
+msgstr "不绘制字幕"
+
+msgid "Don't perform artifact removal processing"
+msgstr "不去除伪影"
+
+msgid "Don't perform image enhancement processing"
+msgstr "不进行图像增强"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "不进行放大细化"
+
+msgid "Don't execute custom shaders"
+msgstr "不执行自定义着色器"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "开 = 不出现在截图中；播放不受影响"
+
+msgid "Central measurement file folder"
+msgstr "集中的测量文件文件夹"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "将 madVR 的测量文件放在一个文件夹中，而不是每个视频旁边"
+
+msgid "Ignore all measurement files"
+msgstr "忽略所有测量文件"
+
+msgid "Plays as if no video had been measured"
+msgstr "按没有测量过任何视频来播放"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "仅当播放器有键盘焦点时使用"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "关 = 其他程序在前台时快捷键也有效"
+
+msgid "Create freeze report"
+msgstr "创建冻结报告"
+
+msgid "Open settings dialog"
+msgstr "打开设置窗口"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - 开 / 关"
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - 重置统计信息"
+
+msgid "Seekbar - toggle"
+msgstr "进度条 - 切换"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "进度条 - 显示 5 秒"
+
+msgid "Source"
+msgstr "片源"
+
+msgid "Output levels - toggle"
+msgstr "输出范围 - 切换"
+
+msgid "Source levels - toggle"
+msgstr "片源：范围 - 切换"
+
+msgid "Source black level - increase"
+msgstr "片源：黑电平 - 增加"
+
+msgid "Source black level - decrease"
+msgstr "片源：黑电平 - 减少"
+
+msgid "Source white level - increase"
+msgstr "片源：白电平 - 增加"
+
+msgid "Source white level - decrease"
+msgstr "片源：白电平 - 减少"
+
+msgid "Source brightness - increase"
+msgstr "片源：亮度 - 增加"
+
+msgid "Source brightness - decrease"
+msgstr "片源：亮度 - 减少"
+
+msgid "Source contrast - increase"
+msgstr "片源：对比度 - 增加"
+
+msgid "Source contrast - decrease"
+msgstr "片源：对比度 - 减少"
+
+msgid "Source saturation - increase"
+msgstr "片源：饱和度 - 增加"
+
+msgid "Source saturation - decrease"
+msgstr "片源：饱和度 - 减少"
+
+msgid "Source hue - increase"
+msgstr "片源：色相 - 增加"
+
+msgid "Source hue - decrease"
+msgstr "片源：色相 - 减少"
+
+msgid "Source color control - reset"
+msgstr "片源：颜色控制 - 重置"
+
+msgid "Source decoding matrix - toggle"
+msgstr "片源：解码矩阵 - 切换"
+
+msgid "Source primaries - toggle"
+msgstr "片源：色彩原色 - 切换"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "片源：色彩原色 - 设为“EBU/PAL”"
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "片源：色彩原色 - 设为“BT.709”"
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "片源：色彩原色 - 设为“SMPTE C”"
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "片源：色彩原色 - 设为“BT.2020”"
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "片源：色彩原色 - 设为“DCI-P3”"
+
+msgid "Processing"
+msgstr "处理"
+
+msgid "Deinterlacing - toggle"
+msgstr "去隔行 - 切换"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "去隔行：场序 - 切换"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "去隔行：内容类型 - 切换"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "去隔行：内容类型 - 设为“电影”"
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "去隔行：内容类型 - 设为“视频”"
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "去隔行：内容类型 - 设为“自动检测”"
+
+msgid "Debanding - toggle strength"
+msgstr "去色带：强度 - 切换"
+
+msgid "Debanding - toggle on/off"
+msgstr "去色带 - 开 / 关"
+
+msgid "Debanding custom settings - toggle"
+msgstr "去色带：自定义设置 - 切换"
+
+msgid "Deringing - toggle"
+msgstr "去振铃 - 切换"
+
+msgid "Deblocking - toggle"
+msgstr "去方块 - 切换"
+
+msgid "Deblocking strength - increase"
+msgstr "去方块：强度 - 增加"
+
+msgid "Deblocking strength - decrease"
+msgstr "去方块：强度 - 减少"
+
+msgid "Denoising - toggle"
+msgstr "降噪 - 切换"
+
+msgid "Denoising strength - increase"
+msgstr "降噪：强度 - 增加"
+
+msgid "Denoising strength - decrease"
+msgstr "降噪：强度 - 减少"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "期望的显示器伽马：曲线 - 切换"
+
+msgid "Desired display gamma value - increase"
+msgstr "期望的显示器伽马：数值 - 增加"
+
+msgid "Desired display gamma value - decrease"
+msgstr "期望的显示器伽马：数值 - 减少"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "自动全屏独占模式 - 启用"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "自动全屏独占模式 - 禁用"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "自动全屏独占模式 - 禁用 10 秒"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "平滑运动 - 启用"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "平滑运动 - 禁用"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "色度放大：算法 - 切换"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "色度放大：算法 - 设为“Nearest Neighbor”"
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "色度放大：算法 - 设为“Bilinear”"
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "色度放大：算法 - 设为“Cubic”"
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "色度放大：算法 - 设为“Lanczos”"
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "色度放大：算法 - 设为“Spline”"
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "色度放大：算法 - 设为“Jinc”"
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "色度放大：算法 - 设为“NGU”"
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "色度放大：算法参数 - 增加"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "色度放大：算法参数 - 减少"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "色度放大：抗振铃滤镜 - 开 / 关"
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "图像放大：算法 - 切换"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "图像放大：算法 - 设为“Nearest Neighbor”"
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "图像放大：算法 - 设为“Bilinear”"
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "图像放大：算法 - 设为“DXVA2”"
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "图像放大：算法 - 设为“Cubic”"
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "图像放大：算法 - 设为“Lanczos”"
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "图像放大：算法 - 设为“Spline”"
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "图像放大：算法 - 设为“Jinc”"
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "图像放大：算法参数 - 增加"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "图像放大：算法参数 - 减少"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "图像放大：抗振铃滤镜 - 开 / 关"
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "图像放大：在 S 形光中缩放 - 开 / 关"
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "图像缩小：算法 - 切换"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "图像缩小：算法 - 设为“Nearest Neighbor”"
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "图像缩小：算法 - 设为“Bilinear”"
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "图像缩小：算法 - 设为“DXVA2”"
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "图像缩小：算法 - 设为“Cubic”"
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "图像缩小：算法 - 设为“Lanczos”"
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "图像缩小：算法 - 设为“Spline”"
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "图像缩小：算法参数 - 增加"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "图像缩小：算法参数 - 减少"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "图像缩小：抗振铃滤镜 - 开 / 关"
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "图像缩小：在线性光中缩放 - 开 / 关"
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "显示模式切换 - 开 / 关"
+
+msgid "Display bitdepth - toggle"
+msgstr "显示器：位深 - 切换"
+
+msgid "Dithering - toggle on/off"
+msgstr "抖动 - 开 / 关"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "将视频顺时针旋转 90°"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "将视频逆时针旋转 90°"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - 开 / 关"
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT：分屏 - 开 / 关"
+
+msgid "Take raw screenshot"
+msgstr "截取原始画面"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "HDR 视频的显示方式: 色调映射，或直通到显示器"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "显示器校准到什么，使颜色正确"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "显示器的特性: 范围、位深、3D、投影机控制"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "刷新率与影片不符时混合帧"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "放大后锐化图像"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "缩放前以原始尺寸锐化图像"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "黑边: 检测、裁剪或放大去除"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "遮幅银幕、变形宽银幕镜头和镜头记忆"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "修复视频的缺陷: 色带、振铃、压缩、噪点"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "以较低分辨率存储的颜色部分如何放大"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "图像小于屏幕时如何放大"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "图像大于屏幕时如何缩小"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "隐藏舍入误差，使渐变保持平滑"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "此显示器的亮度、对比度、饱和度、色相和伽马"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "刷新率是否跟随影片，以及 madVR 可以使用哪些模式"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "在最不易察觉的地方节省 GPU"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "madVR 如何在屏幕上绘制，以及预备多少帧"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "用于窗口，以及独占模式关闭时的全屏"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "用于自动独占模式开启时的全屏 (常规设置)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "3D 影片，以及 Windows 的立体 3D 设置"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "用 madVR 截图的样子"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "madVR 的测量文件，用于 HDR 色调映射"
+
+msgid "Keys for madVR's own actions"
+msgstr "madVR 自身操作的按键"
+
+msgid "madVR  General settings"
+msgstr "madVR  常规设置"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  窗口模式"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  独占模式"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  立体 3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  截图"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  文件和文件夹"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  键盘快捷键"
+
+msgid "OK: set or clear the key"
+msgstr "OK: 设置或清除按键"
+
+msgid "madVR can't use this key"
+msgstr "madVR 无法使用此键"
+
+msgid "Press a key, OK clears it..."
+msgstr "按一个键，OK 清除..."
+
+msgid "Clear the folder"
+msgstr "清除文件夹"
+
+msgid "Measurement files are next to each video again"
+msgstr "测量文件重新放在每个视频旁边"
+
+msgid "Devices"
+msgstr "设备"
+
+msgid "General settings"
+msgstr "常规设置"
+
+msgid "Windowed mode"
+msgstr "窗口模式"
+
+msgid "Exclusive mode"
+msgstr "独占模式"
+
+msgid "Stereo 3d"
+msgstr "立体 3D"
+
+msgid "Screenshots"
+msgstr "截图"
+
+msgid "Configuration"
+msgstr "配置"
+
+msgid "Files & folders"
+msgstr "文件和文件夹"
+
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+msgid "Profiles"
+msgstr "配置文件"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "同一 madVR 页面的多组数值，由规则或手动选择"
+
+msgid "Statistics"
+msgstr "统计信息"
+
+msgid "No key set"
+msgstr "未设置按键"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "画面上的 madVR 统计信息: 它正在做什么"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "madVR 的所有设置，在其自己的窗口中"
+
+msgid "A name is needed"
+msgstr "需要名称"
+
+msgid "Another profile group has this name"
+msgstr "另一个配置文件组已使用此名称"
+
+msgid "Another profile has this name"
+msgstr "另一个配置文件已使用此名称"
+
+msgid "Create profile group"
+msgstr "创建配置文件组"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "选择要有多组数值的 madVR 页面"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "当前启用。OK: 其设置、复制或删除"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK: 启用、其设置、复制或删除"
+
+msgid "Add profile"
+msgstr "添加配置文件"
+
+msgid "Starts as a copy of the active profile"
+msgstr "以启用中的配置文件的副本开始"
+
+msgid "Auto select the profile"
+msgstr "自动选择配置文件"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "按下面的规则；手动启用配置文件会将其关闭"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "自动选择规则 (在 madVR 窗口中更改)"
+
+msgid "Pages in this group"
+msgstr "此组中的页面"
+
+msgid "Profile group name"
+msgstr "配置文件组名称"
+
+msgid "OK: another name"
+msgstr "OK: 换个名称"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "切换配置文件的快捷键"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "再按一次 OK 以删除该组及其配置文件"
+
+msgid "Delete profile group"
+msgstr "删除配置文件组"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "页面保留启用中的配置文件的设置"
+
+msgid "Active now"
+msgstr "当前启用"
+
+msgid "Activate this profile"
+msgstr "启用此配置文件"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "代替规则的选择，直到重新开启自动选择"
+
+msgid "madVR changes to it right away"
+msgstr "madVR 立即切换到它"
+
+msgid "Keep this profile active"
+msgstr "保持启用此配置文件"
+
+msgid "Its settings"
+msgstr "其设置"
+
+msgid "Changes show right away"
+msgstr "更改立即可见"
+
+msgid "Changes show when this profile is active"
+msgstr "此配置文件启用时可见更改"
+
+msgid "in madVR's window"
+msgstr "在 madVR 窗口中"
+
+msgid "Profile"
+msgstr "配置文件"
+
+msgid "Profile name"
+msgstr "配置文件名称"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK: 换个名称；此组的规则会随之更新"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "启用此配置文件的快捷键"
+
+msgid "Command line when activated"
+msgstr "启用时的命令行"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "此配置文件启用时执行的命令行"
+
+msgid "Command line when deactivated"
+msgstr "停用时的命令行"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "此配置文件停用时执行的命令行"
+
+msgid "Duplicate profile"
+msgstr "复制配置文件"
+
+msgid "Starts as a copy of this profile"
+msgstr "以此配置文件的副本开始"
+
+msgid "Press OK again to delete this profile"
+msgstr "再按一次 OK 以删除此配置文件"
+
+msgid "Delete profile"
+msgstr "删除配置文件"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "此组的规则正在使用它: 请在 madVR 窗口中更改"
+
+msgid "Its settings are lost"
+msgstr "其设置将丢失"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "接下来: 第一个配置文件的名称，它将获得当前设置"
+
+msgid "A real keyboard can be used too"
+msgstr "也可以使用实体键盘"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "程序及其选项。“浏览”用于选择程序；也可以使用实体键盘"
+
+msgid "Type a name"
+msgstr "输入名称"
+
+msgid "Movies"
+msgstr "电影"
+
+msgid "TV series"
+msgstr "电视剧"
+
+msgid "Sports"
+msgstr "体育"
+
+msgid "Anime"
+msgstr "动画"
+
+msgid "Day"
+msgstr "白天"
+
+msgid "Night"
+msgstr "夜晚"
+
+msgid "Best quality"
+msgstr "最佳质量"
+
+msgid "Create profile group: which pages?"
+msgstr "创建配置文件组: 哪些页面?"
+
+msgid "Name of the new profile"
+msgstr "新配置文件的名称"
+
+msgid "madVR  Profiles"
+msgstr "madVR  配置文件"
+
+msgid "PLAYBACK"
+msgstr "播放"
+
+msgid "General"
+msgstr "常规"
+
+msgid "flush"
+msgstr "刷新"
+
+msgid "enable"
+msgstr "启用"
+
+msgid "disable"
+msgstr "禁用"
+
+msgid "Space"
+msgstr "空格"
+
+msgid "Delete"
+msgstr "删除"

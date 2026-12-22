@@ -3464,3 +3464,1431 @@ msgstr "madVR  Ditheringas"
 
 msgid "madVR  Color & gamma"
 msgstr "madVR  Spalvos ir gama"
+
+msgid "madVR has no key for its statistics (Keyboard shortcuts > Debug OSD)"
+msgstr "madVR neturi klavišo statistikai (Spartieji klavišai > Debug OSD)"
+
+msgid "madVR uses this key too, for: %s"
+msgstr "madVR irgi naudoja šį klavišą: %s"
+
+msgid "MPC-HC uses this key too, for: %s"
+msgstr "MPC-HC irgi naudoja šį klavišą: %s"
+
+msgid "%d group"
+msgstr "Grupės: %d"
+
+msgid "%d groups"
+msgstr "Grupės: %d"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Browse"
+msgstr "Naršyti"
+
+msgid "Done"
+msgstr "Atlikta"
+
+msgid "Programs"
+msgstr "Programos"
+
+msgid "All files"
+msgstr "Visi failai"
+
+msgid "madVR didn't take the change - nothing was changed"
+msgstr "madVR nepriėmė pakeitimo - niekas nepakeista"
+
+msgid "Profile %d"
+msgstr "Profilis %d"
+
+msgid "%s%s%s pick   OK type   Back cancel"
+msgstr "%s%s%s rinktis   OK rašyti   Atgal atšaukti"
+
+msgid "%s move   %s%s next part   OK %s   Back return"
+msgstr "%s perkelti   %s%s kita dalis   OK %s   Atgal uždaryti"
+
+msgid "video"
+msgstr "Vaizdas"
+
+msgid "audio"
+msgstr "Garsas"
+
+msgid "Frame matching: the display's refresh rate follows the film"
+msgstr "Dažnio derinimas: ekrano atnaujinimas seka filmą"
+
+msgid "Goes back to the mode from before playback"
+msgstr "Grįžta į režimą, buvusį prieš atkūrimą"
+
+msgid "Direct3D can't tell them from 23.976Hz and 59.94Hz on its own"
+msgstr "Direct3D pats neatskiria jų nuo 23,976 Hz ir 59,94 Hz"
+
+msgid "Gamut"
+msgstr "Spalvų gama"
+
+msgid "CIE 1931 x / y of this color, as measured on the display"
+msgstr "CIE 1931 x / y šiai spalvai, išmatuota ekrane"
+
+msgid "Tells madVR what the display is set to, so the colors come out right"
+msgstr "Pasako madVR, kaip nustatytas ekranas, kad spalvos būtų teisingos"
+
+msgid "Ignores calibration curves loaded into the graphics card, e.g. by Windows"
+msgstr "Nepaiso į vaizdo plokštę įkeltų kalibravimo kreivių, pvz., iš „Windows“"
+
+msgid "The primaries / gamut the display is calibrated to; madVR converts the video to it"
+msgstr "Pirminės spalvos / gama, pagal kurias kalibruotas ekranas; madVR į jas perskaičiuoja vaizdą"
+
+msgid "The transfer function / gamma the display is calibrated to"
+msgstr "Perdavimo funkcija / gama, pagal kurią kalibruotas ekranas"
+
+msgid "The gamma the display is calibrated to"
+msgstr "Perdavimo funkcija / gama, pagal kurią kalibruotas ekranas"
+
+msgid "The display then switches to BT.2020 by itself, if it can"
+msgstr "Tada ekranas pats persijungia į BT.2020, jei gali"
+
+msgid "custom levels"
+msgstr "savi lygiai"
+
+msgid "What the display expects. Wrong: black looks gray, or dark detail disappears"
+msgstr "Ko tikisi ekranas. Neteisingai: juoda atrodo pilka arba dingsta tamsios detalės"
+
+msgid "The level the display shows as black: 0 for PC levels, 16 for TV levels"
+msgstr "Lygis, kurį ekranas rodo kaip juodą: 0 kompiuterio lygiams, 16 TV lygiams"
+
+msgid "The level the display shows as white: 255 for PC levels, 235 for TV levels"
+msgstr "Lygis, kurį ekranas rodo kaip baltą: 255 kompiuterio lygiams, 235 TV lygiams"
+
+msgid "The bits per color the display's panel really has; auto is right for most"
+msgstr "Tikrasis ekrano bitų skaičius spalvai; automatinis tinka daugumai"
+
+msgid "How 3D video is sent to this display"
+msgstr "Kaip 3D vaizdas siunčiamas į šį ekraną"
+
+msgid "If the depth of 3D video looks inside out"
+msgstr "Jei 3D vaizdo gylis atrodo išvirkščias"
+
+msgid "IP control"
+msgstr "Valdymas per IP"
+
+msgid "So nothing is missed while the lens moves"
+msgstr "Kad nieko nepraleistumėte, kol juda objektyvas"
+
+msgid "Off: playback stays paused until you press play"
+msgstr "Išj.: atkūrimas lieka pristabdytas, kol paspausite leisti"
+
+msgid "Smooth motion frame rate conversion: blends frames when the refresh rate doesn't fit the film"
+msgstr "Sklandus judesys: Sulieja kadrus, kai atnaujinimo dažnis netinka filmui"
+
+msgid "Makes edges sharper"
+msgstr "Paryškina kraštus"
+
+msgid "Makes edges crisper; also brings out film grain"
+msgstr "Padaro kraštus raiškesnius; išryškina ir juostos grūdėtumą"
+
+msgid "Evens out how strongly bright and dark edges are sharpened"
+msgstr "Suvienodina šviesių ir tamsių kraštų ryškinimo stiprumą"
+
+msgid "Makes lines thinner, e.g. for Anime or enlarged video"
+msgstr "Suplonina linijas, pvz., anime ar padidintame vaizde"
+
+msgid "Brings out fine texture"
+msgstr "Išryškina smulkią tekstūrą"
+
+msgid "Softens edges that look too hard after upscaling"
+msgstr "Sušvelnina kraštus, kurie po didinimo per kieti"
+
+msgid "Adds fine film grain, so upscaled video looks less smooth"
+msgstr "Prideda smulkaus grūdėtumo, kad padidintas vaizdas nebūtų toks glotnus"
+
+msgid "A simple, fast sharpening filter"
+msgstr "Paprastas, greitas ryškinimo filtras"
+
+msgid "Sharpens soft parts more than parts that are already sharp"
+msgstr "Minkštas vietas ryškina labiau nei jau ryškias"
+
+msgid "Keeps sharpened lines and edges from getting thicker"
+msgstr "Neleidžia paryškintoms linijoms ir kraštams storėti"
+
+msgid "Removes the halos sharpening leaves around edges"
+msgstr "Pašalina aureoles, kurias ryškinimas palieka aplink kraštus"
+
+msgid "Refines the upscaled picture so it matches the original more closely"
+msgstr "Patikslina padidintą vaizdą, kad jis labiau atitiktų originalą"
+
+msgid "Off: refine the image after every ~2x upscaling step (better, but slower)"
+msgstr "Išj.: tikslinti po kiekvieno ~2x didinimo žingsnio (geriau, bet lėčiau)"
+
+msgid "How much of the picture the mask covers on this side"
+msgstr "Kiek vaizdo kaukė uždengia šioje pusėje"
+
+msgid "madVR's own messages, e.g. its statistics"
+msgstr "Paties madVR pranešimai, pvz., statistika"
+
+msgid "How much the lens widens the picture"
+msgstr "Kiek objektyvas praplečia vaizdą"
+
+msgid "0 = unchanged. Usually better set on the display itself"
+msgstr "0 = nepakeista. Paprastai geriau nustatyti pačiame ekrane"
+
+msgid "Changes the picture to the display gamma / transfer function picked below"
+msgstr "Pritaiko vaizdą prie žemiau pasirinktos gamos / perdavimo funkcijos"
+
+msgid "Desired display gamma / transfer function"
+msgstr "Norima ekrano gama / perdavimo funkcija"
+
+msgid "The shape of the curve from dark to bright; pure power curve is the usual one"
+msgstr "Kreivės forma nuo tamsaus iki šviesaus; įprasta gryna laipsninė kreivė"
+
+msgid "Higher = darker midtones; 2.20 is common, 2.40 for a dark room"
+msgstr "Didesnė = tamsesni viduriniai tonai; įprasta 2,20, tamsiam kambariui 2,40"
+
+msgid "For interlaced video, such as TV recordings and DVDs"
+msgstr "Persipynusiam vaizdui, pvz., TV įrašams ir DVD"
+
+msgid "When madVR can't tell whether the video is interlaced"
+msgstr "Kai madVR negali nustatyti, ar vaizdas persipynęs"
+
+msgid "madVR looks at the video to tell film from video"
+msgstr "madVR pagal vaizdą atskiria filmą nuo video"
+
+msgid "force film mode"
+msgstr "priverstinis filmo režimas"
+
+msgid "For movies and series stored as interlaced video: gets the original frames back"
+msgstr "Persipynusiai įrašytiems filmams ir serialams: grąžina pradinius kadrus"
+
+msgid "force video mode"
+msgstr "priverstinis video režimas"
+
+msgid "For real interlaced video, such as sports and live TV"
+msgstr "Tikrai persipynusiam vaizdui, pvz., sportui ir tiesioginei TV"
+
+msgid "Smooths visible steps in skies and other soft gradients"
+msgstr "Išlygina matomus laiptelius danguje ir kituose perėjimuose"
+
+msgid "Default debanding strength"
+msgstr "Numatytasis juostų šalinimo stiprumas"
+
+msgid "Higher removes more banding, but also more fine detail"
+msgstr "Didesnis pašalina daugiau juostų, bet ir daugiau smulkių detalių"
+
+msgid "Fades show banding the most, so they have their own strength"
+msgstr "Juostos labiausiai matomos blunkant, todėl čia atskiras stiprumas"
+
+msgid "Removes halos around edges that are part of the video; not recommended for Anime"
+msgstr "Pašalina aureoles aplink kraštus, esančias pačiame vaizde; nerekomenduojama anime"
+
+msgid "Not recommended for Anime"
+msgstr "Nerekomenduojama anime"
+
+msgid "Removes blocks and smearing of strongly compressed video; needs a fast graphics card"
+msgstr "Pašalina stipriai suglaudinto vaizdo blokus ir suliejimą; reikia greitos vaizdo plokštės"
+
+msgid "Higher looks better and takes more GPU power"
+msgstr "Didesnė atrodo geriau ir labiau apkrauna GPU"
+
+msgid "Chroma = the color part of the picture"
+msgstr "Chroma = spalvinė vaizdo dalis"
+
+msgid "Only while NGU Sharp enlarges the picture anyway"
+msgstr "Tik kai NGU Sharp ir taip didina vaizdą"
+
+msgid "Removes noise and film grain; high values also cost fine detail"
+msgstr "Pašalina triukšmą ir grūdėtumą; didelės vertės kainuoja ir smulkias detales"
+
+msgid "Off = madVR's \"None\": simple rounding, not recommended"
+msgstr "Išj. = madVR „None“: paprastas apvalinimas, nerekomenduojama"
+
+msgid "Random Dithering"
+msgstr "Atsitiktinis ditheringas"
+
+msgid "Noisy, fast, no dither patterns"
+msgstr "Triukšmingas, greitas, be ditheringo raštų"
+
+msgid "Ordered Dithering"
+msgstr "Tvarkingas ditheringas"
+
+msgid "Fast alternative to Error Diffusion"
+msgstr "Greita klaidos sklaidos alternatyva"
+
+msgid "Mid noise level, no dither patterns (requires DX11 GPU)"
+msgstr "Vidutinis triukšmas, be ditheringo raštų (reikia DX11 GPU)"
+
+msgid "Low noise level, mild dither patterns (requires DX11 GPU)"
+msgstr "Mažas triukšmas, švelnūs ditheringo raštai (reikia DX11 GPU)"
+
+msgid "Lowers luma noise, increases chroma noise"
+msgstr "Mažina luma triukšmą, didina chroma triukšmą"
+
+msgid "Hides dither patterns, but subjectively increases noise"
+msgstr "Paslepia ditheringo raštus, bet atrodo triukšmingiau"
+
+msgid "Sharp or soft, depending on the variant below"
+msgstr "Ryškus arba švelnus, pagal žemiau esantį variantą"
+
+msgid "Bicubic: higher is sharper, with more ringing. SoftCubic: higher is softer"
+msgstr "Bicubic: didesnis – ryškiau, su daugiau „ringing“. SoftCubic: didesnis – švelniau"
+
+msgid "4 taps is sharper, with more ringing"
+msgstr "4 taps ryškesnis, su daugiau „ringing“"
+
+msgid "Sharp, but can leave halos around edges (ringing)"
+msgstr "Ryškus, bet gali palikti aureoles aplink kraštus („ringing“)"
+
+msgid "3 taps"
+msgstr "3 taps"
+
+msgid "4 taps"
+msgstr "4 taps"
+
+msgid "Like Lanczos: a little softer, with less ringing"
+msgstr "Kaip Lanczos: kiek švelnesnis, mažiau „ringing“"
+
+msgid "Not recommended: blocky edges"
+msgstr "Nerekomenduojama: kampuoti kraštai"
+
+msgid "The fastest, but soft and with jagged edges"
+msgstr "Greičiausias, bet švelnus ir dantytais kraštais"
+
+msgid "Done by the graphics card's video logic; the quality depends on its driver"
+msgstr "Atlieka vaizdo plokštės vaizdo logika; kokybė priklauso nuo tvarkyklės"
+
+msgid "Smooth edges and diagonal lines, a little softer than Lanczos"
+msgstr "Lygūs kraštai ir įstrižos linijos, kiek švelnesnis už Lanczos"
+
+msgid "Removes the halos sharp scaling leaves around edges"
+msgstr "Pašalina aureoles, kurias ryškus mastelio keitimas palieka aplink kraštus"
+
+msgid "Sharp, clean edges with few artifacts"
+msgstr "Ryškūs, švarūs kraštai, mažai defektų"
+
+msgid "Rebuilds the color edges from the sharper brightness part of the picture"
+msgstr "Atkuria spalvų kraštus iš ryškesnės šviesumo dalies"
+
+msgid "Processing done by GPU texture units"
+msgstr "Apdoroja GPU tekstūrų blokai"
+
+msgid "Processing done by GPU video logic"
+msgstr "Apdoroja GPU vaizdo logika"
+
+msgid "Processing done by custom pixel shader code"
+msgstr "Apdoroja savas šešėliavimo kodas"
+
+msgid "old"
+msgstr "senas"
+
+msgid "soft"
+msgstr "švelnus"
+
+msgid "sharp"
+msgstr "ryškus"
+
+msgid "sharp AR"
+msgstr "ryškus AR"
+
+msgid "Higher is sharper"
+msgstr "Didesnis – ryškiau"
+
+msgid "sharpness: 25"
+msgstr "Ryškumas (aštrumas): 25"
+
+msgid "sharpness: 50"
+msgstr "Ryškumas (aštrumas): 50"
+
+msgid "sharpness: 75"
+msgstr "Ryškumas (aštrumas): 75"
+
+msgid "sharpness: 100"
+msgstr "Ryškumas (aštrumas): 100"
+
+msgid "sharpness: 125"
+msgstr "Ryškumas (aštrumas): 125"
+
+msgid "sharpness: 150"
+msgstr "Ryškumas (aštrumas): 150"
+
+msgid "madVR's best scaling: clean and sharp, but takes the most GPU power"
+msgstr "Geriausias madVR mastelio keitimas: švarus ir ryškus, bet labiausiai apkrauna GPU"
+
+msgid "Anti-Alias, low quality"
+msgstr "Anti-Alias - Kokybė: žemas"
+
+msgid "Anti-Alias, medium quality"
+msgstr "Anti-Alias - Kokybė: vidutinis"
+
+msgid "Anti-Alias, high quality"
+msgstr "Anti-Alias - Kokybė: aukštas"
+
+msgid "Anti-Alias, very high quality"
+msgstr "Anti-Alias - Kokybė: labai didelis"
+
+msgid "Soft, low quality"
+msgstr "Soft - Kokybė: žemas"
+
+msgid "Soft, medium quality"
+msgstr "Soft - Kokybė: vidutinis"
+
+msgid "Soft, high quality"
+msgstr "Soft - Kokybė: aukštas"
+
+msgid "Soft, very high quality"
+msgstr "Soft - Kokybė: labai didelis"
+
+msgid "Standard, low quality"
+msgstr "Standard - Kokybė: žemas"
+
+msgid "Standard, medium quality"
+msgstr "Standard - Kokybė: vidutinis"
+
+msgid "Standard, high quality"
+msgstr "Standard - Kokybė: aukštas"
+
+msgid "Standard, very high quality"
+msgstr "Standard - Kokybė: labai didelis"
+
+msgid "Sharp, low quality"
+msgstr "Sharp - Kokybė: žemas"
+
+msgid "Sharp, medium quality"
+msgstr "Sharp - Kokybė: vidutinis"
+
+msgid "Sharp, high quality"
+msgstr "Sharp - Kokybė: aukštas"
+
+msgid "Sharp, very high quality"
+msgstr "Sharp - Kokybė: labai didelis"
+
+msgid "Activate SuperRes filter"
+msgstr "Įjungti SuperRes filtrą"
+
+msgid "Sharpens the color edges to match the brightness part of the picture"
+msgstr "Paryškina spalvų kraštus, kad atitiktų šviesumo dalį"
+
+msgid "Clean, natural lines; hides jagged edges of the source"
+msgstr "Švarios, natūralios linijos; paslepia dantytus šaltinio kraštus"
+
+msgid "The softest NGU: for video with visible artifacts"
+msgstr "Švelniausias NGU: vaizdui su matomais defektais"
+
+msgid "Between NGU Soft and NGU Sharp: sharp, but not artificial"
+msgstr "Tarp NGU Soft ir NGU Sharp: ryškus, bet ne dirbtinis"
+
+msgid "The sharpest: for good, clean video"
+msgstr "Ryškiausias: geram, švariam vaizdui"
+
+msgid "Upscaling"
+msgstr "Didinimas"
+
+msgid "Less ringing at very bright and very dark edges"
+msgstr "Mažiau „ringing“ labai šviesiuose ir labai tamsiuose kraštuose"
+
+msgid "only if scaling factor is 2.0x (or bigger)"
+msgstr "tik jei mastelis yra 2.0x (arba didesnis)"
+
+msgid "only if scaling factor is 1.5x (or bigger)"
+msgstr "tik jei mastelis yra 1.5x (arba didesnis)"
+
+msgid "only if scaling factor is 1.2x (or bigger)"
+msgstr "tik jei mastelis yra 1.2x (arba didesnis)"
+
+msgid "only if scaling factor is 4.0x (or bigger)"
+msgstr "tik jei mastelis yra 4.0x (arba didesnis)"
+
+msgid "only if scaling factor is 3.0x (or bigger)"
+msgstr "tik jei mastelis yra 3.0x (arba didesnis)"
+
+msgid "only if scaling factor is 2.4x (or bigger)"
+msgstr "tik jei mastelis yra 2.4x (arba didesnis)"
+
+msgid "If the doubled picture is still too small for the screen. AR = with anti-ringing filter"
+msgstr "Jei padvigubintas vaizdas ekranui dar per mažas. AR = su „ringing“ filtru"
+
+msgid "If the doubled picture is too big for the screen. AR = with anti-ringing filter"
+msgstr "Jei padvigubintas vaizdas ekranui per didelis. AR = su „ringing“ filtru"
+
+msgid "Doubles the width and height of the picture. 2.0x: e.g. 1080p on a 4K display"
+msgstr "Padvigubina vaizdo plotį ir aukštį. 2.0x: pvz., 1080p 4K ekrane"
+
+msgid "Four times the width and height. 4.0x: e.g. 540p on a 4K display"
+msgstr "Keturis kartus didesnis plotis ir aukštis. 4.0x: pvz., 540p 4K ekrane"
+
+msgid "Algorithm quality"
+msgstr "Algoritmo kokybė"
+
+msgid "For small video on a big screen, e.g. SD on a 4K display"
+msgstr "Mažam vaizdui dideliame ekrane, pvz., SD 4K ekrane"
+
+msgid "For the color part of the picture; needs luma doubling at high or very high"
+msgstr "Spalvinei vaizdo daliai; reikia aukšto arba labai aukšto luma dvigubinimo"
+
+msgid "Activate doubling / quadrupling"
+msgstr "Įjungti dvigubinimą / keturgubinimą"
+
+msgid "Quadrupling"
+msgstr "Keturgubinimas"
+
+msgid "If any (more) scaling needs to be done"
+msgstr "Jei (dar) reikia keisti mastelį"
+
+msgid "Keeps the most detail and sharpness of the bigger picture"
+msgstr "Išsaugo daugiausia didesnio vaizdo detalių ir ryškumo"
+
+msgid "Higher is sharper; 2D is slower than 1D"
+msgstr "Didesnis – ryškiau; 2D lėtesnis nei 1D"
+
+msgid "1D - strength: 25%"
+msgstr "1D - Stiprumas: 25%"
+
+msgid "1D - strength: 50%"
+msgstr "1D - Stiprumas: 50%"
+
+msgid "1D - strength: 75%"
+msgstr "1D - Stiprumas: 75%"
+
+msgid "1D - strength: 100%"
+msgstr "1D - Stiprumas: 100%"
+
+msgid "2D - strength: 25%"
+msgstr "2D - Stiprumas: 25%"
+
+msgid "2D - strength: 50%"
+msgstr "2D - Stiprumas: 50%"
+
+msgid "2D - strength: 75%"
+msgstr "2D - Stiprumas: 75%"
+
+msgid "2D - strength: 100%"
+msgstr "2D - Stiprumas: 100%"
+
+msgid "Keeps the brightness of fine detail right, but can add ringing"
+msgstr "Išlaiko teisingą smulkių detalių šviesumą, bet gali pridėti „ringing“"
+
+msgid "For SSIM: keeps lines and edges from getting thicker"
+msgstr "Skirta SSIM: neleidžia linijoms ir kraštams storėti"
+
+msgid "1 line"
+msgstr "1 eilutė"
+
+msgid "2 lines"
+msgstr "2 eilutės"
+
+msgid "3 lines"
+msgstr "3 eilutės"
+
+msgid "5 lines"
+msgstr "5 eilutės"
+
+msgid "7 lines"
+msgstr "7 eilutės"
+
+msgid "10 lines"
+msgstr "10 eilučių"
+
+msgid "15 lines"
+msgstr "15 eilučių"
+
+msgid "25 lines"
+msgstr "25 eilutės"
+
+msgid "50 lines"
+msgstr "50 eilučių"
+
+msgid "0 % = doesn't lose any image content; else reduces black bar size by this much; 100 % = doesn't show any black bars"
+msgstr "0 % = neprarandama jokio vaizdo; kitaip tiek sumažina juodas juostas; 100 % = be juodų juostų"
+
+msgid "For quick changes: the zoom stays the same for at least this long"
+msgstr "Greitiems pokyčiams: mastelis nesikeičia bent tiek laiko"
+
+msgid "after every change"
+msgstr "po kiekvieno pokyčio"
+
+msgid "How often madVR tells the player; else no more than once in this time"
+msgstr "Kaip dažnai madVR praneša grotuvui; kitaip ne dažniau kaip kartą per šį laiką"
+
+msgid "Moves the picture to one edge, so both bars become one"
+msgstr "Pastumia vaizdą prie vieno krašto, kad abi juostos taptų viena"
+
+msgid "4 lines"
+msgstr "4 eilutės"
+
+msgid "Enlarges the picture a little when only thin bars are left"
+msgstr "Šiek tiek padidina vaizdą, kai lieka tik plonos juostos"
+
+msgid "Leaves detected bars out, so subtitles and zoom go by the real picture"
+msgstr "Neskaičiuoja rastų juostų, kad subtitrai ir mastelis sektų tikrą vaizdą"
+
+msgid "These may give a performance advantage for a small loss in quality"
+msgstr "Jos gali paspartinti darbą su nedideliu kokybės praradimu"
+
+msgid "Can visibly hurt the picture"
+msgstr "Gali matomai pabloginti vaizdą"
+
+msgid "On = faster, for a small loss in quality"
+msgstr "Įj. = greičiau, su nedideliu kokybės praradimu"
+
+msgid "Delay playback start until render queue is full"
+msgstr "Atidėti pradžią, kol užsipildys atvaizdavimo eilė"
+
+msgid "Waits a moment at the start, so the first frames don't stutter"
+msgstr "Pradžioje truputį palaukia, kad pirmi kadrai netrūkčiotų"
+
+msgid "Delay playback start after seeking, too"
+msgstr "Atidėti pradžią ir po prasukimo"
+
+msgid "Waits the same way after every jump"
+msgstr "Taip pat palaukia po kiekvieno šuolio"
+
+msgid "Enable windowed overlay (Windows 7 and newer)"
+msgstr "Įjungti langinę perdangą (Windows 7 ir naujesnės)"
+
+msgid "Shows the video in a hardware overlay instead of on the desktop"
+msgstr "Rodo vaizdą aparatinėje perdangoje, o ne darbalaukyje"
+
+msgid "Enable automatic fullscreen exclusive mode"
+msgstr "Įjungti automatinį išskirtinį viso ekrano režimą"
+
+msgid "In fullscreen, madVR takes over the whole screen instead of drawing in a window"
+msgstr "Visame ekrane madVR perima visą ekraną, o ne piešia lange"
+
+msgid "Disable desktop composition (Vista and Windows 7)"
+msgstr "Išjungti darbalaukio kompoziciją (Vista ir Windows 7)"
+
+msgid "Only does something on Windows Vista and 7"
+msgstr "Veikia tik Windows Vista ir 7"
+
+msgid "while media player is in fullscreen mode"
+msgstr "kol grotuvas visame ekrane"
+
+msgid "only in fullscreen mode"
+msgstr "tik visame ekrane"
+
+msgid "during exclusive - windowed mode switch"
+msgstr "keičiant išskirtinį ir lango režimą"
+
+msgid "while madVR is in exclusive mode"
+msgstr "kol madVR išskirtiniame režime"
+
+msgid "Use Direct3D 11 for presentation (Windows 7 and newer)"
+msgstr "Naudoti Direct3D 11 pateikimui (Windows 7 ir naujesnės)"
+
+msgid "Needed for 10bit output"
+msgstr "Reikia 10 bitų išvesčiai"
+
+msgid "Present a frame for every VSync"
+msgstr "Pateikti kadrą per kiekvieną VSync"
+
+msgid "Sends the display a frame at every refresh, also when the picture stays the same"
+msgstr "Siunčia kadrą per kiekvieną atnaujinimą, net jei vaizdas nesikeičia"
+
+msgid "Use a separate device for presentation (Vista and newer)"
+msgstr "Naudoti atskirą įrenginį pateikimui (Vista ir naujesnės)"
+
+msgid "Can help or hurt, depending on the graphics card; if in doubt, leave it off"
+msgstr "Gali padėti arba pakenkti, pagal vaizdo plokštę; jei abejojate, palikite išjungtą"
+
+msgid "Use a separate device for DXVA processing (Vista and newer)"
+msgstr "Naudoti atskirą įrenginį DXVA apdorojimui (Vista ir naujesnės)"
+
+msgid "CPU queue size"
+msgstr "CPU eilės dydis"
+
+msgid "Decoded frames kept ready; more needs more memory"
+msgstr "Paruošti dekoduoti kadrai; daugiau – daugiau atminties"
+
+msgid "GPU queue size"
+msgstr "GPU eilės dydis"
+
+msgid "Frames kept ready on the graphics card; more needs more video memory"
+msgstr "Vaizdo plokštėje paruošti kadrai; daugiau – daugiau vaizdo atminties"
+
+msgid "Show seek bar"
+msgstr "Rodyti prasukimo juostą"
+
+msgid "madVR's own seek bar at the bottom of the screen, for the mouse"
+msgstr "Paties madVR juosta ekrano apačioje, pelei"
+
+msgid "Delay switch to exclusive mode by 3 seconds"
+msgstr "Atidėti perėjimą į išskirtinį režimą 3 sekundėmis"
+
+msgid "Waits after going fullscreen before madVR takes over the screen"
+msgstr "Įjungus visą ekraną palaukia, kol madVR jį perims"
+
+msgid "Present several frames in advance"
+msgstr "Pateikti kelis kadrus iš anksto"
+
+msgid "Frames are handed over early, so a short delay isn't seen"
+msgstr "Kadrai perduodami anksčiau, todėl trumpas vėlavimas nematomas"
+
+msgid "How many video frames shall be presented in advance"
+msgstr "Kiek kadrų pateikti iš anksto"
+
+msgid "More: safer against dropped frames. Fewer: try it if playback has glitches"
+msgstr "Daugiau: saugiau nuo praleistų kadrų. Mažiau: bandykite, jei stringa"
+
+msgid "Number of backbuffers"
+msgstr "Backbufferių skaičius"
+
+msgid "When and how shall the GPU be flushed"
+msgstr "Kada ir kaip ištuštinti GPU (flush)"
+
+msgid "... after intermediate render steps"
+msgstr "... po tarpinių atvaizdavimo žingsnių"
+
+msgid "... after last render step"
+msgstr "... po paskutinio atvaizdavimo žingsnio"
+
+msgid "... after copy to backbuffer"
+msgstr "... po kopijavimo į backbufferį"
+
+msgid "... after D3D presentation"
+msgstr "... po D3D pateikimo"
+
+msgid "don't flush"
+msgstr "netuštinti"
+
+msgid "flush & wait (sleep)"
+msgstr "ištuštinti ir laukti (sleep)"
+
+msgid "flush & wait (loop)"
+msgstr "ištuštinti ir laukti (ciklas)"
+
+msgid "When the graphics card has to finish its work; if in doubt, keep madVR's default"
+msgstr "Kada vaizdo plokštė turi baigti darbą; jei abejojate, palikite madVR numatytąją"
+
+msgid "Enable stereo 3d playback"
+msgstr "Įjungti stereo 3D atkūrimą"
+
+msgid "Off = 3D films play in 2D"
+msgstr "Išj. = 3D filmai rodomi 2D"
+
+msgid "When playing 2d content: os stereo 3d support for all displays"
+msgstr "Leidžiant 2D: „Windows“ stereo 3D visiems ekranams"
+
+msgid "Switches Windows' own stereo 3D setting when a 2D film starts"
+msgstr "Perjungia „Windows“ stereo 3D nustatymą, kai prasideda 2D filmas"
+
+msgid "When playing 3d content: os stereo 3d support for all displays"
+msgstr "Leidžiant 3D: „Windows“ stereo 3D visiems ekranams"
+
+msgid "Switches Windows' own stereo 3D setting when a 3D film starts"
+msgstr "Perjungia „Windows“ stereo 3D nustatymą, kai prasideda 3D filmas"
+
+msgid "Restore os stereo 3d settings when media player is closed"
+msgstr "Atkurti „Windows“ stereo 3D uždarius grotuvą"
+
+msgid "Only matters with one of the two settings above on"
+msgstr "Svarbu tik tada, kai įjungtas vienas iš dviejų nustatymų viršuje"
+
+msgid "Create screenshots with a custom zoom factor"
+msgstr "Kurti ekrano nuotraukas su savu masteliu"
+
+msgid "Off = as big as the video is on the screen"
+msgstr "Išj. = tokio dydžio kaip vaizdas ekrane"
+
+msgid "100% view"
+msgstr "rodinys 100%"
+
+msgid "encoded video size"
+msgstr "koduoto vaizdo dydis"
+
+msgid "50% view"
+msgstr "rodinys 50%"
+
+msgid "200% view"
+msgstr "rodinys 200%"
+
+msgid "300% view"
+msgstr "rodinys 300%"
+
+msgid "400% view"
+msgstr "rodinys 400%"
+
+msgid "800% view"
+msgstr "rodinys 800%"
+
+msgid "Use high quality scaling algos - image upscaling"
+msgstr "Naudoti aukštos kokybės mastelio keitimą - Vaizdo didinimas"
+
+msgid "Screenshots have time: a better algorithm than for playback"
+msgstr "Nuotraukoms yra laiko: geresnis algoritmas nei atkuriant"
+
+msgid "NGU Sharp with some added grain"
+msgstr "NGU Sharp su trupučiu grūdėtumo"
+
+msgid "NGU Standard with some added grain"
+msgstr "NGU Standard su trupučiu grūdėtumo"
+
+msgid "NGU Anti-Alias with some added grain"
+msgstr "NGU Anti-Alias su trupučiu grūdėtumo"
+
+msgid "Don't draw OSD"
+msgstr "Nepiešti OSD"
+
+msgid "Don't perform color & gamma processing, calibration etc"
+msgstr "Netaikyti spalvų ir gamos, kalibravimo ir pan."
+
+msgid "Don't draw subtitles"
+msgstr "Nepiešti subtitrų"
+
+msgid "Don't perform artifact removal processing"
+msgstr "Nešalinti defektų"
+
+msgid "Don't perform image enhancement processing"
+msgstr "Netaikyti vaizdo gerinimo"
+
+msgid "Don't perform upscaling refinement processing"
+msgstr "Netaikyti didinimo tikslinimo"
+
+msgid "Don't execute custom shaders"
+msgstr "Nevykdyti savų šešėliavimų"
+
+msgid "On = left out of screenshots; playback isn't changed"
+msgstr "Įj. = nėra nuotraukose; atkūrimas nesikeičia"
+
+msgid "Central measurement file folder"
+msgstr "Bendras matavimo failų aplankas"
+
+msgid "One folder for madVR's measurement files, instead of next to each video"
+msgstr "Vienas aplankas madVR matavimo failams, o ne šalia kiekvieno vaizdo"
+
+msgid "Ignore all measurement files"
+msgstr "Nepaisyti visų matavimo failų"
+
+msgid "Plays as if no video had been measured"
+msgstr "Atkuria taip, lyg joks vaizdas nebūtų matuotas"
+
+msgid "Use only if media player has keyboard focus"
+msgstr "Tik kai grotuvas turi klaviatūros fokusą"
+
+msgid "Off = the shortcuts also work while another program is in front"
+msgstr "Išj. = klavišai veikia ir tada, kai priekyje kita programa"
+
+msgid "Create freeze report"
+msgstr "Sukurti užstrigimo ataskaitą"
+
+msgid "Open settings dialog"
+msgstr "Atverti nustatymų langą"
+
+msgid "Debug OSD - toggle on/off"
+msgstr "Debug OSD - įj. / išj."
+
+msgid "Debug OSD - reset statistics"
+msgstr "Debug OSD - nunulinti statistiką"
+
+msgid "Seekbar - toggle"
+msgstr "Prasukimo juosta - perjungti"
+
+msgid "Seekbar - show for 5 seconds"
+msgstr "Prasukimo juosta - rodyti 5 sekundes"
+
+msgid "Source"
+msgstr "Šaltinis"
+
+msgid "Output levels - toggle"
+msgstr "Išvesties lygiai - perjungti"
+
+msgid "Source levels - toggle"
+msgstr "Šaltinis: lygiai - perjungti"
+
+msgid "Source black level - increase"
+msgstr "Šaltinis: juodos lygis - didinti"
+
+msgid "Source black level - decrease"
+msgstr "Šaltinis: juodos lygis - mažinti"
+
+msgid "Source white level - increase"
+msgstr "Šaltinis: baltos lygis - didinti"
+
+msgid "Source white level - decrease"
+msgstr "Šaltinis: baltos lygis - mažinti"
+
+msgid "Source brightness - increase"
+msgstr "Šaltinis: Ryškumas - didinti"
+
+msgid "Source brightness - decrease"
+msgstr "Šaltinis: Ryškumas - mažinti"
+
+msgid "Source contrast - increase"
+msgstr "Šaltinis: Kontrastas - didinti"
+
+msgid "Source contrast - decrease"
+msgstr "Šaltinis: Kontrastas - mažinti"
+
+msgid "Source saturation - increase"
+msgstr "Šaltinis: Sodrumas - didinti"
+
+msgid "Source saturation - decrease"
+msgstr "Šaltinis: Sodrumas - mažinti"
+
+msgid "Source hue - increase"
+msgstr "Šaltinis: Atspalvis - didinti"
+
+msgid "Source hue - decrease"
+msgstr "Šaltinis: Atspalvis - mažinti"
+
+msgid "Source color control - reset"
+msgstr "Šaltinis: spalvų valdymas - atstatyti"
+
+msgid "Source decoding matrix - toggle"
+msgstr "Šaltinis: dekodavimo matrica - perjungti"
+
+msgid "Source primaries - toggle"
+msgstr "Šaltinis: Pirminės spalvos - perjungti"
+
+msgid "Source primaries - set to \"EBU/PAL\""
+msgstr "Šaltinis: Pirminės spalvos - nustatyti „EBU/PAL“"
+
+msgid "Source primaries - set to \"BT.709\""
+msgstr "Šaltinis: Pirminės spalvos - nustatyti „BT.709“"
+
+msgid "Source primaries - set to \"SMPTE C\""
+msgstr "Šaltinis: Pirminės spalvos - nustatyti „SMPTE C“"
+
+msgid "Source primaries - set to \"BT.2020\""
+msgstr "Šaltinis: Pirminės spalvos - nustatyti „BT.2020“"
+
+msgid "Source primaries - set to \"DCI-P3\""
+msgstr "Šaltinis: Pirminės spalvos - nustatyti „DCI-P3“"
+
+msgid "Processing"
+msgstr "Apdorojimas"
+
+msgid "Deinterlacing - toggle"
+msgstr "Pynimo šalinimas - perjungti"
+
+msgid "Deinterlacing field order - toggle"
+msgstr "Pynimo šalinimas: laukų tvarka - perjungti"
+
+msgid "Deinterlacing content type - toggle"
+msgstr "Pynimo šalinimas: turinio tipas - perjungti"
+
+msgid "Deinterlacing content type - set to \"film\""
+msgstr "Pynimo šalinimas: turinio tipas - nustatyti „Filmas“"
+
+msgid "Deinterlacing content type - set to \"video\""
+msgstr "Pynimo šalinimas: turinio tipas - nustatyti „Vaizdas“"
+
+msgid "Deinterlacing content type - set to \"auto detect\""
+msgstr "Pynimo šalinimas: turinio tipas - nustatyti „Aptikti automatiškai“"
+
+msgid "Debanding - toggle strength"
+msgstr "Juostų šalinimas: Stiprumas - perjungti"
+
+msgid "Debanding - toggle on/off"
+msgstr "Juostų šalinimas - įj. / išj."
+
+msgid "Debanding custom settings - toggle"
+msgstr "Juostų šalinimas: savi nustatymai - perjungti"
+
+msgid "Deringing - toggle"
+msgstr "„Ringing“ šalinimas - perjungti"
+
+msgid "Deblocking - toggle"
+msgstr "Blokų šalinimas - perjungti"
+
+msgid "Deblocking strength - increase"
+msgstr "Blokų šalinimas: Stiprumas - didinti"
+
+msgid "Deblocking strength - decrease"
+msgstr "Blokų šalinimas: Stiprumas - mažinti"
+
+msgid "Denoising - toggle"
+msgstr "Triukšmo šalinimas - perjungti"
+
+msgid "Denoising strength - increase"
+msgstr "Triukšmo šalinimas: Stiprumas - didinti"
+
+msgid "Denoising strength - decrease"
+msgstr "Triukšmo šalinimas: Stiprumas - mažinti"
+
+msgid "Desired display gamma curve - toggle"
+msgstr "Norima ekrano gama: Kreivė - perjungti"
+
+msgid "Desired display gamma value - increase"
+msgstr "Norima ekrano gama: vertė - didinti"
+
+msgid "Desired display gamma value - decrease"
+msgstr "Norima ekrano gama: vertė - mažinti"
+
+msgid "Automatic fullscreen exclusive mode - enable"
+msgstr "Automatinis išskirtinis viso ekrano režimas - įjungti"
+
+msgid "Automatic fullscreen exclusive mode - disable"
+msgstr "Automatinis išskirtinis viso ekrano režimas - išjungti"
+
+msgid "Automatic fullscreen exclusive mode - disable for 10 seconds"
+msgstr "Automatinis išskirtinis viso ekrano režimas - išjungti 10 sekundžių"
+
+msgid "Enable smooth motion frame rate conversion"
+msgstr "Sklandus judesys - įjungti"
+
+msgid "Disable smooth motion frame rate conversion"
+msgstr "Sklandus judesys - išjungti"
+
+msgid "Chroma upscaling algorithm - toggle"
+msgstr "Chroma didinimas: Algoritmas - perjungti"
+
+msgid "Chroma upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Chroma didinimas: Algoritmas - nustatyti „Nearest Neighbor“"
+
+msgid "Chroma upscaling algorithm - set to \"Bilinear\""
+msgstr "Chroma didinimas: Algoritmas - nustatyti „Bilinear“"
+
+msgid "Chroma upscaling algorithm - set to \"Cubic\""
+msgstr "Chroma didinimas: Algoritmas - nustatyti „Cubic“"
+
+msgid "Chroma upscaling algorithm - set to \"Lanczos\""
+msgstr "Chroma didinimas: Algoritmas - nustatyti „Lanczos“"
+
+msgid "Chroma upscaling algorithm - set to \"Spline\""
+msgstr "Chroma didinimas: Algoritmas - nustatyti „Spline“"
+
+msgid "Chroma upscaling algorithm - set to \"Jinc\""
+msgstr "Chroma didinimas: Algoritmas - nustatyti „Jinc“"
+
+msgid "Chroma upscaling algorithm - set to \"NGU\""
+msgstr "Chroma didinimas: Algoritmas - nustatyti „NGU“"
+
+msgid "Chroma upscaling algorithm parameter - increase"
+msgstr "Chroma didinimas: algoritmo parametras - didinti"
+
+msgid "Chroma upscaling algorithm parameter - decrease"
+msgstr "Chroma didinimas: algoritmo parametras - mažinti"
+
+msgid "Chroma upscaling anti-ringing filter - toggle on/off"
+msgstr "Chroma didinimas: „ringing“ filtras - įj. / išj."
+
+msgid "Image upscaling algorithm - toggle"
+msgstr "Vaizdo didinimas: Algoritmas - perjungti"
+
+msgid "Image upscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Vaizdo didinimas: Algoritmas - nustatyti „Nearest Neighbor“"
+
+msgid "Image upscaling algorithm - set to \"Bilinear\""
+msgstr "Vaizdo didinimas: Algoritmas - nustatyti „Bilinear“"
+
+msgid "Image upscaling algorithm - set to \"DXVA2\""
+msgstr "Vaizdo didinimas: Algoritmas - nustatyti „DXVA2“"
+
+msgid "Image upscaling algorithm - set to \"Cubic\""
+msgstr "Vaizdo didinimas: Algoritmas - nustatyti „Cubic“"
+
+msgid "Image upscaling algorithm - set to \"Lanczos\""
+msgstr "Vaizdo didinimas: Algoritmas - nustatyti „Lanczos“"
+
+msgid "Image upscaling algorithm - set to \"Spline\""
+msgstr "Vaizdo didinimas: Algoritmas - nustatyti „Spline“"
+
+msgid "Image upscaling algorithm - set to \"Jinc\""
+msgstr "Vaizdo didinimas: Algoritmas - nustatyti „Jinc“"
+
+msgid "Image upscaling algorithm parameter - increase"
+msgstr "Vaizdo didinimas: algoritmo parametras - didinti"
+
+msgid "Image upscaling algorithm parameter - decrease"
+msgstr "Vaizdo didinimas: algoritmo parametras - mažinti"
+
+msgid "Image upscaling anti-ringing filter - toggle on/off"
+msgstr "Vaizdo didinimas: „ringing“ filtras - įj. / išj."
+
+msgid "Image upscaling in sigmoidal light - toggle on/off"
+msgstr "Vaizdo didinimas: Keisti mastelį sigmoidinėje šviesoje - įj. / išj."
+
+msgid "Image downscaling algorithm - toggle"
+msgstr "Vaizdo mažinimas: Algoritmas - perjungti"
+
+msgid "Image downscaling algorithm - set to \"Nearest Neighbor\""
+msgstr "Vaizdo mažinimas: Algoritmas - nustatyti „Nearest Neighbor“"
+
+msgid "Image downscaling algorithm - set to \"Bilinear\""
+msgstr "Vaizdo mažinimas: Algoritmas - nustatyti „Bilinear“"
+
+msgid "Image downscaling algorithm - set to \"DXVA2\""
+msgstr "Vaizdo mažinimas: Algoritmas - nustatyti „DXVA2“"
+
+msgid "Image downscaling algorithm - set to \"Cubic\""
+msgstr "Vaizdo mažinimas: Algoritmas - nustatyti „Cubic“"
+
+msgid "Image downscaling algorithm - set to \"Lanczos\""
+msgstr "Vaizdo mažinimas: Algoritmas - nustatyti „Lanczos“"
+
+msgid "Image downscaling algorithm - set to \"Spline\""
+msgstr "Vaizdo mažinimas: Algoritmas - nustatyti „Spline“"
+
+msgid "Image downscaling algorithm parameter - increase"
+msgstr "Vaizdo mažinimas: algoritmo parametras - didinti"
+
+msgid "Image downscaling algorithm parameter - decrease"
+msgstr "Vaizdo mažinimas: algoritmo parametras - mažinti"
+
+msgid "Image downscaling anti-ringing filter - toggle on/off"
+msgstr "Vaizdo mažinimas: „ringing“ filtras - įj. / išj."
+
+msgid "Image downscaling in linear light - toggle on/off"
+msgstr "Vaizdo mažinimas: Keisti mastelį linijinėje šviesoje - įj. / išj."
+
+msgid "Display mode switcher - toggle on/off"
+msgstr "Rodymo režimo keitimas - įj. / išj."
+
+msgid "Display bitdepth - toggle"
+msgstr "Ekranas: Bitų gylis - perjungti"
+
+msgid "Dithering - toggle on/off"
+msgstr "Ditheringas - įj. / išj."
+
+msgid "Other"
+msgstr "Kita"
+
+msgid "Rotate video 90° in clockwise direction"
+msgstr "Pasukti vaizdą 90° pagal laikrodžio rodyklę"
+
+msgid "Rotate video 90° in counterclockwise direction"
+msgstr "Pasukti vaizdą 90° prieš laikrodžio rodyklę"
+
+msgid "3dlut - toggle on/off"
+msgstr "3DLUT - įj. / išj."
+
+msgid "3dlut split screen - toggle on/off"
+msgstr "3DLUT: padalytas ekranas - įj. / išj."
+
+msgid "Take raw screenshot"
+msgstr "Padaryti neapdorotą nuotrauką"
+
+msgid "How HDR video is shown: tone mapping, or passed to the display"
+msgstr "Kaip rodomas HDR: tonų atvaizdavimas arba perdavimas ekranui"
+
+msgid "What the display is calibrated to, so the colors come out right"
+msgstr "Pagal ką kalibruotas ekranas, kad spalvos būtų teisingos"
+
+msgid "What the display is: levels, bitdepth, 3D, projector control"
+msgstr "Koks ekranas: lygiai, bitų gylis, 3D, projektoriaus valdymas"
+
+msgid "Blends frames when the refresh rate doesn't fit the film"
+msgstr "Sulieja kadrus, kai atnaujinimo dažnis netinka filmui"
+
+msgid "Sharpens the picture after it was enlarged"
+msgstr "Paryškina vaizdą po didinimo"
+
+msgid "Sharpens the picture at its original size, before scaling"
+msgstr "Paryškina pradinio dydžio vaizdą prieš keičiant mastelį"
+
+msgid "Black bars: detect, crop or zoom them away"
+msgstr "Juodos juostos: rasti, apkirpti arba pašalinti didinant"
+
+msgid "Masked screens, anamorphic lenses and lens memories"
+msgstr "Ekranai su kauke, anamorfiniai objektyvai ir objektyvo atmintys"
+
+msgid "Repairs flaws of the video: banding, ringing, compression, noise"
+msgstr "Taiso vaizdo trūkumus: juostas, „ringing“, glaudinimą, triukšmą"
+
+msgid "How the color part, stored at a lower resolution, is enlarged"
+msgstr "Kaip didinama mažesne raiška įrašyta spalvinė dalis"
+
+msgid "How the picture is enlarged when it is smaller than the screen"
+msgstr "Kaip didinamas už ekraną mažesnis vaizdas"
+
+msgid "How the picture is made smaller when it is bigger than the screen"
+msgstr "Kaip mažinamas už ekraną didesnis vaizdas"
+
+msgid "Hides rounding errors, so gradients stay smooth"
+msgstr "Paslepia apvalinimo klaidas, kad perėjimai liktų lygūs"
+
+msgid "Brightness, contrast, saturation, hue and gamma for this display"
+msgstr "Šio ekrano šviesumas, kontrastas, sodrumas, atspalvis ir gama"
+
+msgid "Whether the display's refresh rate follows the film, and which modes madVR may use"
+msgstr "Ar ekrano dažnis seka filmą ir kokius režimus gali naudoti madVR"
+
+msgid "Saves GPU power where it is hardest to see"
+msgstr "Taupo GPU ten, kur mažiausiai matoma"
+
+msgid "How madVR draws on the screen, and how many frames it keeps ready"
+msgstr "Kaip madVR piešia ekrane ir kiek kadrų laiko paruoštų"
+
+msgid "Used in a window, and in fullscreen while exclusive mode is off"
+msgstr "Naudojamas lange ir visame ekrane, kai išskirtinis režimas išjungtas"
+
+msgid "Used in fullscreen when automatic exclusive mode is on (General settings)"
+msgstr "Naudojamas visame ekrane, kai įjungtas automatinis išskirtinis režimas (Bendrieji nustatymai)"
+
+msgid "3D films, and Windows' own stereo 3D setting"
+msgstr "3D filmai ir „Windows“ stereo 3D nustatymas"
+
+msgid "What screenshots taken with madVR look like"
+msgstr "Kaip atrodo su madVR padarytos nuotraukos"
+
+msgid "madVR's measurement files, made for HDR tone mapping"
+msgstr "madVR matavimo failai HDR tonų atvaizdavimui"
+
+msgid "Keys for madVR's own actions"
+msgstr "Klavišai madVR veiksmams"
+
+msgid "madVR  General settings"
+msgstr "madVR  Bendrieji nustatymai"
+
+msgid "madVR  Windowed mode"
+msgstr "madVR  Lango režimas"
+
+msgid "madVR  Exclusive mode"
+msgstr "madVR  Išskirtinis režimas"
+
+msgid "madVR  Stereo 3d"
+msgstr "madVR  Stereo 3D"
+
+msgid "madVR  Screenshots"
+msgstr "madVR  Ekrano nuotraukos"
+
+msgid "madVR  Files & folders"
+msgstr "madVR  Failai ir aplankai"
+
+msgid "madVR  Keyboard shortcuts"
+msgstr "madVR  Spartieji klavišai"
+
+msgid "OK: set or clear the key"
+msgstr "OK: nustatyti arba išvalyti klavišą"
+
+msgid "madVR can't use this key"
+msgstr "madVR negali naudoti šio klavišo"
+
+msgid "Press a key, OK clears it..."
+msgstr "Paspauskite klavišą, OK jį išvalo..."
+
+msgid "Clear the folder"
+msgstr "Išvalyti aplanką"
+
+msgid "Measurement files are next to each video again"
+msgstr "Matavimo failai vėl šalia kiekvieno vaizdo"
+
+msgid "Devices"
+msgstr "Įrenginiai"
+
+msgid "General settings"
+msgstr "Bendrieji nustatymai"
+
+msgid "Windowed mode"
+msgstr "Lango režimas"
+
+msgid "Exclusive mode"
+msgstr "Išskirtinis režimas"
+
+msgid "Stereo 3d"
+msgstr "Stereo 3D"
+
+msgid "Screenshots"
+msgstr "Ekrano nuotraukos"
+
+msgid "Configuration"
+msgstr "Konfigūracija"
+
+msgid "Files & folders"
+msgstr "Failai ir aplankai"
+
+msgid "Keyboard shortcuts"
+msgstr "Spartieji klavišai"
+
+msgid "Profiles"
+msgstr "Profiliai"
+
+msgid "Several sets of values for the same madVR pages, picked by rules or by hand"
+msgstr "Keli verčių rinkiniai tiems patiems madVR puslapiams, parenkami pagal taisykles arba ranka"
+
+msgid "Statistics"
+msgstr "Statistika"
+
+msgid "No key set"
+msgstr "Klavišas nenustatytas"
+
+msgid "madVR's own statistics over the picture: what it is doing right now"
+msgstr "madVR statistika virš vaizdo: ką jis dabar daro"
+
+msgid "All of madVR's settings, in its own window"
+msgstr "Visi madVR nustatymai, jo paties lange"
+
+msgid "A name is needed"
+msgstr "Reikia pavadinimo"
+
+msgid "Another profile group has this name"
+msgstr "Šį pavadinimą turi kita profilių grupė"
+
+msgid "Another profile has this name"
+msgstr "Šį pavadinimą turi kitas profilis"
+
+msgid "Create profile group"
+msgstr "Sukurti profilių grupę"
+
+msgid "Pick the madVR pages that should have several sets of values"
+msgstr "Pasirinkite madVR puslapius, kurie turės kelis verčių rinkinius"
+
+msgid "Active now. OK: its settings, duplicate or delete it"
+msgstr "Dabar aktyvus. OK: jo nustatymai, dubliuoti arba naikinti"
+
+msgid "OK: activate it, its settings, duplicate or delete it"
+msgstr "OK: suaktyvinti, jo nustatymai, dubliuoti arba naikinti"
+
+msgid "Add profile"
+msgstr "Pridėti profilį"
+
+msgid "Starts as a copy of the active profile"
+msgstr "Pradedamas kaip aktyvaus profilio kopija"
+
+msgid "Auto select the profile"
+msgstr "Automatiškai parinkti profilį"
+
+msgid "By the rules below; activating a profile yourself turns it off"
+msgstr "Pagal žemiau esančias taisykles; suaktyvinus profilį ranka, išjungiama"
+
+msgid "Profile auto select rules (change them in madVR's window)"
+msgstr "Automatinio parinkimo taisyklės (keiskite madVR lange)"
+
+msgid "Pages in this group"
+msgstr "Šios grupės puslapiai"
+
+msgid "Profile group name"
+msgstr "Profilių grupės pavadinimas"
+
+msgid "OK: another name"
+msgstr "OK: kitas pavadinimas"
+
+msgid "Keyboard shortcut to toggle profiles"
+msgstr "Spartusis klavišas profiliui keisti"
+
+msgid "Press OK again to delete the group and its profiles"
+msgstr "Dar kartą paspauskite OK, kad panaikintumėte grupę ir jos profilius"
+
+msgid "Delete profile group"
+msgstr "Naikinti profilių grupę"
+
+msgid "The pages keep the settings of the active profile"
+msgstr "Puslapiai išlaiko aktyvaus profilio nustatymus"
+
+msgid "Active now"
+msgstr "Dabar aktyvus"
+
+msgid "Activate this profile"
+msgstr "Suaktyvinti šį profilį"
+
+msgid "Instead of what the rules select, until auto select is turned on again"
+msgstr "Vietoj taisyklių parinkimo, kol vėl įjungsite automatinį parinkimą"
+
+msgid "madVR changes to it right away"
+msgstr "madVR iškart į jį persijungia"
+
+msgid "Keep this profile active"
+msgstr "Palikti šį profilį aktyvų"
+
+msgid "Its settings"
+msgstr "Jo nustatymai"
+
+msgid "Changes show right away"
+msgstr "Pakeitimai matomi iškart"
+
+msgid "Changes show when this profile is active"
+msgstr "Pakeitimai matomi, kai šis profilis aktyvus"
+
+msgid "in madVR's window"
+msgstr "madVR lange"
+
+msgid "Profile"
+msgstr "Profilis"
+
+msgid "Profile name"
+msgstr "Profilio pavadinimas"
+
+msgid "OK: another name; the rules of this group follow"
+msgstr "OK: kitas pavadinimas; grupės taisyklės prisitaiko"
+
+msgid "Keyboard shortcut to activate this profile"
+msgstr "Spartusis klavišas šiam profiliui suaktyvinti"
+
+msgid "Command line when activated"
+msgstr "Komanda suaktyvinus"
+
+msgid "Command line to execute when this profile is activated"
+msgstr "Komandų eilutė, vykdoma suaktyvinus šį profilį"
+
+msgid "Command line when deactivated"
+msgstr "Komanda išjungus"
+
+msgid "Command line to execute when this profile is deactivated"
+msgstr "Komandų eilutė, vykdoma išjungus šį profilį"
+
+msgid "Duplicate profile"
+msgstr "Dubliuoti profilį"
+
+msgid "Starts as a copy of this profile"
+msgstr "Pradedamas kaip šio profilio kopija"
+
+msgid "Press OK again to delete this profile"
+msgstr "Dar kartą paspauskite OK, kad panaikintumėte šį profilį"
+
+msgid "Delete profile"
+msgstr "Naikinti profilį"
+
+msgid "The rules of this group use it: change them in madVR's window"
+msgstr "Jį naudoja šios grupės taisyklės: pakeiskite jas madVR lange"
+
+msgid "Its settings are lost"
+msgstr "Jo nustatymai prarandami"
+
+msgid "Next: a name for its first profile, which gets the settings as they are now"
+msgstr "Toliau: pirmojo profilio pavadinimas; jis gaus dabartinius nustatymus"
+
+msgid "A real keyboard can be used too"
+msgstr "Galima naudoti ir tikrą klaviatūrą"
+
+msgid "A program and its options. Browse picks the program; a real keyboard can be used too"
+msgstr "Programa ir jos parinktys. „Naršyti“ parenka programą; galima naudoti ir tikrą klaviatūrą"
+
+msgid "Type a name"
+msgstr "Įveskite pavadinimą"
+
+msgid "Movies"
+msgstr "Filmai"
+
+msgid "TV series"
+msgstr "Serialai"
+
+msgid "Sports"
+msgstr "Sportas"
+
+msgid "Anime"
+msgstr "Anime"
+
+msgid "Day"
+msgstr "Diena"
+
+msgid "Night"
+msgstr "Naktis"
+
+msgid "Best quality"
+msgstr "Geriausia kokybė"
+
+msgid "Create profile group: which pages?"
+msgstr "Sukurti profilių grupę: kurie puslapiai?"
+
+msgid "Name of the new profile"
+msgstr "Naujo profilio pavadinimas"
+
+msgid "madVR  Profiles"
+msgstr "madVR  Profiliai"
+
+msgid "PLAYBACK"
+msgstr "ATKŪRIMAS"
+
+msgid "General"
+msgstr "Bendra"
+
+msgid "flush"
+msgstr "ištuštinti"
+
+msgid "enable"
+msgstr "įjungti"
+
+msgid "disable"
+msgstr "išjungti"
+
+msgid "Space"
+msgstr "Tarpas"
+
+msgid "Delete"
+msgstr "Naikinti"

@@ -726,7 +726,7 @@ namespace
         }
     }
 
-    const LPCWSTR kMadVrTops[] = { L"rendering", L"processing", L"scalingParent", L"scaling", L"devices", L"settings", L"general" };
+    const LPCWSTR kMadVrTops[] = { L"rendering", L"processing", L"scalingParent", L"scaling", L"devices", L"settings", L"general", L"config", L"folders", L"keys" };
 
     // All of madVR's text settings: setting path -> value
     void MadVrStrings(IMadVRSettings2* s, const CStringW& path, int depth, std::map<CStringW, CStringW>& out)

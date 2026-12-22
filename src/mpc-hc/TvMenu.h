@@ -171,6 +171,7 @@ private:
         ResetShape,      // Menu shape: back to the defaults
         OpenProfiles,    // madVR panel: the Profiles page
         ProfileRow,      // Profiles page (data = ProfileAction, data2 = the group, profile, page or name it is for)
+        MadVrText,       // madVR panel: a keyboard shortcut or a folder (data = index in the list; data2 1 = clear the folder), OK sets it
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
@@ -389,6 +390,7 @@ private:
     std::vector<std::pair<int, CStringW>> m_madVrUndo; // setting, value before the reset
     CStringW m_strMadVrReset;                          // the row's text once it was pressed
     void ToggleMadVrStats();
+    CStringW MadVrStatsKey();
     // The slider along the bottom of an active madVR number: where its value is in the range. Dragging or
     // clicking it goes to that spot, in steps of the picked step size.
     int SliderIndex() const;             // the focused madVR row's setting if it shows a slider, else -1
@@ -433,6 +435,12 @@ private:
     static bool CanHide(BarButton b) { return b != BarButton::PlayPause && b != BarButton::Settings; }
     static LPCWSTR BarButtonName(BarButton b);
     // Remote keys submenu: waiting for a key press for this action (-1 = not listening)
+    int m_nMadVrListen = -1; // madVR's keyboard shortcuts page: the setting waiting for a key
+    bool HandleMadVrKeyCapture(const MSG* pMsg);
+    static CStringW MadVrKeyName(UINT vk, bool ctrl, bool alt, bool shift);
+    CStringW MadVrKeyHelp(int index);
+    void PickMadVrFolder(int index, bool clear);
+    void MoveSection(int dir);
     int m_nListenKey = -1;
     CStringW m_strKeyMessage;    // shown in the listening row (e.g. "used by the menus")
     bool HandleKeyCapture(const MSG* pMsg); // true = the key was taken by the listening row

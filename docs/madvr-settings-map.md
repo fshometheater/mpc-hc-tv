@@ -118,8 +118,37 @@ window lists the quadrupling qualities as low .. very high (stored as 2xlow .. 2
 
 NNEDI3 and NEDI are still accepted, but madVR's window doesn't offer them any more; the TV panel shows them when set.
 
-## Profiles
-A page in a profile group is only found below its profile: `<parent>\ProfileRoot{lumaUp+lumaDown}\Profile2{lumaUp+lumaDown}\lumaUp\...`
+## rendering\basicRendering, windowedTweaks, exclusiveSettings  (general settings, windowed mode, exclusive mode)
+basicRendering: delayPlaybackStart2, delaySeek (needs it), enableOverlay, enableExclusive, disableAero + disableAeroCfg (while media player
+is in fullscreen mode | always; also while madVR is in exclusive mode | during exclusive - windowed mode switch, not offered by the
+window), useD3d11, d3d11noDelay (needs it), separateDevice, dxvaDevice (bool), cpuQueueSize (4-32, default 16), gpuQueueSize (4-24, 8).
+Not in madVR's window, so not in the panel: managedUpload, uploadInRenderThread, splitNv12ViaOpenCL, autoQueueSize.
+
+| label | windowedTweaks | exclusiveSettings |
+|---|---|---|
+| show seek bar / delay switch to exclusive mode by 3 seconds | - | enableSeekbar / exclusiveDelay |
+| present several frames in advance (inverted) | oldWindowedPath | oldExclusivePath |
+| how many video frames ... in advance (1, 2, 3, 4, 6 ... 16; default 8) | preRenderFramesWindowed | preRenderFrames |
+| number of backbuffers (1-8, default 3; only when not presenting in advance) | backbufferCount | backbufferCountExcl |
+| flush after intermediate render steps / last render step / copy to backbuffer / D3D presentation | flushAfterRenderSteps, flushAfterLastStep, flushAfterBackbuffer, flushAfterPresent | the same + `Excl` |
+
+Flush values: don't flush | flush | flush & wait (sleep) | flush & wait (loop). presentThread, avoidGlitches and overshootMaxLatency (old
+exclusive path only) are not in the panel.
+
+## rendering\3dSettings, rendering\screenshots
+3dSettings (bool): 3d, play2dAction + play2dEnable (enable / disable), play3dAction + play3dEnable, restore3d.
+screenshots: customScreenshotZoom + screenshotZoom (string: 100, encoded, 720, 1080, 2160, 50, 200, 300, 400, 800), screenshotHqScaling +
+screenshotLumaUpAlgo (NguSharp, NguStandard, NguAa, each also with `Grain`), dontScreenshotOsd, -Calibration, -Subtitles,
+-ArtifactRemoval, -Enhancements, -UpRefinements, -Shaders (bool).
+
+## config\folders, config\keys  (files & folders, keyboard shortcuts)
+folders: measurementFolder (string), ignoreMeasureFiles (bool); not in the 0.92.17 release.
+keys: keysOnlyIfFocused (bool) and one string per action, empty = none. The 0.92.17 release has them at `keys\`, without `config\`.
+A key is written as `Ctrl+Alt+Shift+` + its name: letters, digits, F1-F24, NumPad0-9, Back, Tab, Return, Esc, Space, PageUp, PageDown, End, Home,
+Left, Up, Right, Down, Insert, Delete, Pause, Break, Print, Multiply, Add, Substract (madVR's spelling), Decimal, Divide, Volume..., Media...,
+Browser..., Launch... A changed shortcut works at once. Device name and type can't be read or written from outside.
+
+## ProfilesA page in a profile group is only found below its profile: `<parent>\ProfileRoot{lumaUp+lumaDown}\Profile2{lumaUp+lumaDown}\lumaUp\...`
 (several pages in one group are joined with `+`). By name it is `<parent>\<group>\<profile>\lumaUp\...`, also for a profile that isn't
 in use. A group's pages are all from one parent (processing, scalingParent, rendering, devices\<id>), and a page can be in one group
 only. IMadVRSettings2 creates, copies, activates and deletes them; there is no call to rename one. A group can only be removed with one

@@ -1891,12 +1891,12 @@ namespace
                 .Help(L"How visible madVR rates a quick brightness change: higher = calmer, slower changes"));
         add(tmOn(MvHead(MvHdr, L"Dynamic")).Col(1));
         add(tmOn(MvBool(MvHdr, L"hdr\\applyTargetNitsSelection", L"Dynamic target nits")).Col(1)
-                .Help(L"Picks the target nits per scene; a higher value gives more HDR punch"));
+                .Help(L"Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"));
         add(MvInt(MvHdr, L"hdr\\dynamicTuning", L"Dynamic target nits value", 0, 500, 5).Paired().Col(1));
         add(tmOn(MvBool(MvHdr, L"hdr\\dontAddPeakNits", L"Don't add peak nits")).Col(1)
                 .Help(L"Leaves the scene's peak out of the dynamic target (a little brighter)"));
         add(tmOn(MvBool(MvHdr, L"hdr\\disableAvgH", L"avgHighlights ceiling", true, true)).Col(1)
-                .Help(L"Caps the dynamic target at a multiple of the average highlight brightness (2.00x = twice)"));
+                .Help(L"Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"));
         {
             std::vector<int> v;
             std::vector<CStringW> n;

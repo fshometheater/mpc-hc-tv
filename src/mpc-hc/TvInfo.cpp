@@ -893,6 +893,43 @@ void CTvInfo::BuildBadges(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoB
     add(a.Text(L"Language"), 0);
 }
 
+CStringW CTvInfo::StartLine(CMainFrame* pMainFrame)
+{
+    const MiSnapshot* snap = Snapshot(pMainFrame->m_wndPlaylistBar.GetCurFileName());
+    CStringW line;
+    auto add = [&line](const CStringW& part) {
+        if (!part.IsEmpty()) {
+            line += line.IsEmpty() ? part : kDot + part;
+        }
+    };
+    if (snap && !snap->video.empty()) {
+        const MiStream& v = snap->video[0];
+        const int w = _wtoi(v.Get(L"Width")), h = _wtoi(v.Get(L"Height"));
+        if (w > 0) {
+            CStringW res;
+            res.Format(L"%d %s %d", w, kTimes, h);
+            add(res);
+        }
+        add(ShortChroma(v));
+        const CStringW rate = v.Text(L"BitRate");
+        add(rate.IsEmpty() ? snap->general.Text(L"OverallBitRate") : rate);
+    }
+    int current = 0;
+    std::vector<TvTrack> tracks;
+    if (CTvTracks::GetAudio(pMainFrame, tracks)) {
+        for (const auto& t : tracks) {
+            if (t.isCurrent) {
+                current = t.index;
+            }
+        }
+    }
+    if (snap && current >= 0 && current < static_cast<int>(snap->audio.size())) {
+        const CStringW commercial = snap->audio[current].Get(L"Format_Commercial_IfAny");
+        add(commercial.IsEmpty() ? snap->audio[current].Get(L"Format") : commercial);
+    }
+    return line;
+}
+
 CStringW CTvInfo::FileLine(CMainFrame* pMainFrame)
 {
     const CStringW path = pMainFrame->m_wndPlaylistBar.GetCurFileName();

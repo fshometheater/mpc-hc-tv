@@ -279,6 +279,7 @@ namespace
     const LPCWSTR kHoldOkNames[] = { L"Off", L"Opens Info", L"Opens Settings" };
     const LPCWSTR kBackActionNames[] = { L"Opens the power menu", L"Exits fullscreen", L"Exits the player" };
     // in the order of MPC-HC's AfterPlayback values
+    const LPCWSTR kNextPopupNames[] = { L"Off", L"Fixed time before the end", L"Last chapter" };
     const LPCWSTR kClockNames[] = { L"Windows setting", L"24-hour", L"12-hour" };
     const LPCWSTR kLogoNames[] = { L"MPC-HC", L"MPC-HC TV", L"Black" };
     const LPCWSTR kAfterPlaybackNames[] = { L"Do nothing", L"Play the next file in the folder", L"Go back to the start",
@@ -310,6 +311,8 @@ namespace
                 return pick(kBackActionNames, _countof(kBackActionNames));
             case TvOpt::AfterPlayback:
                 return pick(kAfterPlaybackNames, _countof(kAfterPlaybackNames));
+            case TvOpt::NextPopup:
+                return pick(kNextPopupNames, _countof(kNextPopupNames));
             case TvOpt::ClockFormat:
                 return pick(kClockNames, _countof(kClockNames));
             case TvOpt::LogoChoice:
@@ -582,8 +585,11 @@ namespace
             { _T("BackupAsk"), L"Choose the file each time", Fmt::OnOff, 0, { 0, 1 } },
             { _T("ServerReport"), L"Report playback to the server", Fmt::OnOff, 1, { 0, 1 } },
             { _T("ServerResume"), L"Resume where the server says", Fmt::OnOff, 1, { 0, 1 } },
-            { _T("NextPopupSec"), L"Next episode pop-up", Fmt::SecondsOrNever, 30, { 15, 20, 30, 45, 60, 90, 0 } },
+            { _T("NextPopup"), L"Next episode pop-up", Fmt::Named, 2, Range(0, _countof(kNextPopupNames) - 1, 1) },
+            { _T("NextPopupSec"), L"Time before the end", Fmt::Seconds, 30, { 15, 20, 30, 45, 60, 90, 120 } },
             { _T("NextAutoPlay"), L"Start the next episode by itself", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("NextInApp"), L"Show the last episode in the app", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("StartInfoSec"), L"Video info when a file starts", Fmt::SecondsOrNever, 5, { 3, 5, 8, 10, 15, 0 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

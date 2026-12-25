@@ -580,6 +580,7 @@ private:
     ULONGLONG m_nNextOfferedAt = 0;      // when it first came up near this end (the bar may have replaced it since)
     int m_nNextDrawn = -1;               // seconds left as last drawn
     bool NextAvailable(CMainFrame* pMainFrame, bool byItself);
+    REFERENCE_TIME NextFrom(CMainFrame* pMainFrame); // from where on it is offered
     int NextSecondsLeft();               // until it starts by itself, -1 = it doesn't
     bool ShowNext(CMainFrame* pMainFrame);
     void PlayNext(CMainFrame* pMainFrame, bool finished);
@@ -641,6 +642,20 @@ private:
     void ShowMessage(const CStringW& text); // a short message at the top, without opening the menu
     void HideMessage();
     static void CALLBACK OnMessageTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().HideMessage(); }
+    // Video info when a file starts: a card at the top, on its own (it takes no keys; the bar can show at the same time)
+    void BeginStartInfo(CMainFrame* pMainFrame);
+    void EndStartInfo();
+    void StepStartInfo();
+    bool RenderStartInfo(float fade);
+    static void CALLBACK OnStartInfoTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().StepStartInfo(); }
+    UINT_PTR m_nStartInfoTimer = 0;
+    ULONGLONG m_nStartInfoSince = 0;     // waiting for the facts / shown since
+    bool m_bStartInfoShown = false;
+    float m_fStartInfoFade = 0.0f;       // as last drawn
+    SIZE m_startInfoOut = {};
+    CStringW m_strStartTitle, m_strStartLine;
+    std::vector<TvInfoBadge> m_startBadges;
+    HBITMAP m_hbmStartInfo = nullptr;
     UINT_PTR m_nMessageTimer = 0;
     HBITMAP m_hbmMessage = nullptr;
     CComPtr<IMadVROsdServices> m_pMadVr; // the madVR filter when it's the renderer (its settings, info)

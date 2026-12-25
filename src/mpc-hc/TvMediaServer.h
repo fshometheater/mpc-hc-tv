@@ -70,6 +70,13 @@ public:
         CStringW number;        // "S2 E5", "" if the server doesn't number it
     };
     bool GetNext(Next& next);   // false: none (a film, the last episode, not such a stream, no answer yet)
+    void StartsNext(LPCWSTR url); // the player itself opens this one next (not the app)
+    // What plays, as the server calls it (UI thread). False: not known (yet: see Waiting)
+    bool GetPlaying(Next& playing);
+    bool Waiting();             // the server was asked and hasn't answered yet
+    // "/tvshowitem <process>": a second, windowless start of the player that waits for the first to close and then has
+    // the app open the page of the last episode (an app ignores that while it thinks its player still runs)
+    static bool RunShowItem();
     void MarkFinished();        // the file playing counts as played to the end, also when it's closed during the credits
     void Shutdown();                            // the player is closing: last reports out (a few seconds at most)
 
@@ -79,6 +86,10 @@ private:
 
     static void CALLBACK TimerProc(HWND, UINT, UINT_PTR, DWORD);
     void OnTimer();
+    void ShowInAppOnceClosed();
+    Stream m_lastStream;        // the last one opened
+    CStringW m_appItem;         // the item the app started the player with
+    CStringW m_ownNext;         // see StartsNext
     void Post(std::function<void()> job);
     enum class Rep { Start, Progress, Stop };
     void Report(Rep what, REFERENCE_TIME pos, bool paused, LPCWSTR eventName = nullptr, bool watched = false);
@@ -111,6 +122,7 @@ private:
         bool refused = false;   // the server didn't accept the key: no more reports for this file
         LONGLONG resumeTicks = 0, runTimeTicks = 0;
         CStringW ratingKey;     // Plex: the item the file part belongs to
+        CStringW series, title, number; // Jellyfin / Emby: as in Next
         CStringW user, seriesId; // Jellyfin / Emby: who is playing; the series when the item is an episode
         int audioNth = 0, subtitleNth = 0; // the app's chosen tracks, counted as CTvTracks::SelectNth does
     } m_lookup;

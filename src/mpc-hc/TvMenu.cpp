@@ -53,6 +53,7 @@ namespace
     constexpr char kSubPreviewOsdName[] = "MPC-HC.TvSubtitlePreview";
     constexpr char kShapeTestOsdName[] = "MPC-HC.TvShapeTest";
     constexpr char kMessageOsdName[] = "MPC-HC.TvMessage";
+constexpr char kStartInfoOsdName[] = "MPC-HC.TvStartInfo";
     constexpr int kZOrder = 1000;            // above madVR's own OSD elements
     // Background opacity (straight alpha), from the "Background opacity" TV option; set in Render().
     BYTE kPanelAlpha = 235;
@@ -850,11 +851,11 @@ namespace
                             TvOpt::HoldOk, TvOpt::SkipBackSec, TvOpt::SkipFwdSec },
           true, false, L"\xE768", { { 0, L"When it shows" }, { 4, L"What's on it" }, { 9, L"Button actions" } } },
         // the player around the bar: starting, pausing, the end of a file, Back; partly MPC-HC's own settings
-        { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen, TvOpt::PauseScreenOn, TvOpt::PauseScreen,
+        { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen, TvOpt::StartInfoSec, TvOpt::PauseScreenOn, TvOpt::PauseScreen,
                        TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction, TvOpt::ServerReport, TvOpt::ServerResume,
-                       TvOpt::NextPopupSec, TvOpt::NextAutoPlay },
-          false, false, L"\xE714", { { 0, L"Starting" }, { 3, L"When paused" }, { 5, L"At the end of a file" }, { 7, L"Keys" },
-                                     { 8, L"Jellyfin / Emby / Plex streams" } } },
+                       TvOpt::NextPopup, TvOpt::NextPopupSec, TvOpt::NextAutoPlay, TvOpt::NextInApp },
+          false, false, L"\xE714", { { 0, L"Starting" }, { 4, L"When paused" }, { 6, L"At the end of a file" }, { 8, L"Keys" },
+                                     { 9, L"Jellyfin / Emby / Plex streams" } } },
         { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekMode, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
                         TvOpt::ChapterSnap,
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
@@ -910,7 +911,10 @@ namespace
             case TvOpt::RememberFilePos: return L"MPC-HC carries on where a file was stopped (off if a media server handles resume)";
             case TvOpt::ServerReport: return L"Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position";
             case TvOpt::ServerResume: return L"Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time";
-            case TvOpt::NextPopupSec: return L"Jellyfin / Emby: offers the next episode this long before the end; Never also stops it starting by itself";
+            case TvOpt::StartInfoSec: return L"A card at the top with the title, resolution, HDR and sound, for this long; Never: no card";
+            case TvOpt::NextPopup: return L"Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself";
+            case TvOpt::NextPopupSec: return L"For the fixed time, and for files without a last chapter of up to 5 minutes";
+            case TvOpt::NextInApp: return L"Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page";
             case TvOpt::NextAutoPlay: return L"The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice";
             case TvOpt::LaunchFullscreen: return L"Files open in fullscreen";
             case TvOpt::ExitFullscreenAtEnd: return L"Back to the window when a file has played to the end";
@@ -5857,6 +5861,7 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     CTvShape::OnMediaLoaded(pMainFrame); // an anamorphic lens: the subtitles' shape too, so from the start
     if (AfxGetAppSettings().bTvMode) {
         pMainFrame->m_wndView.HideCursorNow(); // no arrow left in the middle of the picture at the start
+        BeginStartInfo(pMainFrame);
     }
     if (AfxGetAppSettings().bTvMode && !m_bOpen && CTvMode::IsOn(TvOpt::ShowOnStart)) {
         Open(pMainFrame, Page::Bar, Page::None); // hides on its own once playing
@@ -5882,6 +5887,7 @@ void CTvMenu::OnCloseMedia()
     CTvShape::OnCloseMedia();
     RemoveNow();
     HideMessage();
+    EndStartInfo();
     m_pOsd.Release();
     m_pShapeOsd.Release();
     m_pSubShapeOsd.Release();
@@ -7957,7 +7963,7 @@ void CTvMenu::BuildRowsContent()
                         (opt == TvOpt::SmoothScrub && InstantSeek()) ||                   // jumps at once: no preview
                         (opt == TvOpt::PauseScreen && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept
-                        (opt == TvOpt::NextAutoPlay && CTvMode::Get(TvOpt::NextPopupSec) == 0) || // no pop-up: nothing starts
+                        ((opt == TvOpt::NextAutoPlay || opt == TvOpt::NextPopupSec) && !CTvMode::IsOn(TvOpt::NextPopup)) || // no pop-up: nothing starts
                         (opt == TvOpt::WrapWhileHeld &&!CTvMode::IsOn(TvOpt::WrapAround)) ||   // no wrapping at all
                         (opt == TvOpt::ShapeSubtitleSize && !CTvMode::IsOn(TvOpt::ShapeSubtitles))) { // the subtitles keep their shape
                         r.faded = true;
@@ -9646,7 +9652,7 @@ void CTvMenu::OnTick()
                 PlayNext(pMF, true);
                 return;
             }
-        } else if (pMF->GetPos() < pMF->GetDur() - (CTvMode::Get(TvOpt::NextPopupSec) + 2) * kSecond) {
+        } else if (pMF->GetPos() < NextFrom(pMF) - 2 * kSecond) {
             Close(); // moved back into the episode
             return;
         }
@@ -13615,14 +13621,35 @@ bool CTvMenu::ShowNext(CMainFrame* pMainFrame)
     return true;
 }
 
+// Where the next episode is offered: the start of the last chapter (the credits, usually) or a fixed time before the end.
+// A last chapter that is long (part of the story), or a mark right at the end, isn't one to go by.
+REFERENCE_TIME CTvMenu::NextFrom(CMainFrame* pMainFrame)
+{
+    const REFERENCE_TIME dur = pMainFrame->GetDur();
+    if (CTvMode::Get(TvOpt::NextPopup) == 2) {
+        m_pMainFrame = pMainFrame;
+        const std::vector<Chapter> chapters = GetChapters();
+        for (size_t i = chapters.size(); i-- > 1;) {
+            const REFERENCE_TIME left = dur - chapters[i].rt;
+            if (left < 10 * kSecond) {
+                continue; // only marks the end
+            }
+            if (left <= 5 * 60 * kSecond && left <= dur / 2) {
+                return chapters[i].rt;
+            }
+            break;
+        }
+    }
+    return dur - CTvMode::Get(TvOpt::NextPopupSec) * kSecond;
+}
+
 void CTvMenu::OnServerTick(CMainFrame* pMainFrame)
 {
-    const int sec = CTvMode::Get(TvOpt::NextPopupSec);
-    if (!AfxGetAppSettings().bTvMode || !pMainFrame || sec <= 0) {
+    if (!AfxGetAppSettings().bTvMode || !pMainFrame || !CTvMode::IsOn(TvOpt::NextPopup)) {
         return;
     }
-    const REFERENCE_TIME pos = pMainFrame->GetPos(), dur = pMainFrame->GetDur(), from = dur - sec * kSecond;
-    if (dur < sec * kSecond * 3) {
+    const REFERENCE_TIME pos = pMainFrame->GetPos(), dur = pMainFrame->GetDur(), from = NextFrom(pMainFrame);
+    if (dur <= 0 || from < dur / 3) {
         return; // too short for it (or no length)
     }
     if (m_nextState == NextState::Dismissed && pos < from - 5 * kSecond) {
@@ -13639,7 +13666,7 @@ void CTvMenu::OnServerTick(CMainFrame* pMainFrame)
 
 bool CTvMenu::OnPlaybackEnded(CMainFrame* pMainFrame)
 {
-    if (m_nextState == NextState::Dismissed || CTvMode::Get(TvOpt::NextPopupSec) <= 0 || m_bDragSeek || !NextAvailable(pMainFrame, true)) {
+    if (m_nextState == NextState::Dismissed || !CTvMode::IsOn(TvOpt::NextPopup) || m_bDragSeek || !NextAvailable(pMainFrame, true)) {
         return false;
     }
     if (m_nextState == NextState::Ended) {
@@ -13691,6 +13718,7 @@ void CTvMenu::PlayNext(CMainFrame* pMainFrame, bool finished)
             label += label.IsEmpty() ? part : L" - " + part;
         }
     }
+    CTvMediaServer::Instance().StartsNext(next.url);
     std::list<CString> files;
     files.push_back(CString(next.url));
     pMainFrame->m_wndPlaylistBar.Open(files, false, nullptr, CString(label));
@@ -14352,6 +14380,188 @@ void CTvMenu::HideMessage()
         DeleteObject(m_hbmMessage);
         m_hbmMessage = nullptr;
     }
+}
+
+// Video info when a file starts --------------------------------------------------
+// A card at the top centre: the title (the server's, for a Jellyfin / Emby stream), the key facts as pills, and a line with
+// the resolution, bit rate and sound format. It waits for the facts (read in the background), and gives way to a menu.
+
+void CTvMenu::BeginStartInfo(CMainFrame* pMainFrame)
+{
+    EndStartInfo();
+    if (CTvMode::Get(TvOpt::StartInfoSec) <= 0 || pMainFrame->m_fAudioOnly) {
+        return;
+    }
+    m_pMainFrame = pMainFrame;
+    CTvInfo::Prepare(pMainFrame);
+    m_nStartInfoSince = GetTickCount64();
+    m_nStartInfoTimer = SetTimer(nullptr, 0, 200, OnStartInfoTimer);
+}
+
+void CTvMenu::EndStartInfo()
+{
+    if (m_nStartInfoTimer) {
+        KillTimer(nullptr, m_nStartInfoTimer);
+        m_nStartInfoTimer = 0;
+    }
+    if (m_hbmStartInfo) {
+        if (m_pRawOsd) {
+            m_pRawOsd->OsdSetBitmap(kStartInfoOsdName, nullptr);
+        }
+        DeleteObject(m_hbmStartInfo);
+        m_hbmStartInfo = nullptr;
+    }
+    m_bStartInfoShown = false;
+    m_fStartInfoFade = 0.0f;
+    m_startInfoOut = {};
+}
+
+void CTvMenu::StepStartInfo()
+{
+    CMainFrame* pMF = m_pMainFrame;
+    if (!pMF || !AfxGetAppSettings().bTvMode || pMF->GetLoadState() != MLS::LOADED) {
+        EndStartInfo();
+        return;
+    }
+    const ULONGLONG now = GetTickCount64();
+    const bool menuOpen = m_bOpen && m_page != Page::Bar && m_page != Page::MiniSeek;
+    if (!m_bStartInfoShown) {
+        const bool facts = CTvInfo::IsReady(pMF);
+        if ((!facts || CTvMediaServer::Instance().Waiting()) && now - m_nStartInfoSince < 10000) {
+            return;
+        }
+        if (!facts || menuOpen) {
+            EndStartInfo(); // too late for it, or something else is being looked at
+            return;
+        }
+        CTvMediaServer::Next playing;
+        m_strStartTitle.Empty();
+        if (CTvMediaServer::Instance().GetPlaying(playing)) {
+            for (const CStringW& part : { playing.series, playing.number, playing.title }) {
+                if (!part.IsEmpty()) {
+                    m_strStartTitle += m_strStartTitle.IsEmpty() ? part : CStringW(L"  ") + kMidDot + L"  " + part;
+                }
+            }
+        }
+        if (m_strStartTitle.IsEmpty()) {
+            m_strStartTitle = CTvInfo::MediaTitle(pMF);
+        }
+        m_strStartLine = CTvInfo::StartLine(pMF);
+        CTvInfo::BuildBadges(pMF, CTvInfo::Kind::Video, m_startBadges);
+        std::vector<TvInfoBadge> sound;
+        CTvInfo::BuildBadges(pMF, CTvInfo::Kind::Audio, sound);
+        m_startBadges.insert(m_startBadges.end(), sound.begin(), sound.end());
+        if (!m_bOpen && !ChooseOverlay()) { // with the bar open it is chosen already
+            EndStartInfo();
+            return;
+        }
+        m_bStartInfoShown = true;
+        m_nStartInfoSince = now;
+        KillTimer(nullptr, m_nStartInfoTimer);
+        m_nStartInfoTimer = SetTimer(nullptr, 0, 16, OnStartInfoTimer);
+    }
+    const float fadeMs = 250.0f * CTvMode::AnimScale();
+    const float shown = static_cast<float>(now - m_nStartInfoSince), stay = CTvMode::Get(TvOpt::StartInfoSec) * 1000.0f;
+    if (menuOpen || shown >= stay + fadeMs) {
+        EndStartInfo();
+        return;
+    }
+    const float fade = fadeMs <= 0.0f ? 1.0f : std::clamp(std::min((shown + 16.0f) / fadeMs, (stay + fadeMs - shown) / fadeMs), 0.0f, 1.0f);
+    int w = 0, h = 0;
+    if (m_pOsd) {
+        GetOutputSize(m_pOsd, w, h);
+    }
+    if (fade != m_fStartInfoFade || w != m_startInfoOut.cx || h != m_startInfoOut.cy) {
+        if (!RenderStartInfo(fade)) {
+            EndStartInfo();
+        }
+    }
+}
+
+bool CTvMenu::RenderStartInfo(float fade)
+{
+    if (!m_pOsd) {
+        return false;
+    }
+    const RECT out = GetOutputRect(m_pOsd);
+    const int outW = out.right - out.left, outH = out.bottom - out.top;
+    m_startInfoOut = { outW, outH };
+    m_fStartInfoFade = fade;
+    kFocusColor = CTvMode::Accent();
+    kPanelColor = CTvMode::Background();
+    g_fontFace = CTvMode::Font();
+    const int unit = std::max(12, static_cast<int>(outH / 22.0f * 0.55f * Scale(TvOpt::MenuTextPct)));
+    const int pad = unit / 2;
+    HFONT fontTitle = MakeFont(unit * 11 / 10, FW_NORMAL);
+    HFONT fontBadge = MakeFont(unit * 60 / 100, FW_SEMIBOLD);
+    HFONT fontLine = MakeFont(unit * 65 / 100, FW_NORMAL);
+    const RawText raw(true); // titles, formats and values
+    const int badgeGap = pad / 2, side = pad * 5 / 2, maxW = outW * 80 / 100 - side * 2;
+    std::vector<int> widths;
+    int titleW = 0, lineW = 0, badgesW = 0;
+    {
+        HDC hdcScreen = GetDC(nullptr);
+        titleW = TextWidth(hdcScreen, fontTitle, m_strStartTitle);
+        lineW = TextWidth(hdcScreen, fontLine, m_strStartLine);
+        for (const auto& b : m_startBadges) {
+            const int w = TextWidth(hdcScreen, fontBadge, b.text) + unit;
+            if (badgesW + w > maxW) {
+                break;
+            }
+            widths.push_back(w);
+            badgesW += w + badgeGap;
+        }
+        SelectObject(hdcScreen, GetStockObject(SYSTEM_FONT));
+        ReleaseDC(nullptr, hdcScreen);
+    }
+    badgesW = std::max(0, badgesW - badgeGap);
+    const int boxW = std::clamp(std::max({ titleW, lineW, badgesW }), outW * 20 / 100, maxW) + side * 2;
+    const int titleH = unit * 3 / 2, badgeH = unit, lineH = unit;
+    const int boxH = pad * 3 / 2 + titleH + (widths.empty() ? 0 : pad / 2 + badgeH) + (m_strStartLine.IsEmpty() ? 0 : pad / 2 + lineH) + pad * 3 / 2;
+    CDibCanvas canvas(boxW, boxH);
+    if (!canvas.IsValid()) {
+        return false;
+    }
+    HDC hdc = canvas.DC();
+    SetBkMode(hdc, TRANSPARENT);
+    FillSolid(hdc, { 0, 0, boxW, boxH }, kPanelColor);
+    HGDIOBJ old = SelectObject(hdc, fontTitle);
+    int y = pad * 3 / 2;
+    const int badgesY = y + titleH + pad / 2;
+    // shapes first: GDI text goes on top
+    int x = (boxW - badgesW) / 2;
+    for (size_t i = 0; i < widths.size(); i++) {
+        const int tone = m_startBadges[i].tone;
+        const float l = static_cast<float>(x), t = static_cast<float>(badgesY), r = l + widths[i], b = t + badgeH;
+        canvas.FillRoundPolyAA({ { l, t }, { r, t }, { r, b }, { l, b } }, badgeH / 2.0f,
+                               tone == 1 ? kFocusColor : tone == 2 ? RGB(224, 176, 62) : Mix(kPanelColor, kTextColor, 0.14f)); // as the info panel's
+        x += widths[i] + badgeGap;
+    }
+    DrawLine(hdc, fontTitle, kTextColor, m_strStartTitle, { side, y, boxW - side, y + titleH }, DT_CENTER);
+    y += titleH;
+    if (!widths.empty()) {
+        x = (boxW - badgesW) / 2;
+        for (size_t i = 0; i < widths.size(); i++) {
+            DrawLine(hdc, fontBadge, m_startBadges[i].tone == 2 ? RGB(51, 36, 6) : kTextColor, m_startBadges[i].text,
+                     { x, badgesY, x + widths[i], badgesY + badgeH }, DT_CENTER);
+            x += widths[i] + badgeGap;
+        }
+        y = badgesY + badgeH;
+    }
+    if (!m_strStartLine.IsEmpty()) {
+        y += pad / 2;
+        DrawLine(hdc, fontLine, kDimTextColor, m_strStartLine, { side, y, boxW - side, y + lineH }, DT_CENTER);
+    }
+    SelectObject(hdc, old);
+    canvas.ApplyRoundedAlpha(pad, static_cast<BYTE>(kPanelAlpha * fade + 0.5f), static_cast<BYTE>(255 * fade + 0.5f));
+    HBITMAP hbm = canvas.Detach();
+    m_pOsd->OsdSetBitmap(kStartInfoOsdName, hbm, nullptr, 0, (outW - boxW) / 2, outH * 5 / 100, false, kZOrder - 3, 0, BITMAP_USER_INTERFACE,
+                         nullptr, nullptr, nullptr);
+    if (m_hbmStartInfo) {
+        DeleteObject(m_hbmStartInfo);
+    }
+    m_hbmStartInfo = hbm;
+    return true;
 }
 
 // Beside the Menu shape page: a ring and a square to judge the shape by

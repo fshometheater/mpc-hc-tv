@@ -66,6 +66,8 @@ public:
     static void BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoChip>& row1, std::vector<TvInfoChip>& row2);
     // Highlights for the badge line (also in every level)
     static void BuildBadges(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoBadge>& badges);
+    // "3840 x 2160 . 4:2:0 . 10-bit . 24.5 Mb/s" and "Dolby TrueHD with Dolby Atmos": the start card's small line
+    static CStringW StartLine(CMainFrame* pMainFrame);
     // "File name . 2 h 12 min" for under the title
     static CStringW FileLine(CMainFrame* pMainFrame);
     // Detail lines below the chips: none for Basic, sections for Extended, everything for Nightmare.

@@ -14450,6 +14450,13 @@ void CTvMenu::ReadCard(CMainFrame* pMainFrame)
 {
     m_bCardComplete = CTvInfo::IsReady(pMainFrame) && !CTvMediaServer::Instance().Waiting();
     m_strCardTitle = CTvInfo::MediaTitle(pMainFrame);
+    m_strCardSeries.Empty();
+    m_strCardEpisode.Empty();
+    CTvMediaServer::Next playing;
+    if (CTvMediaServer::Instance().GetPlaying(playing) && !playing.series.IsEmpty()) {
+        m_strCardSeries = playing.series;
+        m_strCardEpisode = playing.number.IsEmpty() ? playing.title : playing.number + L" " + kMidDot + L" " + playing.title;
+    }
     CTvInfo::BuildCard(pMainFrame, m_cardBadges, m_strCardLine);
 }
 
@@ -14481,10 +14488,16 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, bool centred, float f
     const int badgeGap = pad / 2, side = pad * 5 / 2, maxW = outW * (centred ? 80 : 60) / 100 - side * 2;
     std::vector<int> widths;
     int textW = 0, badgesW = 0;
+    CStringW title = m_strCardTitle, series; // the series on a line of its own when the whole title is too long: the episode stays readable
     {
         HDC hdcScreen = GetDC(nullptr);
-        textW = std::max({ TextWidth(hdcScreen, fontTitle, m_strCardTitle), TextWidth(hdcScreen, fontLine, m_strCardLine),
-                           paused ? TextWidth(hdcScreen, fontLine, timeLine) : 0 });
+        int titleW = TextWidth(hdcScreen, fontTitle, title);
+        if (titleW > maxW && !m_strCardSeries.IsEmpty()) {
+            title = m_strCardEpisode;
+            series = m_strCardSeries;
+            titleW = std::max(TextWidth(hdcScreen, fontTitle, title), TextWidth(hdcScreen, fontLine, series));
+        }
+        textW = std::max({ titleW, TextWidth(hdcScreen, fontLine, m_strCardLine), paused ? TextWidth(hdcScreen, fontLine, timeLine) : 0 });
         for (const auto& b : m_cardBadges) {
             const int w = TextWidth(hdcScreen, fontBadge, b.text) + unit;
             if (badgesW + w > maxW) {
@@ -14498,8 +14511,8 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, bool centred, float f
     }
     badgesW = std::max(0, badgesW - badgeGap);
     const int boxW = std::clamp(std::max(textW, badgesW), outW * 20 / 100, maxW) + side * 2;
-    const int labelH = paused ? unit * 8 / 10 : 0, titleH = unit * 3 / 2, badgeH = unit, lineH = unit, trackH = std::max(2, unit / 10);
-    const int boxH = pad * 3 / 2 + labelH + titleH + (widths.empty() ? 0 : pad / 2 + badgeH) + (m_strCardLine.IsEmpty() ? 0 : pad / 2 + lineH) +
+    const int labelH = paused ? unit * 8 / 10 : 0, seriesH = series.IsEmpty() ? 0 : unit, titleH = unit * 3 / 2, badgeH = unit, lineH = unit, trackH = std::max(2, unit / 10);
+    const int boxH = pad * 3 / 2 + labelH + seriesH + titleH + (widths.empty() ? 0 : pad / 2 + badgeH) + (m_strCardLine.IsEmpty() ? 0 : pad / 2 + lineH) +
                      (paused ? pad / 2 + lineH : 0) + (dur > 0 ? pad / 2 + trackH : 0) + pad * 3 / 2;
     CDibCanvas canvas(boxW, boxH);
     if (!canvas.IsValid()) {
@@ -14511,7 +14524,7 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, bool centred, float f
     FillSolid(hdc, { 0, 0, boxW, boxH }, kPanelColor);
     HGDIOBJ old = SelectObject(hdc, fontTitle);
     const UINT align = centred ? DT_CENTER : DT_LEFT;
-    const int badgesX = centred ? (boxW - badgesW) / 2 : side, badgesY = pad * 3 / 2 + labelH + titleH + pad / 2;
+    const int badgesX = centred ? (boxW - badgesW) / 2 : side, badgesY = pad * 3 / 2 + labelH + seriesH + titleH + pad / 2;
     // shapes first: GDI text goes on top
     int x = badgesX;
     for (size_t i = 0; i < widths.size(); i++) {
@@ -14529,7 +14542,10 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, bool centred, float f
     if (paused) {
         line(fontLabel, kFocusColor, label, labelH);
     }
-    line(fontTitle, kTextColor, m_strCardTitle, titleH);
+    if (seriesH > 0) {
+        line(fontLine, kDimTextColor, series, seriesH);
+    }
+    line(fontTitle, kTextColor, title, titleH);
     if (!widths.empty()) {
         x = badgesX;
         for (size_t i = 0; i < widths.size(); i++) {

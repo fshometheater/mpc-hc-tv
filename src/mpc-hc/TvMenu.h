@@ -657,6 +657,7 @@ private:
     float m_fStartInfoFade = 0.0f;       // as last drawn
     SIZE m_startInfoOut = {};
     CStringW m_strCardTitle, m_strCardLine;
+    CStringW m_strCardSeries, m_strCardEpisode; // an episode's title in two parts, for when the whole doesn't fit on a line
     std::vector<TvInfoBadge> m_cardBadges;
     bool m_bCardComplete = false;        // all of it was known when last read
     HBITMAP m_hbmStartInfo = nullptr;

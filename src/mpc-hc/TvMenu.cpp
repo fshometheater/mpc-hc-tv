@@ -851,7 +851,8 @@ namespace
           true, false, L"\xE768", { { 0, L"When it shows" }, { 4, L"What's on it" }, { 9, L"Button actions" } } },
         // the player around the bar: starting, pausing, the end of a file, Back; partly MPC-HC's own settings
         { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen, TvOpt::PauseScreenOn, TvOpt::PauseScreen,
-                       TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction, TvOpt::ServerReport, TvOpt::ServerResume },
+                       TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction, TvOpt::ServerReport, TvOpt::ServerResume,
+                       TvOpt::NextPopupSec, TvOpt::NextAutoPlay },
           false, false, L"\xE714", { { 0, L"Starting" }, { 3, L"When paused" }, { 5, L"At the end of a file" }, { 7, L"Keys" },
                                      { 8, L"Jellyfin / Emby / Plex streams" } } },
         { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekMode, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
@@ -909,6 +910,8 @@ namespace
             case TvOpt::RememberFilePos: return L"MPC-HC carries on where a file was stopped (off if a media server handles resume)";
             case TvOpt::ServerReport: return L"Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position";
             case TvOpt::ServerResume: return L"Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time";
+            case TvOpt::NextPopupSec: return L"Jellyfin / Emby: offers the next episode this long before the end; Never also stops it starting by itself";
+            case TvOpt::NextAutoPlay: return L"The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice";
             case TvOpt::LaunchFullscreen: return L"Files open in fullscreen";
             case TvOpt::ExitFullscreenAtEnd: return L"Back to the window when a file has played to the end";
             case TvOpt::AfterPlayback: return L"What happens when a file has played to the end";
@@ -5746,7 +5749,9 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
     m_nLastInput = GetTickCount64();
     switch (nID) {
         case ID_TV_MENU:
-            if (m_bOpen) {
+            if (m_bOpen && m_page == Page::NextUp) {
+                HandleNextKey(VK_DOWN, false); // the bar instead of the pop-up
+            } else if (m_bOpen) {
                 FinishSeek();
                 Close();
             } else {
@@ -5847,6 +5852,8 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     CTvMediaServer::Instance().OnMediaLoaded(pMainFrame); // a Jellyfin / Emby stream: resume and report (any mode)
     m_nLoadedRenderer = AfxGetAppSettings().iDSVideoRendererType; // what this file plays with (Video page)
     m_bMadVrLooked = false;
+    m_nextState = NextState::None;
+    m_nNextOfferedAt = 0;
     CTvShape::OnMediaLoaded(pMainFrame); // an anamorphic lens: the subtitles' shape too, so from the start
     if (AfxGetAppSettings().bTvMode) {
         pMainFrame->m_wndView.HideCursorNow(); // no arrow left in the middle of the picture at the start
@@ -5921,6 +5928,9 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
             return true;
         }
         return false;
+    }
+    if (m_page == Page::NextUp) {
+        return HandleNextKey(vk, isRepeat);
     }
     // The control bar key (when it isn't an arrow or OK) never reaches MPC-HC while a menu is open
     // (its repeats after opening the bar would run MPC-HC's command on that key); pressed again on
@@ -6273,6 +6283,29 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 return true;
             }
         }
+    }
+
+    // Next episode pop-up: its two buttons (right-click = Not now); elsewhere the mouse works on the film as usual
+    if (m_bOpen && m_page == Page::NextUp && (msg == WM_MOUSEMOVE || msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN || msg == WM_MOUSEWHEEL)) {
+        POINT pt = {};
+        const int hit = !ToOutput(pMsg, pt) ? -1 : PtInRect(&m_hitNext[0], pt) ? 0 : PtInRect(&m_hitNext[1], pt) ? 1 : -1;
+        if (msg == WM_MOUSEMOVE && hit >= 0 && hit != m_nNextFocus) {
+            m_nNextFocus = hit;
+            RequestRender();
+        } else if (msg == WM_RBUTTONDOWN) {
+            m_bSwallowRUp = true;
+            DismissNext();
+            return true;
+        } else if (msg == WM_LBUTTONDOWN && hit >= 0) {
+            m_bSwallowLUp = true;
+            if (hit == 0) {
+                PlayNext(pMainFrame, true);
+            } else {
+                DismissNext();
+            }
+            return true;
+        }
+        return false;
     }
 
     // No file loaded: a click on the empty player (the logo) opens the last file from MPC-HC's recent
@@ -6852,7 +6885,7 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_nKeyEditRow = -1;
     m_nKeyTag = -1;
     m_bScrollGlide = false;
-    if (page == Page::Bar || page == Page::MiniSeek) {
+    if (page == Page::Bar || page == Page::MiniSeek || page == Page::NextUp) {
         m_rows.clear();
         Render();
         return;
@@ -7924,7 +7957,8 @@ void CTvMenu::BuildRowsContent()
                         (opt == TvOpt::SmoothScrub && InstantSeek()) ||                   // jumps at once: no preview
                         (opt == TvOpt::PauseScreen && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept
-                        (opt == TvOpt::WrapWhileHeld && !CTvMode::IsOn(TvOpt::WrapAround)) ||   // no wrapping at all
+                        (opt == TvOpt::NextAutoPlay && CTvMode::Get(TvOpt::NextPopupSec) == 0) || // no pop-up: nothing starts
+                        (opt == TvOpt::WrapWhileHeld &&!CTvMode::IsOn(TvOpt::WrapAround)) ||   // no wrapping at all
                         (opt == TvOpt::ShapeSubtitleSize && !CTvMode::IsOn(TvOpt::ShapeSubtitles))) { // the subtitles keep their shape
                         r.faded = true;
                     }
@@ -9599,6 +9633,27 @@ void CTvMenu::OnTick()
         if (!rendered && now - m_nLastRender >= 5000) {
             Render(); // "Ends at" moves on while paused
         }
+    } else if (m_page == Page::NextUp) {
+        CMainFrame* pMF = m_pMainFrame;
+        const int left = NextSecondsLeft();
+        if (m_nextState == NextState::Ended) {
+            if (IsPlaying()) {
+                m_nextState = NextState::None; // played again from somewhere: the pop-up comes back near the end
+                Close();
+                return;
+            }
+            if (left == 0) {
+                PlayNext(pMF, true);
+                return;
+            }
+        } else if (pMF->GetPos() < pMF->GetDur() - (CTvMode::Get(TvOpt::NextPopupSec) + 2) * kSecond) {
+            Close(); // moved back into the episode
+            return;
+        }
+        if (!rendered && left != m_nNextDrawn) {
+            Render(); // the countdown
+            rendered = true;
+        }
     } else if (m_page == Page::MiniSeek) {
         // The small indicator only lives as long as the seek preview (with instant seeking:
         // until the keys have been quiet for a moment).
@@ -10020,6 +10075,8 @@ void CTvMenu::Render()
         RenderMiniSeek();
     } else if (m_page == Page::Pause) {
         RenderPauseScreen();
+    } else if (m_page == Page::NextUp) {
+        RenderNext();
     } else if (IsInfoPage(m_page)) {
         RenderInfo();
     } else if (m_page == Page::Scopes) {
@@ -13491,6 +13548,295 @@ void CTvMenu::RenderPauseScreen()
     const int boxX = std::max(pad * 2, outW / 24);
     const int boxY = outH - boxH - outH * 8 / 100;
     m_elemRect = { boxX, boxY, boxX + boxW, boxY + boxH };
+    m_hitButtons.clear();
+    m_hitRowsVisible = 0;
+    m_hitSeekX1 = m_hitSeekX0 = 0;
+    m_pOsd->OsdSetBitmap(kOsdName, hbm, nullptr, 0, boxX, boxY + std::min(unit, SlideOffset(outH * 2 / 100)), false, kZOrder, 0,
+                         BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
+    if (m_hbmMenu) {
+        DeleteObject(m_hbmMenu);
+    }
+    m_hbmMenu = hbm;
+    m_shown[ElemMenu].valid = false; // drawn the older way (no kept drawing)
+}
+
+// Next episode --------------------------------------------------------------
+// Near the end of an episode played from a Jellyfin / Emby server: a card at the lower right with the next one and
+// "Play now" / "Not now". Left alone, the next one starts when this one ends (TV options > Player). An episode that ends
+// without the card having been up for ten seconds (a jump to the end, another menu open) waits with it for the rest of them.
+
+namespace
+{
+    constexpr int kNextAfterEndSec = 10;
+}
+
+bool CTvMenu::NextAvailable(CMainFrame* pMainFrame, bool byItself)
+{
+    const CAppSettings& s = AfxGetAppSettings();
+    if (!s.bTvMode || !pMainFrame || pMainFrame->GetLoadState() != MLS::LOADED || pMainFrame->m_wndPlaylistBar.GetCount() > 1) {
+        return false; // the user's own playlist goes first
+    }
+    // something else was asked for after this file: repeat, or once (standby, shut down, do nothing ...). "Close" and "next
+    // file" only say what comes after the last one
+    if (byItself && (s.fLoopForever || (s.nCLSwitches & CLSW_AFTERPLAYBACK_MASK & ~(CLSW_CLOSE | CLSW_PLAYNEXT)))) {
+        return false;
+    }
+    return CTvMediaServer::Instance().GetNext(m_next);
+}
+
+int CTvMenu::NextSecondsLeft()
+{
+    if (!CTvMode::IsOn(TvOpt::NextAutoPlay)) {
+        return -1;
+    }
+    if (m_nextState == NextState::Ended) {
+        return std::max(0, kNextAfterEndSec - static_cast<int>((GetTickCount64() - m_nNextEndedAt) / 1000));
+    }
+    const REFERENCE_TIME left = m_pMainFrame->GetDur() - m_pMainFrame->GetPos();
+    return static_cast<int>((std::max<REFERENCE_TIME>(0, left) + kSecond - 1) / kSecond);
+}
+
+bool CTvMenu::ShowNext(CMainFrame* pMainFrame)
+{
+    m_nNextFocus = 0;
+    m_nNextShownAt = GetTickCount64();
+    if (!m_nNextOfferedAt) {
+        m_nNextOfferedAt = m_nNextShownAt;
+    }
+    if (!m_bOpen) {
+        return Open(pMainFrame, Page::NextUp, Page::None);
+    }
+    ApplyPending();
+    m_rtPreview = -1;
+    m_bBarEdit = m_bBarEditCarry = false;
+    m_crumbs.clear();
+    m_parent = m_mainParent = Page::None;
+    ShowPage(Page::NextUp, 0);
+    return true;
+}
+
+void CTvMenu::OnServerTick(CMainFrame* pMainFrame)
+{
+    const int sec = CTvMode::Get(TvOpt::NextPopupSec);
+    if (!AfxGetAppSettings().bTvMode || !pMainFrame || sec <= 0) {
+        return;
+    }
+    const REFERENCE_TIME pos = pMainFrame->GetPos(), dur = pMainFrame->GetDur(), from = dur - sec * kSecond;
+    if (dur < sec * kSecond * 3) {
+        return; // too short for it (or no length)
+    }
+    if (m_nextState == NextState::Dismissed && pos < from - 5 * kSecond) {
+        m_nextState = NextState::None; // moved back into the episode: ask again at the end
+    }
+    if (pos < from - 5 * kSecond) {
+        m_nNextOfferedAt = 0;
+    }
+    if (m_nextState == NextState::None && !m_bOpen && pos >= from && pMainFrame->GetMediaState() == State_Running &&
+            NextAvailable(pMainFrame, true)) {
+        ShowNext(pMainFrame);
+    }
+}
+
+bool CTvMenu::OnPlaybackEnded(CMainFrame* pMainFrame)
+{
+    if (m_nextState == NextState::Dismissed || CTvMode::Get(TvOpt::NextPopupSec) <= 0 || m_bDragSeek || !NextAvailable(pMainFrame, true)) {
+        return false;
+    }
+    if (m_nextState == NextState::Ended) {
+        return true; // already waiting
+    }
+    // it was up long enough to say no; after a jump close to the end it stays for the rest of the ten seconds
+    const ULONGLONG now = GetTickCount64();
+    if (m_bOpen && m_page == Page::NextUp && CTvMode::IsOn(TvOpt::NextAutoPlay) && now - m_nNextOfferedAt >= kNextAfterEndSec * 1000) {
+        PlayNext(pMainFrame, true);
+        return true;
+    }
+    m_nextState = NextState::Ended;
+    m_nNextEndedAt = m_bOpen && m_page == Page::NextUp ? m_nNextOfferedAt : now;
+    if (!(m_bOpen && m_page == Page::NextUp) && !ShowNext(pMainFrame)) {
+        m_nextState = NextState::Dismissed; // nothing to draw on
+        return false;
+    }
+    // stay on the last picture meanwhile, as MPC-HC does with nothing set for the end
+    pMainFrame->m_fEndOfStream = true;
+    pMainFrame->m_OSD.EnableShowMessage(false);
+    pMainFrame->SendMessage(WM_COMMAND, ID_PLAY_PAUSE);
+    pMainFrame->m_OSD.EnableShowMessage();
+    return true;
+}
+
+bool CTvMenu::OnSkipToNext(CMainFrame* pMainFrame)
+{
+    if (!NextAvailable(pMainFrame, false)) {
+        return false;
+    }
+    PlayNext(pMainFrame, false); // the server decides from the position whether this one counts as watched
+    return true;
+}
+
+void CTvMenu::PlayNext(CMainFrame* pMainFrame, bool finished)
+{
+    const CTvMediaServer::Next next = m_next;
+    if (!next.valid || !pMainFrame) {
+        return;
+    }
+    if (finished) {
+        CTvMediaServer::Instance().MarkFinished();
+    }
+    m_nextState = NextState::Dismissed; // nothing more to ask for this file
+    Close();
+    CStringW label = next.series; // its name in the playlist (and the window title, if MPC-HC shows titles there)
+    for (const CStringW& part : { next.number, next.title }) {
+        if (!part.IsEmpty()) {
+            label += label.IsEmpty() ? part : L" - " + part;
+        }
+    }
+    std::list<CString> files;
+    files.push_back(CString(next.url));
+    pMainFrame->m_wndPlaylistBar.Open(files, false, nullptr, CString(label));
+    pMainFrame->PostMessage(WM_MPC_OPENCURPLAYLIST, 0, 0);
+}
+
+void CTvMenu::DismissNext()
+{
+    const bool ended = m_nextState == NextState::Ended;
+    m_nextState = NextState::Dismissed;
+    Close();
+    if (ended) {
+        m_pMainFrame->DoAfterPlaybackEvent(); // what would have happened at the end
+    }
+}
+
+bool CTvMenu::HandleNextKey(UINT vk, bool isRepeat)
+{
+    switch (vk) {
+        case VK_RETURN:
+            // an OK meant for the film, pressed just as the card came up, doesn't count
+            if (!isRepeat && GetTickCount64() - m_nNextShownAt > 500) {
+                if (m_nNextFocus == 0) {
+                    PlayNext(m_pMainFrame, true);
+                } else {
+                    DismissNext();
+                }
+            }
+            return true;
+        case VK_ESCAPE:
+        case VK_BACK:
+        case VK_BROWSER_BACK:
+            if (!isRepeat) {
+                DismissNext();
+            }
+            return true;
+        case VK_LEFT:
+        case VK_RIGHT:
+            m_nNextFocus = vk == VK_LEFT ? 0 : 1;
+            Render();
+            return true;
+        case VK_UP:
+        case VK_DOWN:
+            if (!isRepeat && m_nextState != NextState::Ended) {
+                m_nBarRow = 1; // the bar; the card is back once it hides
+                m_barButton = BarButton::PlayPause;
+                ShowPage(Page::Bar, 0);
+            }
+            return true;
+        default:
+            return false;
+    }
+}
+
+void CTvMenu::RenderNext()
+{
+    m_outRect = GetOutputRect(m_pOsd);
+    const int outW = m_outRect.right - m_outRect.left;
+    const int outH = m_outRect.bottom - m_outRect.top;
+    m_lastOutput = { outW, outH };
+    m_nNextDrawn = NextSecondsLeft();
+
+    CStringW title = m_next.number;
+    if (!m_next.title.IsEmpty()) {
+        title += title.IsEmpty() ? m_next.title : CStringW(L"   ") + kMidDot + L"   " + m_next.title;
+    }
+    CStringW startsIn;
+    if (m_nNextDrawn >= 0) {
+        startsIn.Format(TvFmt(L"Starts in %s"), FormatTime(m_nNextDrawn * kSecond).GetString());
+    }
+    const LPCWSTR names[2] = { L"Play now", L"Not now" };
+
+    // Sized like the pause screen's card
+    const int unit = std::max(12, static_cast<int>(outH / 22.0f * 0.55f * Scale(TvOpt::MenuTextPct)));
+    const int pad = unit / 2;
+    HFONT fontLabel = MakeFont(unit * 55 / 100, FW_SEMIBOLD);
+    HFONT fontTitle = MakeFont(unit * 11 / 10, FW_NORMAL);
+    HFONT fontSmall = MakeFont(unit * 65 / 100, FW_NORMAL);
+    HFONT fontButton = MakeFont(unit * 70 / 100, FW_NORMAL);
+    int titleW = 0, seriesW = 0, headW = 0, buttonW = 0;
+    {
+        HDC hdcScreen = GetDC(nullptr);
+        for (LPCWSTR name : names) {
+            buttonW = std::max(buttonW, TextWidth(hdcScreen, fontButton, name));
+        }
+        headW = TextWidth(hdcScreen, fontLabel, L"NEXT EPISODE") + unit * 2;
+        const RawText raw(true); // the server's titles, and texts already in the interface language
+        titleW = TextWidth(hdcScreen, fontTitle, title);
+        seriesW = TextWidth(hdcScreen, fontSmall, m_next.series);
+        // the heading and the countdown share a line
+        headW += m_nNextDrawn < 0 ? 0 : TextWidth(hdcScreen, fontSmall, startsIn) + unit;
+        SelectObject(hdcScreen, GetStockObject(SYSTEM_FONT));
+        ReleaseDC(nullptr, hdcScreen);
+    }
+    buttonW += unit * 2;
+    const int side = pad * 5 / 2, gap = pad;
+    const int maxW = outW * 45 / 100;
+    const int boxW = std::max(std::min(std::max({ titleW, seriesW, outW * 24 / 100 }) + side * 2, maxW),
+                              std::min(std::max(buttonW * 2 + gap, headW) + side * 2, outW - pad * 4));
+    const int headH = unit * 9 / 10, titleH = unit * 3 / 2, seriesH = m_next.series.IsEmpty() ? 0 : unit, buttonH = unit * 3 / 2;
+    const int boxH = pad * 2 + headH + titleH + seriesH + pad + buttonH + pad * 2;
+
+    CDibCanvas canvas(boxW, boxH);
+    if (!canvas.IsValid()) {
+        return;
+    }
+    HDC hdc = canvas.DC();
+    SetBkMode(hdc, TRANSPARENT);
+    const RECT all = { 0, 0, boxW, boxH };
+    FillSolid(hdc, all, kPanelColor);
+    const int x0 = side, x1 = boxW - side;
+    const int buttonsY = boxH - pad * 2 - buttonH;
+    RECT rButton[2];
+    for (int i = 0; i < 2; i++) { // shapes first: GDI text goes on top
+        const int left = x0 + i * (buttonW + gap);
+        rButton[i] = { left, buttonsY, left + buttonW, buttonsY + buttonH };
+        const float l = static_cast<float>(left), t = static_cast<float>(buttonsY), r = l + buttonW, b = t + buttonH;
+        canvas.FillRoundPolyAA({ { l, t }, { r, t }, { r, b }, { l, b } }, buttonH / 5.0f, i == m_nNextFocus ? kFocusColor : Mix(kPanelColor, kTextColor, 0.14f));
+    }
+    int y = pad * 2;
+    const RECT rHead = { x0, y, x1, y + headH };
+    DrawLine(hdc, fontLabel, kFocusColor, L"NEXT EPISODE", rHead, DT_LEFT);
+    for (int i = 0; i < 2; i++) {
+        DrawLine(hdc, fontButton, kTextColor, names[i], rButton[i], DT_CENTER);
+    }
+    {
+        const RawText raw(true);
+        DrawLine(hdc, fontSmall, kDimTextColor, startsIn, rHead, DT_RIGHT);
+        y += headH;
+        DrawLine(hdc, fontTitle, kTextColor, title, { x0, y, x1, y + titleH }, DT_LEFT);
+        y += titleH;
+        if (seriesH > 0) {
+            DrawLine(hdc, fontSmall, kDimTextColor, m_next.series, { x0, y, x1, y + seriesH }, DT_LEFT);
+        }
+    }
+
+    const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
+    canvas.ApplyRoundedAlpha(pad, static_cast<BYTE>(kPanelAlpha * fade + 0.5f), static_cast<BYTE>(255 * fade + 0.5f));
+    HBITMAP hbm = canvas.Detach();
+    const int boxX = outW - boxW - std::max(pad * 2, outW / 24);
+    const int boxY = outH - boxH - outH * 8 / 100;
+    m_elemRect = { boxX, boxY, boxX + boxW, boxY + boxH };
+    for (int i = 0; i < 2; i++) {
+        m_hitNext[i] = rButton[i];
+        OffsetRect(&m_hitNext[i], boxX, boxY);
+    }
     m_hitButtons.clear();
     m_hitRowsVisible = 0;
     m_hitSeekX1 = m_hitSeekX0 = 0;

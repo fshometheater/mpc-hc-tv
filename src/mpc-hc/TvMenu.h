@@ -26,6 +26,7 @@
 #include "TvInfo.h"
 #include "TvBackup.h"
 #include "TvShape.h"
+#include "TvMediaServer.h"
 
 // Info > Scopes (waveform, tone curve; TvScopes.cpp) is held back from tv-mode for now: 0 = no Scopes
 // tab and nothing measured. Work on it continues on the feature/tv-scopes branch, where this is 1.
@@ -70,6 +71,10 @@ public:
     void OnCloseMedia();
     void OnPaused(CMainFrame* pMainFrame);      // end of CMainFrame::OnPlayPause (any way of pausing)
     void OnMediaLoaded(CMainFrame* pMainFrame); // end of CMainFrame::OnFilePostOpenmedia
+    // The next episode of a Jellyfin / Emby series (CTvMediaServer::GetNext): a pop-up near the end, started at the end
+    void OnServerTick(CMainFrame* pMainFrame);    // a few times a second while a server's stream plays: time for the pop-up?
+    bool OnPlaybackEnded(CMainFrame* pMainFrame); // start of CMainFrame::DoAfterPlaybackEvent; true = taken care of
+    bool OnSkipToNext(CMainFrame* pMainFrame);    // "next" with no chapter left; true = the next episode opens
     // ID_TV_MENU (toggle bar), ID_TV_AUDIO, ID_TV_SUBTITLES: bindable in Options > Player > Keys.
     void OnCommand(CMainFrame* pMainFrame, UINT nID);
 
@@ -91,7 +96,8 @@ private:
     // ColourPicker: custom accent colour (Hue / Saturation / Lightness bars, remote and mouse)
     enum class Page { None, Bar, MiniSeek, Main, Audio, Subtitles, Options, VideoInfo, AudioInfo, ColourPicker, SubStyle, OptionsSection,
                       MadVR, Lav, Video, Advanced, Chapters, Pause, Scopes,
-                      Quit,     // Quit: Back with nothing open (exit, fullscreen, restart)
+                      NextUp = 100, // near the end of a media server's episode: play the next one? (a number of its own)
+                      Quit = Scopes + 1, // Quit: Back with nothing open (exit, fullscreen, restart)
                       BarAdd,   // editing the bar in place: the "+" list (hidden buttons, a separator)
                       Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
                       Choices,  // OK on a setting with several values: the list of them
@@ -565,6 +571,21 @@ private:
     void RenderPauseScreen();
     UINT_PTR m_nPauseTimer = 0;
     POINT m_ptPauseMouse = {};           // cursor (screen) when the pause screen came up
+    enum class NextState { None, Dismissed, Ended }; // Dismissed: not again for this file; Ended: it played to the end, waiting
+    NextState m_nextState = NextState::None;
+    CTvMediaServer::Next m_next;         // what the pop-up offers
+    int m_nNextFocus = 0;                // 0 Play now, 1 Not now
+    RECT m_hitNext[2] = {};              // its buttons (output coordinates)
+    ULONGLONG m_nNextShownAt = 0, m_nNextEndedAt = 0;
+    ULONGLONG m_nNextOfferedAt = 0;      // when it first came up near this end (the bar may have replaced it since)
+    int m_nNextDrawn = -1;               // seconds left as last drawn
+    bool NextAvailable(CMainFrame* pMainFrame, bool byItself);
+    int NextSecondsLeft();               // until it starts by itself, -1 = it doesn't
+    bool ShowNext(CMainFrame* pMainFrame);
+    void PlayNext(CMainFrame* pMainFrame, bool finished);
+    void DismissNext();
+    bool HandleNextKey(UINT vk, bool isRepeat);
+    void RenderNext();
     void BarOk();                        // OK on the bar (seek row / focused button)
     void ReleaseOk();                    // OK let go: the press that was waiting to see if it's a hold
     bool m_bOkPending = false;           // OK pressed on the bar, not yet let go or held long enough

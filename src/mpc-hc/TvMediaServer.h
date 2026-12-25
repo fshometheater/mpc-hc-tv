@@ -61,6 +61,16 @@ public:
     REFERENCE_TIME StartPosition(LPCWSTR url, REFERENCE_TIME duration);
     void OnMediaLoaded(CMainFrame* pMainFrame); // a file has opened
     void OnCloseMedia();                        // it's closing (the graph is still there)
+
+    // Jellyfin / Emby: the episode after the one playing, looked up while it plays (UI thread)
+    struct Next {
+        bool valid = false;
+        CStringW url;           // its stream address, made from the one playing (same server, key and device)
+        CStringW series, title;
+        CStringW number;        // "S2 E5", "" if the server doesn't number it
+    };
+    bool GetNext(Next& next);   // false: none (a film, the last episode, not such a stream, no answer yet)
+    void MarkFinished();        // the file playing counts as played to the end, also when it's closed during the credits
     void Shutdown();                            // the player is closing: last reports out (a few seconds at most)
 
 private:
@@ -101,6 +111,7 @@ private:
         bool refused = false;   // the server didn't accept the key: no more reports for this file
         LONGLONG resumeTicks = 0, runTimeTicks = 0;
         CStringW ratingKey;     // Plex: the item the file part belongs to
+        CStringW user, seriesId; // Jellyfin / Emby: who is playing; the series when the item is an episode
         int audioNth = 0, subtitleNth = 0; // the app's chosen tracks, counted as CTvTracks::SelectNth does
     } m_lookup;
     bool m_tracksDone = false;
@@ -116,5 +127,12 @@ private:
     static Lookup LookUpPlex(const Stream& st);
     int m_earlyIds = 0;
     static Lookup LookUp(const Stream& st);
+    static bool WantsNext(const Stream& st); // TV Mode, not Plex: the lookup is needed for the next episode too
+    static Next LookUpNext(const Stream& st, const CStringW& user, const CStringW& seriesId);
+    static CStringW StreamUrl(const Stream& like, const CStringW& item, const CStringW& source, CStringW container);
+    Next m_next;                // shared with the worker, for m_nNextGeneration
+    int m_nNextGeneration = -1;
+    bool m_bNextAsked = false;  // UI thread
+    bool m_bFinished = false;   // UI thread, see MarkFinished
     static REFERENCE_TIME ResumeAt(const Lookup& found, REFERENCE_TIME duration);
 };

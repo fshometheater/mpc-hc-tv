@@ -78,6 +78,8 @@ enum class TvOpt {
     BackupAsk,       // Backup and restore: choose the file each time (file dialog) instead of Documents\MPC-HC TV\Backups
     ServerReport,    // a Jellyfin / Emby / Plex stream: tell the server what plays, where, and when it stops (see TvMediaServer)
     ServerResume,    // ... and start where the server says it was stopped
+    NextPopupSec,    // a Jellyfin / Emby episode: offer the next one this long before the end (0 = never)
+    NextAutoPlay,    // ... and start it at the end by itself, unless "Not now" was picked
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

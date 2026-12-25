@@ -2973,6 +2973,9 @@ LRESULT CMainFrame::OnDoOpenCurPlaylist(WPARAM wParam, LPARAM lParam)
 
 void CMainFrame::DoAfterPlaybackEvent()
 {
+    if (CTvMenu::Instance().OnPlaybackEnded(this)) { // TV MODE: a media server's next episode comes first
+        return;
+    }
     CAppSettings& s = AfxGetAppSettings();
     bool bExitFullScreen = false;
     bool bNoMoreMedia = false;
@@ -8571,6 +8574,9 @@ void CMainFrame::OnUpdateNavigateSkip(CCmdUI* pCmdUI)
 
 void CMainFrame::OnNavigateSkipFile(UINT nID)
 {
+    if (nID == ID_NAVIGATE_SKIPFORWARDFILE && CTvMenu::Instance().OnSkipToNext(this)) { // TV MODE: a media server's next episode
+        return;
+    }
     if (GetPlaybackMode() == PM_FILE || GetPlaybackMode() == PM_ANALOG_CAPTURE || CanSkipFromClosedFile()) {
         if (m_wndPlaylistBar.GetCount() == 1 || CanSkipFromClosedFile()) {
             CAppSettings& s = AfxGetAppSettings();

@@ -647,14 +647,18 @@ private:
     void EndStartInfo();
     void StepStartInfo();
     bool RenderStartInfo(float fade);
+    // The info card itself, for both: title, pills and small line; paused: also "PAUSED", the time and the seek line
+    void ReadCard(CMainFrame* pMainFrame);
+    HBITMAP DrawCard(int outW, int outH, bool paused, bool centred, float fade, SIZE& size, int& pad);
     static void CALLBACK OnStartInfoTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().StepStartInfo(); }
     UINT_PTR m_nStartInfoTimer = 0;
     ULONGLONG m_nStartInfoSince = 0;     // waiting for the facts / shown since
     bool m_bStartInfoShown = false;
     float m_fStartInfoFade = 0.0f;       // as last drawn
     SIZE m_startInfoOut = {};
-    CStringW m_strStartTitle, m_strStartLine;
-    std::vector<TvInfoBadge> m_startBadges;
+    CStringW m_strCardTitle, m_strCardLine;
+    std::vector<TvInfoBadge> m_cardBadges;
+    bool m_bCardComplete = false;        // all of it was known when last read
     HBITMAP m_hbmStartInfo = nullptr;
     UINT_PTR m_nMessageTimer = 0;
     HBITMAP m_hbmMessage = nullptr;

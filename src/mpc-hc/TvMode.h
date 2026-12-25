@@ -82,7 +82,16 @@ enum class TvOpt {
     NextPopupSec,    // ... the fixed time (also for 2 when the file has no fitting last chapter)
     NextAutoPlay,    // ... and start it at the end by itself, unless "Not now" was picked
     NextInApp,       // the player closes after another episode than the app started: the app opens that one's page
-    StartInfoSec,    // a card at the top with the title and the video's key facts when a file starts, this long (0 = never)
+    StartInfoSec,    // the info card (title and key facts) at the top when a file starts, this long (0 = never)
+    CardPausePlace,  // the pause screen is the same card: 0 at the lower left, 1 at the top
+    CardResolution,  // what the card shows besides the title: these eight
+    CardHdr,
+    CardCodec,
+    CardFps,
+    CardChroma,
+    CardBitrate,
+    CardSound,
+    CardLanguage,
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

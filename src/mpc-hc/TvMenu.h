@@ -668,9 +668,27 @@ private:
     void MoveCard(int value);
     void NudgeCard(int dx, int dy, bool isRepeat); // by a pixel, faster while held
     void SetCardMoved(POINT moved);      // kept inside the picture
-    enum CardField { CardVertical, CardHorizontal, CardWidth, CardMoveX, CardMoveY, CardParts, CardFields = CardParts + 9 }; // the panel's rows; from CardParts: what the card shows
+    enum CardField { CardVertical, CardHorizontal, CardWidth, CardMoveX, CardMoveY, CardParts, CardFields = CardParts + 10 }; // the panel's rows; from CardParts: what the card shows
     TvOpt CardPartOpt(int field) const;  // ... the option of such a row
     int m_nCardField = CardVertical;
+    void SetCardField(int field);
+    bool CardPartFaded(int field) const; // only matters while another one is on
+    void SetCardPart(int field, bool on);
+    void KeepOldCard();                  // before a change: the card as it is fades out while the new one fades in
+    void DropOldCard();
+    int m_nCardFieldFrom = -1;           // the highlight goes from this row to m_nCardField since:
+    ULONGLONG m_nCardFieldAt = 0;
+    int m_nCardChanged = -1;             // the row whose switch slides or value fades in, since:
+    ULONGLONG m_nCardChangedAt = 0;
+    HBITMAP m_hbmCardOld = nullptr, m_hbmCardOldShown = nullptr;
+    POINT m_ptCardOld = {};
+    ULONGLONG m_nCardOldAt = 0;
+    bool m_bCardPlaced = false;          // sent to another place: glides there, or fades over when the panel is in the way
+    RECT m_cardPanelRect = {};           // as last drawn (output coordinates)
+    float m_fPanelX = -1.0f, m_fPanelY = 0.0f, m_fPanelH = 0.0f; // gliding, as the card (-1: not shown yet)
+    int m_nPanelSide = 0;                // 0 the middle, 1 above the card, 2 below it, 3 beside it
+    ULONGLONG m_nPanelJumpAt = 0;        // came up on another side: fades in
+    float m_fCardScroll = 0.0f;          // the panel's rows, when they don't all fit
     RECT m_cardFieldRect[CardFields] = {}; // for the mouse (output coordinates)
     int m_nCardValueX = 0;               // where the values begin
     bool m_bCardDrag = false;
@@ -700,6 +718,7 @@ private:
     CStringW m_strCardSeries, m_strCardEpisode; // an episode's title in two parts, for when the whole doesn't fit on a line
     std::vector<TvInfoBadge> m_cardBadges;
     bool m_bCardTitle = true;            // the title is on
+    bool m_bCardTitleWrap = false;       // ... and may take a second line
     bool m_bCardComplete = false;        // all of it was known when last read
     HBITMAP m_hbmStartInfo = nullptr;
     UINT_PTR m_nMessageTimer = 0;

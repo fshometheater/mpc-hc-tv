@@ -82,10 +82,12 @@ enum class TvOpt {
     NextPopupSec,    // ... the fixed time (also for 2 when the file has no fitting last chapter)
     NextAutoPlay,    // ... and start it at the end by itself, unless "Not now" was picked
     NextInApp,       // the player closes after another episode than the app started: the app opens that one's page
-    StartInfoSec,    // the info card (title and key facts) at the top when a file starts, this long (0 = never)
+    StartInfoOn,     // the info card (title and key facts) when a file starts, on / off
+    StartInfoSec,    // ... for this long
     CardStartPlace,  // ... where and how wide (CardPlace)
     CardPausePlace,  // the pause screen is the same card, with a place and width of its own
-    CardTitle,       // what the card at the start shows: these nine
+    CardTitle,       // what the card at the start shows: these ten
+    CardTitleWrap,   // a long title goes on on a second line (off: cut off with ...)
     CardResolution,
     CardHdr,
     CardCodec,
@@ -95,6 +97,7 @@ enum class TvOpt {
     CardSound,
     CardLanguage,
     PauseTitle,      // ... and the pause screen's card, in the same order (CTvMode::CardOpt)
+    PauseTitleWrap,
     PauseResolution,
     PauseHdr,
     PauseCodec,

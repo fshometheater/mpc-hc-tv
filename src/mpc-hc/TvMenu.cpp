@@ -11219,12 +11219,13 @@ void CTvMenu::RenderPanel()
         if (row.detail.IsEmpty()) {
             RECT rText = { textLeft, r.top, r.right - pad, r.bottom };
             CStringW text = TvShown(row.text); // in the interface language before the chevron is added
-            if (row.kind == RowKind::OpenAudio || row.kind == RowKind::OpenSubtitles || row.kind == RowKind::OpenOptions ||
+            if (IsCardPlaceRow(row) ||
+                row.kind == RowKind::OpenAudio || row.kind == RowKind::OpenSubtitles || row.kind == RowKind::OpenOptions ||
                 row.kind == RowKind::OpenPicker || row.kind == RowKind::OpenSubStyle || row.kind == RowKind::OpenSubTexture || row.kind == RowKind::OpenSection ||
                 row.kind == RowKind::OpenShape || row.kind == RowKind::OpenShapeKeys ||
                 row.kind == RowKind::MadVrOpenSub || row.kind == RowKind::OpenLav || row.kind == RowKind::OpenMadVr ||
                 row.kind == RowKind::OpenVideo || row.kind == RowKind::OpenAdvanced || row.kind == RowKind::OpenBackup ||
-                row.kind == RowKind::OpenAbout || IsCardPlaceRow(row) ||
+                row.kind == RowKind::OpenAbout ||
                 (row.kind == RowKind::BackupOpenList && !CTvMode::IsOn(TvOpt::BackupAsk))) {
                 text += L"  ";
                 text += kChevron;

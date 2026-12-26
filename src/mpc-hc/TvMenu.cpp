@@ -8615,7 +8615,10 @@ bool CTvMenu::IsCardPlaceRow(const Row& row)
 // A row with a value to choose (not a switch): Left / Right or a click on its arrows step it, OK lists the values
 bool CTvMenu::IsChoiceRow(const Row& row)
 {
-    return row.toggle < 0 && !IsCardPlaceRow(row) && (row.kind == RowKind::Option || row.kind == RowKind::VideoRenderer || row.kind == RowKind::MadVrDevice ||
+    if (IsCardPlaceRow(row)) {
+        return false;
+    }
+    return row.toggle < 0 && (row.kind == RowKind::Option || row.kind == RowKind::VideoRenderer || row.kind == RowKind::MadVrDevice ||
                               row.kind == RowKind::ArrowRow || row.kind == RowKind::LavSetting);
 }
 

@@ -609,6 +609,7 @@ namespace
             { _T("CardBitrate"), L"Bit rate", Fmt::OnOff, 1, { 0, 1 } },
             { _T("CardSound"), L"Sound format", Fmt::OnOff, 1, { 0, 1 } },
             { _T("CardLanguage"), L"Audio language", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("CardColorful"), L"Colorful tags", Fmt::OnOff, 0, { 0, 1 } },
             // while paused only the title and the time, until more is switched on
             { _T("PauseCardTitle"), L"Title", Fmt::OnOff, 1, { 0, 1 } },
             { _T("PauseCardTitleWrap"), L"Long title on two lines", Fmt::OnOff, 0, { 0, 1 } },
@@ -620,6 +621,7 @@ namespace
             { _T("PauseCardBitrate"), L"Bit rate", Fmt::OnOff, 0, { 0, 1 } },
             { _T("PauseCardSound"), L"Sound format", Fmt::OnOff, 0, { 0, 1 } },
             { _T("PauseCardLanguage"), L"Audio language", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardColorful"), L"Colorful tags", Fmt::OnOff, 0, { 0, 1 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

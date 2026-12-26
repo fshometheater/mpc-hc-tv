@@ -14990,11 +14990,9 @@ TvOpt CTvMenu::CardPartOpt(int field) const
 
 bool CTvMenu::HandleCardPlaceKey(UINT vk, bool isRepeat)
 {
-    static_assert(static_cast<int>(TvOpt::CardLanguage) - static_cast<int>(TvOpt::CardTitle) + 1 == CardFields - CardParts, "a row for each part of the card");
+    static_assert(static_cast<int>(TvOpt::CardColorful) - static_cast<int>(TvOpt::CardTitle) + 1 == CardFields - CardParts, "a row for each part of the card");
     if (m_nCardField >= CardParts && (vk == VK_LEFT || vk == VK_RIGHT || vk == VK_RETURN)) { // a switch
-        if (vk != VK_RETURN) {
-            SetCardPart(m_nCardField, vk == VK_RIGHT);
-        } else if (!isRepeat) {
+        if (!isRepeat) { // each of the three flips it, as in the menus
             SetCardPart(m_nCardField, !CTvMode::IsOn(CardPartOpt(m_nCardField)));
         }
         return true;
@@ -15011,10 +15009,10 @@ bool CTvMenu::HandleCardPlaceKey(UINT vk, bool isRepeat)
         case VK_LEFT:
         case VK_RIGHT: {
             const int dir = vk == VK_LEFT ? -1 : 1;
-            switch (m_nCardField) {
-                case CardVertical: place.bottom = dir > 0; break;
-                case CardHorizontal: place.column = std::clamp(place.column + dir, 0, 2); break;
-                case CardWidth: place.wide = dir > 0; break;
+            switch (m_nCardField) { // the choices go round, as in the menus
+                case CardVertical: place.bottom = isRepeat ? place.bottom : !place.bottom; break;
+                case CardHorizontal: place.column = isRepeat ? place.column : (place.column + dir + 3) % 3; break;
+                case CardWidth: place.wide = isRepeat ? place.wide : !place.wide; break;
                 case CardMoveX: NudgeCard(dir, 0, isRepeat); return true;
                 default: NudgeCard(0, dir, isRepeat); return true; // Right = down
             }
@@ -15152,7 +15150,7 @@ void CTvMenu::RenderCardPlace()
                                           TvText(CTvMode::Label(CardPartOpt(CardParts))), TvText(CTvMode::Label(CardPartOpt(CardParts + 1))), TvText(CTvMode::Label(CardPartOpt(CardParts + 2))),
                                           TvText(CTvMode::Label(CardPartOpt(CardParts + 3))), TvText(CTvMode::Label(CardPartOpt(CardParts + 4))), TvText(CTvMode::Label(CardPartOpt(CardParts + 5))),
                                           TvText(CTvMode::Label(CardPartOpt(CardParts + 6))), TvText(CTvMode::Label(CardPartOpt(CardParts + 7))), TvText(CTvMode::Label(CardPartOpt(CardParts + 8))),
-                                          TvText(CTvMode::Label(CardPartOpt(CardParts + 9))) };
+                                          TvText(CTvMode::Label(CardPartOpt(CardParts + 9))), TvText(CTvMode::Label(CardPartOpt(CardParts + 10))) };
     const CStringW values[CardFields] = {
         TvText(place.bottom ? L"Bottom" : L"Top"),
         TvText(place.column == 0 ? L"Left" : place.column == 1 ? L"Center" : L"Right"),

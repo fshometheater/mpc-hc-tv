@@ -86,7 +86,7 @@ enum class TvOpt {
     StartInfoSec,    // ... for this long
     CardStartPlace,  // ... where and how wide (CardPlace)
     CardPausePlace,  // the pause screen is the same card, with a place and width of its own
-    CardTitle,       // what the card at the start shows: these ten
+    CardTitle,       // what the card at the start shows: these eleven
     CardTitleWrap,   // a long title goes on on a second line (off: cut off with ...)
     CardResolution,
     CardHdr,
@@ -96,6 +96,7 @@ enum class TvOpt {
     CardBitrate,
     CardSound,
     CardLanguage,
+    CardColorful,    // its tags in color, as in the info panels (off: all plain)
     PauseTitle,      // ... and the pause screen's card, in the same order (CTvMode::CardOpt)
     PauseTitleWrap,
     PauseResolution,
@@ -106,6 +107,7 @@ enum class TvOpt {
     PauseBitrate,
     PauseSound,
     PauseLanguage,
+    PauseColorful,
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

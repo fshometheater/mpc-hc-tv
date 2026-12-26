@@ -639,6 +639,17 @@ namespace
         return primaries.IsEmpty() ? transfer : (transfer.IsEmpty() ? primaries : primaries + kDot + transfer);
     }
 
+    // "24 fps", "23.976 fps", "59.94 fps": MediaInfo always gives three decimals
+    CStringW FpsText(const MiStream& video)
+    {
+        CStringW fps = video.Get(L"FrameRate");
+        if (fps.Find(L'.') >= 0) {
+            fps.TrimRight(L'0');
+            fps.TrimRight(L'.');
+        }
+        return fps.IsEmpty() ? fps : fps + L" fps";
+    }
+
     // "4:2:0 . 10-bit"
     CStringW ShortChroma(const MiStream& v)
     {
@@ -729,8 +740,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
             chip(row1, L"CODEC", ShortCodec(v));
             chip(row1, L"COLOR", ShortColour(v)); // HDR format: a badge (BuildBadges)
             chip(row1, L"CHROMA", ShortChroma(v));
-            const CStringW fps = v.Get(L"FrameRate");
-            chip(row1, L"FRAME RATE", fps.IsEmpty() ? fps : fps + L" fps");
+            chip(row1, L"FRAME RATE", FpsText(v));
             CStringW br = v.Text(L"BitRate");
             chip(row1, L"BIT RATE", br.IsEmpty() ? snap->general.Text(L"OverallBitRate") : br);
         }
@@ -866,8 +876,7 @@ void CTvInfo::BuildBadges(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoB
             add(part, part == L"SDR" ? 0 : 2, Part::Hdr);
         }
         add(v.Get(L"Format"), 0, Part::Codec);
-        const CStringW fps = v.Get(L"FrameRate");
-        add(fps.IsEmpty() ? fps : fps + L" fps", 0, Part::Fps);
+        add(FpsText(v), 0, Part::Fps);
         return;
     }
     int current = 0;
@@ -907,6 +916,19 @@ void CTvInfo::BuildCard(CMainFrame* pMainFrame, bool paused, std::vector<TvInfoB
         const TvOpt opts[] = { TvOpt::CardResolution, TvOpt::CardHdr, TvOpt::CardCodec, TvOpt::CardFps, TvOpt::CardSound, TvOpt::CardLanguage };
         return !isOn(opts[static_cast<int>(b.part)]);
     }), badges.end());
+    // What a tag says already isn't repeated in the line: "4K" ... "720p" the size, "Atmos" / "DTS:X" the sound format
+    auto tagged = [&badges](TvInfoBadge::Part part, std::initializer_list<LPCWSTR> texts) {
+        return std::any_of(badges.begin(), badges.end(), [&](const TvInfoBadge& b) {
+            return b.part == part && std::any_of(texts.begin(), texts.end(), [&b](LPCWSTR t) { return b.text == t; });
+        });
+    };
+    const bool sizeTagged = tagged(TvInfoBadge::Part::Resolution, { L"4K", L"1440p", L"1080p", L"720p" });
+    const bool soundTagged = tagged(TvInfoBadge::Part::Sound, { L"Atmos", L"DTS:X" });
+    if (!isOn(TvOpt::CardColorful)) {
+        for (TvInfoBadge& b : badges) {
+            b.tone = 0;
+        }
+    }
 
     const MiSnapshot* snap = Snapshot(pMainFrame->m_wndPlaylistBar.GetCurFileName());
     line.Empty();
@@ -918,7 +940,7 @@ void CTvInfo::BuildCard(CMainFrame* pMainFrame, bool paused, std::vector<TvInfoB
     if (snap && !snap->video.empty()) {
         const MiStream& v = snap->video[0];
         const int w = _wtoi(v.Get(L"Width")), h = _wtoi(v.Get(L"Height"));
-        if (w > 0 && isOn(TvOpt::CardResolution)) {
+        if (w > 0 && isOn(TvOpt::CardResolution) && !sizeTagged) {
             CStringW res;
             res.Format(L"%d %s %d", w, kTimes, h);
             add(res);
@@ -931,7 +953,7 @@ void CTvInfo::BuildCard(CMainFrame* pMainFrame, bool paused, std::vector<TvInfoB
             add(rate.IsEmpty() ? snap->general.Text(L"OverallBitRate") : rate);
         }
     }
-    if (!isOn(TvOpt::CardSound)) {
+    if (!isOn(TvOpt::CardSound) || soundTagged) {
         return;
     }
     int current = 0;

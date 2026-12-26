@@ -668,7 +668,7 @@ private:
     void MoveCard(int value);
     void NudgeCard(int dx, int dy, bool isRepeat); // by a pixel, faster while held
     void SetCardMoved(POINT moved);      // kept inside the picture
-    enum CardField { CardVertical, CardHorizontal, CardWidth, CardMoveX, CardMoveY, CardParts, CardFields = CardParts + 10 }; // the panel's rows; from CardParts: what the card shows
+    enum CardField { CardVertical, CardHorizontal, CardWidth, CardMoveX, CardMoveY, CardParts, CardFields = CardParts + 11 }; // the panel's rows; from CardParts: what the card shows
     TvOpt CardPartOpt(int field) const;  // ... the option of such a row
     int m_nCardField = CardVertical;
     void SetCardField(int field);

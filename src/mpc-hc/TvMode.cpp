@@ -596,8 +596,8 @@ namespace
             { _T("NextAutoPlay"), L"Start the next episode by itself", Fmt::OnOff, 1, { 0, 1 } },
             { _T("NextInApp"), L"Show the last episode in the app", Fmt::OnOff, 1, { 0, 1 } },
             { _T("StartInfoSec"), L"Show when a file starts", Fmt::SecondsOrNever, 5, { 3, 5, 8, 10, 15, 0 } },
-            { _T("StartCardPlace"), L"Position", Fmt::Named, CardPlace { false, 1, true }.Value(), Range(0, CardPlace::kCount - 1, 1) },
-            { _T("PauseCardPlace"), L"Position", Fmt::Named, CardPlace { true, 0, false }.Value(), Range(0, CardPlace::kCount - 1, 1) },
+            { _T("StartCardPlace"), L"Position and content", Fmt::Named, CardPlace { false, 1, true }.Value(), Range(0, CardPlace::kCount - 1, 1) },
+            { _T("PauseCardPlace"), L"Position and content", Fmt::Named, CardPlace { true, 0, false }.Value(), Range(0, CardPlace::kCount - 1, 1) },
             { _T("CardTitle"), L"Title", Fmt::OnOff, 1, { 0, 1 } },
             { _T("CardResolution"), L"Resolution", Fmt::OnOff, 1, { 0, 1 } },
             { _T("CardHdr"), L"HDR format", Fmt::OnOff, 1, { 0, 1 } },
@@ -1025,9 +1025,10 @@ void CTvMode::Set(TvOpt opt, int value)
     const bool changed = value != Get(opt);
     if (changed && (opt == TvOpt::CardStartPlace || opt == TvOpt::CardPausePlace)) {
         const CardPlace from = CardPlace::From(Get(opt)), to = CardPlace::From(value);
-        if (from.bottom != to.bottom || from.column != to.column) { // (not when only the width changes)
-            SetCardOffset(opt == TvOpt::CardPausePlace, {});
-        }
+        POINT moved = CardOffset(opt == TvOpt::CardPausePlace);
+        moved.x = from.column != to.column ? 0 : moved.x;
+        moved.y = from.bottom != to.bottom ? 0 : moved.y;
+        SetCardOffset(opt == TvOpt::CardPausePlace, moved);
     }
     SetInt(Def(opt).key, value);
     if (opt >= TvOpt::MenuShape && opt <= TvOpt::ShapeMenuSize) {

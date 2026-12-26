@@ -858,15 +858,10 @@ constexpr char kStartInfoOsdName[] = "MPC-HC.TvStartInfo";
                        TvOpt::NextPopup, TvOpt::NextPopupSec, TvOpt::NextAutoPlay, TvOpt::NextInApp },
           false, false, L"\xE714", { { 0, L"Starting" }, { 3, L"At the end of a file" }, { 5, L"Keys" },
                                      { 6, L"Jellyfin / Emby / Plex streams" } } },
-        // the card with the title and key facts: when a file starts, and as the pause screen, each with its own settings
-        { L"Info card at the start", { TvOpt::StartInfoSec, TvOpt::CardStartPlace,
-                                       TvOpt::CardTitle, TvOpt::CardResolution, TvOpt::CardHdr, TvOpt::CardCodec, TvOpt::CardFps,
-                                       TvOpt::CardChroma, TvOpt::CardBitrate, TvOpt::CardSound, TvOpt::CardLanguage },
-          false, false, L"\xE946", { { 2, L"What it shows" } } },
-        { L"Info card while paused", { TvOpt::PauseScreenOn, TvOpt::PauseScreen, TvOpt::CardPausePlace,
-                                       TvOpt::PauseTitle, TvOpt::PauseResolution, TvOpt::PauseHdr, TvOpt::PauseCodec, TvOpt::PauseFps,
-                                       TvOpt::PauseChroma, TvOpt::PauseBitrate, TvOpt::PauseSound, TvOpt::PauseLanguage },
-          false, false, L"\xE769", { { 3, L"What it shows" } } },
+        // the card with the title and key facts: when a file starts, and as the pause screen; where it is and what it shows are
+        // set on the card itself (OpenCardPlace), for each of the two
+        { L"Info card", { TvOpt::StartInfoSec, TvOpt::CardStartPlace, TvOpt::PauseScreenOn, TvOpt::PauseScreen, TvOpt::CardPausePlace },
+          false, false, L"\xE946", { { 0, L"When a file starts" }, { 2, L"While paused" } } },
         { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekMode, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
                         TvOpt::ChapterSnap,
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
@@ -884,9 +879,6 @@ constexpr char kStartInfoOsdName[] = "MPC-HC.TvStartInfo";
     // One line under the TV options list explaining the focused option
     LPCWSTR OptionHelp(TvOpt opt)
     {
-        if (opt >= TvOpt::PauseTitle && opt <= TvOpt::PauseLanguage) { // as for the card at the start
-            opt = static_cast<TvOpt>(static_cast<int>(opt) - static_cast<int>(TvOpt::PauseTitle) + static_cast<int>(TvOpt::CardTitle));
-        }
         switch (opt) {
             case TvOpt::AccentColour: return L"Color of the highlight, the seek line and the focus circle";
             case TvOpt::AccentBrightness: return L"Darker or lighter version of the accent color";
@@ -914,16 +906,7 @@ constexpr char kStartInfoOsdName[] = "MPC-HC.TvStartInfo";
             case TvOpt::ShowOnPause: return L"Show the bar while paused";
             case TvOpt::PauseScreenOn: return L"The card with the time and end time added, after a while paused";
             case TvOpt::CardStartPlace:
-            case TvOpt::CardPausePlace: return L"OK: shows the card, move it with the arrows, also by pixels";
-            case TvOpt::CardTitle: return L"Name of the film, or the series and episode";
-            case TvOpt::CardResolution: return L"4K, 1080p ... and the exact size";
-            case TvOpt::CardHdr: return L"HDR10, HDR10+, Dolby Vision, HLG or SDR";
-            case TvOpt::CardCodec: return L"How the video is compressed: HEVC, AVC, AV1 ...";
-            case TvOpt::CardFps: return L"Pictures per second";
-            case TvOpt::CardChroma: return L"For example 4:2:0 and 10-bit";
-            case TvOpt::CardBitrate: return L"How much data the video uses per second";
-            case TvOpt::CardSound: return L"Format of the playing audio track, its channels, Atmos or DTS:X";
-            case TvOpt::CardLanguage: return L"Language of the playing audio track";
+            case TvOpt::CardPausePlace: return L"Shows the card on the picture: change where it is and what it shows, live";
             case TvOpt::PauseScreen: return L"How long paused (without a key) before the pause screen shows";
             case TvOpt::ShowOnMouse: return L"Moving the mouse over the picture shows the bar";
             case TvOpt::BarHideSec: return L"Hide the bar after this long without a key while playing";
@@ -6409,24 +6392,54 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
         return false;
     }
 
-    // Placing the info card: a click moves it to that part of the picture, on the card it goes on to the next step; right-click = Back
-    if (m_bOpen && m_page == Page::CardPlace && (msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN || msg == WM_MOUSEWHEEL)) {
+    // Placing the info card: the card can be dragged, a click elsewhere moves it to that part of the picture; the panel's rows
+    // work like a menu's (a click on the left / right half of a value changes it); right-click = Back
+    if (m_bOpen && m_page == Page::CardPlace && (msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN || msg == WM_MOUSEWHEEL || msg == WM_MOUSEMOVE)) {
         POINT pt = {};
         const int outW = m_outRect.right - m_outRect.left, outH = m_outRect.bottom - m_outRect.top;
         if (msg == WM_RBUTTONDOWN) {
             m_bSwallowRUp = true;
             Back();
-        } else if (msg == WM_LBUTTONDOWN && ToOutput(pMsg, pt) && outW > 0 && outH > 0) {
-            m_bSwallowLUp = true;
-            CardPlace place = CardPlace::From(CTvMode::Get(m_bCardPaused ? TvOpt::CardPausePlace : TvOpt::CardStartPlace));
-            if (PtInRect(&m_elemRect, pt)) {
-                HandleCardPlaceKey(VK_RETURN, false);
-            } else {
-                m_cardStep = CardStep::Place;
-                place.bottom = pt.y * 2 >= outH;
-                place.column = std::clamp(static_cast<int>(pt.x * 3 / outW), 0, 2);
-                MoveCard(place.Value());
+            return true;
+        }
+        if (msg == WM_MOUSEWHEEL || !ToOutput(pMsg, pt) || outW <= 0 || outH <= 0) {
+            return true;
+        }
+        int field = -1;
+        for (int i = 0; i < CardFields; i++) {
+            field = PtInRect(&m_cardFieldRect[i], pt) ? i : field;
+        }
+        if (msg == WM_MOUSEMOVE) {
+            m_bCardDrag = m_bCardDrag && (pMsg->wParam & MK_LBUTTON);
+            if (m_bCardDrag) {
+                SetCardMoved({ m_cardDragFrom.x + MulDiv(pt.x - m_ptCardDrag.x, 2160, outH), m_cardDragFrom.y + MulDiv(pt.y - m_ptCardDrag.y, 2160, outH) });
+                m_nLastInput = GetTickCount64();
+                RequestRender();
+            } else if (field >= 0 && field != m_nCardField) {
+                m_nCardField = field;
+                RequestRender();
             }
+            return false;
+        }
+        m_bSwallowLUp = true;
+        if (field >= 0) {
+            m_nCardField = field;
+            if (field >= CardParts) {
+                HandleCardPlaceKey(VK_RETURN, false);
+            } else if (pt.x >= m_nCardValueX) {
+                HandleCardPlaceKey(pt.x < (m_nCardValueX + m_cardFieldRect[field].right) / 2 ? VK_LEFT : VK_RIGHT, false);
+            } else {
+                RequestRender();
+            }
+        } else if (PtInRect(&m_elemRect, pt)) {
+            m_bCardDrag = true;
+            m_ptCardDrag = pt;
+            m_cardDragFrom = CTvMode::CardOffset(m_bCardPaused);
+        } else {
+            CardPlace place = CardPlace::From(CTvMode::Get(m_bCardPaused ? TvOpt::CardPausePlace : TvOpt::CardStartPlace));
+            place.bottom = pt.y * 2 >= outH;
+            place.column = std::clamp(static_cast<int>(pt.x * 3 / outW), 0, 2);
+            MoveCard(place.Value());
         }
         return true;
     }
@@ -8071,6 +8084,9 @@ void CTvMenu::BuildRowsContent()
                         }
                     }
                     r.value.Format(L"%s  %s  %s", kTriLeft, value.GetString(), kTriRight);
+                    if (opt == TvOpt::CardStartPlace || opt == TvOpt::CardPausePlace) {
+                        r.value = value + L"   " + kMidDot + L"   " + TvText(L"OK to set"); // a page of its own
+                    }
                     r.data = static_cast<int>(opt);
                     r.help = OptionHelp(opt);
                     if (CTvMode::IsOnOff(opt)) {
@@ -8322,6 +8338,9 @@ bool CTvMenu::AdjustRow(int dir)
     const RowKind kind = m_rows[m_nFocus].kind;
     if (m_rows[m_nFocus].faded && IsSettingRow(kind)) {
         return true; // faded: only applies while another setting is on, so it can't be changed
+    }
+    if (IsCardPlaceRow(m_rows[m_nFocus])) {
+        return true; // set on its own page (OK), where the card shows
     }
     if (m_rows[m_nFocus].toggle >= 0) {
         m_nToggleAnimKey = ToggleKey(m_rows[m_nFocus]); // the switch slides to its new side
@@ -8587,10 +8606,16 @@ void CTvMenu::MoveBarItem(int dir)
     Render();
 }
 
+// The info card's position: OK opens the page that sets it
+bool CTvMenu::IsCardPlaceRow(const Row& row)
+{
+    return row.kind == RowKind::Option && (row.data == static_cast<int>(TvOpt::CardStartPlace) || row.data == static_cast<int>(TvOpt::CardPausePlace));
+}
+
 // A row with a value to choose (not a switch): Left / Right or a click on its arrows step it, OK lists the values
 bool CTvMenu::IsChoiceRow(const Row& row)
 {
-    return row.toggle < 0 && (row.kind == RowKind::Option || row.kind == RowKind::VideoRenderer || row.kind == RowKind::MadVrDevice ||
+    return row.toggle < 0 && !IsCardPlaceRow(row) && (row.kind == RowKind::Option || row.kind == RowKind::VideoRenderer || row.kind == RowKind::MadVrDevice ||
                               row.kind == RowKind::ArrowRow || row.kind == RowKind::LavSetting);
 }
 
@@ -8603,9 +8628,6 @@ bool CTvMenu::HasChoiceList(const Row& row)
     switch (row.kind) {
         case RowKind::Option: {
             const int n = CTvMode::ChoiceCount(static_cast<TvOpt>(row.data));
-            if (row.data == static_cast<int>(TvOpt::CardStartPlace) || row.data == static_cast<int>(TvOpt::CardPausePlace)) {
-                return false; // OK opens the card itself instead (Activate)
-            }
             return n > 1 && n <= 40 && !CTvMode::IsRange(static_cast<TvOpt>(row.data));
         }
         case RowKind::LavSetting:
@@ -8739,7 +8761,7 @@ void CTvMenu::Activate()
     if (row.faded && IsSettingRow(row.kind)) {
         return; // faded: only applies while another setting is on, so it can't be changed
     }
-    if (row.kind == RowKind::Option && (row.data == static_cast<int>(TvOpt::CardStartPlace) || row.data == static_cast<int>(TvOpt::CardPausePlace))) {
+    if (IsCardPlaceRow(row)) {
         OpenCardPlace(row.data == static_cast<int>(TvOpt::CardPausePlace));
         return;
     }
@@ -11202,7 +11224,7 @@ void CTvMenu::RenderPanel()
                 row.kind == RowKind::OpenShape || row.kind == RowKind::OpenShapeKeys ||
                 row.kind == RowKind::MadVrOpenSub || row.kind == RowKind::OpenLav || row.kind == RowKind::OpenMadVr ||
                 row.kind == RowKind::OpenVideo || row.kind == RowKind::OpenAdvanced || row.kind == RowKind::OpenBackup ||
-                row.kind == RowKind::OpenAbout ||
+                row.kind == RowKind::OpenAbout || IsCardPlaceRow(row) ||
                 (row.kind == RowKind::BackupOpenList && !CTvMode::IsOn(TvOpt::BackupAsk))) {
                 text += L"  ";
                 text += kChevron;
@@ -11513,6 +11535,8 @@ void CTvMenu::RenderPanel()
         hint.Format(TvFmt(L"%s move   %s%s show / hide   OK pick up to reorder   Back return"), kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_nFocus < count && m_rows[m_nFocus].kind == RowKind::MadVrSetting && m_rows[m_nFocus].data2 >= 0) {
         hint.Format(TvFmt(L"%s move   OK on / off   %s%s value   Back return"), kArrowUpDown, kTriLeft, kTriRight);
+    } else if (m_nFocus < count && IsCardPlaceRow(m_rows[m_nFocus])) {
+        hint.Format(TvFmt(L"%s move   OK %s   Back return"), kArrowUpDown, TvText(L"set"));
     } else if (m_page == Page::OptionsSection || m_page == Page::SubStyle || (m_page == Page::MadVR && m_nMadVrSub != MvRoot) ||
                (m_page == Page::Lav && m_nFocus < count && m_rows[m_nFocus].kind == RowKind::LavSetting)) {
         hint.Format(TvFmt(L"%s move   %s%s change   Back return"), kArrowUpDown, kTriLeft, kTriRight);
@@ -14807,7 +14831,8 @@ void CTvMenu::OpenCardPlace(bool paused)
     m_bCardPaused = paused;
     m_nCardRow = m_nFocus;
     m_fCardX = -1.0f; // starts at its place
-    m_cardStep = CardStep::Place;
+    m_nCardField = CardVertical;
+    m_bCardDrag = false;
     ShowPage(Page::CardPlace, 0);
 }
 
@@ -14819,37 +14844,56 @@ void CTvMenu::MoveCard(int value)
     Render();
 }
 
+TvOpt CTvMenu::CardPartOpt(int field) const
+{
+    return CTvMode::CardOpt(static_cast<TvOpt>(static_cast<int>(TvOpt::CardTitle) + field - CardParts), m_bCardPaused);
+}
+
 bool CTvMenu::HandleCardPlaceKey(UINT vk, bool isRepeat)
 {
+    static_assert(static_cast<int>(TvOpt::CardLanguage) - static_cast<int>(TvOpt::CardTitle) + 1 == CardFields - CardParts, "a row for each part of the card");
+    if (m_nCardField >= CardParts && (vk == VK_LEFT || vk == VK_RIGHT || vk == VK_RETURN)) { // a switch
+        const TvOpt opt = CardPartOpt(m_nCardField);
+        const bool on = vk == VK_RETURN ? !CTvMode::IsOn(opt) : vk == VK_RIGHT;
+        if (on != CTvMode::IsOn(opt) && !(vk == VK_RETURN && isRepeat)) {
+            CTvMode::Set(opt, on ? 1 : 0);
+            m_nLastInput = GetTickCount64();
+            Render();
+        }
+        return true;
+    }
     CardPlace place = CardPlace::From(CTvMode::Get(m_bCardPaused ? TvOpt::CardPausePlace : TvOpt::CardStartPlace));
     const int before = place.Value();
-    if (vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT) {
-        if (m_cardStep == CardStep::Fine) {
-            NudgeCard(vk == VK_LEFT ? -1 : vk == VK_RIGHT ? 1 : 0, vk == VK_UP ? -1 : vk == VK_DOWN ? 1 : 0, isRepeat);
+    switch (vk) {
+        case VK_UP:
+        case VK_DOWN: {
+            const int next = m_nCardField + (vk == VK_UP ? -1 : 1);
+            m_nCardField = isRepeat ? std::clamp(next, 0, CardFields - 1) : (next + CardFields) % CardFields;
+            m_nLastInput = GetTickCount64();
+            Render();
             return true;
         }
-        if (m_cardStep == CardStep::Width) {
-            if (vk == VK_LEFT || vk == VK_RIGHT) {
-                place.wide = vk == VK_RIGHT;
-                if (place.Value() != before) {
-                    MoveCard(place.Value());
+        case VK_LEFT:
+        case VK_RIGHT: {
+            const int dir = vk == VK_LEFT ? -1 : 1;
+            switch (m_nCardField) {
+                case CardVertical: place.bottom = dir > 0; break;
+                case CardHorizontal: place.column = std::clamp(place.column + dir, 0, 2); break;
+                case CardWidth: place.wide = dir > 0; break;
+                case CardMoveX: NudgeCard(dir, 0, isRepeat); return true;
+                default: NudgeCard(0, dir, isRepeat); return true; // Right = down
+            }
+            break;
+        }
+        case VK_RETURN: // the next choice, as in the menus
+            if (!isRepeat) {
+                switch (m_nCardField) {
+                    case CardVertical: place.bottom = !place.bottom; break;
+                    case CardHorizontal: place.column = (place.column + 1) % 3; break;
+                    case CardWidth: place.wide = !place.wide; break;
                 }
             }
-            return true;
-        }
-    }
-    switch (vk) {
-        case VK_UP: place.bottom = false; break;
-        case VK_DOWN: place.bottom = true; break;
-        case VK_LEFT: place.column = std::max(0, place.column - 1); break;
-        case VK_RIGHT: place.column = std::min(2, place.column + 1); break;
-        case VK_RETURN:
-            if (!isRepeat) {
-                m_cardStep = static_cast<CardStep>((static_cast<int>(m_cardStep) + 1) % static_cast<int>(CardStep::Count));
-                m_nLastInput = GetTickCount64();
-                Render();
-            }
-            return true;
+            break;
         case VK_ESCAPE:
         case VK_BACK:
         case VK_BROWSER_BACK:
@@ -14868,31 +14912,29 @@ bool CTvMenu::HandleCardPlaceKey(UINT vk, bool isRepeat)
 
 void CTvMenu::NudgeCard(int dx, int dy, bool isRepeat)
 {
+    m_nCardHeld = isRepeat ? m_nCardHeld + 1 : 0;
+    const int step = 2 * (m_nCardHeld < 6 ? 1 : m_nCardHeld < 18 ? 4 : m_nCardHeld < 36 ? 10 : 20); // 2 = a pixel at 1080p
+    POINT moved = CTvMode::CardOffset(m_bCardPaused);
+    moved.x += dx * step;
+    moved.y += dy * step;
+    SetCardMoved(moved);
+    m_nLastInput = m_nCardMovedAt = GetTickCount64();
+    Render();
+}
+
+void CTvMenu::SetCardMoved(POINT moved)
+{
     const int outW = m_outRect.right - m_outRect.left, outH = m_outRect.bottom - m_outRect.top;
     if (outW <= 0 || outH <= 0) {
         return;
     }
-    m_nCardHeld = isRepeat ? m_nCardHeld + 1 : 0;
-    const int step = 2 * (m_nCardHeld < 6 ? 1 : m_nCardHeld < 18 ? 4 : m_nCardHeld < 36 ? 10 : 20); // 2 = a pixel at 1080p
     const SIZE box = { m_elemRect.right - m_elemRect.left, m_elemRect.bottom - m_elemRect.top };
     const POINT base = CardBase(m_bCardPaused, outW, outH, box, m_nCardPad);
-    POINT moved = CTvMode::CardOffset(m_bCardPaused);
-    // not past the edges of the picture
-    auto move = [outH](LONG& value, int by, int from, int room) {
-        if (by == 0) {
-            return;
-        }
-        value += by;
+    auto keep = [outH](LONG value, int from, int room) {
         const int at = from + MulDiv(value, outH, 2160), inside = std::clamp(at, 0, std::max(0, room));
-        if (at != inside) {
-            value = MulDiv(inside - from, 2160, outH);
-        }
+        return at == inside ? value : static_cast<LONG>(MulDiv(inside - from, 2160, outH));
     };
-    move(moved.x, dx * step, base.x, outW - box.cx);
-    move(moved.y, dy * step, base.y, outH - box.cy);
-    CTvMode::SetCardOffset(m_bCardPaused, moved);
-    m_nLastInput = m_nCardMovedAt = GetTickCount64();
-    Render();
+    CTvMode::SetCardOffset(m_bCardPaused, { keep(moved.x, base.x, outW - box.cx), keep(moved.y, base.y, outH - box.cy) });
 }
 
 void CTvMenu::HideCardHint()
@@ -14916,10 +14958,11 @@ void CTvMenu::RenderCardPlace()
     }
     m_lastOutput = { outW, outH };
     ReadCard(m_pMainFrame, m_bCardPaused);
-    if (!m_bCardPaused && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
-        m_bCardTitle = true; // all of it is off: something to place
+    if (!m_bCardPaused && !m_bCardTitle && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
+        m_bCardTitle = true; // all of it is off: say so, this card doesn't come then
+        m_strCardTitle = TvText(L"Nothing to show");
+        m_strCardSeries.Empty();
     }
-    const TvOpt opt = m_bCardPaused ? TvOpt::CardPausePlace : TvOpt::CardStartPlace;
     const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
     SIZE box = {};
     int pad = 0;
@@ -14958,28 +15001,57 @@ void CTvMenu::RenderCardPlace()
     m_hbmMenu = hbm;
     m_shown[ElemMenu].valid = false; // drawn the older way (no kept drawing)
 
-    // What is being placed, where it is now and the keys, in the middle (or beside the card when it was moved there)
-    const int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
+    // The settings, all in sight, in the middle (or beside the card when it was moved there)
+    const int unit = std::clamp(static_cast<int>(outH / 13.0f * 0.42f * Scale(TvOpt::MenuTextPct)), 14, std::max(14, outH * 60 / 100 / (CardFields + 2))); // all rows in sight
     const int gap = unit / 3;
-    HFONT fontHead = MakeFont(unit * 38 / 100, FW_SEMIBOLD);
-    HFONT fontValue = MakeFont(unit * 55 / 100, FW_NORMAL);
+    HFONT fontHead = MakeFont(unit * 45 / 100, FW_SEMIBOLD);
+    HFONT fontRow = MakeFont(unit * 55 / 100, FW_NORMAL);
     HFONT fontKeys = MakeFont(unit * 34 / 100, FW_NORMAL);
-    CStringW value = CTvMode::ValueText(opt), keys[static_cast<int>(CardStep::Count)];
-    value.Replace(TvText(L" (default)"), L"");
-    value += CardOffsetText(m_bCardPaused, outH);
-    keys[0].Format(TvFmt(L"%s%s%s move   OK width   Back done"), kTriLeft, kTriRight, kArrowUpDown);
-    keys[1].Format(TvFmt(L"%s%s narrow / wide   OK fine position   Back done"), kTriLeft, kTriRight);
-    keys[2].Format(TvFmt(L"%s%s%s move by pixels   OK place   Back done"), kTriLeft, kTriRight, kArrowUpDown);
+    const CardPlace place = CardPlace::From(CTvMode::Get(m_bCardPaused ? TvOpt::CardPausePlace : TvOpt::CardStartPlace));
+    const POINT moved = CTvMode::CardOffset(m_bCardPaused);
+    auto pixels = [outH](int value, LPCWSTR less, LPCWSTR more) {
+        const int n = MulDiv(value, outH, 2160);
+        CStringW s;
+        s.Format(n == 0 ? L"%d px" : TvFmt(n < 0 ? less : more), std::abs(n));
+        return s;
+    };
+    CStringW keys;
+    keys.Format(TvFmt(L"%s choose   %s%s adjust   Back done"), kArrowUpDown, kTriLeft, kTriRight);
+    const CStringW head = TvText(L"Info card") + CStringW(L"   ") + kMidDot + L"   " + TvText(m_bCardPaused ? L"While paused" : L"When a file starts");
+    const CStringW labels[CardFields] = { TvText(L"Vertical"), TvText(L"Horizontal"), TvText(L"Width"), TvText(L"Move left / right"), TvText(L"Move up / down"),
+                                          TvText(CTvMode::Label(CardPartOpt(CardParts))), TvText(CTvMode::Label(CardPartOpt(CardParts + 1))), TvText(CTvMode::Label(CardPartOpt(CardParts + 2))),
+                                          TvText(CTvMode::Label(CardPartOpt(CardParts + 3))), TvText(CTvMode::Label(CardPartOpt(CardParts + 4))), TvText(CTvMode::Label(CardPartOpt(CardParts + 5))),
+                                          TvText(CTvMode::Label(CardPartOpt(CardParts + 6))), TvText(CTvMode::Label(CardPartOpt(CardParts + 7))), TvText(CTvMode::Label(CardPartOpt(CardParts + 8))) };
+    const CStringW values[CardFields] = {
+        TvText(place.bottom ? L"Bottom" : L"Top"),
+        TvText(place.column == 0 ? L"Left" : place.column == 1 ? L"Center" : L"Right"),
+        TvText(place.wide ? L"Wide" : L"Narrow"),
+        pixels(moved.x, L"%d px left", L"%d px right"),
+        pixels(moved.y, L"%d px up", L"%d px down"),
+    };
+    const CStringW widest[] = { TvText(L"Bottom"), TvText(L"Top"), TvText(L"Left"), TvText(L"Center"), TvText(L"Right"), TvText(L"Wide"), TvText(L"Narrow"),
+                                pixels(-8888, L"%d px left", L"%d px right"), pixels(8888, L"%d px left", L"%d px right"),
+                                pixels(-8888, L"%d px up", L"%d px down"), pixels(8888, L"%d px up", L"%d px down") };
     const RawText raw(true);
-    const CStringW head = TvText(m_bCardPaused ? L"While paused" : L"When a file starts") + CStringW(L"   ") + kMidDot + L"   " +
-                          TvText(m_cardStep == CardStep::Place ? L"Place" : m_cardStep == CardStep::Width ? L"Width" : L"Fine position");
     HDC hdcScreen = GetDC(nullptr);
-    const int textW = std::max({ TextWidth(hdcScreen, fontHead, head), TextWidth(hdcScreen, fontValue, value),
-                                 TextWidth(hdcScreen, fontKeys, keys[0]), TextWidth(hdcScreen, fontKeys, keys[1]), TextWidth(hdcScreen, fontKeys, keys[2]) });
+    int labelW = 0, valueW = 0;
+    for (const CStringW& s : labels) {
+        labelW = std::max(labelW, TextWidth(hdcScreen, fontRow, s));
+    }
+    for (const CStringW& s : widest) { // the panel keeps its width
+        valueW = std::max(valueW, TextWidth(hdcScreen, fontRow, s));
+    }
+    const int arrowW = TextWidth(hdcScreen, fontRow, kTriRight) + gap;
+    const int textW = std::max({ labelW + gap * 3 + valueW + arrowW * 2, TextWidth(hdcScreen, fontHead, head), TextWidth(hdcScreen, fontKeys, keys) });
     SelectObject(hdcScreen, GetStockObject(SYSTEM_FONT));
     ReleaseDC(nullptr, hdcScreen);
-    const int headH = unit * 6 / 10, valueH = unit * 9 / 10, keysH = unit * 6 / 10;
-    const int w = std::min(textW + gap * 5, outW * 90 / 100), h = gap * 2 + headH + valueH + keysH;
+    const int headH = unit * 9 / 10, keysH = unit * 7 / 10, margin = gap * 2 / 3, ruleH = gap; // the rule: between the place and the parts
+    const int w = std::min(textW + (gap + margin) * 2, outW * 90 / 100), h = margin * 2 + headH + unit * CardFields + ruleH + keysH;
+    int panelY = (outH - h) / 2;
+    const int panelX = (outW - w) / 2;
+    if (y < panelY + h + gap && y + box.cy > panelY - gap && x < panelX + w && x + box.cx > panelX) {
+        panelY = y + box.cy / 2 > outH / 2 ? std::max(gap, y - gap - h) : std::min(outH - h - gap, static_cast<int>(y + box.cy) + gap);
+    }
     CDibCanvas canvas(w, h);
     if (!canvas.IsValid()) {
         return;
@@ -14988,18 +15060,47 @@ void CTvMenu::RenderCardPlace()
     SetBkMode(hdc, TRANSPARENT);
     FillSolid(hdc, { 0, 0, w, h }, kPanelColor);
     HGDIOBJ old = SelectObject(hdc, fontHead);
-    DrawLine(hdc, fontHead, kFocusColor, head, { gap, gap, w - gap, gap + headH }, DT_CENTER);
-    DrawLine(hdc, fontValue, kTextColor, value, { gap, gap + headH, w - gap, gap + headH + valueH }, DT_CENTER);
-    DrawLine(hdc, fontKeys, kDimTextColor, keys[static_cast<int>(m_cardStep)], { gap, gap + headH + valueH, w - gap, gap + headH + valueH + keysH }, DT_CENTER);
+    const int rowsY = margin + headH, valueX = w - margin - gap - valueW - arrowW * 2;
+    auto rowY = [&](int i) { return rowsY + unit * i + (i >= CardParts ? ruleH : 0); };
+    {
+        // the highlight and the switches first: GDI text goes on top
+        const float l = static_cast<float>(margin), t = static_cast<float>(rowY(m_nCardField)), r = static_cast<float>(w - margin), b = t + unit;
+        canvas.FillRoundPolyAA({ { l, t }, { r, t }, { r, b }, { l, b } }, unit * 0.22f, kFocusColor);
+        const float sw = unit * 0.52f, right = static_cast<float>(w - margin - gap), left = right - sw * 1.8f; // as the menus' switches
+        for (int i = CardParts; i < CardFields; i++) {
+            const bool on = CTvMode::IsOn(CardPartOpt(i)), focused = i == m_nCardField;
+            const COLORREF back = focused ? kFocusColor : kPanelColor;
+            const COLORREF track = on ? (focused ? kTextColor : kFocusColor) : Mix(back, kTextColor, focused ? 0.3f : 0.22f);
+            const COLORREF knob = on ? (focused ? kFocusColor : kTextColor) : Mix(kTextColor, back, 0.1f);
+            const float cy = rowY(i) + unit / 2.0f;
+            canvas.FillCircleAA(left + sw / 2, cy, sw / 2, track);
+            canvas.FillCircleAA(right - sw / 2, cy, sw / 2, track);
+            FillSolid(hdc, { static_cast<LONG>(left + sw / 2), static_cast<LONG>(cy - sw / 2 + 0.5f), static_cast<LONG>(right - sw / 2), static_cast<LONG>(cy + sw / 2 + 0.5f) }, track);
+            canvas.FillCircleAA(on ? right - sw / 2 : left + sw / 2, cy, sw / 2 - std::max(2.0f, sw * 0.12f), knob);
+        }
+    }
+    FillSolid(hdc, { margin + gap, rowsY + unit * CardParts + ruleH / 2, w - margin - gap, rowsY + unit * CardParts + ruleH / 2 + std::max(1, unit / 40) }, Mix(kPanelColor, kTextColor, 0.14f));
+    DrawLine(hdc, fontHead, kTextColor, head, { margin + gap, margin, w - margin - gap, rowsY }, DT_LEFT);
+    for (int i = 0; i < CardFields; i++) {
+        const bool focused = i == m_nCardField;
+        const RECT r = { margin, rowY(i), w - margin, rowY(i) + unit };
+        const RECT value = { valueX, r.top, r.right - gap, r.bottom };
+        const COLORREF ink = focused ? kFocusDimTextColor : kDimTextColor;
+        DrawLine(hdc, fontRow, kTextColor, labels[i], { r.left + gap, r.top, valueX - gap, r.bottom }, DT_LEFT);
+        m_cardFieldRect[i] = { panelX + r.left, panelY + r.top, panelX + r.right, panelY + r.bottom };
+        if (i >= CardParts) {
+            continue; // its switch is drawn already
+        }
+        DrawLine(hdc, fontRow, ink, kTriLeft, value, DT_LEFT);
+        DrawLine(hdc, fontRow, focused ? kTextColor : kDimTextColor, values[i], value, DT_CENTER);
+        DrawLine(hdc, fontRow, ink, kTriRight, value, DT_RIGHT);
+    }
+    m_nCardValueX = panelX + valueX;
+    DrawLine(hdc, fontKeys, kDimTextColor, keys, { margin + gap, h - margin - keysH, w - margin - gap, h - margin }, DT_LEFT);
     SelectObject(hdc, old);
     canvas.ApplyRoundedAlpha(gap, static_cast<BYTE>(kPanelAlpha * fade + 0.5f), static_cast<BYTE>(255 * fade + 0.5f));
     HBITMAP hint = canvas.Detach();
-    int hintY = (outH - h) / 2;
-    if (y < hintY + h + gap && y + box.cy > hintY - gap && x < (outW + w) / 2 && x + box.cx > (outW - w) / 2) {
-        hintY = y + box.cy / 2 > outH / 2 ? std::max(gap, y - gap - h) : std::min(outH - h - gap, static_cast<int>(y + box.cy) + gap);
-    }
-    m_pOsd->OsdSetBitmap(kCardHintOsdName, hint, nullptr, 0, (outW - w) / 2, hintY, false, kZOrder - 1, 0, BITMAP_USER_INTERFACE,
-                         nullptr, nullptr, nullptr);
+    m_pOsd->OsdSetBitmap(kCardHintOsdName, hint, nullptr, 0, panelX, panelY, false, kZOrder - 1, 0, BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
     if (m_hbmCardHint) {
         DeleteObject(m_hbmCardHint);
     }

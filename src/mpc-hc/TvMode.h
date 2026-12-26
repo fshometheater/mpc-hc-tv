@@ -209,7 +209,7 @@ public:
     {
         return paused ? static_cast<TvOpt>(static_cast<int>(opt) + static_cast<int>(TvOpt::PauseTitle) - static_cast<int>(TvOpt::CardTitle)) : opt;
     }
-    // How far the card is moved from its place (right and down), in pixels of a 2160 lines high screen; another place starts at 0
+    // How far the card is moved from its place (right and down), in pixels of a 2160 lines high screen; 0 again at another place
     static POINT CardOffset(bool paused);
     static void SetCardOffset(bool paused, POINT offset);
     static std::vector<std::pair<int, CStringW>> Choices(TvOpt opt); // what can be picked: value, text

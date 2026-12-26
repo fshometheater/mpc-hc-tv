@@ -35,6 +35,7 @@
 #endif
 
 class CMainFrame;
+enum class TvOpt;
 
 // Remote-navigable TV overlay drawn over madVR through madVR's own bitmap OSD
 // (IMadVROsdServices::OsdSetBitmap), so no window is put on top of the video and
@@ -515,6 +516,7 @@ private:
     void Move(int delta, bool mayWrap = false); // mayWrap: a fresh Up / Down press (WrapAround option)
     void Activate();
     static bool IsChoiceRow(const Row& row);
+    static bool IsCardPlaceRow(const Row& row);
     // OK / a click on a choice row: the list of its values (Choices page). Picking one or Back returns to the row.
     static bool HasChoiceList(const Row& row);
     void OpenChoices(const Row& row);
@@ -659,14 +661,20 @@ private:
     static POINT CardBase(bool paused, int outW, int outH, SIZE box, int pad); // its place
     static POINT CardAt(bool paused, int outW, int outH, SIZE box, int pad, int above = 0); // ... and moved from there; above: height kept free at the bottom (the bar)
     static CStringW CardOffsetText(bool paused, int outH); // "  ^ 12 px"
-    // Its position: the card with this film's facts, live. OK goes on to the next step (place, width, pixels), Back is done
+    // Its position: the card with this film's facts, live, and a panel with the settings; the mouse can drag the card. Back is done
     void OpenCardPlace(bool paused);
     void RenderCardPlace();
     bool HandleCardPlaceKey(UINT vk, bool isRepeat);
     void MoveCard(int value);
     void NudgeCard(int dx, int dy, bool isRepeat); // by a pixel, faster while held
-    enum class CardStep { Place, Width, Fine, Count };
-    CardStep m_cardStep = CardStep::Place;
+    void SetCardMoved(POINT moved);      // kept inside the picture
+    enum CardField { CardVertical, CardHorizontal, CardWidth, CardMoveX, CardMoveY, CardParts, CardFields = CardParts + 9 }; // the panel's rows; from CardParts: what the card shows
+    TvOpt CardPartOpt(int field) const;  // ... the option of such a row
+    int m_nCardField = CardVertical;
+    RECT m_cardFieldRect[CardFields] = {}; // for the mouse (output coordinates)
+    int m_nCardValueX = 0;               // where the values begin
+    bool m_bCardDrag = false;
+    POINT m_ptCardDrag = {}, m_cardDragFrom = {}; // the mouse and the card's offset when it began
     int m_nCardHeld = 0;                 // repeats of the key held down
     int m_nCardPad = 0;                  // as last drawn
     void HideCardHint();

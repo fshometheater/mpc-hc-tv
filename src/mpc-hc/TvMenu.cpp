@@ -756,7 +756,7 @@ namespace
     }
 
     // TV options submenus (display order only; each option keeps its own settings key).
-    // TvOpt::Count stands for the "Subtitle style" row. New groups (e.g. remote keys) go here.
+    // TvOpt::Count stands for the "Subtitle options" row. New groups (e.g. remote keys) go here.
     struct OptionSection {
         LPCWSTR heading;
         std::vector<TvOpt> opts;
@@ -7123,6 +7123,13 @@ void CTvMenu::BuildRowsContent()
             audio.value = LavSummary(false);
             m_rows.push_back(audio);
 
+            Row subtitles;
+            subtitles.kind = RowKind::OpenSubStyle; // style, position, renderer
+            subtitles.text = TvText(L"Subtitles");
+            subtitles.icon = L"\xEC42"; // the bar's subtitle icon
+            subtitles.value = SubRendererName(static_cast<int>(AfxGetAppSettings().GetSubtitleRenderer()));
+            m_rows.push_back(subtitles);
+
             // The TV options' sections right here (no separate TV options page), then Reset
             Row hTv;
             hTv.kind = RowKind::Heading;
@@ -7530,7 +7537,7 @@ void CTvMenu::BuildRowsContent()
             } else if (haveList) {
                 Row style;
                 style.kind = RowKind::OpenSubStyle;
-                style.text = L"Subtitle style";
+                style.text = L"Subtitle options";
                 m_rows.push_back(style);
 
                 // Delay above "Off": Up from Off reaches it (Left/Right adjust)
@@ -7916,7 +7923,7 @@ void CTvMenu::BuildRowsContent()
         case Page::MenuShape:
         case Page::SubStyle: {
             // An options submenu (no headings), or the subtitle style page (sections with headings).
-            // TvOpt::Count = the "Subtitle style" row.
+            // TvOpt::Count = the "Subtitle options" row.
             const bool subStyle = (m_page == Page::SubStyle), shapePage = (m_page == Page::MenuShape);
             const OptionSection* sections = subStyle ? kSubStyleSections : shapePage ? kShapeSections : &kOptionSections[std::clamp(m_nSection, 0, static_cast<int>(_countof(kOptionSections)) - 1)];
             const size_t sectionCount = subStyle ? _countof(kSubStyleSections) : shapePage ? _countof(kShapeSections) : 1;
@@ -7941,7 +7948,7 @@ void CTvMenu::BuildRowsContent()
                     if (opt == TvOpt::Count) {
                         Row style;
                         style.kind = RowKind::OpenSubStyle;
-                        style.text = L"Subtitle style";
+                        style.text = L"Subtitle options";
                         style.help = L"Font, size, color, border and position of the subtitles";
                         m_rows.push_back(style);
                         continue;
@@ -10150,7 +10157,7 @@ int CTvMenu::MaxRows() const
         return kMaxVisibleRows;
     }
     // Settings pages (TV options, madVR, LAV): as tall as the band from 5 % below the top to 2 % above
-    // the control bar (same row size as RenderPanel uses). Subtitle style: at most the top ~62 %, so
+    // the control bar (same row size as RenderPanel uses). Subtitle options: at most the top ~62 %, so
     // the sample subtitle near the bottom stays clear.
     const RECT r = GetOutputRect(m_pOsd);
     const int outH = r.bottom - r.top;
@@ -10536,7 +10543,7 @@ void CTvMenu::RenderPanel()
 
     // Hit areas for the mouse (output coordinates)
     const int panelX = (outW - panelW) / 2;
-    // Subtitle style sits near the top, out of the way of the sample subtitle at the bottom
+    // Subtitle options sits near the top, out of the way of the sample subtitle at the bottom
     // Settings pages: centred in the band between 5 % from the top and 2 % above the control bar
     const bool settingsBand = IsBandPage(m_page);
     int bandTop = 0, bandBottom = outH;
@@ -10685,7 +10692,7 @@ void CTvMenu::RenderPanel()
                     : TvText(m_page == Page::Main ? L"Settings"
                     : m_page == Page::Options ? L"TV options"
                     : m_page == Page::OptionsSection ? kOptionSections[std::clamp(m_nSection, 0, static_cast<int>(_countof(kOptionSections)) - 1)].heading
-                    : m_page == Page::SubStyle ? L"Subtitle style"
+                    : m_page == Page::SubStyle ? L"Subtitle options"
                     : m_page == Page::SubTexture ? L"Maximum texture resolution"
                     : m_page == Page::MenuShape ? L"Menu shape"
                     : m_page == Page::MadVR ? MadVrSubTitle(m_nMadVrSub)

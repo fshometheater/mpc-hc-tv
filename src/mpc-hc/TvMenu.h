@@ -96,7 +96,7 @@ private:
                       Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
                       Choices,  // OK on a setting with several values: the list of them
                       About,    // Settings > About: versions and the PC (TvAbout)
-                      SubTexture, // Subtitle style > Maximum texture resolution: its sizes
+                      SubTexture, // Subtitle options > Maximum texture resolution: its sizes
                       MenuShape }; // Video > Menu shape: for anamorphic lenses (TvShape)
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
@@ -123,14 +123,14 @@ private:
         RestartPlayer, // close MPC-HC and start it again with the same file at the same place
         ReopenToApply, // Video page: reopen the file so a new renderer is used
         OwnSubRenderer, // Subtitles list, nothing draws subtitles: use the internal renderer, reopen the file
-        SubRenderer,    // Subtitle style: the subtitle renderer (Options > Playback > Output)
+        SubRenderer,    // Subtitle options: the subtitle renderer (Options > Playback > Output)
         Close,
         AudioTrack,
         SubtitleOff,
         SubtitleTrack,
         Info, // not selectable content, e.g. "No audio tracks"
         Heading, // section title on the TV options page; never focused
-        OpenSubStyle, // "Subtitle style" page (from the Subtitles list and TV options)
+        OpenSubStyle, // "Subtitle options" page (from the Subtitles list and TV options)
         ResetSubStyle, // subtitle style back to this build's defaults
         OpenSection,   // TV options: open one submenu (data = section index)
         BarItemRow,    // Bar buttons submenu: one bar button (data = index in BarLayout())
@@ -164,7 +164,7 @@ private:
         ChoiceItem,    // Choices list: one value (data = index in m_choices), OK picks it
         BackupKeepDevices, // Restore page, backup from another PC: keep this PC's audio and display devices (on / off)
         OpenAbout,     // Settings: About
-        OpenSubTexture,  // Subtitle style: the maximum texture resolution page
+        OpenSubTexture,  // Subtitle options: the maximum texture resolution page
         SubTextureSize,  // ... one of its sizes, or the one nearest to the display's width (data = the SubTextureRes value)
         OpenShape,       // Video: the Menu shape page
         OpenShapeKeys,   // Menu shape: its keys in Button / key mapping
@@ -669,7 +669,7 @@ private:
     int m_nOptionsFocus = 0;         // TV options submenu row to return to (from the colour picker)
     int m_nSection = 0;              // TV options submenu being shown (OptionsSection page)
     int m_nSectionFocus = 0;         // TV options row to return to from a submenu
-    Page m_subStyleReturn = Page::None; // Subtitle style page: where Back goes (Subtitles or Options)
+    Page m_subStyleReturn = Page::None; // Subtitle options page: where Back goes (Subtitles or Options)
     int m_nSubStyleReturnFocus = 0;
     int m_nSubTextureReturnFocus = 0; // its row there
     bool m_bKeysFromShape = false;    // Button / key mapping was opened from the Menu shape page: Back returns there

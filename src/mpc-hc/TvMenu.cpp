@@ -6415,9 +6415,16 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 SetCardMoved({ m_cardDragFrom.x + MulDiv(pt.x - m_ptCardDrag.x, 2160, outH), m_cardDragFrom.y + MulDiv(pt.y - m_ptCardDrag.y, 2160, outH) });
                 m_nLastInput = GetTickCount64();
                 RequestRender();
-            } else if (field >= 0 && field != m_nCardField) {
-                m_nCardField = field;
-                RequestRender();
+            } else {
+                POINT at = {};
+                GetCursorPos(&at);
+                if (abs(at.x - m_ptCardMouse.x) + abs(at.y - m_ptCardMouse.y) > 3) { // (Windows sends moves for a still pointer too)
+                    m_ptCardMouse = at;
+                    if (field >= 0 && field != m_nCardField) {
+                        m_nCardField = field;
+                        RequestRender();
+                    }
+                }
             }
             return false;
         }
@@ -14837,6 +14844,7 @@ void CTvMenu::OpenCardPlace(bool paused)
     m_fCardX = -1.0f; // starts at its place
     m_nCardField = CardVertical;
     m_bCardDrag = false;
+    GetCursorPos(&m_ptCardMouse);
     ShowPage(Page::CardPlace, 0);
 }
 

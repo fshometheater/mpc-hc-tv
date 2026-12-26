@@ -674,6 +674,7 @@ private:
     RECT m_cardFieldRect[CardFields] = {}; // for the mouse (output coordinates)
     int m_nCardValueX = 0;               // where the values begin
     bool m_bCardDrag = false;
+    POINT m_ptCardMouse = {};            // the pointer (screen) when it last chose a row: the panel moving under it doesn't count
     POINT m_ptCardDrag = {}, m_cardDragFrom = {}; // the mouse and the card's offset when it began
     int m_nCardHeld = 0;                 // repeats of the key held down
     int m_nCardPad = 0;                  // as last drawn

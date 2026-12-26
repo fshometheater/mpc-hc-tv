@@ -83,7 +83,8 @@ enum class TvOpt {
     NextAutoPlay,    // ... and start it at the end by itself, unless "Not now" was picked
     NextInApp,       // the player closes after another episode than the app started: the app opens that one's page
     StartInfoSec,    // the info card (title and key facts) at the top when a file starts, this long (0 = never)
-    CardPausePlace,  // the pause screen is the same card: 0 at the lower left, 1 at the top
+    CardStartPlace,  // ... where and how wide (CardPlace)
+    CardPausePlace,  // the pause screen is the same card, with a place and width of its own
     CardResolution,  // what the card shows besides the title: these eight
     CardHdr,
     CardCodec,
@@ -128,6 +129,16 @@ enum class TvOpt {
     ShapeSubtitleSize,   // through the lens: 0 the player's style keeps its size (squeezed), 1 it grows with the wider picture
     ShapeMenuSize,       // through the lens: 0 the menus keep their size (squeezed), 1 they grow by the shape
     Count
+};
+
+// Where the info card is and how wide: six places, each wide (every text on one line) or narrow (texts go on below)
+struct CardPlace {
+    bool bottom;
+    int column; // 0 left, 1 center, 2 right
+    bool wide;
+    static constexpr int kCount = 12;
+    constexpr int Value() const { return (bottom ? 6 : 0) + column * 2 + (wide ? 1 : 0); }
+    static constexpr CardPlace From(int v) { return { v >= 6, (v % 6) / 2, v % 2 == 1 }; }
 };
 
 // True for the options above that change MPC-HC's subtitle style.

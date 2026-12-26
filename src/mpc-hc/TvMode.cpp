@@ -280,7 +280,7 @@ namespace
     const LPCWSTR kBackActionNames[] = { L"Opens the power menu", L"Exits fullscreen", L"Exits the player" };
     // in the order of MPC-HC's AfterPlayback values
     const LPCWSTR kNextPopupNames[] = { L"Off", L"Fixed time before the end", L"Last chapter" };
-    const LPCWSTR kPausePlaceNames[] = { L"Bottom left", L"Top" };
+    const LPCWSTR kCardPlaceNames[] = { L"Top left", L"Top center", L"Top right", L"Bottom left", L"Bottom center", L"Bottom right" };
     const LPCWSTR kClockNames[] = { L"Windows setting", L"24-hour", L"12-hour" };
     const LPCWSTR kLogoNames[] = { L"MPC-HC", L"MPC-HC TV", L"Black" };
     const LPCWSTR kAfterPlaybackNames[] = { L"Do nothing", L"Play the next file in the folder", L"Go back to the start",
@@ -314,8 +314,11 @@ namespace
                 return pick(kAfterPlaybackNames, _countof(kAfterPlaybackNames));
             case TvOpt::NextPopup:
                 return pick(kNextPopupNames, _countof(kNextPopupNames));
-            case TvOpt::CardPausePlace:
-                return pick(kPausePlaceNames, _countof(kPausePlaceNames));
+            case TvOpt::CardStartPlace:
+            case TvOpt::CardPausePlace: {
+                const CardPlace place = CardPlace::From(std::clamp(v, 0, CardPlace::kCount - 1));
+                return CStringW(TvText(kCardPlaceNames[(place.bottom ? 3 : 0) + place.column])) + L", " + TvText(place.wide ? L"wide" : L"narrow");
+            }
             case TvOpt::ClockFormat:
                 return pick(kClockNames, _countof(kClockNames));
             case TvOpt::LogoChoice:
@@ -593,7 +596,8 @@ namespace
             { _T("NextAutoPlay"), L"Start the next episode by itself", Fmt::OnOff, 1, { 0, 1 } },
             { _T("NextInApp"), L"Show the last episode in the app", Fmt::OnOff, 1, { 0, 1 } },
             { _T("StartInfoSec"), L"Show when a file starts", Fmt::SecondsOrNever, 5, { 3, 5, 8, 10, 15, 0 } },
-            { _T("CardPausePlace"), L"Pause screen position", Fmt::Named, 0, Range(0, _countof(kPausePlaceNames) - 1, 1) },
+            { _T("StartCardPlace"), L"Position when a file starts", Fmt::Named, CardPlace { false, 1, true }.Value(), Range(0, CardPlace::kCount - 1, 1) },
+            { _T("PauseCardPlace"), L"Position while paused", Fmt::Named, CardPlace { true, 0, false }.Value(), Range(0, CardPlace::kCount - 1, 1) },
             { _T("CardResolution"), L"Resolution", Fmt::OnOff, 1, { 0, 1 } },
             { _T("CardHdr"), L"HDR format", Fmt::OnOff, 1, { 0, 1 } },
             { _T("CardCodec"), L"Video format", Fmt::OnOff, 1, { 0, 1 } },

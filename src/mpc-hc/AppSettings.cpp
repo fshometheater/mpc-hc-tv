@@ -821,6 +821,7 @@ static constexpr wmcmd_base default_wmcmds[] = {
     { ID_TV_SHAPE_CUSTOM3,                  0, 0,                 IDS_TV_SHAPE_CUSTOM3 },
     { ID_TV_SHAPE_CUSTOM4,                  0, 0,                 IDS_TV_SHAPE_CUSTOM4 },
     { ID_TV_SHAPE_NEXT,                     0, 0,                 IDS_TV_SHAPE_NEXT },
+    { ID_TV_INFOCARD,                       0, 0,                 IDS_TV_INFOCARD },
 };
 
 void CAppSettings::CreateCommands()

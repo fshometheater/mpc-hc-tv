@@ -97,6 +97,7 @@ private:
     enum class Page { None, Bar, MiniSeek, Main, Audio, Subtitles, Options, VideoInfo, AudioInfo, ColourPicker, SubStyle, OptionsSection,
                       MadVR, Lav, Video, Advanced, Chapters, Pause, Scopes,
                       NextUp = 100, // near the end of a media server's episode: play the next one? (a number of its own)
+                      CardPlace = 101, // Info card > position: the card itself, moved with the arrows
                       Quit = Scopes + 1, // Quit: Back with nothing open (exit, fullscreen, restart)
                       BarAdd,   // editing the bar in place: the "+" list (hidden buttons, a separator)
                       Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
@@ -568,6 +569,10 @@ private:
     void ArmPauseTimer(int ms);          // pause screen check in ms (0 = stop)
     static void CALLBACK OnPauseTimer(HWND hWnd, UINT msg, UINT_PTR id, DWORD time);
     void CheckPauseScreen();             // paused and quiet long enough: show the pause screen
+    void ShowPauseCard();                // now, whatever the option says
+    void ToggleCard(CMainFrame* pMainFrame); // the "Show the info card" key: paused the pause screen, playing the card for a moment
+    static bool CardOnUp();              // Up shows it while paused (Button / key mapping; on unless taken off)
+    bool IsPaused() const;
     void RenderPauseScreen();
     UINT_PTR m_nPauseTimer = 0;
     POINT m_ptPauseMouse = {};           // cursor (screen) when the pause screen came up
@@ -643,17 +648,33 @@ private:
     void HideMessage();
     static void CALLBACK OnMessageTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().HideMessage(); }
     // Video info when a file starts: a card at the top, on its own (it takes no keys; the bar can show at the same time)
-    void BeginStartInfo(CMainFrame* pMainFrame);
+    void BeginStartInfo(CMainFrame* pMainFrame, int seconds); // 0 = not at all
     void EndStartInfo();
     void StepStartInfo();
     bool RenderStartInfo(float fade);
     // The info card itself, for both: title, pills and small line; paused: also "PAUSED", the time and the seek line
     void ReadCard(CMainFrame* pMainFrame);
-    HBITMAP DrawCard(int outW, int outH, bool paused, bool centred, float fade, SIZE& size, int& pad);
+    HBITMAP DrawCard(int outW, int outH, bool paused, int place, float fade, SIZE& size, int& pad);
+    static POINT CardAt(int place, int outW, int outH, SIZE box, int pad, int above = 0); // above: height kept free at the bottom (the bar)
+    // Info card > position: the card with this film's facts, live; arrows move it, OK changes the width, Back is done
+    void OpenCardPlace(bool paused);
+    void RenderCardPlace();
+    bool HandleCardPlaceKey(UINT vk, bool isRepeat);
+    void MoveCard(int value);
+    void HideCardHint();
+    bool m_bCardPaused = false;          // the pause screen's card is being placed (else the one at the start)
+    int m_nCardRow = 0;                  // the option's row, for Back
+    float m_fCardX = -1.0f, m_fCardY = 0.0f; // where it is now, gliding to its place (-1: not shown yet)
+    ULONGLONG m_nCardMovedAt = 0;        // the last step of that
+    bool m_bCardMoving = false;
+    bool m_bCardHint = false;            // the box with the keys is on screen
+    HBITMAP m_hbmCardHint = nullptr;
     static void CALLBACK OnStartInfoTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().StepStartInfo(); }
     UINT_PTR m_nStartInfoTimer = 0;
     ULONGLONG m_nStartInfoSince = 0;     // waiting for the facts / shown since
     bool m_bStartInfoShown = false;
+    int m_nStartInfoStay = 0;            // this long, ms
+    bool m_bStartInfoOverBar = false;    // drawn above the bar
     float m_fStartInfoFade = 0.0f;       // as last drawn
     SIZE m_startInfoOut = {};
     CStringW m_strCardTitle, m_strCardLine;

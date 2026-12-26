@@ -59,7 +59,7 @@ enum class TvOpt {
     OverlayMode,     // 0 drawn inside madVR (falls back to 1 without madVR), 1 own windows (display-rate, any renderer)
     SmoothPlayhead,  // the bar's playhead dot glides to the position (redraws the bar every frame while it moves)
     SmoothScrub,     // holding Left/Right glides the seek preview every frame (off: steps a few times a second)
-    PauseScreen,     // seconds paused (without a key) before the pause screen shows; 0 = never
+    PauseScreen,     // seconds paused (without a key) before the pause screen shows; -1 = right away
     HoldOk,          // holding OK on the bar: 0 nothing, 1 opens Info, 2 opens Settings
     ChapterSnap,     // a Left/Right step that passes a chapter start within a few seconds stops on it
     PauseScreenOn,   // the pause screen on / off (PauseScreen = after how long)
@@ -85,7 +85,8 @@ enum class TvOpt {
     StartInfoSec,    // the info card (title and key facts) at the top when a file starts, this long (0 = never)
     CardStartPlace,  // ... where and how wide (CardPlace)
     CardPausePlace,  // the pause screen is the same card, with a place and width of its own
-    CardResolution,  // what the card shows besides the title: these eight
+    CardTitle,       // what the card at the start shows: these nine
+    CardResolution,
     CardHdr,
     CardCodec,
     CardFps,
@@ -93,6 +94,15 @@ enum class TvOpt {
     CardBitrate,
     CardSound,
     CardLanguage,
+    PauseTitle,      // ... and the pause screen's card, in the same order (CTvMode::CardOpt)
+    PauseResolution,
+    PauseHdr,
+    PauseCodec,
+    PauseFps,
+    PauseChroma,
+    PauseBitrate,
+    PauseSound,
+    PauseLanguage,
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,
@@ -194,6 +204,14 @@ public:
     static bool IsOn(TvOpt opt) { return Get(opt) != 0; }
     static void Step(TvOpt opt, int dir);     // next / previous choice (wraps)
     static void Set(TvOpt opt, int value);    // one of its choices
+    // The info card's part opt (CardTitle .. CardLanguage) for the start card, or the same one for the pause screen
+    static TvOpt CardOpt(TvOpt opt, bool paused)
+    {
+        return paused ? static_cast<TvOpt>(static_cast<int>(opt) + static_cast<int>(TvOpt::PauseTitle) - static_cast<int>(TvOpt::CardTitle)) : opt;
+    }
+    // How far the card is moved from its place (right and down), in pixels of a 2160 lines high screen; another place starts at 0
+    static POINT CardOffset(bool paused);
+    static void SetCardOffset(bool paused, POINT offset);
     static std::vector<std::pair<int, CStringW>> Choices(TvOpt opt); // what can be picked: value, text
     static int ChoiceCount(TvOpt opt);
     static bool IsRange(TvOpt opt);           // a number with many steps (sizes, opacity, outline ...): a slider

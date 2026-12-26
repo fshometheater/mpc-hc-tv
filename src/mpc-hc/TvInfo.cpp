@@ -896,15 +896,16 @@ void CTvInfo::BuildBadges(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoB
     add(a.Text(L"Language"), 0, Part::Language);
 }
 
-void CTvInfo::BuildCard(CMainFrame* pMainFrame, std::vector<TvInfoBadge>& badges, CStringW& line)
+void CTvInfo::BuildCard(CMainFrame* pMainFrame, bool paused, std::vector<TvInfoBadge>& badges, CStringW& line)
 {
+    auto isOn = [paused](TvOpt opt) { return CTvMode::IsOn(CTvMode::CardOpt(opt, paused)); };
     std::vector<TvInfoBadge> sound;
     BuildBadges(pMainFrame, Kind::Video, badges);
     BuildBadges(pMainFrame, Kind::Audio, sound);
     badges.insert(badges.end(), sound.begin(), sound.end());
-    badges.erase(std::remove_if(badges.begin(), badges.end(), [](const TvInfoBadge& b) {
+    badges.erase(std::remove_if(badges.begin(), badges.end(), [&isOn](const TvInfoBadge& b) {
         const TvOpt opts[] = { TvOpt::CardResolution, TvOpt::CardHdr, TvOpt::CardCodec, TvOpt::CardFps, TvOpt::CardSound, TvOpt::CardLanguage };
-        return !CTvMode::IsOn(opts[static_cast<int>(b.part)]);
+        return !isOn(opts[static_cast<int>(b.part)]);
     }), badges.end());
 
     const MiSnapshot* snap = Snapshot(pMainFrame->m_wndPlaylistBar.GetCurFileName());
@@ -917,20 +918,20 @@ void CTvInfo::BuildCard(CMainFrame* pMainFrame, std::vector<TvInfoBadge>& badges
     if (snap && !snap->video.empty()) {
         const MiStream& v = snap->video[0];
         const int w = _wtoi(v.Get(L"Width")), h = _wtoi(v.Get(L"Height"));
-        if (w > 0 && CTvMode::IsOn(TvOpt::CardResolution)) {
+        if (w > 0 && isOn(TvOpt::CardResolution)) {
             CStringW res;
             res.Format(L"%d %s %d", w, kTimes, h);
             add(res);
         }
-        if (CTvMode::IsOn(TvOpt::CardChroma)) {
+        if (isOn(TvOpt::CardChroma)) {
             add(ShortChroma(v));
         }
-        if (CTvMode::IsOn(TvOpt::CardBitrate)) {
+        if (isOn(TvOpt::CardBitrate)) {
             const CStringW rate = v.Text(L"BitRate");
             add(rate.IsEmpty() ? snap->general.Text(L"OverallBitRate") : rate);
         }
     }
-    if (!CTvMode::IsOn(TvOpt::CardSound)) {
+    if (!isOn(TvOpt::CardSound)) {
         return;
     }
     int current = 0;

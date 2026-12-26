@@ -68,8 +68,8 @@ public:
     // Highlights for the badge line (also in every level)
     static void BuildBadges(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoBadge>& badges);
     // The info card: its pills, and its small line ("3840 x 2160 . 4:2:0 . 10-bit . 24.5 Mb/s . Dolby TrueHD with Dolby
-    // Atmos"); only what TV options > Info card has on
-    static void BuildCard(CMainFrame* pMainFrame, std::vector<TvInfoBadge>& badges, CStringW& line);
+    // Atmos"); only what TV options has on for the card at the start, or the pause screen's
+    static void BuildCard(CMainFrame* pMainFrame, bool paused, std::vector<TvInfoBadge>& badges, CStringW& line);
     // "File name . 2 h 12 min" for under the title
     static CStringW FileLine(CMainFrame* pMainFrame);
     // Detail lines below the chips: none for Basic, sections for Extended, everything for Nightmare.

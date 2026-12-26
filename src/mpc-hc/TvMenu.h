@@ -570,11 +570,12 @@ private:
     static void CALLBACK OnPauseTimer(HWND hWnd, UINT msg, UINT_PTR id, DWORD time);
     void CheckPauseScreen();             // paused and quiet long enough: show the pause screen
     void ShowPauseCard();                // now, whatever the option says
-    void ToggleCard(CMainFrame* pMainFrame); // the "Show the info card" key: paused the pause screen, playing the card for a moment
+    void ToggleCard(CMainFrame* pMainFrame); // the "Show the info card" key: the pause screen, playing: its card for a moment
     static bool CardOnUp();              // Up shows it while paused (Button / key mapping; on unless taken off)
     bool IsPaused() const;
     void RenderPauseScreen();
     UINT_PTR m_nPauseTimer = 0;
+    ULONGLONG m_nPausedAt = 0;
     POINT m_ptPauseMouse = {};           // cursor (screen) when the pause screen came up
     enum class NextState { None, Dismissed, Ended }; // Dismissed: not again for this file; Ended: it played to the end, waiting
     NextState m_nextState = NextState::None;
@@ -648,19 +649,26 @@ private:
     void HideMessage();
     static void CALLBACK OnMessageTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().HideMessage(); }
     // Video info when a file starts: a card at the top, on its own (it takes no keys; the bar can show at the same time)
-    void BeginStartInfo(CMainFrame* pMainFrame, int seconds); // 0 = not at all
+    void BeginStartInfo(CMainFrame* pMainFrame, int seconds, bool byKey = false); // 0 = not at all; byKey: the pause screen's card
     void EndStartInfo();
     void StepStartInfo();
     bool RenderStartInfo(float fade);
     // The info card itself, for both: title, pills and small line; paused: also "PAUSED", the time and the seek line
-    void ReadCard(CMainFrame* pMainFrame);
-    HBITMAP DrawCard(int outW, int outH, bool paused, int place, float fade, SIZE& size, int& pad);
-    static POINT CardAt(int place, int outW, int outH, SIZE box, int pad, int above = 0); // above: height kept free at the bottom (the bar)
-    // Info card > position: the card with this film's facts, live; arrows move it, OK changes the width, Back is done
+    void ReadCard(CMainFrame* pMainFrame, bool paused);
+    HBITMAP DrawCard(int outW, int outH, bool paused, float fade, SIZE& size, int& pad, bool label = true);
+    static POINT CardBase(bool paused, int outW, int outH, SIZE box, int pad); // its place
+    static POINT CardAt(bool paused, int outW, int outH, SIZE box, int pad, int above = 0); // ... and moved from there; above: height kept free at the bottom (the bar)
+    static CStringW CardOffsetText(bool paused, int outH); // "  ^ 12 px"
+    // Its position: the card with this film's facts, live. OK goes on to the next step (place, width, pixels), Back is done
     void OpenCardPlace(bool paused);
     void RenderCardPlace();
     bool HandleCardPlaceKey(UINT vk, bool isRepeat);
     void MoveCard(int value);
+    void NudgeCard(int dx, int dy, bool isRepeat); // by a pixel, faster while held
+    enum class CardStep { Place, Width, Fine, Count };
+    CardStep m_cardStep = CardStep::Place;
+    int m_nCardHeld = 0;                 // repeats of the key held down
+    int m_nCardPad = 0;                  // as last drawn
     void HideCardHint();
     bool m_bCardPaused = false;          // the pause screen's card is being placed (else the one at the start)
     int m_nCardRow = 0;                  // the option's row, for Back
@@ -674,12 +682,15 @@ private:
     ULONGLONG m_nStartInfoSince = 0;     // waiting for the facts / shown since
     bool m_bStartInfoShown = false;
     int m_nStartInfoStay = 0;            // this long, ms
+    bool m_bStartInfoByKey = false;      // shown with its key while playing: the pause screen's card, with the time going on
+    ULONGLONG m_nStartInfoDrawn = 0;
     bool m_bStartInfoOverBar = false;    // drawn above the bar
     float m_fStartInfoFade = 0.0f;       // as last drawn
     SIZE m_startInfoOut = {};
     CStringW m_strCardTitle, m_strCardLine;
     CStringW m_strCardSeries, m_strCardEpisode; // an episode's title in two parts, for when the whole doesn't fit on a line
     std::vector<TvInfoBadge> m_cardBadges;
+    bool m_bCardTitle = true;            // the title is on
     bool m_bCardComplete = false;        // all of it was known when last read
     HBITMAP m_hbmStartInfo = nullptr;
     UINT_PTR m_nMessageTimer = 0;

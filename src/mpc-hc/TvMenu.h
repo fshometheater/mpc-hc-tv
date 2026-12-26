@@ -96,7 +96,7 @@ private:
                       Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
                       Choices,  // OK on a setting with several values: the list of them
                       About,    // Settings > About: versions and the PC (TvAbout)
-                      SubTexture, // Subtitle options > Maximum texture resolution: its sizes
+                      SubTexture, // Subtitle style > Maximum texture resolution: its sizes
                       MenuShape }; // Video > Menu shape: for anamorphic lenses (TvShape)
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {

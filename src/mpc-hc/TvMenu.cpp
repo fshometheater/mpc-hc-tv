@@ -13855,11 +13855,11 @@ IMadVROsdServices* CTvMenu::SubtitleOsd()
     return m_pSubShapeOsd;
 }
 
-double CTvMenu::MadVrLensFactor()
+CComQIPtr<IMadVRSettings> CTvMenu::MadVrScreenConfig(CStringW& used)
 {
     CMainFrame* pMF = AfxGetMainFrame();
     if (!pMF || pMF->GetLoadState() != MLS::LOADED || !pMF->m_pVideoWnd) {
-        return 1.0;
+        return nullptr;
     }
     if (!m_pMadVr && !m_bMadVrLooked) {
         m_bMadVrLooked = true;
@@ -13868,7 +13868,7 @@ double CTvMenu::MadVrLensFactor()
     }
     CComQIPtr<IMadVRSettings> s(m_pMadVr);
     if (!s) {
-        return 1.0;
+        return nullptr;
     }
     // the display rarely changes: looked up again only on another monitor (or while it isn't known)
     static CStringW device;
@@ -13883,8 +13883,45 @@ double CTvMenu::MadVrLensFactor()
         deviceMonitor = monitor;
         lookedAt = now;
     }
+    used = device;
+    return device.IsEmpty() ? nullptr : s;
+}
+
+RECT CTvMenu::MadVrMask()
+{
+    RECT mask = {};
+    CStringW device;
+    const auto s = MadVrScreenConfig(device);
+    if (!s) {
+        return mask;
+    }
+    for (LPCWSTR name : { L"\\screenConfig\\mask", L"\\screenConfig\\moveOsd" }) {
+        BOOL on = FALSE;
+        if (!s->SettingsGetBoolean(MadVrResolve(m_pMadVr, device + name), &on) || !on) {
+            return mask;
+        }
+    }
+    const std::pair<LPCWSTR, LONG*> sides[] = { { L"\\screenConfig\\maskLeft", &mask.left }, { L"\\screenConfig\\maskTop", &mask.top },
+                                                { L"\\screenConfig\\maskRight", &mask.right }, { L"\\screenConfig\\maskBottom", &mask.bottom } };
+    for (const auto& side : sides) {
+        int v = 0;
+        if (s->SettingsGetInteger(MadVrResolve(m_pMadVr, device + side.first), &v)) {
+            *side.second = std::max(0, v);
+        }
+    }
+    return mask;
+}
+
+double CTvMenu::MadVrLensFactor()
+{
+    CMainFrame* pMF = AfxGetMainFrame();
+    CStringW device;
+    const auto s = MadVrScreenConfig(device);
+    if (!s) {
+        return 1.0;
+    }
     BOOL on = FALSE;
-    if (device.IsEmpty() || !s->SettingsGetBoolean(MadVrResolve(m_pMadVr, device + L"\\screenConfig\\anamorphLens"), &on) || !on) {
+    if (!s->SettingsGetBoolean(MadVrResolve(m_pMadVr, device + L"\\screenConfig\\anamorphLens"), &on) || !on) {
         return 1.0;
     }
     wchar_t buf[128] = L"";
@@ -13913,7 +13950,7 @@ double CTvMenu::MadVrLensFactor()
 
 void CTvMenu::OnShapeChanged()
 {
-    if (m_nDragSlider >= 0 || !m_bOpen || m_fShape == CTvShape::Factor()) {
+    if (m_nDragSlider >= 0 || !m_bOpen || (m_fShape == CTvShape::Factor() && EqualRect(&m_shapeMask, &CTvShape::Mask()))) {
         return; // dragging: when it is let go; closed: Open takes it over
     }
     if (ChooseOverlay()) {
@@ -14114,12 +14151,13 @@ bool CTvMenu::ChooseOverlay()
         m_pRawOsd = m_pMadVr;
     }
     m_fShape = CTvShape::Factor();
-    if (!m_pRawOsd || m_fShape == 1.0) {
+    m_shapeMask = CTvShape::Mask();
+    if (!m_pRawOsd || (m_fShape == 1.0 && !CTvShape::HasMask())) {
         m_fShape = 1.0;
         m_pOsd = m_pRawOsd;
     } else {
         if (!m_pShapeOsd || m_pShapeOsd->Target() != m_pRawOsd) {
-            m_pShapeOsd.Attach(new CTvShapeOsd(m_pRawOsd, m_fShape));
+            m_pShapeOsd.Attach(new CTvShapeOsd(m_pRawOsd, m_fShape, true));
         }
         m_pShapeOsd->SetFactor(m_fShape);
         m_pOsd = m_pShapeOsd.p;

@@ -31,6 +31,8 @@
 UINT_PTR CTvShape::s_timer = 0;
 double CTvShape::s_madVr = 1.0;
 double CTvShape::s_menus = 1.0;
+RECT CTvShape::s_mask = {};
+RECT CTvShape::s_menusMask = {};
 
 namespace
 {
@@ -102,7 +104,30 @@ double CTvShape::ParseStretch(LPCWSTR text)
     return v >= kMin && v <= kMax ? v : 0.0;
 }
 
-// madVR's lens setting can change while a film plays (its settings window, a profile), and nothing tells the player: it is
+// madVR only masks in fullscreen, counted from the edges of the display (also while the player's own controls take a part)
+RECT CTvShape::OpenArea(const RECT& output)
+{
+    CMainFrame* pMainFrame = AfxGetMainFrame();
+    if (!HasMask() || !pMainFrame || !pMainFrame->IsFullScreenMode()) {
+        return output;
+    }
+    const HWND video = pMainFrame->m_pVideoWnd ? pMainFrame->m_pVideoWnd->GetSafeHwnd() : nullptr;
+    MONITORINFO mi = { sizeof(mi) };
+    if (!video || !GetMonitorInfo(MonitorFromWindow(video, MONITOR_DEFAULTTONEAREST), &mi)) {
+        return output;
+    }
+    CRect area(mi.rcMonitor);
+    area.DeflateRect(&s_mask);
+    MapWindowPoints(nullptr, video, reinterpret_cast<POINT*>(&area), 2);
+    CRect open;
+    // nothing sensible left (borders for another resolution): better the whole screen than no menu
+    if (!open.IntersectRect(area, &output) || open.Width() * 4 < output.right - output.left || open.Height() * 4 < output.bottom - output.top) {
+        return output;
+    }
+    return open;
+}
+
+// madVR's lens setting and masking can change while a film plays (its settings window, a profile), and nothing tells the player: it is
 // looked up twice a second
 void CTvShape::OnMediaLoaded(CMainFrame* /*pMainFrame*/)
 {
@@ -123,6 +148,7 @@ void CTvShape::OnCloseMedia()
 void CALLBACK CTvShape::OnTimer(HWND, UINT, UINT_PTR, DWORD)
 {
     s_madVr = AfxGetAppSettings().bTvMode && CTvMode::Get(TvOpt::MenuShape) == Auto ? CTvMenu::Instance().MadVrLensFactor() : 1.0;
+    s_mask = AfxGetAppSettings().bTvMode ? CTvMenu::Instance().MadVrMask() : RECT {};
     Apply();
 }
 
@@ -140,8 +166,9 @@ void CTvShape::Apply()
             }
         }
     }
-    if (s_menus != Factor()) {
+    if (s_menus != Factor() || !EqualRect(&s_menusMask, &s_mask)) {
         s_menus = Factor();
+        s_menusMask = s_mask;
         CTvMenu::Instance().OnShapeChanged();
     }
 }
@@ -278,6 +305,10 @@ STDMETHODIMP CTvShapeOsd::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP rig
     if (!name) {
         return E_INVALIDARG;
     }
+    if (m_factor == 1.0) { // only moved into the open part
+        return m_target->OsdSetBitmap(name, leftEye, rightEye, colorKey, posX + m_offset.x, posY + m_offset.y, posRelativeToVideoRect, zOrder,
+                                      duration, flags, callback, callbackContext, reserved);
+    }
     HBITMAP squeezed = nullptr;
     int x = 0;
     if (leftEye) {
@@ -286,8 +317,8 @@ STDMETHODIMP CTvShapeOsd::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP rig
             return E_INVALIDARG;
         }
     }
-    const HRESULT hr = m_target->OsdSetBitmap(name, squeezed, rightEye, colorKey, x, posY, posRelativeToVideoRect, zOrder, duration,
-                                              flags, callback, callbackContext, reserved);
+    const HRESULT hr = m_target->OsdSetBitmap(name, squeezed, rightEye, colorKey, x + m_offset.x, posY + m_offset.y, posRelativeToVideoRect,
+                                              zOrder, duration, flags, callback, callbackContext, reserved);
     auto& kept = m_shown[name];
     if (kept.second) {
         DeleteObject(kept.second);
@@ -300,6 +331,11 @@ STDMETHODIMP CTvShapeOsd::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP rig
 STDMETHODIMP CTvShapeOsd::OsdGetVideoRects(RECT* fullOutputRect, RECT* activeVideoRect)
 {
     const HRESULT hr = m_target->OsdGetVideoRects(fullOutputRect, activeVideoRect);
+    if (SUCCEEDED(hr) && fullOutputRect) {
+        const RECT open = m_masked ? CTvShape::OpenArea(*fullOutputRect) : *fullOutputRect;
+        m_offset = { open.left - fullOutputRect->left, open.top - fullOutputRect->top };
+        *fullOutputRect = open;
+    }
     if (SUCCEEDED(hr)) {
         for (RECT* r : { fullOutputRect, activeVideoRect }) {
             if (r) {

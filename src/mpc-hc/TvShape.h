@@ -47,6 +47,13 @@ public:
     static int Next(int choice);                    // the next shape in use (custom ones that aren't set are left out)
     static bool IsSet(int choice);
 
+    // madVR's "crop masked borders" with "move OSD into active video area" (devices > display > screen config): the part
+    // of the screen the masking leaves open. madVR moves its own messages there, but not what the player draws, and
+    // doesn't tell the player about it either, so the TV menus work it out from the same settings.
+    static const RECT& Mask() { return s_mask; } // the borders in pixels of the display, all 0 = none
+    static bool HasMask() { return s_mask.left > 0 || s_mask.top > 0 || s_mask.right > 0 || s_mask.bottom > 0; }
+    static RECT OpenArea(const RECT& output);    // the open part of the output (the video window's client area)
+
     static void OnMediaLoaded(CMainFrame* pMainFrame);
     static void OnCloseMedia();
     static void Apply();             // after a change: menus and subtitles take the shape over
@@ -56,14 +63,15 @@ private:
     static UINT_PTR s_timer;
     static double s_madVr;
     static double s_menus; // what the menu was last drawn with
+    static RECT s_mask, s_menusMask;
 };
 
 // Sits between the TV overlay and where it is drawn (madVR or the own windows): reports an output `factor` times as wide
-// and squeezes the pictures and their places back into the real one.
+// and squeezes the pictures and their places back into the real one. The output is the part a masking leaves open.
 class CTvShapeOsd : public IMadVROsdServices
 {
 public:
-    CTvShapeOsd(IMadVROsdServices* target, double factor) : m_target(target), m_factor(factor) {}
+    CTvShapeOsd(IMadVROsdServices* target, double factor, bool masked = false) : m_target(target), m_factor(factor), m_masked(masked) {}
     virtual ~CTvShapeOsd();
 
     // IUnknown
@@ -89,6 +97,8 @@ private:
     LONG m_ref = 1;
     CComPtr<IMadVROsdServices> m_target;
     double m_factor;
+    const bool m_masked;   // stay in CTvShape::OpenArea
+    POINT m_offset = {};   // where that starts in the target's output, as last told to the overlay
     // the last two pictures of every element: the one on screen must stay valid until the next one is taken
     std::map<std::string, std::pair<HBITMAP, HBITMAP>> m_shown;
 };

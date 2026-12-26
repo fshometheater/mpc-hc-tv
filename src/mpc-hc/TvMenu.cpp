@@ -12091,6 +12091,13 @@ void CTvMenu::RenderSubtitlePreview()
     if (!haveRects) {
         haveRects = m_pRawOsd && SUCCEEDED(m_pRawOsd->OsdGetVideoRects(&full, &video)) && full.right > full.left && full.bottom > full.top;
     }
+    // Masked with "move OSD into active video area" madVR calls the picture the whole output; the subtitles still go by
+    // the window
+    CRect screen;
+    if (CTvShape::HasArea() && m_pMainFrame && m_pMainFrame->m_pVideoWnd && ::GetClientRect(m_pMainFrame->m_pVideoWnd->GetSafeHwnd(), &screen) && !screen.IsRectEmpty()) {
+        full = screen;
+        haveRects = true;
+    }
     // Through a lens the subtitles are laid out for a window that much wider (CSubPicAllocatorPresenterImpl::SetLens): so
     // is the sample, and SubtitleOsd squeezes it
     const double lens = CTvShape::SubtitleFactor();
@@ -12104,6 +12111,7 @@ void CTvMenu::RenderSubtitlePreview()
     const RECT outRect = haveRects ? full : wide(GetOutputRect(m_pRawOsd));
     const int outW = outRect.right - outRect.left;
     const int outH = outRect.bottom - outRect.top;
+    m_subCacheOrigin = { outRect.left, outRect.top };
     // The renderer's own two areas, when there are any: with madVR's "move subtitles into active video area" the window
     // is only that part of the output too
     CRect window(outRect), picture(outRect);
@@ -12323,7 +12331,14 @@ void CTvMenu::SendSubtitlePreview(float fade)
         pd[i * 4 + 3] = static_cast<BYTE>(ps[i * 4 + 3] * fade + 0.5f);
     }
     HBITMAP hbm = out.Detach();
-    osd->OsdSetBitmap(kSubPreviewOsdName, hbm, nullptr, 0, m_subCacheX, m_subCacheY, false, kZOrder - 1, 0,
+    // laid out from m_subCacheOrigin, drawn from where the output starts for osd (the same, unless masked)
+    RECT from = {}, video = {};
+    POINT at = { m_subCacheX, m_subCacheY };
+    if (SUCCEEDED(osd->OsdGetVideoRects(&from, &video))) {
+        at.x += m_subCacheOrigin.x - from.left;
+        at.y += m_subCacheOrigin.y - from.top;
+    }
+    osd->OsdSetBitmap(kSubPreviewOsdName, hbm, nullptr, 0, at.x, at.y, false, kZOrder - 1, 0,
                          BITMAP_USER_INTERFACE | BITMAP_MASKING_AWARE /* placed like the real subtitles */, nullptr, nullptr, nullptr);
     if (m_hbmSubPreview) {
         DeleteObject(m_hbmSubPreview);

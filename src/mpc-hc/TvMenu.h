@@ -548,6 +548,7 @@ private:
     std::vector<BYTE> m_subCache;
     CStringW m_subCacheKey;
     int m_subCacheW = 0, m_subCacheH = 0, m_subCacheX = 0, m_subCacheY = 0;
+    POINT m_subCacheOrigin = {}; // X and Y count from here in the video window
     float m_subCacheFade = -1.0f;
     void RenderMiniSeek();
     void RemoveOsd();

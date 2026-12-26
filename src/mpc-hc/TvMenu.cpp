@@ -5946,6 +5946,15 @@ void CTvMenu::ToggleCard(CMainFrame* pMainFrame, bool withTime)
     }
 }
 
+void CTvMenu::OnOpening(LPCWSTR path)
+{
+    // The info card's facts, read while the player opens the file. Not for any web address (some work only once), but for a
+    // media server's stream, which is read right after anyway.
+    if (AfxGetAppSettings().bTvMode && CTvMode::IsOn(TvOpt::StartInfoOn) && (!PathIsURLW(path) || CTvMediaServer::Instance().Waiting())) {
+        CTvInfo::Prepare(path);
+    }
+}
+
 void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
 {
     CTvProbe::Start(pMainFrame->m_graph.m_pGB); // scopes measurement probe: only with MPCHC_TV_PROBE=1
@@ -14573,7 +14582,7 @@ void CTvMenu::BeginStartInfo(CMainFrame* pMainFrame, int seconds, bool byKey, bo
     m_pMainFrame = pMainFrame;
     CTvInfo::Prepare(pMainFrame);
     m_nStartInfoSince = GetTickCount64();
-    m_nStartInfoTimer = SetTimer(nullptr, 0, 200, OnStartInfoTimer);
+    m_nStartInfoTimer = SetTimer(nullptr, 0, 30, OnStartInfoTimer);
 }
 
 void CTvMenu::EndStartInfo()
@@ -14590,6 +14599,8 @@ void CTvMenu::EndStartInfo()
         m_hbmStartInfo = nullptr;
     }
     m_bStartInfoShown = false;
+    m_bCardTitleNew = false;
+    m_fCardDetail = 1.0f;
     m_fStartInfoFade = 0.0f;
     m_startInfoOut = {};
 }
@@ -14604,16 +14615,20 @@ void CTvMenu::StepStartInfo()
     const ULONGLONG now = GetTickCount64();
     const bool menuOpen = m_bOpen && m_page != Page::Bar && m_page != Page::MiniSeek;
     if (!m_bStartInfoShown) {
-        const bool facts = CTvInfo::IsReady(pMF);
-        if ((!facts || CTvMediaServer::Instance().Waiting()) && now - m_nStartInfoSince < 10000) {
+        // At once, with the title; the facts follow when they have been read. A server's title is worth waiting for, and with the
+        // title off there is nothing to show before.
+        const bool facts = CTvInfo::IsReady(pMF), late = now - m_nStartInfoSince >= 10000;
+        const bool title = CTvMode::IsOn(CTvMode::CardOpt(TvOpt::CardTitle, m_bStartInfoTime));
+        if (!late && (CTvMediaServer::Instance().Waiting() || (!facts && !title && !m_bStartInfoTime))) {
             return;
         }
-        if (!facts || menuOpen) {
-            EndStartInfo(); // too late for it, or something else is being looked at
+        if (menuOpen || (!facts && !title && !m_bStartInfoTime)) {
+            EndStartInfo(); // something else is being looked at, or too late for it
             return;
         }
         ReadCard(pMF, m_bStartInfoTime);
-        if (!m_bStartInfoTime && !m_bCardTitle && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
+        m_nStartInfoFactsAt = facts ? 1 : 0; // (known from the start: no fade of their own)
+        if (facts && !m_bStartInfoTime && !m_bCardTitle && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
             if (!m_bStartInfoByKey) {
                 EndStartInfo(); // all of it is off
                 return;
@@ -14630,7 +14645,18 @@ void CTvMenu::StepStartInfo()
         m_nStartInfoTimer = SetTimer(nullptr, 0, 16, OnStartInfoTimer);
     }
     const float fadeMs = 250.0f * CTvMode::AnimScale();
-    const float shown = static_cast<float>(now - m_nStartInfoSince), stay = static_cast<float>(m_nStartInfoStay);
+    bool newFacts = false;
+    if (!m_nStartInfoFactsAt && CTvInfo::IsReady(pMF)) {
+        const CStringW title = m_strCardTitle;
+        ReadCard(pMF, m_bStartInfoTime);
+        m_bCardTitleNew = title != m_strCardTitle; // the file's title tag instead of its name
+        m_nStartInfoFactsAt = now;
+        newFacts = true;
+    }
+    // the whole time from when all of it is there (at most 10 s later)
+    const ULONGLONG factsWait = !m_nStartInfoFactsAt ? now - m_nStartInfoSince : m_nStartInfoFactsAt > m_nStartInfoSince ? m_nStartInfoFactsAt - m_nStartInfoSince : 0;
+    const float shown = static_cast<float>(now - m_nStartInfoSince), stay = static_cast<float>(m_nStartInfoStay + std::min<ULONGLONG>(factsWait, 10000));
+    const float detail = !m_nStartInfoFactsAt ? 0.0f : m_nStartInfoFactsAt == 1 || fadeMs <= 0.0f ? 1.0f : std::clamp((now - m_nStartInfoFactsAt) / fadeMs, 0.0f, 1.0f);
     if (menuOpen || shown >= stay + fadeMs) {
         EndStartInfo();
         return;
@@ -14640,7 +14666,8 @@ void CTvMenu::StepStartInfo()
     if (m_pOsd) {
         GetOutputSize(m_pOsd, w, h);
     }
-    if (fade != m_fStartInfoFade || (m_bStartInfoTime && now - m_nStartInfoDrawn >= 500) || w != m_startInfoOut.cx || h != m_startInfoOut.cy || m_bStartInfoOverBar != (m_bOpen && m_page == Page::Bar)) {
+    if (newFacts || detail != m_fCardDetail || fade != m_fStartInfoFade || (m_bStartInfoTime && now - m_nStartInfoDrawn >= 500) || w != m_startInfoOut.cx || h != m_startInfoOut.cy || m_bStartInfoOverBar != (m_bOpen && m_page == Page::Bar)) {
+        m_fCardDetail = detail;
         if (!RenderStartInfo(fade)) {
             EndStartInfo();
         }
@@ -14691,6 +14718,12 @@ void CTvMenu::ReadCard(CMainFrame* pMainFrame, bool paused)
         m_strCardEpisode = playing.number.IsEmpty() ? playing.title : playing.number + L" " + kMidDot + L" " + playing.title;
     }
     CTvInfo::BuildCard(pMainFrame, paused, m_cardBadges, m_strCardLine);
+    auto anyOn = [paused](std::initializer_list<TvOpt> opts) {
+        return std::any_of(opts.begin(), opts.end(), [paused](TvOpt opt) { return CTvMode::IsOn(CTvMode::CardOpt(opt, paused)); });
+    };
+    const bool known = CTvInfo::IsReady(pMainFrame);
+    m_bCardRowTags = !known && anyOn({ TvOpt::CardResolution, TvOpt::CardHdr, TvOpt::CardCodec, TvOpt::CardFps, TvOpt::CardSound, TvOpt::CardLanguage });
+    m_bCardRowLine = !known && anyOn({ TvOpt::CardChroma, TvOpt::CardBitrate });
 }
 
 POINT CTvMenu::CardBase(bool paused, int outW, int outH, SIZE box, int pad)
@@ -14838,8 +14871,10 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
     const int labelH = label.IsEmpty() ? 0 : unit * 8 / 10, seriesH = series.IsEmpty() ? 0 : unit, titleH = unit * 3 / 2, badgeH = unit, lineH = unit, trackH = std::max(2, unit / 10);
     const int titleNextH = titleH; // a title's second line
     const int titlesH = !m_bCardTitle ? 0 : titles.empty() ? titleH : titleH + static_cast<int>(titles.size() - 1) * titleNextH;
-    const int badgesH = badgeRows.empty() ? 0 : pad / 2 + static_cast<int>(badgeRows.size()) * (badgeH + badgeGap) - badgeGap;
-    const int factsH = facts.empty() ? 0 : pad / 2 + static_cast<int>(facts.size()) * lineH;
+    const int badgeLines = badgeRows.empty() && m_bCardRowTags ? 1 : static_cast<int>(badgeRows.size()), factLines = facts.empty() && m_bCardRowLine ? 1 : static_cast<int>(facts.size());
+    const int badgesH = badgeLines == 0 ? 0 : pad / 2 + badgeLines * (badgeH + badgeGap) - badgeGap;
+    const int factsH = factLines == 0 ? 0 : pad / 2 + factLines * lineH;
+    auto detail = [this](COLORREF c) { return Mix(kPanelColor, c, m_fCardDetail); }; // the facts fade in
     const int timesH = times.empty() ? 0 : pad / 2 + static_cast<int>(times.size()) * lineH;
     const int boxH = pad * 3 / 2 + labelH + seriesH + titlesH + badgesH + factsH + timesH + (dur > 0 ? pad / 2 + trackH : 0) + pad * 3 / 2;
     CDibCanvas canvas(boxW, boxH);
@@ -14867,7 +14902,7 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
     pills([&](const TvInfoBadge& b, const RECT& at) {
         const float l = static_cast<float>(at.left), t = static_cast<float>(at.top), r = static_cast<float>(at.right), e = static_cast<float>(at.bottom);
         canvas.FillRoundPolyAA({ { l, t }, { r, t }, { r, e }, { l, e } }, badgeH / 2.0f,
-                               b.tone == 1 ? kFocusColor : b.tone == 2 ? RGB(224, 176, 62) : Mix(kPanelColor, kTextColor, 0.14f)); // as the info panel's
+                               detail(b.tone == 1 ? kFocusColor : b.tone == 2 ? RGB(224, 176, 62) : Mix(kPanelColor, kTextColor, 0.14f))); // as the info panel's
     });
     int y = pad * 3 / 2;
     auto line = [&](HFONT font, COLORREF colour, const CStringW& text, int height) {
@@ -14881,17 +14916,19 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
         line(fontLine, kDimTextColor, series, seriesH);
     }
     for (size_t i = 0; i < titles.size(); i++) {
-        line(fontTitle, kTextColor, titles[i], i == 0 ? titleH : titleNextH);
+        line(fontTitle, m_bCardTitleNew ? detail(kTextColor) : kTextColor, titles[i], i == 0 ? titleH : titleNextH);
     }
     pills([&](const TvInfoBadge& b, const RECT& at) {
-        DrawLine(hdc, fontBadge, b.tone == 2 ? RGB(51, 36, 6) : kTextColor, b.text, at, DT_CENTER);
+        DrawLine(hdc, fontBadge, detail(b.tone == 2 ? RGB(51, 36, 6) : kTextColor), b.text, at, DT_CENTER);
     });
     y = pad * 3 / 2 + labelH + seriesH + titlesH + badgesH;
     if (!facts.empty()) {
         y += pad / 2;
         for (const CStringW& l : facts) {
-            line(fontLine, kDimTextColor, l, lineH);
+            line(fontLine, detail(kDimTextColor), l, lineH);
         }
+    } else {
+        y += factsH;
     }
     if (!times.empty()) {
         y += pad / 2;

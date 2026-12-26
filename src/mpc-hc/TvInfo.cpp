@@ -992,7 +992,11 @@ LPCWSTR CTvInfo::LevelName(int level)
 
 void CTvInfo::Prepare(CMainFrame* pMainFrame)
 {
-    const CStringW path = pMainFrame->m_wndPlaylistBar.GetCurFileName();
+    Prepare(pMainFrame->m_wndPlaylistBar.GetCurFileName());
+}
+
+void CTvInfo::Prepare(const CStringW& path)
+{
     if (path.IsEmpty() || (g_job && g_job->path == path)) {
         return;
     }

@@ -70,6 +70,7 @@ public:
     // Hooks called from CMainFrame (marked "// TV MODE" there).
     bool PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg);
     void OnCloseMedia();
+    void OnOpening(LPCWSTR path);                // a file starts opening
     void OnPaused(CMainFrame* pMainFrame);      // end of CMainFrame::OnPlayPause (any way of pausing)
     void OnMediaLoaded(CMainFrame* pMainFrame); // end of CMainFrame::OnFilePostOpenmedia
     // The next episode of a Jellyfin / Emby series (CTvMediaServer::GetNext): a pop-up near the end, started at the end
@@ -714,6 +715,7 @@ private:
     bool m_bStartInfoByKey = false;      // shown with a key while playing
     bool m_bStartInfoTime = false;       // ... the pause card, with the time going on
     ULONGLONG m_nStartInfoDrawn = 0;
+    ULONGLONG m_nStartInfoFactsAt = 0;   // when the facts were there (0 not yet, 1 from the start)
     bool m_bStartInfoOverBar = false;    // drawn above the bar
     float m_fStartInfoFade = 0.0f;       // as last drawn
     SIZE m_startInfoOut = {};
@@ -721,6 +723,9 @@ private:
     CStringW m_strCardSeries, m_strCardEpisode; // an episode's title in two parts, for when the whole doesn't fit on a line
     std::vector<TvInfoBadge> m_cardBadges;
     bool m_bCardTitle = true;            // the title is on
+    bool m_bCardTitleNew = false;        // it changed with the facts: fades in with them
+    float m_fCardDetail = 1.0f;          // how far the facts have faded in (the card at the start comes before them)
+    bool m_bCardRowTags = false, m_bCardRowLine = false; // not known yet, but on: their rows are kept free
     bool m_bCardTitleWrap = false;       // ... and may take a second line
     bool m_bCardComplete = false;        // all of it was known when last read
     HBITMAP m_hbmStartInfo = nullptr;

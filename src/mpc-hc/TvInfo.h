@@ -60,6 +60,7 @@ public:
 
     // Starts reading the current file in the background if that hasn't happened yet.
     static void Prepare(CMainFrame* pMainFrame);
+    static void Prepare(const CStringW& path); // ... of a file that is about to be opened
     // False while MediaInfo is still reading (the panel shows a "reading" line meanwhile).
     static bool IsReady(CMainFrame* pMainFrame);
 

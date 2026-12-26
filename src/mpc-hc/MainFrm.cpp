@@ -14430,6 +14430,7 @@ void CMainFrame::OpenMediaInternal(std::unique_ptr<OpenMediaData> pOMD)
     auto pDeviceData = dynamic_cast<const OpenDeviceData*>(pOMD.get());
     if (pFileData && !pFileData->fns.empty()) {
         CTvMediaServer::Instance().Prefetch(pFileData->fns.front()); // TV MODE: a stream's resume position, asked for now
+        CTvMenu::Instance().OnOpening(pFileData->fns.front()); // TV MODE: the info card's facts, too
     }
 
     // if the tuner graph is already loaded, we just change its channel

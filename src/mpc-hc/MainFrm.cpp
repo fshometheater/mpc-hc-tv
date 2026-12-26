@@ -288,7 +288,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_COMMAND_RANGE(ID_STREAM_AUDIO_NEXT, ID_STREAM_AUDIO_PREV, OnStreamAudio)
     ON_COMMAND(ID_AUDIOSHIFT_ONOFF, OnAudioShiftOnOff)
     ON_COMMAND_RANGE(ID_TV_MENU, ID_VIEW_PRESETS_TV_MINIMAL, OnTvCommand) // TV MODE
-    ON_COMMAND_RANGE(ID_TV_SHAPE_AUTO, ID_TV_INFOCARD, OnTvCommand) // TV MODE
+    ON_COMMAND_RANGE(ID_TV_SHAPE_AUTO, ID_TV_PAUSECARD, OnTvCommand) // TV MODE
     ON_UPDATE_COMMAND_UI(ID_TV_MODE, OnUpdateTvMode) // TV MODE
     ON_UPDATE_COMMAND_UI(ID_VIEW_PRESETS_TV, OnUpdateTvMode) // TV MODE
 
@@ -1577,7 +1577,7 @@ void CMainFrame::OnTvCommand(UINT nID) // TV MODE: TV overlay commands (inert ou
 {
     if (nID >= ID_TV_SHAPE_AUTO && nID <= ID_TV_SHAPE_NEXT) {
         CTvMenu::Instance().OnShapeCommand(this, nID);
-    } else if (nID == ID_TV_INFOCARD) {
+    } else if (nID == ID_TV_INFOCARD || nID == ID_TV_PAUSECARD) {
         CTvMenu::Instance().OnCommand(this, nID);
     } else if (nID >= ID_TV_MODE) {
         CTvMode::OnCommand(this, nID);

@@ -1931,6 +1931,7 @@
 #define ID_TV_SHAPE_CUSTOM4             36117
 #define ID_TV_SHAPE_NEXT                36118
 #define ID_TV_INFOCARD                  36119
+#define ID_TV_PAUSECARD                 36120
 #define IDS_TV_MENU                     24900
 #define IDS_TV_AUDIO                    24901
 #define IDS_TV_SUBTITLES                24902
@@ -1949,6 +1950,7 @@
 #define IDS_TV_SHAPE_CUSTOM4            24927
 #define IDS_TV_SHAPE_NEXT               24928
 #define IDS_TV_INFOCARD                 24929
+#define IDS_TV_PAUSECARD                24930
 
 // Next default values for new objects
 // 

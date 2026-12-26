@@ -571,8 +571,9 @@ private:
     void ArmPauseTimer(int ms);          // pause screen check in ms (0 = stop)
     static void CALLBACK OnPauseTimer(HWND hWnd, UINT msg, UINT_PTR id, DWORD time);
     void CheckPauseScreen();             // paused and quiet long enough: show the pause screen
-    void ShowPauseCard();                // now, whatever the option says
-    void ToggleCard(CMainFrame* pMainFrame); // the "Show the info card" key: the pause screen, playing: its card for a moment
+    void ShowPauseCard(bool withTime = true); // now, whatever the option says; withTime: the pause card, else the one of the start
+    void ToggleCard(CMainFrame* pMainFrame, bool withTime); // the "Show the info card" / "Show the pause card" keys; playing: for a moment
+    bool m_bPauseTime = true;            // Page::Pause shows the pause card (else the one of the start)
     static bool CardOnUp();              // Up shows it while paused (Button / key mapping; on unless taken off)
     bool IsPaused() const;
     void RenderPauseScreen();
@@ -651,7 +652,7 @@ private:
     void HideMessage();
     static void CALLBACK OnMessageTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().HideMessage(); }
     // Video info when a file starts: a card at the top, on its own (it takes no keys; the bar can show at the same time)
-    void BeginStartInfo(CMainFrame* pMainFrame, int seconds, bool byKey = false); // 0 = not at all; byKey: the pause screen's card
+    void BeginStartInfo(CMainFrame* pMainFrame, int seconds, bool byKey = false, bool withTime = false); // 0 = not at all; withTime: the pause card
     void EndStartInfo();
     void StepStartInfo();
     bool RenderStartInfo(float fade);
@@ -709,7 +710,8 @@ private:
     ULONGLONG m_nStartInfoSince = 0;     // waiting for the facts / shown since
     bool m_bStartInfoShown = false;
     int m_nStartInfoStay = 0;            // this long, ms
-    bool m_bStartInfoByKey = false;      // shown with its key while playing: the pause screen's card, with the time going on
+    bool m_bStartInfoByKey = false;      // shown with a key while playing
+    bool m_bStartInfoTime = false;       // ... the pause card, with the time going on
     ULONGLONG m_nStartInfoDrawn = 0;
     bool m_bStartInfoOverBar = false;    // drawn above the bar
     float m_fStartInfoFade = 0.0f;       // as last drawn

@@ -5029,7 +5029,7 @@ std::vector<CTvMenu::KeyBinding> CTvMenu::KeyBindings(int action)
             }
         }
         if (action == ID_TV_INFOCARD && CardOnUp() && ArrowAction(4) == kActPass && BarKey() != VK_UP) {
-            v.push_back({ 3, 0, -1, TvText(L"Up (paused)") });
+            v.push_back({ 3, 0, -1, CardOnUp(true) ? TvText(L"Up") : TvText(L"Up (paused)") });
         }
     }
     if (const int hold = HoldCommand(action)) {
@@ -5068,6 +5068,9 @@ std::vector<int> CTvMenu::KeyChoices(int action)
     }
     if (KeyBindings(action).size() > 1) {
         c.push_back(kChoiceEdit); // several keys: take off just one
+    }
+    if (action == ID_TV_INFOCARD && CardOnUp() && ArrowAction(4) == kActPass && BarKey() != VK_UP) {
+        c.push_back(CardOnUp(true) ? kChoicePaused : kChoiceAlways); // Up: only while paused, or while playing too
     }
     c.push_back(kChoiceClear);
     return c;
@@ -5189,7 +5192,7 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
         // An arrow for this action: used while no bar or menu is shown (the bar key, if it was this
         // arrow, gives way: one key, one action)
         if (action == ID_TV_INFOCARD && vk == VK_UP && !CardOnUp()) {
-            CTvMode::SetValue(_T("CardOnUp"), 1); // first back to its default: Up while paused
+            CTvMode::SetValue(_T("CardOnUp"), 2); // first back to its default
             SetArrowAction(4, kArrowDefault);
         } else {
             SetArrowAction(ArrowIndex(vk) * 2, action);
@@ -5504,7 +5507,7 @@ bool CTvMenu::RunArrowAction(int action, UINT vk, bool isRepeat, bool deferred)
         case kActNothing:
             return true;
         case kActPass:
-            if (vk == VK_UP && CardOnUp() && IsPaused()) { // paused: the info card, also with the pause screen off
+            if (vk == VK_UP && UpShowsCard()) { // the info card, also when both cards are off
                 if (!isRepeat) {
                     ToggleCard(pMF, false);
                 }
@@ -5665,6 +5668,12 @@ bool CTvMenu::HandleKeyEditKey(UINT vk, bool isRepeat)
         case VK_RETURN:
             if (!isRepeat) {
                 const int choice = choices[m_nKeyEditPart];
+                if (choice == kChoicePaused || choice == kChoiceAlways) {
+                    CTvMode::SetValue(_T("CardOnUp"), choice == kChoicePaused ? 1 : 2); // the row stays open
+                    BuildRows();
+                    Render();
+                    return true;
+                }
                 if (choice == kChoiceEdit) {
                     m_nKeyTag = 0; // the keys as tags, the row stays open
                     Render();
@@ -5900,9 +5909,15 @@ void CTvMenu::ShowPauseCard(bool withTime)
     }
 }
 
-bool CTvMenu::CardOnUp()
+bool CTvMenu::CardOnUp(bool playingToo)
 {
-    return CTvMode::GetValue(_T("CardOnUp"), 1) != 0;
+    const int mode = CTvMode::GetValue(_T("CardOnUp"), 2); // 0 taken off, 1 only while paused, 2 while playing too
+    return playingToo ? mode == 2 : mode != 0;
+}
+
+bool CTvMenu::UpShowsCard()
+{
+    return IsPaused() ? CardOnUp() : CardOnUp(true) && IsPlaying() && !m_pMainFrame->m_fAudioOnly; // (no card for music: the volume, as ever)
 }
 
 bool CTvMenu::IsPaused() const
@@ -6172,8 +6187,13 @@ bool CTvMenu::HandleBarKey(UINT vk, bool isRepeat)
                 Render();
             } else if (!isRepeat) {
                 FinishSeek();
-                if (CardOnUp() && ArrowAction(4) == kActPass && IsPaused()) {
-                    ShowPauseCard(false); // paused: Up goes on to the info card
+                if (ArrowAction(4) == kActPass && UpShowsCard()) {
+                    if (IsPaused()) {
+                        ShowPauseCard(false); // Up goes on to the info card
+                    } else {
+                        Close();
+                        ToggleCard(m_pMainFrame, false);
+                    }
                 } else {
                     Close(); // Up from the seek row hides the bar
                 }
@@ -11205,7 +11225,8 @@ void CTvMenu::RenderPanel()
                 }
             } else {
                 for (const int c : KeyChoices(action)) {
-                    names.push_back(c == kChoiceSet ? L"Set" : c == kChoiceHold ? L"Set hold" : c == kChoiceEdit ? L"Edit" : L"Clear");
+                    names.push_back(c == kChoiceSet ? L"Set" : c == kChoiceHold ? L"Set hold" : c == kChoiceEdit ? L"Edit"
+                                    : c == kChoicePaused ? L"Only paused" : c == kChoiceAlways ? L"Also playing" : L"Clear");
                 }
             }
             const int pickedIdx = tags ? m_nKeyTag : m_nKeyEditPart;

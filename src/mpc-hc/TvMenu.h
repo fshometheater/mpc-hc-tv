@@ -438,7 +438,7 @@ private:
     static std::vector<KeyBinding> KeyBindings(int action);
     static void RemoveBinding(int action, const KeyBinding& b);
     static int HoldCommand(int action);     // what a hold of this action runs (0 = it can't have one)
-    enum KeyChoice { kChoiceSet = 0, kChoiceHold, kChoiceEdit, kChoiceClear };
+    enum KeyChoice { kChoiceSet = 0, kChoiceHold, kChoiceEdit, kChoicePaused, kChoiceAlways, kChoiceClear };
     static std::vector<int> KeyChoices(int action); // the row's choices: Set, Set hold, Edit (2+ keys), Clear
     int m_nKeyEditRow = -1;                 // Button / key mapping: row showing its choices
     int m_nKeyEditPart = 0;                 // the chosen one (index into KeyChoices)
@@ -574,7 +574,8 @@ private:
     void ShowPauseCard(bool withTime = true); // now, whatever the option says; withTime: the pause card, else the one of the start
     void ToggleCard(CMainFrame* pMainFrame, bool withTime); // the "Show the info card" / "Show the pause card" keys; playing: for a moment
     bool m_bPauseTime = true;            // Page::Pause shows the pause card (else the one of the start)
-    static bool CardOnUp();              // Up shows it while paused (Button / key mapping; on unless taken off)
+    static bool CardOnUp(bool playingToo = false); // Up shows the info card (Button / key mapping): while paused / while playing too
+    bool UpShowsCard();                  // ... now
     bool IsPaused() const;
     void RenderPauseScreen();
     UINT_PTR m_nPauseTimer = 0;

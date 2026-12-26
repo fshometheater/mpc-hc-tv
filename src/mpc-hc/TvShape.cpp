@@ -32,7 +32,8 @@ UINT_PTR CTvShape::s_timer = 0;
 double CTvShape::s_madVr = 1.0;
 double CTvShape::s_menus = 1.0;
 RECT CTvShape::s_mask = {};
-RECT CTvShape::s_menusMask = {};
+bool CTvShape::s_inPicture = false;
+bool CTvShape::s_menusArea = false;
 
 namespace
 {
@@ -104,29 +105,49 @@ double CTvShape::ParseStretch(LPCWSTR text)
     return v >= kMin && v <= kMax ? v : 0.0;
 }
 
-// madVR only masks in fullscreen, counted from the edges of the display (also while the player's own controls take a part)
+bool CTvShape::HasArea()
+{
+    return HasMask() || CTvMode::Get(TvOpt::MenuArea) == AreaPicture;
+}
+
 RECT CTvShape::OpenArea(const RECT& output)
 {
     CMainFrame* pMainFrame = AfxGetMainFrame();
-    if (!HasMask() || !pMainFrame || !pMainFrame->IsFullScreenMode()) {
+    const HWND video = pMainFrame && pMainFrame->m_pVideoWnd ? pMainFrame->m_pVideoWnd->GetSafeHwnd() : nullptr;
+    // not from `output`: with "move OSD into active video area" madVR calls the picture the whole output
+    CRect screen;
+    if (!video || !GetClientRect(video, &screen) || screen.IsRectEmpty()) {
         return output;
     }
-    const HWND video = pMainFrame->m_pVideoWnd ? pMainFrame->m_pVideoWnd->GetSafeHwnd() : nullptr;
+    CRect area(screen);
+    // Nothing sensible left (borders for another resolution, a picture zoomed to a strip): better there than no menu
+    auto stayIn = [&](const CRect& part) {
+        CRect rest;
+        if (rest.IntersectRect(area, part) && rest.Width() * 4 >= screen.Width() && rest.Height() * 4 >= screen.Height()) {
+            area = rest;
+        }
+    };
+    // madVR only masks in fullscreen, counted from the edges of the display (also while the player's own controls take a part)
+    const bool masked = HasMask() && pMainFrame->IsFullScreenMode();
     MONITORINFO mi = { sizeof(mi) };
-    if (!video || !GetMonitorInfo(MonitorFromWindow(video, MONITOR_DEFAULTTONEAREST), &mi)) {
-        return output;
+    if (masked && GetMonitorInfo(MonitorFromWindow(video, MONITOR_DEFAULTTONEAREST), &mi)) {
+        CRect open(mi.rcMonitor);
+        open.DeflateRect(&s_mask);
+        MapWindowPoints(nullptr, video, reinterpret_cast<POINT*>(&open), 2);
+        stayIn(open);
     }
-    CRect area(mi.rcMonitor);
-    area.DeflateRect(&s_mask);
-    MapWindowPoints(nullptr, video, reinterpret_cast<POINT*>(&area), 2);
-    CRect open;
-    // nothing sensible left (borders for another resolution): better the whole screen than no menu
-    if (!open.IntersectRect(area, &output) || open.Width() * 4 < output.right - output.left || open.Height() * 4 < output.bottom - output.top) {
-        return output;
+    const int choice = CTvMode::Get(TvOpt::MenuArea);
+    if (choice == AreaPicture || (choice == AreaAuto && masked && s_inPicture)) {
+        if (CComPtr<ISubPicAllocatorPresenter> pCAP = pMainFrame->Graph().m_pCAP) {
+            CRect window, picture;
+            pCAP->GetPosition(&window, &picture);
+            if (!picture.IsRectEmpty()) {
+                stayIn(picture);
+            }
+        }
     }
-    return open;
+    return area;
 }
-
 // madVR's lens setting and masking can change while a film plays (its settings window, a profile), and nothing tells the player: it is
 // looked up twice a second
 void CTvShape::OnMediaLoaded(CMainFrame* /*pMainFrame*/)
@@ -148,7 +169,8 @@ void CTvShape::OnCloseMedia()
 void CALLBACK CTvShape::OnTimer(HWND, UINT, UINT_PTR, DWORD)
 {
     s_madVr = AfxGetAppSettings().bTvMode && CTvMode::Get(TvOpt::MenuShape) == Auto ? CTvMenu::Instance().MadVrLensFactor() : 1.0;
-    s_mask = AfxGetAppSettings().bTvMode ? CTvMenu::Instance().MadVrMask() : RECT {};
+    s_inPicture = false;
+    s_mask = AfxGetAppSettings().bTvMode ? CTvMenu::Instance().MadVrMask(s_inPicture) : RECT {};
     Apply();
 }
 
@@ -166,9 +188,9 @@ void CTvShape::Apply()
             }
         }
     }
-    if (s_menus != Factor() || !EqualRect(&s_menusMask, &s_mask)) {
+    if (s_menus != Factor() || s_menusArea != HasArea()) {
         s_menus = Factor();
-        s_menusMask = s_mask;
+        s_menusArea = HasArea();
         CTvMenu::Instance().OnShapeChanged();
     }
 }
@@ -305,7 +327,10 @@ STDMETHODIMP CTvShapeOsd::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP rig
     if (!name) {
         return E_INVALIDARG;
     }
-    if (m_factor == 1.0) { // only moved into the open part
+    if (m_inArea) {
+        flags |= BITMAP_MASKING_AWARE; // or madVR squeezes it into the open part a second time
+    }
+    if (m_factor == 1.0) { // only moved into the area
         return m_target->OsdSetBitmap(name, leftEye, rightEye, colorKey, posX + m_offset.x, posY + m_offset.y, posRelativeToVideoRect, zOrder,
                                       duration, flags, callback, callbackContext, reserved);
     }
@@ -332,7 +357,7 @@ STDMETHODIMP CTvShapeOsd::OsdGetVideoRects(RECT* fullOutputRect, RECT* activeVid
 {
     const HRESULT hr = m_target->OsdGetVideoRects(fullOutputRect, activeVideoRect);
     if (SUCCEEDED(hr) && fullOutputRect) {
-        const RECT open = m_masked ? CTvShape::OpenArea(*fullOutputRect) : *fullOutputRect;
+        const RECT open = m_inArea ? CTvShape::OpenArea(*fullOutputRect) : *fullOutputRect;
         m_offset = { open.left - fullOutputRect->left, open.top - fullOutputRect->top };
         *fullOutputRect = open;
     }

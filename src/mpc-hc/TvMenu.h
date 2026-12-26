@@ -76,7 +76,7 @@ public:
     void OnShapeCommand(CMainFrame* pMainFrame, UINT nID); // ID_TV_SHAPE_*: a menu shape, or the next one
     void OnShapeChanged();               // CTvShape: draw with the new shape
     double MadVrLensFactor();            // madVR's lens stretch for the display in use, 1 = no lens (or not madVR)
-    RECT MadVrMask();                    // the borders madVR keeps free of its messages (CTvShape::Mask), all 0 = none
+    RECT MadVrMask(bool& inPicture);     // the borders madVR keeps free (all 0 = none), and if its messages go inside the picture
 
     bool IsOpen() const { return m_bOpen; }
     void ForceClose(); // leaving TV Mode: close at once, no fade
@@ -613,7 +613,7 @@ private:
     CComPtr<IMadVROsdServices> m_pRawOsd; // madVR, or our own windows
     CComPtr<CTvShapeOsd> m_pShapeOsd, m_pSubShapeOsd; // the squeeze for the menus, and the one for the sample subtitle
     double m_fShape = 1.0;               // the shape m_pOsd draws with
-    RECT m_shapeMask = {};               // and the masking it leaves free
+    bool m_bShapeArea = false;           // and if it stays in CTvShape::OpenArea
     CComQIPtr<IMadVRSettings> MadVrScreenConfig(CStringW& device); // madVR and the display in use, null = not there
     IMadVROsdServices* SubtitleOsd();    // where the sample subtitle goes: with the subtitles' shape
     bool m_bMadVrLooked = false;         // MadVrLensFactor: madVR was looked for in this file's graph

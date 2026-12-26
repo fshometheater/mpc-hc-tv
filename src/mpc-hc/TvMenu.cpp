@@ -841,9 +841,9 @@ namespace
     const OptionSection kOptionSections[] = {
         // how everything looks (colours, font, sizes, motion, where the overlay is drawn) and how menus behave
         { L"Appearance", { TvOpt::AccentColour, TvOpt::AccentBrightness, TvOpt::FontFace, TvOpt::BackgroundColour,
-                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::LogoChoice, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround,
+                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::MenuArea, TvOpt::LogoChoice, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround,
                            TvOpt::WrapWhileHeld, TvOpt::HoldSpeedupValues, TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
-          false, false, L"\xE790", { { 0, L"Look" }, { 11, L"Menus" }, { 16, L"Motion and drawing" } } },
+          false, false, L"\xE790", { { 0, L"Look" }, { 12, L"Menus" }, { 17, L"Motion and drawing" } } },
         // when the bar shows and what's on it, then its buttons (show / hide, order)
         { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::ShowOnMouse, TvOpt::BarHideSec,
                             TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ClockFormat, TvOpt::ShowEndsAt, TvOpt::ButtonLabels,
@@ -881,6 +881,7 @@ namespace
             case TvOpt::BarIconOpacity: return L"Makes the bar's icons see-through; the selected button stays solid (shown below)";
             case TvOpt::MenuTextPct: return L"Size of the menus and lists";
             case TvOpt::BarSizePct: return L"Size of the control bar (shown below while this is selected)";
+            case TvOpt::MenuArea: return L"For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars";
             case TvOpt::KeyHints: return L"The line of key hints at the bottom of the menus";
             case TvOpt::MenuHideSec: return L"Close a menu on its own after this long without a key";
             case TvOpt::WrapAround: return L"Up on the first row goes to the last, Down on the last to the first";
@@ -9637,9 +9638,9 @@ void CTvMenu::OnTick()
 
     // Follow window / fullscreen size changes, so the panel stays placed and scaled.
     if (!rendered) {
-        int w = 0, h = 0;
-        GetOutputSize(m_pOsd, w, h);
-        if (w != m_lastOutput.cx || h != m_lastOutput.cy) {
+        const RECT out = GetOutputRect(m_pOsd);
+        if (out.right - out.left != m_lastOutput.cx || out.bottom - out.top != m_lastOutput.cy ||
+                (m_bShapeArea && (out.left != m_outRect.left || out.top != m_outRect.top))) { // the menus' area moved
             Render();
         }
     }
@@ -12323,7 +12324,7 @@ void CTvMenu::SendSubtitlePreview(float fade)
     }
     HBITMAP hbm = out.Detach();
     osd->OsdSetBitmap(kSubPreviewOsdName, hbm, nullptr, 0, m_subCacheX, m_subCacheY, false, kZOrder - 1, 0,
-                         BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
+                         BITMAP_USER_INTERFACE | BITMAP_MASKING_AWARE /* placed like the real subtitles */, nullptr, nullptr, nullptr);
     if (m_hbmSubPreview) {
         DeleteObject(m_hbmSubPreview);
     }
@@ -13887,7 +13888,7 @@ CComQIPtr<IMadVRSettings> CTvMenu::MadVrScreenConfig(CStringW& used)
     return device.IsEmpty() ? nullptr : s;
 }
 
-RECT CTvMenu::MadVrMask()
+RECT CTvMenu::MadVrMask(bool& inPicture)
 {
     RECT mask = {};
     CStringW device;
@@ -13895,12 +13896,12 @@ RECT CTvMenu::MadVrMask()
     if (!s) {
         return mask;
     }
-    for (LPCWSTR name : { L"\\screenConfig\\mask", L"\\screenConfig\\moveOsd" }) {
-        BOOL on = FALSE;
-        if (!s->SettingsGetBoolean(MadVrResolve(m_pMadVr, device + name), &on) || !on) {
-            return mask;
-        }
+    BOOL on = FALSE;
+    if (!s->SettingsGetBoolean(MadVrResolve(m_pMadVr, device + L"\\screenConfig\\mask"), &on) || !on) {
+        return mask;
     }
+    on = FALSE;
+    inPicture = s->SettingsGetBoolean(MadVrResolve(m_pMadVr, device + L"\\screenConfig\\moveOsd"), &on) && on;
     const std::pair<LPCWSTR, LONG*> sides[] = { { L"\\screenConfig\\maskLeft", &mask.left }, { L"\\screenConfig\\maskTop", &mask.top },
                                                 { L"\\screenConfig\\maskRight", &mask.right }, { L"\\screenConfig\\maskBottom", &mask.bottom } };
     for (const auto& side : sides) {
@@ -13950,7 +13951,7 @@ double CTvMenu::MadVrLensFactor()
 
 void CTvMenu::OnShapeChanged()
 {
-    if (m_nDragSlider >= 0 || !m_bOpen || (m_fShape == CTvShape::Factor() && EqualRect(&m_shapeMask, &CTvShape::Mask()))) {
+    if (m_nDragSlider >= 0 || !m_bOpen || (m_fShape == CTvShape::Factor() && m_bShapeArea == CTvShape::HasArea())) {
         return; // dragging: when it is let go; closed: Open takes it over
     }
     if (ChooseOverlay()) {
@@ -14151,8 +14152,8 @@ bool CTvMenu::ChooseOverlay()
         m_pRawOsd = m_pMadVr;
     }
     m_fShape = CTvShape::Factor();
-    m_shapeMask = CTvShape::Mask();
-    if (!m_pRawOsd || (m_fShape == 1.0 && !CTvShape::HasMask())) {
+    m_bShapeArea = CTvShape::HasArea();
+    if (!m_pRawOsd || (m_fShape == 1.0 && !m_bShapeArea)) {
         m_fShape = 1.0;
         m_pOsd = m_pRawOsd;
     } else {

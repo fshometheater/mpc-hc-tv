@@ -296,6 +296,8 @@ namespace
                 return pick(kAnimNames, _countof(kAnimNames));
             case TvOpt::OverlayMode:
                 return pick(kOverlayNames, _countof(kOverlayNames));
+            case TvOpt::MenuArea:
+                return v == CTvShape::AreaScreen ? L"Whole screen" : v == CTvShape::AreaPicture ? L"Inside the picture" : L"Auto (as madVR)";
             case TvOpt::TimeDisplay:
                 return pick(kTimeNames, _countof(kTimeNames));
             case TvOpt::HoldSpeedup:
@@ -556,6 +558,7 @@ namespace
             // Default: own window (smoothest; same look unless HDR passthrough). Inside madVR is the
             // choice for HDR passthrough / exclusive mode; without madVR it's always the window.
             { _T("OverlayMode"), L"Draw the TV overlay", Fmt::Named, 1, { 0, 1 } },
+            { _T("MenuArea"), L"Menu area", Fmt::Named, CTvShape::AreaAuto, { CTvShape::AreaAuto, CTvShape::AreaScreen, CTvShape::AreaPicture } },
             // Smooth motion that redraws the bar every frame while it moves: can be turned off on slower PCs
             { _T("SmoothPlayhead"), L"Smooth playhead", Fmt::OnOff, 1, { 0, 1 } },
             { _T("SmoothScrub"), L"Smooth seeking when holding", Fmt::OnOff, 1, { 0, 1 } },
@@ -990,6 +993,9 @@ void CTvMode::Set(TvOpt opt, int value)
     }
     const bool changed = value != Get(opt);
     SetInt(Def(opt).key, value);
+    if (opt == TvOpt::MenuArea) {
+        CTvShape::Apply();
+    }
     if (opt >= TvOpt::MenuShape && opt <= TvOpt::ShapeMenuSize) {
         if (changed && opt >= TvOpt::ShapeCustom1 && opt <= TvOpt::ShapeCustom4) {
             // the custom shape being set is the one shown; back at 1 it is not set any more

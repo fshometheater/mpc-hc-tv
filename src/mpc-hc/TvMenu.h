@@ -25,6 +25,7 @@
 #include <array>
 #include "TvInfo.h"
 #include "TvBackup.h"
+#include "TvMadVrProfiles.h"
 #include "TvShape.h"
 
 // Info > Scopes (waveform, tone curve; TvScopes.cpp) is held back from tv-mode for now: 0 = no Scopes
@@ -97,13 +98,14 @@ private:
                       Choices,  // OK on a setting with several values: the list of them
                       About,    // Settings > About: versions and the PC (TvAbout)
                       SubTexture, // Subtitle style > Maximum texture resolution: its sizes
-                      MenuShape }; // Video > Menu shape: for anamorphic lenses (TvShape)
+                      MenuShape, // Video > Menu shape: for anamorphic lenses (TvShape)
+                      Profiles }; // madVR panel > Profiles: madVR's profile groups (TvMadVrProfiles)
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
                p == Page::Chapters ||
                p == Page::Video || p == Page::Advanced || p == Page::Backup || p == Page::BackupFiles || p == Page::BackupRestore ||
-               p == Page::Choices || p == Page::About;
+               p == Page::Choices || p == Page::About || p == Page::Profiles;
     }
     static bool IsInfoPage(Page p) { return p == Page::VideoInfo || p == Page::AudioInfo; }
 
@@ -167,6 +169,10 @@ private:
         OpenShape,       // Video: the Menu shape page
         OpenShapeKeys,   // Menu shape: its keys in Button / key mapping
         ResetShape,      // Menu shape: back to the defaults
+        OpenProfiles,    // madVR panel: the Profiles page
+        TypeKeys,        // Profiles page, typing a text: a line of the keyboard (data = the line, -1 = the text so far)
+        ProfileRow,      // Profiles page (data = ProfileAction, data2 = the group, profile, page or name it is for)
+        MadVrText,       // madVR panel: a keyboard shortcut or a folder (data = index in the list; data2 1 = clear the folder), OK sets it
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
@@ -195,7 +201,7 @@ private:
     // they need another setting on
     static bool IsSkipped(const Row& r) { return r.kind == RowKind::Heading || r.faded || r.skip; }
     // A switch row's identity across rebuilds (its kind and data), for the slide when it flips
-    static int ToggleKey(const Row& r) { return static_cast<int>(r.kind) * 100000 + r.data; }
+    static int ToggleKey(const Row& r) { return static_cast<int>(r.kind) * 100000 + r.data + (r.kind == RowKind::ProfileRow ? (r.data2 + 1) * 100 : 0); }
     int m_nToggleAnimKey = -1;
     ULONGLONG m_nToggleAnimStart = 0;
     bool m_bTwoColumns = false;  // current page is laid out in two columns
@@ -226,6 +232,54 @@ private:
     CStringW m_strMadVrProblem;                       // why no device was chosen (shown in the panel)
     bool MadVrGet(int index, CStringW& value);
     CStringW MadVrPath(int index);
+    CStringW MadVrEditPath(const CStringW& path, CStringW* profile = nullptr);
+    // Profiles page (madVR's profile groups): the groups, one group, one profile, making a group, picking a name
+    enum class ProfileView { Groups, Group, Profile, NewGroup, Name, Typing };
+    enum ProfileAction { ProfOpenGroup, ProfNewGroup, ProfOpenProfile, ProfAutomatic, ProfNew, ProfDeleteGroup, ProfUse, ProfPage, ProfDelete,
+                         ProfPagePick, ProfPagesDone, ProfName, ProfTypeName, ProfRename, ProfKey, ProfRunOn, ProfRunOff, ProfGroupName, ProfGroupKey };
+    ProfileView m_profileView = ProfileView::Groups;
+    ProfileView m_profileNameFrom = ProfileView::Group; // the view a name was asked from
+    int m_nProfilesFocus = 0;                        // its row on the madVR panel
+    int m_nProfileFocus[6] = {};                     // per view: the row to come back to
+    bool m_bProfileRename = false;                   // the names offered are for the profile opened, not for a new one
+    CStringW m_strListenId;                          // the shortcut waiting for a key: "keyActivateProfile", "keyToggleProfiles"
+    // Typing a text with the arrows and OK (a real keyboard works too): names and command lines
+    enum class TypeFor { NewName, ProfileName, GroupName, RunOn, RunOff };
+    TypeFor m_typeFor = TypeFor::NewName;
+    CStringW m_strTyped;
+    bool m_bTypeUpper = false, m_bTypeUpperOnce = false; // capitals and more signs; only for the next letter
+    int m_nTypeCol = 0;                              // the key picked in the focused line
+    std::vector<std::pair<RECT, int>> m_hitTypeKeys; // on screen: line * 100 + key
+    bool IsTyping() const { return m_bOpen && m_page == Page::Profiles && m_profileView == ProfileView::Typing; }
+    bool TypingName() const { return m_typeFor != TypeFor::RunOn && m_typeFor != TypeFor::RunOff; }
+    std::vector<CStringW> TypeLine(int line) const;
+    CStringW TypeProblem() const;                    // why the text can't be used ("" = it can)
+    void StartTyping(TypeFor what, const CStringW& text);
+    void AddTyped(const CStringW& text);
+    void PressTypeKey();
+    void PickTypeKey(int line, int key);
+    bool HandleTypingKey(UINT vk, bool isRepeat);
+    bool HandleTypingInput(const MSG* pMsg);
+    void BrowseCommand();
+    void TypingDone();
+    void MakeProfile(const CStringW& name);
+    void RenameProfile(const CStringW& name);
+    void ProfileFailed();
+    std::vector<CTvMadVrProfiles::Group> m_profileGroups;
+    CTvMadVrProfiles::Group m_profileGroup;          // the one opened
+    CStringW m_strProfile;                           // the profile opened, or copied from
+    int m_nProfileSection = 0;                       // a new group: the section of madVR's window it is for
+    CStringW ProfileSection(int section) const;
+    std::vector<int> m_profilePages;                 // a new group: the madVR pages picked (MvSub)
+    std::vector<CStringW> m_profileNames;            // the names offered
+    bool m_bProfileDelete = false;                   // Delete was pressed once: the next OK deletes
+    CStringW m_strEditGroup, m_strEditProfile;       // the profile the madVR pages show and change now; "" = the active ones
+    std::vector<CTvMadVrProfiles::Group> MadVrProfileGroups();
+    void BuildProfileRows();
+    void ShowProfiles(ProfileView view, int focus);
+    void ActivateProfileRow(const Row& row);
+    void BackFromProfiles();
+    int PageKey() const { return m_page == Page::Profiles ? 100 + static_cast<int>(m_profileView) : m_nMadVrSub; } // pages of one type told apart
     int m_nMadVrSub = 0;        // madVR panel submenu (0 = the panel itself)
     int m_nMadVrSubFocus = 0;   // row to return to in the panel
     // Backup and restore (TvBackup): which parts are on for a backup / a restore, what each has, the
@@ -350,6 +404,7 @@ private:
     int MadVrShowState(int index);  // 0 hidden, 1 shown, 2 shown faded (its on / off is off)
     static int MadVrSettingCount();
     static CStringW MadVrLabel(int index);
+    CStringW MadVrHelp(int index);
     CStringW MadVrValueText(int index);
     void StepMadVrSetting(int index, int dir, int multiplier = 1);
     // "Reset this page": every setting of the submenu to madVR's default; the values before it are kept for
@@ -360,6 +415,7 @@ private:
     std::vector<std::pair<int, CStringW>> m_madVrUndo; // setting, value before the reset
     CStringW m_strMadVrReset;                          // the row's text once it was pressed
     void ToggleMadVrStats();
+    CStringW MadVrStatsKey();
     // The slider along the bottom of an active madVR number: where its value is in the range. Dragging or
     // clicking it goes to that spot, in steps of the picked step size.
     int SliderIndex() const;             // the focused madVR row's setting if it shows a slider, else -1
@@ -404,6 +460,15 @@ private:
     static bool CanHide(BarButton b) { return b != BarButton::PlayPause && b != BarButton::Settings; }
     static LPCWSTR BarButtonName(BarButton b);
     // Remote keys submenu: waiting for a key press for this action (-1 = not listening)
+    int m_nMadVrListen = -1; // madVR's keyboard shortcuts page: the setting waiting for a key
+    bool HandleMadVrKeyCapture(const MSG* pMsg);
+    static CStringW MadVrKeyName(UINT vk, bool ctrl, bool alt, bool shift);
+    CStringW MadVrKeyHelp(int index);
+    CStringW MadVrKeyUse(const CStringW& key, int index = -1);
+    void PickMadVrFolder(int index, bool clear);
+    void MoveSection(int dir);
+    bool MadVrBySection() const;
+    bool MadVrSwitchesModes();
     int m_nListenKey = -1;
     CStringW m_strKeyMessage;    // shown in the listening row (e.g. "used by the menus")
     bool HandleKeyCapture(const MSG* pMsg); // true = the key was taken by the listening row
@@ -517,6 +582,8 @@ private:
     int m_nChoiceFocus = 0;
     std::vector<CStringW> m_choices;
     std::vector<int> m_choiceValues;     // what each one stands for (option / LAV value, renderer, device index)
+    std::vector<CStringW> m_choiceHelp;  // a help line for each, or empty
+    std::vector<CStringW> m_choiceGroups; // ... and a heading above some of them, or empty
     int m_nChoiceCurrent = -1;
     int m_nChoiceMadVr = -1;             // a madVR setting's list: its index
     static bool MadVrHasList(int index); // OK on the value lists its names (3 or more, no slider)

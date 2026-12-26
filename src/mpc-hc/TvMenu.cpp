@@ -41,6 +41,7 @@
 #include "LAVFilters/src/include/LAVAudioSettings.h"
 #include <functional>
 #include <memory>
+#include <moreuuids.h>
 #include <windowsx.h>
 
 // Keep this file ASCII-only: MSVC reads sources without a BOM in the ANSI code page.
@@ -5880,6 +5881,7 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     CTvMediaServer::Instance().OnMediaLoaded(pMainFrame); // a Jellyfin / Emby stream: resume and report (any mode)
     m_nLoadedRenderer = AfxGetAppSettings().iDSVideoRendererType; // what this file plays with (Video page)
     m_nLoadedSubRenderer = static_cast<int>(AfxGetAppSettings().GetSubtitleRenderer());
+    WatchVsFilterHdr(true);
     m_bMadVrLooked = false;
     CTvShape::OnMediaLoaded(pMainFrame); // an anamorphic lens: the subtitles' shape too, so from the start
     if (AfxGetAppSettings().bTvMode) {
@@ -5900,6 +5902,7 @@ void CTvMenu::OnCloseMedia()
     CTvMediaServer::Instance().OnCloseMedia(); // where it stopped, while the position can still be read
     m_nLoadedRenderer = -1;
     m_nLoadedSubRenderer = -1;
+    WatchVsFilterHdr(false);
     CancelApplyTimer();
     ArmPauseTimer(0);
     m_bOkPending = false;
@@ -8093,7 +8096,9 @@ void CTvMenu::BuildRowsContent()
                 renderer.kind = RowKind::SubRenderer;
                 renderer.text = L"Subtitle renderer";
                 renderer.value.Format(L"%s  %s  %s", kTriLeft, SubRendererName(subRenderer).GetString(), kTriRight);
-                renderer.help = L"The subtitle style only applies to the internal renderer";
+                renderer.help = subRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::VS_FILTER)
+                                ? L"VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+                                : L"The subtitle style only applies to the internal renderer";
                 m_rows.push_back(renderer);
                 if (m_nLoadedSubRenderer >= 0 && subRenderer != m_nLoadedSubRenderer) {
                     Row reopen;
@@ -14057,7 +14062,7 @@ void CTvMenu::OnShapeCommand(CMainFrame* pMainFrame, UINT nID)
     }
 }
 
-void CTvMenu::ShowMessage(const CStringW& text)
+void CTvMenu::ShowMessage(const CStringW& text, int ms, bool low)
 {
     if (!ChooseOverlay() || !m_pOsd) {
         return;
@@ -14066,17 +14071,22 @@ void CTvMenu::ShowMessage(const CStringW& text)
     const int outW = out.right - out.left, outH = out.bottom - out.top;
     kPanelColor = CTvMode::Background();
     g_fontFace = CTvMode::Font();
-    const int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
+    int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
     HFONT font = MakeFont(unit * 52 / 100, FW_NORMAL);
     RawText raw(true); // already in the interface language
     int textW = 0;
-    {
+    for (int tries = 0; tries < 2; tries++) {
         HDC hdcScreen = GetDC(nullptr);
         textW = TextWidth(hdcScreen, font, text);
         SelectObject(hdcScreen, GetStockObject(SYSTEM_FONT));
         ReleaseDC(nullptr, hdcScreen);
+        if (textW + unit * 2 <= outW * 96 / 100) {
+            break;
+        }
+        unit = std::max(8, static_cast<int>(static_cast<LONGLONG>(unit) * outW * 94 / 100 / (textW + unit * 2))); // a long text with large menus: smaller
+        font = MakeFont(unit * 52 / 100, FW_NORMAL);
     }
-    const int w = textW + unit * 2, h = unit * 14 / 10;
+    const int w = std::min(textW + unit * 2, outW), h = unit * 14 / 10;
     CDibCanvas canvas(w, h);
     if (!canvas.IsValid()) {
         return;
@@ -14090,7 +14100,7 @@ void CTvMenu::ShowMessage(const CStringW& text)
     SelectObject(canvas.DC(), old);
     canvas.ApplyRoundedAlpha(unit / 3, kPanelAlpha, 255);
     HBITMAP hbm = canvas.Detach();
-    m_pOsd->OsdSetBitmap(kMessageOsdName, hbm, nullptr, 0, (outW - w) / 2, outH * 4 / 100, false, kZOrder + 2, 0, BITMAP_USER_INTERFACE,
+    m_pOsd->OsdSetBitmap(kMessageOsdName, hbm, nullptr, 0, (outW - w) / 2, low ? outH * 70 / 100 : outH * 4 / 100, false, kZOrder + 2, 0, BITMAP_USER_INTERFACE,
                          nullptr, nullptr, nullptr);
     if (m_hbmMessage) {
         DeleteObject(m_hbmMessage);
@@ -14099,7 +14109,39 @@ void CTvMenu::ShowMessage(const CStringW& text)
     if (m_nMessageTimer) {
         KillTimer(nullptr, m_nMessageTimer);
     }
-    m_nMessageTimer = SetTimer(nullptr, 0, 1800, OnMessageTimer);
+    m_nMessageTimer = SetTimer(nullptr, 0, ms, OnMessageTimer);
+}
+
+// VSFilter sits between the decoder and the video renderer, and the HDR information doesn't get past it: the film looks grey.
+// Say so once per file, as soon as it is known what the file is (read in the background).
+void CTvMenu::WatchVsFilterHdr(bool start)
+{
+    if (m_nVsHdrTimer) {
+        KillTimer(nullptr, m_nVsHdrTimer);
+        m_nVsHdrTimer = 0;
+    }
+    if (start && AfxGetAppSettings().bTvMode && m_nLoadedSubRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::VS_FILTER)) {
+        m_nVsHdrSince = GetTickCount64();
+        m_nVsHdrTimer = SetTimer(nullptr, 0, 300, OnVsHdrTimer);
+    }
+}
+
+void CTvMenu::CheckVsFilterHdr()
+{
+    CMainFrame* pMF = AfxGetMainFrame();
+    if (!pMF || pMF->GetLoadState() != MLS::LOADED || GetTickCount64() - m_nVsHdrSince > 30000) {
+        WatchVsFilterHdr(false);
+        return;
+    }
+    m_pMainFrame = pMF;
+    CTvInfo::Prepare(pMF);
+    if (!CTvInfo::IsReady(pMF) || (m_bOpen && m_page != Page::Bar)) {
+        return; // not known yet, or a menu is in the way
+    }
+    WatchVsFilterHdr(false);
+    if (CTvInfo::IsHdr(pMF) && (FindFilter(CLSID_VSFilter, pMF->m_graph.m_pGB) || FindFilter(CLSID_VSFilter2, pMF->m_graph.m_pGB))) {
+        ShowMessage(TvText(L"VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"), 8000, true);
+    }
 }
 
 void CTvMenu::HideMessage()

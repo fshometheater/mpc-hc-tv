@@ -620,7 +620,12 @@ private:
     void RenderShapeTest();              // Menu shape page: a circle and a square
     bool m_bShapeTestShown = false;
     HBITMAP m_hbmShapeTest = nullptr;
-    void ShowMessage(const CStringW& text); // a short message at the top, without opening the menu
+    void ShowMessage(const CStringW& text, int ms = 1800, bool low = false); // a short message at the top (low: above the bar), without opening the menu
+    void WatchVsFilterHdr(bool start);   // an HDR film played with VSFilter: a message about its colors
+    void CheckVsFilterHdr();
+    static void CALLBACK OnVsHdrTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().CheckVsFilterHdr(); }
+    UINT_PTR m_nVsHdrTimer = 0;
+    ULONGLONG m_nVsHdrSince = 0;
     void HideMessage();
     static void CALLBACK OnMessageTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().HideMessage(); }
     UINT_PTR m_nMessageTimer = 0;

@@ -9785,7 +9785,6 @@ void CTvMenu::OnTick()
 
 void CTvMenu::RemoveOsd()
 {
-    HideFilterSubtitles(false);
     if (m_pOsd) {
         m_pOsd->OsdSetBitmap(kOsdName, nullptr);
         m_pOsd->OsdSetBitmap(kPreviewOsdName, nullptr);
@@ -9824,6 +9823,7 @@ void CTvMenu::RemoveOsd()
     m_fOld = 0.0f;
     m_fMorph = 1.0f;
     m_morphFromRow = INT_MIN;
+    HideFilterSubtitles(false);
     m_lastPanelPage = Page::None;
 }
 

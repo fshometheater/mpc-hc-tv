@@ -46,6 +46,7 @@
 #include <mvrInterfaces.h>
 #include "../src/thirdparty/LAVFilters/src/include/IURLSourceFilterLAV.h"
 #include "Logger.h"
+#include "TvXyStyle.h" // TV MODE
 
 #include <initguid.h>
 #include "moreuuids.h"
@@ -903,6 +904,8 @@ HRESULT CFGManager::Connect(IPin* pPinOut, IPin* pPinIn, bool bContinueRender)
                 if (clsid_pinout == __uuidof(CAudioSwitcherFilter)) {
                     continue;
                 }
+            } else if (candidate == CLSID_XySubFilter || candidate == CLSID_XySubFilter_AutoLoader) { // TV MODE: the player's subtitle style
+                CTvXyStyle::BeforeLoad(this);
             }
 
 #if 0

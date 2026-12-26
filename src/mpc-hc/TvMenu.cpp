@@ -34,6 +34,7 @@
 #include "TvScopes.h"
 #include "TvMadVrVersion.h"
 #include "TvPrivacy.h"
+#include "TvXyStyle.h"
 #include "TvMediaServer.h"
 #include "../SubPic/SubPicAllocatorPresenterImpl.h"
 #include "../Subtitles/SubRendererSettings.h"
@@ -6918,6 +6919,9 @@ void CTvMenu::ShowPage(Page page, int focusRow)
         Render();
         return;
     }
+    if (!OnSubStylePage()) {
+        HideFilterSubtitles(false); // the list of subtitles says which one shows
+    }
     BuildRows();
     if (focusRow < 0) {
         // Track lists open on the current track, like Emby / Jellyfin.
@@ -6967,6 +6971,10 @@ void CTvMenu::OpenChild(Page page, int focusRow)
 
 void CTvMenu::Back()
 {
+    if (m_page == Page::SubStyle && m_nLoadedSubRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::XY_SUB_FILTER) &&
+            m_nLoadedSubRenderer == static_cast<int>(AfxGetAppSettings().GetSubtitleRenderer()) && CTvXyStyle::NeedsReopen()) {
+        ShowMessage(TvText(L"XySubFilter shows the new style when the file is opened again"), 4000, true);
+    }
     if (m_bMadVrCompact) {
         // the small live-adjust strip: back to the full madVR list, same row
         SetMadVrCompact(false);
@@ -8098,9 +8106,22 @@ void CTvMenu::BuildRowsContent()
                 renderer.value.Format(L"%s  %s  %s", kTriLeft, SubRendererName(subRenderer).GetString(), kTriRight);
                 renderer.help = subRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::VS_FILTER)
                                 ? L"VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+                                : subRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::XY_SUB_FILTER)
+                                ? L"XySubFilter has a style of its own; the switch below gives it this one"
                                 : L"The subtitle style only applies to the internal renderer";
                 m_rows.push_back(renderer);
-                if (m_nLoadedSubRenderer >= 0 && subRenderer != m_nLoadedSubRenderer) {
+                const bool xy = subRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::XY_SUB_FILTER);
+                if (xy) {
+                    Row own;
+                    own.kind = RowKind::Option;
+                    own.data = static_cast<int>(TvOpt::XyOwnStyle);
+                    own.text = CTvMode::Label(TvOpt::XyOwnStyle);
+                    own.value.Format(L"%s  %s  %s", kTriLeft, CTvMode::ValueText(TvOpt::XyOwnStyle).GetString(), kTriRight);
+                    own.toggle = CTvMode::IsOn(TvOpt::XyOwnStyle) ? 1 : 0;
+                    own.help = L"For text subtitles without a style of their own; off puts XySubFilter's own style back";
+                    m_rows.push_back(own);
+                }
+                if (m_nLoadedSubRenderer >= 0 && (subRenderer != m_nLoadedSubRenderer || (xy && CTvXyStyle::NeedsReopen()))) {
                     Row reopen;
                     reopen.kind = RowKind::ReopenToApply;
                     reopen.text = L"Restart playback to apply";
@@ -9764,6 +9785,7 @@ void CTvMenu::OnTick()
 
 void CTvMenu::RemoveOsd()
 {
+    HideFilterSubtitles(false);
     if (m_pOsd) {
         m_pOsd->OsdSetBitmap(kOsdName, nullptr);
         m_pOsd->OsdSetBitmap(kPreviewOsdName, nullptr);
@@ -12178,14 +12200,34 @@ void CTvMenu::UpdateBarPreview()
     }
     RenderShapeTest();
     if (wantSub) {
+        HideFilterSubtitles(true);
         RenderSubtitlePreview();
     } else if (m_hbmSubPreview) {
+        HideFilterSubtitles(false);
         if (m_pRawOsd) {
             m_pRawOsd->OsdSetBitmap(kSubPreviewOsdName, nullptr);
         }
         DeleteObject(m_hbmSubPreview);
         m_hbmSubPreview = nullptr;
     }
+}
+
+void CTvMenu::HideFilterSubtitles(bool hide)
+{
+    if (hide == m_bFilterSubsHidden || !m_pMainFrame) {
+        return;
+    }
+    const auto& pDVS = m_pMainFrame->m_subs.m_pDVS;
+    if (hide) {
+        bool hidden = false;
+        if (!pDVS || FAILED(pDVS->get_HideSubtitles(&hidden)) || hidden) {
+            return; // the internal renderer, or switched off anyway
+        }
+    }
+    if (pDVS) {
+        pDVS->put_HideSubtitles(hide);
+    }
+    m_bFilterSubsHidden = hide;
 }
 
 void CTvMenu::RenderSubtitlePreview()

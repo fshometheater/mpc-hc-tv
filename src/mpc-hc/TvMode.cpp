@@ -25,6 +25,7 @@
 #include "TvMenu.h"
 #include "TvMadVrVersion.h"
 #include "TvPrivacy.h"
+#include "TvXyStyle.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "resource.h"
@@ -533,6 +534,7 @@ namespace
             { _T("HoldSpeed"), L"Seeking speed-up when holding", Fmt::Named, 3, Range(0, _countof(kHoldNames) - 1, 1) },
             { _T("SubDelayStepMs"), L"Subtitle delay step", Fmt::Ms, 10, Range(5, 100, 5) },
             { _T("AudioDelayStepMs"), L"Audio delay step", Fmt::Ms, 10, Range(5, 100, 5) },
+            { _T("XyOwnStyle"), L"Use this style with XySubFilter", Fmt::OnOff, 0, { 0, 1 } },
             // Sizes: 100 % = the chosen default look; stored under new names so values
             // from the earlier scale (MenuTextPct / BarSizePct) aren't misread.
             { _T("MenuSize"), L"Menu size", Fmt::Percent, 100, Range(50, 200, 5) },
@@ -990,6 +992,9 @@ void CTvMode::Set(TvOpt opt, int value)
     }
     const bool changed = value != Get(opt);
     SetInt(Def(opt).key, value);
+    if (changed && opt == TvOpt::XyOwnStyle) {
+        CTvXyStyle::Switch(value != 0);
+    }
     if (opt >= TvOpt::MenuShape && opt <= TvOpt::ShapeMenuSize) {
         if (changed && opt >= TvOpt::ShapeCustom1 && opt <= TvOpt::ShapeCustom4) {
             // the custom shape being set is the one shown; back at 1 it is not set any more
@@ -1329,6 +1334,7 @@ int CTvMode::SubTextureForDisplay(HWND hWnd)
 
 void CTvMode::ResetOptions()
 {
+    CTvXyStyle::Switch(false); // XySubFilter's own style again
     for (int i = 0; i < static_cast<int>(TvOpt::Count); i++) {
         const OptionDef& d = Def(static_cast<TvOpt>(i));
         if (d.key) { // not MPC-HC's own subtitle style

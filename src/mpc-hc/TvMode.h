@@ -42,6 +42,7 @@ enum class TvOpt {
     HoldSpeedup,     // holding Left/Right seeks faster: Off, Slowest .. Fastest (Normal = original)
     SubDelayStepMs,  // subtitle delay step
     AudioDelayStepMs,// audio delay step
+    XyOwnStyle,      // XySubFilter draws with the player's own subtitle style (CTvXyStyle)
     MenuTextPct,     // size of the lists
     BarSizePct,      // size of the control bar
     SubOpacity,      // MPC-HC's default subtitle style: text opacity (read and written live)

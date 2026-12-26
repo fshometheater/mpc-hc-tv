@@ -654,6 +654,8 @@ private:
     HBITMAP m_hbmMenu = nullptr;
     HBITMAP m_hbmPreview = nullptr;  // control bar preview
     HBITMAP m_hbmSubPreview = nullptr; // sample subtitle (subtitle opacity)
+    void HideFilterSubtitles(bool hide); // VSFilter's / XySubFilter's own, while the sample shows
+    bool m_bFilterSubsHidden = false;
 
     // Info panels (pinned to the top, full width): chip rows, then detail lines in columns, paged
     std::vector<TvInfoLine> m_info;

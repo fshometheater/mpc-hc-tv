@@ -122,6 +122,8 @@ private:
         ToggleFullscreen, // enter / leave fullscreen (View > Full Screen)
         RestartPlayer, // close MPC-HC and start it again with the same file at the same place
         ReopenToApply, // Video page: reopen the file so a new renderer is used
+        OwnSubRenderer, // Subtitles list, nothing draws subtitles: use the internal renderer, reopen the file
+        SubRenderer,    // Subtitle style: the subtitle renderer (Options > Playback > Output)
         Close,
         AudioTrack,
         SubtitleOff,
@@ -206,6 +208,7 @@ private:
     enum class BarButton { Prev, Back10, PlayPause, Fwd30, Next, Stats, VideoInfo, AudioInfo, Subtitles, Audio, Settings, Volume,
                            Shaders, Video, Separator, Chapters, Fullscreen, Power, Count }; // Separator: a divider in the bar (any number)
     int m_nLoadedRenderer = -1; // the renderer the current file was opened with (-1: no file)
+    int m_nLoadedSubRenderer = -1; // its subtitle renderer
     static bool ShadersOn(CMainFrame* pMainFrame);
     static void ToggleShaders(CMainFrame* pMainFrame);
     static bool HaveShaders(); // MPC-HC's current shader preset has any
@@ -638,6 +641,7 @@ private:
     RECT m_hitInfoTab[3] = {};           // info panel tabs (mouse): 0 video, 1 audio, 2 scopes (madVR only)
     void ShowInfoTab(int tab);           // Video / Audio / Scopes, keeping the way back
     void RestartPlayer();                // Quit page: a new player with this file and position, then exit
+    void ReopenAtSamePlace();            // a new renderer: the file again, same position and tracks
     int InfoTabCount() const { return (TV_SCOPES && m_pMadVr) ? 3 : 2; }
     void RenderScopes();                 // Info > Scopes: waveform, tone curve, history, stats (madVR)
     unsigned m_nScopesVersion = 0;       // last measurement drawn

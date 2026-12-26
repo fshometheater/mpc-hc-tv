@@ -45,8 +45,9 @@ public:
     static bool GetAudio(CMainFrame* pMainFrame, std::vector<TvTrack>& tracks);
     static void SelectAudio(CMainFrame* pMainFrame, int index);
 
-    // Returns false when the player's internal subtitle renderer isn't in use
-    // (no allocator presenter), because only then can it switch subtitles.
+    // With VSFilter / XySubFilter: the splitter's subtitle streams, as in the player's Subtitles menu, then
+    // the subtitle files the filter loaded.
+    // Returns false when subtitles can't be switched (nothing loaded, or no renderer that shows them).
     // subtitlesOn is false when subtitles are turned off (the "Off" row is current).
     static bool GetSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& tracks, bool& subtitlesOn);
     static void SelectSubtitle(CMainFrame* pMainFrame, int index); // -1 = off
@@ -77,4 +78,10 @@ public:
     // The same choice from elsewhere (a media server's chosen tracks): audio / subtitle as the switches
     // count them, 0 = leave as it is, subtitle -1 = off
     static void SelectNth(CMainFrame* pMainFrame, int audio, int subtitle);
+
+private:
+    static bool HasSubtitleFilter(CMainFrame* pMainFrame); // VSFilter / XySubFilter draw the subtitles
+    static int FilterFileCount(CMainFrame* pMainFrame);    // subtitle files that filter has loaded itself
+    static void GetFilterSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& tracks, bool& subtitlesOn);
+    static void SelectFilterSubtitle(CMainFrame* pMainFrame, int index); // -1 = off
 };

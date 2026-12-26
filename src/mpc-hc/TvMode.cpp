@@ -992,9 +992,6 @@ void CTvMode::Set(TvOpt opt, int value)
     }
     const bool changed = value != Get(opt);
     SetInt(Def(opt).key, value);
-    if (changed && opt == TvOpt::XyOwnStyle) {
-        CTvXyStyle::Switch(value != 0);
-    }
     if (opt >= TvOpt::MenuShape && opt <= TvOpt::ShapeMenuSize) {
         if (changed && opt >= TvOpt::ShapeCustom1 && opt <= TvOpt::ShapeCustom4) {
             // the custom shape being set is the one shown; back at 1 it is not set any more
@@ -1009,6 +1006,9 @@ void CTvMode::Set(TvOpt opt, int value)
         if (changed && opt == TvOpt::ShapeSubtitleSize) {
             ApplySubtitleStyleSoon(); // the subtitles already drawn are kept by their size: drawn again
         }
+    }
+    if (changed && opt == TvOpt::XyOwnStyle) {
+        CTvXyStyle::Switch(value != 0);
     }
 }
 

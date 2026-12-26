@@ -1114,6 +1114,12 @@ CStringW CTvInfo::MediaTitle(CMainFrame* pMainFrame)
     return DisplayName(path);
 }
 
+bool CTvInfo::IsHdr(CMainFrame* pMainFrame)
+{
+    const MiSnapshot* snap = Snapshot(pMainFrame->m_wndPlaylistBar.GetCurFileName());
+    return snap && !snap->video.empty() && ShortHdr(snap->video[0]) != L"SDR";
+}
+
 void CTvInfo::HdrMetadata(CMainFrame* pMainFrame, CStringW& format, CStringW& maxCll, CStringW& maxFall, CStringW& mastering)
 {
     format.Empty(), maxCll.Empty(), maxFall.Empty(), mastering.Empty();

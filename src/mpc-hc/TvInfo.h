@@ -74,6 +74,7 @@ public:
     static CStringW MediaTitle(CMainFrame* pMainFrame);
     // The video's HDR metadata as MediaInfo reports it ("" where not known yet / not present)
     static void HdrMetadata(CMainFrame* pMainFrame, CStringW& format, CStringW& maxCll, CStringW& maxFall, CStringW& mastering);
+    static bool IsHdr(CMainFrame* pMainFrame); // false too while not known yet (IsReady)
 
 private:
     static void AddDisplay(CMainFrame* pMainFrame, int level, std::vector<TvInfoLine>& lines);

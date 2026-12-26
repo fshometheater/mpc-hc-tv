@@ -34,6 +34,7 @@
 #include "TvScopes.h"
 #include "TvMadVrVersion.h"
 #include "TvPrivacy.h"
+#include "TvXyStyle.h"
 #include "TvMediaServer.h"
 #include "../SubPic/SubPicAllocatorPresenterImpl.h"
 #include "../Subtitles/SubRendererSettings.h"
@@ -42,6 +43,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <moreuuids.h>
 #include <windowsx.h>
 
 // Keep this file ASCII-only: MSVC reads sources without a BOM in the ANSI code page.
@@ -252,6 +254,39 @@ namespace
             case VIDRNDT_DS_SYNC: return L"Sync Renderer";
             default: return L"Other (Options > Output)";
         }
+    }
+
+    // The subtitle renderers that can be used here (installed, and working with the video renderer), as in
+    // Options > Playback > Output, plus the one set now
+    std::vector<int> SubRenderers()
+    {
+        using SR = CAppSettings::SubtitleRenderer;
+        const auto& s = AfxGetAppSettings();
+        std::vector<int> list;
+        for (SR r : { SR::INTERNAL, SR::VS_FILTER, SR::XY_SUB_FILTER, SR::NONE }) {
+            if (r == s.GetSubtitleRenderer() ||
+                    (CAppSettings::IsSubtitleRendererSupported(r, s.iDSVideoRendererType) && CAppSettings::IsSubtitleRendererRegistered(r))) {
+                list.push_back(static_cast<int>(r));
+            }
+        }
+        return list;
+    }
+
+    CStringW SubRendererName(int id)
+    {
+        switch (static_cast<CAppSettings::SubtitleRenderer>(id)) {
+            case CAppSettings::SubtitleRenderer::INTERNAL: return TvText(L"Internal");
+            case CAppSettings::SubtitleRenderer::VS_FILTER: return L"VSFilter";
+            case CAppSettings::SubtitleRenderer::XY_SUB_FILTER: return L"XySubFilter";
+            default: return TvText(L"None");
+        }
+    }
+
+    void SetSubRenderer(int id)
+    {
+        auto& s = AfxGetAppSettings();
+        s.SetSubtitleRenderer(static_cast<CAppSettings::SubtitleRenderer>(id));
+        s.SaveSettings();
     }
 
     // Remembered info panel levels
@@ -724,7 +759,7 @@ namespace
     }
 
     // TV options submenus (display order only; each option keeps its own settings key).
-    // TvOpt::Count stands for the "Subtitle style" row. New groups (e.g. remote keys) go here.
+    // TvOpt::Count stands for the "Subtitle options" row. New groups (e.g. remote keys) go here.
     struct OptionSection {
         LPCWSTR heading;
         std::vector<TvOpt> opts;
@@ -6831,6 +6866,8 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     CTvProbe::Start(pMainFrame->m_graph.m_pGB); // scopes measurement probe: only with MPCHC_TV_PROBE=1
     CTvMediaServer::Instance().OnMediaLoaded(pMainFrame); // a Jellyfin / Emby stream: resume and report (any mode)
     m_nLoadedRenderer = AfxGetAppSettings().iDSVideoRendererType; // what this file plays with (Video page)
+    m_nLoadedSubRenderer = static_cast<int>(AfxGetAppSettings().GetSubtitleRenderer());
+    WatchVsFilterHdr(true);
     m_bMadVrLooked = false;
     CTvShape::OnMediaLoaded(pMainFrame); // an anamorphic lens: the subtitles' shape too, so from the start
     if (AfxGetAppSettings().bTvMode) {
@@ -6850,6 +6887,8 @@ void CTvMenu::OnCloseMedia()
     CTvScopes::Stop();
     CTvMediaServer::Instance().OnCloseMedia(); // where it stopped, while the position can still be read
     m_nLoadedRenderer = -1;
+    m_nLoadedSubRenderer = -1;
+    WatchVsFilterHdr(false);
     CancelApplyTimer();
     ArmPauseTimer(0);
     m_bOkPending = false;
@@ -7890,6 +7929,9 @@ void CTvMenu::ShowPage(Page page, int focusRow)
         Render();
         return;
     }
+    if (!OnSubStylePage()) {
+        HideFilterSubtitles(false); // the list of subtitles says which one shows
+    }
     BuildRows();
     if (focusRow < 0) {
         // Track lists open on the current track, like Emby / Jellyfin.
@@ -7939,6 +7981,10 @@ void CTvMenu::OpenChild(Page page, int focusRow)
 
 void CTvMenu::Back()
 {
+    if (m_page == Page::SubStyle && m_nLoadedSubRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::XY_SUB_FILTER) &&
+            m_nLoadedSubRenderer == static_cast<int>(AfxGetAppSettings().GetSubtitleRenderer()) && CTvXyStyle::NeedsReopen()) {
+        ShowMessage(TvText(L"XySubFilter shows the new style when the file is opened again"), 4000, true);
+    }
     if (m_bMadVrCompact) {
         // the small live-adjust strip: back to the full madVR list, same row
         SetMadVrCompact(false);
@@ -8105,6 +8151,13 @@ void CTvMenu::BuildRowsContent()
             audio.icon = L"\xE7F5"; // tower speaker, like the bar's Audio button
             audio.value = LavSummary(false);
             m_rows.push_back(audio);
+
+            Row subtitles;
+            subtitles.kind = RowKind::OpenSubStyle; // style, position, renderer
+            subtitles.text = TvText(L"Subtitles");
+            subtitles.icon = L"\xEC42"; // the bar's subtitle icon
+            subtitles.value = SubRendererName(static_cast<int>(AfxGetAppSettings().GetSubtitleRenderer()));
+            m_rows.push_back(subtitles);
 
             // The TV options' sections right here (no separate TV options page), then Reset
             Row hTv;
@@ -8498,10 +8551,29 @@ void CTvMenu::BuildRowsContent()
         case Page::Subtitles: {
             std::vector<TvTrack> tracks;
             bool on = false;
-            if (CTvTracks::GetSubtitles(pMF, tracks, on)) {
+            const bool haveList = CTvTracks::GetSubtitles(pMF, tracks, on);
+            const auto& s = AfxGetAppSettings();
+            const auto subRenderer = s.GetSubtitleRenderer();
+            const bool none = subRenderer == CAppSettings::SubtitleRenderer::NONE;
+            if (tracks.empty() && !pMF->m_subs.m_pDVS && (none || !CAppSettings::IsSubtitleRendererRegistered(subRenderer))) {
+                // Nothing draws subtitles: say so, and offer the internal renderer where it works
+                Row note;
+                note.text = L"No subtitles are shown";
+                note.detail = none ? L"The subtitle renderer is set to None" : L"The chosen subtitle renderer isn't installed";
+                m_rows.push_back(note);
+                if (CAppSettings::IsSubtitleRendererSupported(CAppSettings::SubtitleRenderer::INTERNAL, s.iDSVideoRendererType)) {
+                    Row use;
+                    use.kind = RowKind::OwnSubRenderer;
+                    use.text = L"Use the internal subtitle renderer";
+                    if (pMF->GetLoadState() == MLS::LOADED) {
+                        use.detail = L"Reopens this file at the same place with the new renderer";
+                    }
+                    m_rows.push_back(use);
+                }
+            } else if (haveList) {
                 Row style;
                 style.kind = RowKind::OpenSubStyle;
-                style.text = L"Subtitle style";
+                style.text = L"Subtitle options";
                 m_rows.push_back(style);
 
                 // Delay above "Off": Up from Off reaches it (Left/Right adjust)
@@ -8973,7 +9045,7 @@ void CTvMenu::BuildRowsContent()
         case Page::MenuShape:
         case Page::SubStyle: {
             // An options submenu (no headings), or the subtitle style page (sections with headings).
-            // TvOpt::Count = the "Subtitle style" row.
+            // TvOpt::Count = the "Subtitle options" row.
             const bool subStyle = (m_page == Page::SubStyle), shapePage = (m_page == Page::MenuShape);
             const OptionSection* sections = subStyle ? kSubStyleSections : shapePage ? kShapeSections : &kOptionSections[std::clamp(m_nSection, 0, static_cast<int>(_countof(kOptionSections)) - 1)];
             const size_t sectionCount = subStyle ? _countof(kSubStyleSections) : shapePage ? _countof(kShapeSections) : 1;
@@ -8998,7 +9070,7 @@ void CTvMenu::BuildRowsContent()
                     if (opt == TvOpt::Count) {
                         Row style;
                         style.kind = RowKind::OpenSubStyle;
-                        style.text = L"Subtitle style";
+                        style.text = L"Subtitle options";
                         style.help = L"Font, size, color, border and position of the subtitles";
                         m_rows.push_back(style);
                         continue;
@@ -9133,6 +9205,41 @@ void CTvMenu::BuildRowsContent()
                 m_rows.push_back(reset);
             }
             if (subStyle) {
+                // Which filter draws the subtitles; a change takes effect when the file is opened again
+                const int subRenderer = static_cast<int>(AfxGetAppSettings().GetSubtitleRenderer());
+                Row hRenderer;
+                hRenderer.kind = RowKind::Heading;
+                hRenderer.text = L"Renderer";
+                m_rows.push_back(hRenderer);
+                Row renderer;
+                renderer.kind = RowKind::SubRenderer;
+                renderer.text = L"Subtitle renderer";
+                renderer.value.Format(L"%s  %s  %s", kTriLeft, SubRendererName(subRenderer).GetString(), kTriRight);
+                renderer.help = subRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::VS_FILTER)
+                                ? L"VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+                                : subRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::XY_SUB_FILTER)
+                                ? L"XySubFilter has a style of its own; the switch below gives it this one"
+                                : L"The subtitle style only applies to the internal renderer";
+                m_rows.push_back(renderer);
+                const bool xy = subRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::XY_SUB_FILTER);
+                if (xy) {
+                    Row own;
+                    own.kind = RowKind::Option;
+                    own.data = static_cast<int>(TvOpt::XyOwnStyle);
+                    own.text = CTvMode::Label(TvOpt::XyOwnStyle);
+                    own.value.Format(L"%s  %s  %s", kTriLeft, CTvMode::ValueText(TvOpt::XyOwnStyle).GetString(), kTriRight);
+                    own.toggle = CTvMode::IsOn(TvOpt::XyOwnStyle) ? 1 : 0;
+                    own.help = L"For text subtitles without a style of their own; off puts XySubFilter's own style back";
+                    m_rows.push_back(own);
+                }
+                if (m_nLoadedSubRenderer >= 0 && (subRenderer != m_nLoadedSubRenderer || (xy && CTvXyStyle::NeedsReopen()))) {
+                    Row reopen;
+                    reopen.kind = RowKind::ReopenToApply;
+                    reopen.text = L"Restart playback to apply";
+                    reopen.icon = L"\xE72C"; // refresh
+                    reopen.help = L"Reopens this file at the same place with the new renderer";
+                    m_rows.push_back(reopen);
+                }
                 Row hReset;
                 hReset.kind = RowKind::Heading;
                 m_rows.push_back(hReset); // a little space before Reset
@@ -9311,6 +9418,13 @@ bool CTvMenu::AdjustRow(int dir)
         i = (i >= n) ? 0 : ((i + dir) % n + n) % n;
         s.iDSVideoRendererType = kRenderers[i];
         s.SaveSettings();
+        BuildRows();
+        Render();
+    } else if (kind == RowKind::SubRenderer) {
+        const auto list = SubRenderers();
+        const int n = static_cast<int>(list.size());
+        const int i = static_cast<int>(std::find(list.begin(), list.end(), static_cast<int>(AfxGetAppSettings().GetSubtitleRenderer())) - list.begin());
+        SetSubRenderer(list[((i + dir) % n + n) % n]);
         BuildRows();
         Render();
     } else if (kind == RowKind::ShadersRow) {
@@ -9535,7 +9649,7 @@ void CTvMenu::MoveBarItem(int dir)
 // A row with a value to choose (not a switch): Left / Right or a click on its arrows step it, OK lists the values
 bool CTvMenu::IsChoiceRow(const Row& row)
 {
-    return row.toggle < 0 && (row.kind == RowKind::Option || row.kind == RowKind::VideoRenderer || row.kind == RowKind::MadVrDevice ||
+    return row.toggle < 0 && (row.kind == RowKind::Option || row.kind == RowKind::VideoRenderer || row.kind == RowKind::SubRenderer || row.kind == RowKind::MadVrDevice ||
                               row.kind == RowKind::ArrowRow || row.kind == RowKind::LavSetting);
 }
 
@@ -9553,6 +9667,7 @@ bool CTvMenu::HasChoiceList(const Row& row)
         case RowKind::LavSetting:
             return LavDefs()[row.data].kind == LvKind::Choice;
         case RowKind::VideoRenderer:
+        case RowKind::SubRenderer:
         case RowKind::MadVrDevice:
             return true;
         default:
@@ -10403,6 +10518,11 @@ void CTvMenu::OpenChoices(const Row& row)
         for (int id : kRenderers) {
             add(id, RendererName(id));
         }
+    } else if (row.kind == RowKind::SubRenderer) {
+        current = static_cast<int>(AfxGetAppSettings().GetSubtitleRenderer());
+        for (int id : SubRenderers()) {
+            add(id, SubRendererName(id));
+        }
     } else if (row.kind == RowKind::MadVrDevice) {
         const auto list = MadVrDeviceList();
         for (int i = 0; i < static_cast<int>(list.size()); i++) {
@@ -10466,6 +10586,8 @@ void CTvMenu::PickChoice(int index)
             auto& s = AfxGetAppSettings();
             s.iDSVideoRendererType = value;
             s.SaveSettings();
+        } else if (m_choiceRow.kind == RowKind::SubRenderer) {
+            SetSubRenderer(value);
         } else if (m_choiceRow.kind == RowKind::MadVrDevice) {
             const auto list = MadVrDeviceList();
             if (value < static_cast<int>(list.size())) {
@@ -10547,6 +10669,7 @@ void CTvMenu::Activate()
             OpenChild(Page::MadVR, 1); // row 0 = which display
             break;
         case RowKind::VideoRenderer:
+        case RowKind::SubRenderer:
         case RowKind::MadVrDevice:
         case RowKind::ArrowRow:
             break; // handled above (IsChoiceRow)
@@ -10819,22 +10942,17 @@ void CTvMenu::Activate()
         case RowKind::RestartPlayer:
             RestartPlayer();
             break;
-        case RowKind::ReopenToApply: {
-            // The new renderer takes effect when the file is opened again: reopen it at the same place,
-            // with the same audio / subtitle tracks and A-B repeat (as MPC-HC's own reload after a long pause)
-            CMainFrame* pMF = m_pMainFrame;
-            if (!pMF || pMF->GetLoadState() != MLS::LOADED) {
-                break;
-            }
-            pMF->m_reloadFilename = pMF->lastOpenFile;
-            pMF->m_rtReloadPos = pMF->m_wndSeekBar.HasDuration() ? pMF->m_wndSeekBar.GetPos() : 0;
-            pMF->reloadABRepeat = pMF->abRepeat;
-            pMF->m_iReloadAudioIdx = pMF->GetCurrentAudioTrackIdx();
-            pMF->m_iReloadSubIdx = pMF->m_subs.GetCurrentSubtitleTrackIdx();
-            ForceClose();
-            pMF->OnFileReopen();
+        case RowKind::ReopenToApply:
+            ReopenAtSamePlace();
             break;
-        }
+        case RowKind::OwnSubRenderer:
+            SetSubRenderer(static_cast<int>(CAppSettings::SubtitleRenderer::INTERNAL));
+            if (m_pMainFrame && m_pMainFrame->GetLoadState() == MLS::LOADED) {
+                ReopenAtSamePlace();
+            } else {
+                Close(); // no file: the next one uses it
+            }
+            break;
         case RowKind::Close:
             Close();
             break;
@@ -10952,6 +11070,23 @@ void CTvMenu::PressBarButton(BarButton button)
     }
     m_nLastBarRender = 0; // redraw on the next tick (play state, position)
     Render();
+}
+
+// A new renderer takes effect when the file is opened again: reopen it at the same place, with the same
+// audio / subtitle tracks and A-B repeat (as MPC-HC's own reload after a long pause)
+void CTvMenu::ReopenAtSamePlace()
+{
+    CMainFrame* pMF = m_pMainFrame;
+    if (!pMF || pMF->GetLoadState() != MLS::LOADED) {
+        return;
+    }
+    pMF->m_reloadFilename = pMF->lastOpenFile;
+    pMF->m_rtReloadPos = pMF->m_wndSeekBar.HasDuration() ? pMF->m_wndSeekBar.GetPos() : 0;
+    pMF->reloadABRepeat = pMF->abRepeat;
+    pMF->m_iReloadAudioIdx = pMF->GetCurrentAudioTrackIdx();
+    pMF->m_iReloadSubIdx = pMF->m_subs.GetCurrentSubtitleTrackIdx();
+    ForceClose();
+    pMF->OnFileReopen();
 }
 
 bool CTvMenu::IsMadVrRenderer()
@@ -11639,6 +11774,7 @@ void CTvMenu::RemoveOsd()
     m_fOld = 0.0f;
     m_fMorph = 1.0f;
     m_morphFromRow = INT_MIN;
+    HideFilterSubtitles(false);
     m_lastPanelPage = Page::None;
 }
 
@@ -11999,7 +12135,7 @@ int CTvMenu::MaxRows() const
         return kMaxVisibleRows;
     }
     // Settings pages (TV options, madVR, LAV): as tall as the band from 5 % below the top to 2 % above
-    // the control bar (same row size as RenderPanel uses). Subtitle style: at most the top ~62 %, so
+    // the control bar (same row size as RenderPanel uses). Subtitle options: at most the top ~62 %, so
     // the sample subtitle near the bottom stays clear.
     const RECT r = GetOutputRect(m_pOsd);
     const int outH = r.bottom - r.top;
@@ -12397,7 +12533,7 @@ void CTvMenu::RenderPanel()
 
     // Hit areas for the mouse (output coordinates)
     const int panelX = (outW - panelW) / 2;
-    // Subtitle style sits near the top, out of the way of the sample subtitle at the bottom
+    // Subtitle options sits near the top, out of the way of the sample subtitle at the bottom
     // Settings pages: centred in the band between 5 % from the top and 2 % above the control bar
     const bool settingsBand = IsBandPage(m_page);
     int bandTop = 0, bandBottom = outH;
@@ -12546,7 +12682,7 @@ void CTvMenu::RenderPanel()
                     : TvText(m_page == Page::Main ? L"Settings"
                     : m_page == Page::Options ? L"TV options"
                     : m_page == Page::OptionsSection ? kOptionSections[std::clamp(m_nSection, 0, static_cast<int>(_countof(kOptionSections)) - 1)].heading
-                    : m_page == Page::SubStyle ? L"Subtitle style"
+                    : m_page == Page::SubStyle ? L"Subtitle options"
                     : m_page == Page::SubTexture ? L"Maximum texture resolution"
                     : m_page == Page::MenuShape ? L"Menu shape"
                     : m_page == Page::MadVR ? MadVrSubTitle(m_nMadVrSub)
@@ -14086,14 +14222,34 @@ void CTvMenu::UpdateBarPreview()
     }
     RenderShapeTest();
     if (wantSub) {
+        HideFilterSubtitles(true);
         RenderSubtitlePreview();
     } else if (m_hbmSubPreview) {
+        HideFilterSubtitles(false);
         if (m_pRawOsd) {
             m_pRawOsd->OsdSetBitmap(kSubPreviewOsdName, nullptr);
         }
         DeleteObject(m_hbmSubPreview);
         m_hbmSubPreview = nullptr;
     }
+}
+
+void CTvMenu::HideFilterSubtitles(bool hide)
+{
+    if (hide == m_bFilterSubsHidden || !m_pMainFrame) {
+        return;
+    }
+    const auto& pDVS = m_pMainFrame->m_subs.m_pDVS;
+    if (hide) {
+        bool hidden = false;
+        if (!pDVS || FAILED(pDVS->get_HideSubtitles(&hidden)) || hidden) {
+            return; // the internal renderer, or switched off anyway
+        }
+    }
+    if (pDVS) {
+        pDVS->put_HideSubtitles(hide);
+    }
+    m_bFilterSubsHidden = hide;
 }
 
 void CTvMenu::RenderSubtitlePreview()
@@ -15970,7 +16126,7 @@ void CTvMenu::OnShapeCommand(CMainFrame* pMainFrame, UINT nID)
     }
 }
 
-void CTvMenu::ShowMessage(const CStringW& text)
+void CTvMenu::ShowMessage(const CStringW& text, int ms, bool low)
 {
     if (!ChooseOverlay() || !m_pOsd) {
         return;
@@ -15979,17 +16135,22 @@ void CTvMenu::ShowMessage(const CStringW& text)
     const int outW = out.right - out.left, outH = out.bottom - out.top;
     kPanelColor = CTvMode::Background();
     g_fontFace = CTvMode::Font();
-    const int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
+    int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
     HFONT font = MakeFont(unit * 52 / 100, FW_NORMAL);
     RawText raw(true); // already in the interface language
     int textW = 0;
-    {
+    for (int tries = 0; tries < 2; tries++) {
         HDC hdcScreen = GetDC(nullptr);
         textW = TextWidth(hdcScreen, font, text);
         SelectObject(hdcScreen, GetStockObject(SYSTEM_FONT));
         ReleaseDC(nullptr, hdcScreen);
+        if (textW + unit * 2 <= outW * 96 / 100) {
+            break;
+        }
+        unit = std::max(8, static_cast<int>(static_cast<LONGLONG>(unit) * outW * 94 / 100 / (textW + unit * 2))); // a long text with large menus: smaller
+        font = MakeFont(unit * 52 / 100, FW_NORMAL);
     }
-    const int w = textW + unit * 2, h = unit * 14 / 10;
+    const int w = std::min(textW + unit * 2, outW), h = unit * 14 / 10;
     CDibCanvas canvas(w, h);
     if (!canvas.IsValid()) {
         return;
@@ -16003,7 +16164,7 @@ void CTvMenu::ShowMessage(const CStringW& text)
     SelectObject(canvas.DC(), old);
     canvas.ApplyRoundedAlpha(unit / 3, kPanelAlpha, 255);
     HBITMAP hbm = canvas.Detach();
-    m_pOsd->OsdSetBitmap(kMessageOsdName, hbm, nullptr, 0, (outW - w) / 2, outH * 4 / 100, false, kZOrder + 2, 0, BITMAP_USER_INTERFACE,
+    m_pOsd->OsdSetBitmap(kMessageOsdName, hbm, nullptr, 0, (outW - w) / 2, low ? outH * 70 / 100 : outH * 4 / 100, false, kZOrder + 2, 0, BITMAP_USER_INTERFACE,
                          nullptr, nullptr, nullptr);
     if (m_hbmMessage) {
         DeleteObject(m_hbmMessage);
@@ -16012,7 +16173,39 @@ void CTvMenu::ShowMessage(const CStringW& text)
     if (m_nMessageTimer) {
         KillTimer(nullptr, m_nMessageTimer);
     }
-    m_nMessageTimer = SetTimer(nullptr, 0, 1800, OnMessageTimer);
+    m_nMessageTimer = SetTimer(nullptr, 0, ms, OnMessageTimer);
+}
+
+// VSFilter sits between the decoder and the video renderer, and the HDR information doesn't get past it: the film looks grey.
+// Say so once per file, as soon as it is known what the file is (read in the background).
+void CTvMenu::WatchVsFilterHdr(bool start)
+{
+    if (m_nVsHdrTimer) {
+        KillTimer(nullptr, m_nVsHdrTimer);
+        m_nVsHdrTimer = 0;
+    }
+    if (start && AfxGetAppSettings().bTvMode && m_nLoadedSubRenderer == static_cast<int>(CAppSettings::SubtitleRenderer::VS_FILTER)) {
+        m_nVsHdrSince = GetTickCount64();
+        m_nVsHdrTimer = SetTimer(nullptr, 0, 300, OnVsHdrTimer);
+    }
+}
+
+void CTvMenu::CheckVsFilterHdr()
+{
+    CMainFrame* pMF = AfxGetMainFrame();
+    if (!pMF || pMF->GetLoadState() != MLS::LOADED || GetTickCount64() - m_nVsHdrSince > 30000) {
+        WatchVsFilterHdr(false);
+        return;
+    }
+    m_pMainFrame = pMF;
+    CTvInfo::Prepare(pMF);
+    if (!CTvInfo::IsReady(pMF) || (m_bOpen && m_page != Page::Bar)) {
+        return; // not known yet, or a menu is in the way
+    }
+    WatchVsFilterHdr(false);
+    if (CTvInfo::IsHdr(pMF) && (FindFilter(CLSID_VSFilter, pMF->m_graph.m_pGB) || FindFilter(CLSID_VSFilter2, pMF->m_graph.m_pGB))) {
+        ShowMessage(TvText(L"VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"), 8000, true);
+    }
 }
 
 void CTvMenu::HideMessage()

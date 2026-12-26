@@ -23,6 +23,7 @@
 #include "TvLang.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
+#include "../DSUtil/ISOLang.h"
 #include "../DSUtil/MediaTypeEx.h"
 #include "../Subtitles/RTS.h"
 #include "../Subtitles/VobSubFile.h"
@@ -236,9 +237,128 @@ void CTvTracks::SelectAudio(CMainFrame* pMainFrame, int index)
     pMainFrame->SetAudioTrackIdx(index);
 }
 
+// VSFilter / XySubFilter draw the subtitles: the player has no tracks of its own then
+bool CTvTracks::HasSubtitleFilter(CMainFrame* pMainFrame)
+{
+    if (pMainFrame->GetLoadState() != MLS::LOADED || pMainFrame->m_fAudioOnly || pMainFrame->GetPlaybackMode() != PM_FILE ||
+            !pMainFrame->m_subs.m_pSubStreams.IsEmpty()) {
+        return false;
+    }
+    const auto renderer = AfxGetAppSettings().GetSubtitleRenderer();
+    return pMainFrame->m_subs.m_pDVS || ((renderer == CAppSettings::SubtitleRenderer::VS_FILTER || renderer == CAppSettings::SubtitleRenderer::XY_SUB_FILTER) &&
+                                         CAppSettings::IsSubtitleRendererRegistered(renderer));
+}
+
+// The filter's own list ("languages") has the subtitle files it loaded, then one entry for each connected
+// subtitle pin: that is the stream the splitter sends
+int CTvTracks::FilterFileCount(CMainFrame* pMainFrame)
+{
+    const auto& pDVS = pMainFrame->m_subs.m_pDVS;
+    int count = 0;
+    if (!pDVS || FAILED(pDVS->get_LanguageCount(&count))) {
+        return 0;
+    }
+    if (CComQIPtr<IBaseFilter> pBF = pDVS) {
+        BeginEnumPins(pBF, pEP, pPin) {
+            PIN_DIRECTION dir;
+            CComPtr<IPin> pTo;
+            CMediaType mt;
+            if (SUCCEEDED(pPin->QueryDirection(&dir)) && dir == PINDIR_INPUT && SUCCEEDED(pPin->ConnectedTo(&pTo)) && pTo &&
+                    SUCCEEDED(pPin->ConnectionMediaType(&mt)) && (mt.majortype == MEDIATYPE_Subtitle || mt.majortype == MEDIATYPE_Text)) {
+                count--;
+            }
+        }
+        EndEnumPins;
+    }
+    return std::max(0, count);
+}
+
+// The splitter's streams in the order of CMainFrame::SetupNavStreamSelectSubMenu / OnNavStreamSelectSubMenu
+// (group 2), then the filter's files
+void CTvTracks::GetFilterSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& tracks, bool& subtitlesOn)
+{
+    const auto& pDVS = pMainFrame->m_subs.m_pDVS;
+    bool hidden = false;
+    subtitlesOn = !(pDVS && SUCCEEDED(pDVS->get_HideSubtitles(&hidden)) && hidden);
+    const int files = FilterFileCount(pMainFrame);
+    int selected = 0;
+    if (files > 0) {
+        pDVS->get_SelectedLanguage(&selected);
+    }
+    const bool fileShown = files > 0 && selected < files;
+    const auto& graph = pMainFrame->m_graph;
+    for (IAMStreamSelect* pSS : { graph.m_pSplitterSS.p, graph.m_pOtherSS[0].p, graph.m_pOtherSS[1].p }) {
+        DWORD cStreams = 0;
+        if (!pSS || !tracks.empty() || FAILED(pSS->Count(&cStreams))) {
+            continue;
+        }
+        for (long i = 0; i < static_cast<long>(cStreams); i++) {
+            AM_MEDIA_TYPE* pmt = nullptr;
+            DWORD dwFlags = 0, dwGroup = 0;
+            LCID lcid = 0;
+            CComHeapPtr<WCHAR> pName;
+            if (FAILED(pSS->Info(i, &pmt, &dwFlags, &lcid, &dwGroup, &pName, nullptr, nullptr))) {
+                continue;
+            }
+            if (dwGroup == 2 && pName) {
+                TvTrack t = MakeTrack(static_cast<int>(tracks.size()), lcid, CStringW(pName), SubtitleFormatFromType(pmt), subtitlesOn && dwFlags != 0 && !fileShown);
+                const CStringW source = TvText(L"Embedded");
+                t.detail = t.detail.IsEmpty() ? source : source + L"  -  " + t.detail;
+                t.isVirtual = IsVirtualSubtitle(CStringW(pName));
+                tracks.push_back(t);
+            }
+            if (pmt) {
+                DeleteMediaType(pmt);
+            }
+        }
+    }
+    for (int i = 0; i < files; i++) {
+        CComHeapPtr<WCHAR> pName;
+        pDVS->get_LanguageName(i, &pName);
+        const CStringW name = pName ? CStringW(pName) : CStringW();
+        // the file name's ending, often a language code ("film.pl.srt" = "pl")
+        const LCID lcid = name.GetLength() == 2 ? ISOLang::ISO6391ToLcid(CStringA(name)) : name.GetLength() == 3 ? ISOLang::ISO6392ToLcid(CStringA(name)) : 0;
+        TvTrack t = MakeTrack(static_cast<int>(tracks.size()), lcid, name, L"", subtitlesOn && selected == i);
+        const CStringW source = TvText(L"External file");
+        t.detail = t.detail.IsEmpty() ? source : source + L"  -  " + t.detail;
+        t.external = true;
+        tracks.push_back(t);
+    }
+}
+
+void CTvTracks::SelectFilterSubtitle(CMainFrame* pMainFrame, int index)
+{
+    const auto& pDVS = pMainFrame->m_subs.m_pDVS;
+    std::vector<TvTrack> tracks;
+    bool on = false;
+    GetFilterSubtitles(pMainFrame, tracks, on);
+    if (pDVS) {
+        pDVS->put_HideSubtitles(index < 0);
+    } else if (index < 0) { // the filter isn't loaded for this file: the splitter's "No subtitles"
+        const auto it = std::find_if(tracks.begin(), tracks.end(), [](const TvTrack& t) { return t.isVirtual; });
+        index = it != tracks.end() ? it->index : -1;
+    }
+    if (index < 0 || index >= static_cast<int>(tracks.size())) {
+        return;
+    }
+    const int files = FilterFileCount(pMainFrame), streams = static_cast<int>(tracks.size()) - files;
+    if (index >= streams) {
+        pDVS->put_SelectedLanguage(index - streams);
+        return;
+    }
+    pMainFrame->SendMessage(WM_COMMAND, ID_SUBTITLES_SUBITEM_START + index); // as its entry in the Subtitles menu
+    if (files > 0) {
+        pDVS->put_SelectedLanguage(files); // from a file to the stream
+    }
+}
+
 bool CTvTracks::GetSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& tracks, bool& subtitlesOn)
 {
     tracks.clear();
+    if (HasSubtitleFilter(pMainFrame)) {
+        GetFilterSubtitles(pMainFrame, tracks, subtitlesOn);
+        return true;
+    }
     subtitlesOn = AfxGetAppSettings().fEnableSubtitles;
     if (pMainFrame->GetLoadState() != MLS::LOADED || pMainFrame->m_fAudioOnly || !pMainFrame->m_graph.m_pCAP) {
         return false;
@@ -305,6 +425,10 @@ bool CTvTracks::GetSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& track
 
 void CTvTracks::SelectSubtitle(CMainFrame* pMainFrame, int index)
 {
+    if (HasSubtitleFilter(pMainFrame)) {
+        SelectFilterSubtitle(pMainFrame, index);
+        return;
+    }
     pMainFrame->m_subs.SetSubtitleTrackIdx(index);
 }
 

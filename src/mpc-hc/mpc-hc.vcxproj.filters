@@ -675,6 +675,9 @@
     <ClCompile Include="TvProbe.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
+    <ClCompile Include="TvXyStyle.cpp">
+      <Filter>Main View</Filter>
+    </ClCompile>
     <ClCompile Include="TvScopes.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
@@ -1331,6 +1334,9 @@
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvProbe.h">
+      <Filter>Main View</Filter>
+    </ClInclude>
+    <ClInclude Include="TvXyStyle.h">
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvScopes.h">

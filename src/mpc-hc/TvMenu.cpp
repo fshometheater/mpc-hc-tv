@@ -8615,9 +8615,6 @@ bool CTvMenu::IsCardPlaceRow(const Row& row)
 // A row with a value to choose (not a switch): Left / Right or a click on its arrows step it, OK lists the values
 bool CTvMenu::IsChoiceRow(const Row& row)
 {
-    if (IsCardPlaceRow(row)) {
-        return false;
-    }
     return row.toggle < 0 && (row.kind == RowKind::Option || row.kind == RowKind::VideoRenderer || row.kind == RowKind::MadVrDevice ||
                               row.kind == RowKind::ArrowRow || row.kind == RowKind::LavSetting);
 }
@@ -8631,6 +8628,9 @@ bool CTvMenu::HasChoiceList(const Row& row)
     switch (row.kind) {
         case RowKind::Option: {
             const int n = CTvMode::ChoiceCount(static_cast<TvOpt>(row.data));
+            if (IsCardPlaceRow(row)) {
+                return false; // OK opens the live view instead (Activate)
+            }
             return n > 1 && n <= 40 && !CTvMode::IsRange(static_cast<TvOpt>(row.data));
         }
         case RowKind::LavSetting:
@@ -11511,6 +11511,8 @@ void CTvMenu::RenderPanel()
     } else if (compact) {
         hint.Format(TvFmt(L"%s next setting   OK %s   Back full list"), kArrowUpDown,
                     TvText(m_rows[m_nFocus].toggle >= 0 ? L"on / off" : L"select"));
+    } else if (m_nFocus < count && IsCardPlaceRow(m_rows[m_nFocus])) {
+        hint.Format(TvFmt(L"%s move   OK %s   Back return"), kArrowUpDown, TvText(L"set"));
     } else if (m_nFocus < count && IsChoiceRow(m_rows[m_nFocus]) && m_nListenKey < 0 && m_nKeyEditRow < 0 && m_nMovingItem < 0) {
         hint.Format(HasChoiceList(m_rows[m_nFocus]) ? TvFmt(L"%s move   %s%s change   OK list   Back return") : TvFmt(L"%s move   %s%s change   Back return"),
                     kArrowUpDown, kTriLeft, kTriRight);
@@ -11539,8 +11541,6 @@ void CTvMenu::RenderPanel()
         hint.Format(TvFmt(L"%s move   %s%s show / hide   OK pick up to reorder   Back return"), kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_nFocus < count && m_rows[m_nFocus].kind == RowKind::MadVrSetting && m_rows[m_nFocus].data2 >= 0) {
         hint.Format(TvFmt(L"%s move   OK on / off   %s%s value   Back return"), kArrowUpDown, kTriLeft, kTriRight);
-    } else if (m_nFocus < count && IsCardPlaceRow(m_rows[m_nFocus])) {
-        hint.Format(TvFmt(L"%s move   OK %s   Back return"), kArrowUpDown, TvText(L"set"));
     } else if (m_page == Page::OptionsSection || m_page == Page::SubStyle || (m_page == Page::MadVR && m_nMadVrSub != MvRoot) ||
                (m_page == Page::Lav && m_nFocus < count && m_rows[m_nFocus].kind == RowKind::LavSetting)) {
         hint.Format(TvFmt(L"%s move   %s%s change   Back return"), kArrowUpDown, kTriLeft, kTriRight);

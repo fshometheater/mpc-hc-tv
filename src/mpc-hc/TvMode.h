@@ -78,6 +78,21 @@ enum class TvOpt {
     BackupAsk,       // Backup and restore: choose the file each time (file dialog) instead of Documents\MPC-HC TV\Backups
     ServerReport,    // a Jellyfin / Emby / Plex stream: tell the server what plays, where, and when it stops (see TvMediaServer)
     ServerResume,    // ... and start where the server says it was stopped
+    NextPopup,       // a Jellyfin / Emby episode: offer the next one 0 never, 1 a fixed time before the end, 2 from the last chapter on
+    NextPopupSec,    // ... the fixed time (also for 2 when the file has no fitting last chapter)
+    NextAutoPlay,    // ... and start it at the end by itself, unless "Not now" was picked
+    NextInApp,       // the player closes after another episode than the app started: the app opens that one's page
+    StartInfoSec,    // the info card (title and key facts) at the top when a file starts, this long (0 = never)
+    CardStartPlace,  // ... where and how wide (CardPlace)
+    CardPausePlace,  // the pause screen is the same card, with a place and width of its own
+    CardResolution,  // what the card shows besides the title: these eight
+    CardHdr,
+    CardCodec,
+    CardFps,
+    CardChroma,
+    CardBitrate,
+    CardSound,
+    CardLanguage,
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,
@@ -114,6 +129,16 @@ enum class TvOpt {
     ShapeSubtitleSize,   // through the lens: 0 the player's style keeps its size (squeezed), 1 it grows with the wider picture
     ShapeMenuSize,       // through the lens: 0 the menus keep their size (squeezed), 1 they grow by the shape
     Count
+};
+
+// Where the info card is and how wide: six places, each wide (every text on one line) or narrow (texts go on below)
+struct CardPlace {
+    bool bottom;
+    int column; // 0 left, 1 center, 2 right
+    bool wide;
+    static constexpr int kCount = 12;
+    constexpr int Value() const { return (bottom ? 6 : 0) + column * 2 + (wide ? 1 : 0); }
+    static constexpr CardPlace From(int v) { return { v >= 6, (v % 6) / 2, v % 2 == 1 }; }
 };
 
 // True for the options above that change MPC-HC's subtitle style.

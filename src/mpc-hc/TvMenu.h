@@ -26,6 +26,7 @@
 #include "TvInfo.h"
 #include "TvBackup.h"
 #include "TvShape.h"
+#include "TvMediaServer.h"
 
 // Info > Scopes (waveform, tone curve; TvScopes.cpp) is held back from tv-mode for now: 0 = no Scopes
 // tab and nothing measured. Work on it continues on the feature/tv-scopes branch, where this is 1.
@@ -70,6 +71,10 @@ public:
     void OnCloseMedia();
     void OnPaused(CMainFrame* pMainFrame);      // end of CMainFrame::OnPlayPause (any way of pausing)
     void OnMediaLoaded(CMainFrame* pMainFrame); // end of CMainFrame::OnFilePostOpenmedia
+    // The next episode of a Jellyfin / Emby series (CTvMediaServer::GetNext): a pop-up near the end, started at the end
+    void OnServerTick(CMainFrame* pMainFrame);    // a few times a second while a server's stream plays: time for the pop-up?
+    bool OnPlaybackEnded(CMainFrame* pMainFrame); // start of CMainFrame::DoAfterPlaybackEvent; true = taken care of
+    bool OnSkipToNext(CMainFrame* pMainFrame);    // "next" with no chapter left; true = the next episode opens
     // ID_TV_MENU (toggle bar), ID_TV_AUDIO, ID_TV_SUBTITLES: bindable in Options > Player > Keys.
     void OnCommand(CMainFrame* pMainFrame, UINT nID);
 
@@ -91,7 +96,9 @@ private:
     // ColourPicker: custom accent colour (Hue / Saturation / Lightness bars, remote and mouse)
     enum class Page { None, Bar, MiniSeek, Main, Audio, Subtitles, Options, VideoInfo, AudioInfo, ColourPicker, SubStyle, OptionsSection,
                       MadVR, Lav, Video, Advanced, Chapters, Pause, Scopes,
-                      Quit,     // Quit: Back with nothing open (exit, fullscreen, restart)
+                      NextUp = 100, // near the end of a media server's episode: play the next one? (a number of its own)
+                      CardPlace = 101, // Info card > position: the card itself, moved with the arrows
+                      Quit = Scopes + 1, // Quit: Back with nothing open (exit, fullscreen, restart)
                       BarAdd,   // editing the bar in place: the "+" list (hidden buttons, a separator)
                       Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
                       Choices,  // OK on a setting with several values: the list of them
@@ -562,9 +569,29 @@ private:
     void ArmPauseTimer(int ms);          // pause screen check in ms (0 = stop)
     static void CALLBACK OnPauseTimer(HWND hWnd, UINT msg, UINT_PTR id, DWORD time);
     void CheckPauseScreen();             // paused and quiet long enough: show the pause screen
+    void ShowPauseCard();                // now, whatever the option says
+    void ToggleCard(CMainFrame* pMainFrame); // the "Show the info card" key: paused the pause screen, playing the card for a moment
+    static bool CardOnUp();              // Up shows it while paused (Button / key mapping; on unless taken off)
+    bool IsPaused() const;
     void RenderPauseScreen();
     UINT_PTR m_nPauseTimer = 0;
     POINT m_ptPauseMouse = {};           // cursor (screen) when the pause screen came up
+    enum class NextState { None, Dismissed, Ended }; // Dismissed: not again for this file; Ended: it played to the end, waiting
+    NextState m_nextState = NextState::None;
+    CTvMediaServer::Next m_next;         // what the pop-up offers
+    int m_nNextFocus = 0;                // 0 Play now, 1 Not now
+    RECT m_hitNext[2] = {};              // its buttons (output coordinates)
+    ULONGLONG m_nNextShownAt = 0, m_nNextEndedAt = 0;
+    ULONGLONG m_nNextOfferedAt = 0;      // when it first came up near this end (the bar may have replaced it since)
+    int m_nNextDrawn = -1;               // seconds left as last drawn
+    bool NextAvailable(CMainFrame* pMainFrame, bool byItself);
+    REFERENCE_TIME NextFrom(CMainFrame* pMainFrame); // from where on it is offered
+    int NextSecondsLeft();               // until it starts by itself, -1 = it doesn't
+    bool ShowNext(CMainFrame* pMainFrame);
+    void PlayNext(CMainFrame* pMainFrame, bool finished);
+    void DismissNext();
+    bool HandleNextKey(UINT vk, bool isRepeat);
+    void RenderNext();
     void BarOk();                        // OK on the bar (seek row / focused button)
     void ReleaseOk();                    // OK let go: the press that was waiting to see if it's a hold
     bool m_bOkPending = false;           // OK pressed on the bar, not yet let go or held long enough
@@ -620,6 +647,41 @@ private:
     void ShowMessage(const CStringW& text); // a short message at the top, without opening the menu
     void HideMessage();
     static void CALLBACK OnMessageTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().HideMessage(); }
+    // Video info when a file starts: a card at the top, on its own (it takes no keys; the bar can show at the same time)
+    void BeginStartInfo(CMainFrame* pMainFrame, int seconds); // 0 = not at all
+    void EndStartInfo();
+    void StepStartInfo();
+    bool RenderStartInfo(float fade);
+    // The info card itself, for both: title, pills and small line; paused: also "PAUSED", the time and the seek line
+    void ReadCard(CMainFrame* pMainFrame);
+    HBITMAP DrawCard(int outW, int outH, bool paused, int place, float fade, SIZE& size, int& pad);
+    static POINT CardAt(int place, int outW, int outH, SIZE box, int pad, int above = 0); // above: height kept free at the bottom (the bar)
+    // Info card > position: the card with this film's facts, live; arrows move it, OK changes the width, Back is done
+    void OpenCardPlace(bool paused);
+    void RenderCardPlace();
+    bool HandleCardPlaceKey(UINT vk, bool isRepeat);
+    void MoveCard(int value);
+    void HideCardHint();
+    bool m_bCardPaused = false;          // the pause screen's card is being placed (else the one at the start)
+    int m_nCardRow = 0;                  // the option's row, for Back
+    float m_fCardX = -1.0f, m_fCardY = 0.0f; // where it is now, gliding to its place (-1: not shown yet)
+    ULONGLONG m_nCardMovedAt = 0;        // the last step of that
+    bool m_bCardMoving = false;
+    bool m_bCardHint = false;            // the box with the keys is on screen
+    HBITMAP m_hbmCardHint = nullptr;
+    static void CALLBACK OnStartInfoTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().StepStartInfo(); }
+    UINT_PTR m_nStartInfoTimer = 0;
+    ULONGLONG m_nStartInfoSince = 0;     // waiting for the facts / shown since
+    bool m_bStartInfoShown = false;
+    int m_nStartInfoStay = 0;            // this long, ms
+    bool m_bStartInfoOverBar = false;    // drawn above the bar
+    float m_fStartInfoFade = 0.0f;       // as last drawn
+    SIZE m_startInfoOut = {};
+    CStringW m_strCardTitle, m_strCardLine;
+    CStringW m_strCardSeries, m_strCardEpisode; // an episode's title in two parts, for when the whole doesn't fit on a line
+    std::vector<TvInfoBadge> m_cardBadges;
+    bool m_bCardComplete = false;        // all of it was known when last read
+    HBITMAP m_hbmStartInfo = nullptr;
     UINT_PTR m_nMessageTimer = 0;
     HBITMAP m_hbmMessage = nullptr;
     CComPtr<IMadVROsdServices> m_pMadVr; // the madVR filter when it's the renderer (its settings, info)

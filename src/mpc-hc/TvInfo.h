@@ -41,6 +41,7 @@ struct TvInfoChip {
 struct TvInfoBadge {
     CStringW text;
     int tone = 0; // 0 plain, 1 accent colour, 2 gold (HDR / object audio / lossless)
+    enum class Part { Resolution, Hdr, Codec, Fps, Sound, Language } part = Part::Resolution;
 };
 
 // Collects what the TV info panels show:
@@ -66,11 +67,15 @@ public:
     static void BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoChip>& row1, std::vector<TvInfoChip>& row2);
     // Highlights for the badge line (also in every level)
     static void BuildBadges(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoBadge>& badges);
+    // The info card: its pills, and its small line ("3840 x 2160 . 4:2:0 . 10-bit . 24.5 Mb/s . Dolby TrueHD with Dolby
+    // Atmos"); only what TV options > Info card has on
+    static void BuildCard(CMainFrame* pMainFrame, std::vector<TvInfoBadge>& badges, CStringW& line);
     // "File name . 2 h 12 min" for under the title
     static CStringW FileLine(CMainFrame* pMainFrame);
     // Detail lines below the chips: none for Basic, sections for Extended, everything for Nightmare.
     static void Build(CMainFrame* pMainFrame, Kind kind, int level, std::vector<TvInfoLine>& lines);
-    // The file's title tag, else its name (no folders / extension); for the pause screen
+    // What a Jellyfin / Emby server calls it ("Series . S1 E3 . Title"), else the file's title tag, else its name (no
+    // folders / extension)
     static CStringW MediaTitle(CMainFrame* pMainFrame);
     // The video's HDR metadata as MediaInfo reports it ("" where not known yet / not present)
     static void HdrMetadata(CMainFrame* pMainFrame, CStringW& format, CStringW& maxCll, CStringW& maxFall, CStringW& mastering);

@@ -3068,6 +3068,7 @@ BEGIN
     IDS_TV_SHAPE_CUSTOM3    "TV Mode: Menu Shape Custom 3"
     IDS_TV_SHAPE_CUSTOM4    "TV Mode: Menu Shape Custom 4"
     IDS_TV_SHAPE_NEXT       "TV Mode: Next Menu Shape"
+    IDS_TV_INFOCARD         "TV Mode: Show Info Card"
 END
 
 STRINGTABLE

@@ -37,6 +37,7 @@
 #include "RedirectWaitDlg.h"
 #include "TvMode.h" // TV MODE
 #include "TvBackup.h" // TV MODE
+#include "TvMediaServer.h" // TV MODE
 #include "Struct.h"
 #include "UpdateChecker.h"
 #include "WebServer.h"
@@ -2073,6 +2074,10 @@ BOOL CMPlayerCApp::InitInstance()
 {
     // Remove the working directory from the search path to work around the DLL preloading vulnerability
     SetDllDirectory(_T(""));
+
+    if (CTvMediaServer::RunShowItem()) { // TV MODE: started by a closing player for one request to the media server, no window
+        return FALSE;
+    }
 
     // At this point we have not hooked this function yet so we get the real result
     if (!IsDebuggerPresent()) {

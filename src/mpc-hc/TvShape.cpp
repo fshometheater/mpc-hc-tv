@@ -31,6 +31,9 @@
 UINT_PTR CTvShape::s_timer = 0;
 double CTvShape::s_madVr = 1.0;
 double CTvShape::s_menus = 1.0;
+RECT CTvShape::s_mask = {};
+bool CTvShape::s_inPicture = false;
+bool CTvShape::s_menusArea = false;
 
 namespace
 {
@@ -102,7 +105,50 @@ double CTvShape::ParseStretch(LPCWSTR text)
     return v >= kMin && v <= kMax ? v : 0.0;
 }
 
-// madVR's lens setting can change while a film plays (its settings window, a profile), and nothing tells the player: it is
+bool CTvShape::HasArea()
+{
+    return HasMask() || CTvMode::Get(TvOpt::MenuArea) == AreaPicture;
+}
+
+RECT CTvShape::OpenArea(const RECT& output)
+{
+    CMainFrame* pMainFrame = AfxGetMainFrame();
+    const HWND video = pMainFrame && pMainFrame->m_pVideoWnd ? pMainFrame->m_pVideoWnd->GetSafeHwnd() : nullptr;
+    // not from `output`: with "move OSD into active video area" madVR calls the picture the whole output
+    CRect screen;
+    if (!video || !GetClientRect(video, &screen) || screen.IsRectEmpty()) {
+        return output;
+    }
+    CRect area(screen);
+    // Nothing sensible left (borders for another resolution, a picture zoomed to a strip): better there than no menu
+    auto stayIn = [&](const CRect& part) {
+        CRect rest;
+        if (rest.IntersectRect(area, part) && rest.Width() * 4 >= screen.Width() && rest.Height() * 4 >= screen.Height()) {
+            area = rest;
+        }
+    };
+    // madVR only masks in fullscreen, counted from the edges of the display (also while the player's own controls take a part)
+    const bool masked = HasMask() && pMainFrame->IsFullScreenMode();
+    MONITORINFO mi = { sizeof(mi) };
+    if (masked && GetMonitorInfo(MonitorFromWindow(video, MONITOR_DEFAULTTONEAREST), &mi)) {
+        CRect open(mi.rcMonitor);
+        open.DeflateRect(&s_mask);
+        MapWindowPoints(nullptr, video, reinterpret_cast<POINT*>(&open), 2);
+        stayIn(open);
+    }
+    const int choice = CTvMode::Get(TvOpt::MenuArea);
+    if (choice == AreaPicture || (choice == AreaAuto && masked && s_inPicture)) {
+        if (CComPtr<ISubPicAllocatorPresenter> pCAP = pMainFrame->Graph().m_pCAP) {
+            CRect window, picture;
+            pCAP->GetPosition(&window, &picture);
+            if (!picture.IsRectEmpty()) {
+                stayIn(picture);
+            }
+        }
+    }
+    return area;
+}
+// madVR's lens setting and masking can change while a film plays (its settings window, a profile), and nothing tells the player: it is
 // looked up twice a second
 void CTvShape::OnMediaLoaded(CMainFrame* /*pMainFrame*/)
 {
@@ -123,6 +169,8 @@ void CTvShape::OnCloseMedia()
 void CALLBACK CTvShape::OnTimer(HWND, UINT, UINT_PTR, DWORD)
 {
     s_madVr = AfxGetAppSettings().bTvMode && CTvMode::Get(TvOpt::MenuShape) == Auto ? CTvMenu::Instance().MadVrLensFactor() : 1.0;
+    s_inPicture = false;
+    s_mask = AfxGetAppSettings().bTvMode ? CTvMenu::Instance().MadVrMask(s_inPicture) : RECT {};
     Apply();
 }
 
@@ -140,8 +188,9 @@ void CTvShape::Apply()
             }
         }
     }
-    if (s_menus != Factor()) {
+    if (s_menus != Factor() || s_menusArea != HasArea()) {
         s_menus = Factor();
+        s_menusArea = HasArea();
         CTvMenu::Instance().OnShapeChanged();
     }
 }
@@ -278,6 +327,13 @@ STDMETHODIMP CTvShapeOsd::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP rig
     if (!name) {
         return E_INVALIDARG;
     }
+    if (m_inArea) {
+        flags |= BITMAP_MASKING_AWARE; // or madVR squeezes it into the open part a second time
+    }
+    if (m_factor == 1.0) { // only moved into the area
+        return m_target->OsdSetBitmap(name, leftEye, rightEye, colorKey, posX + m_offset.x, posY + m_offset.y, posRelativeToVideoRect, zOrder,
+                                      duration, flags, callback, callbackContext, reserved);
+    }
     HBITMAP squeezed = nullptr;
     int x = 0;
     if (leftEye) {
@@ -286,8 +342,8 @@ STDMETHODIMP CTvShapeOsd::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP rig
             return E_INVALIDARG;
         }
     }
-    const HRESULT hr = m_target->OsdSetBitmap(name, squeezed, rightEye, colorKey, x, posY, posRelativeToVideoRect, zOrder, duration,
-                                              flags, callback, callbackContext, reserved);
+    const HRESULT hr = m_target->OsdSetBitmap(name, squeezed, rightEye, colorKey, x + m_offset.x, posY + m_offset.y, posRelativeToVideoRect,
+                                              zOrder, duration, flags, callback, callbackContext, reserved);
     auto& kept = m_shown[name];
     if (kept.second) {
         DeleteObject(kept.second);
@@ -300,6 +356,11 @@ STDMETHODIMP CTvShapeOsd::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP rig
 STDMETHODIMP CTvShapeOsd::OsdGetVideoRects(RECT* fullOutputRect, RECT* activeVideoRect)
 {
     const HRESULT hr = m_target->OsdGetVideoRects(fullOutputRect, activeVideoRect);
+    if (SUCCEEDED(hr) && fullOutputRect) {
+        const RECT open = m_inArea ? CTvShape::OpenArea(*fullOutputRect) : *fullOutputRect;
+        m_offset = { open.left - fullOutputRect->left, open.top - fullOutputRect->top };
+        *fullOutputRect = open;
+    }
     if (SUCCEEDED(hr)) {
         for (RECT* r : { fullOutputRect, activeVideoRect }) {
             if (r) {

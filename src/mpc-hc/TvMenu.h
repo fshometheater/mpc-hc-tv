@@ -657,6 +657,7 @@ private:
     void RenderPauseScreen();
     UINT_PTR m_nPauseTimer = 0;
     ULONGLONG m_nPausedAt = 0;
+    bool m_bBarByPause = false;          // pausing brought up the bar
     POINT m_ptPauseMouse = {};           // cursor (screen) when the pause screen came up
     enum class NextState { None, Dismissed, Ended }; // Dismissed: not again for this file; Ended: it played to the end, waiting
     NextState m_nextState = NextState::None;

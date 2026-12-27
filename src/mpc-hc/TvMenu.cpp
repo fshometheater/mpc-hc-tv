@@ -6874,12 +6874,15 @@ void CTvMenu::OnPaused(CMainFrame* pMainFrame)
     }
     m_pMainFrame = pMainFrame;
     m_nLastInput = m_nPausedAt = GetTickCount64(); // the pause screen counts from here
+    m_bBarByPause = false;
     if (PauseScreenMs() == 1 && !m_bOpen) {
         ShowPauseCard(); // right away; an open bar stays until it is closed or its time is up
         return;
     }
     if (!m_bOpen && CTvMode::IsOn(TvOpt::ShowOnPause)) {
         Open(pMainFrame, Page::Bar, Page::None); // stays up while paused
+        m_nPausedAt = m_nLastInput; // (no key yet: the pause screen's own time counts)
+        m_bBarByPause = true;
     }
     ArmPauseTimer(PauseScreenMs());
 }
@@ -6916,8 +6919,8 @@ void CTvMenu::CheckPauseScreen()
         return;
     }
     // after a key at least 3 s: the bar stays usable, and a card put away doesn't come straight back
-    // (the bar: as long as it stays while playing)
-    const bool bar = m_bOpen && m_page == Page::Bar;
+    // (a bar that was open already or is being used: as long as it stays while playing)
+    const bool bar = m_bOpen && m_page == Page::Bar && !(m_bBarByPause && m_nLastInput <= m_nPausedAt);
     const ULONGLONG need = bar ? std::max(delay, CTvMode::Get(TvOpt::BarHideSec) * 1000) : m_nLastInput > m_nPausedAt ? std::max(delay, 3000) : delay;
     const ULONGLONG idle = GetTickCount64() - m_nLastInput;
     if ((bar || !atOnce) && idle + 50 < need) {

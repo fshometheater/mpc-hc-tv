@@ -4900,7 +4900,7 @@ msgid "Up (paused)"
 msgstr "Վեր (դադար)"
 
 msgid "OK to set"
-msgstr "OK՝ կարգավորելու համար"
+msgstr "OK՝ կարգավորել"
 
 msgid "set"
 msgstr "կարգավորել"
@@ -4909,7 +4909,7 @@ msgid "Nothing to show"
 msgstr "Ցուցադրելու բան չկա"
 
 msgid "Info card"
-msgstr "Տեղեկատու քարտ"
+msgstr "Ինֆոքարտ"
 
 msgid "While paused"
 msgstr "Դադարի ժամանակ"
@@ -4942,16 +4942,16 @@ msgid "Narrow"
 msgstr "Նեղ"
 
 msgid "Show the info card"
-msgstr "Ցույց տալ տեղեկատու քարտը"
+msgstr "Ինֆոքարտ"
 
 msgid "Show the pause card"
-msgstr "Ցույց տալ դադարի քարտը"
+msgstr "Դադարի քարտ"
 
 msgid "Only paused"
-msgstr "Միայն դադարի ժամանակ"
+msgstr "Միայն դադարին"
 
 msgid "Also playing"
-msgstr "Նաև նվագարկելիս"
+msgstr "Միշտ"
 
 msgid "Show it for"
 msgstr "Ցույց տալու տևողությունը"

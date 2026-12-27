@@ -4942,16 +4942,16 @@ msgid "Narrow"
 msgstr "Estreita"
 
 msgid "Show the info card"
-msgstr "Amosar a ficha de información"
+msgstr "Amosar ficha de info"
 
 msgid "Show the pause card"
-msgstr "Amosar a ficha de pausa"
+msgstr "Amosar ficha de pausa"
 
 msgid "Only paused"
 msgstr "Só en pausa"
 
 msgid "Also playing"
-msgstr "Tamén ao reproducir"
+msgstr "Sempre"
 
 msgid "Show it for"
 msgstr "Amosar durante"

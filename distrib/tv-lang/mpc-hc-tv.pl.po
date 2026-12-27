@@ -4942,7 +4942,7 @@ msgid "Narrow"
 msgstr "Wąska"
 
 msgid "Show the info card"
-msgstr "Pokaż kartę informacyjną"
+msgstr "Pokaż kartę info"
 
 msgid "Show the pause card"
 msgstr "Pokaż kartę pauzy"
@@ -4951,7 +4951,7 @@ msgid "Only paused"
 msgstr "Tylko w pauzie"
 
 msgid "Also playing"
-msgstr "Także przy odtwarzaniu"
+msgstr "Zawsze"
 
 msgid "Show it for"
 msgstr "Pokazuj przez"

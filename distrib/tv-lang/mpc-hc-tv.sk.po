@@ -4942,7 +4942,7 @@ msgid "Narrow"
 msgstr "Úzka"
 
 msgid "Show the info card"
-msgstr "Zobraziť informačnú kartu"
+msgstr "Zobraziť info kartu"
 
 msgid "Show the pause card"
 msgstr "Zobraziť kartu pozastavenia"
@@ -4951,7 +4951,7 @@ msgid "Only paused"
 msgstr "Len pri pauze"
 
 msgid "Also playing"
-msgstr "Aj pri prehrávaní"
+msgstr "Vždy"
 
 msgid "Show it for"
 msgstr "Zobraziť počas"

@@ -4942,16 +4942,16 @@ msgid "Narrow"
 msgstr "Уска"
 
 msgid "Show the info card"
-msgstr "Прикажи инфо картицу"
+msgstr "Инфо картица"
 
 msgid "Show the pause card"
-msgstr "Прикажи картицу паузе"
+msgstr "Картица паузе"
 
 msgid "Only paused"
 msgstr "Само у паузи"
 
 msgid "Also playing"
-msgstr "И при репродукцији"
+msgstr "Увек"
 
 msgid "Show it for"
 msgstr "Приказуј"

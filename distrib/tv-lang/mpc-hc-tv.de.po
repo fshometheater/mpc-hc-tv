@@ -4897,7 +4897,7 @@ msgid "Internal"
 msgstr "Intern"
 
 msgid "Up (paused)"
-msgstr "Hoch (Pause)"
+msgstr "Oben (Pause)"
 
 msgid "OK to set"
 msgstr "OK zum Einstellen"

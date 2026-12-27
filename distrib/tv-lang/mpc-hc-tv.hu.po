@@ -4942,16 +4942,16 @@ msgid "Narrow"
 msgstr "Keskeny"
 
 msgid "Show the info card"
-msgstr "Infókártya megjelenítése"
+msgstr "Infókártya mutatása"
 
 msgid "Show the pause card"
-msgstr "Szünetkártya megjelenítése"
+msgstr "Szünetkártya mutatása"
 
 msgid "Only paused"
 msgstr "Csak szünetben"
 
 msgid "Also playing"
-msgstr "Lejátszáskor is"
+msgstr "Mindig"
 
 msgid "Show it for"
 msgstr "Megjelenítés ideje"

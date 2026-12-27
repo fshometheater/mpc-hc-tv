@@ -320,7 +320,10 @@ namespace
             case TvOpt::CardStartPlace:
             case TvOpt::CardPausePlace: {
                 const CardPlace place = CardPlace::From(std::clamp(v, 0, CardPlace::kCount - 1));
-                return CStringW(TvText(kCardPlaceNames[(place.bottom ? 3 : 0) + place.column])) + L", " + TvText(place.wide ? L"wide" : L"narrow");
+                CStringW width = TvText(place.wide ? L"Wide" : L"Narrow");
+                CharLowerBuffW(width.GetBuffer(), 1);
+                width.ReleaseBuffer();
+                return CStringW(TvText(kCardPlaceNames[(place.bottom ? 3 : 0) + place.column])) + L", " + width;
             }
             case TvOpt::ClockFormat:
                 return pick(kClockNames, _countof(kClockNames));

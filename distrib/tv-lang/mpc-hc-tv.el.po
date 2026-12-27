@@ -4942,16 +4942,16 @@ msgid "Narrow"
 msgstr "Στενή"
 
 msgid "Show the info card"
-msgstr "Εμφάνιση της κάρτας πληροφοριών"
+msgstr "Κάρτα πληροφοριών"
 
 msgid "Show the pause card"
-msgstr "Εμφάνιση της κάρτας παύσης"
+msgstr "Κάρτα παύσης"
 
 msgid "Only paused"
-msgstr "Μόνο σε παύση"
+msgstr "Σε παύση"
 
 msgid "Also playing"
-msgstr "Και στην αναπαραγωγή"
+msgstr "Πάντα"
 
 msgid "Show it for"
 msgstr "Εμφάνιση για"

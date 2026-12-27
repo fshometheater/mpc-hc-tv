@@ -57,6 +57,7 @@ namespace
     constexpr char kShapeTestOsdName[] = "MPC-HC.TvShapeTest";
     constexpr char kMessageOsdName[] = "MPC-HC.TvMessage";
 constexpr char kStartInfoOsdName[] = "MPC-HC.TvStartInfo";
+constexpr char kNextBarOsdName[] = "MPC-HC.TvNextOverBar";
     constexpr char kCardHintOsdName[] = "MPC-HC.TvCardHint";
 constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
     constexpr int kZOrder = 1000;            // above madVR's own OSD elements
@@ -893,7 +894,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         // the player around the bar: starting, pausing, the end of a file, Back; partly MPC-HC's own settings
         { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen,
                        TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction, TvOpt::ServerReport, TvOpt::ServerResume,
-                       TvOpt::NextPopup, TvOpt::NextPopupSec, TvOpt::NextAutoPlay, TvOpt::NextInApp },
+                       TvOpt::NextPopup, TvOpt::NextPopupSec, TvOpt::NextAutoPlay, TvOpt::NextOverBar, TvOpt::NextInApp },
           false, false, L"\xE714", { { 0, L"Starting" }, { 3, L"At the end of a file" }, { 5, L"Keys" },
                                      { 6, L"Jellyfin / Emby / Plex streams" } } },
         // the card with the title and key facts: when a file starts, and as the pause screen; where it is and what it shows are
@@ -964,7 +965,8 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::StartInfoOn: return L"A card with the title, resolution, HDR and sound at the start";
             case TvOpt::StartInfoSec: return L"How long the card stays";
             case TvOpt::NextPopup: return L"Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself";
-            case TvOpt::NextPopupSec: return L"For the fixed time, and for files without a last chapter of up to 5 minutes";
+            case TvOpt::NextPopupSec: return L"For the fixed time, and for files without a last chapter of up to 2 minutes";
+            case TvOpt::NextOverBar: return L"The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides";
             case TvOpt::NextInApp: return L"Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page";
             case TvOpt::NextAutoPlay: return L"The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice";
             case TvOpt::LaunchFullscreen: return L"Files open in fullscreen";
@@ -7100,6 +7102,8 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     WatchVsFilterHdr(true);
     m_bMadVrLooked = false;
     m_nextState = NextState::None;
+    m_nNextWantedUntil = 0;
+    m_rtNextRefused = m_rtNextNotBefore = 0;
     m_nNextOfferedAt = 0;
     CTvShape::OnMediaLoaded(pMainFrame); // an anamorphic lens: the subtitles' shape too, so from the start
     if (AfxGetAppSettings().bTvMode) {
@@ -7133,6 +7137,7 @@ void CTvMenu::OnCloseMedia()
     RemoveNow();
     HideMessage();
     EndStartInfo();
+    EndNextOverBar();
     m_pOsd.Release();
     m_pShapeOsd.Release();
     m_pSubShapeOsd.Release();
@@ -7337,6 +7342,11 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
 
 bool CTvMenu::HandleBarKey(UINT vk, bool isRepeat)
 {
+    if (m_nNextBarHover >= 0) { // the keys are used: nothing stays lit under the mouse on the card above
+        m_nNextBarHover = -1;
+        GetCursorPos(&m_ptNextMouse);
+        UpdateNextOverBar();
+    }
     switch (vk) {
         case VK_UP:
             if (m_nBarRow == 1 && m_barButton == BarButton::Volume) {
@@ -7346,6 +7356,9 @@ bool CTvMenu::HandleBarKey(UINT vk, bool isRepeat)
             } else if (m_nBarRow == 1) {
                 m_nBarRow = 0;
                 Render();
+            } else if (!isRepeat && m_bNextBar) {
+                FinishSeek();
+                ShowNext(m_pMainFrame); // on to the next episode card above
             } else if (!isRepeat) {
                 FinishSeek();
                 if (ArrowAction(4) == kActPass && UpShowsCard()) {
@@ -7570,10 +7583,46 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
         }
     }
 
+    // The same card above the control bar: its buttons; a click elsewhere on it does nothing
+    if (m_bNextBar && m_bOpen && m_page == Page::Bar && !m_bDragSeek && !m_bDragVolume &&
+        (msg == WM_MOUSEMOVE || msg == WM_LBUTTONDOWN || msg == WM_LBUTTONDBLCLK)) {
+        POINT pt = {};
+        const bool on = ToOutput(pMsg, pt) && PtInRect(&m_rcNextBar, pt);
+        const int hit = !on ? -1 : PtInRect(&m_hitNext[0], pt) ? 0 : PtInRect(&m_hitNext[1], pt) ? 1 : -1;
+        if (msg == WM_MOUSEMOVE) {
+            POINT at = {};
+            GetCursorPos(&at);
+            // (not a pointer that only rests there: it would look like a second selection)
+            if (hit != m_nNextBarHover && (hit < 0 || abs(at.x - m_ptNextMouse.x) + abs(at.y - m_ptNextMouse.y) > 3)) {
+                m_ptNextMouse = at;
+                m_nNextBarHover = hit;
+                UpdateNextOverBar();
+            }
+        } else if (on) {
+            m_nLastInput = GetTickCount64();
+            m_bSwallowLUp = true;
+            if (hit == 0) {
+                PlayNext(pMainFrame, true);
+            } else if (hit == 1) {
+                RefuseNext(); // the bar stays
+                UpdateNextOverBar();
+            }
+            return true;
+        }
+    }
+
     // Next episode pop-up: its two buttons (right-click = Not now); elsewhere the mouse works on the film as usual
     if (m_bOpen && m_page == Page::NextUp && (msg == WM_MOUSEMOVE || msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN || msg == WM_MOUSEWHEEL)) {
         POINT pt = {};
         const int hit = !ToOutput(pMsg, pt) ? -1 : PtInRect(&m_hitNext[0], pt) ? 0 : PtInRect(&m_hitNext[1], pt) ? 1 : -1;
+        if (msg == WM_MOUSEMOVE) { // (Windows sends moves for a still pointer too)
+            POINT at = {};
+            GetCursorPos(&at);
+            if (abs(at.x - m_ptNextMouse.x) + abs(at.y - m_ptNextMouse.y) <= 3) {
+                return false;
+            }
+            m_ptNextMouse = at;
+        }
         if (msg == WM_MOUSEMOVE && hit >= 0 && hit != m_nNextFocus) {
             m_nNextFocus = hit;
             RequestRender();
@@ -8252,6 +8301,9 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_nDragSlider = -1;
     m_bSliderHover = false;
     m_page = page;
+    if (m_bNextBar) {
+        UpdateNextOverBar(); // the bar went: so does the card above it
+    }
     if (page != Page::Scopes) {
         CTvScopes::Stop(); // the scopes only measure while their page is open
     }
@@ -9488,7 +9540,7 @@ void CTvMenu::BuildRowsContent()
                         (opt == TvOpt::StartInfoSec && !CTvMode::IsOn(TvOpt::StartInfoOn)) ||
                         (opt == TvOpt::PauseScreen && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off (its key still shows it)
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept
-                        ((opt == TvOpt::NextAutoPlay || opt == TvOpt::NextPopupSec) && !CTvMode::IsOn(TvOpt::NextPopup)) || // no pop-up: nothing starts
+                        ((opt == TvOpt::NextAutoPlay || opt == TvOpt::NextPopupSec || opt == TvOpt::NextOverBar) && !CTvMode::IsOn(TvOpt::NextPopup)) || // no pop-up: nothing starts
                         (opt == TvOpt::WrapWhileHeld &&!CTvMode::IsOn(TvOpt::WrapAround)) ||   // no wrapping at all
                         (opt == TvOpt::ShapeSubtitleSize && !CTvMode::IsOn(TvOpt::ShapeSubtitles))) { // the subtitles keep their shape
                         r.faded = true;
@@ -16094,9 +16146,9 @@ bool CTvMenu::NextAvailable(CMainFrame* pMainFrame, bool byItself)
     if (!s.bTvMode || !pMainFrame || pMainFrame->GetLoadState() != MLS::LOADED || pMainFrame->m_wndPlaylistBar.GetCount() > 1) {
         return false; // the user's own playlist goes first
     }
-    // something else was asked for after this file: repeat, or once (standby, shut down, do nothing ...). "Close" and "next
-    // file" only say what comes after the last one
-    if (byItself && (s.fLoopForever || (s.nCLSwitches & CLSW_AFTERPLAYBACK_MASK & ~(CLSW_CLOSE | CLSW_PLAYNEXT)))) {
+    // something else was asked for once after this file (standby, shut down, do nothing ...). "Close" and "next file" only say
+    // what comes after the last one; "repeat" leaves the choice, see NextSecondsLeft
+    if (byItself && (s.nCLSwitches & CLSW_AFTERPLAYBACK_MASK & ~(CLSW_CLOSE | CLSW_PLAYNEXT))) {
         return false;
     }
     return CTvMediaServer::Instance().GetNext(m_next);
@@ -16104,8 +16156,9 @@ bool CTvMenu::NextAvailable(CMainFrame* pMainFrame, bool byItself)
 
 int CTvMenu::NextSecondsLeft()
 {
-    if (!CTvMode::IsOn(TvOpt::NextAutoPlay)) {
-        return -1;
+    const CAppSettings& s = AfxGetAppSettings();
+    if (!CTvMode::IsOn(TvOpt::NextAutoPlay) || (s.fLoopForever && !(s.nCLSwitches & CLSW_AFTERPLAYBACK_MASK))) {
+        return -1; // (repeat: the file starts again unless the next one is picked; with "/close" and the like it doesn't repeat)
     }
     if (m_nextState == NextState::Ended) {
         return std::max(0, kNextAfterEndSec - static_cast<int>((GetTickCount64() - m_nNextEndedAt) / 1000));
@@ -16118,6 +16171,7 @@ bool CTvMenu::ShowNext(CMainFrame* pMainFrame)
 {
     m_nNextFocus = 0;
     m_nNextShownAt = GetTickCount64();
+    GetCursorPos(&m_ptNextMouse);
     if (!m_nNextOfferedAt) {
         m_nNextOfferedAt = m_nNextShownAt;
     }
@@ -16146,7 +16200,7 @@ REFERENCE_TIME CTvMenu::NextFrom(CMainFrame* pMainFrame)
             if (left < 10 * kSecond) {
                 continue; // only marks the end
             }
-            if (left <= 5 * 60 * kSecond && left <= dur / 2) {
+            if (left <= 2 * 60 * kSecond && left <= dur / 2) {
                 return chapters[i].rt;
             }
             break;
@@ -16157,6 +16211,17 @@ REFERENCE_TIME CTvMenu::NextFrom(CMainFrame* pMainFrame)
 
 void CTvMenu::OnServerTick(CMainFrame* pMainFrame)
 {
+    UpdateNextOverBar();
+    if (m_nNextWantedUntil && pMainFrame) {
+        if (NextAvailable(pMainFrame, false)) {
+            m_nNextWantedUntil = 0;
+            PlayNext(pMainFrame, false);
+            return;
+        }
+        if (GetTickCount64() > m_nNextWantedUntil || !CTvMediaServer::Instance().NextPending()) {
+            m_nNextWantedUntil = 0;
+        }
+    }
     if (!AfxGetAppSettings().bTvMode || !pMainFrame || !CTvMode::IsOn(TvOpt::NextPopup)) {
         return;
     }
@@ -16166,11 +16231,17 @@ void CTvMenu::OnServerTick(CMainFrame* pMainFrame)
     }
     if (m_nextState == NextState::Dismissed && pos < from - 5 * kSecond) {
         m_nextState = NextState::None; // moved back into the episode: ask again at the end
+        m_rtNextNotBefore = 0;
+    } else if (m_nextState == NextState::Dismissed && pos < m_rtNextRefused - 5 * kSecond) {
+        m_nextState = NextState::None; // back a little: not at once, but when it gets there again
+        m_rtNextNotBefore = std::min(m_rtNextRefused, dur - 10 * kSecond);
+    } else if (pos < from - 5 * kSecond) {
+        m_rtNextNotBefore = 0;
     }
     if (pos < from - 5 * kSecond) {
         m_nNextOfferedAt = 0;
     }
-    if (m_nextState == NextState::None && !m_bOpen && pos >= from && pMainFrame->GetMediaState() == State_Running &&
+    if (m_nextState == NextState::None && !m_bOpen && pos >= std::max(from, m_rtNextNotBefore) && pMainFrame->GetMediaState() == State_Running &&
             NextAvailable(pMainFrame, true)) {
         ShowNext(pMainFrame);
     }
@@ -16186,12 +16257,13 @@ bool CTvMenu::OnPlaybackEnded(CMainFrame* pMainFrame)
     }
     // it was up long enough to say no; after a jump close to the end it stays for the rest of the ten seconds
     const ULONGLONG now = GetTickCount64();
-    if (m_bOpen && m_page == Page::NextUp && CTvMode::IsOn(TvOpt::NextAutoPlay) && now - m_nNextOfferedAt >= kNextAfterEndSec * 1000) {
+    const bool showing = m_bOpen && (m_page == Page::NextUp || (m_page == Page::Bar && m_bNextBar));
+    if (showing && CTvMode::IsOn(TvOpt::NextAutoPlay) && now - m_nNextOfferedAt >= kNextAfterEndSec * 1000) {
         PlayNext(pMainFrame, true);
         return true;
     }
     m_nextState = NextState::Ended;
-    m_nNextEndedAt = m_bOpen && m_page == Page::NextUp ? m_nNextOfferedAt : now;
+    m_nNextEndedAt = showing ? m_nNextOfferedAt : now;
     if (!(m_bOpen && m_page == Page::NextUp) && !ShowNext(pMainFrame)) {
         m_nextState = NextState::Dismissed; // nothing to draw on
         return false;
@@ -16207,6 +16279,12 @@ bool CTvMenu::OnPlaybackEnded(CMainFrame* pMainFrame)
 bool CTvMenu::OnSkipToNext(CMainFrame* pMainFrame)
 {
     if (!NextAvailable(pMainFrame, false)) {
+        if (pMainFrame && pMainFrame->GetLoadState() == MLS::LOADED && pMainFrame->m_wndPlaylistBar.GetCount() <= 1 &&
+                CTvMediaServer::Instance().NextPending()) { // instead of starting this one again
+            CTvMediaServer::Instance().AskNextNow();
+            m_nNextWantedUntil = GetTickCount64() + 20000;
+            return true;
+        }
         return false;
     }
     PlayNext(pMainFrame, false); // the server decides from the position whether this one counts as watched
@@ -16237,10 +16315,16 @@ void CTvMenu::PlayNext(CMainFrame* pMainFrame, bool finished)
     pMainFrame->PostMessage(WM_MPC_OPENCURPLAYLIST, 0, 0);
 }
 
+void CTvMenu::RefuseNext()
+{
+    m_rtNextRefused = m_nextState == NextState::Ended ? m_pMainFrame->GetDur() : m_pMainFrame->GetPos();
+    m_nextState = NextState::Dismissed;
+}
+
 void CTvMenu::DismissNext()
 {
     const bool ended = m_nextState == NextState::Ended;
-    m_nextState = NextState::Dismissed;
+    RefuseNext();
     Close();
     if (ended) {
         m_pMainFrame->DoAfterPlaybackEvent(); // what would have happened at the end
@@ -16275,9 +16359,20 @@ bool CTvMenu::HandleNextKey(UINT vk, bool isRepeat)
         case VK_UP:
         case VK_DOWN:
             if (!isRepeat && m_nextState != NextState::Ended) {
-                m_nBarRow = 1; // the bar; the card is back once it hides
-                m_barButton = BarButton::PlayPause;
+                // the bar, on the seek line right below the card; Down goes on to the button nearest to where it was
+                const int x = (m_hitNext[m_nNextFocus].left + m_hitNext[m_nNextFocus].right) / 2;
                 ShowPage(Page::Bar, 0);
+                m_nBarRow = 0;
+                m_barButton = BarButton::PlayPause;
+                int nearest = INT_MAX;
+                for (const auto& b : m_hitButtons) {
+                    if (abs(b.center.x - x) < nearest) {
+                        nearest = abs(b.center.x - x);
+                        m_barButton = b.id;
+                    }
+                }
+                m_buttonFade.valid = false;
+                Render();
             }
             return true;
         default:
@@ -16292,7 +16387,138 @@ void CTvMenu::RenderNext()
     const int outH = m_outRect.bottom - m_outRect.top;
     m_lastOutput = { outW, outH };
     m_nNextDrawn = NextSecondsLeft();
+    SIZE box = {};
+    RECT buttons[2];
+    HBITMAP hbm = DrawNext(outW, outH, m_nNextFocus, std::clamp(m_fFade, 0.0f, 1.0f), box, buttons);
+    if (!hbm) {
+        return;
+    }
+    const int unit = std::max(12, static_cast<int>(outH / 22.0f * 0.55f * Scale(TvOpt::MenuTextPct)));
+    const int boxX = outW - box.cx - std::max(unit / 2 * 2, outW / 24);
+    const int boxY = outH - box.cy - outH * 8 / 100;
+    m_elemRect = { boxX, boxY, boxX + box.cx, boxY + box.cy };
+    for (int i = 0; i < 2; i++) {
+        m_hitNext[i] = buttons[i];
+        OffsetRect(&m_hitNext[i], boxX, boxY);
+    }
+    m_hitButtons.clear();
+    m_hitRowsVisible = 0;
+    m_hitSeekX1 = m_hitSeekX0 = 0;
+    m_pOsd->OsdSetBitmap(kOsdName, hbm, nullptr, 0, boxX, boxY + std::min(unit, SlideOffset(outH * 2 / 100)), false, kZOrder, 0,
+                         BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
+    if (m_hbmMenu) {
+        DeleteObject(m_hbmMenu);
+    }
+    m_hbmMenu = hbm;
+    m_shown[ElemMenu].valid = false; // drawn the older way (no kept drawing)
+}
 
+bool CTvMenu::NextOverBar()
+{
+    CMainFrame* pMF = m_pMainFrame;
+    // also while the bar fades out: the pop-up proper takes over then
+    if (!pMF || !CTvMode::IsOn(TvOpt::NextPopup) || !CTvMode::IsOn(TvOpt::NextOverBar) || m_nextState != NextState::None ||
+        m_page != Page::Bar || m_bBarEdit || !(m_bOpen || m_fFade > 0.0f) || !m_pOsd || pMF->GetLoadState() != MLS::LOADED) {
+        return false;
+    }
+    const REFERENCE_TIME dur = pMF->GetDur(), from = NextFrom(pMF);
+    return dur > 0 && from >= dur / 3 && pMF->GetPos() >= std::max(from, m_rtNextNotBefore) && NextAvailable(pMF, true);
+}
+
+void CTvMenu::UpdateNextOverBar()
+{
+    const bool show = NextOverBar();
+    if (!show && !m_bNextBar && !m_hbmNextBar) {
+        return;
+    }
+    const ULONGLONG now = GetTickCount64();
+    if (show != m_bNextBar) {
+        m_bNextBar = show;
+        m_nNextBarAt = now;
+        m_nNextBarHover = -1;
+        GetCursorPos(&m_ptNextMouse);
+        if (show && !m_nNextOfferedAt) {
+            m_nNextOfferedAt = now;
+        }
+        if (!m_nNextBarTimer) {
+            m_nNextBarTimer = SetTimer(nullptr, 0, 16, OnNextBarTimer);
+        }
+    }
+    const float ms = (show ? 120.0f : 160.0f) * CTvMode::AnimScale(); // as the menus
+    const float step = ms <= 0.0f ? 1.0f : (now - m_nNextBarAt + 1) / ms;
+    m_nNextBarAt = now;
+    const float fade = std::clamp(m_fNextBar + (show ? step : -step), 0.0f, 1.0f);
+    if (!show && fade <= 0.0f) {
+        EndNextOverBar();
+        return;
+    }
+    if (show && fade >= 1.0f && m_nNextBarTimer) {
+        KillTimer(nullptr, m_nNextBarTimer); // the ticks are enough for the seconds
+        m_nNextBarTimer = 0;
+    }
+    if (!m_pOsd) {
+        EndNextOverBar();
+        return;
+    }
+    const RECT out = GetOutputRect(m_pOsd);
+    const int outW = out.right - out.left, outH = out.bottom - out.top;
+    const int left = show ? NextSecondsLeft() : m_nNextBarLeft;
+    if (m_hbmNextBar && fade == m_fNextBar && left == m_nNextBarLeft && m_nNextBarHover == m_nNextBarHoverDrawn && outW == m_nextBarOut.cx && outH == m_nextBarOut.cy) {
+        return;
+    }
+    m_fNextBar = fade;
+    m_nNextBarLeft = left;
+    m_nNextBarHoverDrawn = m_nNextBarHover;
+    m_nextBarOut = { outW, outH };
+    kFocusColor = CTvMode::Accent();
+    kPanelColor = CTvMode::Background();
+    g_fontFace = CTvMode::Font();
+    const int drawn = m_nNextDrawn;
+    m_nNextDrawn = left;
+    SIZE box = {};
+    RECT buttons[2];
+    HBITMAP hbm = DrawNext(outW, outH, m_nNextBarHover, fade, box, buttons);
+    m_nNextDrawn = drawn;
+    if (!hbm) {
+        return;
+    }
+    const int x = outW - box.cx - std::max(16, outW / 24), y = std::max(0, static_cast<int>(outH - BarHeightAt(outH) - outH * 2 / 100 - box.cy));
+    m_rcNextBar = { x, y, x + box.cx, y + box.cy };
+    if (m_page == Page::Bar) {
+        for (int i = 0; i < 2; i++) {
+            m_hitNext[i] = buttons[i];
+            OffsetRect(&m_hitNext[i], x, y);
+        }
+    }
+    m_pOsd->OsdSetBitmap(kNextBarOsdName, hbm, nullptr, 0, x, y, false, kZOrder - 3, 0, BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
+    if (m_hbmNextBar) {
+        DeleteObject(m_hbmNextBar);
+    }
+    m_hbmNextBar = hbm;
+}
+
+void CTvMenu::EndNextOverBar()
+{
+    if (m_nNextBarTimer) {
+        KillTimer(nullptr, m_nNextBarTimer);
+        m_nNextBarTimer = 0;
+    }
+    if (m_hbmNextBar) {
+        if (m_pRawOsd) {
+            m_pRawOsd->OsdSetBitmap(kNextBarOsdName, nullptr);
+        }
+        DeleteObject(m_hbmNextBar);
+        m_hbmNextBar = nullptr;
+    }
+    m_bNextBar = false;
+    m_fNextBar = 0.0f;
+    m_nNextBarLeft = m_nNextBarHover = m_nNextBarHoverDrawn = -1;
+    m_nextBarOut = {};
+    m_rcNextBar = {};
+}
+
+HBITMAP CTvMenu::DrawNext(int outW, int outH, int focus, float fade, SIZE& size, RECT (&rButton)[2])
+{
     CStringW title = m_next.number;
     if (!m_next.title.IsEmpty()) {
         title += title.IsEmpty() ? m_next.title : CStringW(L"   ") + kMidDot + L"   " + m_next.title;
@@ -16335,7 +16561,7 @@ void CTvMenu::RenderNext()
 
     CDibCanvas canvas(boxW, boxH);
     if (!canvas.IsValid()) {
-        return;
+        return nullptr;
     }
     HDC hdc = canvas.DC();
     SetBkMode(hdc, TRANSPARENT);
@@ -16343,12 +16569,11 @@ void CTvMenu::RenderNext()
     FillSolid(hdc, all, kPanelColor);
     const int x0 = side, x1 = boxW - side;
     const int buttonsY = boxH - pad * 2 - buttonH;
-    RECT rButton[2];
     for (int i = 0; i < 2; i++) { // shapes first: GDI text goes on top
         const int left = x0 + i * (buttonW + gap);
         rButton[i] = { left, buttonsY, left + buttonW, buttonsY + buttonH };
         const float l = static_cast<float>(left), t = static_cast<float>(buttonsY), r = l + buttonW, b = t + buttonH;
-        canvas.FillRoundPolyAA({ { l, t }, { r, t }, { r, b }, { l, b } }, buttonH / 5.0f, i == m_nNextFocus ? kFocusColor : Mix(kPanelColor, kTextColor, 0.14f));
+        canvas.FillRoundPolyAA({ { l, t }, { r, t }, { r, b }, { l, b } }, buttonH / 5.0f, i == focus ? kFocusColor : Mix(kPanelColor, kTextColor, 0.14f));
     }
     int y = pad * 2;
     const RECT rHead = { x0, y, x1, y + headH };
@@ -16367,28 +16592,10 @@ void CTvMenu::RenderNext()
         }
     }
 
-    const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
     canvas.ApplyRoundedAlpha(pad, static_cast<BYTE>(kPanelAlpha * fade + 0.5f), static_cast<BYTE>(255 * fade + 0.5f));
-    HBITMAP hbm = canvas.Detach();
-    const int boxX = outW - boxW - std::max(pad * 2, outW / 24);
-    const int boxY = outH - boxH - outH * 8 / 100;
-    m_elemRect = { boxX, boxY, boxX + boxW, boxY + boxH };
-    for (int i = 0; i < 2; i++) {
-        m_hitNext[i] = rButton[i];
-        OffsetRect(&m_hitNext[i], boxX, boxY);
-    }
-    m_hitButtons.clear();
-    m_hitRowsVisible = 0;
-    m_hitSeekX1 = m_hitSeekX0 = 0;
-    m_pOsd->OsdSetBitmap(kOsdName, hbm, nullptr, 0, boxX, boxY + std::min(unit, SlideOffset(outH * 2 / 100)), false, kZOrder, 0,
-                         BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
-    if (m_hbmMenu) {
-        DeleteObject(m_hbmMenu);
-    }
-    m_hbmMenu = hbm;
-    m_shown[ElemMenu].valid = false; // drawn the older way (no kept drawing)
+    size = { boxW, boxH };
+    return canvas.Detach();
 }
-
 void CTvMenu::RenderMiniSeek()
 {
     // A small rounded box near the bottom: "1:02:30 / 2:03:57   +0:30" and a thin progress line.

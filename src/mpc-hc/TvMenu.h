@@ -665,8 +665,13 @@ private:
     POINT m_ptPauseMouse = {};           // cursor (screen) when the pause screen came up
     enum class NextState { None, Dismissed, Ended }; // Dismissed: not again for this file; Ended: it played to the end, waiting
     NextState m_nextState = NextState::None;
+    REFERENCE_TIME m_rtNextRefused = 0;  // where "Not now" was picked; going back from there asks again when it is reached
+    REFERENCE_TIME m_rtNextNotBefore = 0;
+    void RefuseNext();
+    ULONGLONG m_nNextWantedUntil = 0;    // "next" was pressed before the server said what that is: opens when it does
     CTvMediaServer::Next m_next;         // what the pop-up offers
     int m_nNextFocus = 0;                // 0 Play now, 1 Not now
+    POINT m_ptNextMouse = {};            // the pointer (screen) when it came up or last moved: one resting on a button doesn't choose it
     RECT m_hitNext[2] = {};              // its buttons (output coordinates)
     ULONGLONG m_nNextShownAt = 0, m_nNextEndedAt = 0;
     ULONGLONG m_nNextOfferedAt = 0;      // when it first came up near this end (the bar may have replaced it since)
@@ -679,6 +684,20 @@ private:
     void DismissNext();
     bool HandleNextKey(UINT vk, bool isRepeat);
     void RenderNext();
+    HBITMAP DrawNext(int outW, int outH, int focus, float fade, SIZE& size, RECT (&buttons)[2]); // the card; focus -1: no button
+    // The same card above the control bar while that shows (NextOverBar): the keys stay with the bar, the mouse can use its buttons
+    bool NextOverBar();                  // now?
+    void UpdateNextOverBar();
+    void EndNextOverBar();
+    static void CALLBACK OnNextBarTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().UpdateNextOverBar(); }
+    bool m_bNextBar = false;             // it shows (or fades in)
+    float m_fNextBar = 0.0f;
+    ULONGLONG m_nNextBarAt = 0;          // the last step of its fade
+    UINT_PTR m_nNextBarTimer = 0;        // only while it fades
+    int m_nNextBarLeft = -1, m_nNextBarHover = -1, m_nNextBarHoverDrawn = -1;
+    SIZE m_nextBarOut = {};
+    RECT m_rcNextBar = {};
+    HBITMAP m_hbmNextBar = nullptr;
     void BarOk();                        // OK on the bar (seek row / focused button)
     void ReleaseOk();                    // OK let go: the press that was waiting to see if it's a hold
     bool m_bOkPending = false;           // OK pressed on the bar, not yet let go or held long enough

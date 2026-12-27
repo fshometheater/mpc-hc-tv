@@ -28,6 +28,7 @@
 #include "TvMadVrProfiles.h"
 #include "TvShape.h"
 #include "TvMediaServer.h"
+#include "TvMode.h"
 
 // Info > Scopes (waveform, tone curve; TvScopes.cpp) is held back from tv-mode for now: 0 = no Scopes
 // tab and nothing measured. Work on it continues on the feature/tv-scopes branch, where this is 1.
@@ -36,7 +37,6 @@
 #endif
 
 class CMainFrame;
-enum class TvOpt;
 
 // Remote-navigable TV overlay drawn over madVR through madVR's own bitmap OSD
 // (IMadVROsdServices::OsdSetBitmap), so no window is put on top of the video and
@@ -631,6 +631,7 @@ private:
     POINT m_subCacheOrigin = {}; // X and Y count from here in the video window
     float m_subCacheFade = -1.0f;
     void RenderMiniSeek();
+    HBITMAP DrawSeekCard(int outH, REFERENCE_TIME target, REFERENCE_TIME delta, float fade, SIZE& size, int& unit);
     void RemoveOsd();
 
     // Control bar
@@ -768,11 +769,12 @@ private:
     // The info card itself, for both: title, pills and small line; paused: also "PAUSED", the time and the seek line
     void ReadCard(CMainFrame* pMainFrame, bool paused);
     HBITMAP DrawCard(int outW, int outH, bool paused, float fade, SIZE& size, int& pad, bool label = true);
-    static POINT CardBase(bool paused, int outW, int outH, SIZE box, int pad); // its place
-    static POINT CardAt(bool paused, int outW, int outH, SIZE box, int pad, int above = 0); // ... and moved from there; above: height kept free at the bottom (the bar)
-    static CStringW CardOffsetText(bool paused, int outH); // "  ^ 12 px"
+    static POINT CardBase(TvCard card, int outW, int outH, SIZE box, int pad); // its place
+    static POINT CardAt(TvCard card, int outW, int outH, SIZE box, int pad, int above = 0); // ... and moved from there; above: height kept free at the bottom (the bar)
+    static CStringW CardOffsetText(TvCard card, int outH); // "  ^ 12 px"
     // Its position: the card with this film's facts, live, and a panel with the settings; the mouse can drag the card. Back is done
-    void OpenCardPlace(bool paused);
+    // (the time box of seeking too: only its place, no width or parts)
+    void OpenCardPlace(TvCard card);
     void RenderCardPlace();
     bool HandleCardPlaceKey(UINT vk, bool isRepeat);
     void MoveCard(int value);
@@ -782,6 +784,8 @@ private:
     TvOpt CardPartOpt(int field) const;  // ... the option of such a row
     int m_nCardField = CardVertical;
     void SetCardField(int field);
+    bool CardHasField(int field) const { return m_card != TvCard::Seek || (field < CardParts && field != CardWidth); }
+    int NextCardField(int dir, bool wrap) const;
     bool CardPartFaded(int field) const; // only matters while another one is on
     void SetCardPart(int field, bool on);
     void KeepOldCard();                  // before a change: the card as it is fades out while the new one fades in
@@ -807,7 +811,7 @@ private:
     int m_nCardHeld = 0;                 // repeats of the key held down
     int m_nCardPad = 0;                  // as last drawn
     void HideCardHint();
-    bool m_bCardPaused = false;          // the pause screen's card is being placed (else the one at the start)
+    TvCard m_card = TvCard::Start;       // the one being placed
     int m_nCardRow = 0;                  // the option's row, for Back
     float m_fCardX = -1.0f, m_fCardY = 0.0f; // where it is now, gliding to its place (-1: not shown yet)
     ULONGLONG m_nCardMovedAt = 0;        // the last step of that
@@ -823,7 +827,7 @@ private:
     bool m_bStartInfoTime = false;       // ... the pause card, with the time going on
     ULONGLONG m_nStartInfoDrawn = 0;
     ULONGLONG m_nStartInfoFactsAt = 0;   // when the facts were there (0 not yet, 1 from the start)
-    int m_nStartInfoOver = 0;            // drawn with: 0 nothing else, 1 the bar (above it), 2 the pause card (clear of it)
+    int m_nStartInfoOver = 0;            // drawn with: 0 nothing else, 1 the bar (above it), 2 the pause card or the time box (clear of it)
     int StartInfoOver() const;
     bool m_bStartInfoHeld = false;       // stays with the pause card, until that goes
     ULONGLONG m_nStartInfoEndAt = 0;     // fades out from here on

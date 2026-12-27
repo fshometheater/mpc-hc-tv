@@ -331,6 +331,10 @@ namespace
                 width.ReleaseBuffer();
                 return CStringW(TvText(kCardPlaceNames[(place.bottom ? 3 : 0) + place.column])) + L", " + width;
             }
+            case TvOpt::SeekCardPlace: {
+                const CardPlace place = CardPlace::From(std::clamp(v, 0, CardPlace::kCount - 1));
+                return kCardPlaceNames[(place.bottom ? 3 : 0) + place.column];
+            }
             case TvOpt::ClockFormat:
                 return pick(kClockNames, _countof(kClockNames));
             case TvOpt::LogoChoice:
@@ -639,6 +643,7 @@ namespace
             { _T("PauseCardColorful"), L"Colorful tags", Fmt::OnOff, 0, { 0, 1 } },
             { _T("BarOpensOn"), L"Control bar opens on", Fmt::Named, 0, Range(0, _countof(kBarOpensNames) - 1, 1) },
             { _T("PauseOneCard"), L"One card at a time", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("SeekCardPlace"), L"Position", Fmt::Named, CardPlace { true, 1, false }.Value(), Range(0, CardPlace::kCount - 2, 2) }, // the narrow ones
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },
@@ -1046,12 +1051,12 @@ void CTvMode::Set(TvOpt opt, int value)
         return; // MPC-HC's own setting: used from the next file on, saved with its settings
     }
     const bool changed = value != Get(opt);
-    if (changed && (opt == TvOpt::CardStartPlace || opt == TvOpt::CardPausePlace)) {
+    if (changed && IsCardPlace(opt)) {
         const CardPlace from = CardPlace::From(Get(opt)), to = CardPlace::From(value);
-        POINT moved = CardOffset(opt == TvOpt::CardPausePlace);
+        POINT moved = CardOffset(CardOf(opt));
         moved.x = from.column != to.column ? 0 : moved.x;
         moved.y = from.bottom != to.bottom ? 0 : moved.y;
-        SetCardOffset(opt == TvOpt::CardPausePlace, moved);
+        SetCardOffset(CardOf(opt), moved);
     }
     SetInt(Def(opt).key, value);
     if (opt == TvOpt::MenuArea) {
@@ -1077,15 +1082,24 @@ void CTvMode::Set(TvOpt opt, int value)
     }
 }
 
-POINT CTvMode::CardOffset(bool paused)
+static LPCTSTR CardOffsetKey(TvCard card, bool y)
 {
-    return { GetInt(paused ? _T("PauseCardX") : _T("StartCardX"), 0), GetInt(paused ? _T("PauseCardY") : _T("StartCardY"), 0) };
+    switch (card) {
+        case TvCard::Pause: return y ? _T("PauseCardY") : _T("PauseCardX");
+        case TvCard::Seek: return y ? _T("SeekCardY") : _T("SeekCardX");
+        default: return y ? _T("StartCardY") : _T("StartCardX");
+    }
 }
 
-void CTvMode::SetCardOffset(bool paused, POINT offset)
+POINT CTvMode::CardOffset(TvCard card)
 {
-    SetInt(paused ? _T("PauseCardX") : _T("StartCardX"), offset.x);
-    SetInt(paused ? _T("PauseCardY") : _T("StartCardY"), offset.y);
+    return { GetInt(CardOffsetKey(card, false), 0), GetInt(CardOffsetKey(card, true), 0) };
+}
+
+void CTvMode::SetCardOffset(TvCard card, POINT offset)
+{
+    SetInt(CardOffsetKey(card, false), offset.x);
+    SetInt(CardOffsetKey(card, true), offset.y);
 }
 
 std::vector<std::pair<int, CStringW>> CTvMode::Choices(TvOpt opt)
@@ -1421,8 +1435,9 @@ void CTvMode::ResetOptions()
             SetInt(d.key, d.def);
         }
     }
-    SetCardOffset(false, {});
-    SetCardOffset(true, {});
+    for (TvCard card : { TvCard::Start, TvCard::Pause, TvCard::Seek }) {
+        SetCardOffset(card, {});
+    }
     SetText(_T("BarButtons"), _T("")); // bar buttons: default order and choice
     SetText(_T("BarSeparatorsSet"), _T("")); // the default separators between the button groups again
     SetText(_T("MadVrButtonSet"), _T(""));   // the madVR button follows the renderer again

@@ -2859,7 +2859,7 @@ msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Éclaircit les détails des ombres que le tone mapping dynamique assombrit"
 
 msgid "Do shadow recovery only if at least"
-msgstr "Récupération des ombres seulement si au moins"
+msgstr "Récupérer les ombres si au moins"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
 msgstr "Récupération complète des ombres seulement si au moins cette part des pixels est plus sombre que la valeur ci-dessous"

@@ -2859,7 +2859,7 @@ msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "動的トーン マッピングで暗くなったシャドウの細部を明るくする"
 
 msgid "Do shadow recovery only if at least"
-msgstr "シャドウの回復は少なくとも次の場合のみ"
+msgstr "シャドウを回復する最小値"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
 msgstr "少なくともこの割合のピクセルが下の値より暗いときだけ、シャドウを完全に回復"

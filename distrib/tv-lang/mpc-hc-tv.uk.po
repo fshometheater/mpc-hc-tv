@@ -2859,7 +2859,7 @@ msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Висвітлює деталі в тінях, які затемнює динамічне тональне відображення"
 
 msgid "Do shadow recovery only if at least"
-msgstr "Відновлення тіней, лише якщо щонайменше"
+msgstr "Відновлення тіней, якщо щонайменше"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
 msgstr "Повне відновлення тіней, лише якщо щонайменше ця частка пікселів темніша за значення нижче"

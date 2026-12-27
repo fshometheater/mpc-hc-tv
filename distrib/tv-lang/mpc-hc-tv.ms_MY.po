@@ -2859,7 +2859,7 @@ msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Mencerahkan perincian bayang yang digelapkan oleh tone mapping dinamik"
 
 msgid "Do shadow recovery only if at least"
-msgstr "Pemulihan bayang hanya jika sekurang-kurangnya"
+msgstr "Pemulihan bayang jika sekurangnya"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
 msgstr "Pemulihan bayang penuh hanya apabila sekurang-kurangnya bahagian piksel ini lebih gelap daripada nilai di bawah"

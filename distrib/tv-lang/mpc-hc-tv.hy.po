@@ -2859,7 +2859,7 @@ msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Լուսավորում է ստվերների մանրամասները, որոնք դինամիկ տոնային քարտեզագրումը մգացնում է"
 
 msgid "Do shadow recovery only if at least"
-msgstr "Ստվերների վերականգնում միայն, եթե առնվազն"
+msgstr "Ստվերների վերականգնում՝ առնվազն"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
 msgstr "Ստվերների լրիվ վերականգնում միայն, երբ պիքսելների առնվազն այս մասը ավելի մուգ է ներքևի արժեքից"

@@ -963,7 +963,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::StartInfoOn: return L"A card with the title, resolution, HDR and sound at the start";
             case TvOpt::StartInfoSec: return L"How long the card stays";
             case TvOpt::NextPopup: return L"Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself";
-            case TvOpt::NextPopupSec: return L"For the fixed time, and for files without a last chapter of up to 5 minutes";
+            case TvOpt::NextPopupSec: return L"For the fixed time, and for files without a last chapter of up to 2 minutes";
             case TvOpt::NextOverBar: return L"The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides";
             case TvOpt::NextInApp: return L"Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page";
             case TvOpt::NextAutoPlay: return L"The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice";
@@ -16062,7 +16062,7 @@ REFERENCE_TIME CTvMenu::NextFrom(CMainFrame* pMainFrame)
             if (left < 10 * kSecond) {
                 continue; // only marks the end
             }
-            if (left <= 5 * 60 * kSecond && left <= dur / 2) {
+            if (left <= 2 * 60 * kSecond && left <= dur / 2) {
                 return chapters[i].rt;
             }
             break;

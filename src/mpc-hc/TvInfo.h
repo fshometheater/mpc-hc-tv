@@ -78,6 +78,9 @@ public:
     // What a Jellyfin / Emby server calls it ("Series . S1 E3 . Title"), else the file's title tag, else its name (no
     // folders / extension)
     static CStringW MediaTitle(CMainFrame* pMainFrame);
+    // "/title <text>" on the command line: the title of the file opened with it (a server's own answer goes first)
+    static void SetLaunchTitle(CStringW title);
+    static void OnOpening(const CStringW& path); // that file
     // The video's HDR metadata as MediaInfo reports it ("" where not known yet / not present)
     static void HdrMetadata(CMainFrame* pMainFrame, CStringW& format, CStringW& maxCll, CStringW& maxFall, CStringW& mastering);
     static bool IsHdr(CMainFrame* pMainFrame); // false too while not known yet (IsReady)

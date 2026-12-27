@@ -6969,6 +6969,7 @@ void CTvMenu::ToggleCard(CMainFrame* pMainFrame, bool withTime)
 
 void CTvMenu::OnOpening(LPCWSTR path)
 {
+    CTvInfo::OnOpening(path);
     // The info card's facts, read while the player opens the file. Not for any web address (some work only once), but for a
     // media server's stream, which is read right after anyway.
     if (AfxGetAppSettings().bTvMode && CTvMode::IsOn(TvOpt::StartInfoOn) && (!PathIsURLW(path) || CTvMediaServer::Instance().Waiting())) {

@@ -6555,6 +6555,11 @@ bool CTvMenu::RunArrowAction(int action, UINT vk, bool isRepeat, bool deferred)
                 Scrub(dir, isRepeat); // instant (see InstantSeek)
                 return true;
             }
+            if (m_bOpen && m_page == Page::Pause) { // from the pause or info card
+                m_rtPreview = -1;
+                ShowPage(display == 0 ? Page::Bar : Page::MiniSeek, 0);
+                ArmPauseTimer(PauseScreenMs()); // the pause card comes back afterwards
+            }
             if (m_bOpen || Open(pMF, display == 0 ? Page::Bar : Page::MiniSeek, Page::None)) {
                 m_nBarRow = 0;
                 Scrub(dir, isRepeat);
@@ -7043,7 +7048,8 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
             fclose(fp);
         }
     }
-    // Pause screen: OK plays, Back hides it, the arrows bring up the bar; other keys go to MPC-HC
+    // Pause screen: OK plays, Back hides it, Down (the control bar key) brings up the bar; Left / Right and Up do what
+    // they do with nothing shown (seek; Up changes between the two cards); other keys go to MPC-HC
     // (a play key resumes, which closes it). It comes back after the same quiet time while paused.
     if (m_page == Page::Pause) {
         if (vk == VK_RETURN || vk == VK_ESCAPE || vk == VK_BACK || vk == VK_BROWSER_BACK) {
@@ -7056,13 +7062,24 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
             }
             return true;
         }
-        if (vk == VK_UP && m_bPauseTime && CardOnUp() && ArrowAction(4) == kActPass) {
-            if (!isRepeat) {
+        const bool barKey = BarKey() && vk == BarKey();
+        if (!barKey && vk == VK_UP && CardOnUp() && ArrowAction(4) == kActPass) {
+            if (isRepeat) {
+                return true;
+            }
+            if (m_bPauseTime) {
                 ShowPauseCard(false); // from the pause card to the info card
+            } else if (PauseScreenMs() > 0) {
+                ShowPauseCard(true); // and back
+            } else {
+                Close(); // no pause screen: Up again hides the info card, as while playing
             }
             return true;
         }
-        if (vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT) {
+        if (!barKey && (vk == VK_LEFT || vk == VK_RIGHT || vk == VK_UP || (vk == VK_DOWN && ArrowAction(6) != kActPass))) {
+            return RunArrowAction(ArrowAction(ArrowIndex(vk) * 2), vk, isRepeat, false);
+        }
+        if (barKey || vk == VK_DOWN) {
             m_nBarRow = 1;
             m_barButton = BarButton::PlayPause;
             ShowPage(Page::Bar, 0);

@@ -883,9 +883,9 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
     const OptionSection kOptionSections[] = {
         // how everything looks (colours, font, sizes, motion, where the overlay is drawn) and how menus behave
         { L"Appearance", { TvOpt::AccentColour, TvOpt::AccentBrightness, TvOpt::FontFace, TvOpt::BackgroundColour,
-                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::BarRaise, TvOpt::MenuArea, TvOpt::LogoChoice, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround,
+                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::BarRaise, TvOpt::BarFill, TvOpt::MenuArea, TvOpt::LogoChoice, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround,
                            TvOpt::WrapWhileHeld, TvOpt::HoldSpeedupValues, TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
-          false, false, L"\xE790", { { 0, L"Look" }, { 13, L"Menus" }, { 18, L"Motion and drawing" } } },
+          false, false, L"\xE790", { { 0, L"Look" }, { 14, L"Menus" }, { 19, L"Motion and drawing" } } },
         // when the bar shows and what's on it, then its buttons (show / hide, order)
         { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::ShowOnMouse, TvOpt::BarHideSec, TvOpt::BarOpensOn,
                             TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ClockFormat, TvOpt::ShowEndsAt, TvOpt::ButtonLabels,
@@ -930,6 +930,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::MenuTextPct: return L"Size of the menus and lists";
             case TvOpt::BarSizePct: return L"Size of the control bar (shown below while this is selected)";
             case TvOpt::BarRaise: return L"How far the bar is above the bottom edge, in % of the height; menus and cards stay above it";
+            case TvOpt::BarFill: return L"With the bar moved up: its background goes on down to the bottom edge";
             case TvOpt::MenuArea: return L"For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars";
             case TvOpt::KeyHints: return L"The line of key hints at the bottom of the menus";
             case TvOpt::MenuHideSec: return L"Close a menu on its own after this long without a key";
@@ -9544,6 +9545,7 @@ void CTvMenu::BuildRowsContent()
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept
                         ((opt == TvOpt::NextAutoPlay || opt == TvOpt::NextPopupSec || opt == TvOpt::NextOverBar) && !CTvMode::IsOn(TvOpt::NextPopup)) || // no pop-up: nothing starts
                         (opt == TvOpt::WrapWhileHeld &&!CTvMode::IsOn(TvOpt::WrapAround)) ||   // no wrapping at all
+                        (opt == TvOpt::BarFill && CTvMode::Get(TvOpt::BarRaise) == 0) || // at the bottom: nothing below it
                         (opt == TvOpt::ShapeSubtitleSize && !CTvMode::IsOn(TvOpt::ShapeSubtitles))) { // the subtitles keep their shape
                         r.faded = true;
                     }
@@ -14062,14 +14064,15 @@ void CTvMenu::RenderBar(bool preview)
     const int buttonCy = barH - labelRowH - unit * 6 / 5;
     const int margin = std::max(pad * 2, outW / 40);
     const int barY = std::max(0, outH - barH - BarRaiseAt(outH));
+    const int drawH = CTvMode::IsOn(TvOpt::BarFill) ? outH - barY : barH; // with the area below it (option)
     std::vector<ButtonHit> hitButtons;
     if (!preview) {
-        m_elemRect = { 0, barY, outW, barY + barH };
+        m_elemRect = { 0, barY, outW, barY + drawH };
         m_hitRowsVisible = 0;
     }
 
     PerfMark("layout");
-    CDibCanvas& canvas = Content(preview ? SlotPreview : SlotBar, outW, barH);
+    CDibCanvas& canvas = Content(preview ? SlotPreview : SlotBar, outW, drawH);
     if (!canvas.IsValid()) {
         return;
     }
@@ -14082,7 +14085,7 @@ void CTvMenu::RenderBar(bool preview)
     };
     HDC hdc = canvas.DC();
     SetBkMode(hdc, TRANSPARENT);
-    RECT all = { 0, 0, outW, barH };
+    RECT all = { 0, 0, outW, drawH };
     FillSolid(hdc, all, kPanelColor);
 
     HFONT fontTime = MakeFont(unit * 6 / 10, FW_NORMAL);
@@ -14652,7 +14655,7 @@ void CTvMenu::RenderBar(bool preview)
     // element just below the list) fades with its own fade and slides up from the screen edge.
     PerfMark("draw");
     if (preview) {
-        Present(ElemPreview, SlotPreview, 0, barY, 0, kBarAlpha, 4, barH);
+        Present(ElemPreview, SlotPreview, 0, barY, 0, kBarAlpha, 4, drawH);
     } else {
         Present(ElemMenu, SlotBar, 0, barY, 0, kBarAlpha, 2, outH * 3 / 100);
     }
@@ -14689,7 +14692,7 @@ void CTvMenu::UpdateBarPreview()
     const Row* row = PreviewRow();
     const int opt = (row && row->kind == RowKind::Option) ? row->data : -1;
     static const TvOpt barOptions[] = {
-        TvOpt::BarSizePct, TvOpt::BarRaise, TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BackgroundColour, TvOpt::AccentColour,
+        TvOpt::BarSizePct, TvOpt::BarRaise, TvOpt::BarFill, TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BackgroundColour, TvOpt::AccentColour,
         TvOpt::AccentBrightness, TvOpt::FontFace,
         TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ShowEndsAt, TvOpt::StatsButton, TvOpt::VideoInfoButton,
         TvOpt::AudioInfoButton, TvOpt::SkipBackSec, TvOpt::SkipFwdSec, TvOpt::ButtonLabels, TvOpt::BarIconBrightness,

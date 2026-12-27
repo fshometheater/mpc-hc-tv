@@ -560,6 +560,7 @@ namespace
             { _T("MenuSize"), L"Menu size", Fmt::Percent, 100, Range(50, 200, 5) },
             { _T("BarSize"), L"Control bar size", Fmt::Percent, 100, Range(50, 200, 5) },
             { _T("BarRaise"), L"Move the control bar up", Fmt::Percent, 0, Range(0, 40, 1) },
+            { _T("BarFill"), L"Fill the area below the bar", Fmt::OnOff, 0, { 0, 1 } },
             // Not stored in the TvMode section: shows / changes MPC-HC's own subtitle setting.
             // 60 % on purpose: full white is too bright on projectors and HDR displays. Keep it.
             { nullptr, L"Text opacity", Fmt::Percent, 60, Range(10, 100, 10) },

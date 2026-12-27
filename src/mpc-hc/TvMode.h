@@ -46,6 +46,7 @@ enum class TvOpt {
     MenuTextPct,     // size of the lists
     BarSizePct,      // size of the control bar
     BarRaise,        // how far it is above the bottom edge, in % of the height
+    BarFill,         // ... and its background goes on down to the edge
     SubOpacity,      // MPC-HC's default subtitle style: text opacity (read and written live)
     AccentColour,    // highlight colour of the TV overlay (named presets, or Custom = colour picker)
     AccentBrightness,// darker / lighter version of the accent colour

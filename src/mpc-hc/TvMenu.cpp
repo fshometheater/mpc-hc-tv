@@ -16974,14 +16974,14 @@ void CTvMenu::StepStartInfo()
         }
     }
     if (!m_bStartInfoShown) {
-        // At once, with the title; the facts follow when they have been read. A server's title is worth waiting for, and with the
-        // title off there is nothing to show before.
-        const bool facts = CTvInfo::IsReady(pMF), late = now - m_nStartInfoSince >= 10000;
+        // Complete, with the facts (usually read before the first picture) and a server's title. Asked for with a key it doesn't
+        // wait that long: the title then, and the facts fade in.
+        const bool facts = CTvInfo::IsReady(pMF), late = now - m_nStartInfoSince >= (m_bStartInfoByKey ? 2000 : 10000);
         const bool title = CTvMode::IsOn(CTvMode::CardOpt(TvOpt::CardTitle, m_bStartInfoTime));
-        if (!late && (CTvMediaServer::Instance().Waiting() || (!facts && !title && !m_bStartInfoTime))) {
+        if (!late && (CTvMediaServer::Instance().Waiting() || (!facts && !m_bStartInfoTime))) {
             return;
         }
-        if (menuOpen || (!facts && !title && !m_bStartInfoTime)) {
+        if (menuOpen || (!facts && !m_bStartInfoTime && !(m_bStartInfoByKey && title))) {
             EndStartInfo(); // something else is being looked at, or too late for it
             return;
         }
@@ -17003,7 +17003,7 @@ void CTvMenu::StepStartInfo()
         KillTimer(nullptr, m_nStartInfoTimer);
         m_nStartInfoTimer = SetTimer(nullptr, 0, 16, OnStartInfoTimer);
     }
-    const float fadeMs = 250.0f * CTvMode::AnimScale();
+    const float inMs = 120.0f * CTvMode::AnimScale(), outMs = 160.0f * CTvMode::AnimScale(); // as the menus (kFadeInStep, kFadeOutStep)
     bool newFacts = false;
     if (!m_nStartInfoFactsAt && CTvInfo::IsReady(pMF)) {
         const CStringW title = m_strCardTitle;
@@ -17017,12 +17017,12 @@ void CTvMenu::StepStartInfo()
     const float shown = static_cast<float>(now - m_nStartInfoSince);
     const float stay = m_bStartInfoHeld ? shown + 60000.0f : m_nStartInfoEndAt ? static_cast<float>(m_nStartInfoEndAt - m_nStartInfoSince)
                                                                                : static_cast<float>(m_nStartInfoStay + std::min<ULONGLONG>(factsWait, 10000));
-    const float detail = !m_nStartInfoFactsAt ? 0.0f : m_nStartInfoFactsAt == 1 || fadeMs <= 0.0f ? 1.0f : std::clamp((now - m_nStartInfoFactsAt) / fadeMs, 0.0f, 1.0f);
-    if (menuOpen || shown >= stay + fadeMs) {
+    const float detail = !m_nStartInfoFactsAt ? 0.0f : m_nStartInfoFactsAt == 1 || inMs <= 0.0f ? 1.0f : std::clamp((now - m_nStartInfoFactsAt) / inMs, 0.0f, 1.0f);
+    if (menuOpen || shown >= stay + outMs) {
         EndStartInfo();
         return;
     }
-    const float fade = fadeMs <= 0.0f ? 1.0f : std::clamp(std::min((shown + 16.0f) / fadeMs, (stay + fadeMs - shown) / fadeMs), 0.0f, 1.0f);
+    const float fade = inMs <= 0.0f ? 1.0f : std::clamp(std::min((shown + 16.0f) / inMs, (stay + outMs - shown) / outMs), 0.0f, 1.0f);
     int w = 0, h = 0;
     if (m_pOsd) {
         GetOutputSize(m_pOsd, w, h);
@@ -17051,11 +17051,9 @@ bool CTvMenu::RenderStartInfo(float fade)
     int pad = 0;
     m_nStartInfoDrawn = GetTickCount64();
     m_nStartInfoOver = StartInfoOver();
-    if (m_nStartInfoOver == 2) { // what the pause card shows was read last
-        ReadCard(m_pMainFrame, m_bStartInfoTime);
-        if (m_bStartInfoByKey && !m_bStartInfoTime && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
-            m_bCardTitle = true;
-        }
+    ReadCard(m_pMainFrame, m_bStartInfoTime); // the pause card, also while it fades out, reads its own into the same place
+    if (m_bStartInfoByKey && !m_bStartInfoTime && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
+        m_bCardTitle = true;
     }
     HBITMAP hbm = DrawCard(outW, outH, m_bStartInfoTime, fade, box, pad, false);
     if (!hbm) {

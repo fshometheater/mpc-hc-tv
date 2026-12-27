@@ -6872,6 +6872,12 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
         return;
     }
     m_nLastInput = GetTickCount64();
+    if (m_bOpen && m_page == Page::NextUp && m_nextState == NextState::Ended && nID != ID_TV_MENU) {
+        return; // the episode is over and the next one about to start: only the pop-up's own keys
+    }
+    if (m_bBarEdit && nID != ID_TV_MENU) {
+        m_bBarEdit = m_bBarEditCarry = false; // another page instead of editing the bar: the bar is the usual one afterwards
+    }
     switch (nID) {
         case ID_TV_MENU:
             if (m_bOpen && m_page == Page::NextUp) {

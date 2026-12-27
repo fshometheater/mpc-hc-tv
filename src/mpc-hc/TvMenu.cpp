@@ -6355,6 +6355,14 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
         vk = VK_RETURN;
     }
 
+    // Back while the info card shows over the film: puts that away, nothing more
+    if (!m_bOpen && (vk == VK_ESCAPE || vk == VK_BACK || vk == VK_BROWSER_BACK) && m_bStartInfoShown && !m_nStartInfoEndAt) {
+        m_bStartInfoHeld = false;
+        m_nStartInfoEndAt = GetTickCount64(); // fades out
+        m_bSwallowBack = true;
+        return true;
+    }
+
     // Back with nothing open: instead of MPC-HC leaving fullscreen, a small menu with Exit, Enter / Exit
     // fullscreen and Restart player (with or without a file). The rest of that key press is swallowed.
     // TV option "Back with nothing open": 0 the power menu, 1 leave fullscreen, 2 exit the player.
@@ -6385,7 +6393,7 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
         if (pMainFrame->GetLoadState() != MLS::LOADED) {
             return false;
         }
-        m_nLastInput = GetTickCount64(); // a key with nothing shown (e.g. seeking): the pause screen waits again
+        NoteInput(); // a key with nothing shown (e.g. seeking): the pause screen waits again
         // A key with a hold action (Button / key mapping): a press waits; let go = what the key does
         // normally (ReleaseArrow), held 0.6 s = the hold action (the rest of that hold does nothing)
         if (vk != VK_ESCAPE && vk != VK_BACK && vk != VK_BROWSER_BACK) {
@@ -6915,7 +6923,7 @@ void CTvMenu::CheckPauseScreen()
     CMainFrame* pMF = m_pMainFrame;
     const int delay = PauseScreenMs();
     if (!AfxGetAppSettings().bTvMode || !pMF || delay <= 0 || pMF->GetLoadState() != MLS::LOADED ||
-        pMF->GetMediaState() != State_Paused || (m_bOpen && m_page == Page::Pause)) {
+        pMF->GetMediaState() != State_Paused || (m_bOpen && m_page == Page::Pause && (m_bPauseTime || CTvMode::IsOn(TvOpt::PauseOneCard)))) {
         return;
     }
     // after a key at least 3 s: the bar stays usable, and a card put away doesn't come straight back
@@ -6925,6 +6933,13 @@ void CTvMenu::CheckPauseScreen()
     const ULONGLONG idle = GetTickCount64() - m_nLastInput;
     if ((bar || !atOnce) && idle + 50 < need) {
         ArmPauseTimer(static_cast<int>(need - idle)); // a key in the meantime: wait the rest
+        return;
+    }
+    if (m_bOpen && m_page == Page::Pause) { // the info card is up: it stays, as the second card
+        m_fFade = 0.0f;
+        ShowPauseCard();
+        HoldInfoCard(true);
+        StepStartInfo();
         return;
     }
     if ((m_bOpen && m_page != Page::Bar) || m_bDragSeek || m_rtPreview >= 0 || m_nMovingItem >= 0) {
@@ -6965,17 +6980,33 @@ void CTvMenu::SelectOnBar()
     Render();
 }
 
-void CTvMenu::ShowInfoWhilePaused()
+void CTvMenu::NoteInput()
 {
-    if (CTvMode::IsOn(TvOpt::PauseOneCard) || (PauseScreenMs() == 0 && !(m_bOpen && m_page == Page::Pause && m_bPauseTime))) {
-        ShowPauseCard(false);
-        return;
+    const ULONGLONG now = GetTickCount64();
+    if (now - m_nLastInput > 100) { // (one key can come through here twice)
+        m_nInputBefore = m_nLastInput;
     }
-    if (!(m_bOpen && m_page == Page::Pause && m_bPauseTime)) {
-        ShowPauseCard(true);
-    }
+    m_nLastInput = now;
+}
+
+void CTvMenu::HoldInfoCard(bool atOnce)
+{
     BeginStartInfo(m_pMainFrame, 1, true, false);
     m_bStartInfoHeld = m_nStartInfoTimer != 0;
+    m_bStartInfoAtOnce = atOnce;
+}
+
+void CTvMenu::ShowInfoWhilePaused()
+{
+    if (!CTvMode::IsOn(TvOpt::PauseOneCard) && m_bOpen && m_page == Page::Pause && m_bPauseTime) {
+        HoldInfoCard(false);
+        return;
+    }
+    ShowPauseCard(false);
+    if (!CTvMode::IsOn(TvOpt::PauseOneCard) && PauseScreenMs() > 0) {
+        m_nLastInput = m_nInputBefore; // the pause card comes when it would have come anyway, see CheckPauseScreen
+        ArmPauseTimer(50);
+    }
 }
 
 bool CTvMenu::MouseShowsBar(CMainFrame* pMainFrame)
@@ -7016,7 +7047,7 @@ bool CTvMenu::IsPaused() const
 void CTvMenu::ToggleCard(CMainFrame* pMainFrame, bool withTime)
 {
     m_pMainFrame = pMainFrame;
-    m_nLastInput = GetTickCount64();
+    NoteInput();
     if (m_bOpen && m_page == Page::Pause && m_bPauseTime == withTime) {
         Close();
         ArmPauseTimer(PauseScreenMs());
@@ -7111,7 +7142,7 @@ void CTvMenu::OnCloseMedia()
 
 bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
 {
-    m_nLastInput = GetTickCount64();
+    NoteInput();
     if (g_perfOn) {
         if (g_perfKey.QuadPart == 0) {
             QueryPerformanceCounter(&g_perfKey); // perf log: key -> next finished render
@@ -16969,6 +17000,7 @@ void CTvMenu::EndStartInfo()
     }
     m_bStartInfoShown = false;
     m_bStartInfoHeld = false;
+    m_bStartInfoAtOnce = false;
     m_nStartInfoEndAt = 0;
     m_bCardTitleNew = false;
     m_fCardDetail = 1.0f;
@@ -17048,7 +17080,7 @@ void CTvMenu::StepStartInfo()
         EndStartInfo();
         return;
     }
-    const float fade = inMs <= 0.0f ? 1.0f : std::clamp(std::min((shown + 16.0f) / inMs, (stay + outMs - shown) / outMs), 0.0f, 1.0f);
+    const float fade = inMs <= 0.0f ? 1.0f : std::clamp(std::min(m_bStartInfoAtOnce ? 1.0f : (shown + 16.0f) / inMs, (stay + outMs - shown) / outMs), 0.0f, 1.0f);
     int w = 0, h = 0;
     if (m_pOsd) {
         GetOutputSize(m_pOsd, w, h);

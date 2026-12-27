@@ -646,7 +646,11 @@ private:
     void CheckPauseScreen();             // paused and quiet long enough: show the pause screen
     void ShowPauseCard(bool withTime = true); // now, whatever the option says; withTime: the pause card, else the one of the start
     void SelectOnBar();                  // what the control bar key selects (BarOpensOn)
-    void ShowInfoWhilePaused();          // the info card, next to the pause card or instead of it (PauseOneCard)
+    void ShowInfoWhilePaused();          // the info card, next to the pause card if that is up, or instead of it (PauseOneCard)
+    void HoldInfoCard(bool atOnce);      // ... as the second card
+    void NoteInput();                    // a key: m_nLastInput, with the one before kept
+    ULONGLONG m_nInputBefore = 0;        // calling the info card doesn't put off the pause card
+    bool m_bStartInfoAtOnce = false;     // no fade in: it was up already, on the other layer
     bool m_bCardNow = false;             // the last menu was closed while paused: the pause screen without the wait after a key
     bool MouseShowsBar(CMainFrame* pMainFrame); // where the mouse is, moving it shows the bar (ShowOnMouse)
     void ToggleCard(CMainFrame* pMainFrame, bool withTime); // the "Show the info card" / "Show the pause card" keys; playing: for a moment

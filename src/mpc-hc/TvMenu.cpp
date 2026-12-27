@@ -887,10 +887,10 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
                            TvOpt::WrapWhileHeld, TvOpt::HoldSpeedupValues, TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
           false, false, L"\xE790", { { 0, L"Look" }, { 12, L"Menus" }, { 17, L"Motion and drawing" } } },
         // when the bar shows and what's on it, then its buttons (show / hide, order)
-        { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::ShowOnMouse, TvOpt::BarHideSec, TvOpt::BarOpensOn,
+        { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::ShowOnMouse, TvOpt::BarHideSec, TvOpt::BarOpensOn, TvOpt::BarPausePlay,
                             TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ClockFormat, TvOpt::ShowEndsAt, TvOpt::ButtonLabels,
                             TvOpt::HoldOk, TvOpt::SkipBackSec, TvOpt::SkipFwdSec },
-          true, false, L"\xE768", { { 0, L"When it shows" }, { 5, L"What's on it" }, { 10, L"Button actions" } } },
+          true, false, L"\xE768", { { 0, L"When it shows" }, { 6, L"What's on it" }, { 11, L"Button actions" } } },
         // the player around the bar: starting, pausing, the end of a file, Back; partly MPC-HC's own settings
         { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen,
                        TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction, TvOpt::ServerReport, TvOpt::ServerResume,
@@ -951,7 +951,8 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::PauseScreen: return L"How long paused (without a key) before the card shows";
             case TvOpt::ShowOnMouse: return L"Right away: any mouse move shows the bar. At the bottom: only where the bar is";
             case TvOpt::BarHideSec: return L"Hide the bar after this long without a key while playing";
-            case TvOpt::BarOpensOn: return L"What is selected when the bar opens. Pausing selects Play instead of Settings, so that OK plays on";
+            case TvOpt::BarOpensOn: return L"What is selected when the bar opens";
+            case TvOpt::BarPausePlay: return L"On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above";
             case TvOpt::TimeDisplay: return L"Right of the seek line: the length, or the time left";
             case TvOpt::ShowClock: return L"The current time on the bar";
             case TvOpt::ShowEndsAt: return L"When the file will end, on the bar";
@@ -6890,7 +6891,8 @@ void CTvMenu::OnPaused(CMainFrame* pMainFrame)
         return;
     }
     if (!m_bOpen && CTvMode::IsOn(TvOpt::ShowOnPause)) {
-        if (Open(pMainFrame, Page::Bar, Page::None) && m_barButton == BarButton::Settings) { // stays up while paused
+        if (Open(pMainFrame, Page::Bar, Page::None) && CTvMode::IsOn(TvOpt::BarPausePlay) && CTvMode::Get(TvOpt::BarOpensOn) != 0) { // stays up while paused
+            m_nBarRow = 1;
             m_barButton = BarButton::PlayPause; // paused with OK: OK again plays on
             m_buttonFade.valid = false;
             Render();
@@ -9549,6 +9551,7 @@ void CTvMenu::BuildRowsContent()
                          CTvMode::Get(TvOpt::SubBorderStyle) == 0) ||
                         (opt == TvOpt::SmoothPlayhead && CTvMode::AnimScale() <= 0.0f) || // Animations Off: no glide
                         (opt == TvOpt::SmoothScrub && InstantSeek()) ||                   // jumps at once: no preview
+                        (opt == TvOpt::BarPausePlay && (CTvMode::Get(TvOpt::BarOpensOn) == 0 || !CTvMode::IsOn(TvOpt::ShowOnPause))) || // Play anyway, or no bar
                         (opt == TvOpt::StartInfoSec && !CTvMode::IsOn(TvOpt::StartInfoOn)) ||
                         (opt == TvOpt::PauseScreen && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off (its key still shows it)
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept

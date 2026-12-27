@@ -7216,6 +7216,11 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
 
 bool CTvMenu::HandleBarKey(UINT vk, bool isRepeat)
 {
+    if (m_nNextBarHover >= 0) { // the keys are used: nothing stays lit under the mouse on the card above
+        m_nNextBarHover = -1;
+        GetCursorPos(&m_ptNextMouse);
+        UpdateNextOverBar();
+    }
     switch (vk) {
         case VK_UP:
             if (m_nBarRow == 1 && m_barButton == BarButton::Volume) {
@@ -7455,7 +7460,11 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
         const bool on = ToOutput(pMsg, pt) && PtInRect(&m_rcNextBar, pt);
         const int hit = !on ? -1 : PtInRect(&m_hitNext[0], pt) ? 0 : PtInRect(&m_hitNext[1], pt) ? 1 : -1;
         if (msg == WM_MOUSEMOVE) {
-            if (hit != m_nNextBarHover) {
+            POINT at = {};
+            GetCursorPos(&at);
+            // (not a pointer that only rests there: it would look like a second selection)
+            if (hit != m_nNextBarHover && (hit < 0 || abs(at.x - m_ptNextMouse.x) + abs(at.y - m_ptNextMouse.y) > 3)) {
+                m_ptNextMouse = at;
                 m_nNextBarHover = hit;
                 UpdateNextOverBar();
             }
@@ -16261,6 +16270,7 @@ void CTvMenu::UpdateNextOverBar()
         m_bNextBar = show;
         m_nNextBarAt = now;
         m_nNextBarHover = -1;
+        GetCursorPos(&m_ptNextMouse);
         if (show && !m_nNextOfferedAt) {
             m_nNextOfferedAt = now;
         }

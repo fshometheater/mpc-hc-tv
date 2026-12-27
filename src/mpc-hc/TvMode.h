@@ -45,6 +45,7 @@ enum class TvOpt {
     XyOwnStyle,      // XySubFilter draws with the player's own subtitle style (CTvXyStyle)
     MenuTextPct,     // size of the lists
     BarSizePct,      // size of the control bar
+    BarRaise,        // how far it is above the bottom edge, in % of the height
     SubOpacity,      // MPC-HC's default subtitle style: text opacity (read and written live)
     AccentColour,    // highlight colour of the TV overlay (named presets, or Custom = colour picker)
     AccentBrightness,// darker / lighter version of the accent colour

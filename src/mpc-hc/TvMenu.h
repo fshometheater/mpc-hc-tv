@@ -850,7 +850,8 @@ private:
     ULONGLONG m_nBackDownAt = 0;         // Back pressed (held down = close everything)
     bool m_bSwallowBack = false;         // ...then its remaining repeats are eaten until it's released
     bool ChooseOverlay();                // picks m_pOsd from the TV option and what's playing
-    int BarHeightAt(int outH) const;     // control bar height (as RenderBar draws it)
+    int BarHeightAt(int outH) const;     // from the control bar's top (as RenderBar draws it) down to the bottom edge
+    static int BarRaiseAt(int outH);     // ... how much of that is below it (TvOpt::BarRaise)
     void SettingsBand(int outH, int& top, int& bottom) const; // where settings pages may sit
     void SwitchOverlay();
     void SwitchInfoKind();               // info panel: video <-> audio

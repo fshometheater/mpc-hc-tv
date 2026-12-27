@@ -883,9 +883,9 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
     const OptionSection kOptionSections[] = {
         // how everything looks (colours, font, sizes, motion, where the overlay is drawn) and how menus behave
         { L"Appearance", { TvOpt::AccentColour, TvOpt::AccentBrightness, TvOpt::FontFace, TvOpt::BackgroundColour,
-                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::MenuArea, TvOpt::LogoChoice, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround,
+                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::BarRaise, TvOpt::MenuArea, TvOpt::LogoChoice, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround,
                            TvOpt::WrapWhileHeld, TvOpt::HoldSpeedupValues, TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
-          false, false, L"\xE790", { { 0, L"Look" }, { 12, L"Menus" }, { 17, L"Motion and drawing" } } },
+          false, false, L"\xE790", { { 0, L"Look" }, { 13, L"Menus" }, { 18, L"Motion and drawing" } } },
         // when the bar shows and what's on it, then its buttons (show / hide, order)
         { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::ShowOnMouse, TvOpt::BarHideSec, TvOpt::BarOpensOn,
                             TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ClockFormat, TvOpt::ShowEndsAt, TvOpt::ButtonLabels,
@@ -929,6 +929,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::BarIconOpacity: return L"Makes the bar's icons see-through; the selected button stays solid (shown below)";
             case TvOpt::MenuTextPct: return L"Size of the menus and lists";
             case TvOpt::BarSizePct: return L"Size of the control bar (shown below while this is selected)";
+            case TvOpt::BarRaise: return L"How far the bar is above the bottom edge, in % of the height; menus and cards stay above it";
             case TvOpt::MenuArea: return L"For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars";
             case TvOpt::KeyHints: return L"The line of key hints at the bottom of the menus";
             case TvOpt::MenuHideSec: return L"Close a menu on its own after this long without a key";
@@ -5017,6 +5018,7 @@ void CTvMenu::DragSlider(int x, bool force)
     if (SliderSetFrom(index, (x - m_nDragX0) / static_cast<float>(m_nDragX1 - m_nDragX0))) {
         m_nDragSliderAt = now;
         if (index >= kSliderOpt) {
+            ScrollFocusIntoView(); // the bar's height changes how long the list can be
             Render(); // madVR rows draw from RebuildKeepingMadVrFocus
         }
     }
@@ -9830,6 +9832,7 @@ bool CTvMenu::AdjustRow(int dir)
             SwitchOverlay(); // takes effect right away
         }
         BuildRows();
+        ScrollFocusIntoView(); // the bar's height changes how long the list can be
         Render();
     } else if (kind == RowKind::BackupKeepDevices) {
         m_bBackupKeepDevices = !m_bBackupKeepDevices;
@@ -12633,14 +12636,19 @@ int CTvMenu::MaxRows() const
     return std::max(4, (avail - 2 * pad - unit - hintH - helpH) / unit);
 }
 
-// Control bar height at this output height (same formula as RenderBar)
+// Control bar height at this output height (same formula as RenderBar), with the room left below it
 int CTvMenu::BarHeightAt(int outH) const
 {
     const int unit = std::max(14, static_cast<int>(outH / 22.0f * 0.7f * Scale(TvOpt::BarSizePct)));
     const bool hasChapters = !GetChapters().empty() && m_pMainFrame && m_pMainFrame->GetDur() > 0;
     const int chapterRowH = hasChapters ? unit * 8 / 10 : 0;
     const int labelRowH = CTvMode::IsOn(TvOpt::ButtonLabels) ? unit * 55 / 100 : 0;
-    return unit * 4 + chapterRowH + labelRowH;
+    return unit * 4 + chapterRowH + labelRowH + BarRaiseAt(outH);
+}
+
+int CTvMenu::BarRaiseAt(int outH)
+{
+    return outH * CTvMode::Get(TvOpt::BarRaise) / 100;
 }
 
 // Where settings pages may sit: from 5 % below the top to 2 % above the control bar (the bar preview
@@ -14053,10 +14061,10 @@ void CTvMenu::RenderBar(bool preview)
     const int seekCy = unit * 3 / 2;
     const int buttonCy = barH - labelRowH - unit * 6 / 5;
     const int margin = std::max(pad * 2, outW / 40);
-    const int barY = outH - barH;
+    const int barY = std::max(0, outH - barH - BarRaiseAt(outH));
     std::vector<ButtonHit> hitButtons;
     if (!preview) {
-        m_elemRect = { 0, barY, outW, outH };
+        m_elemRect = { 0, barY, outW, barY + barH };
         m_hitRowsVisible = 0;
     }
 
@@ -14681,7 +14689,7 @@ void CTvMenu::UpdateBarPreview()
     const Row* row = PreviewRow();
     const int opt = (row && row->kind == RowKind::Option) ? row->data : -1;
     static const TvOpt barOptions[] = {
-        TvOpt::BarSizePct, TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BackgroundColour, TvOpt::AccentColour,
+        TvOpt::BarSizePct, TvOpt::BarRaise, TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BackgroundColour, TvOpt::AccentColour,
         TvOpt::AccentBrightness, TvOpt::FontFace,
         TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ShowEndsAt, TvOpt::StatsButton, TvOpt::VideoInfoButton,
         TvOpt::AudioInfoButton, TvOpt::SkipBackSec, TvOpt::SkipFwdSec, TvOpt::ButtonLabels, TvOpt::BarIconBrightness,

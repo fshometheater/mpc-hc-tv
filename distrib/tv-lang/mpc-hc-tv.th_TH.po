@@ -5144,3 +5144,9 @@ msgstr "ทันที: ขยับเมาส์ที่ใดก็แส�
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "ปุ่มขึ้นขณะหยุดชั่วคราว: เปิด: การ์ดข้อมูลแทนที่การ์ดหยุดชั่วคราว ปิด: แสดงทั้งสองการ์ด"
+
+msgid "Show it above the control bar"
+msgstr "แสดงเหนือแถบควบคุม"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "กล่องตอนต่อไปยังคงอยู่ขณะแสดงแถบควบคุม ปิด: จะกลับมาเมื่อแถบซ่อนไป"

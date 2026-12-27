@@ -5144,3 +5144,9 @@ msgstr "Od razu: każdy ruch myszy pokazuje pasek. Na dole: tylko tam, gdzie jes
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "W górę podczas pauzy: wł.: karta informacyjna zastępuje kartę pauzy; wył.: widać obie"
+
+msgid "Show it above the control bar"
+msgstr "Pokaż nad paskiem sterowania"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Okienko następnego odcinka zostaje, gdy widać pasek; wył.: wraca, gdy pasek zniknie"

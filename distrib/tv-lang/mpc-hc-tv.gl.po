@@ -5144,3 +5144,9 @@ msgstr "Inmediatamente: calquera movemento do rato amosa a barra. Abaixo: só on
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Arriba en pausa: activado, a ficha de información substitúe a de pausa; desactivado, vense as dúas"
+
+msgid "Show it above the control bar"
+msgstr "Amosalo enriba da barra de control"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "O aviso do seguinte episodio segue mentres se ve a barra; desactivado: volve cando a barra se agocha"

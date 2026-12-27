@@ -5144,3 +5144,9 @@ msgstr "Azonnal: bármilyen egérmozgás megjeleníti a sávot. Alul: csak ott, 
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Fel szünetben: be: az infókártya a szünetkártya helyére kerül; ki: mindkettő látszik"
+
+msgid "Show it above the control bar"
+msgstr "Megjelenítés a vezérlősáv fölött"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "A következő epizód ablaka marad, amíg a sáv látszik; ki: akkor tér vissza, amikor a sáv eltűnik"

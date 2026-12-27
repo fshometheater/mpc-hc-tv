@@ -5144,3 +5144,9 @@ msgstr "Сразу: любое движение мыши показывает п
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Вверх на паузе: вкл.: инфокарточка заменяет карточку паузы; выкл.: видны обе"
+
+msgid "Show it above the control bar"
+msgstr "Показывать над панелью управления"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Окно следующей серии остаётся, пока видна панель; выкл.: возвращается, когда панель исчезнет"

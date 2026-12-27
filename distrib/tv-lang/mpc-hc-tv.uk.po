@@ -5144,3 +5144,9 @@ msgstr "Одразу: будь-який рух миші показує пане�
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Вгору на паузі: увімк.: інфокартка замінює картку паузи; вимк.: видно обидві"
+
+msgid "Show it above the control bar"
+msgstr "Показувати над панеллю керування"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Вікно наступної серії залишається, поки видно панель; вимк.: повертається, коли панель зникне"

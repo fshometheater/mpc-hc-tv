@@ -5144,3 +5144,9 @@ msgstr "Hemen: her fare hareketi çubuğu gösterir. Altta: yalnızca çubuğun 
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Duraklatılmışken Yukarı: açık: bilgi kartı duraklatma kartının yerini alır; kapalı: ikisi de görünür"
+
+msgid "Show it above the control bar"
+msgstr "Kontrol çubuğunun üstünde göster"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Çubuk görünürken sonraki bölüm penceresi kalır; kapalı: çubuk gizlenince geri gelir"

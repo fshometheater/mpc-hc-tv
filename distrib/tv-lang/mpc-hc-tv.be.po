@@ -5144,3 +5144,9 @@ msgstr "Адразу: любы рух мышы паказвае панэль. У
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Уверх на паўзе: укл.: інфакартка замяняе картку паўзы; выкл.: бачныя абедзве"
+
+msgid "Show it above the control bar"
+msgstr "Паказваць над панэллю кіравання"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Акно наступнай серыі застаецца, пакуль відаць панэль кіравання; выкл.: вяртаецца, калі панэль знікне"

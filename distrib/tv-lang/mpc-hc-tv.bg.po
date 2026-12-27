@@ -5144,3 +5144,9 @@ msgstr "Веднага: всяко движение на мишката пока
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Нагоре при пауза: вкл.: инфокартата заменя картата за пауза; изкл.: виждат се и двете"
+
+msgid "Show it above the control bar"
+msgstr "Показване над лентата за управление"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Прозорецът за следващия епизод остава, докато се вижда лентата; изкл.: връща се, щом тя се скрие"

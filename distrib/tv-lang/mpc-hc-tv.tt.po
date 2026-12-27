@@ -5144,3 +5144,9 @@ msgstr "Шунда ук: тычканның һәр хәрәкәте панель
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Туктатканда Өскә: кабызылган: мәгълүмат картасы туктату картасын алыштыра; сүндерелгән: икесе дә күренә"
+
+msgid "Show it above the control bar"
+msgstr "Идарә панеле өстендә күрсәтү"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Панель күренгәндә киләсе серия тәрәзәсе кала; сүндерелгән: панель югалгач кире кайта"

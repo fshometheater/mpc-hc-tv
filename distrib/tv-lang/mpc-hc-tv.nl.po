@@ -5144,3 +5144,9 @@ msgstr "Meteen: elke muisbeweging toont de balk. Onderaan: alleen waar de balk i
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Omhoog tijdens pauze: aan: de infokaart vervangt de pauzekaart; uit: beide zijn te zien"
+
+msgid "Show it above the control bar"
+msgstr "Boven de bedieningsbalk tonen"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "De melding blijft staan zolang de balk te zien is; uit: ze komt terug zodra de balk verdwijnt"

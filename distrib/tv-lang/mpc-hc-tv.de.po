@@ -5144,3 +5144,9 @@ msgstr "Sofort: jede Mausbewegung zeigt die Leiste. Am unteren Rand: nur dort, w
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Taste Oben bei Pause: ein: die Infokarte ersetzt die Pausenkarte; aus: beide sind zu sehen"
+
+msgid "Show it above the control bar"
+msgstr "Über der Steuerleiste zeigen"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Der Hinweis auf die nächste Folge bleibt, solange die Leiste zu sehen ist; aus: er kommt wieder, wenn sie verschwindet"

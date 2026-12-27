@@ -5144,3 +5144,9 @@ msgstr "Langsung: sebarang gerakan tetikus menunjukkan bar. Di bahagian bawah: h
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Atas semasa jeda: hidup: kad maklumat menggantikan kad jeda; mati: kedua-duanya dipaparkan"
+
+msgid "Show it above the control bar"
+msgstr "Paparkan di atas bar kawalan"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Tetingkap episod seterusnya kekal semasa bar dipaparkan; mati: ia kembali apabila bar hilang"

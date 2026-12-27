@@ -5144,3 +5144,9 @@ msgstr "فورًا: أي حركة للماوس تُظهر الشريط. في ا�
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "أعلى أثناء الإيقاف المؤقت: تشغيل: بطاقة المعلومات تحل محل بطاقة الإيقاف المؤقت؛ إيقاف: تظهر الاثنتان"
+
+msgid "Show it above the control bar"
+msgstr "إظهارها فوق شريط التحكم"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "تبقى نافذة الحلقة التالية ظاهرة مع شريط التحكم؛ إيقاف: تعود بعد اختفاء الشريط"

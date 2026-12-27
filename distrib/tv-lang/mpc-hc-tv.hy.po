@@ -5144,3 +5144,9 @@ msgstr "Անմիջապես՝ մկնիկի ցանկացած շարժում ցու
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Վերև՝ դադարի ժամանակ. միացված՝ ինֆոքարտը փոխարինում է դադարի քարտին, անջատված՝ երևում են երկուսն էլ"
+
+msgid "Show it above the control bar"
+msgstr "Ցույց տալ վահանակի վերևում"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Հաջորդ սերիայի պատուհանը մնում է, քանի դեռ վահանակը երևում է. անջատված՝ վերադառնում է, երբ վահանակը թաքնվի"

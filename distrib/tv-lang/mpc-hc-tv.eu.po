@@ -5144,3 +5144,9 @@ msgstr "Berehala: saguaren edozein mugimenduk barra erakusten du. Behean: barra 
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Gora pausan: piztuta, informazio-fitxak pausakoa ordezten du; itzalita, biak ikusten dira"
+
+msgid "Show it above the control bar"
+msgstr "Erakutsi kontrol-barraren gainean"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Hurrengo atalaren oharra hor geratzen da barra ikusten den bitartean; itzalita: barra ezkutatzean itzultzen da"

@@ -5144,3 +5144,9 @@ msgstr "Med det samme: enhver musebevægelse viser linjen. Nederst: kun hvor lin
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Op under pause: til: infokortet erstatter pausekortet; fra: begge vises"
+
+msgid "Show it above the control bar"
+msgstr "Vis den over kontrollinjen"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Boksen med næste afsnit bliver, mens linjen vises; fra: den kommer igen, når linjen skjules"

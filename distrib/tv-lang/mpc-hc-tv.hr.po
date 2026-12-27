@@ -5144,3 +5144,9 @@ msgstr "Odmah: svaki pomak miša prikazuje traku. Na dnu: samo tamo gdje je trak
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Gore tijekom pauze: uključeno: info kartica zamjenjuje karticu pauze; isključeno: vide se obje"
+
+msgid "Show it above the control bar"
+msgstr "Prikaži je iznad upravljačke trake"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Obavijest o sljedećoj epizodi ostaje dok je traka vidljiva; isključeno: vraća se kad se traka sakrije"

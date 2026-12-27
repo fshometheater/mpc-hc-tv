@@ -5144,3 +5144,9 @@ msgstr "Αμέσως: κάθε κίνηση του ποντικιού δείχν
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Πάνω σε παύση: ενεργό: η κάρτα πληροφοριών αντικαθιστά την κάρτα παύσης· ανενεργό: φαίνονται και οι δύο"
+
+msgid "Show it above the control bar"
+msgstr "Εμφάνιση πάνω από τη γραμμή ελέγχου"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Το πλαίσιο επόμενου επεισοδίου μένει όσο φαίνεται η γραμμή· ανενεργό: επιστρέφει όταν αυτή κρυφτεί"

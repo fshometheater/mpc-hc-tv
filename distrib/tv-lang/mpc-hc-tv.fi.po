@@ -5144,3 +5144,9 @@ msgstr "Heti: mikä tahansa hiiren liike näyttää palkin. Alareunassa: vain pa
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Ylös tauolla: päällä: tietokortti korvaa taukokortin; pois: molemmat näkyvät"
+
+msgid "Show it above the control bar"
+msgstr "Näytä ohjauspalkin yläpuolella"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Seuraavan jakson ilmoitus pysyy, kun palkki näkyy; pois: se palaa, kun palkki piiloutuu"

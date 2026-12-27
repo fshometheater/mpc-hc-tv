@@ -5144,3 +5144,9 @@ msgstr "ਤੁਰੰਤ: ਮਾਊਸ ਦੀ ਕੋਈ ਵੀ ਹਿਲਜੁਲ
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "ਵਿਰਾਮ ਵੇਲੇ ਉੱਪਰ: ਚਾਲੂ: ਜਾਣਕਾਰੀ ਕਾਰਡ ਵਿਰਾਮ ਕਾਰਡ ਦੀ ਥਾਂ ਲੈਂਦਾ ਹੈ; ਬੰਦ: ਦੋਵੇਂ ਦਿਸਦੇ ਹਨ"
+
+msgid "Show it above the control bar"
+msgstr "ਕੰਟਰੋਲ ਬਾਰ ਦੇ ਉੱਪਰ ਦਿਖਾਓ"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "ਕੰਟਰੋਲ ਬਾਰ ਦਿਸਣ ਵੇਲੇ ਵੀ ਅਗਲੇ ਐਪੀਸੋਡ ਦੀ ਸੂਚਨਾ ਰਹਿੰਦੀ ਹੈ; ਬੰਦ: ਬਾਰ ਲੁਕਣ 'ਤੇ ਵਾਪਸ ਆਉਂਦੀ ਹੈ"

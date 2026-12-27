@@ -5144,3 +5144,9 @@ msgstr "Hned: lištu zobrazí každý pohyb myši. Dole: jen v místě lišty"
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Nahoru při pauze: zapnuto: infokarta nahradí kartu pauzy; vypnuto: zobrazí se obě"
+
+msgid "Show it above the control bar"
+msgstr "Zobrazit nad ovládací lištou"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Nabídka další epizody zůstane, i když je vidět lišta; vypnuto: vrátí se, až se lišta skryje"

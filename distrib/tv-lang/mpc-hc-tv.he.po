@@ -5144,3 +5144,9 @@ msgstr "מיד: כל תזוזת עכבר מציגה את הסרגל. בתחתי�
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "למעלה בזמן השהיה: פועל: כרטיס המידע מחליף את כרטיס ההשהיה; כבוי: שניהם מוצגים"
+
+msgid "Show it above the control bar"
+msgstr "הצגה מעל סרגל הבקרה"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "חלונית הפרק הבא נשארת כל עוד סרגל הבקרה מוצג; כבוי: היא חוזרת כשהסרגל נעלם"

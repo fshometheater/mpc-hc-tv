@@ -5144,3 +5144,9 @@ msgstr "Imediat: orice mișcare a mouse-ului arată bara. Jos: doar unde se afl�
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Sus în pauză: activat, cardul de informații îl înlocuiește pe cel de pauză; dezactivat, se văd ambele"
+
+msgid "Show it above the control bar"
+msgstr "Arată-l deasupra barei de control"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Anunțul pentru episodul următor rămâne cât timp se vede bara; dezactivat: revine după ce bara dispare"

@@ -5144,3 +5144,9 @@ msgstr "Al momento: cualquier movimiento del ratón muestra la barra. Abajo: sol
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Arriba en pausa: activado, la ficha de información sustituye a la de pausa; desactivado, se ven las dos"
+
+msgid "Show it above the control bar"
+msgstr "Mostrarlo sobre la barra de control"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "El aviso del siguiente episodio sigue mientras se ve la barra; desactivado: vuelve cuando la barra se oculta"

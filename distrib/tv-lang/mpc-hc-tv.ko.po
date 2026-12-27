@@ -5144,3 +5144,9 @@ msgstr "즉시: 마우스를 움직이면 막대를 표시합니다. 화면 아�
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "일시 정지 중 위쪽 키: 켜면 정보 카드가 일시 정지 카드를 대신하고, 끄면 둘 다 표시됩니다"
+
+msgid "Show it above the control bar"
+msgstr "컨트롤 바 위에 표시"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "컨트롤 바가 보이는 동안에도 다음 화 알림 창이 남습니다. 끄면 바가 사라진 뒤 다시 나타납니다"

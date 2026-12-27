@@ -5144,3 +5144,9 @@ msgstr "Direkt: varje musrörelse visar fältet. Längst ned: bara där fältet 
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Upp under paus: på: infokortet ersätter pauskortet; av: båda visas"
+
+msgid "Show it above the control bar"
+msgstr "Visa den ovanför kontrollfältet"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Rutan för nästa avsnitt är kvar medan fältet visas; av: den kommer tillbaka när fältet döljs"

@@ -5144,3 +5144,9 @@ msgstr "Ngay lập tức: mọi chuyển động chuột đều hiện thanh. �
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Lên khi tạm dừng: bật: thẻ thông tin thay thẻ tạm dừng; tắt: hiện cả hai"
+
+msgid "Show it above the control bar"
+msgstr "Hiện phía trên thanh điều khiển"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Khung tập tiếp theo vẫn hiện khi có thanh điều khiển; tắt: khung trở lại sau khi thanh ẩn đi"

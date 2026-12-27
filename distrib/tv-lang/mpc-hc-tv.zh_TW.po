@@ -5144,3 +5144,9 @@ msgstr "立即：移動滑鼠即顯示控制列。僅在底部：僅在控制列
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "暫停時按上鍵：開啟時資訊卡片取代暫停卡片；關閉時兩張都顯示"
+
+msgid "Show it above the control bar"
+msgstr "顯示在控制列上方"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "控制列顯示時，下一集提示仍然保留；關閉：控制列隱藏後再次出現"

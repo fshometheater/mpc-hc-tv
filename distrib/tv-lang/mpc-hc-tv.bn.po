@@ -5144,3 +5144,9 @@ msgstr "সঙ্গে সঙ্গে: মাউসের যেকোনো �
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "বিরতিতে উপরে: চালু: তথ্য কার্ড বিরতির কার্ডের জায়গা নেয়; বন্ধ: দুটিই দেখা যায়"
+
+msgid "Show it above the control bar"
+msgstr "কন্ট্রোল বারের উপরে দেখান"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "কন্ট্রোল বার দেখানোর সময়ও পরের পর্বের বার্তা থাকে; বন্ধ: বার লুকালে ফিরে আসে"

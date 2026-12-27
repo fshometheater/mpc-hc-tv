@@ -5144,3 +5144,9 @@ msgstr "すぐに: マウスを動かすとバーを表示。画面下部のみ:
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "一時停止中の上キー: オンは情報カードが一時停止カードと入れ替わり、オフは両方を表示"
+
+msgid "Show it above the control bar"
+msgstr "コントロール バーの上に表示"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "バーの表示中も次のエピソードの案内を残します。オフ: バーが消えると再び表示します"

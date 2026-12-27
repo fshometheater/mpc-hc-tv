@@ -5144,3 +5144,9 @@ msgstr "Iškart: juostą parodo bet koks pelės judesys. Apačioje: tik ten, kur
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Aukštyn per pauzę: įjungta: informacijos kortelė pakeičia pauzės kortelę; išjungta: matomos abi"
+
+msgid "Show it above the control bar"
+msgstr "Rodyti virš valdymo juostos"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Kitos serijos langelis lieka, kol rodoma juosta; išjungta: grįžta, kai juosta pasislepia"

@@ -5144,3 +5144,9 @@ msgstr "Takoj: vsak premik miške pokaže vrstico. Spodaj: samo tam, kjer je vrs
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Gor med premorom: vklopljeno: kartica z informacijami zamenja kartico premora; izklopljeno: vidni sta obe"
+
+msgid "Show it above the control bar"
+msgstr "Pokaži nad nadzorno vrstico"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Obvestilo o naslednji epizodi ostane, dokler je vrstica vidna; izklopljeno: vrne se, ko se vrstica skrije"

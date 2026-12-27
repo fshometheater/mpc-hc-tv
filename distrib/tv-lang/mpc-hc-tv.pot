@@ -5142,3 +5142,9 @@ msgstr ""
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr ""
+
+msgid "Show it above the control bar"
+msgstr ""
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr ""

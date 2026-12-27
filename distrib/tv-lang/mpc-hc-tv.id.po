@@ -5144,3 +5144,9 @@ msgstr "Langsung: setiap gerakan mouse menampilkan bilah. Di bagian bawah: hanya
 
 msgid "Up while paused: on, the info card replaces the pause card; off, both show"
 msgstr "Atas saat jeda: aktif: kartu info menggantikan kartu jeda; nonaktif: keduanya tampil"
+
+msgid "Show it above the control bar"
+msgstr "Tampilkan di atas bilah kontrol"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Jendela episode berikutnya tetap ada selama bilah tampil; nonaktif: muncul lagi setelah bilah hilang"

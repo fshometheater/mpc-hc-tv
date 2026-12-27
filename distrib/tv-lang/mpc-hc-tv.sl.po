@@ -5132,3 +5132,15 @@ msgstr "Izbere ciljne nite za prizor; višje = več kontrasta v svetlih delih, a
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Omeji dinamični cilj; izhodišče: največja svetlost zaslona / dinamični ciljni niti (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Spodaj"
+
+msgid "One card at a time"
+msgstr "Ena kartica naenkrat"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Takoj: vsak premik miške pokaže vrstico. Spodaj: samo tam, kjer je vrstica"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Gor med premorom: vklopljeno: kartica z informacijami zamenja kartico premora; izklopljeno: vidni sta obe"

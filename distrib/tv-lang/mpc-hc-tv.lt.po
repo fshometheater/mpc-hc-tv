@@ -5132,3 +5132,15 @@ msgstr "Parenka tikslinius nitus scenai; daugiau = didesnis šviesių vietų kon
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Riboja dinaminį tikslą; pradinė reikšmė: didžiausias ekrano skaistis / dinaminiai tiksliniai nitai (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Apačioje"
+
+msgid "One card at a time"
+msgstr "Po vieną kortelę"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Iškart: juostą parodo bet koks pelės judesys. Apačioje: tik ten, kur yra juosta"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Aukštyn per pauzę: įjungta: informacijos kortelė pakeičia pauzės kortelę; išjungta: matomos abi"

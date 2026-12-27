@@ -5132,3 +5132,15 @@ msgstr "Максат нитларны күренешкә карап сайлый
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Динамик максатны чикли; башлангыч кыйммәт: экранның иң югары яктылыгы / динамик максат нитлар (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Аста"
+
+msgid "One card at a time"
+msgstr "Бер вакытта бер карта"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Шунда ук: тычканның һәр хәрәкәте панельне күрсәтә. Аста: панель урнашкан җирдә генә"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Туктатканда Өскә: кабызылган: мәгълүмат картасы туктату картасын алыштыра; сүндерелгән: икесе дә күренә"

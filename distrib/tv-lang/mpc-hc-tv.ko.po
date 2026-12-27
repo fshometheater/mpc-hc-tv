@@ -5132,3 +5132,15 @@ msgstr "장면마다 목표 니트를 고릅니다. 높음 = 밝은 부분의 �
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "동적 목표를 제한합니다. 시작값: 디스플레이 최대 휘도 / 동적 목표 니트 (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "화면 아래쪽에서만"
+
+msgid "One card at a time"
+msgstr "카드 하나씩 표시"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "즉시: 마우스를 움직이면 막대를 표시합니다. 화면 아래쪽에서만: 막대가 있는 위치에서만"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "일시 정지 중 위쪽 키: 켜면 정보 카드가 일시 정지 카드를 대신하고, 끄면 둘 다 표시됩니다"

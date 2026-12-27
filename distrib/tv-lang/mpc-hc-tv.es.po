@@ -5132,3 +5132,15 @@ msgstr "Elige los nits objetivo por escena; más alto = más contraste en las lu
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Limita el objetivo dinámico; valor inicial: luminancia máxima de la pantalla / nits objetivo dinámicos (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Abajo"
+
+msgid "One card at a time"
+msgstr "Una sola ficha a la vez"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Al momento: cualquier movimiento del ratón muestra la barra. Abajo: solo donde está la barra"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Arriba en pausa: activado, la ficha de información sustituye a la de pausa; desactivado, se ven las dos"

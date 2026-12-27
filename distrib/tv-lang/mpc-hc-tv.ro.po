@@ -5132,3 +5132,15 @@ msgstr "Alege niții țintă pe scenă; mai mult = contrast mai mare în zonele 
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Limitează ținta dinamică; valoare de pornire: luminanța maximă a ecranului / niții țintă dinamici (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Jos"
+
+msgid "One card at a time"
+msgstr "Câte un singur card"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Imediat: orice mișcare a mouse-ului arată bara. Jos: doar unde se află bara"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Sus în pauză: activat, cardul de informații îl înlocuiește pe cel de pauză; dezactivat, se văd ambele"

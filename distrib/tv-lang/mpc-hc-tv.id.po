@@ -5132,3 +5132,15 @@ msgstr "Memilih nit target per adegan; lebih tinggi = lebih kontras di bagian te
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Membatasi target dinamis; nilai awal: luminans puncak layar / nit target dinamis (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Di bagian bawah"
+
+msgid "One card at a time"
+msgstr "Satu kartu setiap kali"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Langsung: setiap gerakan mouse menampilkan bilah. Di bagian bawah: hanya di tempat bilah berada"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Atas saat jeda: aktif: kartu info menggantikan kartu jeda; nonaktif: keduanya tampil"

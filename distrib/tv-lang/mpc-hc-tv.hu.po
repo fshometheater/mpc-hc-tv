@@ -5132,3 +5132,15 @@ msgstr "Jelenetenként választja a cél-niteket; magasabb = több kontraszt a f
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Korlátozza a dinamikus célt; kiindulás: a kijelző csúcsfényereje / dinamikus cél-nit (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Alul"
+
+msgid "One card at a time"
+msgstr "Egyszerre csak egy kártya"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Azonnal: bármilyen egérmozgás megjeleníti a sávot. Alul: csak ott, ahol a sáv van"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Fel szünetben: be: az infókártya a szünetkártya helyére kerül; ki: mindkettő látszik"

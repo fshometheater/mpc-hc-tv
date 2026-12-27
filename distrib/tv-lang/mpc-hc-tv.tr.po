@@ -5132,3 +5132,15 @@ msgstr "Hedef nit değerini sahneye göre seçer; yüksek = parlak yerlerde daha
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Dinamik hedefi sınırlar; başlangıç değeri: ekranın en yüksek parlaklığı / dinamik hedef nit (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Altta"
+
+msgid "One card at a time"
+msgstr "Aynı anda tek kart"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Hemen: her fare hareketi çubuğu gösterir. Altta: yalnızca çubuğun olduğu yerde"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Duraklatılmışken Yukarı: açık: bilgi kartı duraklatma kartının yerini alır; kapalı: ikisi de görünür"

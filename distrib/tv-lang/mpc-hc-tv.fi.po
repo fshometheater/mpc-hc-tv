@@ -5132,3 +5132,15 @@ msgstr "Valitsee kohdenitit kohtauksittain; suurempi = enemmän kontrastia kirkk
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Rajoittaa dynaamista kohdetta; lähtöarvo: näytön huippukirkkaus / dynaamiset kohdenitit (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Alareunassa"
+
+msgid "One card at a time"
+msgstr "Yksi kortti kerrallaan"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Heti: mikä tahansa hiiren liike näyttää palkin. Alareunassa: vain palkin kohdalla"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Ylös tauolla: päällä: tietokortti korvaa taukokortin; pois: molemmat näkyvät"

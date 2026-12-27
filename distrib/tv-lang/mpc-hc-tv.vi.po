@@ -5132,3 +5132,15 @@ msgstr "Chọn nit đích theo cảnh; cao hơn = tương phản vùng sáng nhi
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Giới hạn đích động; giá trị khởi đầu: độ sáng đỉnh của màn hình / nit đích động (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Ở phía dưới"
+
+msgid "One card at a time"
+msgstr "Mỗi lần một thẻ"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Ngay lập tức: mọi chuyển động chuột đều hiện thanh. Ở phía dưới: chỉ ở chỗ của thanh"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Lên khi tạm dừng: bật: thẻ thông tin thay thẻ tạm dừng; tắt: hiện cả hai"

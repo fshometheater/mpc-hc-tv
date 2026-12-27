@@ -5132,3 +5132,15 @@ msgstr "দৃশ্য অনুযায়ী লক্ষ্য নিট �
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "গতিশীল লক্ষ্য সীমিত করে; শুরুর মান: পর্দার সর্বোচ্চ উজ্জ্বলতা / গতিশীল লক্ষ্য নিট (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "নিচের দিকে"
+
+msgid "One card at a time"
+msgstr "একবারে একটি কার্ড"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "সঙ্গে সঙ্গে: মাউসের যেকোনো নড়াচড়ায় বার দেখায়। নিচের দিকে: শুধু যেখানে বার আছে"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "বিরতিতে উপরে: চালু: তথ্য কার্ড বিরতির কার্ডের জায়গা নেয়; বন্ধ: দুটিই দেখা যায়"

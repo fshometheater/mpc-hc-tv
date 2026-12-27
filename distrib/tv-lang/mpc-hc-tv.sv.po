@@ -5132,3 +5132,15 @@ msgstr "Väljer mål-nits per scen; högre = mer kontrast i högdagrar men mörk
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Begränsar det dynamiska målet; startvärde: skärmens toppljusstyrka / dynamiska mål-nits (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Längst ned"
+
+msgid "One card at a time"
+msgstr "Ett kort i taget"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Direkt: varje musrörelse visar fältet. Längst ned: bara där fältet är"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Upp under paus: på: infokortet ersätter pauskortet; av: båda visas"

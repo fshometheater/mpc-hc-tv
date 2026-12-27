@@ -5132,3 +5132,15 @@ msgstr "Volí cílové nity podle scény; vyšší = větší kontrast světel, 
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Omezuje dynamický cíl; výchozí bod: špičkový jas displeje / dynamické cílové nity (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Dole"
+
+msgid "One card at a time"
+msgstr "Jen jedna karta najednou"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Hned: lištu zobrazí každý pohyb myši. Dole: jen v místě lišty"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Nahoru při pauze: zapnuto: infokarta nahradí kartu pauzy; vypnuto: zobrazí se obě"

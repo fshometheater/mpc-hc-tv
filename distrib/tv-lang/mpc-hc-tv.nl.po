@@ -5132,3 +5132,15 @@ msgstr "Kiest de doel-nits per scène; hoger = meer contrast in lichte delen maa
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Begrenst het dynamische doel; beginwaarde: piekhelderheid van het scherm / dynamische doel-nits (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Onderaan"
+
+msgid "One card at a time"
+msgstr "Eén kaart tegelijk"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Meteen: elke muisbeweging toont de balk. Onderaan: alleen waar de balk is"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Omhoog tijdens pauze: aan: de infokaart vervangt de pauzekaart; uit: beide zijn te zien"

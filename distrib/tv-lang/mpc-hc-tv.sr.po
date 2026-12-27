@@ -5132,3 +5132,15 @@ msgstr "Бира циљне ните по сцени; више = већи кон
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Ограничава динамички циљ; полазиште: највећа осветљеност екрана / динамички циљни нити (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "На дну"
+
+msgid "One card at a time"
+msgstr "Једна картица одједном"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Одмах: сваки покрет миша приказује траку. На дну: само тамо где је трака"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Горе током паузе: укључено: инфо картица замењује картицу паузе; искључено: виде се обе"

@@ -5132,3 +5132,15 @@ msgstr "เลือกนิตเป้าหมายตามฉาก; ส�
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "จำกัดเป้าหมายแบบไดนามิก; ค่าเริ่มต้น: ความสว่างสูงสุดของจอ / นิตเป้าหมายไดนามิก (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "ที่ด้านล่าง"
+
+msgid "One card at a time"
+msgstr "ครั้งละหนึ่งการ์ด"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "ทันที: ขยับเมาส์ที่ใดก็แสดงแถบ ที่ด้านล่าง: เฉพาะบริเวณที่แถบอยู่"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "ปุ่มขึ้นขณะหยุดชั่วคราว: เปิด: การ์ดข้อมูลแทนที่การ์ดหยุดชั่วคราว ปิด: แสดงทั้งสองการ์ด"

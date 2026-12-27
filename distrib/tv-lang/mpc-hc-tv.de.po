@@ -5132,3 +5132,15 @@ msgstr "Wählt die Ziel-Nits je Szene; höher = mehr Kontrast in den Lichtern, a
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Begrenzt das dynamische Ziel; Startwert: Spitzenhelligkeit der Anzeige / dynamische Ziel-Nits (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Am unteren Rand"
+
+msgid "One card at a time"
+msgstr "Nur eine Karte zugleich"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Sofort: jede Mausbewegung zeigt die Leiste. Am unteren Rand: nur dort, wo die Leiste ist"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Taste Oben bei Pause: ein: die Infokarte ersetzt die Pausenkarte; aus: beide sind zu sehen"

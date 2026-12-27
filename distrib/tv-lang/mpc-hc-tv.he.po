@@ -5132,3 +5132,15 @@ msgstr "בוחר את ערך ה-nits לכל סצנה; גבוה יותר = יות
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "מגביל את היעד הדינמי; נקודת מוצא: בהירות השיא של המסך / ערך ה-nits הדינמי (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "בתחתית"
+
+msgid "One card at a time"
+msgstr "כרטיס אחד בכל פעם"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "מיד: כל תזוזת עכבר מציגה את הסרגל. בתחתית: רק במקום שבו נמצא הסרגל"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "למעלה בזמן השהיה: פועל: כרטיס המידע מחליף את כרטיס ההשהיה; כבוי: שניהם מוצגים"

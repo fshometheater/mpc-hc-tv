@@ -5132,3 +5132,15 @@ msgstr "Падбірае мэтавыя ніты для сцэны; вышэй =
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Абмяжоўвае дынамічную мэту; пачатковае значэнне: пікавая яркасць экрана / дынамічныя мэтавыя ніты (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Унізе"
+
+msgid "One card at a time"
+msgstr "Па адной картцы"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Адразу: любы рух мышы паказвае панэль. Унізе: толькі там, дзе знаходзіцца панэль"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Уверх на паўзе: укл.: інфакартка замяняе картку паўзы; выкл.: бачныя абедзве"

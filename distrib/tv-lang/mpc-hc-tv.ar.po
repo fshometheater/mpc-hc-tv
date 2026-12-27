@@ -5132,3 +5132,15 @@ msgstr "يختار النِت المستهدف لكل مشهد؛ أعلى = تب
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "يحدّ الهدف الديناميكي؛ نقطة البداية: ذروة سطوع الشاشة / النِت المستهدف الديناميكي (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "في الأسفل"
+
+msgid "One card at a time"
+msgstr "بطاقة واحدة في كل مرة"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "فورًا: أي حركة للماوس تُظهر الشريط. في الأسفل: فقط حيث يوجد الشريط"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "أعلى أثناء الإيقاف المؤقت: تشغيل: بطاقة المعلومات تحل محل بطاقة الإيقاف المؤقت؛ إيقاف: تظهر الاثنتان"

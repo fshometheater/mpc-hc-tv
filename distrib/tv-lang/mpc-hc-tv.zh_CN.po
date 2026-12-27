@@ -5132,3 +5132,15 @@ msgstr "按场景选择目标尼特；越高 = 高光对比越强但画面越暗
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "限制动态目标；起始值：显示器峰值亮度 / 动态目标尼特 (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "仅在底部"
+
+msgid "One card at a time"
+msgstr "一次只显示一张卡片"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "立即：移动鼠标即显示控制栏。仅在底部：仅在控制栏所在位置"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "暂停时按上键：开启时信息卡片取代暂停卡片；关闭时两张都显示"

@@ -5132,3 +5132,15 @@ msgstr "ਹਰ ਦ੍ਰਿਸ਼ ਲਈ ਟੀਚਾ ਨਿਟ ਚੁਣਦਾ 
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "ਗਤੀਸ਼ੀਲ ਟੀਚੇ ਨੂੰ ਸੀਮਤ ਕਰਦਾ ਹੈ; ਸ਼ੁਰੂਆਤੀ ਮੁੱਲ: ਸਕ੍ਰੀਨ ਦੀ ਸਿਖਰ ਚਮਕ / ਗਤੀਸ਼ੀਲ ਟੀਚਾ ਨਿਟ (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "ਹੇਠਾਂ"
+
+msgid "One card at a time"
+msgstr "ਇੱਕ ਵਾਰ ਇੱਕ ਕਾਰਡ"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "ਤੁਰੰਤ: ਮਾਊਸ ਦੀ ਕੋਈ ਵੀ ਹਿਲਜੁਲ ਪੱਟੀ ਦਿਖਾਉਂਦੀ ਹੈ। ਹੇਠਾਂ: ਸਿਰਫ਼ ਜਿੱਥੇ ਪੱਟੀ ਹੈ"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "ਵਿਰਾਮ ਵੇਲੇ ਉੱਪਰ: ਚਾਲੂ: ਜਾਣਕਾਰੀ ਕਾਰਡ ਵਿਰਾਮ ਕਾਰਡ ਦੀ ਥਾਂ ਲੈਂਦਾ ਹੈ; ਬੰਦ: ਦੋਵੇਂ ਦਿਸਦੇ ਹਨ"

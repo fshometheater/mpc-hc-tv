@@ -5132,3 +5132,15 @@ msgstr "Dobiera docelowe nity do sceny; więcej = większy kontrast świateł, a
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Ogranicza cel dynamiczny; punkt wyjścia: szczytowa luminancja ekranu / dynamiczne docelowe nity (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Na dole"
+
+msgid "One card at a time"
+msgstr "Jedna karta naraz"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Od razu: każdy ruch myszy pokazuje pasek. Na dole: tylko tam, gdzie jest pasek"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "W górę podczas pauzy: wł.: karta informacyjna zastępuje kartę pauzy; wył.: widać obie"

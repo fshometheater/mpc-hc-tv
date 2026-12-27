@@ -5132,3 +5132,15 @@ msgstr "Helburuko nitak eszenaka aukeratzen ditu; altuagoa = kontraste gehiago a
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Helburu dinamikoa mugatzen du; hasierako balioa: pantailaren gehieneko luminantzia / helburu dinamikoko nitak (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Behean"
+
+msgid "One card at a time"
+msgstr "Fitxa bat aldiko"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Berehala: saguaren edozein mugimenduk barra erakusten du. Behean: barra dagoen lekuan bakarrik"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Gora pausan: piztuta, informazio-fitxak pausakoa ordezten du; itzalita, biak ikusten dira"

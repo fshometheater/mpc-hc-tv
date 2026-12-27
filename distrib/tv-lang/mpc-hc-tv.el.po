@@ -5132,3 +5132,15 @@ msgstr "Επιλέγει τα nit στόχου ανά σκηνή· υψηλότ�
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Περιορίζει τον δυναμικό στόχο· αρχική τιμή: μέγιστη φωτεινότητα οθόνης / δυναμικά nit στόχου (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Κάτω"
+
+msgid "One card at a time"
+msgstr "Μία κάρτα τη φορά"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Αμέσως: κάθε κίνηση του ποντικιού δείχνει τη γραμμή. Κάτω: μόνο εκεί όπου βρίσκεται η γραμμή"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Πάνω σε παύση: ενεργό: η κάρτα πληροφοριών αντικαθιστά την κάρτα παύσης· ανενεργό: φαίνονται και οι δύο"

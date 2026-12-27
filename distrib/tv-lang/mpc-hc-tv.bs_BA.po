@@ -5132,3 +5132,15 @@ msgstr "Bira ciljne nite po sceni; više = veći kontrast u svijetlim dijelovima
 
 msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
 msgstr "Ograničava dinamički cilj; polazište: vršna svjetlina ekrana / dinamički ciljni niti (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Na dnu"
+
+msgid "One card at a time"
+msgstr "Jedna kartica odjednom"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Odmah: svaki pokret miša prikazuje traku. Na dnu: samo tamo gdje je traka"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Gore tokom pauze: uključeno: info kartica zamjenjuje karticu pauze; isključeno: vide se obje"

@@ -87,6 +87,7 @@ namespace
     }
 
     const DWORD kTimeoutMs = 4000;
+    const DWORD kNextTimeoutMs = 15000; // the list of a series' episodes: asked for beside the reports, so it may take longer
     // Plex lookup: at most this many movie / show libraries are looked through, each listing at most this big
     // (a big library's full list is tens of MB; a server answering with more is not a library)
     const size_t kMaxSections = 32;
@@ -176,7 +177,7 @@ namespace
 
     // One request to the stream's own server. status 0 = no answer.
     DWORD Request(const CTvMediaServer::Stream& st, LPCWSTR verb, const CStringW& path, const CStringA& body, CStringA* response,
-                  int maxBytes = 4 * 1024 * 1024)
+                  int maxBytes = 4 * 1024 * 1024, DWORD timeoutMs = kTimeoutMs)
     {
         DWORD status = 0, error = 0;
         const CStringW agent = CStringW(L"MPC-HC TV/") + MPC_TV_VERSION_STR;
@@ -187,7 +188,7 @@ namespace
         if (!session) {
             return 0;
         }
-        WinHttpSetTimeouts(session, kTimeoutMs, kTimeoutMs, kTimeoutMs, kTimeoutMs);
+        WinHttpSetTimeouts(session, kTimeoutMs, kTimeoutMs, timeoutMs, timeoutMs);
         HINTERNET connect = WinHttpConnect(session, st.host, st.port, 0);
         HINTERNET req = connect ? WinHttpOpenRequest(connect, verb, st.base + path, nullptr, WINHTTP_NO_REFERER,
                                                      WINHTTP_DEFAULT_ACCEPT_TYPES, st.secure ? WINHTTP_FLAG_SECURE : 0) : nullptr;
@@ -589,7 +590,8 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
     m_ownNext.Empty();
     m_lastStream = m_stream;
     m_active = true;
-    m_bNextAsked = false;
+    m_nNextAskAt = 0;
+    m_nNextTries = 0;
     m_bFinished = false;
     m_tracksDone = !resume;
     m_nLoadedAt = GetTickCount64();
@@ -603,6 +605,7 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
         std::lock_guard<std::mutex> lock(m_mx);
         m_lookup = Lookup();
         m_lookup.generation = m_generation;
+        m_bNextAnswered = m_bNextBusy = false;
     }
     // the lookup goes first: Plex reports need the item it finds
     if (resume || m_stream.plex || WantsNext(m_stream)) {
@@ -909,9 +912,11 @@ CStringW CTvMediaServer::StreamUrl(const Stream& like, const CStringW& item, con
 }
 
 // The next episode of the series that has a file. Specials (season 0) only follow specials.
-CTvMediaServer::Next CTvMediaServer::LookUpNext(const Stream& st, const CStringW& user, const CStringW& seriesId)
+// answered: the server said what follows, or that nothing does; else it is worth asking again.
+CTvMediaServer::Next CTvMediaServer::LookUpNext(const Stream& st, const CStringW& user, const CStringW& seriesId, bool& answered)
 {
     Next next;
+    answered = false;
     rapidjson::Document d;
     CStringW id;
     const CStringW list = L"/Shows/" + seriesId + L"/Episodes?UserId=" + user;
@@ -919,13 +924,16 @@ CTvMediaServer::Next CTvMediaServer::LookUpNext(const Stream& st, const CStringW
     for (int attempt = 0; attempt < 2; attempt++) {
         CStringA resp;
         const CStringW path = attempt == 0 ? list + L"&StartItemId=" + st.itemId + L"&Limit=30" : list;
-        const DWORD status = Request(st, L"GET", path, "", &resp, kMaxListing);
+        const DWORD status = Request(st, L"GET", path, "", &resp, kMaxListing, kNextTimeoutMs);
         if (Refused(status)) {
+            answered = true;
             return next;
         }
         if (!Ok(status) || d.Parse(resp.GetString()).HasParseError()) {
+            answered = false;
             continue;
         }
+        answered = true;
         const rapidjson::Value* items = JsonArray(d, "Items");
         bool here = false, special = false;
         for (rapidjson::SizeType i = 0; items && i < items->Size() && id.IsEmpty(); i++) {
@@ -945,11 +953,12 @@ CTvMediaServer::Next CTvMediaServer::LookUpNext(const Stream& st, const CStringW
     }
     if (!id.IsEmpty()) {
         CStringA resp;
-        DWORD status = Request(st, L"GET", L"/Users/" + user + L"/Items/" + id, "", &resp);
+        DWORD status = Request(st, L"GET", L"/Users/" + user + L"/Items/" + id, "", &resp, 4 * 1024 * 1024, kNextTimeoutMs);
         if (!Ok(status) && !Refused(status)) {
             resp.Empty();
-            status = Request(st, L"GET", L"/Items/" + id + L"?userId=" + user, "", &resp);
+            status = Request(st, L"GET", L"/Items/" + id + L"?userId=" + user, "", &resp, 4 * 1024 * 1024, kNextTimeoutMs);
         }
+        answered = Ok(status) || Refused(status);
         if (Ok(status) && !d.Parse(resp.GetString()).HasParseError() && d.IsObject()) {
             const rapidjson::Value* sources = JsonArray(d, "MediaSources");
             const rapidjson::Value* source = sources && sources->Size() > 0 ? &(*sources)[0] : nullptr;
@@ -968,7 +977,7 @@ CTvMediaServer::Next CTvMediaServer::LookUpNext(const Stream& st, const CStringW
         }
     }
     if (g_log) {
-        Log(next.valid ? L"next episode: item " + id + L" " + next.number : CStringW(L"next episode: none"));
+        Log(next.valid ? L"next episode: item " + id + L" " + next.number : CStringW(answered ? L"next episode: none" : L"next episode: no answer"));
     }
     return next;
 }
@@ -984,6 +993,69 @@ bool CTvMediaServer::GetNext(Next& next)
     }
     next = m_next;
     return true;
+}
+
+// Asks what follows, beside the reports: a slow answer holds nothing up. If the first lookup got no answer (no title either), that
+// goes first.
+void CTvMediaServer::AskNext(const Lookup& lookup)
+{
+    const ULONGLONG now = GetTickCount64();
+    if (now < m_nNextAskAt) {
+        return;
+    }
+    const Stream st = m_stream;
+    const int generation = m_generation;
+    {
+        std::lock_guard<std::mutex> lock(m_mx);
+        if (m_bNextAnswered || m_bNextBusy) {
+            return;
+        }
+        if (lookup.seriesId.IsEmpty() && !lookup.title.IsEmpty()) {
+            m_bNextAnswered = true; // not an episode
+            return;
+        }
+        m_bNextBusy = true;
+    }
+    m_nNextTries++;
+    m_nNextAskAt = now + std::min(60000, 5000 * m_nNextTries);
+    std::thread([this, st, generation, lookup] { // (this object stays until the process ends)
+        Lookup known = lookup;
+        if (known.seriesId.IsEmpty()) {
+            known = LookUp(st);
+        }
+        Next next;
+        bool answered = !known.title.IsEmpty() && known.seriesId.IsEmpty(); // not an episode
+        if (!known.seriesId.IsEmpty()) {
+            next = LookUpNext(st, known.user, known.seriesId, answered);
+        }
+        std::lock_guard<std::mutex> lock(m_mx);
+        if (m_lookup.generation != generation) {
+            return; // another file by now
+        }
+        if (m_lookup.title.IsEmpty() && !known.title.IsEmpty()) {
+            known.generation = generation;
+            known.refused |= m_lookup.refused;
+            m_lookup = known;
+        }
+        m_bNextBusy = false;
+        m_bNextAnswered = answered;
+        m_next = next;
+        m_nNextGeneration = generation;
+    }).detach();
+}
+
+bool CTvMediaServer::NextPending()
+{
+    if (!m_active || !WantsNext(m_stream)) {
+        return false;
+    }
+    std::lock_guard<std::mutex> lock(m_mx);
+    return !m_bNextAnswered && !m_lookup.refused;
+}
+
+void CTvMediaServer::AskNextNow()
+{
+    m_nNextAskAt = 0;
 }
 
 void CTvMediaServer::StartsNext(LPCWSTR url)
@@ -1230,18 +1302,8 @@ void CTvMediaServer::OnTimer()
     if (!m_tracksDone && lookup.done) {
         ApplyTracks(lookup);
     }
-    if (!m_bNextAsked && lookup.done && WantsNext(m_stream)) {
-        m_bNextAsked = true;
-        if (!lookup.seriesId.IsEmpty()) {
-            const Stream st = m_stream;
-            const int generation = m_generation;
-            Post([this, st, generation, lookup] {
-                const Next next = LookUpNext(st, lookup.user, lookup.seriesId);
-                std::lock_guard<std::mutex> lock(m_mx);
-                m_next = next;
-                m_nNextGeneration = generation;
-            });
-        }
+    if (lookup.done && WantsNext(m_stream)) {
+        AskNext(lookup); // until it is answered
     }
     const OAFilterState state = m_pMainFrame->GetMediaState();
     const REFERENCE_TIME pos = m_pMainFrame->GetPos(), dur = m_pMainFrame->GetDur();

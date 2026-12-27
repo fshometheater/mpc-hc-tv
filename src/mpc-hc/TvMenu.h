@@ -656,6 +656,7 @@ private:
     POINT m_ptPauseMouse = {};           // cursor (screen) when the pause screen came up
     enum class NextState { None, Dismissed, Ended }; // Dismissed: not again for this file; Ended: it played to the end, waiting
     NextState m_nextState = NextState::None;
+    ULONGLONG m_nNextWantedUntil = 0;    // "next" was pressed before the server said what that is: opens when it does
     CTvMediaServer::Next m_next;         // what the pop-up offers
     int m_nNextFocus = 0;                // 0 Play now, 1 Not now
     POINT m_ptNextMouse = {};            // the pointer (screen) when it came up or last moved: one resting on a button doesn't choose it

@@ -70,6 +70,8 @@ public:
         CStringW number;        // "S2 E5", "" if the server doesn't number it
     };
     bool GetNext(Next& next);   // false: none (a film, the last episode, not such a stream, no answer yet)
+    bool NextPending();           // an episode, and the server hasn't said yet what follows (slow or no answer): it is asked again
+    void AskNextNow();            // ... at once
     void StartsNext(LPCWSTR url); // the player itself opens this one next (not the app)
     // What plays, as the server calls it (UI thread). False: not known (yet: see Waiting)
     bool GetPlaying(Next& playing);
@@ -140,11 +142,14 @@ private:
     int m_earlyIds = 0;
     static Lookup LookUp(const Stream& st);
     static bool WantsNext(const Stream& st); // TV Mode, not Plex: the lookup is needed for the next episode too
-    static Next LookUpNext(const Stream& st, const CStringW& user, const CStringW& seriesId);
+    static Next LookUpNext(const Stream& st, const CStringW& user, const CStringW& seriesId, bool& answered);
+    void AskNext(const Lookup& lookup);
     static CStringW StreamUrl(const Stream& like, const CStringW& item, const CStringW& source, CStringW container);
     Next m_next;                // shared with the worker, for m_nNextGeneration
     int m_nNextGeneration = -1;
-    bool m_bNextAsked = false;  // UI thread
+    bool m_bNextAnswered = false, m_bNextBusy = false; // shared with the worker, for m_lookup.generation
+    ULONGLONG m_nNextAskAt = 0; // UI thread: not before
+    int m_nNextTries = 0;       // UI thread
     bool m_bFinished = false;   // UI thread, see MarkFinished
     static REFERENCE_TIME ResumeAt(const Lookup& found, REFERENCE_TIME duration);
 };

@@ -6987,6 +6987,7 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     WatchVsFilterHdr(true);
     m_bMadVrLooked = false;
     m_nextState = NextState::None;
+    m_nNextWantedUntil = 0;
     m_nNextOfferedAt = 0;
     CTvShape::OnMediaLoaded(pMainFrame); // an anamorphic lens: the subtitles' shape too, so from the start
     if (AfxGetAppSettings().bTvMode) {
@@ -16009,9 +16010,9 @@ bool CTvMenu::NextAvailable(CMainFrame* pMainFrame, bool byItself)
     if (!s.bTvMode || !pMainFrame || pMainFrame->GetLoadState() != MLS::LOADED || pMainFrame->m_wndPlaylistBar.GetCount() > 1) {
         return false; // the user's own playlist goes first
     }
-    // something else was asked for after this file: repeat, or once (standby, shut down, do nothing ...). "Close" and "next
-    // file" only say what comes after the last one
-    if (byItself && (s.fLoopForever || (s.nCLSwitches & CLSW_AFTERPLAYBACK_MASK & ~(CLSW_CLOSE | CLSW_PLAYNEXT)))) {
+    // something else was asked for once after this file (standby, shut down, do nothing ...). "Close" and "next file" only say
+    // what comes after the last one; "repeat" leaves the choice, see NextSecondsLeft
+    if (byItself && (s.nCLSwitches & CLSW_AFTERPLAYBACK_MASK & ~(CLSW_CLOSE | CLSW_PLAYNEXT))) {
         return false;
     }
     return CTvMediaServer::Instance().GetNext(m_next);
@@ -16019,8 +16020,9 @@ bool CTvMenu::NextAvailable(CMainFrame* pMainFrame, bool byItself)
 
 int CTvMenu::NextSecondsLeft()
 {
-    if (!CTvMode::IsOn(TvOpt::NextAutoPlay)) {
-        return -1;
+    const CAppSettings& s = AfxGetAppSettings();
+    if (!CTvMode::IsOn(TvOpt::NextAutoPlay) || (s.fLoopForever && !(s.nCLSwitches & CLSW_AFTERPLAYBACK_MASK))) {
+        return -1; // (repeat: the file starts again unless the next one is picked; with "/close" and the like it doesn't repeat)
     }
     if (m_nextState == NextState::Ended) {
         return std::max(0, kNextAfterEndSec - static_cast<int>((GetTickCount64() - m_nNextEndedAt) / 1000));
@@ -16074,6 +16076,16 @@ REFERENCE_TIME CTvMenu::NextFrom(CMainFrame* pMainFrame)
 void CTvMenu::OnServerTick(CMainFrame* pMainFrame)
 {
     UpdateNextOverBar();
+    if (m_nNextWantedUntil && pMainFrame) {
+        if (NextAvailable(pMainFrame, false)) {
+            m_nNextWantedUntil = 0;
+            PlayNext(pMainFrame, false);
+            return;
+        }
+        if (GetTickCount64() > m_nNextWantedUntil || !CTvMediaServer::Instance().NextPending()) {
+            m_nNextWantedUntil = 0;
+        }
+    }
     if (!AfxGetAppSettings().bTvMode || !pMainFrame || !CTvMode::IsOn(TvOpt::NextPopup)) {
         return;
     }
@@ -16125,6 +16137,12 @@ bool CTvMenu::OnPlaybackEnded(CMainFrame* pMainFrame)
 bool CTvMenu::OnSkipToNext(CMainFrame* pMainFrame)
 {
     if (!NextAvailable(pMainFrame, false)) {
+        if (pMainFrame && pMainFrame->GetLoadState() == MLS::LOADED && pMainFrame->m_wndPlaylistBar.GetCount() <= 1 &&
+                CTvMediaServer::Instance().NextPending()) { // instead of starting this one again
+            CTvMediaServer::Instance().AskNextNow();
+            m_nNextWantedUntil = GetTickCount64() + 20000;
+            return true;
+        }
         return false;
     }
     PlayNext(pMainFrame, false); // the server decides from the position whether this one counts as watched

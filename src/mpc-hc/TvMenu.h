@@ -658,6 +658,7 @@ private:
     NextState m_nextState = NextState::None;
     CTvMediaServer::Next m_next;         // what the pop-up offers
     int m_nNextFocus = 0;                // 0 Play now, 1 Not now
+    POINT m_ptNextMouse = {};            // the pointer (screen) when it came up or last moved: one resting on a button doesn't choose it
     RECT m_hitNext[2] = {};              // its buttons (output coordinates)
     ULONGLONG m_nNextShownAt = 0, m_nNextEndedAt = 0;
     ULONGLONG m_nNextOfferedAt = 0;      // when it first came up near this end (the bar may have replaced it since)

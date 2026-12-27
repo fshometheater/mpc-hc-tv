@@ -7473,6 +7473,14 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
     if (m_bOpen && m_page == Page::NextUp && (msg == WM_MOUSEMOVE || msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN || msg == WM_MOUSEWHEEL)) {
         POINT pt = {};
         const int hit = !ToOutput(pMsg, pt) ? -1 : PtInRect(&m_hitNext[0], pt) ? 0 : PtInRect(&m_hitNext[1], pt) ? 1 : -1;
+        if (msg == WM_MOUSEMOVE) { // (Windows sends moves for a still pointer too)
+            POINT at = {};
+            GetCursorPos(&at);
+            if (abs(at.x - m_ptNextMouse.x) + abs(at.y - m_ptNextMouse.y) <= 3) {
+                return false;
+            }
+            m_ptNextMouse = at;
+        }
         if (msg == WM_MOUSEMOVE && hit >= 0 && hit != m_nNextFocus) {
             m_nNextFocus = hit;
             RequestRender();
@@ -16013,6 +16021,7 @@ bool CTvMenu::ShowNext(CMainFrame* pMainFrame)
 {
     m_nNextFocus = 0;
     m_nNextShownAt = GetTickCount64();
+    GetCursorPos(&m_ptNextMouse);
     if (!m_nNextOfferedAt) {
         m_nNextOfferedAt = m_nNextShownAt;
     }

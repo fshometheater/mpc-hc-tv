@@ -827,7 +827,7 @@ private:
     bool m_bStartInfoTime = false;       // ... the pause card, with the time going on
     ULONGLONG m_nStartInfoDrawn = 0;
     ULONGLONG m_nStartInfoFactsAt = 0;   // when the facts were there (0 not yet, 1 from the start)
-    int m_nStartInfoOver = 0;            // drawn with: 0 nothing else, 1 the bar (above it), 2 the pause card or the time box (clear of it)
+    int m_nStartInfoOver = 0;            // drawn with: 0 nothing else, 1 the bar (above it), 2 the pause card or the time box (clear of it), 3 the bar and the next episode card (clear of both)
     int StartInfoOver() const;
     bool m_bStartInfoHeld = false;       // stays with the pause card, until that goes
     ULONGLONG m_nStartInfoEndAt = 0;     // fades out from here on

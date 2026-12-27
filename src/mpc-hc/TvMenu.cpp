@@ -17230,7 +17230,7 @@ void CTvMenu::EndStartInfo()
 
 int CTvMenu::StartInfoOver() const
 {
-    return !m_bOpen ? 0 : m_page == Page::Bar ? 1 : m_page == Page::Pause || m_page == Page::MiniSeek ? 2 : 0;
+    return !m_bOpen ? 0 : m_page == Page::Bar ? (m_bNextBar ? 3 : 1) : m_page == Page::Pause || m_page == Page::MiniSeek ? 2 : 0;
 }
 
 void CTvMenu::StepStartInfo()
@@ -17337,7 +17337,7 @@ bool CTvMenu::RenderStartInfo(float fade)
     if (!hbm) {
         return false;
     }
-    POINT at = CardAt(InfoCard(m_bStartInfoTime), outW, outH, box, pad, m_nStartInfoOver == 1 ? BarHeightAt(outH) : 0);
+    POINT at = CardAt(InfoCard(m_bStartInfoTime), outW, outH, box, pad, m_nStartInfoOver == 1 || m_nStartInfoOver == 3 ? BarHeightAt(outH) : 0);
     if (m_nStartInfoOver == 2) { // clear of the pause card or the time box: above or below it, whichever is nearer and fits, else beside it
         const RECT& other = m_elemRect;
         const int w = box.cx, h = box.cy;
@@ -17353,6 +17353,16 @@ bool CTvMenu::RenderStartInfo(float fade)
             }
             if (best >= 0) {
                 at = places[best];
+            }
+        }
+    }
+    if (m_nStartInfoOver == 3 && !IsRectEmpty(&m_rcNextBar)) { // clear of the next episode card above the bar: above or left of it
+        const RECT& next = m_rcNextBar;
+        if (at.x < next.right + pad && at.x + box.cx + pad > next.left && at.y < next.bottom + pad && at.y + box.cy + pad > next.top) {
+            if (next.top - pad - box.cy >= 0) {
+                at.y = next.top - pad - box.cy;
+            } else {
+                at.x = std::max<LONG>(0, next.left - pad - box.cx);
             }
         }
     }

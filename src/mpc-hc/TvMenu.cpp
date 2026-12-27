@@ -6022,7 +6022,8 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
     const bool shift = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
     const bool alt = (GetKeyState(VK_MENU) & 0x8000) != 0;
     const bool plain = !ctrl && !shift && !alt;
-    const int action = kKeyActions[std::clamp(m_nListenKey, 0, static_cast<int>(_countof(kKeyActions)) - 1)].id;
+    const int listened = std::clamp(m_nListenKey, 0, static_cast<int>(_countof(kKeyActions)) - 1);
+    const int action = kKeyActions[listened].id;
     const bool extra = (action == kExtraBackKey || action == kExtraOkKey || action == kBarKey);
 
     const bool arrow = (vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT);
@@ -6095,6 +6096,13 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
     m_strKeyMessage.Empty();
     m_nLastInput = GetTickCount64();
     BuildRows();
+    for (int i = 0; i < static_cast<int>(m_rows.size()); i++) { // another button may have lost its key, and its row with it
+        if (m_rows[i].kind == RowKind::KeyRow && m_rows[i].data == listened) {
+            m_nFocus = i;
+        }
+    }
+    m_nFocus = std::clamp(m_nFocus, 0, std::max(0, static_cast<int>(m_rows.size()) - 1));
+    ScrollFocusIntoView();
     Render();
     return true;
 }

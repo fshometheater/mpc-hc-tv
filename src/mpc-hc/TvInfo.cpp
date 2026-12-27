@@ -25,6 +25,8 @@
 #include "TvNvApi.h"
 #include "TvMadVrVersion.h"
 #include "TvMenu.h"
+#include "TvMediaServer.h"
+#include "TvMode.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "MediaInfo/MediaInfoDLL.h"
@@ -637,6 +639,17 @@ namespace
         return primaries.IsEmpty() ? transfer : (transfer.IsEmpty() ? primaries : primaries + kDot + transfer);
     }
 
+    // "24 fps", "23.976 fps", "59.94 fps": MediaInfo always gives three decimals
+    CStringW FpsText(const MiStream& video)
+    {
+        CStringW fps = video.Get(L"FrameRate");
+        if (fps.Find(L'.') >= 0) {
+            fps.TrimRight(L'0');
+            fps.TrimRight(L'.');
+        }
+        return fps.IsEmpty() ? fps : fps + L" fps";
+    }
+
     // "4:2:0 . 10-bit"
     CStringW ShortChroma(const MiStream& v)
     {
@@ -727,8 +740,7 @@ void CTvInfo::BuildChips(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoCh
             chip(row1, L"CODEC", ShortCodec(v));
             chip(row1, L"COLOR", ShortColour(v)); // HDR format: a badge (BuildBadges)
             chip(row1, L"CHROMA", ShortChroma(v));
-            const CStringW fps = v.Get(L"FrameRate");
-            chip(row1, L"FRAME RATE", fps.IsEmpty() ? fps : fps + L" fps");
+            chip(row1, L"FRAME RATE", FpsText(v));
             CStringW br = v.Text(L"BitRate");
             chip(row1, L"BIT RATE", br.IsEmpty() ? snap->general.Text(L"OverallBitRate") : br);
         }
@@ -843,9 +855,10 @@ void CTvInfo::BuildBadges(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoB
     if (!snap) {
         return;
     }
-    auto add = [&](const CStringW& text, int tone) {
+    using Part = TvInfoBadge::Part;
+    auto add = [&](const CStringW& text, int tone, Part part) {
         if (!text.IsEmpty()) {
-            badges.push_back({ text, tone });
+            badges.push_back({ text, tone, part });
         }
     };
     if (kind == Kind::Video) {
@@ -854,17 +867,16 @@ void CTvInfo::BuildBadges(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoB
         }
         const MiStream& v = snap->video[0];
         const int w = _wtoi(v.Get(L"Width")), h = _wtoi(v.Get(L"Height"));
-        add(w >= 3800 ? L"4K" : h >= 1400 ? L"1440p" : h >= 1000 || w >= 1900 ? L"1080p" : h >= 700 ? L"720p" : h > 0 ? L"SD" : L"", 1);
+        add(w >= 3800 ? L"4K" : h >= 1400 ? L"1440p" : h >= 1000 || w >= 1900 ? L"1080p" : h >= 700 ? L"720p" : h > 0 ? L"SD" : L"", 1, Part::Resolution);
         // "Dolby Vision . HDR10" -> two badges
         CStringW hdr = ShortHdr(v);
         for (int sep; !hdr.IsEmpty(); hdr = sep >= 0 ? hdr.Mid(sep + static_cast<int>(wcslen(kDot))) : CStringW()) {
             sep = hdr.Find(kDot);
             const CStringW part = sep >= 0 ? hdr.Left(sep) : hdr;
-            add(part, part == L"SDR" ? 0 : 2);
+            add(part, part == L"SDR" ? 0 : 2, Part::Hdr);
         }
-        add(v.Get(L"Format"), 0);
-        const CStringW fps = v.Get(L"FrameRate");
-        add(fps.IsEmpty() ? fps : fps + L" fps", 0);
+        add(v.Get(L"Format"), 0, Part::Codec);
+        add(FpsText(v), 0, Part::Fps);
         return;
     }
     int current = 0;
@@ -882,15 +894,81 @@ void CTvInfo::BuildBadges(CMainFrame* pMainFrame, Kind kind, std::vector<TvInfoB
     const MiStream& a = snap->audio[current];
     const CStringW all = a.Get(L"Format_Commercial_IfAny") + L" " + a.Get(L"Format") + L" " + a.Get(L"Format_AdditionalFeatures");
     if (all.Find(L"Atmos") >= 0 || all.Find(L"JOC") >= 0) {
-        add(L"Atmos", 2);
+        add(L"Atmos", 2, Part::Sound);
     } else if (all.Find(L"DTS:X") >= 0 || all.Find(L"XLL X") >= 0) {
-        add(L"DTS:X", 2);
+        add(L"DTS:X", 2, Part::Sound);
     }
     if (a.Get(L"Compression_Mode") == L"Lossless") {
-        add(L"Lossless", 2);
+        add(L"Lossless", 2, Part::Sound);
     }
-    add(AudioChannelsShort(a), 1);
-    add(a.Text(L"Language"), 0);
+    add(AudioChannelsShort(a), 1, Part::Sound);
+    add(a.Text(L"Language"), 0, Part::Language);
+}
+
+void CTvInfo::BuildCard(CMainFrame* pMainFrame, bool paused, std::vector<TvInfoBadge>& badges, CStringW& line)
+{
+    auto isOn = [paused](TvOpt opt) { return CTvMode::IsOn(CTvMode::CardOpt(opt, paused)); };
+    std::vector<TvInfoBadge> sound;
+    BuildBadges(pMainFrame, Kind::Video, badges);
+    BuildBadges(pMainFrame, Kind::Audio, sound);
+    badges.insert(badges.end(), sound.begin(), sound.end());
+    badges.erase(std::remove_if(badges.begin(), badges.end(), [&isOn](const TvInfoBadge& b) {
+        const TvOpt opts[] = { TvOpt::CardResolution, TvOpt::CardHdr, TvOpt::CardCodec, TvOpt::CardFps, TvOpt::CardSound, TvOpt::CardLanguage };
+        return !isOn(opts[static_cast<int>(b.part)]);
+    }), badges.end());
+    // What a tag says already isn't repeated in the line: "4K" ... "720p" the size, "Atmos" / "DTS:X" the sound format
+    auto tagged = [&badges](TvInfoBadge::Part part, std::initializer_list<LPCWSTR> texts) {
+        return std::any_of(badges.begin(), badges.end(), [&](const TvInfoBadge& b) {
+            return b.part == part && std::any_of(texts.begin(), texts.end(), [&b](LPCWSTR t) { return b.text == t; });
+        });
+    };
+    const bool sizeTagged = tagged(TvInfoBadge::Part::Resolution, { L"4K", L"1440p", L"1080p", L"720p" });
+    const bool soundTagged = tagged(TvInfoBadge::Part::Sound, { L"Atmos", L"DTS:X" });
+    if (!isOn(TvOpt::CardColorful)) {
+        for (TvInfoBadge& b : badges) {
+            b.tone = 0;
+        }
+    }
+
+    const MiSnapshot* snap = Snapshot(pMainFrame->m_wndPlaylistBar.GetCurFileName());
+    line.Empty();
+    auto add = [&line](const CStringW& part) {
+        if (!part.IsEmpty()) {
+            line += line.IsEmpty() ? part : kDot + part;
+        }
+    };
+    if (snap && !snap->video.empty()) {
+        const MiStream& v = snap->video[0];
+        const int w = _wtoi(v.Get(L"Width")), h = _wtoi(v.Get(L"Height"));
+        if (w > 0 && isOn(TvOpt::CardResolution) && !sizeTagged) {
+            CStringW res;
+            res.Format(L"%d %s %d", w, kTimes, h);
+            add(res);
+        }
+        if (isOn(TvOpt::CardChroma)) {
+            add(ShortChroma(v));
+        }
+        if (isOn(TvOpt::CardBitrate)) {
+            const CStringW rate = v.Text(L"BitRate");
+            add(rate.IsEmpty() ? snap->general.Text(L"OverallBitRate") : rate);
+        }
+    }
+    if (!isOn(TvOpt::CardSound) || soundTagged) {
+        return;
+    }
+    int current = 0;
+    std::vector<TvTrack> tracks;
+    if (CTvTracks::GetAudio(pMainFrame, tracks)) {
+        for (const auto& t : tracks) {
+            if (t.isCurrent) {
+                current = t.index;
+            }
+        }
+    }
+    if (snap && current >= 0 && current < static_cast<int>(snap->audio.size())) {
+        const CStringW commercial = snap->audio[current].Get(L"Format_Commercial_IfAny");
+        add(commercial.IsEmpty() ? snap->audio[current].Get(L"Format") : commercial);
+    }
 }
 
 CStringW CTvInfo::FileLine(CMainFrame* pMainFrame)
@@ -914,7 +992,11 @@ LPCWSTR CTvInfo::LevelName(int level)
 
 void CTvInfo::Prepare(CMainFrame* pMainFrame)
 {
-    const CStringW path = pMainFrame->m_wndPlaylistBar.GetCurFileName();
+    Prepare(pMainFrame->m_wndPlaylistBar.GetCurFileName());
+}
+
+void CTvInfo::Prepare(const CStringW& path)
+{
     if (path.IsEmpty() || (g_job && g_job->path == path)) {
         return;
     }
@@ -1097,10 +1179,20 @@ void CTvInfo::AddAudioPlayback(CMainFrame* pMainFrame, int level, std::vector<Tv
     }
 }
 
-// A readable title: the file's own title tag (MediaInfo "Title" / "Movie"), else the file name without
+// A readable title: what the media server calls it, else the file's own title tag (MediaInfo "Title" / "Movie"), else the file name without
 // folders and extension (also for URLs, %20 etc. decoded), never a full path
 CStringW CTvInfo::MediaTitle(CMainFrame* pMainFrame)
 {
+    CTvMediaServer::Next playing;
+    if (CTvMediaServer::Instance().GetPlaying(playing)) {
+        CStringW title;
+        for (const CStringW& part : { playing.series, playing.number, playing.title }) {
+            if (!part.IsEmpty()) {
+                title += title.IsEmpty() ? part : kDot + part;
+            }
+        }
+        return title;
+    }
     const CStringW path = pMainFrame->m_wndPlaylistBar.GetCurFileName();
     if (const MiSnapshot* snap = Snapshot(path)) {
         for (LPCWSTR field : { L"Title", L"Movie" }) {

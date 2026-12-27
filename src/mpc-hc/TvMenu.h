@@ -27,6 +27,7 @@
 #include "TvBackup.h"
 #include "TvMadVrProfiles.h"
 #include "TvShape.h"
+#include "TvMediaServer.h"
 
 // Info > Scopes (waveform, tone curve; TvScopes.cpp) is held back from tv-mode for now: 0 = no Scopes
 // tab and nothing measured. Work on it continues on the feature/tv-scopes branch, where this is 1.
@@ -35,6 +36,7 @@
 #endif
 
 class CMainFrame;
+enum class TvOpt;
 
 // Remote-navigable TV overlay drawn over madVR through madVR's own bitmap OSD
 // (IMadVROsdServices::OsdSetBitmap), so no window is put on top of the video and
@@ -69,8 +71,13 @@ public:
     // Hooks called from CMainFrame (marked "// TV MODE" there).
     bool PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg);
     void OnCloseMedia();
+    void OnOpening(LPCWSTR path);                // a file starts opening
     void OnPaused(CMainFrame* pMainFrame);      // end of CMainFrame::OnPlayPause (any way of pausing)
     void OnMediaLoaded(CMainFrame* pMainFrame); // end of CMainFrame::OnFilePostOpenmedia
+    // The next episode of a Jellyfin / Emby series (CTvMediaServer::GetNext): a pop-up near the end, started at the end
+    void OnServerTick(CMainFrame* pMainFrame);    // a few times a second while a server's stream plays: time for the pop-up?
+    bool OnPlaybackEnded(CMainFrame* pMainFrame); // start of CMainFrame::DoAfterPlaybackEvent; true = taken care of
+    bool OnSkipToNext(CMainFrame* pMainFrame);    // "next" with no chapter left; true = the next episode opens
     // ID_TV_MENU (toggle bar), ID_TV_AUDIO, ID_TV_SUBTITLES: bindable in Options > Player > Keys.
     void OnCommand(CMainFrame* pMainFrame, UINT nID);
 
@@ -93,7 +100,9 @@ private:
     // ColourPicker: custom accent colour (Hue / Saturation / Lightness bars, remote and mouse)
     enum class Page { None, Bar, MiniSeek, Main, Audio, Subtitles, Options, VideoInfo, AudioInfo, ColourPicker, SubStyle, OptionsSection,
                       MadVR, Lav, Video, Advanced, Chapters, Pause, Scopes,
-                      Quit,     // Quit: Back with nothing open (exit, fullscreen, restart)
+                      NextUp = 100, // near the end of a media server's episode: play the next one? (a number of its own)
+                      CardPlace = 101, // Info card > position: the card itself, moved with the arrows
+                      Quit = Scopes + 1, // Quit: Back with nothing open (exit, fullscreen, restart)
                       BarAdd,   // editing the bar in place: the "+" list (hidden buttons, a separator)
                       Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
                       Choices,  // OK on a setting with several values: the list of them
@@ -499,7 +508,7 @@ private:
     static std::vector<KeyBinding> KeyBindings(int action);
     static void RemoveBinding(int action, const KeyBinding& b);
     static int HoldCommand(int action);     // what a hold of this action runs (0 = it can't have one)
-    enum KeyChoice { kChoiceSet = 0, kChoiceHold, kChoiceEdit, kChoiceClear };
+    enum KeyChoice { kChoiceSet = 0, kChoiceHold, kChoiceEdit, kChoicePaused, kChoiceAlways, kChoiceClear };
     static std::vector<int> KeyChoices(int action); // the row's choices: Set, Set hold, Edit (2+ keys), Clear
     int m_nKeyEditRow = -1;                 // Button / key mapping: row showing its choices
     int m_nKeyEditPart = 0;                 // the chosen one (index into KeyChoices)
@@ -577,6 +586,7 @@ private:
     void Move(int delta, bool mayWrap = false); // mayWrap: a fresh Up / Down press (WrapAround option)
     void Activate();
     static bool IsChoiceRow(const Row& row);
+    static bool IsCardPlaceRow(const Row& row);
     // OK / a click on a choice row: the list of its values (Choices page). Picking one or Back returns to the row.
     static bool HasChoiceList(const Row& row);
     void OpenChoices(const Row& row);
@@ -634,9 +644,32 @@ private:
     void ArmPauseTimer(int ms);          // pause screen check in ms (0 = stop)
     static void CALLBACK OnPauseTimer(HWND hWnd, UINT msg, UINT_PTR id, DWORD time);
     void CheckPauseScreen();             // paused and quiet long enough: show the pause screen
+    void ShowPauseCard(bool withTime = true); // now, whatever the option says; withTime: the pause card, else the one of the start
+    void ToggleCard(CMainFrame* pMainFrame, bool withTime); // the "Show the info card" / "Show the pause card" keys; playing: for a moment
+    bool m_bPauseTime = true;            // Page::Pause shows the pause card (else the one of the start)
+    static bool CardOnUp(bool playingToo = false); // Up shows the info card (Button / key mapping): while paused / while playing too
+    bool UpShowsCard();                  // ... now
+    bool IsPaused() const;
     void RenderPauseScreen();
     UINT_PTR m_nPauseTimer = 0;
+    ULONGLONG m_nPausedAt = 0;
     POINT m_ptPauseMouse = {};           // cursor (screen) when the pause screen came up
+    enum class NextState { None, Dismissed, Ended }; // Dismissed: not again for this file; Ended: it played to the end, waiting
+    NextState m_nextState = NextState::None;
+    CTvMediaServer::Next m_next;         // what the pop-up offers
+    int m_nNextFocus = 0;                // 0 Play now, 1 Not now
+    RECT m_hitNext[2] = {};              // its buttons (output coordinates)
+    ULONGLONG m_nNextShownAt = 0, m_nNextEndedAt = 0;
+    ULONGLONG m_nNextOfferedAt = 0;      // when it first came up near this end (the bar may have replaced it since)
+    int m_nNextDrawn = -1;               // seconds left as last drawn
+    bool NextAvailable(CMainFrame* pMainFrame, bool byItself);
+    REFERENCE_TIME NextFrom(CMainFrame* pMainFrame); // from where on it is offered
+    int NextSecondsLeft();               // until it starts by itself, -1 = it doesn't
+    bool ShowNext(CMainFrame* pMainFrame);
+    void PlayNext(CMainFrame* pMainFrame, bool finished);
+    void DismissNext();
+    bool HandleNextKey(UINT vk, bool isRepeat);
+    void RenderNext();
     void BarOk();                        // OK on the bar (seek row / focused button)
     void ReleaseOk();                    // OK let go: the press that was waiting to see if it's a hold
     bool m_bOkPending = false;           // OK pressed on the bar, not yet let go or held long enough
@@ -699,6 +732,82 @@ private:
     ULONGLONG m_nVsHdrSince = 0;
     void HideMessage();
     static void CALLBACK OnMessageTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().HideMessage(); }
+    // Video info when a file starts: a card at the top, on its own (it takes no keys; the bar can show at the same time)
+    void BeginStartInfo(CMainFrame* pMainFrame, int seconds, bool byKey = false, bool withTime = false); // 0 = not at all; withTime: the pause card
+    void EndStartInfo();
+    void StepStartInfo();
+    bool RenderStartInfo(float fade);
+    // The info card itself, for both: title, pills and small line; paused: also "PAUSED", the time and the seek line
+    void ReadCard(CMainFrame* pMainFrame, bool paused);
+    HBITMAP DrawCard(int outW, int outH, bool paused, float fade, SIZE& size, int& pad, bool label = true);
+    static POINT CardBase(bool paused, int outW, int outH, SIZE box, int pad); // its place
+    static POINT CardAt(bool paused, int outW, int outH, SIZE box, int pad, int above = 0); // ... and moved from there; above: height kept free at the bottom (the bar)
+    static CStringW CardOffsetText(bool paused, int outH); // "  ^ 12 px"
+    // Its position: the card with this film's facts, live, and a panel with the settings; the mouse can drag the card. Back is done
+    void OpenCardPlace(bool paused);
+    void RenderCardPlace();
+    bool HandleCardPlaceKey(UINT vk, bool isRepeat);
+    void MoveCard(int value);
+    void NudgeCard(int dx, int dy, bool isRepeat); // by a pixel, faster while held
+    void SetCardMoved(POINT moved);      // kept inside the picture
+    enum CardField { CardVertical, CardHorizontal, CardWidth, CardMoveX, CardMoveY, CardParts, CardFields = CardParts + 11 }; // the panel's rows; from CardParts: what the card shows
+    TvOpt CardPartOpt(int field) const;  // ... the option of such a row
+    int m_nCardField = CardVertical;
+    void SetCardField(int field);
+    bool CardPartFaded(int field) const; // only matters while another one is on
+    void SetCardPart(int field, bool on);
+    void KeepOldCard();                  // before a change: the card as it is fades out while the new one fades in
+    void DropOldCard();
+    int m_nCardFieldFrom = -1;           // the highlight goes from this row to m_nCardField since:
+    ULONGLONG m_nCardFieldAt = 0;
+    int m_nCardChanged = -1;             // the row whose switch slides or value fades in, since:
+    ULONGLONG m_nCardChangedAt = 0;
+    HBITMAP m_hbmCardOld = nullptr, m_hbmCardOldShown = nullptr;
+    POINT m_ptCardOld = {};
+    ULONGLONG m_nCardOldAt = 0;
+    bool m_bCardPlaced = false;          // sent to another place: glides there, or fades over when the panel is in the way
+    RECT m_cardPanelRect = {};           // as last drawn (output coordinates)
+    float m_fPanelX = -1.0f, m_fPanelY = 0.0f, m_fPanelH = 0.0f; // gliding, as the card (-1: not shown yet)
+    int m_nPanelSide = 0;                // 0 the middle, 1 above the card, 2 below it, 3 beside it
+    ULONGLONG m_nPanelJumpAt = 0;        // came up on another side: fades in
+    float m_fCardScroll = 0.0f;          // the panel's rows, when they don't all fit
+    RECT m_cardFieldRect[CardFields] = {}; // for the mouse (output coordinates)
+    int m_nCardValueX = 0;               // where the values begin
+    bool m_bCardDrag = false;
+    POINT m_ptCardMouse = {};            // the pointer (screen) when it last chose a row: the panel moving under it doesn't count
+    POINT m_ptCardDrag = {}, m_cardDragFrom = {}; // the mouse and the card's offset when it began
+    int m_nCardHeld = 0;                 // repeats of the key held down
+    int m_nCardPad = 0;                  // as last drawn
+    void HideCardHint();
+    bool m_bCardPaused = false;          // the pause screen's card is being placed (else the one at the start)
+    int m_nCardRow = 0;                  // the option's row, for Back
+    float m_fCardX = -1.0f, m_fCardY = 0.0f; // where it is now, gliding to its place (-1: not shown yet)
+    ULONGLONG m_nCardMovedAt = 0;        // the last step of that
+    bool m_bCardMoving = false;
+    bool m_bCardHint = false;            // the box with the keys is on screen
+    HBITMAP m_hbmCardHint = nullptr;
+    static void CALLBACK OnStartInfoTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().StepStartInfo(); }
+    UINT_PTR m_nStartInfoTimer = 0;
+    ULONGLONG m_nStartInfoSince = 0;     // waiting for the facts / shown since
+    bool m_bStartInfoShown = false;
+    int m_nStartInfoStay = 0;            // this long, ms
+    bool m_bStartInfoByKey = false;      // shown with a key while playing
+    bool m_bStartInfoTime = false;       // ... the pause card, with the time going on
+    ULONGLONG m_nStartInfoDrawn = 0;
+    ULONGLONG m_nStartInfoFactsAt = 0;   // when the facts were there (0 not yet, 1 from the start)
+    bool m_bStartInfoOverBar = false;    // drawn above the bar
+    float m_fStartInfoFade = 0.0f;       // as last drawn
+    SIZE m_startInfoOut = {};
+    CStringW m_strCardTitle, m_strCardLine;
+    CStringW m_strCardSeries, m_strCardEpisode; // an episode's title in two parts, for when the whole doesn't fit on a line
+    std::vector<TvInfoBadge> m_cardBadges;
+    bool m_bCardTitle = true;            // the title is on
+    bool m_bCardTitleNew = false;        // it changed with the facts: fades in with them
+    float m_fCardDetail = 1.0f;          // how far the facts have faded in (the card at the start comes before them)
+    bool m_bCardRowTags = false, m_bCardRowLine = false; // not known yet, but on: their rows are kept free
+    bool m_bCardTitleWrap = false;       // ... and may take a second line
+    bool m_bCardComplete = false;        // all of it was known when last read
+    HBITMAP m_hbmStartInfo = nullptr;
     UINT_PTR m_nMessageTimer = 0;
     HBITMAP m_hbmMessage = nullptr;
     CComPtr<IMadVROsdServices> m_pMadVr; // the madVR filter when it's the renderer (its settings, info)

@@ -280,6 +280,8 @@ namespace
     const LPCWSTR kHoldOkNames[] = { L"Off", L"Opens Info", L"Opens Settings" };
     const LPCWSTR kBackActionNames[] = { L"Opens the power menu", L"Exits fullscreen", L"Exits the player" };
     // in the order of MPC-HC's AfterPlayback values
+    const LPCWSTR kNextPopupNames[] = { L"Off", L"Fixed time before the end", L"Last chapter" };
+    const LPCWSTR kCardPlaceNames[] = { L"Top left", L"Top center", L"Top right", L"Bottom left", L"Bottom center", L"Bottom right" };
     const LPCWSTR kClockNames[] = { L"Windows setting", L"24-hour", L"12-hour" };
     const LPCWSTR kLogoNames[] = { L"MPC-HC", L"MPC-HC TV", L"Black" };
     const LPCWSTR kAfterPlaybackNames[] = { L"Do nothing", L"Play the next file in the folder", L"Go back to the start",
@@ -313,6 +315,13 @@ namespace
                 return pick(kBackActionNames, _countof(kBackActionNames));
             case TvOpt::AfterPlayback:
                 return pick(kAfterPlaybackNames, _countof(kAfterPlaybackNames));
+            case TvOpt::NextPopup:
+                return pick(kNextPopupNames, _countof(kNextPopupNames));
+            case TvOpt::CardStartPlace:
+            case TvOpt::CardPausePlace: {
+                const CardPlace place = CardPlace::From(std::clamp(v, 0, CardPlace::kCount - 1));
+                return CStringW(TvText(kCardPlaceNames[(place.bottom ? 3 : 0) + place.column])) + L", " + TvText(place.wide ? L"wide" : L"narrow");
+            }
             case TvOpt::ClockFormat:
                 return pick(kClockNames, _countof(kClockNames));
             case TvOpt::LogoChoice:
@@ -564,11 +573,11 @@ namespace
             // Smooth motion that redraws the bar every frame while it moves: can be turned off on slower PCs
             { _T("SmoothPlayhead"), L"Smooth playhead", Fmt::OnOff, 1, { 0, 1 } },
             { _T("SmoothScrub"), L"Smooth seeking when holding", Fmt::OnOff, 1, { 0, 1 } },
-            // the delay; on / off is PauseScreenOn (an earlier "Never" = 0 still counts as off)
-            { _T("PauseScreen"), L"Pause screen after", Fmt::Seconds, 5, { 3, 5, 10, 20, 30 } },
+            // the delay; on / off is PauseScreenOn. Right away is -1: 0 was an earlier "Never"
+            { _T("PauseScreen"), L"Show it after", Fmt::Seconds, 5, { -1, 1, 2, 3, 5, 10, 20, 30 } },
             { _T("HoldOk"), L"Hold OK on the bar", Fmt::Named, 1, Range(0, _countof(kHoldOkNames) - 1, 1) },
             { _T("ChapterSnap"), L"Seeking stops at chapters", Fmt::OnOff, 1, { 0, 1 } },
-            { _T("PauseScreenOn"), L"Pause screen", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("PauseScreenOn"), L"Show the info card", Fmt::OnOff, 1, { 0, 1 } },
             { _T("WrapAround"), L"Wrap around at the ends", Fmt::OnOff, 1, { 0, 1 } },
             { _T("WrapWhileHeld"), L"Keep going round while held", Fmt::OnOff, 0, { 0, 1 } },
             // Control bar's own background opacity (90 % = the bar's original look; it used to follow the panels')
@@ -587,6 +596,37 @@ namespace
             { _T("BackupAsk"), L"Choose the file each time", Fmt::OnOff, 0, { 0, 1 } },
             { _T("ServerReport"), L"Report playback to the server", Fmt::OnOff, 1, { 0, 1 } },
             { _T("ServerResume"), L"Resume where the server says", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("NextPopup"), L"Next episode pop-up", Fmt::Named, 2, Range(0, _countof(kNextPopupNames) - 1, 1) },
+            { _T("NextPopupSec"), L"Time before the end", Fmt::Seconds, 30, { 15, 20, 30, 45, 60, 90, 120 } },
+            { _T("NextAutoPlay"), L"Start the next episode by itself", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("NextInApp"), L"Show the last episode in the app", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("StartInfoOn"), L"Show the info card", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("StartInfoSec"), L"Show it for", Fmt::Seconds, 5, { 3, 5, 8, 10, 15 } },
+            { _T("StartCardPlace"), L"Position and content", Fmt::Named, CardPlace { false, 1, true }.Value(), Range(0, CardPlace::kCount - 1, 1) },
+            { _T("PauseCardPlace"), L"Position and content", Fmt::Named, CardPlace { true, 0, false }.Value(), Range(0, CardPlace::kCount - 1, 1) },
+            { _T("CardTitle"), L"Title", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("CardTitleWrap"), L"Long title on two lines", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("CardResolution"), L"Resolution", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("CardHdr"), L"HDR format", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("CardCodec"), L"Video format", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("CardFps"), L"Frame rate", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("CardChroma"), L"Chroma and bit depth", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("CardBitrate"), L"Bit rate", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("CardSound"), L"Sound format", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("CardLanguage"), L"Audio language", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("CardColorful"), L"Colorful tags", Fmt::OnOff, 0, { 0, 1 } },
+            // while paused only the title and the time, until more is switched on
+            { _T("PauseCardTitle"), L"Title", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("PauseCardTitleWrap"), L"Long title on two lines", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardResolution"), L"Resolution", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardHdr"), L"HDR format", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardCodec"), L"Video format", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardFps"), L"Frame rate", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardChroma"), L"Chroma and bit depth", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardBitrate"), L"Bit rate", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardSound"), L"Sound format", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardLanguage"), L"Audio language", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardColorful"), L"Colorful tags", Fmt::OnOff, 0, { 0, 1 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },
@@ -994,6 +1034,13 @@ void CTvMode::Set(TvOpt opt, int value)
         return; // MPC-HC's own setting: used from the next file on, saved with its settings
     }
     const bool changed = value != Get(opt);
+    if (changed && (opt == TvOpt::CardStartPlace || opt == TvOpt::CardPausePlace)) {
+        const CardPlace from = CardPlace::From(Get(opt)), to = CardPlace::From(value);
+        POINT moved = CardOffset(opt == TvOpt::CardPausePlace);
+        moved.x = from.column != to.column ? 0 : moved.x;
+        moved.y = from.bottom != to.bottom ? 0 : moved.y;
+        SetCardOffset(opt == TvOpt::CardPausePlace, moved);
+    }
     SetInt(Def(opt).key, value);
     if (opt == TvOpt::MenuArea) {
         CTvShape::Apply();
@@ -1016,6 +1063,17 @@ void CTvMode::Set(TvOpt opt, int value)
     if (changed && opt == TvOpt::XyOwnStyle) {
         CTvXyStyle::Switch(value != 0);
     }
+}
+
+POINT CTvMode::CardOffset(bool paused)
+{
+    return { GetInt(paused ? _T("PauseCardX") : _T("StartCardX"), 0), GetInt(paused ? _T("PauseCardY") : _T("StartCardY"), 0) };
+}
+
+void CTvMode::SetCardOffset(bool paused, POINT offset)
+{
+    SetInt(paused ? _T("PauseCardX") : _T("StartCardX"), offset.x);
+    SetInt(paused ? _T("PauseCardY") : _T("StartCardY"), offset.y);
 }
 
 std::vector<std::pair<int, CStringW>> CTvMode::Choices(TvOpt opt)
@@ -1216,6 +1274,10 @@ CStringW CTvMode::ValueTextFor(TvOpt opt, int v)
             s = v ? L"On" : L"Off";
             break;
         case Fmt::Seconds:
+            if (v < 0) {
+                s = L"Right away";
+                break;
+            }
             s.Format(L"%d s", v);
             break;
         case Fmt::SecondsOrNever:
@@ -1347,6 +1409,8 @@ void CTvMode::ResetOptions()
             SetInt(d.key, d.def);
         }
     }
+    SetCardOffset(false, {});
+    SetCardOffset(true, {});
     SetText(_T("BarButtons"), _T("")); // bar buttons: default order and choice
     SetText(_T("BarSeparatorsSet"), _T("")); // the default separators between the button groups again
     SetText(_T("MadVrButtonSet"), _T(""));   // the madVR button follows the renderer again

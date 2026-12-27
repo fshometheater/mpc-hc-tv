@@ -23,7 +23,9 @@
 #include "TvMode.h"
 #include "TvPrivacy.h"
 #include "TvTracks.h"
+#include "TvMenu.h"
 #include "MainFrm.h"
+#include "mplayerc.h"
 #include <atomic>
 #include "version_tv.h"
 #include "rapidjson/include/rapidjson/document.h"
@@ -40,6 +42,7 @@
 //   GET  {base}/Sessions?DeviceId=<the address's> -> [0].UserId
 //   GET  {base}/Users/{user}/Items/{item}         -> UserData.PlaybackPositionTicks, RunTimeTicks
 //        (or {base}/Items/{item}?userId={user} on newer Jellyfin)
+//   GET  {base}/Shows/{series}/Episodes           -> the episodes in order, for the one after this
 //   POST {base}/Sessions/Playing, /Sessions/Playing/Progress, /Sessions/Playing/Stopped
 // Positions are in "ticks" of 100 ns, the same unit as DirectShow's REFERENCE_TIME.
 namespace
@@ -148,6 +151,28 @@ namespace
                  g.Data4[3], g.Data4[4], g.Data4[5], g.Data4[6], g.Data4[7]);
         return s;
     }
+
+    // Text for an address (UTF-8, everything but letters and digits as %XX)
+    CStringW UrlEncode(const CStringW& s)
+    {
+        CStringW out;
+        const CStringA utf8(CW2A(s, CP_UTF8));
+        for (int i = 0; i < utf8.GetLength(); i++) {
+            const unsigned char c = static_cast<unsigned char>(utf8[i]);
+            if (c < 0x80 && isalnum(c)) {
+                out += static_cast<wchar_t>(c);
+            } else {
+                out.AppendFormat(L"%%%02X", c);
+            }
+        }
+        return out;
+    }
+
+    // The stream address and the log switch for "/tvshowitem": handed over in the new process' environment, as a command
+    // line (with the key in it) can be read by others
+    constexpr wchar_t kShowItemUrl[] = L"MPCHC_TV_SHOWITEM_URL";
+    constexpr wchar_t kShowItemLog[] = L"MPCHC_TV_SHOWITEM_LOG";
+    constexpr wchar_t kShowItemSwitch[] = L"/tvshowitem";
 
     // One request to the stream's own server. status 0 = no answer.
     DWORD Request(const CTvMediaServer::Stream& st, LPCWSTR verb, const CStringW& path, const CStringA& body, CStringA* response,
@@ -558,7 +583,14 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
     if (!m_stream.valid) {
         return;
     }
+    if (m_ownNext.IsEmpty() || m_stream.url != m_ownNext) {
+        m_appItem = m_stream.itemId; // opened from outside: the page the app is on
+    }
+    m_ownNext.Empty();
+    m_lastStream = m_stream;
     m_active = true;
+    m_bNextAsked = false;
+    m_bFinished = false;
     m_tracksDone = !resume;
     m_nLoadedAt = GetTickCount64();
     m_generation++;
@@ -573,7 +605,7 @@ void CTvMediaServer::OnMediaLoaded(CMainFrame* pMainFrame)
         m_lookup.generation = m_generation;
     }
     // the lookup goes first: Plex reports need the item it finds
-    if (resume || m_stream.plex) {
+    if (resume || m_stream.plex || WantsNext(m_stream)) {
         // usually it was asked for while the file opened (and playback already started at the resume point);
         // still on its way, it's picked up by the timer
         bool started = false, asked = false;
@@ -751,6 +783,18 @@ CTvMediaServer::Lookup CTvMediaServer::LookUp(const Stream& st)
         }
         if (Ok(status) && !d.Parse(resp.GetString()).HasParseError() && d.IsObject()) {
             found.runTimeTicks = JsonInt64(d, "RunTimeTicks");
+            found.user = user;
+            found.series = JsonString(d, "SeriesName");
+            found.title = JsonString(d, "Name");
+            if (const LONGLONG episode = JsonInt64(d, "IndexNumber"); episode > 0 && JsonString(d, "Type") == L"Episode") {
+                found.number.Format(L"S%lld E%lld", JsonInt64(d, "ParentIndexNumber"), episode);
+            } else if (const LONGLONG year = JsonInt64(d, "ProductionYear"); year > 0 && JsonString(d, "Type") == L"Movie") {
+                found.title.AppendFormat(L" (%lld)", year);
+            }
+            const CStringW series = JsonId(d, "SeriesId");
+            if (JsonString(d, "Type") == L"Episode" && IsSafeToken(series, 1, 64)) {
+                found.seriesId = series;
+            }
             if (d.HasMember("UserData")) {
                 found.resumeTicks = JsonInt64(d["UserData"], "PlaybackPositionTicks");
             }
@@ -807,6 +851,256 @@ CTvMediaServer::Lookup CTvMediaServer::LookUp(const Stream& st)
     return found;
 }
 
+bool CTvMediaServer::WantsNext(const Stream& st)
+{
+    return !st.plex && AfxGetAppSettings().bTvMode;
+}
+
+// The address of another item, like the one the app gave: same server, path, key and device; its own media
+// source and play session. The app's other parameters (tracks, limits) belong to its item and are left out.
+CStringW CTvMediaServer::StreamUrl(const Stream& like, const CStringW& item, const CStringW& source, CStringW container)
+{
+    const int scheme = like.url.Find(L"://");
+    const int pathAt = scheme > 0 ? like.url.Find(L'/', scheme + 3) : -1;
+    if (pathAt < 0) {
+        return L"";
+    }
+    const int queryAt = like.url.Find(L'?', pathAt);
+    const CStringW path = queryAt > 0 ? like.url.Mid(pathAt, queryAt - pathAt) : like.url.Mid(pathAt);
+    const int itemAt = path.Find(L"/" + like.itemId + L"/");
+    if (itemAt < 0) {
+        return L"";
+    }
+    const CStringW leaf = path.Mid(itemAt + like.itemId.GetLength() + 2);
+    const bool original = leaf.Left(8).CompareNoCase(L"original") == 0;
+    // "mkv"; Jellyfin may list several names for one kind ("mov,mp4,m4a,...")
+    container.MakeLower();
+    if ((L"," + container + L",").Find(L",mp4,") >= 0) {
+        container = L"mp4";
+    }
+    const int comma = container.Find(L',');
+    if (comma >= 0) {
+        container = container.Left(comma);
+    }
+    if (!IsSafeToken(container, 2, 8)) {
+        container = original ? L"mkv" : L"";
+    }
+    CStringW url = like.url.Left(pathAt) + path.Left(itemAt + 1) + item + (original ? L"/original" : L"/stream");
+    if (!container.IsEmpty()) {
+        url += L"." + container;
+    }
+    url += L"?MediaSourceId=" + source + L"&PlaySessionId=" + NewSessionId();
+    if (!original) {
+        url += L"&Static=true"; // the file as it is
+    }
+    int pos = 0;
+    const CStringW query = queryAt > 0 ? like.url.Mid(queryAt + 1) : CStringW();
+    CStringW pair = query.Tokenize(L"&", pos);
+    while (pos >= 0) {
+        const int eq = pair.Find(L'=');
+        CStringW name = eq > 0 ? UrlDecode(pair.Left(eq)) : CStringW();
+        name.MakeLower();
+        if (name == L"api_key" || name == L"apikey" || name == L"x-emby-token" || name == L"x-mediabrowser-token" || name == L"deviceid") {
+            url += L"&" + pair;
+        }
+        pair = query.Tokenize(L"&", pos);
+    }
+    return url;
+}
+
+// The next episode of the series that has a file. Specials (season 0) only follow specials.
+CTvMediaServer::Next CTvMediaServer::LookUpNext(const Stream& st, const CStringW& user, const CStringW& seriesId)
+{
+    Next next;
+    rapidjson::Document d;
+    CStringW id;
+    const CStringW list = L"/Shows/" + seriesId + L"/Episodes?UserId=" + user;
+    // from this episode on; a server that doesn't know StartItemId answers with other episodes: then the whole list
+    for (int attempt = 0; attempt < 2; attempt++) {
+        CStringA resp;
+        const CStringW path = attempt == 0 ? list + L"&StartItemId=" + st.itemId + L"&Limit=30" : list;
+        const DWORD status = Request(st, L"GET", path, "", &resp, kMaxListing);
+        if (Refused(status)) {
+            return next;
+        }
+        if (!Ok(status) || d.Parse(resp.GetString()).HasParseError()) {
+            continue;
+        }
+        const rapidjson::Value* items = JsonArray(d, "Items");
+        bool here = false, special = false;
+        for (rapidjson::SizeType i = 0; items && i < items->Size() && id.IsEmpty(); i++) {
+            const rapidjson::Value& item = (*items)[i];
+            const bool season0 = item.IsObject() && item.HasMember("ParentIndexNumber") && JsonInt64(item, "ParentIndexNumber") == 0;
+            if (!here) {
+                here = JsonId(item, "Id").CompareNoCase(st.itemId) == 0;
+                special = season0;
+            } else if (JsonString(item, "LocationType") != L"Virtual" && (special || !season0) && // Virtual: known, but no file
+                       IsSafeToken(JsonId(item, "Id"), 1, 64) && JsonId(item, "Id").CompareNoCase(st.itemId) != 0) {
+                id = JsonId(item, "Id");
+            }
+        }
+        if (here) {
+            break; // found this one: what follows it (or nothing) is the answer
+        }
+    }
+    if (!id.IsEmpty()) {
+        CStringA resp;
+        DWORD status = Request(st, L"GET", L"/Users/" + user + L"/Items/" + id, "", &resp);
+        if (!Ok(status) && !Refused(status)) {
+            resp.Empty();
+            status = Request(st, L"GET", L"/Items/" + id + L"?userId=" + user, "", &resp);
+        }
+        if (Ok(status) && !d.Parse(resp.GetString()).HasParseError() && d.IsObject()) {
+            const rapidjson::Value* sources = JsonArray(d, "MediaSources");
+            const rapidjson::Value* source = sources && sources->Size() > 0 ? &(*sources)[0] : nullptr;
+            CStringW sourceId = source ? JsonId(*source, "Id") : CStringW();
+            if (!IsSafeToken(sourceId, 1, 64)) {
+                sourceId = id;
+            }
+            next.url = StreamUrl(st, id, sourceId, source ? JsonString(*source, "Container") : CStringW());
+            next.series = JsonString(d, "SeriesName");
+            next.title = JsonString(d, "Name");
+            const LONGLONG season = JsonInt64(d, "ParentIndexNumber"), episode = JsonInt64(d, "IndexNumber");
+            if (episode > 0) {
+                next.number.Format(L"S%lld E%lld", season, episode);
+            }
+            next.valid = Parse(next.url).valid;
+        }
+    }
+    if (g_log) {
+        Log(next.valid ? L"next episode: item " + id + L" " + next.number : CStringW(L"next episode: none"));
+    }
+    return next;
+}
+
+bool CTvMediaServer::GetNext(Next& next)
+{
+    if (!m_active) {
+        return false;
+    }
+    std::lock_guard<std::mutex> lock(m_mx);
+    if (m_nNextGeneration != m_generation || !m_next.valid) {
+        return false;
+    }
+    next = m_next;
+    return true;
+}
+
+void CTvMediaServer::StartsNext(LPCWSTR url)
+{
+    m_ownNext = url;
+}
+
+bool CTvMediaServer::GetPlaying(Next& playing)
+{
+    std::lock_guard<std::mutex> lock(m_mx);
+    if (!m_active) {
+        return false;
+    }
+    const Lookup& found = !m_lookup.done && m_early.done && m_early.url == m_stream.url ? m_early.found : m_lookup;
+    playing = Next();
+    playing.series = found.series;
+    playing.title = found.title;
+    playing.number = found.number;
+    return found.done && !found.title.IsEmpty();
+}
+
+bool CTvMediaServer::Waiting()
+{
+    std::lock_guard<std::mutex> lock(m_mx);
+    return m_active && !m_stream.plex && !m_lookup.done && !(m_early.done && m_early.url == m_stream.url);
+}
+
+void CTvMediaServer::ShowInAppOnceClosed()
+{
+    if (!m_lastStream.valid || m_lastStream.plex || m_lastStream.deviceId.IsEmpty() || m_lastStream.itemId == m_appItem ||
+            !CTvMode::IsOn(TvOpt::NextInApp)) {
+        return;
+    }
+    wchar_t exe[MAX_PATH] = {};
+    const DWORD n = GetModuleFileNameW(nullptr, exe, MAX_PATH);
+    if (!n || n >= MAX_PATH) {
+        return;
+    }
+    CStringW command;
+    command.Format(L"\"%s\" %s %lu", exe, kShowItemSwitch, GetCurrentProcessId());
+    SetEnvironmentVariableW(kShowItemUrl, m_lastStream.url);
+    SetEnvironmentVariableW(kShowItemLog, g_log ? L"1" : nullptr);
+    STARTUPINFOW si = { sizeof(si) };
+    PROCESS_INFORMATION pi = {};
+    // no inherited handles: the app would wait for this one too
+    if (CreateProcessW(exe, command.GetBuffer(), nullptr, nullptr, FALSE, 0, nullptr, nullptr, &si, &pi)) {
+        CloseHandle(pi.hThread);
+        CloseHandle(pi.hProcess);
+    }
+    command.ReleaseBuffer();
+    SetEnvironmentVariableW(kShowItemUrl, nullptr);
+    SetEnvironmentVariableW(kShowItemLog, nullptr);
+}
+
+bool CTvMediaServer::RunShowItem()
+{
+    if (__argc != 3 || _wcsicmp(__wargv[1], kShowItemSwitch) != 0) {
+        return false;
+    }
+    CStringW url;
+    const DWORD size = GetEnvironmentVariableW(kShowItemUrl, nullptr, 0);
+    if (size > 1 && size < 8192) {
+        GetEnvironmentVariableW(kShowItemUrl, url.GetBuffer(size), size);
+        url.ReleaseBuffer();
+    }
+    SetEnvironmentVariableW(kShowItemUrl, nullptr);
+    g_log = GetEnvironmentVariableW(kShowItemLog, nullptr, 0) > 0;
+    const Stream st = Parse(url);
+    if (!st.valid || st.plex || st.deviceId.IsEmpty()) {
+        return true;
+    }
+    if (HANDLE player = OpenProcess(SYNCHRONIZE, FALSE, wcstoul(__wargv[2], nullptr, 10))) {
+        const bool closed = WaitForSingleObject(player, 30000) == WAIT_OBJECT_0;
+        CloseHandle(player);
+        if (!closed) {
+            return true;
+        }
+    }
+    Sleep(2000); // the app notices that its player has closed, and comes back to its page
+    CStringA resp;
+    rapidjson::Document d;
+    if (!Ok(Request(st, L"GET", L"/Sessions?DeviceId=" + st.deviceId, "", &resp)) || d.Parse(resp.GetString()).HasParseError() || !d.IsArray()) {
+        return true;
+    }
+    CStringW session, user;
+    for (rapidjson::SizeType i = 0; i < d.Size(); i++) {
+        if (JsonString(d[i], "DeviceId") != st.deviceId || !IsSafeToken(JsonString(d[i], "Id"), 1, 64)) {
+            continue;
+        }
+        const bool controlled = d[i].HasMember("SupportsRemoteControl") && d[i]["SupportsRemoteControl"].IsBool() && d[i]["SupportsRemoteControl"].GetBool();
+        if (controlled || session.IsEmpty()) {
+            session = JsonString(d[i], "Id");
+            user = JsonString(d[i], "UserId");
+        }
+        if (controlled) {
+            break;
+        }
+    }
+    if (session.IsEmpty()) {
+        Log(L"show in the app: its session wasn't found");
+        return true;
+    }
+    CStringW name = L"Episode";
+    resp.Empty();
+    if (IsSafeToken(user, 8, 64) && Ok(Request(st, L"GET", L"/Users/" + user + L"/Items/" + st.itemId, "", &resp)) &&
+            !d.Parse(resp.GetString()).HasParseError() && !JsonString(d, "Name").IsEmpty()) {
+        name = JsonString(d, "Name");
+    }
+    Request(st, L"POST", L"/Sessions/" + session + L"/Viewing?ItemType=Episode&ItemId=" + st.itemId + L"&ItemName=" + UrlEncode(name), "", nullptr);
+    return true;
+}
+
+void CTvMediaServer::MarkFinished()
+{
+    m_bFinished = m_active;
+}
+
 // Where to start from what the server said: not the first 30 s, not the last 5 %
 REFERENCE_TIME CTvMediaServer::ResumeAt(const Lookup& found, REFERENCE_TIME duration)
 {
@@ -829,7 +1123,7 @@ void CTvMediaServer::Prefetch(LPCWSTR url)
         return;
     }
     const Stream st = ParseHere(url);
-    if (!st.valid || (!resume && !st.plex)) { // reporting alone needs no lookup, except for Plex
+    if (!st.valid || (!resume && !st.plex && !WantsNext(st))) { // reporting alone needs no lookup, except for Plex
         return;
     }
     if (g_log) {
@@ -936,6 +1230,19 @@ void CTvMediaServer::OnTimer()
     if (!m_tracksDone && lookup.done) {
         ApplyTracks(lookup);
     }
+    if (!m_bNextAsked && lookup.done && WantsNext(m_stream)) {
+        m_bNextAsked = true;
+        if (!lookup.seriesId.IsEmpty()) {
+            const Stream st = m_stream;
+            const int generation = m_generation;
+            Post([this, st, generation, lookup] {
+                const Next next = LookUpNext(st, lookup.user, lookup.seriesId);
+                std::lock_guard<std::mutex> lock(m_mx);
+                m_next = next;
+                m_nNextGeneration = generation;
+            });
+        }
+    }
     const OAFilterState state = m_pMainFrame->GetMediaState();
     const REFERENCE_TIME pos = m_pMainFrame->GetPos(), dur = m_pMainFrame->GetDur();
     const bool paused = state == State_Paused;
@@ -973,6 +1280,7 @@ void CTvMediaServer::OnTimer()
     m_lastPos = pos;
     m_lastPaused = paused;
     m_lastTick = now;
+    CTvMenu::Instance().OnServerTick(m_pMainFrame); // last: it may close this file for the next episode
 }
 
 void CTvMediaServer::Stop()
@@ -990,10 +1298,11 @@ void CTvMediaServer::Stop()
                 pos = m_pMainFrame->GetPos();
             }
         }
-        if (m_nearEnd && dur > 0) {
+        const bool finished = m_nearEnd || m_bFinished;
+        if (finished && dur > 0) {
             pos = dur; // played to the end (MPC-HC may already be back at the start): watched
         }
-        Report(Rep::Stop, pos, false, nullptr, m_nearEnd && dur > 0);
+        Report(Rep::Stop, pos, false, nullptr, finished && dur > 0);
     }
 }
 
@@ -1009,6 +1318,7 @@ void CTvMediaServer::OnCloseMedia()
 void CTvMediaServer::Shutdown()
 {
     OnCloseMedia();
+    ShowInAppOnceClosed();
     {
         std::lock_guard<std::mutex> lock(m_mx);
         m_quit = true; // nothing new from here on; what's queued (the last report) still goes out

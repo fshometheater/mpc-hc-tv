@@ -1932,6 +1932,16 @@
 #define ID_TV_SHAPE_NEXT                36118
 #define ID_TV_INFOCARD                  36119
 #define ID_TV_PAUSECARD                 36120
+#define ID_TV_BAR_SETTINGS              36121
+#define ID_TV_BAR_MADVR                 36122
+#define ID_TV_BAR_VIDEO                 36123
+#define ID_TV_BAR_CHAPTERS              36124
+#define ID_TV_BAR_VIDEOINFO             36125
+#define ID_TV_BAR_AUDIOINFO             36126
+#define ID_TV_BAR_SHADERS               36127
+#define ID_TV_BAR_SKIPBACK              36128
+#define ID_TV_BAR_SKIPFORWARD           36129
+#define ID_TV_BAR_POWER                 36130
 #define IDS_TV_MENU                     24900
 #define IDS_TV_AUDIO                    24901
 #define IDS_TV_SUBTITLES                24902
@@ -1951,6 +1961,16 @@
 #define IDS_TV_SHAPE_NEXT               24928
 #define IDS_TV_INFOCARD                 24929
 #define IDS_TV_PAUSECARD                24930
+#define IDS_TV_BAR_SETTINGS             24931
+#define IDS_TV_BAR_MADVR                24932
+#define IDS_TV_BAR_VIDEO                24933
+#define IDS_TV_BAR_CHAPTERS             24934
+#define IDS_TV_BAR_VIDEOINFO            24935
+#define IDS_TV_BAR_AUDIOINFO            24936
+#define IDS_TV_BAR_SHADERS              24937
+#define IDS_TV_BAR_SKIPBACK             24938
+#define IDS_TV_BAR_SKIPFORWARD          24939
+#define IDS_TV_BAR_POWER                24940
 
 // Next default values for new objects
 // 

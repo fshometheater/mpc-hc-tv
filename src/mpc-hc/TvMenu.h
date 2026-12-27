@@ -109,7 +109,8 @@ private:
                       About,    // Settings > About: versions and the PC (TvAbout)
                       SubTexture, // Subtitle style > Maximum texture resolution: its sizes
                       MenuShape, // Video > Menu shape: for anamorphic lenses (TvShape)
-                      Profiles }; // madVR panel > Profiles: madVR's profile groups (TvMadVrProfiles)
+                      Profiles, // madVR panel > Profiles: madVR's profile groups (TvMadVrProfiles)
+                      KeyAdd }; // Button / key mapping > Add a shortcut: the bar's buttons
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
@@ -185,6 +186,8 @@ private:
         TypeKeys,        // Profiles page, typing a text: a line of the keyboard (data = the line, -1 = the text so far)
         ProfileRow,      // Profiles page (data = ProfileAction, data2 = the group, profile, page or name it is for)
         MadVrText,       // madVR panel: a keyboard shortcut or a folder (data = index in the list; data2 1 = clear the folder), OK sets it
+        KeyAdd,          // Button / key mapping: "Add a shortcut", the list of the bar's buttons
+        KeyAddItem,      // ... one of them (data = BarButton), OK asks for its key
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
@@ -472,6 +475,7 @@ private:
     static bool IsLeftButton(BarButton b) { return b <= BarButton::Next; }
     static bool CanHide(BarButton b) { return b != BarButton::PlayPause && b != BarButton::Settings; }
     static LPCWSTR BarButtonName(BarButton b);
+    static int BarButtonCommand(BarButton b); // the command that does the same, for a key (0: none)
     // Remote keys submenu: waiting for a key press for this action (-1 = not listening)
     int m_nMadVrListen = -1; // madVR's keyboard shortcuts page: the setting waiting for a key
     bool HandleMadVrKeyCapture(const MSG* pMsg);
@@ -511,7 +515,8 @@ private:
     enum KeyChoice { kChoiceSet = 0, kChoiceHold, kChoiceEdit, kChoicePaused, kChoiceAlways, kChoiceClear };
     static std::vector<int> KeyChoices(int action); // the row's choices: Set, Set hold, Edit (2+ keys), Clear
     int m_nKeyEditRow = -1;                 // Button / key mapping: row showing its choices
-    int m_nKeyEditPart = 0;                 // the chosen one (index into KeyChoices)
+    int m_nKeyAddRow = 0;                   // "Add a shortcut" is this row, for Back
+    int m_nKeyEditPart = 0;                // the chosen one (index into KeyChoices)
     int m_nKeyTag = -1;                     // Edit: the picked key tag (-1 = not editing the keys)
     bool m_bListenHold = false;             // the key being waited for becomes a hold
     bool HandleKeyEditKey(UINT vk, bool isRepeat);

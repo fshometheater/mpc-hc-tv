@@ -951,7 +951,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::PauseScreen: return L"How long paused (without a key) before the card shows";
             case TvOpt::ShowOnMouse: return L"Right away: any mouse move shows the bar. At the bottom: only where the bar is";
             case TvOpt::BarHideSec: return L"Hide the bar after this long without a key while playing";
-            case TvOpt::BarOpensOn: return L"What is selected when its key (Down) opens the bar";
+            case TvOpt::BarOpensOn: return L"What is selected when the bar opens. Pausing selects Play instead of Settings, so that OK plays on";
             case TvOpt::TimeDisplay: return L"Right of the seek line: the length, or the time left";
             case TvOpt::ShowClock: return L"The current time on the bar";
             case TvOpt::ShowEndsAt: return L"When the file will end, on the bar";
@@ -6422,7 +6422,6 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
             if (!Open(pMainFrame, Page::Bar, Page::None)) {
                 return false; // the key keeps its normal meaning
             }
-            SelectOnBar();
             return true;
         }
         switch (vk) {
@@ -6632,9 +6631,7 @@ void CTvMenu::ReleaseArrow()
         if (vk == VK_LEFT || vk == VK_RIGHT || vk == VK_UP || vk == VK_DOWN) {
             RunArrowAction(ArrowAction(ArrowIndex(vk) * 2), vk, false, true);
         } else if (BarKey() == vk) {
-            if (Open(m_pMainFrame, Page::Bar, Page::None)) {
-                SelectOnBar();
-            }
+            Open(m_pMainFrame, Page::Bar, Page::None);
         } else if (vk == VK_RETURN) {
             m_pMainFrame->PostMessage(WM_COMMAND, ID_PLAY_PLAYPAUSE);
         } else {
@@ -6885,12 +6882,19 @@ void CTvMenu::OnPaused(CMainFrame* pMainFrame)
     m_pMainFrame = pMainFrame;
     m_nLastInput = m_nPausedAt = GetTickCount64(); // the pause screen counts from here
     m_bBarByPause = false;
+    if (pMainFrame->m_bPausedForAutochangeMonitorMode) {
+        return; // only while the display changes its mode: it plays on by itself
+    }
     if (PauseScreenMs() == 1 && !m_bOpen) {
         ShowPauseCard(); // right away; an open bar stays until it is closed or its time is up
         return;
     }
     if (!m_bOpen && CTvMode::IsOn(TvOpt::ShowOnPause)) {
-        Open(pMainFrame, Page::Bar, Page::None); // stays up while paused
+        if (Open(pMainFrame, Page::Bar, Page::None) && m_barButton == BarButton::Settings) { // stays up while paused
+            m_barButton = BarButton::PlayPause; // paused with OK: OK again plays on
+            m_buttonFade.valid = false;
+            Render();
+        }
         m_nPausedAt = m_nLastInput; // (no key yet: the pause screen's own time counts)
         m_bBarByPause = true;
     }
@@ -6967,7 +6971,7 @@ void CTvMenu::ShowPauseCard(bool withTime)
     }
 }
 
-void CTvMenu::SelectOnBar()
+void CTvMenu::PickOnBar()
 {
     const int on = CTvMode::Get(TvOpt::BarOpensOn);
     m_nBarRow = on == 1 ? 0 : 1;
@@ -6979,6 +6983,11 @@ void CTvMenu::SelectOnBar()
         }
     }
     m_buttonFade.valid = false; // selected from the start
+}
+
+void CTvMenu::SelectOnBar()
+{
+    PickOnBar();
     Render();
 }
 
@@ -7108,6 +7117,7 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     CTvShape::OnMediaLoaded(pMainFrame); // an anamorphic lens: the subtitles' shape too, so from the start
     if (AfxGetAppSettings().bTvMode) {
         pMainFrame->m_wndView.HideCursorNow(); // no arrow left in the middle of the picture at the start
+        m_nMouseQuietUntil = GetTickCount64() + 1500;
         BeginStartInfo(pMainFrame, CTvMode::IsOn(TvOpt::StartInfoOn) ? CTvMode::Get(TvOpt::StartInfoSec) : 0);
     }
     if (AfxGetAppSettings().bTvMode && !m_bOpen && CTvMode::IsOn(TvOpt::ShowOnStart)) {
@@ -7572,8 +7582,7 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
         GetCursorPos(&pt); // screen coordinates, like m_ptPauseMouse
         if (msg == WM_LBUTTONDOWN || abs(pt.x - m_ptPauseMouse.x) + abs(pt.y - m_ptPauseMouse.y) > 8) {
             m_nLastInput = GetTickCount64();
-            m_nBarRow = 1;
-            m_barButton = BarButton::PlayPause;
+            PickOnBar();
             ShowPage(Page::Bar, 0);
             ArmPauseTimer(PauseScreenMs());
             if (msg == WM_LBUTTONDOWN) {
@@ -7785,7 +7794,11 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
     if (msg == WM_MOUSEMOVE) {
         POINT screen = { GET_X_LPARAM(pMsg->lParam), GET_Y_LPARAM(pMsg->lParam) };
         ::ClientToScreen(pMsg->hwnd, &screen);
-        const bool firstMove = (m_lastMouseScreen.x == LONG_MIN);
+        // where it is from now on, not a move: the first one, one right after a file started, or one made by another display mode
+        const SIZE desktop = { GetSystemMetrics(SM_CXVIRTUALSCREEN), GetSystemMetrics(SM_CYVIRTUALSCREEN) };
+        const bool firstMove = m_lastMouseScreen.x == LONG_MIN || (!m_bOpen && GetTickCount64() < m_nMouseQuietUntil) ||
+                               desktop.cx != m_mouseScreen.cx || desktop.cy != m_mouseScreen.cy;
+        m_mouseScreen = desktop;
         const bool moved = !firstMove && (std::abs(screen.x - m_lastMouseScreen.x) > 8 || std::abs(screen.y - m_lastMouseScreen.y) > 8);
         if (firstMove || moved) {
             m_lastMouseScreen = screen;
@@ -8182,8 +8195,7 @@ bool CTvMenu::Open(CMainFrame* pMainFrame, Page page, Page parent)
     m_nLastInput = GetTickCount64();
     m_fFadeTarget = 1.0f; // m_fFade keeps its value if a fade-out was still running
     if (page == Page::Bar) {
-        m_nBarRow = 1;
-        m_barButton = BarButton::PlayPause;
+        PickOnBar();
     }
     ShowPage(page, page == Page::Main ? 0 : -1);
     StartTick();

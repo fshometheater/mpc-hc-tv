@@ -5150,3 +5150,15 @@ msgstr "Tampilkan di atas bilah kontrol"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Jendela episode berikutnya tetap ada selama bilah tampil; nonaktif: muncul lagi setelah bilah hilang"
+
+msgid "Control bar opens on"
+msgstr "Bilah kontrol terbuka di"
+
+msgid "Play button"
+msgstr "Tombol putar"
+
+msgid "Seek line"
+msgstr "Garis waktu"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Yang terpilih saat tombolnya (Bawah) membuka bilah"

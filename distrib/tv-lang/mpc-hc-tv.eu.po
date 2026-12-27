@@ -5150,3 +5150,15 @@ msgstr "Erakutsi kontrol-barraren gainean"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Hurrengo atalaren oharra hor geratzen da barra ikusten den bitartean; itzalita: barra ezkutatzean itzultzen da"
+
+msgid "Control bar opens on"
+msgstr "Barra hemen irekitzen da"
+
+msgid "Play button"
+msgstr "Erreproduzitzeko botoia"
+
+msgid "Seek line"
+msgstr "Bilaketa-lerroa"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Zer dagoen hautatuta bere teklak (Behera) barra irekitzean"

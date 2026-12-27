@@ -5150,3 +5150,15 @@ msgstr "显示在控制栏上方"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "控制栏显示时，下一集提示仍然保留；关闭：控制栏隐藏后再次出现"
+
+msgid "Control bar opens on"
+msgstr "控制栏打开时选中"
+
+msgid "Play button"
+msgstr "播放按钮"
+
+msgid "Seek line"
+msgstr "进度条"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "按其按键（下）打开控制栏时选中的项目"

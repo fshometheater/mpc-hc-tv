@@ -5150,3 +5150,15 @@ msgstr "Ցույց տալ վահանակի վերևում"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Հաջորդ սերիայի պատուհանը մնում է, քանի դեռ վահանակը երևում է. անջատված՝ վերադառնում է, երբ վահանակը թաքնվի"
+
+msgid "Control bar opens on"
+msgstr "Վահանակը բացվում է"
+
+msgid "Play button"
+msgstr "Նվագարկման կոճակ"
+
+msgid "Seek line"
+msgstr "Որոնման գիծ"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Ինչն է ընտրված, երբ իր ստեղնը (Ներքև) բացում է վահանակը"

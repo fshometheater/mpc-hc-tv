@@ -5150,3 +5150,15 @@ msgstr "Näytä ohjauspalkin yläpuolella"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Seuraavan jakson ilmoitus pysyy, kun palkki näkyy; pois: se palaa, kun palkki piiloutuu"
+
+msgid "Control bar opens on"
+msgstr "Palkki avautuu kohtaan"
+
+msgid "Play button"
+msgstr "Toistopainike"
+
+msgid "Seek line"
+msgstr "Kelausviiva"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Mikä on valittuna, kun palkin näppäin (Alas) avaa sen"

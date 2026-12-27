@@ -5150,3 +5150,15 @@ msgstr "Visa den ovanför kontrollfältet"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Rutan för nästa avsnitt är kvar medan fältet visas; av: den kommer tillbaka när fältet döljs"
+
+msgid "Control bar opens on"
+msgstr "Fältet öppnas på"
+
+msgid "Play button"
+msgstr "Uppspelningsknapp"
+
+msgid "Seek line"
+msgstr "Söklinje"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Vad som är valt när dess tangent (Ned) öppnar fältet"

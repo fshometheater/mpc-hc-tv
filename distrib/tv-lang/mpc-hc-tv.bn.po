@@ -5150,3 +5150,15 @@ msgstr "কন্ট্রোল বারের উপরে দেখান"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "কন্ট্রোল বার দেখানোর সময়ও পরের পর্বের বার্তা থাকে; বন্ধ: বার লুকালে ফিরে আসে"
+
+msgid "Control bar opens on"
+msgstr "কন্ট্রোল বার যেখানে খোলে"
+
+msgid "Play button"
+msgstr "প্লে বোতাম"
+
+msgid "Seek line"
+msgstr "সিক লাইন"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "এর কী (নিচে) বার খুললে যা নির্বাচিত থাকে"

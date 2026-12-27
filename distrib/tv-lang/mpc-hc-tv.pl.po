@@ -5150,3 +5150,15 @@ msgstr "Pokaż nad paskiem sterowania"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Okienko następnego odcinka zostaje, gdy widać pasek; wył.: wraca, gdy pasek zniknie"
+
+msgid "Control bar opens on"
+msgstr "Pasek otwiera się na"
+
+msgid "Play button"
+msgstr "Przycisk odtwarzania"
+
+msgid "Seek line"
+msgstr "Linia przewijania"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Co jest zaznaczone, gdy jego klawisz (W dół) otwiera pasek"

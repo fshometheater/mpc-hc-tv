@@ -5148,3 +5148,15 @@ msgstr ""
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr ""
+
+msgid "Control bar opens on"
+msgstr ""
+
+msgid "Play button"
+msgstr ""
+
+msgid "Seek line"
+msgstr ""
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr ""

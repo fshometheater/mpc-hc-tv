@@ -5150,3 +5150,15 @@ msgstr "Arată-l deasupra barei de control"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Anunțul pentru episodul următor rămâne cât timp se vede bara; dezactivat: revine după ce bara dispare"
+
+msgid "Control bar opens on"
+msgstr "Bara se deschide pe"
+
+msgid "Play button"
+msgstr "Butonul de redare"
+
+msgid "Seek line"
+msgstr "Linia de căutare"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Ce este selectat când tasta ei (Jos) deschide bara"

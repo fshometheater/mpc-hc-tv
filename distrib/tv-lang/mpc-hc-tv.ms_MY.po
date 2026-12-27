@@ -5150,3 +5150,15 @@ msgstr "Paparkan di atas bar kawalan"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Tetingkap episod seterusnya kekal semasa bar dipaparkan; mati: ia kembali apabila bar hilang"
+
+msgid "Control bar opens on"
+msgstr "Bar kawalan dibuka pada"
+
+msgid "Play button"
+msgstr "Butang main"
+
+msgid "Seek line"
+msgstr "Garis cari"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Apa yang dipilih apabila kekuncinya (Bawah) membuka bar"

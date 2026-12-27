@@ -5150,3 +5150,15 @@ msgstr "Rodyti virš valdymo juostos"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Kitos serijos langelis lieka, kol rodoma juosta; išjungta: grįžta, kai juosta pasislepia"
+
+msgid "Control bar opens on"
+msgstr "Juosta atsidaro ties"
+
+msgid "Play button"
+msgstr "Leidimo mygtukas"
+
+msgid "Seek line"
+msgstr "Paieškos linija"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Kas pažymėta, kai jos klavišas (Žemyn) atidaro juostą"

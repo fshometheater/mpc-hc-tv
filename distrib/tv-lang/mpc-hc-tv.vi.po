@@ -5150,3 +5150,15 @@ msgstr "Hiện phía trên thanh điều khiển"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Khung tập tiếp theo vẫn hiện khi có thanh điều khiển; tắt: khung trở lại sau khi thanh ẩn đi"
+
+msgid "Control bar opens on"
+msgstr "Thanh điều khiển mở tại"
+
+msgid "Play button"
+msgstr "Nút phát"
+
+msgid "Seek line"
+msgstr "Thanh thời gian"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Mục được chọn khi phím của nó (Xuống) mở thanh"

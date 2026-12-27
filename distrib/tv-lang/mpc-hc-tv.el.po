@@ -5150,3 +5150,15 @@ msgstr "Εμφάνιση πάνω από τη γραμμή ελέγχου"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Το πλαίσιο επόμενου επεισοδίου μένει όσο φαίνεται η γραμμή· ανενεργό: επιστρέφει όταν αυτή κρυφτεί"
+
+msgid "Control bar opens on"
+msgstr "Η γραμμή ανοίγει στο"
+
+msgid "Play button"
+msgstr "Κουμπί αναπαραγωγής"
+
+msgid "Seek line"
+msgstr "Γραμμή χρόνου"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Τι είναι επιλεγμένο όταν το πλήκτρο της (Κάτω) ανοίγει τη γραμμή"

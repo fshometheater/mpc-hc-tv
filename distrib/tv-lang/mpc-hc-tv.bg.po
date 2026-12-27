@@ -5150,3 +5150,15 @@ msgstr "Показване над лентата за управление"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Прозорецът за следващия епизод остава, докато се вижда лентата; изкл.: връща се, щом тя се скрие"
+
+msgid "Control bar opens on"
+msgstr "Лентата се отваря на"
+
+msgid "Play button"
+msgstr "Бутон за пускане"
+
+msgid "Seek line"
+msgstr "Линия за превъртане"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Какво е избрано, когато клавишът ѝ (Надолу) отвори лентата"

@@ -5150,3 +5150,15 @@ msgstr "컨트롤 바 위에 표시"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "컨트롤 바가 보이는 동안에도 다음 화 알림 창이 남습니다. 끄면 바가 사라진 뒤 다시 나타납니다"
+
+msgid "Control bar opens on"
+msgstr "컨트롤 바를 열 때 위치"
+
+msgid "Play button"
+msgstr "재생 버튼"
+
+msgid "Seek line"
+msgstr "탐색 줄"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "전용 키(아래쪽)로 바를 열 때 선택되는 항목"

@@ -5150,3 +5150,15 @@ msgstr "Pokaži nad nadzorno vrstico"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Obvestilo o naslednji epizodi ostane, dokler je vrstica vidna; izklopljeno: vrne se, ko se vrstica skrije"
+
+msgid "Control bar opens on"
+msgstr "Vrstica se odpre na"
+
+msgid "Play button"
+msgstr "Gumb za predvajanje"
+
+msgid "Seek line"
+msgstr "Iskalna črta"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Kaj je izbrano, ko njena tipka (Dol) odpre vrstico"

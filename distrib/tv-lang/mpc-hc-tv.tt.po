@@ -5150,3 +5150,15 @@ msgstr "Идарә панеле өстендә күрсәтү"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Панель күренгәндә киләсе серия тәрәзәсе кала; сүндерелгән: панель югалгач кире кайта"
+
+msgid "Control bar opens on"
+msgstr "Панель ачылган урын"
+
+msgid "Play button"
+msgstr "Уйнату төймәсе"
+
+msgid "Seek line"
+msgstr "Күчерү сызыгы"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Төймәсе (Аска) панельне ачканда нәрсә сайланган"

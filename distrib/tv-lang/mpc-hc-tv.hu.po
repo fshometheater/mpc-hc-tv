@@ -5150,3 +5150,15 @@ msgstr "Megjelenítés a vezérlősáv fölött"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "A következő epizód ablaka marad, amíg a sáv látszik; ki: akkor tér vissza, amikor a sáv eltűnik"
+
+msgid "Control bar opens on"
+msgstr "A sáv itt nyílik meg"
+
+msgid "Play button"
+msgstr "Lejátszás gomb"
+
+msgid "Seek line"
+msgstr "Keresősáv"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Mi legyen kijelölve, amikor a billentyűje (Le) megnyitja a sávot"

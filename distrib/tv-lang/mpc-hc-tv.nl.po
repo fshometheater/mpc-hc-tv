@@ -5150,3 +5150,15 @@ msgstr "Boven de bedieningsbalk tonen"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "De melding blijft staan zolang de balk te zien is; uit: ze komt terug zodra de balk verdwijnt"
+
+msgid "Control bar opens on"
+msgstr "Balk opent op"
+
+msgid "Play button"
+msgstr "Afspeelknop"
+
+msgid "Seek line"
+msgstr "Zoekbalk"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Wat geselecteerd is als de toets (Omlaag) de balk opent"

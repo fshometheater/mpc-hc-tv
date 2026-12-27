@@ -5150,3 +5150,15 @@ msgstr "Mostralo sopra la barra di controllo"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "L'avviso dell'episodio successivo resta finché si vede la barra; disattivo: torna quando la barra scompare"
+
+msgid "Control bar opens on"
+msgstr "La barra si apre su"
+
+msgid "Play button"
+msgstr "Pulsante di riproduzione"
+
+msgid "Seek line"
+msgstr "Linea di ricerca"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Cosa è selezionato quando il suo tasto (Giù) apre la barra"

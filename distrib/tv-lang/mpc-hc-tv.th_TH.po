@@ -5150,3 +5150,15 @@ msgstr "แสดงเหนือแถบควบคุม"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "กล่องตอนต่อไปยังคงอยู่ขณะแสดงแถบควบคุม ปิด: จะกลับมาเมื่อแถบซ่อนไป"
+
+msgid "Control bar opens on"
+msgstr "แถบควบคุมเปิดที่"
+
+msgid "Play button"
+msgstr "ปุ่มเล่น"
+
+msgid "Seek line"
+msgstr "เส้นเวลา"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "สิ่งที่ถูกเลือกเมื่อปุ่มของแถบ (ลง) เปิดแถบ"

@@ -5150,3 +5150,15 @@ msgstr "Über der Steuerleiste zeigen"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Der Hinweis auf die nächste Folge bleibt, solange die Leiste zu sehen ist; aus: er kommt wieder, wenn sie verschwindet"
+
+msgid "Control bar opens on"
+msgstr "Steuerleiste öffnet auf"
+
+msgid "Play button"
+msgstr "Wiedergabetaste"
+
+msgid "Seek line"
+msgstr "Suchleiste"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Was ausgewählt ist, wenn die Taste (Unten) die Leiste öffnet"

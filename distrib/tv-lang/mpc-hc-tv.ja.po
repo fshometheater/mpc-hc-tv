@@ -5150,3 +5150,15 @@ msgstr "コントロール バーの上に表示"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "バーの表示中も次のエピソードの案内を残します。オフ: バーが消えると再び表示します"
+
+msgid "Control bar opens on"
+msgstr "バーを開いたときの位置"
+
+msgid "Play button"
+msgstr "再生ボタン"
+
+msgid "Seek line"
+msgstr "シーク ライン"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "専用キー (下) でバーを開いたときに選択される項目"

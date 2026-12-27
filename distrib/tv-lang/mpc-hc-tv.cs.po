@@ -5150,3 +5150,15 @@ msgstr "Zobrazit nad ovládací lištou"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Nabídka další epizody zůstane, i když je vidět lišta; vypnuto: vrátí se, až se lišta skryje"
+
+msgid "Control bar opens on"
+msgstr "Lišta se otevře na"
+
+msgid "Play button"
+msgstr "Tlačítko přehrávání"
+
+msgid "Seek line"
+msgstr "Časová osa"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Co je vybráno, když její klávesa (Dolů) otevře lištu"

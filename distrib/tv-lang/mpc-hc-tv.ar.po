@@ -5150,3 +5150,15 @@ msgstr "إظهارها فوق شريط التحكم"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "تبقى نافذة الحلقة التالية ظاهرة مع شريط التحكم؛ إيقاف: تعود بعد اختفاء الشريط"
+
+msgid "Control bar opens on"
+msgstr "يُفتح شريط التحكم على"
+
+msgid "Play button"
+msgstr "زر التشغيل"
+
+msgid "Seek line"
+msgstr "شريط التقديم"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "ما يتم تحديده عندما يفتح مفتاحه (أسفل) الشريط"

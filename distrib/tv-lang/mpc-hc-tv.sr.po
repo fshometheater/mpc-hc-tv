@@ -5150,3 +5150,15 @@ msgstr "Прикажи га изнад управљачке траке"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Обавештење о следећој епизоди остаје док је трака видљива; искључено: враћа се кад се трака сакрије"
+
+msgid "Control bar opens on"
+msgstr "Трака се отвара на"
+
+msgid "Play button"
+msgstr "Дугме за репродукцију"
+
+msgid "Seek line"
+msgstr "Линија за премотавање"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Шта је изабрано када њен тастер (Доле) отвори траку"

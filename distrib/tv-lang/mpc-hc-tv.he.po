@@ -5150,3 +5150,15 @@ msgstr "הצגה מעל סרגל הבקרה"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "חלונית הפרק הבא נשארת כל עוד סרגל הבקרה מוצג; כבוי: היא חוזרת כשהסרגל נעלם"
+
+msgid "Control bar opens on"
+msgstr "סרגל הבקרה נפתח על"
+
+msgid "Play button"
+msgstr "לחצן הניגון"
+
+msgid "Seek line"
+msgstr "קו הזמן"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "מה נבחר כשהמקש שלו (למטה) פותח את הסרגל"

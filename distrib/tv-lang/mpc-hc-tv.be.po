@@ -5150,3 +5150,15 @@ msgstr "Паказваць над панэллю кіравання"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Акно наступнай серыі застаецца, пакуль відаць панэль кіравання; выкл.: вяртаецца, калі панэль знікне"
+
+msgid "Control bar opens on"
+msgstr "Панэль адкрываецца на"
+
+msgid "Play button"
+msgstr "Кнопка прайгравання"
+
+msgid "Seek line"
+msgstr "Лінія перамоткі"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Што выбрана, калі яе клавіша (Уніз) адкрывае панэль"

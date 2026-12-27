@@ -5150,3 +5150,15 @@ msgstr "Показувати над панеллю керування"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Вікно наступної серії залишається, поки видно панель; вимк.: повертається, коли панель зникне"
+
+msgid "Control bar opens on"
+msgstr "Панель відкривається на"
+
+msgid "Play button"
+msgstr "Кнопка відтворення"
+
+msgid "Seek line"
+msgstr "Лінія перемотування"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Що вибрано, коли її клавіша (Вниз) відкриває панель"

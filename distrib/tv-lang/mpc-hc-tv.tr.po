@@ -5150,3 +5150,15 @@ msgstr "Kontrol çubuğunun üstünde göster"
 
 msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
 msgstr "Çubuk görünürken sonraki bölüm penceresi kalır; kapalı: çubuk gizlenince geri gelir"
+
+msgid "Control bar opens on"
+msgstr "Çubuk şurada açılır"
+
+msgid "Play button"
+msgstr "Oynat düğmesi"
+
+msgid "Seek line"
+msgstr "Arama çizgisi"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Tuşu (Aşağı) çubuğu açtığında seçili olan öğe"

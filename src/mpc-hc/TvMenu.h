@@ -645,7 +645,8 @@ private:
     static void CALLBACK OnPauseTimer(HWND hWnd, UINT msg, UINT_PTR id, DWORD time);
     void CheckPauseScreen();             // paused and quiet long enough: show the pause screen
     void ShowPauseCard(bool withTime = true); // now, whatever the option says; withTime: the pause card, else the one of the start
-    void SelectOnBar();                  // what the control bar key selects (BarOpensOn)
+    void PickOnBar();                    // what is selected when the bar opens (BarOpensOn)
+    void SelectOnBar();                  // ... on the bar that shows already
     void ShowInfoWhilePaused();          // the info card, next to the pause card if that is up, or instead of it (PauseOneCard)
     void HoldInfoCard(bool atOnce);      // ... as the second card
     void NoteInput();                    // a key: m_nLastInput, with the one before kept
@@ -653,6 +654,8 @@ private:
     bool m_bStartInfoAtOnce = false;     // no fade in: it was up already, on the other layer
     bool m_bCardNow = false;             // the last menu was closed while paused: the pause screen without the wait after a key
     bool MouseShowsBar(CMainFrame* pMainFrame); // where the mouse is, moving it shows the bar (ShowOnMouse)
+    ULONGLONG m_nMouseQuietUntil = 0;    // a file just started: the pointer still settling doesn't show the bar
+    SIZE m_mouseScreen = {};             // the desktop's size at the last mouse move: another display mode moves the pointer by itself
     void ToggleCard(CMainFrame* pMainFrame, bool withTime); // the "Show the info card" / "Show the pause card" keys; playing: for a moment
     bool m_bPauseTime = true;            // Page::Pause shows the pause card (else the one of the start)
     static bool CardOnUp(bool playingToo = false); // Up shows the info card (Button / key mapping): while paused / while playing too

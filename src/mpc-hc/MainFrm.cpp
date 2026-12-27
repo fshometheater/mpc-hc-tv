@@ -656,8 +656,8 @@ void CMainFrame::EventCallback(MpcEvent ev)
         case MpcEvent::DISPLAY_MODE_AUTOCHANGING:
             if (GetLoadState() == MLS::LOADED && GetMediaState() == State_Running && s.autoChangeFSMode.uDelay) {
                 // pause if the mode is being changed during playback
+                m_bPausedForAutochangeMonitorMode = true; // TV MODE: set first, so that the control bar doesn't take it for the user's pause
                 OnPlayPause();
-                m_bPausedForAutochangeMonitorMode = true;
             }
             break;
         case MpcEvent::DISPLAY_MODE_AUTOCHANGED:

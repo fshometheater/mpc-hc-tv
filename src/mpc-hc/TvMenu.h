@@ -670,6 +670,20 @@ private:
     void DismissNext();
     bool HandleNextKey(UINT vk, bool isRepeat);
     void RenderNext();
+    HBITMAP DrawNext(int outW, int outH, int focus, float fade, SIZE& size, RECT (&buttons)[2]); // the card; focus -1: no button
+    // The same card above the control bar while that shows (NextOverBar): the keys stay with the bar, the mouse can use its buttons
+    bool NextOverBar();                  // now?
+    void UpdateNextOverBar();
+    void EndNextOverBar();
+    static void CALLBACK OnNextBarTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().UpdateNextOverBar(); }
+    bool m_bNextBar = false;             // it shows (or fades in)
+    float m_fNextBar = 0.0f;
+    ULONGLONG m_nNextBarAt = 0;          // the last step of its fade
+    UINT_PTR m_nNextBarTimer = 0;        // only while it fades
+    int m_nNextBarLeft = -1, m_nNextBarHover = -1, m_nNextBarHoverDrawn = -1;
+    SIZE m_nextBarOut = {};
+    RECT m_rcNextBar = {};
+    HBITMAP m_hbmNextBar = nullptr;
     void BarOk();                        // OK on the bar (seek row / focused button)
     void ReleaseOk();                    // OK let go: the press that was waiting to see if it's a hold
     bool m_bOkPending = false;           // OK pressed on the bar, not yet let go or held long enough

@@ -4892,3 +4892,243 @@ msgstr "مسافة"
 
 msgid "Delete"
 msgstr "حذف"
+
+msgid "Internal"
+msgstr "داخلي"
+
+msgid "Up (paused)"
+msgstr "أعلى (عند الإيقاف المؤقت)"
+
+msgid "OK to set"
+msgstr "OK للضبط"
+
+msgid "set"
+msgstr "ضبط"
+
+msgid "Nothing to show"
+msgstr "لا شيء للعرض"
+
+msgid "Info card"
+msgstr "بطاقة المعلومات"
+
+msgid "While paused"
+msgstr "أثناء الإيقاف المؤقت"
+
+msgid "When a file starts"
+msgstr "عند بدء ملف"
+
+msgid "Vertical"
+msgstr "عمودي"
+
+msgid "Horizontal"
+msgstr "أفقي"
+
+msgid "Width"
+msgstr "العرض"
+
+msgid "Move left / right"
+msgstr "تحريك لليسار / لليمين"
+
+msgid "Move up / down"
+msgstr "تحريك لأعلى / لأسفل"
+
+msgid "Center"
+msgstr "الوسط"
+
+msgid "Wide"
+msgstr "عريضة"
+
+msgid "Narrow"
+msgstr "ضيقة"
+
+msgid "Show the info card"
+msgstr "إظهار بطاقة المعلومات"
+
+msgid "Show the pause card"
+msgstr "إظهار بطاقة الإيقاف المؤقت"
+
+msgid "Only paused"
+msgstr "عند الإيقاف المؤقت فقط"
+
+msgid "Also playing"
+msgstr "أثناء التشغيل أيضًا"
+
+msgid "Show it for"
+msgstr "مدة الإظهار"
+
+msgid "Show it after"
+msgstr "الإظهار بعد"
+
+msgid "How long the card stays"
+msgstr "كم تبقى البطاقة ظاهرة"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "مدة الإيقاف المؤقت (دون ضغط زر) قبل ظهور البطاقة"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "بطاقة بالعنوان والدقة وHDR والصوت عند البدء"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "البطاقة مع الوقت ووقت الانتهاء، بعد فترة من الإيقاف المؤقت"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "تعرض البطاقة فوق الصورة: غيّر مكانها ومحتواها مباشرة"
+
+msgid "Position and content"
+msgstr "المكان والمحتوى"
+
+msgid "Long title on two lines"
+msgstr "العنوان الطويل على سطرين"
+
+msgid "Colorful tags"
+msgstr "وسوم ملونة"
+
+msgid "HDR format"
+msgstr "صيغة HDR"
+
+msgid "Video format"
+msgstr "صيغة الفيديو"
+
+msgid "Chroma and bit depth"
+msgstr "الكروما وعمق البت"
+
+msgid "Sound format"
+msgstr "صيغة الصوت"
+
+msgid "Audio language"
+msgstr "لغة الصوت"
+
+msgid "%d px left"
+msgstr "%d px لليسار"
+
+msgid "%d px right"
+msgstr "%d px لليمين"
+
+msgid "%d px up"
+msgstr "%d px لأعلى"
+
+msgid "%d px down"
+msgstr "%d px لأسفل"
+
+msgid "Top left"
+msgstr "أعلى اليسار"
+
+msgid "Top center"
+msgstr "أعلى الوسط"
+
+msgid "Top right"
+msgstr "أعلى اليمين"
+
+msgid "Bottom left"
+msgstr "أسفل اليسار"
+
+msgid "Bottom center"
+msgstr "أسفل الوسط"
+
+msgid "Bottom right"
+msgstr "أسفل اليمين"
+
+msgid "NEXT EPISODE"
+msgstr "الحلقة التالية"
+
+msgid "Play now"
+msgstr "تشغيل الآن"
+
+msgid "Not now"
+msgstr "ليس الآن"
+
+msgid "Starts in %s"
+msgstr "تبدأ خلال %s"
+
+msgid "Next episode pop-up"
+msgstr "نافذة الحلقة التالية"
+
+msgid "Last chapter"
+msgstr "الفصل الأخير"
+
+msgid "Fixed time before the end"
+msgstr "وقت ثابت قبل النهاية"
+
+msgid "Time before the end"
+msgstr "الوقت قبل النهاية"
+
+msgid "Start the next episode by itself"
+msgstr "بدء الحلقة التالية تلقائيًا"
+
+msgid "Show the last episode in the app"
+msgstr "إظهار آخر حلقة في التطبيق"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: متى تُعرض الحلقة التالية؛ الفصل الأخير: عند بدايته. إيقاف: لن تبدأ تلقائيًا أيضًا"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "للوقت الثابت، وللملفات التي ليس فيها فصل أخير لا يتجاوز 5 دقائق"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: عند إغلاق المشغل بعد حلقة أخرى يفتح التطبيق صفحة تلك الحلقة"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "تبدأ الحلقة التالية عند انتهاء هذه، ما لم تختر ليس الآن؛ إيقاف: تنتظر اختيارك"
+
+msgid "Subtitle options"
+msgstr "خيارات الترجمة"
+
+msgid "Renderer"
+msgstr "العارض"
+
+msgid "Subtitle renderer"
+msgstr "عارض الترجمة"
+
+msgid "Use this style with XySubFilter"
+msgstr "استخدام هذا النمط مع XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "نمط الترجمة يسري على العارض الداخلي فقط"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "لدى XySubFilter نمط خاص به؛ المفتاح أدناه يعطيه هذا النمط"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "لترجمات النص التي بلا نمط خاص؛ الإيقاف يعيد نمط XySubFilter الخاص"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "يعرض XySubFilter النمط الجديد عند إعادة فتح الملف"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "يرسم VSFilter داخل الفيديو: تفقد أفلام HDR ألوانها، وتكون الترجمة غير حادة في الدقات المنخفضة"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "لا يستطيع VSFilter عرض ألوان HDR: استخدم داخلي أو XySubFilter (الإعدادات > الترجمة)"
+
+msgid "No subtitles are shown"
+msgstr "لا تُعرض أي ترجمة"
+
+msgid "The subtitle renderer is set to None"
+msgstr "عارض الترجمة مضبوط على لا شيء"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "عارض الترجمة المختار غير مثبّت"
+
+msgid "Use the internal subtitle renderer"
+msgstr "استخدام عارض الترجمة الداخلي"
+
+msgid "Menu area"
+msgstr "منطقة القوائم"
+
+msgid "Auto (as madVR)"
+msgstr "تلقائي (مثل madVR)"
+
+msgid "Whole screen"
+msgstr "الشاشة كاملة"
+
+msgid "Inside the picture"
+msgstr "داخل الصورة"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "للشاشات المحجوبة جزئيًا. تلقائي: حيث يضع madVR رسائله. داخل الصورة: ليس على الأشرطة السوداء أبدًا"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "يختار النِت المستهدف لكل مشهد؛ أعلى = تباين أكبر في المناطق الساطعة لكن صورة أغمق، أقل = أسطع"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "يحدّ الهدف الديناميكي؛ نقطة البداية: ذروة سطوع الشاشة / النِت المستهدف الديناميكي (120 / 40 = 3.00x)"

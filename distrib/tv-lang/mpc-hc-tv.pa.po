@@ -4892,3 +4892,243 @@ msgstr "ਸਪੇਸ"
 
 msgid "Delete"
 msgstr "ਮਿਟਾਓ"
+
+msgid "Internal"
+msgstr "ਅੰਦਰੂਨੀ"
+
+msgid "Up (paused)"
+msgstr "ਉੱਪਰ (ਰੋਕ ਵੇਲੇ)"
+
+msgid "OK to set"
+msgstr "ਸੈੱਟ ਕਰਨ ਲਈ OK"
+
+msgid "set"
+msgstr "ਸੈੱਟ ਕਰੋ"
+
+msgid "Nothing to show"
+msgstr "ਦਿਖਾਉਣ ਲਈ ਕੁਝ ਨਹੀਂ"
+
+msgid "Info card"
+msgstr "ਜਾਣਕਾਰੀ ਕਾਰਡ"
+
+msgid "While paused"
+msgstr "ਰੋਕ ਦੌਰਾਨ"
+
+msgid "When a file starts"
+msgstr "ਫਾਈਲ ਸ਼ੁਰੂ ਹੋਣ ਤੇ"
+
+msgid "Vertical"
+msgstr "ਖੜ੍ਹਵਾਂ"
+
+msgid "Horizontal"
+msgstr "ਲੇਟਵਾਂ"
+
+msgid "Width"
+msgstr "ਚੌੜਾਈ"
+
+msgid "Move left / right"
+msgstr "ਖੱਬੇ / ਸੱਜੇ ਸਰਕਾਓ"
+
+msgid "Move up / down"
+msgstr "ਉੱਪਰ / ਹੇਠਾਂ ਸਰਕਾਓ"
+
+msgid "Center"
+msgstr "ਵਿਚਕਾਰ"
+
+msgid "Wide"
+msgstr "ਚੌੜਾ"
+
+msgid "Narrow"
+msgstr "ਤੰਗ"
+
+msgid "Show the info card"
+msgstr "ਜਾਣਕਾਰੀ ਕਾਰਡ ਦਿਖਾਓ"
+
+msgid "Show the pause card"
+msgstr "ਰੋਕ ਕਾਰਡ ਦਿਖਾਓ"
+
+msgid "Only paused"
+msgstr "ਸਿਰਫ਼ ਰੋਕ ਵੇਲੇ"
+
+msgid "Also playing"
+msgstr "ਚੱਲਦੇ ਵੇਲੇ ਵੀ"
+
+msgid "Show it for"
+msgstr "ਕਿੰਨੀ ਦੇਰ ਦਿਖਾਉਣਾ"
+
+msgid "Show it after"
+msgstr "ਕਿੰਨੀ ਦੇਰ ਬਾਅਦ ਦਿਖਾਉਣਾ"
+
+msgid "How long the card stays"
+msgstr "ਕਾਰਡ ਕਿੰਨੀ ਦੇਰ ਰਹਿੰਦਾ ਹੈ"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "ਕਾਰਡ ਦਿਖਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿੰਨੀ ਰੋਕ (ਬਿਨਾਂ ਕੁੰਜੀ)"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "ਸ਼ੁਰੂ ਵਿੱਚ ਸਿਰਲੇਖ, ਰੈਜ਼ੋਲਿਊਸ਼ਨ, HDR ਅਤੇ ਆਵਾਜ਼ ਵਾਲਾ ਕਾਰਡ"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "ਕੁਝ ਦੇਰ ਰੋਕ ਤੋਂ ਬਾਅਦ ਸਮੇਂ ਅਤੇ ਅੰਤ ਸਮੇਂ ਵਾਲਾ ਕਾਰਡ"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "ਤਸਵੀਰ ਉੱਤੇ ਕਾਰਡ ਦਿਖਾਉਂਦਾ ਹੈ: ਥਾਂ ਅਤੇ ਸਮੱਗਰੀ ਉਸੇ ਵੇਲੇ ਬਦਲੋ"
+
+msgid "Position and content"
+msgstr "ਥਾਂ ਅਤੇ ਸਮੱਗਰੀ"
+
+msgid "Long title on two lines"
+msgstr "ਲੰਮਾ ਸਿਰਲੇਖ ਦੋ ਲਾਈਨਾਂ ਵਿੱਚ"
+
+msgid "Colorful tags"
+msgstr "ਰੰਗੀਨ ਟੈਗ"
+
+msgid "HDR format"
+msgstr "HDR ਫਾਰਮੈਟ"
+
+msgid "Video format"
+msgstr "ਵੀਡੀਓ ਫਾਰਮੈਟ"
+
+msgid "Chroma and bit depth"
+msgstr "ਕ੍ਰੋਮਾ ਅਤੇ ਬਿੱਟ ਡੂੰਘਾਈ"
+
+msgid "Sound format"
+msgstr "ਆਵਾਜ਼ ਫਾਰਮੈਟ"
+
+msgid "Audio language"
+msgstr "ਆਡੀਓ ਭਾਸ਼ਾ"
+
+msgid "%d px left"
+msgstr "%d px ਖੱਬੇ"
+
+msgid "%d px right"
+msgstr "%d px ਸੱਜੇ"
+
+msgid "%d px up"
+msgstr "%d px ਉੱਪਰ"
+
+msgid "%d px down"
+msgstr "%d px ਹੇਠਾਂ"
+
+msgid "Top left"
+msgstr "ਉੱਪਰ ਖੱਬੇ"
+
+msgid "Top center"
+msgstr "ਉੱਪਰ ਵਿਚਕਾਰ"
+
+msgid "Top right"
+msgstr "ਉੱਪਰ ਸੱਜੇ"
+
+msgid "Bottom left"
+msgstr "ਹੇਠਾਂ ਖੱਬੇ"
+
+msgid "Bottom center"
+msgstr "ਹੇਠਾਂ ਵਿਚਕਾਰ"
+
+msgid "Bottom right"
+msgstr "ਹੇਠਾਂ ਸੱਜੇ"
+
+msgid "NEXT EPISODE"
+msgstr "ਅਗਲਾ ਐਪੀਸੋਡ"
+
+msgid "Play now"
+msgstr "ਹੁਣੇ ਚਲਾਓ"
+
+msgid "Not now"
+msgstr "ਹੁਣੇ ਨਹੀਂ"
+
+msgid "Starts in %s"
+msgstr "%s ਵਿੱਚ ਸ਼ੁਰੂ"
+
+msgid "Next episode pop-up"
+msgstr "ਅਗਲੇ ਐਪੀਸੋਡ ਦੀ ਸੂਚਨਾ"
+
+msgid "Last chapter"
+msgstr "ਆਖਰੀ ਅਧਿਆਇ"
+
+msgid "Fixed time before the end"
+msgstr "ਅੰਤ ਤੋਂ ਪਹਿਲਾਂ ਪੱਕਾ ਸਮਾਂ"
+
+msgid "Time before the end"
+msgstr "ਅੰਤ ਤੋਂ ਪਹਿਲਾਂ ਸਮਾਂ"
+
+msgid "Start the next episode by itself"
+msgstr "ਅਗਲਾ ਐਪੀਸੋਡ ਆਪੇ ਸ਼ੁਰੂ ਕਰੋ"
+
+msgid "Show the last episode in the app"
+msgstr "ਆਖਰੀ ਐਪੀਸੋਡ ਐਪ ਵਿੱਚ ਦਿਖਾਓ"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: ਅਗਲਾ ਐਪੀਸੋਡ ਕਦੋਂ ਪੇਸ਼ ਹੋਵੇ; ਆਖਰੀ ਅਧਿਆਇ: ਸ਼ੁਰੂ ਹੁੰਦੇ ਹੀ। ਬੰਦ: ਇਹ ਆਪੇ ਵੀ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦਾ"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "ਪੱਕੇ ਸਮੇਂ ਲਈ, ਅਤੇ ਉਹਨਾਂ ਫਾਈਲਾਂ ਲਈ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ 5 ਮਿੰਟ ਦਾ ਆਖਰੀ ਅਧਿਆਇ ਨਹੀਂ"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: ਹੋਰ ਐਪੀਸੋਡ ਤੋਂ ਬਾਅਦ ਪਲੇਅਰ ਬੰਦ ਹੋਣ ਤੇ ਐਪ ਉਸ ਐਪੀਸੋਡ ਦਾ ਪੰਨਾ ਖੋਲ੍ਹਦੀ ਹੈ"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "ਜੇ ਹੁਣੇ ਨਹੀਂ ਨਾ ਚੁਣੋ ਤਾਂ ਇਹ ਖਤਮ ਹੋਣ ਤੇ ਅਗਲਾ ਐਪੀਸੋਡ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ; ਬੰਦ: ਤੁਹਾਡੀ ਚੋਣ ਦੀ ਉਡੀਕ ਕਰਦਾ ਹੈ"
+
+msgid "Subtitle options"
+msgstr "ਉਪਸਿਰਲੇਖ ਚੋਣਾਂ"
+
+msgid "Renderer"
+msgstr "ਰੈਂਡਰਰ"
+
+msgid "Subtitle renderer"
+msgstr "ਉਪਸਿਰਲੇਖ ਰੈਂਡਰਰ"
+
+msgid "Use this style with XySubFilter"
+msgstr "ਇਹ ਸ਼ੈਲੀ XySubFilter ਨਾਲ ਵਰਤੋ"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "ਉਪਸਿਰਲੇਖ ਸ਼ੈਲੀ ਸਿਰਫ਼ ਅੰਦਰੂਨੀ ਰੈਂਡਰਰ ਲਈ ਹੈ"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter ਦੀ ਆਪਣੀ ਸ਼ੈਲੀ ਹੈ; ਹੇਠਲਾ ਸਵਿੱਚ ਇਸਨੂੰ ਇਹ ਦਿੰਦਾ ਹੈ"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "ਬਿਨਾਂ ਆਪਣੀ ਸ਼ੈਲੀ ਵਾਲੇ ਲਿਖਤੀ ਉਪਸਿਰਲੇਖਾਂ ਲਈ; ਬੰਦ ਕਰਨ ਤੇ XySubFilter ਦੀ ਆਪਣੀ ਸ਼ੈਲੀ ਵਾਪਸ"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "ਫਾਈਲ ਦੁਬਾਰਾ ਖੁੱਲ੍ਹਣ ਤੇ XySubFilter ਨਵੀਂ ਸ਼ੈਲੀ ਦਿਖਾਉਂਦਾ ਹੈ"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter ਵੀਡੀਓ ਵਿੱਚ ਹੀ ਬਣਾਉਂਦਾ ਹੈ: HDR ਫਿਲਮਾਂ ਦੇ ਰੰਗ ਗੁਆਚ ਜਾਂਦੇ ਹਨ, ਘੱਟ ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਤੇ ਉਪਸਿਰਲੇਖ ਧੁੰਦਲੇ ਹੁੰਦੇ ਹਨ"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter HDR ਰੰਗ ਨਹੀਂ ਦਿਖਾ ਸਕਦਾ: ਅੰਦਰੂਨੀ ਜਾਂ XySubFilter ਵਰਤੋ (ਸੈਟਿੰਗਾਂ > ਉਪਸਿਰਲੇਖ)"
+
+msgid "No subtitles are shown"
+msgstr "ਕੋਈ ਉਪਸਿਰਲੇਖ ਨਹੀਂ ਦਿਖਾਏ ਜਾ ਰਹੇ"
+
+msgid "The subtitle renderer is set to None"
+msgstr "ਉਪਸਿਰਲੇਖ ਰੈਂਡਰਰ ਕੋਈ ਨਹੀਂ ਤੇ ਸੈੱਟ ਹੈ"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "ਚੁਣਿਆ ਉਪਸਿਰਲੇਖ ਰੈਂਡਰਰ ਇੰਸਟਾਲ ਨਹੀਂ ਹੈ"
+
+msgid "Use the internal subtitle renderer"
+msgstr "ਅੰਦਰੂਨੀ ਉਪਸਿਰਲੇਖ ਰੈਂਡਰਰ ਵਰਤੋ"
+
+msgid "Menu area"
+msgstr "ਮੀਨੂ ਖੇਤਰ"
+
+msgid "Auto (as madVR)"
+msgstr "ਆਟੋ (madVR ਵਾਂਗ)"
+
+msgid "Whole screen"
+msgstr "ਪੂਰੀ ਸਕ੍ਰੀਨ"
+
+msgid "Inside the picture"
+msgstr "ਤਸਵੀਰ ਦੇ ਅੰਦਰ"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "ਮਾਸਕ ਕੀਤੀਆਂ ਸਕ੍ਰੀਨਾਂ ਲਈ। ਆਟੋ: ਜਿੱਥੇ madVR ਆਪਣੇ ਸੁਨੇਹੇ ਦਿਖਾਉਂਦਾ ਹੈ। ਤਸਵੀਰ ਦੇ ਅੰਦਰ: ਕਦੇ ਕਾਲੀਆਂ ਪੱਟੀਆਂ ਤੇ ਨਹੀਂ"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "ਹਰ ਦ੍ਰਿਸ਼ ਲਈ ਟੀਚਾ ਨਿਟ ਚੁਣਦਾ ਹੈ; ਵੱਧ = ਚਮਕਦਾਰ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੱਧ ਕੰਟ੍ਰਾਸਟ ਪਰ ਗੂੜ੍ਹੀ ਤਸਵੀਰ, ਘੱਟ = ਵੱਧ ਚਮਕਦਾਰ"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "ਗਤੀਸ਼ੀਲ ਟੀਚੇ ਨੂੰ ਸੀਮਤ ਕਰਦਾ ਹੈ; ਸ਼ੁਰੂਆਤੀ ਮੁੱਲ: ਸਕ੍ਰੀਨ ਦੀ ਸਿਖਰ ਚਮਕ / ਗਤੀਸ਼ੀਲ ਟੀਚਾ ਨਿਟ (120 / 40 = 3.00x)"

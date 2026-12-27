@@ -4892,3 +4892,243 @@ msgstr "Dấu cách"
 
 msgid "Delete"
 msgstr "Xóa lùi"
+
+msgid "Internal"
+msgstr "Nội bộ"
+
+msgid "Up (paused)"
+msgstr "Lên (tạm dừng)"
+
+msgid "OK to set"
+msgstr "OK để đặt"
+
+msgid "set"
+msgstr "đặt"
+
+msgid "Nothing to show"
+msgstr "Không có gì để hiện"
+
+msgid "Info card"
+msgstr "Thẻ thông tin"
+
+msgid "While paused"
+msgstr "Khi tạm dừng"
+
+msgid "When a file starts"
+msgstr "Khi bắt đầu tệp"
+
+msgid "Vertical"
+msgstr "Dọc"
+
+msgid "Horizontal"
+msgstr "Ngang"
+
+msgid "Width"
+msgstr "Độ rộng"
+
+msgid "Move left / right"
+msgstr "Dời trái / phải"
+
+msgid "Move up / down"
+msgstr "Dời lên / xuống"
+
+msgid "Center"
+msgstr "Giữa"
+
+msgid "Wide"
+msgstr "Rộng"
+
+msgid "Narrow"
+msgstr "Hẹp"
+
+msgid "Show the info card"
+msgstr "Hiện thẻ thông tin"
+
+msgid "Show the pause card"
+msgstr "Hiện thẻ tạm dừng"
+
+msgid "Only paused"
+msgstr "Chỉ khi tạm dừng"
+
+msgid "Also playing"
+msgstr "Cả khi đang phát"
+
+msgid "Show it for"
+msgstr "Hiện trong"
+
+msgid "Show it after"
+msgstr "Hiện sau"
+
+msgid "How long the card stays"
+msgstr "Thẻ hiện trong bao lâu"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Tạm dừng bao lâu (không bấm phím) thì thẻ hiện ra"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Thẻ có tên, độ phân giải, HDR và âm thanh khi bắt đầu"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Thẻ có thêm thời gian và giờ kết thúc, sau khi tạm dừng một lúc"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Hiện thẻ trên hình: đổi vị trí và nội dung ngay tại chỗ"
+
+msgid "Position and content"
+msgstr "Vị trí và nội dung"
+
+msgid "Long title on two lines"
+msgstr "Tên dài trên hai dòng"
+
+msgid "Colorful tags"
+msgstr "Nhãn nhiều màu"
+
+msgid "HDR format"
+msgstr "Định dạng HDR"
+
+msgid "Video format"
+msgstr "Định dạng video"
+
+msgid "Chroma and bit depth"
+msgstr "Sắc độ và độ sâu bit"
+
+msgid "Sound format"
+msgstr "Định dạng âm thanh"
+
+msgid "Audio language"
+msgstr "Ngôn ngữ âm thanh"
+
+msgid "%d px left"
+msgstr "%d px sang trái"
+
+msgid "%d px right"
+msgstr "%d px sang phải"
+
+msgid "%d px up"
+msgstr "%d px lên"
+
+msgid "%d px down"
+msgstr "%d px xuống"
+
+msgid "Top left"
+msgstr "Trên bên trái"
+
+msgid "Top center"
+msgstr "Trên ở giữa"
+
+msgid "Top right"
+msgstr "Trên bên phải"
+
+msgid "Bottom left"
+msgstr "Dưới bên trái"
+
+msgid "Bottom center"
+msgstr "Dưới ở giữa"
+
+msgid "Bottom right"
+msgstr "Dưới bên phải"
+
+msgid "NEXT EPISODE"
+msgstr "TẬP TIẾP THEO"
+
+msgid "Play now"
+msgstr "Phát ngay"
+
+msgid "Not now"
+msgstr "Không phải bây giờ"
+
+msgid "Starts in %s"
+msgstr "Bắt đầu sau %s"
+
+msgid "Next episode pop-up"
+msgstr "Khung tập tiếp theo"
+
+msgid "Last chapter"
+msgstr "Chương cuối"
+
+msgid "Fixed time before the end"
+msgstr "Thời gian cố định trước khi hết"
+
+msgid "Time before the end"
+msgstr "Thời gian trước khi hết"
+
+msgid "Start the next episode by itself"
+msgstr "Tự bắt đầu tập tiếp theo"
+
+msgid "Show the last episode in the app"
+msgstr "Hiện tập cuối trong ứng dụng"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: khi nào mời xem tập tiếp theo; Chương cuối: ngay khi bắt đầu. Tắt: cũng không tự bắt đầu"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "Cho thời gian cố định, và cho tệp không có chương cuối dài tối đa 5 phút"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: khi trình phát đóng sau một tập khác, ứng dụng mở trang của tập đó"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Tập tiếp theo bắt đầu khi tập này hết, trừ khi bạn chọn Không phải bây giờ; tắt: chờ bạn chọn"
+
+msgid "Subtitle options"
+msgstr "Tùy chọn phụ đề"
+
+msgid "Renderer"
+msgstr "Bộ dựng"
+
+msgid "Subtitle renderer"
+msgstr "Bộ dựng phụ đề"
+
+msgid "Use this style with XySubFilter"
+msgstr "Dùng kiểu này với XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Kiểu phụ đề chỉ áp dụng cho bộ dựng nội bộ"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter có kiểu riêng; công tắc bên dưới cho nó dùng kiểu này"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Cho phụ đề văn bản không có kiểu riêng; tắt sẽ trả lại kiểu riêng của XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter hiện kiểu mới khi mở lại tệp"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter vẽ thẳng vào video: phim HDR mất màu, và độ phân giải thấp thì phụ đề bị nhòe"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter không hiện được màu HDR: hãy dùng Nội bộ hoặc XySubFilter (Cài đặt > Phụ đề)"
+
+msgid "No subtitles are shown"
+msgstr "Không có phụ đề nào được hiện"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Bộ dựng phụ đề đang đặt là Không"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Bộ dựng phụ đề đã chọn chưa được cài"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Dùng bộ dựng phụ đề nội bộ"
+
+msgid "Menu area"
+msgstr "Vùng menu"
+
+msgid "Auto (as madVR)"
+msgstr "Tự động (như madVR)"
+
+msgid "Whole screen"
+msgstr "Toàn màn hình"
+
+msgid "Inside the picture"
+msgstr "Trong khung hình"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Cho màn chiếu có che viền. Tự động: nơi madVR đặt thông báo của nó. Trong khung hình: không bao giờ trên dải đen"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Chọn nit đích theo cảnh; cao hơn = tương phản vùng sáng nhiều hơn nhưng hình tối hơn, thấp hơn = sáng hơn"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Giới hạn đích động; giá trị khởi đầu: độ sáng đỉnh của màn hình / nit đích động (120 / 40 = 3,00x)"

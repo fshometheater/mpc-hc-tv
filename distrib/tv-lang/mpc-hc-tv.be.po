@@ -4892,3 +4892,243 @@ msgstr "Прабел"
 
 msgid "Delete"
 msgstr "Выдаліць"
+
+msgid "Internal"
+msgstr "Убудаваны"
+
+msgid "Up (paused)"
+msgstr "Уверх (паўза)"
+
+msgid "OK to set"
+msgstr "OK: наладзіць"
+
+msgid "set"
+msgstr "наладзіць"
+
+msgid "Nothing to show"
+msgstr "Няма чаго паказваць"
+
+msgid "Info card"
+msgstr "Інфакартка"
+
+msgid "While paused"
+msgstr "На паўзе"
+
+msgid "When a file starts"
+msgstr "Пры запуску файла"
+
+msgid "Vertical"
+msgstr "Па вертыкалі"
+
+msgid "Horizontal"
+msgstr "Па гарызанталі"
+
+msgid "Width"
+msgstr "Шырыня"
+
+msgid "Move left / right"
+msgstr "Зрух улева / управа"
+
+msgid "Move up / down"
+msgstr "Зрух уверх / уніз"
+
+msgid "Center"
+msgstr "Па цэнтры"
+
+msgid "Wide"
+msgstr "Шырокая"
+
+msgid "Narrow"
+msgstr "Вузкая"
+
+msgid "Show the info card"
+msgstr "Паказваць інфакартку"
+
+msgid "Show the pause card"
+msgstr "Паказваць картку паўзы"
+
+msgid "Only paused"
+msgstr "Толькі на паўзе"
+
+msgid "Also playing"
+msgstr "І пры праглядзе"
+
+msgid "Show it for"
+msgstr "Паказваць на працягу"
+
+msgid "Show it after"
+msgstr "Паказваць праз"
+
+msgid "How long the card stays"
+msgstr "Як доўга бачна картка"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Колькі доўжыцца паўза (без націсканняў), перш чым з'явіцца картка"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Картка з назвай, раздзяляльнасцю, HDR і гукам у пачатку"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Картка, дапоўненая часам і часам заканчэння, пасля нядоўгай паўзы"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Паказвае картку паверх відарыса: месца і змест мяняюцца адразу"
+
+msgid "Position and content"
+msgstr "Месца і змест"
+
+msgid "Long title on two lines"
+msgstr "Доўгая назва ў два радкі"
+
+msgid "Colorful tags"
+msgstr "Каляровыя меткі"
+
+msgid "HDR format"
+msgstr "Фармат HDR"
+
+msgid "Video format"
+msgstr "Фармат відэа"
+
+msgid "Chroma and bit depth"
+msgstr "Каляровасць і глыбіня колеру"
+
+msgid "Sound format"
+msgstr "Фармат гуку"
+
+msgid "Audio language"
+msgstr "Мова гуку"
+
+msgid "%d px left"
+msgstr "%d px улева"
+
+msgid "%d px right"
+msgstr "%d px управа"
+
+msgid "%d px up"
+msgstr "%d px уверх"
+
+msgid "%d px down"
+msgstr "%d px уніз"
+
+msgid "Top left"
+msgstr "Уверсе злева"
+
+msgid "Top center"
+msgstr "Уверсе па цэнтры"
+
+msgid "Top right"
+msgstr "Уверсе справа"
+
+msgid "Bottom left"
+msgstr "Унізе злева"
+
+msgid "Bottom center"
+msgstr "Унізе па цэнтры"
+
+msgid "Bottom right"
+msgstr "Унізе справа"
+
+msgid "NEXT EPISODE"
+msgstr "НАСТУПНАЯ СЕРЫЯ"
+
+msgid "Play now"
+msgstr "Глядзець зараз"
+
+msgid "Not now"
+msgstr "Не зараз"
+
+msgid "Starts in %s"
+msgstr "Пачнецца праз %s"
+
+msgid "Next episode pop-up"
+msgstr "Акно наступнай серыі"
+
+msgid "Last chapter"
+msgstr "Апошняя глава"
+
+msgid "Fixed time before the end"
+msgstr "Фіксаваны час да канца"
+
+msgid "Time before the end"
+msgstr "Час да канца"
+
+msgid "Start the next episode by itself"
+msgstr "Запускаць наступную серыю самастойна"
+
+msgid "Show the last episode in the app"
+msgstr "Паказваць апошнюю серыю ў праграме"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: калі прапаноўваць наступную серыю; Апошняя глава: як толькі пачнецца. Выкл.: і сама яна не запусціцца"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "Для фіксаванага часу і для файлаў без апошняй главы даўжынёй да 5 хвілін"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: калі плэер закрыты пасля іншай серыі, праграма адкрые старонку гэтай серыі"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Наступная серыя пачнецца пасля гэтай, калі не выбраць Не зараз; выкл.: чакае вашага выбару"
+
+msgid "Subtitle options"
+msgstr "Параметры субцітраў"
+
+msgid "Renderer"
+msgstr "Рэндэрар"
+
+msgid "Subtitle renderer"
+msgstr "Рэндэрар субцітраў"
+
+msgid "Use this style with XySubFilter"
+msgstr "Ужываць гэты стыль у XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Стыль субцітраў дзейнічае толькі для ўбудаванага рэндэрара"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter мае свой стыль; пераключальнік ніжэй дае яму гэты"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Для тэкставых субцітраў без свайго стылю; выкл. вяртае ўласны стыль XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter пакажа новы стыль, калі файл адкрыецца зноў"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter малюе проста ў відэа: фільмы HDR губляюць колеры, а пры нізкай раздзяляльнасці субцітры размытыя"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter не перадае колеры HDR: выберыце Убудаваны або XySubFilter (Налады > Субцітры)"
+
+msgid "No subtitles are shown"
+msgstr "Субцітры не паказваюцца"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Рэндэрар субцітраў: выбрана Няма"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Выбраны рэндэрар субцітраў не ўсталяваны"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Выкарыстоўваць убудаваны рэндэрар субцітраў"
+
+msgid "Menu area"
+msgstr "Вобласць меню"
+
+msgid "Auto (as madVR)"
+msgstr "Аўта (як madVR)"
+
+msgid "Whole screen"
+msgstr "Увесь экран"
+
+msgid "Inside the picture"
+msgstr "Унутры відарыса"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Для экранаў з маскіраваннем. Аўта: там, дзе madVR паказвае свае паведамленні. Унутры відарыса: ніколі на чорных палосах"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Падбірае мэтавыя ніты для сцэны; вышэй = больш кантрасту ў святлах, але цямнейшы відарыс, ніжэй = святлейшы"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Абмяжоўвае дынамічную мэту; пачатковае значэнне: пікавая яркасць экрана / дынамічныя мэтавыя ніты (120 / 40 = 3,00x)"

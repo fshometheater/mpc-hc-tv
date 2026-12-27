@@ -4892,3 +4892,243 @@ msgstr "Spasi"
 
 msgid "Delete"
 msgstr "Buang"
+
+msgid "Internal"
+msgstr "Internal"
+
+msgid "Up (paused)"
+msgstr "Atas (dijeda)"
+
+msgid "OK to set"
+msgstr "OK untuk mengatur"
+
+msgid "set"
+msgstr "atur"
+
+msgid "Nothing to show"
+msgstr "Tidak ada yang ditampilkan"
+
+msgid "Info card"
+msgstr "Kartu info"
+
+msgid "While paused"
+msgstr "Saat dijeda"
+
+msgid "When a file starts"
+msgstr "Saat file dimulai"
+
+msgid "Vertical"
+msgstr "Vertikal"
+
+msgid "Horizontal"
+msgstr "Horizontal"
+
+msgid "Width"
+msgstr "Lebar"
+
+msgid "Move left / right"
+msgstr "Geser kiri / kanan"
+
+msgid "Move up / down"
+msgstr "Geser atas / bawah"
+
+msgid "Center"
+msgstr "Tengah"
+
+msgid "Wide"
+msgstr "Lebar"
+
+msgid "Narrow"
+msgstr "Sempit"
+
+msgid "Show the info card"
+msgstr "Tampilkan kartu info"
+
+msgid "Show the pause card"
+msgstr "Tampilkan kartu jeda"
+
+msgid "Only paused"
+msgstr "Hanya saat dijeda"
+
+msgid "Also playing"
+msgstr "Juga saat diputar"
+
+msgid "Show it for"
+msgstr "Tampilkan selama"
+
+msgid "Show it after"
+msgstr "Tampilkan setelah"
+
+msgid "How long the card stays"
+msgstr "Berapa lama kartu tetap terlihat"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Berapa lama dijeda (tanpa tombol) sebelum kartu muncul"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Kartu berisi judul, resolusi, HDR, dan suara di awal"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Kartu dengan tambahan waktu dan jam selesai, setelah dijeda beberapa saat"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Menampilkan kartu di atas gambar: ubah tempat dan isinya secara langsung"
+
+msgid "Position and content"
+msgstr "Posisi dan isi"
+
+msgid "Long title on two lines"
+msgstr "Judul panjang dalam dua baris"
+
+msgid "Colorful tags"
+msgstr "Label berwarna"
+
+msgid "HDR format"
+msgstr "Format HDR"
+
+msgid "Video format"
+msgstr "Format video"
+
+msgid "Chroma and bit depth"
+msgstr "Kroma dan kedalaman bit"
+
+msgid "Sound format"
+msgstr "Format suara"
+
+msgid "Audio language"
+msgstr "Bahasa audio"
+
+msgid "%d px left"
+msgstr "%d px ke kiri"
+
+msgid "%d px right"
+msgstr "%d px ke kanan"
+
+msgid "%d px up"
+msgstr "%d px ke atas"
+
+msgid "%d px down"
+msgstr "%d px ke bawah"
+
+msgid "Top left"
+msgstr "Kiri atas"
+
+msgid "Top center"
+msgstr "Tengah atas"
+
+msgid "Top right"
+msgstr "Kanan atas"
+
+msgid "Bottom left"
+msgstr "Kiri bawah"
+
+msgid "Bottom center"
+msgstr "Tengah bawah"
+
+msgid "Bottom right"
+msgstr "Kanan bawah"
+
+msgid "NEXT EPISODE"
+msgstr "EPISODE BERIKUTNYA"
+
+msgid "Play now"
+msgstr "Putar sekarang"
+
+msgid "Not now"
+msgstr "Jangan sekarang"
+
+msgid "Starts in %s"
+msgstr "Mulai dalam %s"
+
+msgid "Next episode pop-up"
+msgstr "Jendela episode berikutnya"
+
+msgid "Last chapter"
+msgstr "Bab terakhir"
+
+msgid "Fixed time before the end"
+msgstr "Waktu tetap sebelum akhir"
+
+msgid "Time before the end"
+msgstr "Waktu sebelum akhir"
+
+msgid "Start the next episode by itself"
+msgstr "Mulai episode berikutnya sendiri"
+
+msgid "Show the last episode in the app"
+msgstr "Tampilkan episode terakhir di aplikasi"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: kapan episode berikutnya ditawarkan; Bab terakhir: begitu dimulai. Mati: juga tidak mulai sendiri"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "Untuk waktu tetap, dan untuk file tanpa bab terakhir yang paling lama 5 menit"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: bila pemutar ditutup setelah episode lain, aplikasi membuka halaman episode itu"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Episode berikutnya mulai saat ini berakhir, kecuali Anda memilih Jangan sekarang; mati: menunggu pilihan Anda"
+
+msgid "Subtitle options"
+msgstr "Opsi subtitel"
+
+msgid "Renderer"
+msgstr "Perender"
+
+msgid "Subtitle renderer"
+msgstr "Perender subtitel"
+
+msgid "Use this style with XySubFilter"
+msgstr "Pakai gaya ini dengan XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Gaya subtitel hanya berlaku untuk perender internal"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter punya gayanya sendiri; sakelar di bawah memberinya yang ini"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Untuk subtitel teks tanpa gaya sendiri; mati mengembalikan gaya XySubFilter sendiri"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter menampilkan gaya baru saat file dibuka lagi"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter menggambar ke dalam video: film HDR kehilangan warnanya, dan resolusi rendah mendapat subtitel yang kabur"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter tidak bisa menampilkan warna HDR: pakai Internal atau XySubFilter (Pengaturan > Subtitel)"
+
+msgid "No subtitles are shown"
+msgstr "Subtitel tidak ditampilkan"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Perender subtitel diatur ke Tidak ada"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Perender subtitel yang dipilih tidak terpasang"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Pakai perender subtitel internal"
+
+msgid "Menu area"
+msgstr "Area menu"
+
+msgid "Auto (as madVR)"
+msgstr "Otomatis (seperti madVR)"
+
+msgid "Whole screen"
+msgstr "Seluruh layar"
+
+msgid "Inside the picture"
+msgstr "Di dalam gambar"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Untuk layar bermasker. Otomatis: tempat madVR menaruh pesannya sendiri. Di dalam gambar: tidak pernah di atas bilah hitam"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Memilih nit target per adegan; lebih tinggi = lebih kontras di bagian terang tetapi gambar lebih gelap, lebih rendah = lebih terang"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Membatasi target dinamis; nilai awal: luminans puncak layar / nit target dinamis (120 / 40 = 3,00x)"

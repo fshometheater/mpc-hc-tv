@@ -4892,3 +4892,243 @@ msgstr "Κενό"
 
 msgid "Delete"
 msgstr "Διαγραφή"
+
+msgid "Internal"
+msgstr "Εσωτερικός"
+
+msgid "Up (paused)"
+msgstr "Πάνω (παύση)"
+
+msgid "OK to set"
+msgstr "OK για ρύθμιση"
+
+msgid "set"
+msgstr "ρύθμιση"
+
+msgid "Nothing to show"
+msgstr "Τίποτα για εμφάνιση"
+
+msgid "Info card"
+msgstr "Κάρτα πληροφοριών"
+
+msgid "While paused"
+msgstr "Σε παύση"
+
+msgid "When a file starts"
+msgstr "Στην έναρξη αρχείου"
+
+msgid "Vertical"
+msgstr "Κάθετα"
+
+msgid "Horizontal"
+msgstr "Οριζόντια"
+
+msgid "Width"
+msgstr "Πλάτος"
+
+msgid "Move left / right"
+msgstr "Μετακίνηση αριστερά / δεξιά"
+
+msgid "Move up / down"
+msgstr "Μετακίνηση πάνω / κάτω"
+
+msgid "Center"
+msgstr "Κέντρο"
+
+msgid "Wide"
+msgstr "Πλατιά"
+
+msgid "Narrow"
+msgstr "Στενή"
+
+msgid "Show the info card"
+msgstr "Εμφάνιση της κάρτας πληροφοριών"
+
+msgid "Show the pause card"
+msgstr "Εμφάνιση της κάρτας παύσης"
+
+msgid "Only paused"
+msgstr "Μόνο σε παύση"
+
+msgid "Also playing"
+msgstr "Και στην αναπαραγωγή"
+
+msgid "Show it for"
+msgstr "Εμφάνιση για"
+
+msgid "Show it after"
+msgstr "Εμφάνιση μετά από"
+
+msgid "How long the card stays"
+msgstr "Πόση ώρα μένει η κάρτα"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Πόση παύση (χωρίς πλήκτρο) πριν εμφανιστεί η κάρτα"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Μια κάρτα με τίτλο, ανάλυση, HDR και ήχο στην έναρξη"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Η κάρτα μαζί με τον χρόνο και την ώρα λήξης, μετά από λίγη παύση"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Δείχνει την κάρτα πάνω στην εικόνα: αλλάξτε θέση και περιεχόμενο ζωντανά"
+
+msgid "Position and content"
+msgstr "Θέση και περιεχόμενο"
+
+msgid "Long title on two lines"
+msgstr "Μεγάλος τίτλος σε δύο γραμμές"
+
+msgid "Colorful tags"
+msgstr "Έγχρωμες ετικέτες"
+
+msgid "HDR format"
+msgstr "Μορφή HDR"
+
+msgid "Video format"
+msgstr "Μορφή βίντεο"
+
+msgid "Chroma and bit depth"
+msgstr "Χρώμα και βάθος bit"
+
+msgid "Sound format"
+msgstr "Μορφή ήχου"
+
+msgid "Audio language"
+msgstr "Γλώσσα ήχου"
+
+msgid "%d px left"
+msgstr "%d px αριστερά"
+
+msgid "%d px right"
+msgstr "%d px δεξιά"
+
+msgid "%d px up"
+msgstr "%d px πάνω"
+
+msgid "%d px down"
+msgstr "%d px κάτω"
+
+msgid "Top left"
+msgstr "Πάνω αριστερά"
+
+msgid "Top center"
+msgstr "Πάνω στο κέντρο"
+
+msgid "Top right"
+msgstr "Πάνω δεξιά"
+
+msgid "Bottom left"
+msgstr "Κάτω αριστερά"
+
+msgid "Bottom center"
+msgstr "Κάτω στο κέντρο"
+
+msgid "Bottom right"
+msgstr "Κάτω δεξιά"
+
+msgid "NEXT EPISODE"
+msgstr "ΕΠΟΜΕΝΟ ΕΠΕΙΣΟΔΙΟ"
+
+msgid "Play now"
+msgstr "Αναπαραγωγή τώρα"
+
+msgid "Not now"
+msgstr "Όχι τώρα"
+
+msgid "Starts in %s"
+msgstr "Αρχίζει σε %s"
+
+msgid "Next episode pop-up"
+msgstr "Πλαίσιο επόμενου επεισοδίου"
+
+msgid "Last chapter"
+msgstr "Τελευταίο κεφάλαιο"
+
+msgid "Fixed time before the end"
+msgstr "Σταθερός χρόνος πριν το τέλος"
+
+msgid "Time before the end"
+msgstr "Χρόνος πριν το τέλος"
+
+msgid "Start the next episode by itself"
+msgstr "Αυτόματη έναρξη επόμενου επεισοδίου"
+
+msgid "Show the last episode in the app"
+msgstr "Εμφάνιση του τελευταίου επεισοδίου στην εφαρμογή"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: πότε προτείνεται το επόμενο επεισόδιο· Τελευταίο κεφάλαιο: μόλις αρχίσει. Ανενεργό: ούτε ξεκινά μόνο του"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "Για τον σταθερό χρόνο, και για αρχεία χωρίς τελευταίο κεφάλαιο έως 5 λεπτά"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: όταν ο player κλείσει μετά από άλλο επεισόδιο, η εφαρμογή ανοίγει τη σελίδα του"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Το επόμενο επεισόδιο αρχίζει όταν τελειώσει αυτό, εκτός αν επιλέξετε Όχι τώρα· ανενεργό: περιμένει την επιλογή σας"
+
+msgid "Subtitle options"
+msgstr "Επιλογές υποτίτλων"
+
+msgid "Renderer"
+msgstr "Απόδοση"
+
+msgid "Subtitle renderer"
+msgstr "Απόδοση υποτίτλων"
+
+msgid "Use this style with XySubFilter"
+msgstr "Χρήση αυτού του στυλ με το XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Το στυλ υποτίτλων ισχύει μόνο για την εσωτερική απόδοση"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "Το XySubFilter έχει δικό του στυλ· ο διακόπτης από κάτω του δίνει αυτό"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Για υπότιτλους κειμένου χωρίς δικό τους στυλ· ανενεργό επαναφέρει το στυλ του XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "Το XySubFilter θα δείξει το νέο στυλ όταν ανοίξει ξανά το αρχείο"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "Το VSFilter σχεδιάζει μέσα στο βίντεο: οι ταινίες HDR χάνουν τα χρώματά τους και σε χαμηλές αναλύσεις οι υπότιτλοι θολώνουν"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "Το VSFilter δεν δείχνει χρώματα HDR: επιλέξτε Εσωτερικός ή XySubFilter (Ρυθμίσεις > Υπότιτλοι)"
+
+msgid "No subtitles are shown"
+msgstr "Δεν εμφανίζονται υπότιτλοι"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Η απόδοση υποτίτλων έχει οριστεί σε Κανένα"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Η επιλεγμένη απόδοση υποτίτλων δεν είναι εγκατεστημένη"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Χρήση της εσωτερικής απόδοσης υποτίτλων"
+
+msgid "Menu area"
+msgstr "Περιοχή μενού"
+
+msgid "Auto (as madVR)"
+msgstr "Αυτόματα (όπως το madVR)"
+
+msgid "Whole screen"
+msgstr "Όλη η οθόνη"
+
+msgid "Inside the picture"
+msgstr "Μέσα στην εικόνα"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Για οθόνες με μάσκα. Αυτόματα: όπου βάζει το madVR τα δικά του μηνύματα. Μέσα στην εικόνα: ποτέ πάνω στις μαύρες μπάρες"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Επιλέγει τα nit στόχου ανά σκηνή· υψηλότερα = περισσότερη αντίθεση στα φωτεινά αλλά πιο σκοτεινή εικόνα, χαμηλότερα = πιο φωτεινή"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Περιορίζει τον δυναμικό στόχο· αρχική τιμή: μέγιστη φωτεινότητα οθόνης / δυναμικά nit στόχου (120 / 40 = 3,00x)"

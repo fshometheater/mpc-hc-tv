@@ -4892,3 +4892,243 @@ msgstr "空格"
 
 msgid "Delete"
 msgstr "刪除"
+
+msgid "Internal"
+msgstr "內建"
+
+msgid "Up (paused)"
+msgstr "上（暫停時）"
+
+msgid "OK to set"
+msgstr "按 OK 設定"
+
+msgid "set"
+msgstr "設定"
+
+msgid "Nothing to show"
+msgstr "沒有可顯示的內容"
+
+msgid "Info card"
+msgstr "資訊卡"
+
+msgid "While paused"
+msgstr "暫停時"
+
+msgid "When a file starts"
+msgstr "檔案開始時"
+
+msgid "Vertical"
+msgstr "垂直"
+
+msgid "Horizontal"
+msgstr "水平"
+
+msgid "Width"
+msgstr "寬度"
+
+msgid "Move left / right"
+msgstr "左 / 右移動"
+
+msgid "Move up / down"
+msgstr "上 / 下移動"
+
+msgid "Center"
+msgstr "置中"
+
+msgid "Wide"
+msgstr "寬"
+
+msgid "Narrow"
+msgstr "窄"
+
+msgid "Show the info card"
+msgstr "顯示資訊卡"
+
+msgid "Show the pause card"
+msgstr "顯示暫停卡"
+
+msgid "Only paused"
+msgstr "僅暫停時"
+
+msgid "Also playing"
+msgstr "播放時也顯示"
+
+msgid "Show it for"
+msgstr "顯示時間"
+
+msgid "Show it after"
+msgstr "顯示前等待"
+
+msgid "How long the card stays"
+msgstr "資訊卡停留多久"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "暫停多久（不按鍵）後顯示資訊卡"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "開始時顯示標題、解析度、HDR 和聲音的資訊卡"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "暫停一會兒後，顯示附帶時間和結束時間的資訊卡"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "在畫面上顯示資訊卡：即時變更位置和內容"
+
+msgid "Position and content"
+msgstr "位置和內容"
+
+msgid "Long title on two lines"
+msgstr "長標題顯示為兩行"
+
+msgid "Colorful tags"
+msgstr "彩色標籤"
+
+msgid "HDR format"
+msgstr "HDR 格式"
+
+msgid "Video format"
+msgstr "視訊格式"
+
+msgid "Chroma and bit depth"
+msgstr "色度和位元深度"
+
+msgid "Sound format"
+msgstr "聲音格式"
+
+msgid "Audio language"
+msgstr "音訊語言"
+
+msgid "%d px left"
+msgstr "向左 %d px"
+
+msgid "%d px right"
+msgstr "向右 %d px"
+
+msgid "%d px up"
+msgstr "向上 %d px"
+
+msgid "%d px down"
+msgstr "向下 %d px"
+
+msgid "Top left"
+msgstr "左上"
+
+msgid "Top center"
+msgstr "上方置中"
+
+msgid "Top right"
+msgstr "右上"
+
+msgid "Bottom left"
+msgstr "左下"
+
+msgid "Bottom center"
+msgstr "下方置中"
+
+msgid "Bottom right"
+msgstr "右下"
+
+msgid "NEXT EPISODE"
+msgstr "下一集"
+
+msgid "Play now"
+msgstr "立即播放"
+
+msgid "Not now"
+msgstr "暫時不要"
+
+msgid "Starts in %s"
+msgstr "%s後開始"
+
+msgid "Next episode pop-up"
+msgstr "下一集提示"
+
+msgid "Last chapter"
+msgstr "最後一章"
+
+msgid "Fixed time before the end"
+msgstr "結束前固定時間"
+
+msgid "Time before the end"
+msgstr "結束前的時間"
+
+msgid "Start the next episode by itself"
+msgstr "自動開始下一集"
+
+msgid "Show the last episode in the app"
+msgstr "在應用程式中顯示最後一集"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby：何時提示下一集；最後一章：一開始就提示。關：也不會自動開始"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "用於固定時間，以及沒有不超過 5 分鐘的最後一章的檔案"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin：播放其他集後關閉播放器時，應用程式會開啟那一集的頁面"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "本集結束時開始下一集，除非選擇「暫時不要」；關：等待您選擇"
+
+msgid "Subtitle options"
+msgstr "字幕選項"
+
+msgid "Renderer"
+msgstr "轉譯器"
+
+msgid "Subtitle renderer"
+msgstr "字幕轉譯器"
+
+msgid "Use this style with XySubFilter"
+msgstr "XySubFilter 使用此樣式"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "字幕樣式僅適用於內建轉譯器"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter 有自己的樣式；下面的開關讓它使用此樣式"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "用於沒有自帶樣式的文字字幕；關閉後恢復 XySubFilter 自己的樣式"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "重新開啟檔案後，XySubFilter 會顯示新樣式"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter 直接畫進視訊：HDR 影片會失去色彩，低解析度時字幕模糊"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter 無法顯示 HDR 色彩：請使用內建或 XySubFilter（設定 > 字幕）"
+
+msgid "No subtitles are shown"
+msgstr "未顯示字幕"
+
+msgid "The subtitle renderer is set to None"
+msgstr "字幕轉譯器設為「無」"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "所選的字幕轉譯器未安裝"
+
+msgid "Use the internal subtitle renderer"
+msgstr "使用內建字幕轉譯器"
+
+msgid "Menu area"
+msgstr "選單區域"
+
+msgid "Auto (as madVR)"
+msgstr "自動（與 madVR 相同）"
+
+msgid "Whole screen"
+msgstr "整個螢幕"
+
+msgid "Inside the picture"
+msgstr "畫面內"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "用於布幕遮幅。自動：madVR 顯示自身訊息的位置。畫面內：絕不放在黑邊上"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "依場景選擇目標尼特；越高 = 高光對比越強但畫面越暗，越低 = 越亮"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "限制動態目標；起始值：顯示器峰值亮度 / 動態目標尼特 (120 / 40 = 3.00x)"

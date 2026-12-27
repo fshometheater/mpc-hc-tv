@@ -4892,3 +4892,243 @@ msgstr "Presledek"
 
 msgid "Delete"
 msgstr "Izbriši"
+
+msgid "Internal"
+msgstr "Notranji"
+
+msgid "Up (paused)"
+msgstr "Gor (premor)"
+
+msgid "OK to set"
+msgstr "OK za nastavitev"
+
+msgid "set"
+msgstr "nastavi"
+
+msgid "Nothing to show"
+msgstr "Ni česa prikazati"
+
+msgid "Info card"
+msgstr "Kartica s podatki"
+
+msgid "While paused"
+msgstr "Med premorom"
+
+msgid "When a file starts"
+msgstr "Ob začetku datoteke"
+
+msgid "Vertical"
+msgstr "Navpično"
+
+msgid "Horizontal"
+msgstr "Vodoravno"
+
+msgid "Width"
+msgstr "Širina"
+
+msgid "Move left / right"
+msgstr "Premakni levo / desno"
+
+msgid "Move up / down"
+msgstr "Premakni gor / dol"
+
+msgid "Center"
+msgstr "Sredina"
+
+msgid "Wide"
+msgstr "Široka"
+
+msgid "Narrow"
+msgstr "Ozka"
+
+msgid "Show the info card"
+msgstr "Pokaži kartico s podatki"
+
+msgid "Show the pause card"
+msgstr "Pokaži kartico premora"
+
+msgid "Only paused"
+msgstr "Samo v premoru"
+
+msgid "Also playing"
+msgstr "Tudi med predvajanjem"
+
+msgid "Show it for"
+msgstr "Pokaži za"
+
+msgid "Show it after"
+msgstr "Pokaži po"
+
+msgid "How long the card stays"
+msgstr "Kako dolgo kartica ostane"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Kako dolg premor (brez tipk), preden se kartica pokaže"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Kartica z naslovom, ločljivostjo, HDR in zvokom na začetku"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Kartica z dodanim časom in časom konca, po kratkem premoru"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Pokaže kartico na sliki: mesto in vsebino spreminjate v živo"
+
+msgid "Position and content"
+msgstr "Položaj in vsebina"
+
+msgid "Long title on two lines"
+msgstr "Dolg naslov v dveh vrsticah"
+
+msgid "Colorful tags"
+msgstr "Barvne oznake"
+
+msgid "HDR format"
+msgstr "Oblika HDR"
+
+msgid "Video format"
+msgstr "Oblika videa"
+
+msgid "Chroma and bit depth"
+msgstr "Kroma in bitna globina"
+
+msgid "Sound format"
+msgstr "Oblika zvoka"
+
+msgid "Audio language"
+msgstr "Jezik zvoka"
+
+msgid "%d px left"
+msgstr "%d px levo"
+
+msgid "%d px right"
+msgstr "%d px desno"
+
+msgid "%d px up"
+msgstr "%d px gor"
+
+msgid "%d px down"
+msgstr "%d px dol"
+
+msgid "Top left"
+msgstr "Zgoraj levo"
+
+msgid "Top center"
+msgstr "Zgoraj na sredini"
+
+msgid "Top right"
+msgstr "Zgoraj desno"
+
+msgid "Bottom left"
+msgstr "Spodaj levo"
+
+msgid "Bottom center"
+msgstr "Spodaj na sredini"
+
+msgid "Bottom right"
+msgstr "Spodaj desno"
+
+msgid "NEXT EPISODE"
+msgstr "NASLEDNJA EPIZODA"
+
+msgid "Play now"
+msgstr "Predvajaj zdaj"
+
+msgid "Not now"
+msgstr "Ne zdaj"
+
+msgid "Starts in %s"
+msgstr "Začne se čez %s"
+
+msgid "Next episode pop-up"
+msgstr "Obvestilo o naslednji epizodi"
+
+msgid "Last chapter"
+msgstr "Zadnje poglavje"
+
+msgid "Fixed time before the end"
+msgstr "Stalen čas pred koncem"
+
+msgid "Time before the end"
+msgstr "Čas pred koncem"
+
+msgid "Start the next episode by itself"
+msgstr "Sam zaženi naslednjo epizodo"
+
+msgid "Show the last episode in the app"
+msgstr "Pokaži zadnjo epizodo v aplikaciji"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: kdaj je ponujena naslednja epizoda; Zadnje poglavje: ko se začne. Izklopljeno: tudi sama se ne zažene"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "Za stalen čas in za datoteke brez zadnjega poglavja, dolgega največ 5 minut"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: ko se predvajalnik zapre po drugi epizodi, aplikacija odpre stran te epizode"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Naslednja epizoda se začne, ko se ta konča, razen če izberete Ne zdaj; izklopljeno: čaka na vašo izbiro"
+
+msgid "Subtitle options"
+msgstr "Možnosti podnapisov"
+
+msgid "Renderer"
+msgstr "Izris"
+
+msgid "Subtitle renderer"
+msgstr "Izris podnapisov"
+
+msgid "Use this style with XySubFilter"
+msgstr "Uporabi ta slog z XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Slog podnapisov velja samo za notranji izris"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter ima svoj slog; stikalo spodaj mu da tega"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Za besedilne podnapise brez svojega sloga; izklop vrne slog XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter pokaže nov slog, ko datoteko znova odprete"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter riše v video: filmi HDR izgubijo barve, pri nizkih ločljivostih so podnapisi neostri"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter ne zna barv HDR: uporabite Notranji ali XySubFilter (Nastavitve > Podnapisi)"
+
+msgid "No subtitles are shown"
+msgstr "Podnapisi niso prikazani"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Izris podnapisov je nastavljen na Brez"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Izbrani izris podnapisov ni nameščen"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Uporabi notranji izris podnapisov"
+
+msgid "Menu area"
+msgstr "Območje menijev"
+
+msgid "Auto (as madVR)"
+msgstr "Samodejno (kot madVR)"
+
+msgid "Whole screen"
+msgstr "Ves zaslon"
+
+msgid "Inside the picture"
+msgstr "Znotraj slike"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Za zakrita platna. Samodejno: kjer madVR pokaže svoja sporočila. Znotraj slike: nikoli na črnih pasovih"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Izbere ciljne nite za prizor; višje = več kontrasta v svetlih delih, a temnejša slika, nižje = svetlejša"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Omeji dinamični cilj; izhodišče: največja svetlost zaslona / dinamični ciljni niti (120 / 40 = 3,00x)"

@@ -4892,3 +4892,243 @@ msgstr "Spațiu"
 
 msgid "Delete"
 msgstr "Elimină"
+
+msgid "Internal"
+msgstr "Intern"
+
+msgid "Up (paused)"
+msgstr "Sus (pauză)"
+
+msgid "OK to set"
+msgstr "OK pentru setare"
+
+msgid "set"
+msgstr "setează"
+
+msgid "Nothing to show"
+msgstr "Nimic de arătat"
+
+msgid "Info card"
+msgstr "Fișă de informații"
+
+msgid "While paused"
+msgstr "În pauză"
+
+msgid "When a file starts"
+msgstr "La începutul unui fișier"
+
+msgid "Vertical"
+msgstr "Vertical"
+
+msgid "Horizontal"
+msgstr "Orizontal"
+
+msgid "Width"
+msgstr "Lățime"
+
+msgid "Move left / right"
+msgstr "Mută la stânga / dreapta"
+
+msgid "Move up / down"
+msgstr "Mută în sus / jos"
+
+msgid "Center"
+msgstr "Centru"
+
+msgid "Wide"
+msgstr "Lată"
+
+msgid "Narrow"
+msgstr "Îngustă"
+
+msgid "Show the info card"
+msgstr "Arată fișa de informații"
+
+msgid "Show the pause card"
+msgstr "Arată fișa de pauză"
+
+msgid "Only paused"
+msgstr "Doar în pauză"
+
+msgid "Also playing"
+msgstr "Și la redare"
+
+msgid "Show it for"
+msgstr "Arată timp de"
+
+msgid "Show it after"
+msgstr "Arată după"
+
+msgid "How long the card stays"
+msgstr "Cât timp rămâne fișa"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Cât timp în pauză (fără taste) până apare fișa"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "O fișă cu titlul, rezoluția, HDR și sunetul la început"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Fișa cu timpul și ora de sfârșit adăugate, după un timp în pauză"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Arată fișa peste imagine: schimbați pe loc unde este și ce arată"
+
+msgid "Position and content"
+msgstr "Poziție și conținut"
+
+msgid "Long title on two lines"
+msgstr "Titlu lung pe două rânduri"
+
+msgid "Colorful tags"
+msgstr "Etichete colorate"
+
+msgid "HDR format"
+msgstr "Format HDR"
+
+msgid "Video format"
+msgstr "Format video"
+
+msgid "Chroma and bit depth"
+msgstr "Croma și adâncime de biți"
+
+msgid "Sound format"
+msgstr "Format sunet"
+
+msgid "Audio language"
+msgstr "Limba audio"
+
+msgid "%d px left"
+msgstr "%d px la stânga"
+
+msgid "%d px right"
+msgstr "%d px la dreapta"
+
+msgid "%d px up"
+msgstr "%d px în sus"
+
+msgid "%d px down"
+msgstr "%d px în jos"
+
+msgid "Top left"
+msgstr "Stânga sus"
+
+msgid "Top center"
+msgstr "Centru sus"
+
+msgid "Top right"
+msgstr "Dreapta sus"
+
+msgid "Bottom left"
+msgstr "Stânga jos"
+
+msgid "Bottom center"
+msgstr "Centru jos"
+
+msgid "Bottom right"
+msgstr "Dreapta jos"
+
+msgid "NEXT EPISODE"
+msgstr "EPISODUL URMĂTOR"
+
+msgid "Play now"
+msgstr "Redă acum"
+
+msgid "Not now"
+msgstr "Nu acum"
+
+msgid "Starts in %s"
+msgstr "Începe în %s"
+
+msgid "Next episode pop-up"
+msgstr "Anunț pentru episodul următor"
+
+msgid "Last chapter"
+msgstr "Ultimul capitol"
+
+msgid "Fixed time before the end"
+msgstr "Timp fix înainte de sfârșit"
+
+msgid "Time before the end"
+msgstr "Timp înainte de sfârșit"
+
+msgid "Start the next episode by itself"
+msgstr "Pornește singur episodul următor"
+
+msgid "Show the last episode in the app"
+msgstr "Arată ultimul episod în aplicație"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: când este oferit episodul următor; Ultimul capitol: când începe. Oprit: nici nu pornește singur"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "Pentru timpul fix și pentru fișiere fără un ultim capitol de cel mult 5 minute"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: când playerul se închide după alt episod, aplicația deschide pagina acelui episod"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Episodul următor începe când se termină acesta, dacă nu alegeți Nu acum; oprit: așteaptă alegerea dvs."
+
+msgid "Subtitle options"
+msgstr "Opțiuni subtitrări"
+
+msgid "Renderer"
+msgstr "Randare"
+
+msgid "Subtitle renderer"
+msgstr "Randare subtitrări"
+
+msgid "Use this style with XySubFilter"
+msgstr "Folosește acest stil cu XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Stilul subtitrărilor se aplică doar randării interne"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter are stilul lui; comutatorul de mai jos i-l dă pe acesta"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Pentru subtitrări text fără stil propriu; oprit repune stilul propriu al XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter arată noul stil când fișierul este deschis din nou"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter desenează în video: filmele HDR își pierd culorile, iar la rezoluții mici subtitrările sunt neclare"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter nu poate arăta culori HDR: folosiți Intern sau XySubFilter (Setări > Subtitrări)"
+
+msgid "No subtitles are shown"
+msgstr "Nu se afișează subtitrări"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Randarea subtitrărilor este setată la Niciunul"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Randarea aleasă pentru subtitrări nu este instalată"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Folosește randarea internă a subtitrărilor"
+
+msgid "Menu area"
+msgstr "Zona meniurilor"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (ca madVR)"
+
+msgid "Whole screen"
+msgstr "Tot ecranul"
+
+msgid "Inside the picture"
+msgstr "În interiorul imaginii"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Pentru ecrane mascate. Auto: unde își pune madVR mesajele. În interiorul imaginii: niciodată pe benzile negre"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Alege niții țintă pe scenă; mai mult = contrast mai mare în zonele luminoase, dar imagine mai întunecată, mai puțin = mai luminoasă"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Limitează ținta dinamică; valoare de pornire: luminanța maximă a ecranului / niții țintă dinamici (120 / 40 = 3,00x)"

@@ -4892,3 +4892,243 @@ msgstr "Zuriunea"
 
 msgid "Delete"
 msgstr "Ezabatu"
+
+msgid "Internal"
+msgstr "Barnekoa"
+
+msgid "Up (paused)"
+msgstr "Gora (pausan)"
+
+msgid "OK to set"
+msgstr "OK ezartzeko"
+
+msgid "set"
+msgstr "ezarri"
+
+msgid "Nothing to show"
+msgstr "Ez dago ezer erakusteko"
+
+msgid "Info card"
+msgstr "Informazio-fitxa"
+
+msgid "While paused"
+msgstr "Pausan"
+
+msgid "When a file starts"
+msgstr "Fitxategi bat hastean"
+
+msgid "Vertical"
+msgstr "Bertikala"
+
+msgid "Horizontal"
+msgstr "Horizontala"
+
+msgid "Width"
+msgstr "Zabalera"
+
+msgid "Move left / right"
+msgstr "Mugitu ezkerrera / eskuinera"
+
+msgid "Move up / down"
+msgstr "Mugitu gora / behera"
+
+msgid "Center"
+msgstr "Erdia"
+
+msgid "Wide"
+msgstr "Zabala"
+
+msgid "Narrow"
+msgstr "Estua"
+
+msgid "Show the info card"
+msgstr "Erakutsi informazio-fitxa"
+
+msgid "Show the pause card"
+msgstr "Erakutsi pausa-fitxa"
+
+msgid "Only paused"
+msgstr "Pausan bakarrik"
+
+msgid "Also playing"
+msgstr "Erreproduzitzean ere bai"
+
+msgid "Show it for"
+msgstr "Iraupena"
+
+msgid "Show it after"
+msgstr "Erakutsi honen ondoren"
+
+msgid "How long the card stays"
+msgstr "Zenbat denbora geratzen den fitxa"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Zenbat denbora pausan (teklarik gabe) fitxa agertu arte"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Izenburua, bereizmena, HDR eta soinua dituen fitxa hasieran"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Fitxa denborarekin eta amaiera-orduarekin, pausan denbora bat igarota"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Fitxa irudiaren gainean erakusten du: aldatu lekua eta edukia zuzenean"
+
+msgid "Position and content"
+msgstr "Kokapena eta edukia"
+
+msgid "Long title on two lines"
+msgstr "Izenburu luzea bi lerrotan"
+
+msgid "Colorful tags"
+msgstr "Etiketa koloretsuak"
+
+msgid "HDR format"
+msgstr "HDR formatua"
+
+msgid "Video format"
+msgstr "Bideo formatua"
+
+msgid "Chroma and bit depth"
+msgstr "Kroma eta bit-sakonera"
+
+msgid "Sound format"
+msgstr "Soinu formatua"
+
+msgid "Audio language"
+msgstr "Audioaren hizkuntza"
+
+msgid "%d px left"
+msgstr "%d px ezkerrera"
+
+msgid "%d px right"
+msgstr "%d px eskuinera"
+
+msgid "%d px up"
+msgstr "%d px gora"
+
+msgid "%d px down"
+msgstr "%d px behera"
+
+msgid "Top left"
+msgstr "Goian ezkerrean"
+
+msgid "Top center"
+msgstr "Goian erdian"
+
+msgid "Top right"
+msgstr "Goian eskuinean"
+
+msgid "Bottom left"
+msgstr "Behean ezkerrean"
+
+msgid "Bottom center"
+msgstr "Behean erdian"
+
+msgid "Bottom right"
+msgstr "Behean eskuinean"
+
+msgid "NEXT EPISODE"
+msgstr "HURRENGO ATALA"
+
+msgid "Play now"
+msgstr "Erreproduzitu orain"
+
+msgid "Not now"
+msgstr "Orain ez"
+
+msgid "Starts in %s"
+msgstr "%s barru hasiko da"
+
+msgid "Next episode pop-up"
+msgstr "Hurrengo atalaren oharra"
+
+msgid "Last chapter"
+msgstr "Azken kapitulua"
+
+msgid "Fixed time before the end"
+msgstr "Denbora finkoa amaiera baino lehen"
+
+msgid "Time before the end"
+msgstr "Denbora amaiera baino lehen"
+
+msgid "Start the next episode by itself"
+msgstr "Hasi hurrengo atala bere kabuz"
+
+msgid "Show the last episode in the app"
+msgstr "Erakutsi azken atala aplikazioan"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: noiz eskaintzen den hurrengo atala; Azken kapitulua: hasten denean. Itzalita: ez da bere kabuz hasten ere"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "Denbora finkorako, eta gehienez 5 minutuko azken kapitulurik ez duten fitxategietarako"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: erreproduzigailua beste atal baten ondoren ixtean, aplikazioak atal horren orria irekitzen du"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Hurrengo atala hau amaitzean hasten da, Orain ez aukeratu ezean; itzalita: zure aukeraren zain dago"
+
+msgid "Subtitle options"
+msgstr "Azpitituluen aukerak"
+
+msgid "Renderer"
+msgstr "Errendatzailea"
+
+msgid "Subtitle renderer"
+msgstr "Azpitituluen errendatzailea"
+
+msgid "Use this style with XySubFilter"
+msgstr "Erabili estilo hau XySubFilter-ekin"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Azpitituluen estiloak barneko errendatzailean bakarrik balio du"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter-ek bere estiloa du; beheko aukerak hau ematen dio"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Estilo propiorik gabeko testu-azpitituluetarako; itzaltzean XySubFilter-en estiloa itzultzen da"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter-ek estilo berria erakutsiko du fitxategia berriro irekitzean"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter-ek bideoan marrazten du: HDR filmek koloreak galtzen dituzte, eta bereizmen txikietan azpitituluak lausoak dira"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter-ek ezin ditu HDR koloreak erakutsi: erabili Barnekoa edo XySubFilter (Ezarpenak > Azpitituluak)"
+
+msgid "No subtitles are shown"
+msgstr "Ez da azpititulurik erakusten"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Azpitituluen errendatzailea Bat ere ez gisa dago"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Aukeratutako azpititulu-errendatzailea ez dago instalatuta"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Erabili barneko azpititulu-errendatzailea"
+
+msgid "Menu area"
+msgstr "Menuen eremua"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (madVR bezala)"
+
+msgid "Whole screen"
+msgstr "Pantaila osoa"
+
+msgid "Inside the picture"
+msgstr "Irudiaren barruan"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Maskaradun pantailetarako. Auto: madVR-k bere mezuak jartzen dituen lekuan. Irudiaren barruan: inoiz ez barra beltzetan"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Helburuko nitak eszenaka aukeratzen ditu; altuagoa = kontraste gehiago argietan baina irudi ilunagoa, baxuagoa = argiagoa"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Helburu dinamikoa mugatzen du; hasierako balioa: pantailaren gehieneko luminantzia / helburu dinamikoko nitak (120 / 40 = 3,00x)"

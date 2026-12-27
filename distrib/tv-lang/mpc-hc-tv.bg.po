@@ -4892,3 +4892,243 @@ msgstr "Интервал"
 
 msgid "Delete"
 msgstr "Изтриване"
+
+msgid "Internal"
+msgstr "Вътрешен"
+
+msgid "Up (paused)"
+msgstr "Нагоре (пауза)"
+
+msgid "OK to set"
+msgstr "OK за задаване"
+
+msgid "set"
+msgstr "задаване"
+
+msgid "Nothing to show"
+msgstr "Няма какво да се покаже"
+
+msgid "Info card"
+msgstr "Информационна карта"
+
+msgid "While paused"
+msgstr "При пауза"
+
+msgid "When a file starts"
+msgstr "При стартиране на файл"
+
+msgid "Vertical"
+msgstr "Вертикално"
+
+msgid "Horizontal"
+msgstr "Хоризонтално"
+
+msgid "Width"
+msgstr "Ширина"
+
+msgid "Move left / right"
+msgstr "Преместване наляво / надясно"
+
+msgid "Move up / down"
+msgstr "Преместване нагоре / надолу"
+
+msgid "Center"
+msgstr "Център"
+
+msgid "Wide"
+msgstr "Широка"
+
+msgid "Narrow"
+msgstr "Тясна"
+
+msgid "Show the info card"
+msgstr "Показване на информационната карта"
+
+msgid "Show the pause card"
+msgstr "Показване на картата за пауза"
+
+msgid "Only paused"
+msgstr "Само при пауза"
+
+msgid "Also playing"
+msgstr "И при възпроизвеждане"
+
+msgid "Show it for"
+msgstr "Показване за"
+
+msgid "Show it after"
+msgstr "Показване след"
+
+msgid "How long the card stays"
+msgstr "Колко време остава картата"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Колко време на пауза (без клавиш), преди картата да се появи"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Карта със заглавие, резолюция, HDR и звук в началото"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Картата с добавени време и час на края, след кратка пауза"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Показва картата върху картината: сменяйте мястото и съдържанието на живо"
+
+msgid "Position and content"
+msgstr "Място и съдържание"
+
+msgid "Long title on two lines"
+msgstr "Дълго заглавие на два реда"
+
+msgid "Colorful tags"
+msgstr "Цветни етикети"
+
+msgid "HDR format"
+msgstr "HDR формат"
+
+msgid "Video format"
+msgstr "Видео формат"
+
+msgid "Chroma and bit depth"
+msgstr "Цветност и битова дълбочина"
+
+msgid "Sound format"
+msgstr "Звуков формат"
+
+msgid "Audio language"
+msgstr "Език на звука"
+
+msgid "%d px left"
+msgstr "%d px наляво"
+
+msgid "%d px right"
+msgstr "%d px надясно"
+
+msgid "%d px up"
+msgstr "%d px нагоре"
+
+msgid "%d px down"
+msgstr "%d px надолу"
+
+msgid "Top left"
+msgstr "Горе вляво"
+
+msgid "Top center"
+msgstr "Горе в центъра"
+
+msgid "Top right"
+msgstr "Горе вдясно"
+
+msgid "Bottom left"
+msgstr "Долу вляво"
+
+msgid "Bottom center"
+msgstr "Долу в центъра"
+
+msgid "Bottom right"
+msgstr "Долу вдясно"
+
+msgid "NEXT EPISODE"
+msgstr "СЛЕДВАЩ ЕПИЗОД"
+
+msgid "Play now"
+msgstr "Пусни сега"
+
+msgid "Not now"
+msgstr "Не сега"
+
+msgid "Starts in %s"
+msgstr "Започва след %s"
+
+msgid "Next episode pop-up"
+msgstr "Прозорец за следващия епизод"
+
+msgid "Last chapter"
+msgstr "Последна глава"
+
+msgid "Fixed time before the end"
+msgstr "Фиксирано време преди края"
+
+msgid "Time before the end"
+msgstr "Време преди края"
+
+msgid "Start the next episode by itself"
+msgstr "Самостоятелен старт на следващия епизод"
+
+msgid "Show the last episode in the app"
+msgstr "Показване на последния епизод в приложението"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: кога се предлага следващият епизод; Последна глава: щом започне. Изкл.: и не тръгва сам"
+
+msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
+msgstr "За фиксираното време и за файлове без последна глава до 5 минути"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: когато плейърът се затвори след друг епизод, приложението отваря неговата страница"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Следващият епизод започва, когато този свърши, освен ако не изберете Не сега; изкл.: чака вашия избор"
+
+msgid "Subtitle options"
+msgstr "Опции за субтитрите"
+
+msgid "Renderer"
+msgstr "Рендер"
+
+msgid "Subtitle renderer"
+msgstr "Рендер за субтитри"
+
+msgid "Use this style with XySubFilter"
+msgstr "Ползване на този стил с XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Стилът на субтитрите важи само за вътрешния рендер"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter има свой стил; ключът по-долу му дава този"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "За текстови субтитри без собствен стил; изкл. връща собствения стил на XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter показва новия стил, когато файлът се отвори отново"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter рисува във видеото: HDR филмите губят цветовете си, а при ниска резолюция субтитрите са размити"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter не може да показва HDR цветове: ползвайте Вътрешен или XySubFilter (Настройки > Субтитри)"
+
+msgid "No subtitles are shown"
+msgstr "Не се показват субтитри"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Рендерът за субтитри е зададен на Няма"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Избраният рендер за субтитри не е инсталиран"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Ползване на вътрешния рендер за субтитри"
+
+msgid "Menu area"
+msgstr "Област на менютата"
+
+msgid "Auto (as madVR)"
+msgstr "Авто (като madVR)"
+
+msgid "Whole screen"
+msgstr "Целият екран"
+
+msgid "Inside the picture"
+msgstr "В рамките на картината"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "За екрани с маскиране. Авто: където madVR показва своите съобщения. В рамките на картината: никога върху черните ленти"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Избира целевите нитове за сцена; по-високо = повече контраст в светлото, но по-тъмна картина, по-ниско = по-светла"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Ограничава динамичната цел; начална стойност: пикова яркост на екрана / динамични целеви нитове (120 / 40 = 3,00x)"

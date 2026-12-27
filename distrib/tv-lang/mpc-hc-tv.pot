@@ -4890,3 +4890,273 @@ msgstr ""
 
 msgid "Delete"
 msgstr ""
+
+msgid "Internal"
+msgstr ""
+
+msgid "Up (paused)"
+msgstr ""
+
+msgid "OK to set"
+msgstr ""
+
+msgid "set"
+msgstr ""
+
+msgid "Nothing to show"
+msgstr ""
+
+msgid "Info card"
+msgstr ""
+
+msgid "While paused"
+msgstr ""
+
+msgid "When a file starts"
+msgstr ""
+
+msgid "Vertical"
+msgstr ""
+
+msgid "Horizontal"
+msgstr ""
+
+msgid "Width"
+msgstr ""
+
+msgid "Move left / right"
+msgstr ""
+
+msgid "Move up / down"
+msgstr ""
+
+msgid "Center"
+msgstr ""
+
+msgid "Wide"
+msgstr ""
+
+msgid "Narrow"
+msgstr ""
+
+msgid "Show the info card"
+msgstr ""
+
+msgid "Show the pause card"
+msgstr ""
+
+msgid "Only paused"
+msgstr ""
+
+msgid "Also playing"
+msgstr ""
+
+msgid "Show it for"
+msgstr ""
+
+msgid "Show it after"
+msgstr ""
+
+msgid "How long the card stays"
+msgstr ""
+
+msgid "How long paused (without a key) before the card shows"
+msgstr ""
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr ""
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr ""
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr ""
+
+msgid "Position and content"
+msgstr ""
+
+msgid "Long title on two lines"
+msgstr ""
+
+msgid "Colorful tags"
+msgstr ""
+
+msgid "HDR format"
+msgstr ""
+
+msgid "Video format"
+msgstr ""
+
+msgid "Chroma and bit depth"
+msgstr ""
+
+msgid "Sound format"
+msgstr ""
+
+msgid "Audio language"
+msgstr ""
+
+msgid "%d px left"
+msgstr ""
+
+msgid "%d px right"
+msgstr ""
+
+msgid "%d px up"
+msgstr ""
+
+msgid "%d px down"
+msgstr ""
+
+msgid "Top left"
+msgstr ""
+
+msgid "Top center"
+msgstr ""
+
+msgid "Top right"
+msgstr ""
+
+msgid "Bottom left"
+msgstr ""
+
+msgid "Bottom center"
+msgstr ""
+
+msgid "Bottom right"
+msgstr ""
+
+msgid "NEXT EPISODE"
+msgstr ""
+
+msgid "Play now"
+msgstr ""
+
+msgid "Not now"
+msgstr ""
+
+msgid "Starts in %s"
+msgstr ""
+
+msgid "Next episode pop-up"
+msgstr ""
+
+msgid "Last chapter"
+msgstr ""
+
+msgid "Fixed time before the end"
+msgstr ""
+
+msgid "Time before the end"
+msgstr ""
+
+msgid "Start the next episode by itself"
+msgstr ""
+
+msgid "Show the last episode in the app"
+msgstr ""
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr ""
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr ""
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr ""
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr ""
+
+msgid "Subtitle options"
+msgstr ""
+
+msgid "Renderer"
+msgstr ""
+
+msgid "Subtitle renderer"
+msgstr ""
+
+msgid "Use this style with XySubFilter"
+msgstr ""
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr ""
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr ""
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr ""
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr ""
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr ""
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr ""
+
+msgid "No subtitles are shown"
+msgstr ""
+
+msgid "The subtitle renderer is set to None"
+msgstr ""
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr ""
+
+msgid "Use the internal subtitle renderer"
+msgstr ""
+
+msgid "Menu area"
+msgstr ""
+
+msgid "Auto (as madVR)"
+msgstr ""
+
+msgid "Whole screen"
+msgstr ""
+
+msgid "Inside the picture"
+msgstr ""
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr ""
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr ""
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr ""
+
+msgid "At the bottom"
+msgstr ""
+
+msgid "One card at a time"
+msgstr ""
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr ""
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr ""
+
+msgid "Show it above the control bar"
+msgstr ""
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr ""
+
+msgid "Control bar opens on"
+msgstr ""
+
+msgid "Play button"
+msgstr ""
+
+msgid "Seek line"
+msgstr ""
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr ""

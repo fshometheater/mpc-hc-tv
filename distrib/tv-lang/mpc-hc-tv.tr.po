@@ -4892,3 +4892,273 @@ msgstr "Boşluk"
 
 msgid "Delete"
 msgstr "Sil"
+
+msgid "Internal"
+msgstr "Dahili"
+
+msgid "Up (paused)"
+msgstr "Yukarı (duraklatılmış)"
+
+msgid "OK to set"
+msgstr "Ayarlamak için OK"
+
+msgid "set"
+msgstr "ayarla"
+
+msgid "Nothing to show"
+msgstr "Gösterilecek bir şey yok"
+
+msgid "Info card"
+msgstr "Bilgi kartı"
+
+msgid "While paused"
+msgstr "Duraklatılınca"
+
+msgid "When a file starts"
+msgstr "Dosya başlarken"
+
+msgid "Vertical"
+msgstr "Dikey"
+
+msgid "Horizontal"
+msgstr "Yatay"
+
+msgid "Width"
+msgstr "Genişlik"
+
+msgid "Move left / right"
+msgstr "Sola / sağa taşı"
+
+msgid "Move up / down"
+msgstr "Yukarı / aşağı taşı"
+
+msgid "Center"
+msgstr "Orta"
+
+msgid "Wide"
+msgstr "Geniş"
+
+msgid "Narrow"
+msgstr "Dar"
+
+msgid "Show the info card"
+msgstr "Bilgi kartını göster"
+
+msgid "Show the pause card"
+msgstr "Duraklatma kartını göster"
+
+msgid "Only paused"
+msgstr "Yalnızca duraklatılınca"
+
+msgid "Also playing"
+msgstr "Oynatırken de"
+
+msgid "Show it for"
+msgstr "Gösterme süresi"
+
+msgid "Show it after"
+msgstr "Şu kadar sonra göster"
+
+msgid "How long the card stays"
+msgstr "Kartın ekranda kalma süresi"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Kart görünmeden önce (tuşa basmadan) ne kadar duraklatılacağı"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Başlangıçta başlık, çözünürlük, HDR ve sesi gösteren kart"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Bir süre duraklatınca, süre ve bitiş saati eklenmiş kart"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Kartı görüntünün üzerinde gösterir: yerini ve içeriğini canlı değiştirin"
+
+msgid "Position and content"
+msgstr "Konum ve içerik"
+
+msgid "Long title on two lines"
+msgstr "Uzun başlık iki satırda"
+
+msgid "Colorful tags"
+msgstr "Renkli etiketler"
+
+msgid "HDR format"
+msgstr "HDR biçimi"
+
+msgid "Video format"
+msgstr "Video biçimi"
+
+msgid "Chroma and bit depth"
+msgstr "Kroma ve bit derinliği"
+
+msgid "Sound format"
+msgstr "Ses biçimi"
+
+msgid "Audio language"
+msgstr "Ses dili"
+
+msgid "%d px left"
+msgstr "%d px sola"
+
+msgid "%d px right"
+msgstr "%d px sağa"
+
+msgid "%d px up"
+msgstr "%d px yukarı"
+
+msgid "%d px down"
+msgstr "%d px aşağı"
+
+msgid "Top left"
+msgstr "Sol üst"
+
+msgid "Top center"
+msgstr "Üst orta"
+
+msgid "Top right"
+msgstr "Sağ üst"
+
+msgid "Bottom left"
+msgstr "Sol alt"
+
+msgid "Bottom center"
+msgstr "Alt orta"
+
+msgid "Bottom right"
+msgstr "Sağ alt"
+
+msgid "NEXT EPISODE"
+msgstr "SONRAKİ BÖLÜM"
+
+msgid "Play now"
+msgstr "Şimdi oynat"
+
+msgid "Not now"
+msgstr "Şimdi değil"
+
+msgid "Starts in %s"
+msgstr "%s içinde başlıyor"
+
+msgid "Next episode pop-up"
+msgstr "Sonraki bölüm penceresi"
+
+msgid "Last chapter"
+msgstr "Son sahne bölümü"
+
+msgid "Fixed time before the end"
+msgstr "Bitişten önce sabit süre"
+
+msgid "Time before the end"
+msgstr "Bitişten önceki süre"
+
+msgid "Start the next episode by itself"
+msgstr "Sonraki bölümü kendiliğinden başlat"
+
+msgid "Show the last episode in the app"
+msgstr "Son bölümü uygulamada göster"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: sonraki bölümün ne zaman önerileceği; Son sahne bölümü: başladığı anda. Kapalı: kendiliğinden de başlamaz"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Sabit süre için ve en fazla 2 dakikalık son sahne bölümü olmayan dosyalar için"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: oynatıcı başka bir bölümden sonra kapanınca uygulama o bölümün sayfasını açar"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Şimdi değil seçilmezse bu bölüm bitince sonraki başlar; kapalı: seçiminizi bekler"
+
+msgid "Subtitle options"
+msgstr "Altyazı seçenekleri"
+
+msgid "Renderer"
+msgstr "İşleyici"
+
+msgid "Subtitle renderer"
+msgstr "Altyazı işleyicisi"
+
+msgid "Use this style with XySubFilter"
+msgstr "Bu stili XySubFilter ile kullan"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Altyazı stili yalnızca dahili işleyici için geçerlidir"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter'ın kendi stili var; aşağıdaki anahtar ona bunu verir"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Kendi stili olmayan metin altyazılar için; kapatınca XySubFilter'ın kendi stili geri gelir"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter yeni stili dosya yeniden açılınca gösterir"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter videonun içine çizer: HDR filmler renklerini yitirir, düşük çözünürlükte altyazılar bulanık olur"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter HDR renklerini gösteremez: Dahili veya XySubFilter kullanın (Ayarlar > Altyazılar)"
+
+msgid "No subtitles are shown"
+msgstr "Altyazı gösterilmiyor"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Altyazı işleyicisi Yok olarak ayarlı"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Seçilen altyazı işleyicisi yüklü değil"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Dahili altyazı işleyicisini kullan"
+
+msgid "Menu area"
+msgstr "Menü alanı"
+
+msgid "Auto (as madVR)"
+msgstr "Otomatik (madVR gibi)"
+
+msgid "Whole screen"
+msgstr "Tüm ekran"
+
+msgid "Inside the picture"
+msgstr "Görüntünün içinde"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Maskelenmiş perdeler için. Otomatik: madVR kendi iletilerini nereye koyuyorsa. Görüntünün içinde: asla siyah şeritlerde değil"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Hedef nit değerini sahneye göre seçer; yüksek = parlak yerlerde daha çok kontrast ama daha karanlık görüntü, düşük = daha parlak"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Dinamik hedefi sınırlar; başlangıç değeri: ekranın en yüksek parlaklığı / dinamik hedef nit (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Altta"
+
+msgid "One card at a time"
+msgstr "Aynı anda tek kart"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Hemen: her fare hareketi çubuğu gösterir. Altta: yalnızca çubuğun olduğu yerde"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Duraklatılmışken Yukarı: açık: bilgi kartı duraklatma kartının yerini alır; kapalı: ikisi de görünür"
+
+msgid "Show it above the control bar"
+msgstr "Kontrol çubuğunun üstünde göster"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Çubuk görünürken sonraki bölüm penceresi kalır; kapalı: çubuk gizlenince geri gelir"
+
+msgid "Control bar opens on"
+msgstr "Çubuk şurada açılır"
+
+msgid "Play button"
+msgstr "Oynat düğmesi"
+
+msgid "Seek line"
+msgstr "Arama çizgisi"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Tuşu (Aşağı) çubuğu açtığında seçili olan öğe"

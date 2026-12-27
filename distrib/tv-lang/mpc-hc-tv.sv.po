@@ -4892,3 +4892,273 @@ msgstr "Blanksteg"
 
 msgid "Delete"
 msgstr "Ta bort"
+
+msgid "Internal"
+msgstr "Intern"
+
+msgid "Up (paused)"
+msgstr "Upp (pausad)"
+
+msgid "OK to set"
+msgstr "OK för att ställa in"
+
+msgid "set"
+msgstr "ställ in"
+
+msgid "Nothing to show"
+msgstr "Inget att visa"
+
+msgid "Info card"
+msgstr "Infokort"
+
+msgid "While paused"
+msgstr "Under paus"
+
+msgid "When a file starts"
+msgstr "När en fil startar"
+
+msgid "Vertical"
+msgstr "Vertikalt"
+
+msgid "Horizontal"
+msgstr "Horisontellt"
+
+msgid "Width"
+msgstr "Bredd"
+
+msgid "Move left / right"
+msgstr "Flytta vänster / höger"
+
+msgid "Move up / down"
+msgstr "Flytta upp / ner"
+
+msgid "Center"
+msgstr "Mitten"
+
+msgid "Wide"
+msgstr "Brett"
+
+msgid "Narrow"
+msgstr "Smalt"
+
+msgid "Show the info card"
+msgstr "Visa infokortet"
+
+msgid "Show the pause card"
+msgstr "Visa pauskortet"
+
+msgid "Only paused"
+msgstr "Endast pausad"
+
+msgid "Also playing"
+msgstr "Även vid uppspelning"
+
+msgid "Show it for"
+msgstr "Visa i"
+
+msgid "Show it after"
+msgstr "Visa efter"
+
+msgid "How long the card stays"
+msgstr "Hur länge kortet visas"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Hur länge pausad (utan knapptryck) innan kortet visas"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Ett kort med titel, upplösning, HDR och ljud vid starten"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Kortet med även tid och sluttid, efter en stunds paus"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Visar kortet på bilden: ändra plats och innehåll direkt"
+
+msgid "Position and content"
+msgstr "Position och innehåll"
+
+msgid "Long title on two lines"
+msgstr "Lång titel på två rader"
+
+msgid "Colorful tags"
+msgstr "Färgglada taggar"
+
+msgid "HDR format"
+msgstr "HDR-format"
+
+msgid "Video format"
+msgstr "Videoformat"
+
+msgid "Chroma and bit depth"
+msgstr "Kroma och bitdjup"
+
+msgid "Sound format"
+msgstr "Ljudformat"
+
+msgid "Audio language"
+msgstr "Ljudspråk"
+
+msgid "%d px left"
+msgstr "%d px vänster"
+
+msgid "%d px right"
+msgstr "%d px höger"
+
+msgid "%d px up"
+msgstr "%d px upp"
+
+msgid "%d px down"
+msgstr "%d px ner"
+
+msgid "Top left"
+msgstr "Uppe till vänster"
+
+msgid "Top center"
+msgstr "Uppe i mitten"
+
+msgid "Top right"
+msgstr "Uppe till höger"
+
+msgid "Bottom left"
+msgstr "Nere till vänster"
+
+msgid "Bottom center"
+msgstr "Nere i mitten"
+
+msgid "Bottom right"
+msgstr "Nere till höger"
+
+msgid "NEXT EPISODE"
+msgstr "NÄSTA AVSNITT"
+
+msgid "Play now"
+msgstr "Spela nu"
+
+msgid "Not now"
+msgstr "Inte nu"
+
+msgid "Starts in %s"
+msgstr "Startar om %s"
+
+msgid "Next episode pop-up"
+msgstr "Ruta för nästa avsnitt"
+
+msgid "Last chapter"
+msgstr "Sista kapitlet"
+
+msgid "Fixed time before the end"
+msgstr "Fast tid före slutet"
+
+msgid "Time before the end"
+msgstr "Tid före slutet"
+
+msgid "Start the next episode by itself"
+msgstr "Starta nästa avsnitt automatiskt"
+
+msgid "Show the last episode in the app"
+msgstr "Visa senaste avsnittet i appen"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: när nästa avsnitt erbjuds; Sista kapitlet: när det börjar. Av: det startar inte heller av sig självt"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "För den fasta tiden, och för filer utan ett sista kapitel på högst 2 minuter"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: när spelaren stängs efter ett annat avsnitt öppnar appen det avsnittets sida"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Nästa avsnitt startar när detta slutar, om du inte väljer Inte nu; av: det väntar på ditt val"
+
+msgid "Subtitle options"
+msgstr "Undertextalternativ"
+
+msgid "Renderer"
+msgstr "Renderare"
+
+msgid "Subtitle renderer"
+msgstr "Undertextrenderare"
+
+msgid "Use this style with XySubFilter"
+msgstr "Använd den här stilen med XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Undertextstilen gäller bara den interna renderaren"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter har en egen stil; reglaget nedan ger det den här"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "För textundertexter utan egen stil; av återställer XySubFilters egen stil"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter visar den nya stilen när filen öppnas igen"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter ritar i videon: HDR-filmer förlorar färgerna och låga upplösningar får suddiga undertexter"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter kan inte visa HDR-färger: använd Intern eller XySubFilter (Inställningar > Undertexter)"
+
+msgid "No subtitles are shown"
+msgstr "Inga undertexter visas"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Undertextrenderaren är satt till Ingen"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Den valda undertextrenderaren är inte installerad"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Använd den interna undertextrenderaren"
+
+msgid "Menu area"
+msgstr "Menyområde"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (som madVR)"
+
+msgid "Whole screen"
+msgstr "Hela skärmen"
+
+msgid "Inside the picture"
+msgstr "Inuti bilden"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "För maskerade dukar. Auto: där madVR visar sina egna meddelanden. Inuti bilden: aldrig på svarta fält"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Väljer mål-nits per scen; högre = mer kontrast i högdagrar men mörkare bild, lägre = ljusare"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Begränsar det dynamiska målet; startvärde: skärmens toppljusstyrka / dynamiska mål-nits (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Längst ned"
+
+msgid "One card at a time"
+msgstr "Ett kort i taget"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Direkt: varje musrörelse visar fältet. Längst ned: bara där fältet är"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Upp under paus: på: infokortet ersätter pauskortet; av: båda visas"
+
+msgid "Show it above the control bar"
+msgstr "Visa den ovanför kontrollfältet"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Rutan för nästa avsnitt är kvar medan fältet visas; av: den kommer tillbaka när fältet döljs"
+
+msgid "Control bar opens on"
+msgstr "Fältet öppnas på"
+
+msgid "Play button"
+msgstr "Uppspelningsknapp"
+
+msgid "Seek line"
+msgstr "Söklinje"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Vad som är valt när dess tangent (Ned) öppnar fältet"

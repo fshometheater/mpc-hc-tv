@@ -4892,3 +4892,273 @@ msgstr "רווח"
 
 msgid "Delete"
 msgstr "מחיקה"
+
+msgid "Internal"
+msgstr "פנימי"
+
+msgid "Up (paused)"
+msgstr "למעלה (בהשהיה)"
+
+msgid "OK to set"
+msgstr "OK להגדרה"
+
+msgid "set"
+msgstr "הגדרה"
+
+msgid "Nothing to show"
+msgstr "אין מה להציג"
+
+msgid "Info card"
+msgstr "כרטיס מידע"
+
+msgid "While paused"
+msgstr "בזמן השהיה"
+
+msgid "When a file starts"
+msgstr "בתחילת קובץ"
+
+msgid "Vertical"
+msgstr "אנכי"
+
+msgid "Horizontal"
+msgstr "אופקי"
+
+msgid "Width"
+msgstr "רוחב"
+
+msgid "Move left / right"
+msgstr "הזזה שמאלה / ימינה"
+
+msgid "Move up / down"
+msgstr "הזזה למעלה / למטה"
+
+msgid "Center"
+msgstr "מרכז"
+
+msgid "Wide"
+msgstr "רחב"
+
+msgid "Narrow"
+msgstr "צר"
+
+msgid "Show the info card"
+msgstr "הצגת כרטיס המידע"
+
+msgid "Show the pause card"
+msgstr "הצגת כרטיס ההשהיה"
+
+msgid "Only paused"
+msgstr "רק בהשהיה"
+
+msgid "Also playing"
+msgstr "גם בזמן ניגון"
+
+msgid "Show it for"
+msgstr "משך ההצגה"
+
+msgid "Show it after"
+msgstr "הצגה אחרי"
+
+msgid "How long the card stays"
+msgstr "כמה זמן הכרטיס נשאר"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "כמה זמן השהיה (בלי מקש) עד שהכרטיס מופיע"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "כרטיס עם הכותרת, הרזולוציה, HDR והשמע בהתחלה"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "הכרטיס בתוספת הזמן ושעת הסיום, אחרי זמן מה בהשהיה"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "מציג את הכרטיס על התמונה: משנים את מקומו ותוכנו בזמן אמת"
+
+msgid "Position and content"
+msgstr "מיקום ותוכן"
+
+msgid "Long title on two lines"
+msgstr "כותרת ארוכה בשתי שורות"
+
+msgid "Colorful tags"
+msgstr "תגיות צבעוניות"
+
+msgid "HDR format"
+msgstr "תבנית HDR"
+
+msgid "Video format"
+msgstr "תבנית וידאו"
+
+msgid "Chroma and bit depth"
+msgstr "כרומה ועומק סיביות"
+
+msgid "Sound format"
+msgstr "תבנית שמע"
+
+msgid "Audio language"
+msgstr "שפת השמע"
+
+msgid "%d px left"
+msgstr "%d px שמאלה"
+
+msgid "%d px right"
+msgstr "%d px ימינה"
+
+msgid "%d px up"
+msgstr "%d px למעלה"
+
+msgid "%d px down"
+msgstr "%d px למטה"
+
+msgid "Top left"
+msgstr "למעלה משמאל"
+
+msgid "Top center"
+msgstr "למעלה במרכז"
+
+msgid "Top right"
+msgstr "למעלה מימין"
+
+msgid "Bottom left"
+msgstr "למטה משמאל"
+
+msgid "Bottom center"
+msgstr "למטה במרכז"
+
+msgid "Bottom right"
+msgstr "למטה מימין"
+
+msgid "NEXT EPISODE"
+msgstr "הפרק הבא"
+
+msgid "Play now"
+msgstr "לנגן עכשיו"
+
+msgid "Not now"
+msgstr "לא עכשיו"
+
+msgid "Starts in %s"
+msgstr "מתחיל בעוד %s"
+
+msgid "Next episode pop-up"
+msgstr "חלונית הפרק הבא"
+
+msgid "Last chapter"
+msgstr "הקטע האחרון"
+
+msgid "Fixed time before the end"
+msgstr "זמן קבוע לפני הסוף"
+
+msgid "Time before the end"
+msgstr "זמן לפני הסוף"
+
+msgid "Start the next episode by itself"
+msgstr "להתחיל את הפרק הבא מעצמו"
+
+msgid "Show the last episode in the app"
+msgstr "להציג את הפרק האחרון ביישום"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: מתי מוצע הפרק הבא; הקטע האחרון: כשהוא מתחיל. כבוי: הוא גם לא יתחיל מעצמו"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "לזמן הקבוע, ולקבצים בלי קטע אחרון של עד 2 דקות"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: כשהנגן נסגר אחרי פרק אחר, היישום פותח את הדף של אותו פרק"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "הפרק הבא מתחיל כשזה נגמר, אלא אם בוחרים לא עכשיו; כבוי: הוא ממתין לבחירה שלך"
+
+msgid "Subtitle options"
+msgstr "אפשרויות כתוביות"
+
+msgid "Renderer"
+msgstr "מנוע תצוגה"
+
+msgid "Subtitle renderer"
+msgstr "מנוע תצוגת כתוביות"
+
+msgid "Use this style with XySubFilter"
+msgstr "להשתמש בסגנון הזה ב-XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "סגנון הכתוביות חל רק על המנוע הפנימי"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "ל-XySubFilter יש סגנון משלו; המתג שמתחת נותן לו את זה"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "לכתוביות טקסט בלי סגנון משלהן; כיבוי מחזיר את הסגנון של XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter יציג את הסגנון החדש כשהקובץ ייפתח שוב"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter מצייר לתוך הווידאו: סרטי HDR מאבדים את הצבעים, וברזולוציה נמוכה הכתוביות מטושטשות"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter לא יכול להציג צבעי HDR: יש לבחור פנימי או XySubFilter (הגדרות > כתוביות)"
+
+msgid "No subtitles are shown"
+msgstr "לא מוצגות כתוביות"
+
+msgid "The subtitle renderer is set to None"
+msgstr "מנוע תצוגת הכתוביות מוגדר ללא"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "מנוע הכתוביות שנבחר אינו מותקן"
+
+msgid "Use the internal subtitle renderer"
+msgstr "להשתמש במנוע הכתוביות הפנימי"
+
+msgid "Menu area"
+msgstr "אזור התפריטים"
+
+msgid "Auto (as madVR)"
+msgstr "אוטומטי (כמו madVR)"
+
+msgid "Whole screen"
+msgstr "כל המסך"
+
+msgid "Inside the picture"
+msgstr "בתוך התמונה"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "למסכים ממוסכים. אוטומטי: היכן ש-madVR מציג את ההודעות שלו. בתוך התמונה: אף פעם לא על הפסים השחורים"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "בוחר את ערך ה-nits לכל סצנה; גבוה יותר = יותר ניגודיות באזורים הבהירים אבל תמונה כהה יותר, נמוך יותר = בהירה יותר"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "מגביל את היעד הדינמי; נקודת מוצא: בהירות השיא של המסך / ערך ה-nits הדינמי (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "בתחתית"
+
+msgid "One card at a time"
+msgstr "כרטיס אחד בכל פעם"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "מיד: כל תזוזת עכבר מציגה את הסרגל. בתחתית: רק במקום שבו נמצא הסרגל"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "למעלה בזמן השהיה: פועל: כרטיס המידע מחליף את כרטיס ההשהיה; כבוי: שניהם מוצגים"
+
+msgid "Show it above the control bar"
+msgstr "הצגה מעל סרגל הבקרה"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "חלונית הפרק הבא נשארת כל עוד סרגל הבקרה מוצג; כבוי: היא חוזרת כשהסרגל נעלם"
+
+msgid "Control bar opens on"
+msgstr "סרגל הבקרה נפתח על"
+
+msgid "Play button"
+msgstr "לחצן הניגון"
+
+msgid "Seek line"
+msgstr "קו הזמן"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "מה נבחר כשהמקש שלו (למטה) פותח את הסרגל"

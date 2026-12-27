@@ -4892,3 +4892,273 @@ msgstr "Välilyönti"
 
 msgid "Delete"
 msgstr "Poista"
+
+msgid "Internal"
+msgstr "Sisäinen"
+
+msgid "Up (paused)"
+msgstr "Ylös (tauko)"
+
+msgid "OK to set"
+msgstr "OK asettaaksesi"
+
+msgid "set"
+msgstr "aseta"
+
+msgid "Nothing to show"
+msgstr "Ei näytettävää"
+
+msgid "Info card"
+msgstr "Tietokortti"
+
+msgid "While paused"
+msgstr "Tauon aikana"
+
+msgid "When a file starts"
+msgstr "Tiedoston alkaessa"
+
+msgid "Vertical"
+msgstr "Pystysuunta"
+
+msgid "Horizontal"
+msgstr "Vaakasuunta"
+
+msgid "Width"
+msgstr "Leveys"
+
+msgid "Move left / right"
+msgstr "Siirrä vasemmalle / oikealle"
+
+msgid "Move up / down"
+msgstr "Siirrä ylös / alas"
+
+msgid "Center"
+msgstr "Keskellä"
+
+msgid "Wide"
+msgstr "Leveä"
+
+msgid "Narrow"
+msgstr "Kapea"
+
+msgid "Show the info card"
+msgstr "Näytä tietokortti"
+
+msgid "Show the pause card"
+msgstr "Näytä taukokortti"
+
+msgid "Only paused"
+msgstr "Vain tauolla"
+
+msgid "Also playing"
+msgstr "Myös toistettaessa"
+
+msgid "Show it for"
+msgstr "Näyttöaika"
+
+msgid "Show it after"
+msgstr "Näytä kun kulunut"
+
+msgid "How long the card stays"
+msgstr "Kuinka kauan kortti näkyy"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Kuinka pitkä tauko (ilman painalluksia) ennen kortin näyttämistä"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Kortti, jossa on nimi, tarkkuus, HDR ja ääni alussa"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Kortti, jossa on myös aika ja päättymisaika, hetken tauon jälkeen"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Näyttää kortin kuvan päällä: muuta paikkaa ja sisältöä suoraan"
+
+msgid "Position and content"
+msgstr "Paikka ja sisältö"
+
+msgid "Long title on two lines"
+msgstr "Pitkä nimi kahdelle riville"
+
+msgid "Colorful tags"
+msgstr "Värikkäät merkit"
+
+msgid "HDR format"
+msgstr "HDR-muoto"
+
+msgid "Video format"
+msgstr "Videomuoto"
+
+msgid "Chroma and bit depth"
+msgstr "Kroma ja bittisyvyys"
+
+msgid "Sound format"
+msgstr "Äänimuoto"
+
+msgid "Audio language"
+msgstr "Äänen kieli"
+
+msgid "%d px left"
+msgstr "%d px vasemmalle"
+
+msgid "%d px right"
+msgstr "%d px oikealle"
+
+msgid "%d px up"
+msgstr "%d px ylös"
+
+msgid "%d px down"
+msgstr "%d px alas"
+
+msgid "Top left"
+msgstr "Ylhäällä vasemmalla"
+
+msgid "Top center"
+msgstr "Ylhäällä keskellä"
+
+msgid "Top right"
+msgstr "Ylhäällä oikealla"
+
+msgid "Bottom left"
+msgstr "Alhaalla vasemmalla"
+
+msgid "Bottom center"
+msgstr "Alhaalla keskellä"
+
+msgid "Bottom right"
+msgstr "Alhaalla oikealla"
+
+msgid "NEXT EPISODE"
+msgstr "SEURAAVA JAKSO"
+
+msgid "Play now"
+msgstr "Toista nyt"
+
+msgid "Not now"
+msgstr "Ei nyt"
+
+msgid "Starts in %s"
+msgstr "Alkaa: %s"
+
+msgid "Next episode pop-up"
+msgstr "Seuraavan jakson ilmoitus"
+
+msgid "Last chapter"
+msgstr "Viimeinen kappale"
+
+msgid "Fixed time before the end"
+msgstr "Kiinteä aika ennen loppua"
+
+msgid "Time before the end"
+msgstr "Aika ennen loppua"
+
+msgid "Start the next episode by itself"
+msgstr "Aloita seuraava jakso itsestään"
+
+msgid "Show the last episode in the app"
+msgstr "Näytä viimeisin jakso sovelluksessa"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: milloin seuraavaa jaksoa tarjotaan; Viimeinen kappale: sen alkaessa. Pois: se ei myöskään ala itsestään"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Kiinteää aikaa varten sekä tiedostoille, joissa ei ole enintään 2 minuutin viimeistä kappaletta"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: kun soitin suljetaan toisen jakson jälkeen, sovellus avaa sen jakson sivun"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Seuraava jakso alkaa tämän päättyessä, ellet valitse Ei nyt; pois: se odottaa valintaasi"
+
+msgid "Subtitle options"
+msgstr "Tekstitysasetukset"
+
+msgid "Renderer"
+msgstr "Hahmonnin"
+
+msgid "Subtitle renderer"
+msgstr "Tekstitysten hahmonnin"
+
+msgid "Use this style with XySubFilter"
+msgstr "Käytä tätä tyyliä XySubFilterin kanssa"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Tekstitysten tyyli koskee vain sisäistä hahmonninta"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilterillä on oma tyyli; alla oleva kytkin antaa sille tämän"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Tekstimuotoisille tekstityksille ilman omaa tyyliä; pois palauttaa XySubFilterin oman tyylin"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter näyttää uuden tyylin, kun tiedosto avataan uudelleen"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter piirtää videoon: HDR-elokuvat menettävät värinsä, ja pienillä tarkkuuksilla tekstitys on epäterävä"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter ei osaa HDR-värejä: valitse Sisäinen tai XySubFilter (Asetukset > Tekstitykset)"
+
+msgid "No subtitles are shown"
+msgstr "Tekstityksiä ei näytetä"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Tekstitysten hahmontimena on Ei mitään"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Valittua tekstitysten hahmonninta ei ole asennettu"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Käytä sisäistä tekstitysten hahmonninta"
+
+msgid "Menu area"
+msgstr "Valikkoalue"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (kuten madVR)"
+
+msgid "Whole screen"
+msgstr "Koko näyttö"
+
+msgid "Inside the picture"
+msgstr "Kuvan sisällä"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Rajatuille kankaille. Auto: missä madVR näyttää omat viestinsä. Kuvan sisällä: ei koskaan mustien palkkien päällä"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Valitsee kohdenitit kohtauksittain; suurempi = enemmän kontrastia kirkkaissa kohdissa mutta tummempi kuva, pienempi = kirkkaampi"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Rajoittaa dynaamista kohdetta; lähtöarvo: näytön huippukirkkaus / dynaamiset kohdenitit (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Alareunassa"
+
+msgid "One card at a time"
+msgstr "Yksi kortti kerrallaan"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Heti: mikä tahansa hiiren liike näyttää palkin. Alareunassa: vain palkin kohdalla"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Ylös tauolla: päällä: tietokortti korvaa taukokortin; pois: molemmat näkyvät"
+
+msgid "Show it above the control bar"
+msgstr "Näytä ohjauspalkin yläpuolella"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Seuraavan jakson ilmoitus pysyy, kun palkki näkyy; pois: se palaa, kun palkki piiloutuu"
+
+msgid "Control bar opens on"
+msgstr "Palkki avautuu kohtaan"
+
+msgid "Play button"
+msgstr "Toistopainike"
+
+msgid "Seek line"
+msgstr "Kelausviiva"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Mikä on valittuna, kun palkin näppäin (Alas) avaa sen"

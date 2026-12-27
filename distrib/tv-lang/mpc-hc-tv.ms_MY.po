@@ -2859,7 +2859,7 @@ msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Mencerahkan perincian bayang yang digelapkan oleh tone mapping dinamik"
 
 msgid "Do shadow recovery only if at least"
-msgstr "Pemulihan bayang hanya jika sekurang-kurangnya"
+msgstr "Pemulihan bayang jika sekurangnya"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
 msgstr "Pemulihan bayang penuh hanya apabila sekurang-kurangnya bahagian piksel ini lebih gelap daripada nilai di bawah"
@@ -4892,3 +4892,273 @@ msgstr "Jarak"
 
 msgid "Delete"
 msgstr "Buang"
+
+msgid "Internal"
+msgstr "Dalaman"
+
+msgid "Up (paused)"
+msgstr "Atas (dijeda)"
+
+msgid "OK to set"
+msgstr "OK untuk menetapkan"
+
+msgid "set"
+msgstr "tetapkan"
+
+msgid "Nothing to show"
+msgstr "Tiada apa untuk dipaparkan"
+
+msgid "Info card"
+msgstr "Kad maklumat"
+
+msgid "While paused"
+msgstr "Semasa dijeda"
+
+msgid "When a file starts"
+msgstr "Apabila fail bermula"
+
+msgid "Vertical"
+msgstr "Menegak"
+
+msgid "Horizontal"
+msgstr "Mendatar"
+
+msgid "Width"
+msgstr "Lebar"
+
+msgid "Move left / right"
+msgstr "Alih kiri / kanan"
+
+msgid "Move up / down"
+msgstr "Alih atas / bawah"
+
+msgid "Center"
+msgstr "Tengah"
+
+msgid "Wide"
+msgstr "Lebar"
+
+msgid "Narrow"
+msgstr "Sempit"
+
+msgid "Show the info card"
+msgstr "Paparkan kad maklumat"
+
+msgid "Show the pause card"
+msgstr "Paparkan kad jeda"
+
+msgid "Only paused"
+msgstr "Hanya semasa dijeda"
+
+msgid "Also playing"
+msgstr "Juga semasa dimainkan"
+
+msgid "Show it for"
+msgstr "Paparkan selama"
+
+msgid "Show it after"
+msgstr "Paparkan selepas"
+
+msgid "How long the card stays"
+msgstr "Berapa lama kad kekal"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Berapa lama dijeda (tanpa kekunci) sebelum kad muncul"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Kad dengan tajuk, resolusi, HDR dan bunyi pada permulaan"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Kad dengan tambahan masa dan masa tamat, selepas dijeda seketika"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Memaparkan kad pada gambar: ubah tempat dan kandungannya secara langsung"
+
+msgid "Position and content"
+msgstr "Kedudukan dan kandungan"
+
+msgid "Long title on two lines"
+msgstr "Tajuk panjang dalam dua baris"
+
+msgid "Colorful tags"
+msgstr "Label berwarna"
+
+msgid "HDR format"
+msgstr "Format HDR"
+
+msgid "Video format"
+msgstr "Format video"
+
+msgid "Chroma and bit depth"
+msgstr "Kroma dan kedalaman bit"
+
+msgid "Sound format"
+msgstr "Format bunyi"
+
+msgid "Audio language"
+msgstr "Bahasa audio"
+
+msgid "%d px left"
+msgstr "%d px ke kiri"
+
+msgid "%d px right"
+msgstr "%d px ke kanan"
+
+msgid "%d px up"
+msgstr "%d px ke atas"
+
+msgid "%d px down"
+msgstr "%d px ke bawah"
+
+msgid "Top left"
+msgstr "Kiri atas"
+
+msgid "Top center"
+msgstr "Tengah atas"
+
+msgid "Top right"
+msgstr "Kanan atas"
+
+msgid "Bottom left"
+msgstr "Kiri bawah"
+
+msgid "Bottom center"
+msgstr "Tengah bawah"
+
+msgid "Bottom right"
+msgstr "Kanan bawah"
+
+msgid "NEXT EPISODE"
+msgstr "EPISOD SETERUSNYA"
+
+msgid "Play now"
+msgstr "Mainkan sekarang"
+
+msgid "Not now"
+msgstr "Bukan sekarang"
+
+msgid "Starts in %s"
+msgstr "Bermula dalam %s"
+
+msgid "Next episode pop-up"
+msgstr "Tetingkap episod seterusnya"
+
+msgid "Last chapter"
+msgstr "Bab terakhir"
+
+msgid "Fixed time before the end"
+msgstr "Masa tetap sebelum tamat"
+
+msgid "Time before the end"
+msgstr "Masa sebelum tamat"
+
+msgid "Start the next episode by itself"
+msgstr "Mulakan episod seterusnya sendiri"
+
+msgid "Show the last episode in the app"
+msgstr "Paparkan episod terakhir dalam aplikasi"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: bila episod seterusnya ditawarkan; Bab terakhir: sebaik bermula. Mati: ia juga tidak bermula sendiri"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Untuk masa tetap, dan untuk fail tanpa bab terakhir yang paling lama 2 minit"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: apabila pemain ditutup selepas episod lain, aplikasi membuka halaman episod itu"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Episod seterusnya bermula apabila ini tamat, kecuali anda memilih Bukan sekarang; mati: ia menunggu pilihan anda"
+
+msgid "Subtitle options"
+msgstr "Pilihan subtitel"
+
+msgid "Renderer"
+msgstr "Pemapar"
+
+msgid "Subtitle renderer"
+msgstr "Pemapar subtitel"
+
+msgid "Use this style with XySubFilter"
+msgstr "Guna gaya ini dengan XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Gaya subtitel hanya untuk pemapar dalaman"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter ada gayanya sendiri; suis di bawah memberinya yang ini"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Untuk subtitel teks tanpa gaya sendiri; mati mengembalikan gaya XySubFilter sendiri"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter memaparkan gaya baharu apabila fail dibuka semula"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter melukis ke dalam video: filem HDR hilang warnanya, dan resolusi rendah mendapat subtitel kabur"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter tidak dapat memaparkan warna HDR: guna Dalaman atau XySubFilter (Tetapan > Subtitel)"
+
+msgid "No subtitles are shown"
+msgstr "Tiada subtitel dipaparkan"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Pemapar subtitel ditetapkan kepada Tiada"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Pemapar subtitel yang dipilih tidak dipasang"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Guna pemapar subtitel dalaman"
+
+msgid "Menu area"
+msgstr "Kawasan menu"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (seperti madVR)"
+
+msgid "Whole screen"
+msgstr "Seluruh skrin"
+
+msgid "Inside the picture"
+msgstr "Di dalam gambar"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Untuk skrin bertopeng. Auto: tempat madVR meletakkan mesejnya sendiri. Di dalam gambar: tidak pernah pada jalur hitam"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Memilih nit sasaran bagi setiap babak; lebih tinggi = lebih kontras di bahagian terang tetapi gambar lebih gelap, lebih rendah = lebih terang"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Mengehadkan sasaran dinamik; nilai mula: kecerahan puncak skrin / nit sasaran dinamik (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "Di bahagian bawah"
+
+msgid "One card at a time"
+msgstr "Satu kad pada satu masa"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Langsung: sebarang gerakan tetikus menunjukkan bar. Di bahagian bawah: hanya di tempat bar berada"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Atas semasa jeda: hidup: kad maklumat menggantikan kad jeda; mati: kedua-duanya dipaparkan"
+
+msgid "Show it above the control bar"
+msgstr "Paparkan di atas bar kawalan"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Tetingkap episod seterusnya kekal semasa bar dipaparkan; mati: ia kembali apabila bar hilang"
+
+msgid "Control bar opens on"
+msgstr "Bar kawalan dibuka pada"
+
+msgid "Play button"
+msgstr "Butang main"
+
+msgid "Seek line"
+msgstr "Garis cari"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Apa yang dipilih apabila kekuncinya (Bawah) membuka bar"

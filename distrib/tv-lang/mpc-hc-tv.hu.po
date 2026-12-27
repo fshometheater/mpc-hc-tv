@@ -2859,7 +2859,7 @@ msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Világosítja az árnyékrészleteket, amelyeket a dinamikus tónusleképezés sötétít"
 
 msgid "Do shadow recovery only if at least"
-msgstr "Árnyékok helyreállítása csak akkor, ha legalább"
+msgstr "Árnyékok helyreállítása, ha legalább"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
 msgstr "Teljes árnyék-helyreállítás csak akkor, ha a pixelek legalább ekkora része sötétebb az alábbi értéknél"
@@ -4892,3 +4892,273 @@ msgstr "Szóköz"
 
 msgid "Delete"
 msgstr "Visszatörlés"
+
+msgid "Internal"
+msgstr "Belső"
+
+msgid "Up (paused)"
+msgstr "Fel (szünet)"
+
+msgid "OK to set"
+msgstr "OK a beállításhoz"
+
+msgid "set"
+msgstr "beállítás"
+
+msgid "Nothing to show"
+msgstr "Nincs mit mutatni"
+
+msgid "Info card"
+msgstr "Infókártya"
+
+msgid "While paused"
+msgstr "Szünet közben"
+
+msgid "When a file starts"
+msgstr "Fájl indulásakor"
+
+msgid "Vertical"
+msgstr "Függőleges"
+
+msgid "Horizontal"
+msgstr "Vízszintes"
+
+msgid "Width"
+msgstr "Szélesség"
+
+msgid "Move left / right"
+msgstr "Mozgatás balra / jobbra"
+
+msgid "Move up / down"
+msgstr "Mozgatás fel / le"
+
+msgid "Center"
+msgstr "Középen"
+
+msgid "Wide"
+msgstr "Széles"
+
+msgid "Narrow"
+msgstr "Keskeny"
+
+msgid "Show the info card"
+msgstr "Infókártya mutatása"
+
+msgid "Show the pause card"
+msgstr "Szünetkártya mutatása"
+
+msgid "Only paused"
+msgstr "Csak szünetben"
+
+msgid "Also playing"
+msgstr "Mindig"
+
+msgid "Show it for"
+msgstr "Megjelenítés ideje"
+
+msgid "Show it after"
+msgstr "Megjelenítés ennyi után"
+
+msgid "How long the card stays"
+msgstr "Meddig marad kint a kártya"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Mennyi szünet (gombnyomás nélkül) után jelenik meg a kártya"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Kártya a címmel, felbontással, HDR-rel és hanggal az induláskor"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "A kártya az idővel és a befejezés idejével kiegészítve, kis szünet után"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Megmutatja a kártyát a képen: a helye és tartalma élőben módosítható"
+
+msgid "Position and content"
+msgstr "Hely és tartalom"
+
+msgid "Long title on two lines"
+msgstr "Hosszú cím két sorban"
+
+msgid "Colorful tags"
+msgstr "Színes címkék"
+
+msgid "HDR format"
+msgstr "HDR-formátum"
+
+msgid "Video format"
+msgstr "Videoformátum"
+
+msgid "Chroma and bit depth"
+msgstr "Színminta és bitmélység"
+
+msgid "Sound format"
+msgstr "Hangformátum"
+
+msgid "Audio language"
+msgstr "Hang nyelve"
+
+msgid "%d px left"
+msgstr "%d px balra"
+
+msgid "%d px right"
+msgstr "%d px jobbra"
+
+msgid "%d px up"
+msgstr "%d px fel"
+
+msgid "%d px down"
+msgstr "%d px le"
+
+msgid "Top left"
+msgstr "Bal felső"
+
+msgid "Top center"
+msgstr "Felső középső"
+
+msgid "Top right"
+msgstr "Jobb felső"
+
+msgid "Bottom left"
+msgstr "Bal alsó"
+
+msgid "Bottom center"
+msgstr "Alsó középső"
+
+msgid "Bottom right"
+msgstr "Jobb alsó"
+
+msgid "NEXT EPISODE"
+msgstr "KÖVETKEZŐ EPIZÓD"
+
+msgid "Play now"
+msgstr "Lejátszás most"
+
+msgid "Not now"
+msgstr "Most nem"
+
+msgid "Starts in %s"
+msgstr "Indul: %s múlva"
+
+msgid "Next episode pop-up"
+msgstr "Következő epizód ablaka"
+
+msgid "Last chapter"
+msgstr "Utolsó fejezet"
+
+msgid "Fixed time before the end"
+msgstr "Rögzített idő a vége előtt"
+
+msgid "Time before the end"
+msgstr "Idő a vége előtt"
+
+msgid "Start the next episode by itself"
+msgstr "Következő epizód indítása magától"
+
+msgid "Show the last episode in the app"
+msgstr "Utolsó epizód mutatása az appban"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: mikor ajánlja fel a következő epizódot; Utolsó fejezet: amint elkezdődik. Ki: magától sem indul el"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "A rögzített időhöz, és legfeljebb 2 perces utolsó fejezet nélküli fájlokhoz"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: ha a lejátszó egy másik epizód után zárul be, az app annak az oldalát nyitja meg"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "A következő epizód ennek a végén indul, hacsak a Most nem lehetőséget nem választja; ki: a választására vár"
+
+msgid "Subtitle options"
+msgstr "Feliratbeállítások"
+
+msgid "Renderer"
+msgstr "Megjelenítő"
+
+msgid "Subtitle renderer"
+msgstr "Feliratmegjelenítő"
+
+msgid "Use this style with XySubFilter"
+msgstr "E stílus használata az XySubFilterrel"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "A feliratstílus csak a belső megjelenítőre érvényes"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "Az XySubFilternek saját stílusa van; az alábbi kapcsoló ezt adja neki"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Saját stílus nélküli szöveges feliratokhoz; kikapcsolva visszaáll az XySubFilter stílusa"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "Az XySubFilter a fájl újbóli megnyitásakor mutatja az új stílust"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "A VSFilter a videóba rajzol: a HDR filmek elvesztik a színeiket, kis felbontásnál a felirat elmosódott"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "A VSFilter nem tud HDR-színeket: válassza a Belső vagy az XySubFilter lehetőséget (Beállítások > Feliratok)"
+
+msgid "No subtitles are shown"
+msgstr "Nem jelenik meg felirat"
+
+msgid "The subtitle renderer is set to None"
+msgstr "A feliratmegjelenítő beállítása: Nincs"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "A választott feliratmegjelenítő nincs telepítve"
+
+msgid "Use the internal subtitle renderer"
+msgstr "A belső feliratmegjelenítő használata"
+
+msgid "Menu area"
+msgstr "Menük területe"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (mint a madVR)"
+
+msgid "Whole screen"
+msgstr "Teljes képernyő"
+
+msgid "Inside the picture"
+msgstr "A képen belül"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Maszkolt vásznakhoz. Auto: ahová a madVR a saját üzeneteit teszi. A képen belül: soha a fekete sávokon"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Jelenetenként választja a cél-niteket; magasabb = több kontraszt a fényekben, de sötétebb kép, alacsonyabb = világosabb"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Korlátozza a dinamikus célt; kiindulás: a kijelző csúcsfényereje / dinamikus cél-nit (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Alul"
+
+msgid "One card at a time"
+msgstr "Egyszerre csak egy kártya"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Azonnal: bármilyen egérmozgás megjeleníti a sávot. Alul: csak ott, ahol a sáv van"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Fel szünetben: be: az infókártya a szünetkártya helyére kerül; ki: mindkettő látszik"
+
+msgid "Show it above the control bar"
+msgstr "Megjelenítés a vezérlősáv fölött"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "A következő epizód ablaka marad, amíg a sáv látszik; ki: akkor tér vissza, amikor a sáv eltűnik"
+
+msgid "Control bar opens on"
+msgstr "A sáv itt nyílik meg"
+
+msgid "Play button"
+msgstr "Lejátszás gomb"
+
+msgid "Seek line"
+msgstr "Keresősáv"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Mi legyen kijelölve, amikor a billentyűje (Le) megnyitja a sávot"

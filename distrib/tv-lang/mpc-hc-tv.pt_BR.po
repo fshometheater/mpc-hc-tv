@@ -4892,3 +4892,273 @@ msgstr "Espaço"
 
 msgid "Delete"
 msgstr "Apagar"
+
+msgid "Internal"
+msgstr "Interno"
+
+msgid "Up (paused)"
+msgstr "Cima (pausado)"
+
+msgid "OK to set"
+msgstr "OK para ajustar"
+
+msgid "set"
+msgstr "ajustar"
+
+msgid "Nothing to show"
+msgstr "Nada para mostrar"
+
+msgid "Info card"
+msgstr "Cartão de informações"
+
+msgid "While paused"
+msgstr "Em pausa"
+
+msgid "When a file starts"
+msgstr "Ao iniciar um arquivo"
+
+msgid "Vertical"
+msgstr "Vertical"
+
+msgid "Horizontal"
+msgstr "Horizontal"
+
+msgid "Width"
+msgstr "Largura"
+
+msgid "Move left / right"
+msgstr "Mover para a esquerda / direita"
+
+msgid "Move up / down"
+msgstr "Mover para cima / baixo"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "Wide"
+msgstr "Largo"
+
+msgid "Narrow"
+msgstr "Estreito"
+
+msgid "Show the info card"
+msgstr "Mostrar cartão de info"
+
+msgid "Show the pause card"
+msgstr "Mostrar cartão de pausa"
+
+msgid "Only paused"
+msgstr "Só em pausa"
+
+msgid "Also playing"
+msgstr "Sempre"
+
+msgid "Show it for"
+msgstr "Mostrar por"
+
+msgid "Show it after"
+msgstr "Mostrar após"
+
+msgid "How long the card stays"
+msgstr "Quanto tempo o cartão fica na tela"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Tempo em pausa (sem teclas) até o cartão aparecer"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Um cartão com título, resolução, HDR e som no início"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "O cartão com o tempo e a hora do fim, após um tempo em pausa"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Mostra o cartão sobre a imagem: mude o lugar e o conteúdo na hora"
+
+msgid "Position and content"
+msgstr "Posição e conteúdo"
+
+msgid "Long title on two lines"
+msgstr "Título longo em duas linhas"
+
+msgid "Colorful tags"
+msgstr "Etiquetas coloridas"
+
+msgid "HDR format"
+msgstr "Formato HDR"
+
+msgid "Video format"
+msgstr "Formato de vídeo"
+
+msgid "Chroma and bit depth"
+msgstr "Croma e profundidade de bits"
+
+msgid "Sound format"
+msgstr "Formato de som"
+
+msgid "Audio language"
+msgstr "Idioma do áudio"
+
+msgid "%d px left"
+msgstr "%d px à esquerda"
+
+msgid "%d px right"
+msgstr "%d px à direita"
+
+msgid "%d px up"
+msgstr "%d px acima"
+
+msgid "%d px down"
+msgstr "%d px abaixo"
+
+msgid "Top left"
+msgstr "Acima à esquerda"
+
+msgid "Top center"
+msgstr "Acima no centro"
+
+msgid "Top right"
+msgstr "Acima à direita"
+
+msgid "Bottom left"
+msgstr "Abaixo à esquerda"
+
+msgid "Bottom center"
+msgstr "Abaixo no centro"
+
+msgid "Bottom right"
+msgstr "Abaixo à direita"
+
+msgid "NEXT EPISODE"
+msgstr "PRÓXIMO EPISÓDIO"
+
+msgid "Play now"
+msgstr "Reproduzir agora"
+
+msgid "Not now"
+msgstr "Agora não"
+
+msgid "Starts in %s"
+msgstr "Começa em %s"
+
+msgid "Next episode pop-up"
+msgstr "Aviso do próximo episódio"
+
+msgid "Last chapter"
+msgstr "Último capítulo"
+
+msgid "Fixed time before the end"
+msgstr "Tempo fixo antes do fim"
+
+msgid "Time before the end"
+msgstr "Tempo antes do fim"
+
+msgid "Start the next episode by itself"
+msgstr "Iniciar sozinho o próximo episódio"
+
+msgid "Show the last episode in the app"
+msgstr "Mostrar o último episódio no app"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: quando o próximo episódio é oferecido; Último capítulo: assim que começa. Desligado: também não inicia sozinho"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Para o tempo fixo, e para arquivos sem um último capítulo de até 2 minutos"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: quando o player fecha após outro episódio, o app abre a página desse episódio"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "O próximo episódio começa quando este termina, a menos que você escolha Agora não; desligado: espera a sua escolha"
+
+msgid "Subtitle options"
+msgstr "Opções de legendas"
+
+msgid "Renderer"
+msgstr "Renderizador"
+
+msgid "Subtitle renderer"
+msgstr "Renderizador de legendas"
+
+msgid "Use this style with XySubFilter"
+msgstr "Usar este estilo com o XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "O estilo das legendas só vale para o renderizador interno"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "O XySubFilter tem um estilo próprio; a opção abaixo lhe dá este"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Para legendas de texto sem estilo próprio; desligado, volta o estilo próprio do XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "O XySubFilter mostrará o novo estilo quando o arquivo for reaberto"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "O VSFilter desenha no vídeo: filmes HDR perdem as cores e baixas resoluções ficam com legendas borradas"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "O VSFilter não mostra cores HDR: use Interno ou XySubFilter (Configurações > Legendas)"
+
+msgid "No subtitles are shown"
+msgstr "Nenhuma legenda é mostrada"
+
+msgid "The subtitle renderer is set to None"
+msgstr "O renderizador de legendas está em Nenhum"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "O renderizador de legendas escolhido não está instalado"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Usar o renderizador de legendas interno"
+
+msgid "Menu area"
+msgstr "Área dos menus"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (como o madVR)"
+
+msgid "Whole screen"
+msgstr "Tela inteira"
+
+msgid "Inside the picture"
+msgstr "Dentro da imagem"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Para telas com máscara. Auto: onde o madVR coloca as próprias mensagens. Dentro da imagem: nunca nas barras pretas"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Escolhe os nits alvo por cena; mais alto = mais contraste nas altas luzes, mas imagem mais escura, mais baixo = mais clara"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Limita o alvo dinâmico; valor inicial: luminância máxima da tela / nits alvo dinâmicos (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Embaixo"
+
+msgid "One card at a time"
+msgstr "Um cartão por vez"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Na hora: qualquer movimento do mouse mostra a barra. Embaixo: só onde fica a barra"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Para cima em pausa: ligado, o cartão de informações substitui o de pausa; desligado, os dois aparecem"
+
+msgid "Show it above the control bar"
+msgstr "Mostrar acima da barra de controle"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "O aviso do próximo episódio fica enquanto a barra aparece; desligado: volta quando a barra some"
+
+msgid "Control bar opens on"
+msgstr "A barra abre em"
+
+msgid "Play button"
+msgstr "Botão de reprodução"
+
+msgid "Seek line"
+msgstr "Linha de busca"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "O que fica selecionado quando a tecla dela (Para baixo) abre a barra"

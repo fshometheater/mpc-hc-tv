@@ -4892,3 +4892,273 @@ msgstr "Spatie"
 
 msgid "Delete"
 msgstr "Verwijderen"
+
+msgid "Internal"
+msgstr "Intern"
+
+msgid "Up (paused)"
+msgstr "Omhoog (pauze)"
+
+msgid "OK to set"
+msgstr "OK om in te stellen"
+
+msgid "set"
+msgstr "instellen"
+
+msgid "Nothing to show"
+msgstr "Niets om te tonen"
+
+msgid "Info card"
+msgstr "Infokaart"
+
+msgid "While paused"
+msgstr "Tijdens pauze"
+
+msgid "When a file starts"
+msgstr "Als een bestand start"
+
+msgid "Vertical"
+msgstr "Verticaal"
+
+msgid "Horizontal"
+msgstr "Horizontaal"
+
+msgid "Width"
+msgstr "Breedte"
+
+msgid "Move left / right"
+msgstr "Naar links / rechts"
+
+msgid "Move up / down"
+msgstr "Omhoog / omlaag"
+
+msgid "Center"
+msgstr "Midden"
+
+msgid "Wide"
+msgstr "Breed"
+
+msgid "Narrow"
+msgstr "Smal"
+
+msgid "Show the info card"
+msgstr "Infokaart tonen"
+
+msgid "Show the pause card"
+msgstr "Pauzekaart tonen"
+
+msgid "Only paused"
+msgstr "Alleen bij pauze"
+
+msgid "Also playing"
+msgstr "Ook bij afspelen"
+
+msgid "Show it for"
+msgstr "Tonen gedurende"
+
+msgid "Show it after"
+msgstr "Tonen na"
+
+msgid "How long the card stays"
+msgstr "Hoe lang de kaart blijft staan"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Hoe lang pauze (zonder toets) voordat de kaart verschijnt"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Een kaart met titel, resolutie, HDR en geluid bij de start"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "De kaart met ook de tijd en eindtijd, na een tijdje pauze"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Toont de kaart op het beeld: wijzig direct zichtbaar de plek en de inhoud"
+
+msgid "Position and content"
+msgstr "Positie en inhoud"
+
+msgid "Long title on two lines"
+msgstr "Lange titel op twee regels"
+
+msgid "Colorful tags"
+msgstr "Gekleurde labels"
+
+msgid "HDR format"
+msgstr "HDR-formaat"
+
+msgid "Video format"
+msgstr "Videoformaat"
+
+msgid "Chroma and bit depth"
+msgstr "Chroma en bitdiepte"
+
+msgid "Sound format"
+msgstr "Geluidsformaat"
+
+msgid "Audio language"
+msgstr "Audiotaal"
+
+msgid "%d px left"
+msgstr "%d px links"
+
+msgid "%d px right"
+msgstr "%d px rechts"
+
+msgid "%d px up"
+msgstr "%d px omhoog"
+
+msgid "%d px down"
+msgstr "%d px omlaag"
+
+msgid "Top left"
+msgstr "Linksboven"
+
+msgid "Top center"
+msgstr "Middenboven"
+
+msgid "Top right"
+msgstr "Rechtsboven"
+
+msgid "Bottom left"
+msgstr "Linksonder"
+
+msgid "Bottom center"
+msgstr "Middenonder"
+
+msgid "Bottom right"
+msgstr "Rechtsonder"
+
+msgid "NEXT EPISODE"
+msgstr "VOLGENDE AFLEVERING"
+
+msgid "Play now"
+msgstr "Nu afspelen"
+
+msgid "Not now"
+msgstr "Niet nu"
+
+msgid "Starts in %s"
+msgstr "Start over %s"
+
+msgid "Next episode pop-up"
+msgstr "Melding volgende aflevering"
+
+msgid "Last chapter"
+msgstr "Laatste hoofdstuk"
+
+msgid "Fixed time before the end"
+msgstr "Vaste tijd voor het einde"
+
+msgid "Time before the end"
+msgstr "Tijd voor het einde"
+
+msgid "Start the next episode by itself"
+msgstr "Volgende aflevering vanzelf starten"
+
+msgid "Show the last episode in the app"
+msgstr "Laatste aflevering tonen in de app"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: wanneer de volgende aflevering wordt aangeboden; Laatste hoofdstuk: zodra het begint. Uit: hij start ook niet vanzelf"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Voor de vaste tijd, en voor bestanden zonder laatste hoofdstuk van hooguit 2 minuten"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: sluit de speler na een andere aflevering, dan opent de app de pagina daarvan"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "De volgende aflevering start als deze eindigt, tenzij u Niet nu kiest; uit: hij wacht op uw keuze"
+
+msgid "Subtitle options"
+msgstr "Ondertitelopties"
+
+msgid "Renderer"
+msgstr "Renderer"
+
+msgid "Subtitle renderer"
+msgstr "Ondertitelrenderer"
+
+msgid "Use this style with XySubFilter"
+msgstr "Deze stijl gebruiken met XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "De ondertitelstijl geldt alleen voor de interne renderer"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter heeft een eigen stijl; de schakelaar hieronder geeft het deze"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Voor tekstondertitels zonder eigen stijl; uit zet de eigen stijl van XySubFilter terug"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter toont de nieuwe stijl als het bestand opnieuw wordt geopend"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter tekent in de video: HDR-films verliezen hun kleuren en lage resoluties krijgen wazige ondertitels"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter kan geen HDR-kleuren tonen: gebruik Intern of XySubFilter (Instellingen > Ondertitels)"
+
+msgid "No subtitles are shown"
+msgstr "Er worden geen ondertitels getoond"
+
+msgid "The subtitle renderer is set to None"
+msgstr "De ondertitelrenderer staat op Geen"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "De gekozen ondertitelrenderer is niet geïnstalleerd"
+
+msgid "Use the internal subtitle renderer"
+msgstr "De interne ondertitelrenderer gebruiken"
+
+msgid "Menu area"
+msgstr "Menugebied"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (zoals madVR)"
+
+msgid "Whole screen"
+msgstr "Hele scherm"
+
+msgid "Inside the picture"
+msgstr "Binnen het beeld"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Voor schermmaskering. Auto: waar madVR zijn eigen meldingen zet. Binnen het beeld: nooit op zwarte balken"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Kiest de doel-nits per scène; hoger = meer contrast in lichte delen maar een donkerder beeld, lager = helderder"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Begrenst het dynamische doel; beginwaarde: piekhelderheid van het scherm / dynamische doel-nits (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Onderaan"
+
+msgid "One card at a time"
+msgstr "Eén kaart tegelijk"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Meteen: elke muisbeweging toont de balk. Onderaan: alleen waar de balk is"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Omhoog tijdens pauze: aan: de infokaart vervangt de pauzekaart; uit: beide zijn te zien"
+
+msgid "Show it above the control bar"
+msgstr "Boven de bedieningsbalk tonen"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "De melding blijft staan zolang de balk te zien is; uit: ze komt terug zodra de balk verdwijnt"
+
+msgid "Control bar opens on"
+msgstr "Balk opent op"
+
+msgid "Play button"
+msgstr "Afspeelknop"
+
+msgid "Seek line"
+msgstr "Zoekbalk"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Wat geselecteerd is als de toets (Omlaag) de balk opent"

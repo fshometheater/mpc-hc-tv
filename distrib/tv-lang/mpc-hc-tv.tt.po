@@ -4892,3 +4892,273 @@ msgstr "Буш ара"
 
 msgid "Delete"
 msgstr "Бетерү"
+
+msgid "Internal"
+msgstr "Эчке"
+
+msgid "Up (paused)"
+msgstr "Өскә (пауза)"
+
+msgid "OK to set"
+msgstr "OK: көйләү"
+
+msgid "set"
+msgstr "көйләү"
+
+msgid "Nothing to show"
+msgstr "Күрсәтер нәрсә юк"
+
+msgid "Info card"
+msgstr "Мәгълүмат картасы"
+
+msgid "While paused"
+msgstr "Пауза вакытында"
+
+msgid "When a file starts"
+msgstr "Файл башланганда"
+
+msgid "Vertical"
+msgstr "Вертикаль"
+
+msgid "Horizontal"
+msgstr "Горизонталь"
+
+msgid "Width"
+msgstr "Киңлек"
+
+msgid "Move left / right"
+msgstr "Сулга / уңга күчерү"
+
+msgid "Move up / down"
+msgstr "Өскә / аска күчерү"
+
+msgid "Center"
+msgstr "Үзәк"
+
+msgid "Wide"
+msgstr "Киң"
+
+msgid "Narrow"
+msgstr "Тар"
+
+msgid "Show the info card"
+msgstr "Мәгълүмат картасын күрсәтү"
+
+msgid "Show the pause card"
+msgstr "Пауза картасын күрсәтү"
+
+msgid "Only paused"
+msgstr "Паузада гына"
+
+msgid "Also playing"
+msgstr "Уйнатканда да"
+
+msgid "Show it for"
+msgstr "Күрсәтү озынлыгы"
+
+msgid "Show it after"
+msgstr "Моннан соң күрсәтү"
+
+msgid "How long the card stays"
+msgstr "Карта күпме вакыт тора"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Карта күренгәнче (төймәсез) күпме пауза"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Башта исем, ачыклык, HDR һәм тавыш белән карта"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Бераз паузадан соң вакыт һәм бетү вакыты өстәлгән карта"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Картаны сурәт өстендә күрсәтә: урынын һәм эчтәлеген шунда ук үзгәртегез"
+
+msgid "Position and content"
+msgstr "Урын һәм эчтәлек"
+
+msgid "Long title on two lines"
+msgstr "Озын исем ике юлда"
+
+msgid "Colorful tags"
+msgstr "Төсле тамгалар"
+
+msgid "HDR format"
+msgstr "HDR форматы"
+
+msgid "Video format"
+msgstr "Видео форматы"
+
+msgid "Chroma and bit depth"
+msgstr "Төслелек һәм бит тирәнлеге"
+
+msgid "Sound format"
+msgstr "Тавыш форматы"
+
+msgid "Audio language"
+msgstr "Тавыш теле"
+
+msgid "%d px left"
+msgstr "%d px сулга"
+
+msgid "%d px right"
+msgstr "%d px уңга"
+
+msgid "%d px up"
+msgstr "%d px өскә"
+
+msgid "%d px down"
+msgstr "%d px аска"
+
+msgid "Top left"
+msgstr "Өстә сулда"
+
+msgid "Top center"
+msgstr "Өстә үзәктә"
+
+msgid "Top right"
+msgstr "Өстә уңда"
+
+msgid "Bottom left"
+msgstr "Аста сулда"
+
+msgid "Bottom center"
+msgstr "Аста үзәктә"
+
+msgid "Bottom right"
+msgstr "Аста уңда"
+
+msgid "NEXT EPISODE"
+msgstr "КИЛӘСЕ СЕРИЯ"
+
+msgid "Play now"
+msgstr "Хәзер уйнату"
+
+msgid "Not now"
+msgstr "Хәзер түгел"
+
+msgid "Starts in %s"
+msgstr "%s эчендә башлана"
+
+msgid "Next episode pop-up"
+msgstr "Киләсе серия тәрәзәсе"
+
+msgid "Last chapter"
+msgstr "Соңгы бүлек"
+
+msgid "Fixed time before the end"
+msgstr "Ахырга кадәр билгеле вакыт"
+
+msgid "Time before the end"
+msgstr "Ахырга кадәр вакыт"
+
+msgid "Start the next episode by itself"
+msgstr "Киләсе серияне үзе башлау"
+
+msgid "Show the last episode in the app"
+msgstr "Соңгы серияне кушымтада күрсәтү"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: киләсе серия кайчан тәкъдим ителә; Соңгы бүлек: башланганда. Сүнгән: үзе дә башланмый"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Билгеле вакыт өчен һәм 2 минутка кадәр соңгы бүлеге булмаган файллар өчен"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: плеер башка сериядән соң ябылса, кушымта шул серия битен ача"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Хәзер түгел сайланмаса, бу серия беткәч киләсе башлана; сүнгән: сайлавыгызны көтә"
+
+msgid "Subtitle options"
+msgstr "Субтитр көйләүләре"
+
+msgid "Renderer"
+msgstr "Рендерер"
+
+msgid "Subtitle renderer"
+msgstr "Субтитр рендереры"
+
+msgid "Use this style with XySubFilter"
+msgstr "Бу стильне XySubFilter белән куллану"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Субтитр стиле эчке рендерер өчен генә"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter үз стиленә ия; астагы күчергеч аңа моны бирә"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Үз стиле булмаган текст субтитрлар өчен; сүнгәндә XySubFilter үз стилен кайтара"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter яңа стильне файл яңадан ачылгач күрсәтә"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter видеога ясый: HDR фильмнар төсләрен югалта, түбән ачыклыкта субтитрлар тонык"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter HDR төсләрен күрсәтә алмый: Эчке яки XySubFilter сайлагыз (Көйләүләр > Субтитрлар)"
+
+msgid "No subtitles are shown"
+msgstr "Субтитрлар күрсәтелми"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Субтитр рендереры: Юк сайланган"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Сайланган субтитр рендереры урнаштырылмаган"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Эчке субтитр рендерерын куллану"
+
+msgid "Menu area"
+msgstr "Меню өлкәсе"
+
+msgid "Auto (as madVR)"
+msgstr "Авто (madVR кебек)"
+
+msgid "Whole screen"
+msgstr "Бөтен экран"
+
+msgid "Inside the picture"
+msgstr "Сурәт эчендә"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Капланган экраннар өчен. Авто: madVR үз хәбәрләрен куйган урында. Сурәт эчендә: беркайчан да кара полосаларда түгел"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Максат нитларны күренешкә карап сайлый; югарырак = яктыда контраст күбрәк, әмма сурәт караңгырак, түбәнрәк = яктырак"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Динамик максатны чикли; башлангыч кыйммәт: экранның иң югары яктылыгы / динамик максат нитлар (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Аста"
+
+msgid "One card at a time"
+msgstr "Бер вакытта бер карта"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Шунда ук: тычканның һәр хәрәкәте панельне күрсәтә. Аста: панель урнашкан җирдә генә"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Туктатканда Өскә: кабызылган: мәгълүмат картасы туктату картасын алыштыра; сүндерелгән: икесе дә күренә"
+
+msgid "Show it above the control bar"
+msgstr "Идарә панеле өстендә күрсәтү"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Панель күренгәндә киләсе серия тәрәзәсе кала; сүндерелгән: панель югалгач кире кайта"
+
+msgid "Control bar opens on"
+msgstr "Панель ачылган урын"
+
+msgid "Play button"
+msgstr "Уйнату төймәсе"
+
+msgid "Seek line"
+msgstr "Күчерү сызыгы"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Төймәсе (Аска) панельне ачканда нәрсә сайланган"

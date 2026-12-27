@@ -4892,3 +4892,273 @@ msgstr "空格"
 
 msgid "Delete"
 msgstr "删除"
+
+msgid "Internal"
+msgstr "内置"
+
+msgid "Up (paused)"
+msgstr "上（暂停时）"
+
+msgid "OK to set"
+msgstr "按 OK 设置"
+
+msgid "set"
+msgstr "设置"
+
+msgid "Nothing to show"
+msgstr "没有可显示的内容"
+
+msgid "Info card"
+msgstr "信息卡"
+
+msgid "While paused"
+msgstr "暂停时"
+
+msgid "When a file starts"
+msgstr "文件开始时"
+
+msgid "Vertical"
+msgstr "垂直"
+
+msgid "Horizontal"
+msgstr "水平"
+
+msgid "Width"
+msgstr "宽度"
+
+msgid "Move left / right"
+msgstr "左 / 右移动"
+
+msgid "Move up / down"
+msgstr "上 / 下移动"
+
+msgid "Center"
+msgstr "居中"
+
+msgid "Wide"
+msgstr "宽"
+
+msgid "Narrow"
+msgstr "窄"
+
+msgid "Show the info card"
+msgstr "显示信息卡"
+
+msgid "Show the pause card"
+msgstr "显示暂停卡"
+
+msgid "Only paused"
+msgstr "仅暂停时"
+
+msgid "Also playing"
+msgstr "播放时也显示"
+
+msgid "Show it for"
+msgstr "显示时长"
+
+msgid "Show it after"
+msgstr "显示前等待"
+
+msgid "How long the card stays"
+msgstr "信息卡停留多久"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "暂停多久（不按键）后显示信息卡"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "开始时显示标题、分辨率、HDR 和声音的信息卡"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "暂停一会儿后，显示附带时间和结束时间的信息卡"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "在画面上显示信息卡：即时更改位置和内容"
+
+msgid "Position and content"
+msgstr "位置和内容"
+
+msgid "Long title on two lines"
+msgstr "长标题显示为两行"
+
+msgid "Colorful tags"
+msgstr "彩色标签"
+
+msgid "HDR format"
+msgstr "HDR 格式"
+
+msgid "Video format"
+msgstr "视频格式"
+
+msgid "Chroma and bit depth"
+msgstr "色度和位深"
+
+msgid "Sound format"
+msgstr "声音格式"
+
+msgid "Audio language"
+msgstr "音频语言"
+
+msgid "%d px left"
+msgstr "向左 %d px"
+
+msgid "%d px right"
+msgstr "向右 %d px"
+
+msgid "%d px up"
+msgstr "向上 %d px"
+
+msgid "%d px down"
+msgstr "向下 %d px"
+
+msgid "Top left"
+msgstr "左上"
+
+msgid "Top center"
+msgstr "上方居中"
+
+msgid "Top right"
+msgstr "右上"
+
+msgid "Bottom left"
+msgstr "左下"
+
+msgid "Bottom center"
+msgstr "下方居中"
+
+msgid "Bottom right"
+msgstr "右下"
+
+msgid "NEXT EPISODE"
+msgstr "下一集"
+
+msgid "Play now"
+msgstr "立即播放"
+
+msgid "Not now"
+msgstr "暂不"
+
+msgid "Starts in %s"
+msgstr "%s后开始"
+
+msgid "Next episode pop-up"
+msgstr "下一集提示"
+
+msgid "Last chapter"
+msgstr "最后一章"
+
+msgid "Fixed time before the end"
+msgstr "结束前固定时间"
+
+msgid "Time before the end"
+msgstr "结束前的时间"
+
+msgid "Start the next episode by itself"
+msgstr "自动开始下一集"
+
+msgid "Show the last episode in the app"
+msgstr "在应用中显示最后一集"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby：何时提示下一集；最后一章：一开始就提示。关：也不会自动开始"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "用于固定时间，以及没有不超过 2 分钟的最后一章的文件"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin：播放其他集后关闭播放器时，应用会打开那一集的页面"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "本集结束时开始下一集，除非选择“暂不”；关：等待您选择"
+
+msgid "Subtitle options"
+msgstr "字幕选项"
+
+msgid "Renderer"
+msgstr "渲染器"
+
+msgid "Subtitle renderer"
+msgstr "字幕渲染器"
+
+msgid "Use this style with XySubFilter"
+msgstr "XySubFilter 使用此样式"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "字幕样式仅适用于内置渲染器"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter 有自己的样式；下面的开关让它使用此样式"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "用于没有自带样式的文本字幕；关闭后恢复 XySubFilter 自己的样式"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "重新打开文件后，XySubFilter 会显示新样式"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter 直接画进视频：HDR 影片会丢失色彩，低分辨率时字幕模糊"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter 无法显示 HDR 色彩：请使用内置或 XySubFilter（设置 > 字幕）"
+
+msgid "No subtitles are shown"
+msgstr "未显示字幕"
+
+msgid "The subtitle renderer is set to None"
+msgstr "字幕渲染器设为“无”"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "所选的字幕渲染器未安装"
+
+msgid "Use the internal subtitle renderer"
+msgstr "使用内置字幕渲染器"
+
+msgid "Menu area"
+msgstr "菜单区域"
+
+msgid "Auto (as madVR)"
+msgstr "自动（与 madVR 相同）"
+
+msgid "Whole screen"
+msgstr "整个屏幕"
+
+msgid "Inside the picture"
+msgstr "画面内"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "用于幕布遮幅。自动：madVR 显示自身消息的位置。画面内：绝不放在黑边上"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "按场景选择目标尼特；越高 = 高光对比越强但画面越暗，越低 = 越亮"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "限制动态目标；起始值：显示器峰值亮度 / 动态目标尼特 (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "仅在底部"
+
+msgid "One card at a time"
+msgstr "一次只显示一张卡片"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "立即：移动鼠标即显示控制栏。仅在底部：仅在控制栏所在位置"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "暂停时按上键：开启时信息卡片取代暂停卡片；关闭时两张都显示"
+
+msgid "Show it above the control bar"
+msgstr "显示在控制栏上方"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "控制栏显示时，下一集提示仍然保留；关闭：控制栏隐藏后再次出现"
+
+msgid "Control bar opens on"
+msgstr "控制栏打开时选中"
+
+msgid "Play button"
+msgstr "播放按钮"
+
+msgid "Seek line"
+msgstr "进度条"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "按其按键（下）打开控制栏时选中的项目"

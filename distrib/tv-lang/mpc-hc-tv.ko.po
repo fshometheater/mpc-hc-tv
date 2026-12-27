@@ -4892,3 +4892,273 @@ msgstr "스페이스"
 
 msgid "Delete"
 msgstr "삭제"
+
+msgid "Internal"
+msgstr "내장"
+
+msgid "Up (paused)"
+msgstr "위 (일시 정지)"
+
+msgid "OK to set"
+msgstr "OK로 설정"
+
+msgid "set"
+msgstr "설정"
+
+msgid "Nothing to show"
+msgstr "표시할 내용 없음"
+
+msgid "Info card"
+msgstr "정보 카드"
+
+msgid "While paused"
+msgstr "일시 정지 중"
+
+msgid "When a file starts"
+msgstr "파일 시작 시"
+
+msgid "Vertical"
+msgstr "세로"
+
+msgid "Horizontal"
+msgstr "가로"
+
+msgid "Width"
+msgstr "너비"
+
+msgid "Move left / right"
+msgstr "왼쪽 / 오른쪽 이동"
+
+msgid "Move up / down"
+msgstr "위 / 아래 이동"
+
+msgid "Center"
+msgstr "가운데"
+
+msgid "Wide"
+msgstr "넓게"
+
+msgid "Narrow"
+msgstr "좁게"
+
+msgid "Show the info card"
+msgstr "정보 카드 표시"
+
+msgid "Show the pause card"
+msgstr "일시 정지 카드 표시"
+
+msgid "Only paused"
+msgstr "일시 정지 중에만"
+
+msgid "Also playing"
+msgstr "재생 중에도"
+
+msgid "Show it for"
+msgstr "표시 시간"
+
+msgid "Show it after"
+msgstr "표시까지 시간"
+
+msgid "How long the card stays"
+msgstr "카드가 표시되는 시간"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "카드가 나타나기까지의 일시 정지 시간(키 입력 없음)"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "시작할 때 제목, 해상도, HDR, 소리를 보여 주는 카드"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "잠시 일시 정지하면 시간과 끝나는 시각을 더해 보여 주는 카드"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "화면 위에 카드를 표시하고 위치와 내용을 바로 바꿉니다"
+
+msgid "Position and content"
+msgstr "위치와 내용"
+
+msgid "Long title on two lines"
+msgstr "긴 제목을 두 줄로"
+
+msgid "Colorful tags"
+msgstr "색깔 태그"
+
+msgid "HDR format"
+msgstr "HDR 형식"
+
+msgid "Video format"
+msgstr "비디오 형식"
+
+msgid "Chroma and bit depth"
+msgstr "크로마와 비트 심도"
+
+msgid "Sound format"
+msgstr "소리 형식"
+
+msgid "Audio language"
+msgstr "오디오 언어"
+
+msgid "%d px left"
+msgstr "왼쪽으로 %d px"
+
+msgid "%d px right"
+msgstr "오른쪽으로 %d px"
+
+msgid "%d px up"
+msgstr "위로 %d px"
+
+msgid "%d px down"
+msgstr "아래로 %d px"
+
+msgid "Top left"
+msgstr "왼쪽 위"
+
+msgid "Top center"
+msgstr "가운데 위"
+
+msgid "Top right"
+msgstr "오른쪽 위"
+
+msgid "Bottom left"
+msgstr "왼쪽 아래"
+
+msgid "Bottom center"
+msgstr "가운데 아래"
+
+msgid "Bottom right"
+msgstr "오른쪽 아래"
+
+msgid "NEXT EPISODE"
+msgstr "다음 화"
+
+msgid "Play now"
+msgstr "지금 재생"
+
+msgid "Not now"
+msgstr "나중에"
+
+msgid "Starts in %s"
+msgstr "%s 후 시작"
+
+msgid "Next episode pop-up"
+msgstr "다음 화 알림 창"
+
+msgid "Last chapter"
+msgstr "마지막 챕터"
+
+msgid "Fixed time before the end"
+msgstr "끝나기 전 고정 시간"
+
+msgid "Time before the end"
+msgstr "끝나기 전 시간"
+
+msgid "Start the next episode by itself"
+msgstr "다음 화 자동 시작"
+
+msgid "Show the last episode in the app"
+msgstr "앱에서 마지막 화 표시"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: 다음 화를 제안하는 시점. 마지막 챕터: 시작될 때. 끔: 자동으로 시작하지도 않습니다"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "고정 시간용, 그리고 2분 이하의 마지막 챕터가 없는 파일용"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: 다른 화를 본 뒤 플레이어가 닫히면 앱이 그 화의 페이지를 엽니다"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "나중에를 고르지 않으면 이 화가 끝날 때 다음 화가 시작됩니다. 끔: 선택을 기다립니다"
+
+msgid "Subtitle options"
+msgstr "자막 옵션"
+
+msgid "Renderer"
+msgstr "렌더러"
+
+msgid "Subtitle renderer"
+msgstr "자막 렌더러"
+
+msgid "Use this style with XySubFilter"
+msgstr "이 스타일을 XySubFilter에 사용"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "자막 스타일은 내장 렌더러에만 적용됩니다"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter에는 자체 스타일이 있습니다. 아래 스위치로 이 스타일을 적용합니다"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "자체 스타일이 없는 텍스트 자막용. 끄면 XySubFilter의 자체 스타일로 돌아갑니다"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "파일을 다시 열면 XySubFilter에 새 스타일이 표시됩니다"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter는 비디오에 직접 그립니다. HDR 영화는 색을 잃고 낮은 해상도에서는 자막이 흐립니다"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter는 HDR 색을 표시할 수 없습니다. 내장 또는 XySubFilter를 사용하세요 (설정 > 자막)"
+
+msgid "No subtitles are shown"
+msgstr "자막이 표시되지 않습니다"
+
+msgid "The subtitle renderer is set to None"
+msgstr "자막 렌더러가 없음으로 설정되어 있습니다"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "선택한 자막 렌더러가 설치되어 있지 않습니다"
+
+msgid "Use the internal subtitle renderer"
+msgstr "내장 자막 렌더러 사용"
+
+msgid "Menu area"
+msgstr "메뉴 영역"
+
+msgid "Auto (as madVR)"
+msgstr "자동 (madVR처럼)"
+
+msgid "Whole screen"
+msgstr "전체 화면"
+
+msgid "Inside the picture"
+msgstr "영상 안쪽"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "스크린 마스킹용. 자동: madVR이 자체 메시지를 두는 곳. 영상 안쪽: 검은 띠 위에는 절대 두지 않음"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "장면마다 목표 니트를 고릅니다. 높음 = 밝은 부분의 대비가 커지지만 화면이 어두움, 낮음 = 더 밝음"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "동적 목표를 제한합니다. 시작값: 디스플레이 최대 휘도 / 동적 목표 니트 (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "화면 아래쪽에서만"
+
+msgid "One card at a time"
+msgstr "카드 하나씩 표시"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "즉시: 마우스를 움직이면 막대를 표시합니다. 화면 아래쪽에서만: 막대가 있는 위치에서만"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "일시 정지 중 위쪽 키: 켜면 정보 카드가 일시 정지 카드를 대신하고, 끄면 둘 다 표시됩니다"
+
+msgid "Show it above the control bar"
+msgstr "컨트롤 바 위에 표시"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "컨트롤 바가 보이는 동안에도 다음 화 알림 창이 남습니다. 끄면 바가 사라진 뒤 다시 나타납니다"
+
+msgid "Control bar opens on"
+msgstr "컨트롤 바를 열 때 위치"
+
+msgid "Play button"
+msgstr "재생 버튼"
+
+msgid "Seek line"
+msgstr "탐색 줄"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "전용 키(아래쪽)로 바를 열 때 선택되는 항목"

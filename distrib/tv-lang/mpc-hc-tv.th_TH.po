@@ -4892,3 +4892,273 @@ msgstr "เว้นวรรค"
 
 msgid "Delete"
 msgstr "ลบ"
+
+msgid "Internal"
+msgstr "ภายใน"
+
+msgid "Up (paused)"
+msgstr "ขึ้น (หยุดชั่วคราว)"
+
+msgid "OK to set"
+msgstr "กด OK เพื่อตั้ง"
+
+msgid "set"
+msgstr "ตั้ง"
+
+msgid "Nothing to show"
+msgstr "ไม่มีอะไรให้แสดง"
+
+msgid "Info card"
+msgstr "การ์ดข้อมูล"
+
+msgid "While paused"
+msgstr "ขณะหยุดชั่วคราว"
+
+msgid "When a file starts"
+msgstr "เมื่อเริ่มไฟล์"
+
+msgid "Vertical"
+msgstr "แนวตั้ง"
+
+msgid "Horizontal"
+msgstr "แนวนอน"
+
+msgid "Width"
+msgstr "ความกว้าง"
+
+msgid "Move left / right"
+msgstr "เลื่อนซ้าย / ขวา"
+
+msgid "Move up / down"
+msgstr "เลื่อนขึ้น / ลง"
+
+msgid "Center"
+msgstr "กลาง"
+
+msgid "Wide"
+msgstr "กว้าง"
+
+msgid "Narrow"
+msgstr "แคบ"
+
+msgid "Show the info card"
+msgstr "แสดงการ์ดข้อมูล"
+
+msgid "Show the pause card"
+msgstr "แสดงการ์ดหยุดชั่วคราว"
+
+msgid "Only paused"
+msgstr "เฉพาะขณะหยุดชั่วคราว"
+
+msgid "Also playing"
+msgstr "ขณะเล่นด้วย"
+
+msgid "Show it for"
+msgstr "แสดงนาน"
+
+msgid "Show it after"
+msgstr "แสดงหลังจาก"
+
+msgid "How long the card stays"
+msgstr "การ์ดจะค้างอยู่นานเท่าใด"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "หยุดชั่วคราว (โดยไม่กดปุ่ม) นานเท่าใดการ์ดจึงแสดง"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "การ์ดที่มีชื่อ ความละเอียด HDR และเสียงตอนเริ่ม"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "การ์ดที่เพิ่มเวลาและเวลาจบ หลังหยุดชั่วคราวสักพัก"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "แสดงการ์ดบนภาพ: เปลี่ยนตำแหน่งและเนื้อหาได้ทันที"
+
+msgid "Position and content"
+msgstr "ตำแหน่งและเนื้อหา"
+
+msgid "Long title on two lines"
+msgstr "ชื่อยาวแสดงสองบรรทัด"
+
+msgid "Colorful tags"
+msgstr "ป้ายสีสัน"
+
+msgid "HDR format"
+msgstr "รูปแบบ HDR"
+
+msgid "Video format"
+msgstr "รูปแบบวิดีโอ"
+
+msgid "Chroma and bit depth"
+msgstr "โครมาและความลึกบิต"
+
+msgid "Sound format"
+msgstr "รูปแบบเสียง"
+
+msgid "Audio language"
+msgstr "ภาษาเสียง"
+
+msgid "%d px left"
+msgstr "%d px ไปทางซ้าย"
+
+msgid "%d px right"
+msgstr "%d px ไปทางขวา"
+
+msgid "%d px up"
+msgstr "%d px ขึ้น"
+
+msgid "%d px down"
+msgstr "%d px ลง"
+
+msgid "Top left"
+msgstr "บนซ้าย"
+
+msgid "Top center"
+msgstr "บนกลาง"
+
+msgid "Top right"
+msgstr "บนขวา"
+
+msgid "Bottom left"
+msgstr "ล่างซ้าย"
+
+msgid "Bottom center"
+msgstr "ล่างกลาง"
+
+msgid "Bottom right"
+msgstr "ล่างขวา"
+
+msgid "NEXT EPISODE"
+msgstr "ตอนต่อไป"
+
+msgid "Play now"
+msgstr "เล่นเลย"
+
+msgid "Not now"
+msgstr "ยังก่อน"
+
+msgid "Starts in %s"
+msgstr "เริ่มใน %s"
+
+msgid "Next episode pop-up"
+msgstr "กล่องตอนต่อไป"
+
+msgid "Last chapter"
+msgstr "บทสุดท้าย"
+
+msgid "Fixed time before the end"
+msgstr "เวลาคงที่ก่อนจบ"
+
+msgid "Time before the end"
+msgstr "เวลาก่อนจบ"
+
+msgid "Start the next episode by itself"
+msgstr "เริ่มตอนต่อไปเอง"
+
+msgid "Show the last episode in the app"
+msgstr "แสดงตอนล่าสุดในแอป"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: จะเสนอตอนต่อไปเมื่อใด; บทสุดท้าย: ทันทีที่เริ่ม ปิด: จะไม่เริ่มเองด้วย"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "สำหรับเวลาคงที่ และสำหรับไฟล์ที่ไม่มีบทสุดท้ายยาวไม่เกิน 2 นาที"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: เมื่อโปรแกรมเล่นปิดหลังตอนอื่น แอปจะเปิดหน้าของตอนนั้น"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "ตอนต่อไปเริ่มเมื่อตอนนี้จบ เว้นแต่เลือก ยังก่อน; ปิด: รอให้คุณเลือก"
+
+msgid "Subtitle options"
+msgstr "ตัวเลือกคำบรรยาย"
+
+msgid "Renderer"
+msgstr "ตัวแสดงผล"
+
+msgid "Subtitle renderer"
+msgstr "ตัวแสดงผลคำบรรยาย"
+
+msgid "Use this style with XySubFilter"
+msgstr "ใช้สไตล์นี้กับ XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "สไตล์คำบรรยายมีผลกับตัวแสดงผลภายในเท่านั้น"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter มีสไตล์ของตัวเอง; สวิตช์ด้านล่างให้ใช้สไตล์นี้"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "สำหรับคำบรรยายข้อความที่ไม่มีสไตล์ของตัวเอง; ปิดแล้วคืนสไตล์เดิมของ XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter จะแสดงสไตล์ใหม่เมื่อเปิดไฟล์อีกครั้ง"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter วาดลงในวิดีโอ: หนัง HDR จะเสียสี และความละเอียดต่ำจะได้คำบรรยายที่ไม่คมชัด"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter แสดงสี HDR ไม่ได้: ใช้ ภายใน หรือ XySubFilter (การตั้งค่า > คำบรรยาย)"
+
+msgid "No subtitles are shown"
+msgstr "ไม่มีการแสดงคำบรรยาย"
+
+msgid "The subtitle renderer is set to None"
+msgstr "ตัวแสดงผลคำบรรยายตั้งไว้ที่ ไม่มี"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "ตัวแสดงผลคำบรรยายที่เลือกยังไม่ได้ติดตั้ง"
+
+msgid "Use the internal subtitle renderer"
+msgstr "ใช้ตัวแสดงผลคำบรรยายภายใน"
+
+msgid "Menu area"
+msgstr "พื้นที่เมนู"
+
+msgid "Auto (as madVR)"
+msgstr "อัตโนมัติ (ตาม madVR)"
+
+msgid "Whole screen"
+msgstr "ทั้งหน้าจอ"
+
+msgid "Inside the picture"
+msgstr "ภายในภาพ"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "สำหรับจอที่มีการบังขอบ อัตโนมัติ: ตำแหน่งที่ madVR แสดงข้อความของมัน ภายในภาพ: ไม่อยู่บนแถบดำเลย"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "เลือกนิตเป้าหมายตามฉาก; สูงขึ้น = คอนทราสต์ส่วนสว่างมากขึ้นแต่ภาพมืดลง ต่ำลง = สว่างขึ้น"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "จำกัดเป้าหมายแบบไดนามิก; ค่าเริ่มต้น: ความสว่างสูงสุดของจอ / นิตเป้าหมายไดนามิก (120 / 40 = 3.00x)"
+
+msgid "At the bottom"
+msgstr "ที่ด้านล่าง"
+
+msgid "One card at a time"
+msgstr "ครั้งละหนึ่งการ์ด"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "ทันที: ขยับเมาส์ที่ใดก็แสดงแถบ ที่ด้านล่าง: เฉพาะบริเวณที่แถบอยู่"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "ปุ่มขึ้นขณะหยุดชั่วคราว: เปิด: การ์ดข้อมูลแทนที่การ์ดหยุดชั่วคราว ปิด: แสดงทั้งสองการ์ด"
+
+msgid "Show it above the control bar"
+msgstr "แสดงเหนือแถบควบคุม"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "กล่องตอนต่อไปยังคงอยู่ขณะแสดงแถบควบคุม ปิด: จะกลับมาเมื่อแถบซ่อนไป"
+
+msgid "Control bar opens on"
+msgstr "แถบควบคุมเปิดที่"
+
+msgid "Play button"
+msgstr "ปุ่มเล่น"
+
+msgid "Seek line"
+msgstr "เส้นเวลา"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "สิ่งที่ถูกเลือกเมื่อปุ่มของแถบ (ลง) เปิดแถบ"

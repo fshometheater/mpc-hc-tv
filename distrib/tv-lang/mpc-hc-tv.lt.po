@@ -4892,3 +4892,273 @@ msgstr "Tarpas"
 
 msgid "Delete"
 msgstr "Naikinti"
+
+msgid "Internal"
+msgstr "Vidinis"
+
+msgid "Up (paused)"
+msgstr "Aukštyn (pauzė)"
+
+msgid "OK to set"
+msgstr "OK – nustatyti"
+
+msgid "set"
+msgstr "nustatyti"
+
+msgid "Nothing to show"
+msgstr "Nėra ko rodyti"
+
+msgid "Info card"
+msgstr "Informacijos kortelė"
+
+msgid "While paused"
+msgstr "Pauzės metu"
+
+msgid "When a file starts"
+msgstr "Pradedant failą"
+
+msgid "Vertical"
+msgstr "Vertikaliai"
+
+msgid "Horizontal"
+msgstr "Horizontaliai"
+
+msgid "Width"
+msgstr "Plotis"
+
+msgid "Move left / right"
+msgstr "Stumti kairėn / dešinėn"
+
+msgid "Move up / down"
+msgstr "Stumti aukštyn / žemyn"
+
+msgid "Center"
+msgstr "Centras"
+
+msgid "Wide"
+msgstr "Plati"
+
+msgid "Narrow"
+msgstr "Siaura"
+
+msgid "Show the info card"
+msgstr "Rodyti informacijos kortelę"
+
+msgid "Show the pause card"
+msgstr "Rodyti pauzės kortelę"
+
+msgid "Only paused"
+msgstr "Tik per pauzę"
+
+msgid "Also playing"
+msgstr "Ir leidžiant"
+
+msgid "Show it for"
+msgstr "Rodyti trukmę"
+
+msgid "Show it after"
+msgstr "Rodyti po"
+
+msgid "How long the card stays"
+msgstr "Kiek laiko kortelė lieka"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Kokia pauzė (be klavišų), kol pasirodo kortelė"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Kortelė su pavadinimu, raiška, HDR ir garsu pradžioje"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Kortelė, papildyta laiku ir pabaigos laiku, po trumpos pauzės"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Rodo kortelę ant vaizdo: vietą ir turinį keiskite čia pat"
+
+msgid "Position and content"
+msgstr "Vieta ir turinys"
+
+msgid "Long title on two lines"
+msgstr "Ilgas pavadinimas dviem eilutėmis"
+
+msgid "Colorful tags"
+msgstr "Spalvotos žymos"
+
+msgid "HDR format"
+msgstr "HDR formatas"
+
+msgid "Video format"
+msgstr "Vaizdo formatas"
+
+msgid "Chroma and bit depth"
+msgstr "Spalvingumas ir bitų gylis"
+
+msgid "Sound format"
+msgstr "Garso formatas"
+
+msgid "Audio language"
+msgstr "Garso kalba"
+
+msgid "%d px left"
+msgstr "%d px kairėn"
+
+msgid "%d px right"
+msgstr "%d px dešinėn"
+
+msgid "%d px up"
+msgstr "%d px aukštyn"
+
+msgid "%d px down"
+msgstr "%d px žemyn"
+
+msgid "Top left"
+msgstr "Viršuje kairėje"
+
+msgid "Top center"
+msgstr "Viršuje centre"
+
+msgid "Top right"
+msgstr "Viršuje dešinėje"
+
+msgid "Bottom left"
+msgstr "Apačioje kairėje"
+
+msgid "Bottom center"
+msgstr "Apačioje centre"
+
+msgid "Bottom right"
+msgstr "Apačioje dešinėje"
+
+msgid "NEXT EPISODE"
+msgstr "KITA SERIJA"
+
+msgid "Play now"
+msgstr "Leisti dabar"
+
+msgid "Not now"
+msgstr "Ne dabar"
+
+msgid "Starts in %s"
+msgstr "Prasidės po %s"
+
+msgid "Next episode pop-up"
+msgstr "Kitos serijos langelis"
+
+msgid "Last chapter"
+msgstr "Paskutinis skyrius"
+
+msgid "Fixed time before the end"
+msgstr "Pastovus laikas iki pabaigos"
+
+msgid "Time before the end"
+msgstr "Laikas iki pabaigos"
+
+msgid "Start the next episode by itself"
+msgstr "Pačiam paleisti kitą seriją"
+
+msgid "Show the last episode in the app"
+msgstr "Rodyti paskutinę seriją programoje"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: kada siūlyti kitą seriją; Paskutinis skyrius: vos prasidėjus. Išjungta: ji ir pati nepasileis"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Pastoviam laikui ir failams be paskutinio skyriaus, trunkančio iki 2 minučių"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: kai grotuvas užsidaro po kitos serijos, programa atveria tos serijos puslapį"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Kita serija prasideda pasibaigus šiai, nebent pasirinksite Ne dabar; išjungta: laukia jūsų pasirinkimo"
+
+msgid "Subtitle options"
+msgstr "Subtitrų parinktys"
+
+msgid "Renderer"
+msgstr "Atvaizdavimas"
+
+msgid "Subtitle renderer"
+msgstr "Subtitrų atvaizdavimas"
+
+msgid "Use this style with XySubFilter"
+msgstr "Naudoti šį stilių su XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Subtitrų stilius galioja tik vidiniam atvaizdavimui"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter turi savo stilių; jungiklis žemiau suteikia jam šį"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Tekstiniams subtitrams be savo stiliaus; išjungus grąžinamas XySubFilter stilius"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter rodys naują stilių, kai failas bus atvertas iš naujo"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter piešia į vaizdą: HDR filmai praranda spalvas, o esant mažai raiškai subtitrai neryškūs"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter negali rodyti HDR spalvų: naudokite Vidinis arba XySubFilter (Nustatymai > Subtitrai)"
+
+msgid "No subtitles are shown"
+msgstr "Subtitrai nerodomi"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Subtitrų atvaizdavimas nustatytas į Nėra"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Pasirinktas subtitrų atvaizdavimas neįdiegtas"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Naudoti vidinį subtitrų atvaizdavimą"
+
+msgid "Menu area"
+msgstr "Meniu sritis"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (kaip madVR)"
+
+msgid "Whole screen"
+msgstr "Visas ekranas"
+
+msgid "Inside the picture"
+msgstr "Vaizdo viduje"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Maskuotiems ekranams. Auto: ten, kur madVR rodo savo pranešimus. Vaizdo viduje: niekada ant juodų juostų"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Parenka tikslinius nitus scenai; daugiau = didesnis šviesių vietų kontrastas, bet tamsesnis vaizdas, mažiau = šviesesnis"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Riboja dinaminį tikslą; pradinė reikšmė: didžiausias ekrano skaistis / dinaminiai tiksliniai nitai (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Apačioje"
+
+msgid "One card at a time"
+msgstr "Po vieną kortelę"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Iškart: juostą parodo bet koks pelės judesys. Apačioje: tik ten, kur yra juosta"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Aukštyn per pauzę: įjungta: informacijos kortelė pakeičia pauzės kortelę; išjungta: matomos abi"
+
+msgid "Show it above the control bar"
+msgstr "Rodyti virš valdymo juostos"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Kitos serijos langelis lieka, kol rodoma juosta; išjungta: grįžta, kai juosta pasislepia"
+
+msgid "Control bar opens on"
+msgstr "Juosta atsidaro ties"
+
+msgid "Play button"
+msgstr "Leidimo mygtukas"
+
+msgid "Seek line"
+msgstr "Paieškos linija"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Kas pažymėta, kai jos klavišas (Žemyn) atidaro juostą"

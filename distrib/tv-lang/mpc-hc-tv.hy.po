@@ -2859,7 +2859,7 @@ msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Լուսավորում է ստվերների մանրամասները, որոնք դինամիկ տոնային քարտեզագրումը մգացնում է"
 
 msgid "Do shadow recovery only if at least"
-msgstr "Ստվերների վերականգնում միայն, եթե առնվազն"
+msgstr "Ստվերների վերականգնում՝ առնվազն"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
 msgstr "Ստվերների լրիվ վերականգնում միայն, երբ պիքսելների առնվազն այս մասը ավելի մուգ է ներքևի արժեքից"
@@ -4892,3 +4892,273 @@ msgstr "Բացատ"
 
 msgid "Delete"
 msgstr "Ջնջել"
+
+msgid "Internal"
+msgstr "Ներքին"
+
+msgid "Up (paused)"
+msgstr "Վեր (դադար)"
+
+msgid "OK to set"
+msgstr "OK՝ կարգավորել"
+
+msgid "set"
+msgstr "կարգավորել"
+
+msgid "Nothing to show"
+msgstr "Ցուցադրելու բան չկա"
+
+msgid "Info card"
+msgstr "Ինֆոքարտ"
+
+msgid "While paused"
+msgstr "Դադարի ժամանակ"
+
+msgid "When a file starts"
+msgstr "Ֆայլը սկսելիս"
+
+msgid "Vertical"
+msgstr "Ուղղահայաց"
+
+msgid "Horizontal"
+msgstr "Հորիզոնական"
+
+msgid "Width"
+msgstr "Լայնություն"
+
+msgid "Move left / right"
+msgstr "Տեղափոխել ձախ / աջ"
+
+msgid "Move up / down"
+msgstr "Տեղափոխել վեր / վար"
+
+msgid "Center"
+msgstr "Կենտրոն"
+
+msgid "Wide"
+msgstr "Լայն"
+
+msgid "Narrow"
+msgstr "Նեղ"
+
+msgid "Show the info card"
+msgstr "Ինֆոքարտ"
+
+msgid "Show the pause card"
+msgstr "Դադարի քարտ"
+
+msgid "Only paused"
+msgstr "Միայն դադարին"
+
+msgid "Also playing"
+msgstr "Միշտ"
+
+msgid "Show it for"
+msgstr "Ցույց տալու տևողությունը"
+
+msgid "Show it after"
+msgstr "Ցույց տալ սրանից հետո"
+
+msgid "How long the card stays"
+msgstr "Որքան է մնում քարտը"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Որքան դադար (առանց ստեղնի), մինչև քարտը հայտնվի"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Քարտ՝ վերնագրով, կետայնությամբ, HDR-ով և ձայնով սկզբում"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Քարտը՝ լրացված ժամանակով և ավարտի ժամով, որոշ դադարից հետո"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Ցույց է տալիս քարտը պատկերի վրա. փոխեք տեղն ու բովանդակությունն անմիջապես"
+
+msgid "Position and content"
+msgstr "Տեղ և բովանդակություն"
+
+msgid "Long title on two lines"
+msgstr "Երկար վերնագիրը երկու տողով"
+
+msgid "Colorful tags"
+msgstr "Գունավոր պիտակներ"
+
+msgid "HDR format"
+msgstr "HDR ձևաչափ"
+
+msgid "Video format"
+msgstr "Տեսանյութի ձևաչափ"
+
+msgid "Chroma and bit depth"
+msgstr "Գունայնություն և բիթային խորություն"
+
+msgid "Sound format"
+msgstr "Ձայնի ձևաչափ"
+
+msgid "Audio language"
+msgstr "Ձայնի լեզու"
+
+msgid "%d px left"
+msgstr "%d px ձախ"
+
+msgid "%d px right"
+msgstr "%d px աջ"
+
+msgid "%d px up"
+msgstr "%d px վեր"
+
+msgid "%d px down"
+msgstr "%d px վար"
+
+msgid "Top left"
+msgstr "Վերևում ձախ"
+
+msgid "Top center"
+msgstr "Վերևում կենտրոն"
+
+msgid "Top right"
+msgstr "Վերևում աջ"
+
+msgid "Bottom left"
+msgstr "Ներքևում ձախ"
+
+msgid "Bottom center"
+msgstr "Ներքևում կենտրոն"
+
+msgid "Bottom right"
+msgstr "Ներքևում աջ"
+
+msgid "NEXT EPISODE"
+msgstr "ՀԱՋՈՐԴ ՍԵՐԻԱՆ"
+
+msgid "Play now"
+msgstr "Նվագարկել հիմա"
+
+msgid "Not now"
+msgstr "Ոչ հիմա"
+
+msgid "Starts in %s"
+msgstr "Սկսվում է %s-ից"
+
+msgid "Next episode pop-up"
+msgstr "Հաջորդ սերիայի պատուհան"
+
+msgid "Last chapter"
+msgstr "Վերջին գլուխ"
+
+msgid "Fixed time before the end"
+msgstr "Հաստատուն ժամանակ ավարտից առաջ"
+
+msgid "Time before the end"
+msgstr "Ժամանակ ավարտից առաջ"
+
+msgid "Start the next episode by itself"
+msgstr "Ինքնուրույն սկսել հաջորդ սերիան"
+
+msgid "Show the last episode in the app"
+msgstr "Ցույց տալ վերջին սերիան հավելվածում"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby. երբ է առաջարկվում հաջորդ սերիան. Վերջին գլուխ՝ հենց սկսվի։ Անջատված՝ ինքն էլ չի սկսվի"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Հաստատուն ժամանակի և մինչև 2 րոպե տևող վերջին գլուխ չունեցող ֆայլերի համար"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin. երբ նվագարկիչը փակվում է այլ սերիայից հետո, հավելվածը բացում է այդ սերիայի էջը"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Հաջորդ սերիան սկսվում է այս մեկի ավարտին, եթե չընտրեք Ոչ հիմա. անջատված՝ սպասում է ձեր ընտրությանը"
+
+msgid "Subtitle options"
+msgstr "Ենթագրերի ընտրանքներ"
+
+msgid "Renderer"
+msgstr "Պատկերիչ"
+
+msgid "Subtitle renderer"
+msgstr "Ենթագրերի պատկերիչ"
+
+msgid "Use this style with XySubFilter"
+msgstr "Կիրառել այս ոճը XySubFilter-ում"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Ենթագրերի ոճը գործում է միայն ներքին պատկերիչի համար"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter-ն ունի իր ոճը. ներքևի անջատիչը տալիս է նրան այս մեկը"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Առանց սեփական ոճի տեքստային ենթագրերի համար. անջատելիս վերադառնում է XySubFilter-ի ոճը"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter-ը նոր ոճը ցույց կտա, երբ ֆայլը նորից բացվի"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter-ը նկարում է տեսանյութի մեջ. HDR ֆիլմերը կորցնում են գույները, իսկ ցածր կետայնության դեպքում ենթագրերը մշուշոտ են"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter-ը չի ցուցադրում HDR գույներ. ընտրեք Ներքին կամ XySubFilter (Կարգավորումներ > Ենթագրեր)"
+
+msgid "No subtitles are shown"
+msgstr "Ենթագրեր չեն ցուցադրվում"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Ենթագրերի պատկերիչը դրված է Ոչ մեկը"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Ընտրված ենթագրերի պատկերիչը տեղադրված չէ"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Օգտագործել ենթագրերի ներքին պատկերիչը"
+
+msgid "Menu area"
+msgstr "Ընտրացանկի տարածք"
+
+msgid "Auto (as madVR)"
+msgstr "Ավտո (ինչպես madVR)"
+
+msgid "Whole screen"
+msgstr "Ամբողջ էկրանը"
+
+msgid "Inside the picture"
+msgstr "Պատկերի ներսում"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Դիմակավորված էկրանների համար։ Ավտո՝ որտեղ madVR-ը դնում է իր հաղորդագրությունները։ Պատկերի ներսում՝ երբեք սև գոտիների վրա"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Ընտրում է թիրախային նիթերն ըստ տեսարանի. բարձր = ավելի շատ ցայտունություն լուսավոր մասերում, բայց մութ պատկեր, ցածր = ավելի լուսավոր"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Սահմանափակում է դինամիկ թիրախը. մեկնարկային արժեք՝ էկրանի առավելագույն պայծառություն / դինամիկ թիրախային նիթեր (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Ներքևում"
+
+msgid "One card at a time"
+msgstr "Մեկական քարտ"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Անմիջապես՝ մկնիկի ցանկացած շարժում ցույց է տալիս վահանակը։ Ներքևում՝ միայն վահանակի տեղում"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Վերև՝ դադարի ժամանակ. միացված՝ ինֆոքարտը փոխարինում է դադարի քարտին, անջատված՝ երևում են երկուսն էլ"
+
+msgid "Show it above the control bar"
+msgstr "Ցույց տալ վահանակի վերևում"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Հաջորդ սերիայի պատուհանը մնում է, քանի դեռ վահանակը երևում է. անջատված՝ վերադառնում է, երբ վահանակը թաքնվի"
+
+msgid "Control bar opens on"
+msgstr "Վահանակը բացվում է"
+
+msgid "Play button"
+msgstr "Նվագարկման կոճակ"
+
+msgid "Seek line"
+msgstr "Որոնման գիծ"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Ինչն է ընտրված, երբ իր ստեղնը (Ներքև) բացում է վահանակը"

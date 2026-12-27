@@ -4892,3 +4892,273 @@ msgstr "Espai"
 
 msgid "Delete"
 msgstr "Suprimeix"
+
+msgid "Internal"
+msgstr "Intern"
+
+msgid "Up (paused)"
+msgstr "Amunt (en pausa)"
+
+msgid "OK to set"
+msgstr "OK per ajustar"
+
+msgid "set"
+msgstr "ajusta"
+
+msgid "Nothing to show"
+msgstr "Res a mostrar"
+
+msgid "Info card"
+msgstr "Fitxa d'informació"
+
+msgid "While paused"
+msgstr "En pausa"
+
+msgid "When a file starts"
+msgstr "En començar un fitxer"
+
+msgid "Vertical"
+msgstr "Vertical"
+
+msgid "Horizontal"
+msgstr "Horitzontal"
+
+msgid "Width"
+msgstr "Amplada"
+
+msgid "Move left / right"
+msgstr "Mou a l'esquerra / dreta"
+
+msgid "Move up / down"
+msgstr "Mou amunt / avall"
+
+msgid "Center"
+msgstr "Centre"
+
+msgid "Wide"
+msgstr "Ampla"
+
+msgid "Narrow"
+msgstr "Estreta"
+
+msgid "Show the info card"
+msgstr "Fitxa d'informació"
+
+msgid "Show the pause card"
+msgstr "Fitxa de pausa"
+
+msgid "Only paused"
+msgstr "Només en pausa"
+
+msgid "Also playing"
+msgstr "Sempre"
+
+msgid "Show it for"
+msgstr "Mostra durant"
+
+msgid "Show it after"
+msgstr "Mostra després de"
+
+msgid "How long the card stays"
+msgstr "Quant de temps es queda la fitxa"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Temps en pausa (sense tecles) fins que surt la fitxa"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Una fitxa amb el títol, la resolució, l'HDR i el so en començar"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "La fitxa amb el temps i l'hora de final, després d'una estona en pausa"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Mostra la fitxa sobre la imatge: canvieu-ne el lloc i el contingut a l'instant"
+
+msgid "Position and content"
+msgstr "Posició i contingut"
+
+msgid "Long title on two lines"
+msgstr "Títol llarg en dues línies"
+
+msgid "Colorful tags"
+msgstr "Etiquetes de colors"
+
+msgid "HDR format"
+msgstr "Format HDR"
+
+msgid "Video format"
+msgstr "Format de vídeo"
+
+msgid "Chroma and bit depth"
+msgstr "Croma i profunditat de bits"
+
+msgid "Sound format"
+msgstr "Format de so"
+
+msgid "Audio language"
+msgstr "Idioma de l'àudio"
+
+msgid "%d px left"
+msgstr "%d px a l'esquerra"
+
+msgid "%d px right"
+msgstr "%d px a la dreta"
+
+msgid "%d px up"
+msgstr "%d px amunt"
+
+msgid "%d px down"
+msgstr "%d px avall"
+
+msgid "Top left"
+msgstr "Dalt a l'esquerra"
+
+msgid "Top center"
+msgstr "Dalt al centre"
+
+msgid "Top right"
+msgstr "Dalt a la dreta"
+
+msgid "Bottom left"
+msgstr "Baix a l'esquerra"
+
+msgid "Bottom center"
+msgstr "Baix al centre"
+
+msgid "Bottom right"
+msgstr "Baix a la dreta"
+
+msgid "NEXT EPISODE"
+msgstr "EPISODI SEGÜENT"
+
+msgid "Play now"
+msgstr "Reprodueix ara"
+
+msgid "Not now"
+msgstr "Ara no"
+
+msgid "Starts in %s"
+msgstr "Comença d'aquí a %s"
+
+msgid "Next episode pop-up"
+msgstr "Avís de l'episodi següent"
+
+msgid "Last chapter"
+msgstr "Últim capítol"
+
+msgid "Fixed time before the end"
+msgstr "Temps fix abans del final"
+
+msgid "Time before the end"
+msgstr "Temps abans del final"
+
+msgid "Start the next episode by itself"
+msgstr "Inicia sol l'episodi següent"
+
+msgid "Show the last episode in the app"
+msgstr "Mostra l'últim episodi a l'app"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: quan s'ofereix l'episodi següent; Últim capítol: quan comença. Desactivat: tampoc s'inicia sol"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Per al temps fix, i per a fitxers sense un últim capítol de 2 minuts com a màxim"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: si el reproductor es tanca després d'un altre episodi, l'app obre la pàgina d'aquell episodi"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "L'episodi següent comença quan acaba aquest, tret que trieu Ara no; desactivat: espera la vostra tria"
+
+msgid "Subtitle options"
+msgstr "Opcions de subtítols"
+
+msgid "Renderer"
+msgstr "Renderitzador"
+
+msgid "Subtitle renderer"
+msgstr "Renderitzador de subtítols"
+
+msgid "Use this style with XySubFilter"
+msgstr "Usa aquest estil amb XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "L'estil dels subtítols només val per al renderitzador intern"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter té el seu propi estil; l'opció de sota li dona aquest"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Per a subtítols de text sense estil propi; en desactivar-ho torna l'estil propi de XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter mostrarà l'estil nou quan es torni a obrir el fitxer"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter dibuixa dins del vídeo: les pel·lícules HDR perden els colors i amb poca resolució els subtítols surten borrosos"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter no pot mostrar colors HDR: useu Intern o XySubFilter (Configuració > Subtítols)"
+
+msgid "No subtitles are shown"
+msgstr "No es mostra cap subtítol"
+
+msgid "The subtitle renderer is set to None"
+msgstr "El renderitzador de subtítols està en Cap"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "El renderitzador de subtítols triat no està instal·lat"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Usa el renderitzador de subtítols intern"
+
+msgid "Menu area"
+msgstr "Zona dels menús"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (com madVR)"
+
+msgid "Whole screen"
+msgstr "Tota la pantalla"
+
+msgid "Inside the picture"
+msgstr "Dins de la imatge"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Per a pantalles emmascarades. Auto: on madVR posa els seus missatges. Dins de la imatge: mai sobre les barres negres"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Tria els nits objectiu per escena; més alt = més contrast a les llums però imatge més fosca, més baix = més clara"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Limita l'objectiu dinàmic; valor inicial: luminància màxima de la pantalla / nits objectiu dinàmics (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "A baix"
+
+msgid "One card at a time"
+msgstr "Una sola fitxa alhora"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Immediatament: qualsevol moviment del ratolí mostra la barra. A baix: només on hi ha la barra"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Amunt en pausa: activat, la fitxa d'informació substitueix la de pausa; desactivat, es veuen totes dues"
+
+msgid "Show it above the control bar"
+msgstr "Mostra'l sobre la barra de control"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "L'avís de l'episodi següent es manté mentre es veu la barra; desactivat: torna quan la barra s'amaga"
+
+msgid "Control bar opens on"
+msgstr "La barra s'obre a"
+
+msgid "Play button"
+msgstr "Botó de reproducció"
+
+msgid "Seek line"
+msgstr "Línia de cerca"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Què queda seleccionat quan la seva tecla (Avall) obre la barra"

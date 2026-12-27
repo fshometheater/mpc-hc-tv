@@ -4892,3 +4892,273 @@ msgstr "Medzera"
 
 msgid "Delete"
 msgstr "Odstrániť"
+
+msgid "Internal"
+msgstr "Interné"
+
+msgid "Up (paused)"
+msgstr "Hore (pauza)"
+
+msgid "OK to set"
+msgstr "OK na nastavenie"
+
+msgid "set"
+msgstr "nastaviť"
+
+msgid "Nothing to show"
+msgstr "Nie je čo zobraziť"
+
+msgid "Info card"
+msgstr "Informačná karta"
+
+msgid "While paused"
+msgstr "Pri pozastavení"
+
+msgid "When a file starts"
+msgstr "Pri spustení súboru"
+
+msgid "Vertical"
+msgstr "Zvislo"
+
+msgid "Horizontal"
+msgstr "Vodorovne"
+
+msgid "Width"
+msgstr "Šírka"
+
+msgid "Move left / right"
+msgstr "Posunúť vľavo / vpravo"
+
+msgid "Move up / down"
+msgstr "Posunúť hore / dole"
+
+msgid "Center"
+msgstr "V strede"
+
+msgid "Wide"
+msgstr "Široká"
+
+msgid "Narrow"
+msgstr "Úzka"
+
+msgid "Show the info card"
+msgstr "Zobraziť info kartu"
+
+msgid "Show the pause card"
+msgstr "Zobraziť kartu pozastavenia"
+
+msgid "Only paused"
+msgstr "Len pri pauze"
+
+msgid "Also playing"
+msgstr "Vždy"
+
+msgid "Show it for"
+msgstr "Zobraziť počas"
+
+msgid "Show it after"
+msgstr "Zobraziť po"
+
+msgid "How long the card stays"
+msgstr "Ako dlho karta zostane"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Aká dlhá pauza (bez stlačenia klávesu), kým sa karta ukáže"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Karta s názvom, rozlíšením, HDR a zvukom na začiatku"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Karta doplnená o čas a čas konca, po chvíli pozastavenia"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Ukáže kartu na obraze: miesto aj obsah zmeníte priamo pred očami"
+
+msgid "Position and content"
+msgstr "Umiestnenie a obsah"
+
+msgid "Long title on two lines"
+msgstr "Dlhý názov na dva riadky"
+
+msgid "Colorful tags"
+msgstr "Farebné štítky"
+
+msgid "HDR format"
+msgstr "Formát HDR"
+
+msgid "Video format"
+msgstr "Formát videa"
+
+msgid "Chroma and bit depth"
+msgstr "Chroma a bitová hĺbka"
+
+msgid "Sound format"
+msgstr "Formát zvuku"
+
+msgid "Audio language"
+msgstr "Jazyk zvuku"
+
+msgid "%d px left"
+msgstr "%d px vľavo"
+
+msgid "%d px right"
+msgstr "%d px vpravo"
+
+msgid "%d px up"
+msgstr "%d px hore"
+
+msgid "%d px down"
+msgstr "%d px dole"
+
+msgid "Top left"
+msgstr "Vľavo hore"
+
+msgid "Top center"
+msgstr "V strede hore"
+
+msgid "Top right"
+msgstr "Vpravo hore"
+
+msgid "Bottom left"
+msgstr "Vľavo dole"
+
+msgid "Bottom center"
+msgstr "V strede dole"
+
+msgid "Bottom right"
+msgstr "Vpravo dole"
+
+msgid "NEXT EPISODE"
+msgstr "ĎALŠIA EPIZÓDA"
+
+msgid "Play now"
+msgstr "Prehrať hneď"
+
+msgid "Not now"
+msgstr "Teraz nie"
+
+msgid "Starts in %s"
+msgstr "Začne o %s"
+
+msgid "Next episode pop-up"
+msgstr "Ponuka ďalšej epizódy"
+
+msgid "Last chapter"
+msgstr "Posledná kapitola"
+
+msgid "Fixed time before the end"
+msgstr "Pevný čas pred koncom"
+
+msgid "Time before the end"
+msgstr "Čas pred koncom"
+
+msgid "Start the next episode by itself"
+msgstr "Spustiť ďalšiu epizódu samo"
+
+msgid "Show the last episode in the app"
+msgstr "Ukázať poslednú epizódu v aplikácii"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: kedy sa ponúkne ďalšia epizóda; Posledná kapitola: hneď ako začne. Vypnuté: ani sa sama nespustí"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Pre pevný čas a pre súbory bez poslednej kapitoly dlhej najviac 2 minúty"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: keď sa prehrávač zavrie po inej epizóde, aplikácia otvorí stránku tej epizódy"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Ďalšia epizóda začne, keď táto skončí, ak nezvolíte Teraz nie; vypnuté: čaká na vašu voľbu"
+
+msgid "Subtitle options"
+msgstr "Možnosti titulkov"
+
+msgid "Renderer"
+msgstr "Vykresľovanie"
+
+msgid "Subtitle renderer"
+msgstr "Vykresľovanie titulkov"
+
+msgid "Use this style with XySubFilter"
+msgstr "Použiť tento štýl s XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Štýl titulkov platí len pre interné vykresľovanie"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "XySubFilter má vlastný štýl; prepínač nižšie mu dá tento"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Pre textové titulky bez vlastného štýlu; vypnutie vráti XySubFilter jeho štýl"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter ukáže nový štýl po novom otvorení súboru"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter kreslí do videa: filmy HDR stratia farby a nízke rozlíšenia majú neostré titulky"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter nevie farby HDR: zvoľte Interné alebo XySubFilter (Nastavenia > Titulky)"
+
+msgid "No subtitles are shown"
+msgstr "Nezobrazujú sa žiadne titulky"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Vykresľovanie titulkov je nastavené na Žiadny"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Zvolené vykresľovanie titulkov nie je nainštalované"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Použiť interné vykresľovanie titulkov"
+
+msgid "Menu area"
+msgstr "Oblasť ponúk"
+
+msgid "Auto (as madVR)"
+msgstr "Auto (ako madVR)"
+
+msgid "Whole screen"
+msgstr "Celá obrazovka"
+
+msgid "Inside the picture"
+msgstr "Vnútri obrazu"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Pre maskované plátna. Auto: tam, kde madVR ukazuje vlastné správy. Vnútri obrazu: nikdy na čiernych pruhoch"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Volí cieľové nity podľa scény; vyššie = väčší kontrast svetiel, ale tmavší obraz, nižšie = svetlejší"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Obmedzuje dynamický cieľ; východiskový bod: špičkový jas displeja / dynamické cieľové nity (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Dole"
+
+msgid "One card at a time"
+msgstr "Len jedna karta naraz"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Hneď: lištu zobrazí každý pohyb myši. Dole: len v mieste lišty"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Hore pri pauze: zapnuté: infokarta nahradí kartu pauzy; vypnuté: zobrazia sa obe"
+
+msgid "Show it above the control bar"
+msgstr "Zobraziť nad ovládacou lištou"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Ponuka ďalšej epizódy zostane, aj keď vidno lištu; vypnuté: vráti sa, keď sa lišta skryje"
+
+msgid "Control bar opens on"
+msgstr "Lišta sa otvorí na"
+
+msgid "Play button"
+msgstr "Tlačidlo prehrávania"
+
+msgid "Seek line"
+msgstr "Časová os"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Čo je vybraté, keď jej kláves (Dole) otvorí lištu"

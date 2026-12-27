@@ -13417,7 +13417,10 @@ void CTvMenu::RenderPanel()
             const int labelW = TextWidth(hdc, fontRow, row.text);
             if (!tags) {
                 RECT rKeys = { std::min<LONG>(textLeft + labelW + pad * 2, pillLeft - pad), r.top, pillLeft - pad, r.bottom };
-                DrawLine(hdc, fontRow, Mix(textColor, focused ? kFocusColor : kPanelColor, 0.45f), KeyText(action), rKeys, DT_RIGHT);
+                const CStringW keys = KeyText(action);
+                if (TextWidth(hdc, fontRow, keys) <= rKeys.right - rKeys.left) { // (left out when long choices take the room)
+                    DrawLine(hdc, fontRow, Mix(textColor, focused ? kFocusColor : kPanelColor, 0.45f), keys, rKeys, DT_RIGHT);
+                }
             }
             RECT rLabel = { textLeft, r.top, pillLeft - pad, r.bottom };
             DrawLine(hdc, fontRow, textColor, row.text, rLabel, DT_LEFT);

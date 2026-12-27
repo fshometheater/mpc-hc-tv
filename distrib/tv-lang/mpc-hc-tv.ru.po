@@ -2859,7 +2859,7 @@ msgid "Lifts shadow detail that dynamic tone mapping darkens"
 msgstr "Высветляет детали в тенях, которые затемняет динамическая тональная компрессия"
 
 msgid "Do shadow recovery only if at least"
-msgstr "Восстановление теней, только если не менее"
+msgstr "Восстановление теней, если не менее"
 
 msgid "Full shadow recovery only when at least this share of the pixels is darker than below"
 msgstr "Полное восстановление теней, только если не менее этой доли пикселей темнее значения ниже"
@@ -4892,3 +4892,273 @@ msgstr "Пробел"
 
 msgid "Delete"
 msgstr "Удалить"
+
+msgid "Internal"
+msgstr "Встроенный"
+
+msgid "Up (paused)"
+msgstr "Вверх (пауза)"
+
+msgid "OK to set"
+msgstr "OK: настроить"
+
+msgid "set"
+msgstr "настроить"
+
+msgid "Nothing to show"
+msgstr "Нечего показывать"
+
+msgid "Info card"
+msgstr "Инфокарточка"
+
+msgid "While paused"
+msgstr "На паузе"
+
+msgid "When a file starts"
+msgstr "При запуске файла"
+
+msgid "Vertical"
+msgstr "По вертикали"
+
+msgid "Horizontal"
+msgstr "По горизонтали"
+
+msgid "Width"
+msgstr "Ширина"
+
+msgid "Move left / right"
+msgstr "Сдвиг влево / вправо"
+
+msgid "Move up / down"
+msgstr "Сдвиг вверх / вниз"
+
+msgid "Center"
+msgstr "По центру"
+
+msgid "Wide"
+msgstr "Широкая"
+
+msgid "Narrow"
+msgstr "Узкая"
+
+msgid "Show the info card"
+msgstr "Инфокарточка"
+
+msgid "Show the pause card"
+msgstr "Карточка паузы"
+
+msgid "Only paused"
+msgstr "Только на паузе"
+
+msgid "Also playing"
+msgstr "Всегда"
+
+msgid "Show it for"
+msgstr "Показывать в течение"
+
+msgid "Show it after"
+msgstr "Показывать через"
+
+msgid "How long the card stays"
+msgstr "Как долго видна карточка"
+
+msgid "How long paused (without a key) before the card shows"
+msgstr "Сколько длится пауза (без нажатий), прежде чем появится карточка"
+
+msgid "A card with the title, resolution, HDR and sound at the start"
+msgstr "Карточка с названием, разрешением, HDR и звуком в начале"
+
+msgid "The card with the time and end time added, after a while paused"
+msgstr "Карточка, дополненная временем и временем окончания, после недолгой паузы"
+
+msgid "Shows the card on the picture: change where it is and what it shows, live"
+msgstr "Показывает карточку поверх картинки: место и содержимое меняются сразу"
+
+msgid "Position and content"
+msgstr "Место и содержимое"
+
+msgid "Long title on two lines"
+msgstr "Длинное название в две строки"
+
+msgid "Colorful tags"
+msgstr "Цветные метки"
+
+msgid "HDR format"
+msgstr "Формат HDR"
+
+msgid "Video format"
+msgstr "Формат видео"
+
+msgid "Chroma and bit depth"
+msgstr "Цветность и глубина цвета"
+
+msgid "Sound format"
+msgstr "Формат звука"
+
+msgid "Audio language"
+msgstr "Язык звука"
+
+msgid "%d px left"
+msgstr "%d px влево"
+
+msgid "%d px right"
+msgstr "%d px вправо"
+
+msgid "%d px up"
+msgstr "%d px вверх"
+
+msgid "%d px down"
+msgstr "%d px вниз"
+
+msgid "Top left"
+msgstr "Вверху слева"
+
+msgid "Top center"
+msgstr "Вверху по центру"
+
+msgid "Top right"
+msgstr "Вверху справа"
+
+msgid "Bottom left"
+msgstr "Внизу слева"
+
+msgid "Bottom center"
+msgstr "Внизу по центру"
+
+msgid "Bottom right"
+msgstr "Внизу справа"
+
+msgid "NEXT EPISODE"
+msgstr "СЛЕДУЮЩАЯ СЕРИЯ"
+
+msgid "Play now"
+msgstr "Смотреть сейчас"
+
+msgid "Not now"
+msgstr "Не сейчас"
+
+msgid "Starts in %s"
+msgstr "Начнётся через %s"
+
+msgid "Next episode pop-up"
+msgstr "Окно следующей серии"
+
+msgid "Last chapter"
+msgstr "Последняя глава"
+
+msgid "Fixed time before the end"
+msgstr "Фиксированное время до конца"
+
+msgid "Time before the end"
+msgstr "Время до конца"
+
+msgid "Start the next episode by itself"
+msgstr "Запускать следующую серию самому"
+
+msgid "Show the last episode in the app"
+msgstr "Показывать последнюю серию в приложении"
+
+msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
+msgstr "Jellyfin / Emby: когда предлагать следующую серию; Последняя глава: как только начнётся. Выкл.: и сама она не запустится"
+
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Для фиксированного времени и для файлов без последней главы длиной до 2 минут"
+
+msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
+msgstr "Emby / Jellyfin: если плеер закрыт после другой серии, приложение откроет страницу этой серии"
+
+msgid "The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice"
+msgstr "Следующая серия начнётся, когда закончится эта, если не выбрать Не сейчас; выкл.: ждёт вашего выбора"
+
+msgid "Subtitle options"
+msgstr "Параметры субтитров"
+
+msgid "Renderer"
+msgstr "Рендерер"
+
+msgid "Subtitle renderer"
+msgstr "Рендерер субтитров"
+
+msgid "Use this style with XySubFilter"
+msgstr "Применять этот стиль в XySubFilter"
+
+msgid "The subtitle style only applies to the internal renderer"
+msgstr "Стиль субтитров действует только для встроенного рендерера"
+
+msgid "XySubFilter has a style of its own; the switch below gives it this one"
+msgstr "У XySubFilter свой стиль; переключатель ниже задаёт ему этот"
+
+msgid "For text subtitles without a style of their own; off puts XySubFilter's own style back"
+msgstr "Для текстовых субтитров без своего стиля; выкл. возвращает собственный стиль XySubFilter"
+
+msgid "XySubFilter shows the new style when the file is opened again"
+msgstr "XySubFilter покажет новый стиль, когда файл откроется снова"
+
+msgid "VSFilter draws into the video: HDR films lose their colors, and low resolutions get soft subtitles"
+msgstr "VSFilter рисует прямо в видео: фильмы HDR теряют цвета, а при низком разрешении субтитры размыты"
+
+msgid "VSFilter can't show HDR colors: use Internal or XySubFilter (Settings > Subtitles)"
+msgstr "VSFilter не передаёт цвета HDR: выберите Встроенный или XySubFilter (Настройки > Субтитры)"
+
+msgid "No subtitles are shown"
+msgstr "Субтитры не отображаются"
+
+msgid "The subtitle renderer is set to None"
+msgstr "Рендерер субтитров: выбрано Нет"
+
+msgid "The chosen subtitle renderer isn't installed"
+msgstr "Выбранный рендерер субтитров не установлен"
+
+msgid "Use the internal subtitle renderer"
+msgstr "Использовать встроенный рендерер субтитров"
+
+msgid "Menu area"
+msgstr "Область меню"
+
+msgid "Auto (as madVR)"
+msgstr "Авто (как madVR)"
+
+msgid "Whole screen"
+msgstr "Весь экран"
+
+msgid "Inside the picture"
+msgstr "Внутри картинки"
+
+msgid "For screen masking. Auto: where madVR puts its own messages. Inside the picture: never on black bars"
+msgstr "Для экранов с маскированием. Авто: там, где madVR показывает свои сообщения. Внутри картинки: никогда на чёрных полосах"
+
+msgid "Picks the target nits per scene; higher = more highlight contrast but a darker picture, lower = brighter"
+msgstr "Подбирает целевые ниты для сцены; выше = больше контраста в светах, но темнее картинка, ниже = светлее"
+
+msgid "Limits the dynamic target; starting point: display peak luminance / dynamic target nits (120 / 40 = 3.00x)"
+msgstr "Ограничивает динамическую цель; начальное значение: пиковая яркость экрана / динамические целевые ниты (120 / 40 = 3,00x)"
+
+msgid "At the bottom"
+msgstr "Внизу"
+
+msgid "One card at a time"
+msgstr "По одной карточке"
+
+msgid "Right away: any mouse move shows the bar. At the bottom: only where the bar is"
+msgstr "Сразу: любое движение мыши показывает панель. Внизу: только там, где находится панель"
+
+msgid "Up while paused: on, the info card replaces the pause card; off, both show"
+msgstr "Вверх на паузе: вкл.: инфокарточка заменяет карточку паузы; выкл.: видны обе"
+
+msgid "Show it above the control bar"
+msgstr "Показывать над панелью управления"
+
+msgid "The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides"
+msgstr "Окно следующей серии остаётся, пока видна панель; выкл.: возвращается, когда панель исчезнет"
+
+msgid "Control bar opens on"
+msgstr "Панель открывается на"
+
+msgid "Play button"
+msgstr "Кнопка воспроизведения"
+
+msgid "Seek line"
+msgstr "Линия перемотки"
+
+msgid "What is selected when its key (Down) opens the bar"
+msgstr "Что выбрано, когда её клавиша (Вниз) открывает панель"

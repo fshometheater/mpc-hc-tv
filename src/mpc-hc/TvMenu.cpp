@@ -9551,10 +9551,10 @@ void CTvMenu::BuildRowsContent()
                          CTvMode::Get(TvOpt::SubBorderStyle) == 0) ||
                         (opt == TvOpt::SmoothPlayhead && CTvMode::AnimScale() <= 0.0f) || // Animations Off: no glide
                         (opt == TvOpt::SmoothScrub && InstantSeek()) ||                   // jumps at once: no preview
-                        (opt == TvOpt::BarPausePlay && (CTvMode::Get(TvOpt::BarOpensOn) == 0 || !CTvMode::IsOn(TvOpt::ShowOnPause))) || // Play anyway, or no bar
                         (opt == TvOpt::StartInfoSec && !CTvMode::IsOn(TvOpt::StartInfoOn)) ||
                         (opt == TvOpt::PauseScreen && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off (its key still shows it)
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept
+                        (opt == TvOpt::BarPausePlay && (CTvMode::Get(TvOpt::BarOpensOn) == 0 || !CTvMode::IsOn(TvOpt::ShowOnPause))) || // Play anyway, or no bar
                         ((opt == TvOpt::NextAutoPlay || opt == TvOpt::NextPopupSec || opt == TvOpt::NextOverBar) && !CTvMode::IsOn(TvOpt::NextPopup)) || // no pop-up: nothing starts
                         (opt == TvOpt::WrapWhileHeld &&!CTvMode::IsOn(TvOpt::WrapAround)) ||   // no wrapping at all
                         (opt == TvOpt::ShapeSubtitleSize && !CTvMode::IsOn(TvOpt::ShapeSubtitles))) { // the subtitles keep their shape

@@ -12635,22 +12635,48 @@ int CTvMenu::MaxRows() const
     int bandTop = 0, bandBottom = 0;
     SettingsBand(outH, bandTop, bandBottom);
     const int avail = OnSubStylePage() ? outH * 62 / 100 : bandBottom - bandTop;
-    return std::max(4, (avail - 2 * pad - unit - hintH - helpH) / unit);
+    return std::max(2, (avail - 2 * pad - unit - hintH - helpH) / unit);
 }
 
 // Control bar height at this output height (same formula as RenderBar), with the room left below it
 int CTvMenu::BarHeightAt(int outH) const
 {
-    const int unit = std::max(14, static_cast<int>(outH / 22.0f * 0.7f * Scale(TvOpt::BarSizePct)));
+    return BarOwnHeight(outH) + BarRaiseAt(outH);
+}
+
+int CTvMenu::BarUnit(int outH) const
+{
+    const int wanted = std::max(14, static_cast<int>(outH / 22.0f * 0.7f * Scale(TvOpt::BarSizePct)));
+    if (!m_pOsd) {
+        return wanted;
+    }
+    // the buttons' widths as RenderBar has them, in units, and a gap between the left and the right ones
+    const RECT out = GetOutputRect(m_pOsd);
+    const float outW = static_cast<float>(out.right - out.left);
+    float units = m_bBarEdit ? 2.7f : 1.0f; // (editing: the "+")
+    for (const BarItem& it : BarLayout()) {
+        if (it.on && (it.id != BarButton::Chapters || m_bBarEdit || !GetChapters().empty())) {
+            units += it.id == BarButton::Separator ? 0.6f : it.id == BarButton::Volume ? 7.0f : 1.7f;
+        }
+    }
+    return std::max(14, std::min(wanted, static_cast<int>(std::min(outW * 0.95f / units, outW / (units + 2.0f)))));
+}
+
+int CTvMenu::BarOwnHeight(int outH) const
+{
+    const int unit = BarUnit(outH);
     const bool hasChapters = !GetChapters().empty() && m_pMainFrame && m_pMainFrame->GetDur() > 0;
     const int chapterRowH = hasChapters ? unit * 8 / 10 : 0;
     const int labelRowH = CTvMode::IsOn(TvOpt::ButtonLabels) ? unit * 55 / 100 : 0;
-    return unit * 4 + chapterRowH + labelRowH + BarRaiseAt(outH);
+    return unit * 4 + chapterRowH + labelRowH;
 }
 
-int CTvMenu::BarRaiseAt(int outH)
+int CTvMenu::BarRaiseAt(int outH) const
 {
-    return outH * CTvMode::Get(TvOpt::BarRaise) / 100;
+    // a settings page of four rows stays above it (sizes as RenderPanel's)
+    const int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
+    const int room = outH - BarOwnHeight(outH) - outH * 7 / 100 - unit * 72 / 10;
+    return std::clamp(outH * CTvMode::Get(TvOpt::BarRaise) / 100, 0, std::max(0, room));
 }
 
 // Where settings pages may sit: from 5 % below the top to 2 % above the control bar (the bar preview
@@ -12658,7 +12684,7 @@ int CTvMenu::BarRaiseAt(int outH)
 void CTvMenu::SettingsBand(int outH, int& top, int& bottom) const
 {
     top = outH * 5 / 100;
-    bottom = std::max(top + outH / 3, outH - BarHeightAt(outH) - outH * 2 / 100);
+    bottom = std::max(top, outH - BarHeightAt(outH) - outH * 2 / 100);
 }
 
 // Display mode tags: brings m_tagAnims in line with madVR's list (new, removed, moved to another line) and
@@ -14047,7 +14073,7 @@ void CTvMenu::RenderBar(bool preview)
 
     // Layout: bubble space, seek row, button row. Everything scales with the output height,
     // times the "Control bar size" option (100 % = 70 % of the original size, the chosen default look).
-    const int unit = std::max(14, static_cast<int>(outH / 22.0f * 0.7f * Scale(TvOpt::BarSizePct)));
+    const int unit = BarUnit(outH);
     const int pad = unit / 2;
     // Chapters: marks on the seek line, and the chapter name in a small line under it (the bar
     // only grows by that line when the file has chapters).
@@ -14334,7 +14360,8 @@ void CTvMenu::RenderBar(bool preview)
         rightW += b.id == BarButton::Separator ? sepGap : widthOf(b);
     }
     std::vector<std::pair<int, int>> separators; // x of each separator line, its layout index
-    cx = outW - margin - rightW;
+    const int rightX = outW - margin - rightW; // where the right side begins
+    cx = rightX;
     for (const auto& b : right) {
         if (b.id == BarButton::Separator) {
             separators.push_back({ cx + sepGap / 2, b.li });
@@ -14625,9 +14652,9 @@ void CTvMenu::RenderBar(bool preview)
     }
     // Clock and "Ends at", each optional: "21:12  .  Ends at 23:15"
     {
-        CStringW info;
+        CStringW info, clock, ends;
         if (CTvMode::IsOn(TvOpt::ShowClock)) {
-            info = EndsAt(0).Mid(8); // "Ends at " + now -> just the time
+            clock = info = EndsAt(0).Mid(8); // "Ends at " + now -> just the time
         }
         if (dur > 0 && CTvMode::IsOn(TvOpt::ShowEndsAt)) {
             if (!info.IsEmpty()) {
@@ -14635,11 +14662,18 @@ void CTvMenu::RenderBar(bool preview)
                 info += kDotSep;
                 info += L"   ";
             }
-            info += EndsAt(dur - pos);
+            ends = EndsAt(dur - pos);
+            info += ends;
+        }
+        // a clear gap after the last playback button; no room for all of it (a large bar): one of them, or neither
+        RECT rEnds = { endsAtX + unit * 7 / 10, buttonCy - unit / 2, rightX - unit / 2, buttonCy + unit / 2 };
+        for (const CStringW& shorter : { ends, clock, CStringW() }) {
+            if (TextWidth(hdc, fontTime, info) <= rEnds.right - rEnds.left) {
+                break;
+            }
+            info = shorter;
         }
         if (!info.IsEmpty()) {
-            // a clear gap after the last playback button
-            RECT rEnds = { endsAtX + unit * 7 / 10, buttonCy - unit / 2, outW / 2, buttonCy + unit / 2 };
             DrawLine(hdc, fontTime, kDimTextColor, info, rEnds, DT_LEFT);
         }
     }
@@ -15998,7 +16032,8 @@ void CTvMenu::RenderPicker()
     const int panelW = std::min(outW - unit, std::max(unit * 14, outW * 40 / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 100));
     const int panelH = pad + titleH + 3 * rowH + hintH + pad;
     const int panelX = (outW - panelW) / 2;
-    const int panelY = (outH - panelH) / 2;
+    // above the bar, which shows below it for the TV Mode colors
+    const int panelY = m_nPickerTarget == 2 ? (outH - panelH) / 2 : std::max(0, std::min((outH - panelH) / 2, outH - BarHeightAt(outH) - outH * 2 / 100 - panelH));
     m_elemRect = { panelX, panelY, panelX + panelW, panelY + panelH };
     m_hitRowsVisible = 0;
     m_hitButtons.clear();
@@ -17127,7 +17162,8 @@ void CTvMenu::ShowMessage(const CStringW& text, int ms, bool low)
     SelectObject(canvas.DC(), old);
     canvas.ApplyRoundedAlpha(unit / 3, kPanelAlpha, 255);
     HBITMAP hbm = canvas.Detach();
-    m_pOsd->OsdSetBitmap(kMessageOsdName, hbm, nullptr, 0, (outW - w) / 2, low ? outH * 70 / 100 : outH * 4 / 100, false, kZOrder + 2, 0, BITMAP_USER_INTERFACE,
+    const int y = low ? std::max(0, std::min(outH * 70 / 100, outH - BarHeightAt(outH) - outH * 2 / 100 - h)) : outH * 4 / 100;
+    m_pOsd->OsdSetBitmap(kMessageOsdName, hbm, nullptr, 0, (outW - w) / 2, y, false, kZOrder + 2, 0, BITMAP_USER_INTERFACE,
                          nullptr, nullptr, nullptr);
     if (m_hbmMessage) {
         DeleteObject(m_hbmMessage);

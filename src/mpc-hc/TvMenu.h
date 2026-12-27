@@ -851,7 +851,9 @@ private:
     bool m_bSwallowBack = false;         // ...then its remaining repeats are eaten until it's released
     bool ChooseOverlay();                // picks m_pOsd from the TV option and what's playing
     int BarHeightAt(int outH) const;     // from the control bar's top (as RenderBar draws it) down to the bottom edge
-    static int BarRaiseAt(int outH);     // ... how much of that is below it (TvOpt::BarRaise)
+    int BarRaiseAt(int outH) const;      // ... how much of that is below it (TvOpt::BarRaise, as far as a menu still fits above)
+    int BarUnit(int outH) const;         // what the bar's sizes are made of (TvOpt::BarSizePct, as far as its buttons fit side by side)
+    int BarOwnHeight(int outH) const;    // the bar without the room below it
     void SettingsBand(int outH, int& top, int& bottom) const; // where settings pages may sit
     void SwitchOverlay();
     void SwitchInfoKind();               // info panel: video <-> audio

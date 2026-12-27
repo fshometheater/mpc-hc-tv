@@ -30,7 +30,7 @@ enum class TvOpt {
     ShowOnStart,     // show the control bar when playback starts
     ShowOnPause,     // show the control bar when playback is paused
     ShowOnSeek,      // Left/Right during playback shows: 0 the control bar, 1 a small time box, 2 nothing
-    ShowOnMouse,     // moving the mouse over the video shows the control bar
+    ShowOnMouse,     // moving the mouse shows the control bar: 0 no, 1 anywhere, 2 only at the bottom, where the bar is
     StatsButton,     // show the madVR statistics button (Ctrl+J) on the bar
     VideoInfoButton, // show the video info button on the bar
     AudioInfoButton, // show the audio info button on the bar
@@ -110,6 +110,8 @@ enum class TvOpt {
     PauseSound,
     PauseLanguage,
     PauseColorful,
+    BarOpensOn,      // what its key selects on the control bar: 0 play, 1 the seek line, 2 Settings
+    PauseOneCard,    // paused, the info card replaces the pause card (off: both show)
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

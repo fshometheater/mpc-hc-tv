@@ -275,6 +275,8 @@ namespace
     const LPCWSTR kOverlayNames[] = { L"Inside madVR (best for HDR passthrough)", L"Own window (smoothest, any renderer)" };
     const LPCWSTR kTimeNames[] = { L"Duration", L"Remaining" };
     const LPCWSTR kHoldNames[] = { L"Off", L"Slowest", L"Slower", L"Normal", L"Faster", L"Fastest" };
+    const LPCWSTR kBarOpensNames[] = { L"Play button", L"Seek line", L"Settings" };
+    const LPCWSTR kMouseShowNames[] = { L"Off", L"Right away", L"At the bottom" };
     const LPCWSTR kSeekShowNames[] = { L"Control bar", L"Time only", L"Nothing" };
     const LPCWSTR kSeekModeNames[] = { L"After a short pause", L"Right away", L"After OK" }; // 2: the preview waits for OK (Back cancels)
     const LPCWSTR kHoldOkNames[] = { L"Off", L"Opens Info", L"Opens Settings" };
@@ -305,6 +307,10 @@ namespace
                 return pick(kTimeNames, _countof(kTimeNames));
             case TvOpt::HoldSpeedup:
                 return pick(kHoldNames, _countof(kHoldNames));
+            case TvOpt::BarOpensOn:
+                return pick(kBarOpensNames, _countof(kBarOpensNames));
+            case TvOpt::ShowOnMouse:
+                return pick(kMouseShowNames, _countof(kMouseShowNames));
             case TvOpt::ShowOnSeek:
                 return pick(kSeekShowNames, _countof(kSeekShowNames));
             case TvOpt::SeekMode:
@@ -534,7 +540,7 @@ namespace
             { _T("ShowControlsOnPause"), L"Show controls when paused", Fmt::OnOff, 1, { 0, 1 } },
             // Was On/Off ("ShowControlsOnSeek"); now three choices under a new key.
             { _T("SeekDisplay"), L"When seeking, show", Fmt::Named, 0, Range(0, _countof(kSeekShowNames) - 1, 1) },
-            { _T("ShowControlsOnMouse"), L"Show controls on mouse move", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("ShowControlsOnMouse"), L"Show controls on mouse move", Fmt::Named, 1, Range(0, _countof(kMouseShowNames) - 1, 1) },
             { _T("StatsButton"), L"madVR stats button (Ctrl+J)", Fmt::OnOff, 0, { 0, 1 } },
             { _T("VideoInfoButton"), L"Video info button", Fmt::OnOff, 1, { 0, 1 } },
             { _T("AudioInfoButton"), L"Audio info button", Fmt::OnOff, 1, { 0, 1 } },
@@ -630,6 +636,8 @@ namespace
             { _T("PauseCardSound"), L"Sound format", Fmt::OnOff, 0, { 0, 1 } },
             { _T("PauseCardLanguage"), L"Audio language", Fmt::OnOff, 0, { 0, 1 } },
             { _T("PauseCardColorful"), L"Colorful tags", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("BarOpensOn"), L"Control bar opens on", Fmt::Named, 0, Range(0, _countof(kBarOpensNames) - 1, 1) },
+            { _T("PauseOneCard"), L"One card at a time", Fmt::OnOff, 0, { 0, 1 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

@@ -881,16 +881,17 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         return s;
     }
     const OptionSection kOptionSections[] = {
-        // how everything looks (colours, font, sizes, motion, where the overlay is drawn) and how menus behave
-        { L"Appearance", { TvOpt::AccentColour, TvOpt::AccentBrightness, TvOpt::FontFace, TvOpt::BackgroundColour,
-                           TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity, TvOpt::MenuTextPct, TvOpt::BarSizePct, TvOpt::BarRaise, TvOpt::BarFill, TvOpt::MenuArea, TvOpt::LogoChoice, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround,
-                           TvOpt::WrapWhileHeld, TvOpt::HoldSpeedupValues, TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
-          false, false, L"\xE790", { { 0, L"Look" }, { 14, L"Menus" }, { 19, L"Motion and drawing" } } },
-        // when the bar shows and what's on it, then its buttons (show / hide, order)
+        // how everything looks (colours, font, motion, where the overlay is drawn) and how menus look and behave
+        { L"Appearance", { TvOpt::AccentColour, TvOpt::AccentBrightness, TvOpt::FontFace, TvOpt::BackgroundColour, TvOpt::BackgroundOpacity, TvOpt::LogoChoice,
+                           TvOpt::MenuTextPct, TvOpt::MenuArea, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround, TvOpt::WrapWhileHeld, TvOpt::HoldSpeedupValues,
+                           TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
+          false, false, L"\xE790", { { 0, L"Look" }, { 6, L"Menus" }, { 13, L"Motion and drawing" } } },
+        // everything about the bar: when it shows, what's on it, how it looks and where it is, then its buttons (show / hide, order)
         { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::ShowOnMouse, TvOpt::BarHideSec, TvOpt::BarOpensOn, TvOpt::BarPausePlay,
                             TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ClockFormat, TvOpt::ShowEndsAt, TvOpt::ButtonLabels,
+                            TvOpt::BarSizePct, TvOpt::BarRaise, TvOpt::BarFill, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity,
                             TvOpt::HoldOk, TvOpt::SkipBackSec, TvOpt::SkipFwdSec },
-          true, false, L"\xE768", { { 0, L"When it shows" }, { 6, L"What's on it" }, { 11, L"Button actions" } } },
+          true, false, L"\xE768", { { 0, L"When it shows" }, { 6, L"What's on it" }, { 11, L"Look" }, { 17, L"Button actions" } } },
         // the player around the bar: starting, pausing, the end of a file, Back; partly MPC-HC's own settings
         { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen,
                        TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction, TvOpt::ServerReport, TvOpt::ServerResume,

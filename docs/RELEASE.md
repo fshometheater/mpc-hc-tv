@@ -29,9 +29,9 @@ What TV mode adds, in short:
 - **Settings menu** (setup only; what's playing is on the bar's own pages): Video (renderer, madVR,
   LAV Video, shaders), Audio (LAV Audio: bitstreaming, DRC, delay, output formats), TV options,
   Advanced (mouse: MPC-HC options, madVR / LAV settings windows), Desktop Mode.
-- **TV options**: Appearance (accent colour, font, opacity, menu and bar size, key hints, menu
+- **TV options**: Appearance (accent colour, font, opacity, menu size, key hints, menu
   auto-close, animations, where the overlay is drawn), Control bar (when it shows, what's on it, its
-  buttons: show / hide, order, separators you can add / move / remove), Player (resume the last file
+  size, height, opacity and icons, its buttons: show / hide, order, separators you can add / move / remove), Player (resume the last file
   on start, pause screen, Back with nothing open, and MPC-HC's own remember file position, open in
   fullscreen, leave fullscreen at the end and after playback, read and written live), Seeking, Audio and subtitles (including a cut-down subtitle style
   page), Remote keys (assign keys by pressing them; grouped: TV menu, playback, jumps, audio, subtitles,

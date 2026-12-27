@@ -7225,6 +7225,9 @@ bool CTvMenu::HandleBarKey(UINT vk, bool isRepeat)
             } else if (m_nBarRow == 1) {
                 m_nBarRow = 0;
                 Render();
+            } else if (!isRepeat && m_bNextBar) {
+                FinishSeek();
+                ShowNext(m_pMainFrame); // on to the next episode card above
             } else if (!isRepeat) {
                 FinishSeek();
                 if (ArrowAction(4) == kActPass && UpShowsCard()) {
@@ -16181,9 +16184,20 @@ bool CTvMenu::HandleNextKey(UINT vk, bool isRepeat)
         case VK_UP:
         case VK_DOWN:
             if (!isRepeat && m_nextState != NextState::Ended) {
-                m_nBarRow = 1; // the bar; the card is back once it hides
-                m_barButton = BarButton::PlayPause;
+                // the bar, on the seek line right below the card; Down goes on to the button nearest to where it was
+                const int x = (m_hitNext[m_nNextFocus].left + m_hitNext[m_nNextFocus].right) / 2;
                 ShowPage(Page::Bar, 0);
+                m_nBarRow = 0;
+                m_barButton = BarButton::PlayPause;
+                int nearest = INT_MAX;
+                for (const auto& b : m_hitButtons) {
+                    if (abs(b.center.x - x) < nearest) {
+                        nearest = abs(b.center.x - x);
+                        m_barButton = b.id;
+                    }
+                }
+                m_buttonFade.valid = false;
+                Render();
             }
             return true;
         default:

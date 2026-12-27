@@ -854,6 +854,7 @@ private:
     int BarRaiseAt(int outH) const;      // ... how much of that is below it (TvOpt::BarRaise, as far as a menu still fits above)
     int BarUnit(int outH) const;         // what the bar's sizes are made of (TvOpt::BarSizePct, as far as its buttons fit side by side)
     int BarOwnHeight(int outH) const;    // the bar without the room below it
+    bool HasChapters() const;
     void SettingsBand(int outH, int& top, int& bottom) const; // where settings pages may sit
     void SwitchOverlay();
     void SwitchInfoKind();               // info panel: video <-> audio

@@ -12644,6 +12644,11 @@ int CTvMenu::BarHeightAt(int outH) const
     return BarOwnHeight(outH) + BarRaiseAt(outH);
 }
 
+bool CTvMenu::HasChapters() const
+{
+    return m_pMainFrame && m_pMainFrame->m_pCB && m_pMainFrame->m_pCB->ChapGetCount() > 0 && m_pMainFrame->GetDur() > 0;
+}
+
 int CTvMenu::BarUnit(int outH) const
 {
     const int wanted = std::max(14, static_cast<int>(outH / 22.0f * 0.7f * Scale(TvOpt::BarSizePct)));
@@ -12655,7 +12660,7 @@ int CTvMenu::BarUnit(int outH) const
     const float outW = static_cast<float>(out.right - out.left);
     float units = m_bBarEdit ? 2.7f : 1.0f; // (editing: the "+")
     for (const BarItem& it : BarLayout()) {
-        if (it.on && (it.id != BarButton::Chapters || m_bBarEdit || !GetChapters().empty())) {
+        if (it.on && (it.id != BarButton::Chapters || m_bBarEdit || HasChapters())) {
             units += it.id == BarButton::Separator ? 0.6f : it.id == BarButton::Volume ? 7.0f : 1.7f;
         }
     }
@@ -12665,7 +12670,7 @@ int CTvMenu::BarUnit(int outH) const
 int CTvMenu::BarOwnHeight(int outH) const
 {
     const int unit = BarUnit(outH);
-    const bool hasChapters = !GetChapters().empty() && m_pMainFrame && m_pMainFrame->GetDur() > 0;
+    const bool hasChapters = HasChapters();
     const int chapterRowH = hasChapters ? unit * 8 / 10 : 0;
     const int labelRowH = CTvMode::IsOn(TvOpt::ButtonLabels) ? unit * 55 / 100 : 0;
     return unit * 4 + chapterRowH + labelRowH;

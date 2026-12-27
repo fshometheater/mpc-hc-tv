@@ -52,19 +52,33 @@ and web interface are unchanged.
   The jump happens after a short pause, right away, or after OK (Back cancels). Jumps that happen at once
   (right away, the skip buttons) land on a nearby keyframe when MPC-HC's *Fast seek* is on (Options > Tweaks,
   on by default), so the picture shows sooner; chapter starts stay exact.
-- Smooth playhead, chapter snapping, a chapter list, and a pause screen with the title and times.
+- Smooth playhead, chapter snapping and a chapter list.
+- Choose what the bar opens on (play button, seek line or Settings), and whether moving the mouse shows it right away,
+  only at the bottom of the screen, or not at all.
+
+### Info card
+- **When a film starts**, a card shows the title and the key facts (resolution, HDR format, frame rate, bit rate, sound) for
+  a few seconds. For Jellyfin and Emby streams the title is the server's own: series, episode number and episode title.
+- **While paused**, a second card shows the title, the time, the time left and when the film ends.
+- **Up** shows the info card at any time, playing or paused; Up or Back puts it away. Left / Right seek and Down opens the
+  control bar while a card is up.
+- **Position and content** (Settings > Info card) opens a live view over the film: place each card, down to the pixel or by
+  dragging it, and turn each of its parts on or off.
 
 ### Audio and subtitles
 - Track lists with language, title, codec or format, channel layout and default / forced flags; the
   current track is marked and the list opens on it. Subtitles start with "Off" and say whether a track
   is embedded or an external file.
+- The subtitle list works with MPC-HC's internal renderer, VSFilter and XySubFilter, and *Subtitle renderer* (Settings >
+  Subtitles) switches between those that are installed and fit the video renderer.
 - Audio and subtitle delay in the same lists (OK resets to 0).
-- A subtitle style page (font, size, colour or a custom colour, opacity, outline up to 30, shadow, position, distance from the edges)
+- A subtitle options page (font, size, colour or a custom colour, opacity, outline up to 30, shadow, position, distance from the edges)
   with a sample line drawn like the real subtitles, with MPC-HC's own subtitle renderer or libass, and *Override styles* to apply it to styled
   subtitles (such as ASS) too. *Maximum texture resolution* sets how big subtitles are drawn (up to 4K),
   with a choice that matches the display.
 - In 2.39:1 films subtitles work together with madVR's black bar detection: they can sit inside the picture, above the
   black bar, and are as big as in a 16:9 film.
+- Plain text subtitles in XySubFilter can use the same style (*Use this style with XySubFilter*).
 - MPC-HC's own automatic track selection by preferred language is untouched.
 
 ### Info
@@ -87,9 +101,11 @@ and web interface are unchanged.
   font, opens them as a list with the current one marked; Left / Right still step through them in place.
 - **Sliders for ranges**: numbers with many steps (opacity, brightness, sizes, subtitle outline, shadow and
   distance, LAV's DRC level and delay) show a slider on their row, which the mouse can drag or click.
-- **madVR panel**: picture (HDR, image enhancements, scaling refinement, zoom control, smooth motion, trade quality for performance),
-  display (calibration, display modes, frame rate matching) and tools, edited live with a mini view so
-  the picture stays visible. **Every change applies instantly**: there's no Apply button like in madVR's own
+- **madVR panel**: nearly all of madVR's settings, in the same sections and order as its own window: *Devices* (calibration,
+  display modes, color & gamma, HDR, screen config), *Processing* (deinterlacing, artifact removal, image enhancements, zoom
+  control), *Scaling algorithms* (chroma upscaling, image upscaling and downscaling), *Rendering* (general settings, windowed and exclusive
+  mode, stereo 3d, smooth motion, dithering, screenshots, trade quality for performance), *Configuration* (files & folders,
+  keyboard shortcuts) and *Tools*. They are edited live, with a mini view so the picture stays visible. **Every change applies instantly**: there's no Apply button like in madVR's own
   settings window, the picture updates while you change a value. On / off options are switches (OK or a
   click flips them); options with an on / off and a value keep both on one row (the value dimmed while off).
   **Keys:** OK makes a setting active and Left / Right pick its part (mini-view icon, step size, value,
@@ -108,13 +124,16 @@ and web interface are unchanged.
   detection; Curve, Brightness adjustment speed, Dynamic, Sky, HSTM), with a **short help line** for the
   setting in focus. FALL highlight mod and Detail threshold are on / off switches with their value beside
   them.
+- **madVR profiles**: make profile groups, copy, rename, delete and switch profiles, change one without putting it in use, and
+  set shortcuts and command lines, with an on-screen keyboard for names. The madVR pages show the profile madVR has active.
 - **madVR zoom control**: all of madVR's zoom settings, such as black bar detection, cropping, zooming bars away, shifting
   the picture and moving subtitles into it.
 - **madVR screen config**: masked borders, lens memory, and the anamorphic lens with its stretch factor.
 - **Menu shape** (Video page), for anamorphic lenses: the TV menus and the subtitles are squeezed so the lens shows them
   at their right shape. *Auto* follows madVR's lens setting; 1.25, 1.33 and four custom shapes, each with its own key.
-- **Reset a madVR page**: the last row of HDR, Image enhancements, Upscaling refinement, Zoom control, Trade quality, Calibration
-  and Properties puts that page back to madVR's defaults (OK twice), with Undo until you leave the page.
+- **Menu area** (Appearance): the bar, menus and cards stay in the part of the screen that madVR's masked borders leave open
+  (*Auto* or *Whole screen*), or *Inside the picture*, never on the black bars.
+- **Reset a madVR page**: the last row of a page puts it back to madVR's defaults (OK twice), with Undo until you leave the page.
 - **madVR build detection**: the madVR pages recognise which madVR is installed (the 0.92.17 release or
   test build 210) and show that build's own settings; madVR panel > Tools > *madVR build* sets it by hand.
 - **LAV pages**: bitstreaming, DRC, output formats, hardware decoding, RGB levels, deinterlacing.
@@ -141,6 +160,9 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
   watching* and watched status stay right (played to the end = watched).
 - **Tracks**: the audio and subtitle tracks chosen in the app are used when the address or the server
   knows them.
+- **Next episode** (Jellyfin and Emby): near the end of an episode a card offers the next one (*Play now* / *Not now*), and it
+  starts when this one ends. It comes with a last chapter of up to 2 minutes, or at a time you choose before the end, and stays up above
+  the control bar. The Next button goes there too once there are no more chapters. Settings > Player changes it or turns it off.
 - **Access keys stay private**: an address's key or password is never kept in history, recent files,
   Windows' recent items or the saved playlist, and the window title, the OSD and the web interface show it
   as "hidden". The player talks only to the server in the address.
@@ -161,10 +183,10 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
 ### TV options
 - **Look**: accent colour (presets or custom), background colour, menu and bar opacity, icon
   brightness, menu and bar size, font, the logo with no file (MPC-HC, MPC-HC TV or black), animation speed (Off to Slowest).
-- **Control bar**: when it shows (start, pause, mouse), what's on it, the clock (Windows' format, 24-hour or 12-hour), Hold OK, skip distances.
+- **Control bar**: when it shows (start, pause, mouse), what it opens on, what's on it, the clock (Windows' format, 24-hour or 12-hour), Hold OK, skip distances.
 - **Player**: **Resume the last file on start** (started on its own, with no file from a media server,
   Explorer or the command line, the player carries on with the last file if it was stopped part-way),
-  the pause screen, what Back does when nothing is open, and MPC-HC's own *remember file position*,
+  the next episode, what Back does when nothing is open, and MPC-HC's own *remember file position*,
   *open in fullscreen*, *leave fullscreen at the end* and *after playback*, changed from the remote,
   and the media server switches (report playback, resume where the server says).
 - **Seeking**: step, hold speed-up, smooth scrubbing, chapter snapping, MPC-HC's jump distances.
@@ -253,8 +275,9 @@ To open a file with the audio and subtitle tracks the server chose, add:
 | `/audiotrack <n>` | the Nth audio track (1 = the first) |
 | `/subtitletrack <n>` | the Nth subtitle track **inside the file**, in file order (subtitle files next to it are not counted) |
 | `/subtitletrack off` | subtitles off |
+| `/title "<text>"` | the title to show instead of the file name (for episodes, the series and number are added from a file name like S01E02) |
 
-For example `mpc-hc64.exe "movie.mkv" /fullscreen /start 0 /audiotrack 2 /subtitletrack 4`. They apply once
+For example `mpc-hc64.exe "movie.mkv" /fullscreen /start 0 /audiotrack 2 /subtitletrack 4`. The track switches apply once
 the file has opened, override the automatic language-based choice for that file only, and a number that
 is out of range is ignored. They also work when the player is already running and receives the file.
 As with choosing "Off" in the player, `off` turns MPC-HC's subtitles setting off until a track is chosen again.

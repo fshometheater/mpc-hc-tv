@@ -5061,8 +5061,8 @@ msgstr "অ্যাপে শেষ পর্ব দেখান"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby: কখন পরের পর্বের প্রস্তাব আসবে; শেষ অধ্যায়: শুরু হলেই। বন্ধ: নিজে থেকেও শুরু হবে না"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "নির্দিষ্ট সময়ের জন্য, এবং যে ফাইলে সর্বোচ্চ 5 মিনিটের শেষ অধ্যায় নেই"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "নির্দিষ্ট সময়ের জন্য, এবং যে ফাইলে সর্বোচ্চ 2 মিনিটের শেষ অধ্যায় নেই"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin: অন্য পর্বের পর প্লেয়ার বন্ধ হলে অ্যাপ সেই পর্বের পাতা খোলে"

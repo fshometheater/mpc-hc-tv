@@ -5061,8 +5061,8 @@ msgstr "Hiện tập cuối trong ứng dụng"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby: khi nào mời xem tập tiếp theo; Chương cuối: ngay khi bắt đầu. Tắt: cũng không tự bắt đầu"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "Cho thời gian cố định, và cho tệp không có chương cuối dài tối đa 5 phút"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Cho thời gian cố định, và cho tệp không có chương cuối dài tối đa 2 phút"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin: khi trình phát đóng sau một tập khác, ứng dụng mở trang của tập đó"

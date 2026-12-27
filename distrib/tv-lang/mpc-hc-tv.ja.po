@@ -5061,8 +5061,8 @@ msgstr "最後のエピソードをアプリで表示"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby: 次のエピソードを案内する時点。最後のチャプター: その開始時。オフ: 自動でも開始しません"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "一定時間の場合と、5 分以内の最後のチャプターがないファイル用"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "一定時間の場合と、2 分以内の最後のチャプターがないファイル用"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin: 別のエピソードの後にプレーヤーを閉じると、アプリがそのエピソードのページを開きます"

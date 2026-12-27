@@ -5061,8 +5061,8 @@ msgstr "Näytä viimeisin jakso sovelluksessa"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby: milloin seuraavaa jaksoa tarjotaan; Viimeinen kappale: sen alkaessa. Pois: se ei myöskään ala itsestään"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "Kiinteää aikaa varten sekä tiedostoille, joissa ei ole enintään 5 minuutin viimeistä kappaletta"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Kiinteää aikaa varten sekä tiedostoille, joissa ei ole enintään 2 minuutin viimeistä kappaletta"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin: kun soitin suljetaan toisen jakson jälkeen, sovellus avaa sen jakson sivun"

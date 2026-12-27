@@ -5061,8 +5061,8 @@ msgstr "Erakutsi azken atala aplikazioan"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby: noiz eskaintzen den hurrengo atala; Azken kapitulua: hasten denean. Itzalita: ez da bere kabuz hasten ere"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "Denbora finkorako, eta gehienez 5 minutuko azken kapitulurik ez duten fitxategietarako"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Denbora finkorako, eta gehienez 2 minutuko azken kapitulurik ez duten fitxategietarako"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin: erreproduzigailua beste atal baten ondoren ixtean, aplikazioak atal horren orria irekitzen du"

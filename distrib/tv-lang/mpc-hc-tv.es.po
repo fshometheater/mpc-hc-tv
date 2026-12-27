@@ -5061,8 +5061,8 @@ msgstr "Mostrar el último episodio en la app"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby: cuándo se ofrece el siguiente episodio; Último capítulo: en cuanto empieza. No: tampoco se inicia solo"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "Para el tiempo fijo, y para archivos sin un último capítulo de 5 minutos como máximo"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Para el tiempo fijo, y para archivos sin un último capítulo de 2 minutos como máximo"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin: si el reproductor se cierra tras otro episodio, la app abre la página de ese episodio"

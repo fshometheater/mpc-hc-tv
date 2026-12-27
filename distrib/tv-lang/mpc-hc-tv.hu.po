@@ -5061,8 +5061,8 @@ msgstr "Utolsó epizód mutatása az appban"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby: mikor ajánlja fel a következő epizódot; Utolsó fejezet: amint elkezdődik. Ki: magától sem indul el"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "A rögzített időhöz, és legfeljebb 5 perces utolsó fejezet nélküli fájlokhoz"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "A rögzített időhöz, és legfeljebb 2 perces utolsó fejezet nélküli fájlokhoz"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin: ha a lejátszó egy másik epizód után zárul be, az app annak az oldalát nyitja meg"

@@ -5061,8 +5061,8 @@ msgstr "在应用中显示最后一集"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby：何时提示下一集；最后一章：一开始就提示。关：也不会自动开始"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "用于固定时间，以及没有不超过 5 分钟的最后一章的文件"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "用于固定时间，以及没有不超过 2 分钟的最后一章的文件"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin：播放其他集后关闭播放器时，应用会打开那一集的页面"

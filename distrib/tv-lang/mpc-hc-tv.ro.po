@@ -5061,8 +5061,8 @@ msgstr "Arată ultimul episod în aplicație"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby: când este oferit episodul următor; Ultimul capitol: când începe. Oprit: nici nu pornește singur"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "Pentru timpul fix și pentru fișiere fără un ultim capitol de cel mult 5 minute"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Pentru timpul fix și pentru fișiere fără un ultim capitol de cel mult 2 minute"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin: când playerul se închide după alt episod, aplicația deschide pagina acelui episod"

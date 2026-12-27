@@ -5061,8 +5061,8 @@ msgstr "Paparkan episod terakhir dalam aplikasi"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby: bila episod seterusnya ditawarkan; Bab terakhir: sebaik bermula. Mati: ia juga tidak bermula sendiri"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "Untuk masa tetap, dan untuk fail tanpa bab terakhir yang paling lama 5 minit"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Untuk masa tetap, dan untuk fail tanpa bab terakhir yang paling lama 2 minit"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin: apabila pemain ditutup selepas episod lain, aplikasi membuka halaman episod itu"

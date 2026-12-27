@@ -5061,8 +5061,8 @@ msgstr "Соңгы серияне кушымтада күрсәтү"
 msgid "Jellyfin / Emby: when the next episode is offered; Last chapter: as it begins. Off also stops it starting by itself"
 msgstr "Jellyfin / Emby: киләсе серия кайчан тәкъдим ителә; Соңгы бүлек: башланганда. Сүнгән: үзе дә башланмый"
 
-msgid "For the fixed time, and for files without a last chapter of up to 5 minutes"
-msgstr "Билгеле вакыт өчен һәм 5 минутка кадәр соңгы бүлеге булмаган файллар өчен"
+msgid "For the fixed time, and for files without a last chapter of up to 2 minutes"
+msgstr "Билгеле вакыт өчен һәм 2 минутка кадәр соңгы бүлеге булмаган файллар өчен"
 
 msgid "Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page"
 msgstr "Emby / Jellyfin: плеер башка сериядән соң ябылса, кушымта шул серия битен ача"

@@ -645,6 +645,7 @@ private:
     static void CALLBACK OnPauseTimer(HWND hWnd, UINT msg, UINT_PTR id, DWORD time);
     void CheckPauseScreen();             // paused and quiet long enough: show the pause screen
     void ShowPauseCard(bool withTime = true); // now, whatever the option says; withTime: the pause card, else the one of the start
+    void SelectOnBar();                  // what the control bar key selects (BarOpensOn)
     void ShowInfoWhilePaused();          // the info card, next to the pause card or instead of it (PauseOneCard)
     bool m_bCardNow = false;             // the last menu was closed while paused: the pause screen without the wait after a key
     bool MouseShowsBar(CMainFrame* pMainFrame); // where the mouse is, moving it shows the bar (ShowOnMouse)

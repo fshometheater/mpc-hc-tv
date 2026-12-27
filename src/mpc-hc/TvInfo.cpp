@@ -1181,6 +1181,65 @@ void CTvInfo::AddAudioPlayback(CMainFrame* pMainFrame, int level, std::vector<Tv
 
 // A readable title: what the media server calls it, else the file's own title tag (MediaInfo "Title" / "Movie"), else the file name without
 // folders and extension (also for URLs, %20 etc. decoded), never a full path
+namespace
+{
+    CStringW g_launchTitle;                    // given, its file not opened yet
+    CStringW g_launchedTitle, g_launchedPath;  // the file it belongs to
+
+    // An app gives an episode's own name only: "Series . S1 E2 . Name", with the first two from a file name like
+    // "Series.S01E02.1080p.mkv" ("" when it isn't one)
+    CStringW EpisodeFromName(const CStringW& path)
+    {
+        CStringW name = path.Mid(std::max(path.ReverseFind(L'\\'), path.ReverseFind(L'/')) + 1);
+        const int len = name.GetLength();
+        auto digit = [&](int i) { return i < len && name[i] >= L'0' && name[i] <= L'9'; };
+        for (int i = 0; i < len; i++) {
+            if ((name[i] != L'S' && name[i] != L's') || !digit(i + 1) || (i > 0 && IsCharAlphaNumericW(name[i - 1]))) {
+                continue;
+            }
+            int at = i + 1;
+            while (digit(at) && at - i <= 4) {
+                at++;
+            }
+            const int e = at;
+            if (e >= len || (name[e] != L'E' && name[e] != L'e') || !digit(e + 1)) {
+                continue;
+            }
+            CStringW number;
+            number.Format(L"S%d E%d", _wtoi(name.Mid(i + 1, 4)), _wtoi(name.Mid(e + 1, 4)));
+            CStringW series = name.Left(i);
+            if (series.Find(L' ') < 0) { // dots or underscores for the spaces
+                series.Replace(L'.', L' ');
+                series.Replace(L'_', L' ');
+            }
+            series.Trim(L" -._[(");
+            return series.IsEmpty() ? number : series + kDot + number;
+        }
+        return L"";
+    }
+}
+
+void CTvInfo::SetLaunchTitle(CStringW title)
+{
+    for (int i = 0; i < title.GetLength(); i++) {
+        if (title[i] < L' ') {
+            title.SetAt(i, L' ');
+        }
+    }
+    title.Trim();
+    g_launchTitle = title == L"{title}" ? CStringW() : title.Left(300); // (an app that doesn't know {title} passes it as it is)
+}
+
+void CTvInfo::OnOpening(const CStringW& path)
+{
+    if (!g_launchTitle.IsEmpty()) {
+        const CStringW episode = EpisodeFromName(path);
+        g_launchedTitle = episode.IsEmpty() ? g_launchTitle : episode + kDot + g_launchTitle;
+        g_launchedPath = path;
+        g_launchTitle.Empty();
+    }
+}
+
 CStringW CTvInfo::MediaTitle(CMainFrame* pMainFrame)
 {
     CTvMediaServer::Next playing;
@@ -1194,6 +1253,9 @@ CStringW CTvInfo::MediaTitle(CMainFrame* pMainFrame)
         return title;
     }
     const CStringW path = pMainFrame->m_wndPlaylistBar.GetCurFileName();
+    if (!g_launchedTitle.IsEmpty() && path == g_launchedPath) {
+        return g_launchedTitle;
+    }
     if (const MiSnapshot* snap = Snapshot(path)) {
         for (LPCWSTR field : { L"Title", L"Movie" }) {
             CStringW t = snap->general.Get(field);

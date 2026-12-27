@@ -43,7 +43,8 @@
 #include "GPUInfo.h"
 #include "FGFilterLAV.h"
 #include "TvMode.h" // TV MODE
-#include "TvTracks.h" // TV MODE
+#include "TvTracks.h"
+#include "TvInfo.h" // TV MODE
 #include <chrono>
 
 std::map<DWORD, const wmcmd_base*> CAppSettings::CommandIDToWMCMD;
@@ -2867,6 +2868,7 @@ void CAppSettings::ParseCommandLine(std::list<CString>& cmdln)
     cmdlnDVBScan.strOutputPath.Empty();
     cmdlnDVBScan.bSaveChannels = false;
     CTvTracks::ClearLaunchSwitches(); // TV MODE
+    CTvInfo::SetLaunchTitle(_T(""));
 
     auto pos = cmdln.begin();
     while (pos != cmdln.end()) {
@@ -2950,6 +2952,9 @@ void CAppSettings::ParseCommandLine(std::list<CString>& cmdln)
                 bTvMode = true;
             } else if ((sw == _T("audiotrack") || sw == _T("subtitletrack")) && pos != cmdln.end()) { // TV MODE: tracks a media server chose
                 CTvTracks::ParseLaunchSwitch(sw, *pos++);
+            } else if (sw == _T("title") && (pos == cmdln.end() || pos->Left(1) == _T("/"))) { // TV MODE: no title came with it
+            } else if (sw == _T("title")) { // TV MODE: what a media server app calls the file
+                CTvInfo::SetLaunchTitle(*pos++);
             } else if (sw == _T("nofocus")) {
                 nCLSwitches |= CLSW_NOFOCUS;
             } else if (sw == _T("close")) {

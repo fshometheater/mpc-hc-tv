@@ -6988,6 +6988,7 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     m_bMadVrLooked = false;
     m_nextState = NextState::None;
     m_nNextWantedUntil = 0;
+    m_rtNextRefused = m_rtNextNotBefore = 0;
     m_nNextOfferedAt = 0;
     CTvShape::OnMediaLoaded(pMainFrame); // an anamorphic lens: the subtitles' shape too, so from the start
     if (AfxGetAppSettings().bTvMode) {
@@ -7475,7 +7476,7 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             if (hit == 0) {
                 PlayNext(pMainFrame, true);
             } else if (hit == 1) {
-                m_nextState = NextState::Dismissed; // the bar stays
+                RefuseNext(); // the bar stays
                 UpdateNextOverBar();
             }
             return true;
@@ -16095,11 +16096,17 @@ void CTvMenu::OnServerTick(CMainFrame* pMainFrame)
     }
     if (m_nextState == NextState::Dismissed && pos < from - 5 * kSecond) {
         m_nextState = NextState::None; // moved back into the episode: ask again at the end
+        m_rtNextNotBefore = 0;
+    } else if (m_nextState == NextState::Dismissed && pos < m_rtNextRefused - 5 * kSecond) {
+        m_nextState = NextState::None; // back a little: not at once, but when it gets there again
+        m_rtNextNotBefore = std::min(m_rtNextRefused, dur - 10 * kSecond);
+    } else if (pos < from - 5 * kSecond) {
+        m_rtNextNotBefore = 0;
     }
     if (pos < from - 5 * kSecond) {
         m_nNextOfferedAt = 0;
     }
-    if (m_nextState == NextState::None && !m_bOpen && pos >= from && pMainFrame->GetMediaState() == State_Running &&
+    if (m_nextState == NextState::None && !m_bOpen && pos >= std::max(from, m_rtNextNotBefore) && pMainFrame->GetMediaState() == State_Running &&
             NextAvailable(pMainFrame, true)) {
         ShowNext(pMainFrame);
     }
@@ -16173,10 +16180,16 @@ void CTvMenu::PlayNext(CMainFrame* pMainFrame, bool finished)
     pMainFrame->PostMessage(WM_MPC_OPENCURPLAYLIST, 0, 0);
 }
 
+void CTvMenu::RefuseNext()
+{
+    m_rtNextRefused = m_nextState == NextState::Ended ? m_pMainFrame->GetDur() : m_pMainFrame->GetPos();
+    m_nextState = NextState::Dismissed;
+}
+
 void CTvMenu::DismissNext()
 {
     const bool ended = m_nextState == NextState::Ended;
-    m_nextState = NextState::Dismissed;
+    RefuseNext();
     Close();
     if (ended) {
         m_pMainFrame->DoAfterPlaybackEvent(); // what would have happened at the end
@@ -16274,7 +16287,7 @@ bool CTvMenu::NextOverBar()
         return false;
     }
     const REFERENCE_TIME dur = pMF->GetDur(), from = NextFrom(pMF);
-    return dur > 0 && from >= dur / 3 && pMF->GetPos() >= from && NextAvailable(pMF, true);
+    return dur > 0 && from >= dur / 3 && pMF->GetPos() >= std::max(from, m_rtNextNotBefore) && NextAvailable(pMF, true);
 }
 
 void CTvMenu::UpdateNextOverBar()

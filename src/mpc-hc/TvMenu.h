@@ -645,6 +645,9 @@ private:
     static void CALLBACK OnPauseTimer(HWND hWnd, UINT msg, UINT_PTR id, DWORD time);
     void CheckPauseScreen();             // paused and quiet long enough: show the pause screen
     void ShowPauseCard(bool withTime = true); // now, whatever the option says; withTime: the pause card, else the one of the start
+    void ShowInfoWhilePaused();          // the info card, next to the pause card or instead of it (PauseOneCard)
+    bool m_bCardNow = false;             // the last menu was closed while paused: the pause screen without the wait after a key
+    bool MouseShowsBar(CMainFrame* pMainFrame); // where the mouse is, moving it shows the bar (ShowOnMouse)
     void ToggleCard(CMainFrame* pMainFrame, bool withTime); // the "Show the info card" / "Show the pause card" keys; playing: for a moment
     bool m_bPauseTime = true;            // Page::Pause shows the pause card (else the one of the start)
     static bool CardOnUp(bool playingToo = false); // Up shows the info card (Button / key mapping): while paused / while playing too
@@ -795,7 +798,10 @@ private:
     bool m_bStartInfoTime = false;       // ... the pause card, with the time going on
     ULONGLONG m_nStartInfoDrawn = 0;
     ULONGLONG m_nStartInfoFactsAt = 0;   // when the facts were there (0 not yet, 1 from the start)
-    bool m_bStartInfoOverBar = false;    // drawn above the bar
+    int m_nStartInfoOver = 0;            // drawn with: 0 nothing else, 1 the bar (above it), 2 the pause card (clear of it)
+    int StartInfoOver() const;
+    bool m_bStartInfoHeld = false;       // stays with the pause card, until that goes
+    ULONGLONG m_nStartInfoEndAt = 0;     // fades out from here on
     float m_fStartInfoFade = 0.0f;       // as last drawn
     SIZE m_startInfoOut = {};
     CStringW m_strCardTitle, m_strCardLine;

@@ -661,6 +661,7 @@ private:
     bool PauseCardOverBar() const;       // paused, the bar open: the pause card belongs above it (option)
     void ShowCardOverBar(bool atOnce);   // ... there it is, on the start card's layer
     bool m_bBarCard = false;             // that layer has it
+    bool m_bPauseCardAway = false;       // put away with Back or its key: not again in this pause, unless the bar is opened
     bool m_bStartInfoAtOnce = false;     // no fade in: it was up already, on the other layer
     bool m_bCardNow = false;             // the last menu was closed while paused: the pause screen without the wait after a key
     bool MouseShowsBar(CMainFrame* pMainFrame); // where the mouse is, moving it shows the bar (ShowOnMouse)

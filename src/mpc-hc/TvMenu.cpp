@@ -6980,6 +6980,7 @@ void CTvMenu::OnPaused(CMainFrame* pMainFrame)
     m_pMainFrame = pMainFrame;
     m_nLastInput = m_nPausedAt = GetTickCount64(); // the pause screen counts from here
     m_bBarByPause = false;
+    m_bPauseCardAway = false;
     if (pMainFrame->m_bPausedForAutochangeMonitorMode) {
         return; // only while the display changes its mode: it plays on by itself
     }
@@ -7027,7 +7028,7 @@ void CTvMenu::CheckPauseScreen()
     ArmPauseTimer(0); // one shot; armed again below if it has to wait
     CMainFrame* pMF = m_pMainFrame;
     const int delay = PauseScreenMs();
-    if (!AfxGetAppSettings().bTvMode || !pMF || delay <= 0 || pMF->GetLoadState() != MLS::LOADED ||
+    if (!AfxGetAppSettings().bTvMode || !pMF || delay <= 0 || m_bPauseCardAway || pMF->GetLoadState() != MLS::LOADED ||
         pMF->GetMediaState() != State_Paused || (m_bOpen && m_page == Page::Pause && (m_bPauseTime || CTvMode::IsOn(TvOpt::PauseOneCard)))) {
         return;
     }
@@ -7084,6 +7085,9 @@ void CTvMenu::ShowCardOverBar(bool atOnce)
 void CTvMenu::ShowPauseCard(bool withTime)
 {
     m_bPauseTime = withTime;
+    if (withTime) {
+        m_bPauseCardAway = false;
+    }
     if (m_bOpen && m_page == Page::Pause) {
         Render(); // the other of the two cards
         return;
@@ -7189,9 +7193,11 @@ void CTvMenu::ToggleCard(CMainFrame* pMainFrame, bool withTime)
     m_pMainFrame = pMainFrame;
     NoteInput();
     if (m_bOpen && m_page == Page::Pause && m_bPauseTime == withTime) {
+        m_bPauseCardAway |= withTime;
         Close();
         ArmPauseTimer(PauseScreenMs());
     } else if (m_nStartInfoTimer && m_bStartInfoTime == withTime) {
+        m_bPauseCardAway |= m_bBarCard;
         if (m_bStartInfoHeld && m_bStartInfoShown) {
             m_bStartInfoHeld = false;
             m_nStartInfoEndAt = m_nLastInput; // fades out
@@ -7304,10 +7310,11 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
     }
     // Pause screen: OK plays, Back hides it, Down (the control bar key) brings up the bar; Left / Right and Up do what
     // they do with nothing shown (seek; Up changes between the two cards); other keys go to MPC-HC
-    // (a play key resumes, which closes it). It comes back after the same quiet time while paused.
+    // (a play key resumes, which closes it). Put away with Back it stays away until the next pause, or until the bar was open.
     if (m_page == Page::Pause) {
         if (vk == VK_RETURN || vk == VK_ESCAPE || vk == VK_BACK || vk == VK_BROWSER_BACK) {
             if (!isRepeat) {
+                m_bPauseCardAway |= vk != VK_RETURN && (m_bPauseTime || CTvMode::IsOn(TvOpt::PauseOneCard)); // (the info card alone: the pause card still comes)
                 Close();
                 if (vk == VK_RETURN) {
                     m_pMainFrame->PostMessage(WM_COMMAND, ID_PLAY_PLAYPAUSE);
@@ -8467,6 +8474,10 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_bScrollGlide = false;
     if (page == Page::Bar || page == Page::MiniSeek || page == Page::NextUp) {
         m_rows.clear();
+        if (m_bPauseCardAway && page == Page::Bar) { // with the bar, or after it, the pause card comes again
+            m_bPauseCardAway = false;
+            ArmPauseTimer(PauseScreenMs());
+        }
         Render();
         if (PauseCardOverBar() && !m_bBarEdit) {
             if (fromPauseCard) {

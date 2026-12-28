@@ -1942,6 +1942,7 @@
 #define ID_TV_BAR_SKIPBACK              36128
 #define ID_TV_BAR_SKIPFORWARD           36129
 #define ID_TV_BAR_POWER                 36130
+#define ID_TV_BAR_PLAYLISTS             36131
 #define IDS_TV_MENU                     24900
 #define IDS_TV_AUDIO                    24901
 #define IDS_TV_SUBTITLES                24902
@@ -1971,6 +1972,7 @@
 #define IDS_TV_BAR_SKIPBACK             24938
 #define IDS_TV_BAR_SKIPFORWARD          24939
 #define IDS_TV_BAR_POWER                24940
+#define IDS_TV_BAR_PLAYLISTS            24941
 
 // Next default values for new objects
 // 

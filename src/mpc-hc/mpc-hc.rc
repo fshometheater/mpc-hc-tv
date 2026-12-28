@@ -3080,6 +3080,7 @@ BEGIN
     IDS_TV_BAR_SKIPBACK     "TV Mode: Skip Back"
     IDS_TV_BAR_SKIPFORWARD  "TV Mode: Skip Forward"
     IDS_TV_BAR_POWER        "TV Mode: Power Menu"
+    IDS_TV_BAR_PLAYLISTS    "TV Mode: Blu-ray Playlists"
 END
 
 STRINGTABLE

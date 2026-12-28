@@ -39,6 +39,7 @@ namespace
     const Entry kEntries[] = {
         { L"Aspect ratio", IDS_AG_ASPECT_RATIO },
         { L"Audio", IDS_INFOBAR_AUDIO },
+        { L"Blu-ray playlists", IDS_NAVIGATE_BD_PLAYLISTS },
         { L"Channels", IDS_ARS_CHANNELS },
         { L"Chapter %d", IDS_AG_CHAPTER },
         { L"Chapters", IDS_NAVIGATE_CHAPTERS },

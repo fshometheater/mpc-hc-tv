@@ -177,6 +177,8 @@ display stays at a high refresh rate (e.g. 120 Hz) during playback.
 - **Seeking stops at chapters** (Seeking): a Left/Right step landing within 5 s of the next chapter
   start lands on it. Holding the key glides past chapters as before.
 - **Chapters** bar button: only shown for files with chapters.
+- **Blu-ray playlists** bar button: only shown while a Blu-ray with more than one playlist plays. Lists them with their
+  lengths, for discs where the longest one (which the player opens) is not the film.
 
 ### Scopes (Info > Scopes, madVR only) - not in this release
 - Held back for now: built only with `TV_SCOPES` 1, on the `feature/tv-scopes` branch.
@@ -323,7 +325,7 @@ with no recent file (or history off) it opens File > Quick Open.
   the player**. Restart player starts the player again with the same file at the same place (and
   fullscreen if it was), 2 s after this one closes. A media server that launched the player (Emby)
   sees that playback end.
-- **Control bar default order**: Volume | Subtitles, Audio | Chapters, Video | Info, Settings |
+- **Control bar default order**: Volume | Subtitles, Audio | Chapters, Blu-ray playlists, Video | Info, Settings |
   Fullscreen, Power (new, bottom right corner). Fullscreen's icon shows enter or leave; Power opens the
   power menu (Back returns to the bar). Saved custom layouts keep their order; the new buttons are
   added at the end of the right side.

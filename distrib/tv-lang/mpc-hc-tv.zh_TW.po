@@ -5192,3 +5192,12 @@ msgstr "開：暫停開啟控制列時選取播放按鈕，按 OK 繼續播放�
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "選擇控制列上的一個按鈕，然後按下用來開啟它的按鍵"
+
+msgid "Show the pause card above the bar"
+msgstr "在控制列上方顯示暫停卡"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "暫停卡會立即取代控制列顯示；開啟下方選項則兩者都顯示"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "開：暫停時保留控制列，暫停卡顯示在其上方。關：暫停卡取代控制列"

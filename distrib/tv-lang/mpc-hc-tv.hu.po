@@ -5192,3 +5192,12 @@ msgstr "Be: ha a szünet nyitja meg a sávot, a Lejátszás van kijelölve, így
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Válassza ki a sáv egyik gombját, majd nyomja meg a billentyűt, amely megnyitja"
+
+msgid "Show the pause card above the bar"
+msgstr "Szünetkártya mutatása a sáv felett"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "A szünetkártya azonnal megjelenik a sáv helyett; az alábbi beállítással mindkettő látszik"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Be: szünetben a sáv marad, felette a szünetkártyával. Ki: a szünetkártya a sáv helyére kerül"

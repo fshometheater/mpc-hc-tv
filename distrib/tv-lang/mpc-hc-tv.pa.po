@@ -5192,3 +5192,12 @@ msgstr "ਚਾਲੂ: ਜਦੋਂ ਰੋਕਣ ਨਾਲ ਬਾਰ ਖੁੱਲ
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "ਬਾਰ ਦਾ ਇੱਕ ਬਟਨ ਚੁਣੋ, ਫਿਰ ਉਹ ਕੁੰਜੀ ਦਬਾਓ ਜੋ ਇਸਨੂੰ ਖੋਲ੍ਹੇਗੀ"
+
+msgid "Show the pause card above the bar"
+msgstr "ਬਾਰ ਦੇ ਉੱਪਰ ਰੋਕ ਕਾਰਡ ਦਿਖਾਓ"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "ਬਾਰ ਦੀ ਥਾਂ ਰੋਕ ਕਾਰਡ ਤੁਰੰਤ ਦਿਸਦਾ ਹੈ; ਹੇਠਲੀ ਚੋਣ ਨਾਲ ਦੋਵੇਂ ਦਿਸਦੇ ਹਨ"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "ਚਾਲੂ: ਰੋਕਣ 'ਤੇ ਬਾਰ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਰੋਕ ਕਾਰਡ ਉਸਦੇ ਉੱਪਰ ਹੁੰਦਾ ਹੈ। ਬੰਦ: ਰੋਕ ਕਾਰਡ ਉਸਦੀ ਥਾਂ ਲੈਂਦਾ ਹੈ"

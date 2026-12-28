@@ -5192,3 +5192,12 @@ msgstr "Укл.: калі панэль адкрыла паўза, выбрана
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Выберыце кнопку панэлі, потым націсніце клавішу, якая будзе яе адкрываць"
+
+msgid "Show the pause card above the bar"
+msgstr "Паказваць картку паўзы над панэллю"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Картка паўзы з'яўляецца адразу замест панэлі; з параметрам ніжэй бачныя абедзве"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Укл.: на паўзе панэль застаецца, а картка паўзы над ёй. Выкл.: картка паўзы займае яе месца"

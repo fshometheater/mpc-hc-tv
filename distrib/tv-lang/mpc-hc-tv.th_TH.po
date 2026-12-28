@@ -5192,3 +5192,12 @@ msgstr "เปิด: เมื่อการหยุดชั่วครา�
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "เลือกปุ่มหนึ่งของแถบ แล้วกดปุ่มที่จะใช้เปิด"
+
+msgid "Show the pause card above the bar"
+msgstr "แสดงการ์ดหยุดชั่วคราวเหนือแถบ"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "การ์ดหยุดชั่วคราวแสดงทันทีแทนแถบ หากเปิดตัวเลือกด้านล่างจะแสดงทั้งสองอย่าง"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "เปิด: ขณะหยุดชั่วคราว แถบยังอยู่และมีการ์ดหยุดชั่วคราวอยู่เหนือแถบ ปิด: การ์ดหยุดชั่วคราวแสดงแทนแถบ"

@@ -5192,3 +5192,12 @@ msgstr "Вкл.: когато паузата отвори лентата, е и�
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Изберете бутон от лентата, после натиснете клавиша, който да го отваря"
+
+msgid "Show the pause card above the bar"
+msgstr "Карта за пауза над лентата"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Картата за пауза се показва веднага вместо лентата; с опцията по-долу се виждат и двете"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Вкл.: при пауза лентата остава, а картата за пауза е над нея. Изкл.: картата за пауза заема мястото ѝ"

@@ -5192,3 +5192,12 @@ msgstr "Päällä: kun tauko avaa palkin, toistopainike on valittuna ja OK jatka
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Valitse jokin palkin painikkeista ja paina sitten näppäintä, joka avaa sen"
+
+msgid "Show the pause card above the bar"
+msgstr "Näytä taukokortti palkin yläpuolella"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Taukokortti näkyy heti palkin sijaan; alla olevalla asetuksella molemmat näkyvät"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Päällä: tauolla palkki jää näkyviin ja taukokortti on sen yläpuolella. Pois: taukokortti tulee palkin tilalle"

@@ -657,6 +657,9 @@ private:
     void HoldInfoCard(bool atOnce);      // ... as the second card
     void NoteInput();                    // a key: m_nLastInput, with the one before kept
     ULONGLONG m_nInputBefore = 0;        // calling the info card doesn't put off the pause card
+    bool PauseCardOverBar() const;       // paused, the bar open: the pause card belongs above it (option)
+    void ShowCardOverBar(bool atOnce);   // ... there it is, on the start card's layer
+    bool m_bBarCard = false;             // that layer has it
     bool m_bStartInfoAtOnce = false;     // no fade in: it was up already, on the other layer
     bool m_bCardNow = false;             // the last menu was closed while paused: the pause screen without the wait after a key
     bool MouseShowsBar(CMainFrame* pMainFrame); // where the mouse is, moving it shows the bar (ShowOnMouse)

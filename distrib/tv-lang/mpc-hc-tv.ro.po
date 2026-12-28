@@ -5192,3 +5192,12 @@ msgstr "Activat: când pauza deschide bara, este selectat butonul de redare, iar
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Alegeți un buton al barei, apoi apăsați tasta care îl va deschide"
+
+msgid "Show the pause card above the bar"
+msgstr "Arată fișa de pauză deasupra barei"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Fișa de pauză apare imediat în locul barei; cu opțiunea de mai jos se văd ambele"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Activat: în pauză, bara rămâne cu fișa de pauză deasupra. Dezactivat: fișa de pauză îi ia locul"

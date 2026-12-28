@@ -115,6 +115,7 @@ enum class TvOpt {
     PauseColorful,
     BarOpensOn,      // what is selected when the control bar opens: 0 play, 1 the seek line, 2 Settings
     BarPausePlay,    // ... but Play when pausing opened it
+    PauseCardBar,    // paused with the control bar open: the pause card above it (off: instead of it)
     PauseOneCard,    // paused, the info card replaces the pause card (off: both show)
     SeekCardPlace,   // where the small time box of ShowOnSeek is (CardPlace, its width isn't used)
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump

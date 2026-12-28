@@ -5192,3 +5192,12 @@ msgstr "تشغيل: عندما يفتح الإيقاف المؤقت الشريط
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "اختر أحد أزرار الشريط، ثم اضغط المفتاح الذي يفتحه"
+
+msgid "Show the pause card above the bar"
+msgstr "إظهار بطاقة الإيقاف المؤقت فوق الشريط"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "تظهر بطاقة الإيقاف المؤقت فورًا بدلًا من الشريط؛ مع الخيار أدناه يظهر الاثنان"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "تشغيل: أثناء الإيقاف المؤقت يبقى الشريط وفوقه بطاقة الإيقاف المؤقت. إيقاف: تحل البطاقة محله"

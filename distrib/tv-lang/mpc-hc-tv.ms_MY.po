@@ -5192,3 +5192,12 @@ msgstr "Hidup: apabila jeda membuka bar, butang main dipilih, jadi OK menyambung
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Pilih satu butang bar, kemudian tekan kekunci yang akan membukanya"
+
+msgid "Show the pause card above the bar"
+msgstr "Paparkan kad jeda di atas bar"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Kad jeda dipaparkan serta-merta menggantikan bar; dengan pilihan di bawah kedua-duanya dipaparkan"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Hidup: semasa jeda, bar kekal dengan kad jeda di atasnya. Mati: kad jeda mengambil tempatnya"

@@ -5192,3 +5192,12 @@ msgstr "Кабызылган: панельне пауза ачса, уйнату
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Панель төймәләренең берсен сайлагыз, аннары аны ачачак төймәгә басыгыз"
+
+msgid "Show the pause card above the bar"
+msgstr "Пауза картасын панель өстендә күрсәтү"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Пауза картасы панель урынына шунда ук күренә; астагы көйләү белән икесе дә күренә"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Кабызылган: паузада панель кала, пауза картасы аның өстендә. Сүнек: пауза картасы аның урынын ала"

@@ -5192,3 +5192,12 @@ msgstr "On: when pausing opens the bar, Play is selected, so OK plays on. Off: a
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Pick one of the bar's buttons, then press the key that opens it"
+
+msgid "Show the pause card above the bar"
+msgstr "Show the pause card above the bar"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "The pause card shows right away instead of the bar; with the option below both show"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"

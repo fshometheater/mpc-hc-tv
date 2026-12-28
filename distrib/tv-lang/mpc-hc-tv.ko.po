@@ -5192,3 +5192,12 @@ msgstr "켬: 일시 정지로 바가 열리면 재생 버튼이 선택되어 OK�
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "바의 버튼을 하나 고른 다음, 그 버튼을 열 키를 누르세요"
+
+msgid "Show the pause card above the bar"
+msgstr "바 위에 일시 정지 카드 표시"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "바 대신 일시 정지 카드가 바로 표시됩니다. 아래 옵션을 켜면 둘 다 표시됩니다"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "켬: 일시 정지 중에도 바가 남고 그 위에 일시 정지 카드가 표시됩니다. 끔: 일시 정지 카드가 바를 대신합니다"

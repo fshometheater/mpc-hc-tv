@@ -5192,3 +5192,12 @@ msgstr "Zapnuté: keď lištu otvorí pauza, je vybraté prehrávanie, takže OK
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Vyberte jedno z tlačidiel lišty a potom stlačte kláves, ktorý ho otvorí"
+
+msgid "Show the pause card above the bar"
+msgstr "Zobraziť kartu pozastavenia nad lištou"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Karta pozastavenia sa ukáže hneď namiesto lišty; s voľbou nižšie sa zobrazia obe"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Zapnuté: pri pauze lišta zostane a karta pozastavenia je nad ňou. Vypnuté: karta pozastavenia ju nahradí"

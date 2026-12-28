@@ -5192,3 +5192,12 @@ msgstr "オン: 一時停止でバーが開くと再生ボタンが選択され�
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "バーのボタンを選び、それを開くキーを押してください"
+
+msgid "Show the pause card above the bar"
+msgstr "一時停止カードをバーの上に表示"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "バーの代わりに一時停止カードがすぐに表示されます。下の設定をオンにすると両方表示されます"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "オン: 一時停止中もバーが残り、その上に一時停止カードを表示。オフ: 一時停止カードがバーと入れ替わります"

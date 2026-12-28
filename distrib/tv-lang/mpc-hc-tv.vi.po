@@ -5192,3 +5192,12 @@ msgstr "Bật: khi tạm dừng mở thanh, nút phát được chọn, nên OK 
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Chọn một nút của thanh, rồi nhấn phím sẽ mở nút đó"
+
+msgid "Show the pause card above the bar"
+msgstr "Hiện thẻ tạm dừng phía trên thanh"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Thẻ tạm dừng hiện ngay thay cho thanh; với tùy chọn bên dưới thì hiện cả hai"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Bật: khi tạm dừng, thanh vẫn còn và thẻ tạm dừng nằm phía trên. Tắt: thẻ tạm dừng thay chỗ thanh"

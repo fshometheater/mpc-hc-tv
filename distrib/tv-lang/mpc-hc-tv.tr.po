@@ -5192,3 +5192,12 @@ msgstr "Açık: çubuğu duraklatma açtığında Oynat seçilidir, OK devam ett
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Çubuğun düğmelerinden birini seçin, sonra onu açacak tuşa basın"
+
+msgid "Show the pause card above the bar"
+msgstr "Duraklatma kartını çubuğun üstünde göster"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Duraklatma kartı çubuğun yerine hemen görünür; aşağıdaki seçenekle ikisi de görünür"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Açık: duraklatılmışken çubuk kalır, duraklatma kartı üstünde görünür. Kapalı: duraklatma kartı çubuğun yerini alır"

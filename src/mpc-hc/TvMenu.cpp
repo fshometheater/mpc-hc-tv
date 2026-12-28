@@ -899,11 +899,11 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
                            TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
           false, false, L"\xE790", { { 0, L"Look" }, { 6, L"Menus" }, { 13, L"Motion and drawing" } } },
         // everything about the bar: when it shows, what's on it, how it looks and where it is, then its buttons (show / hide, order)
-        { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::ShowOnMouse, TvOpt::BarHideSec, TvOpt::BarOpensOn, TvOpt::BarPausePlay,
+        { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::PauseCardBar, TvOpt::ShowOnMouse, TvOpt::BarHideSec, TvOpt::BarOpensOn, TvOpt::BarPausePlay,
                             TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ClockFormat, TvOpt::ShowEndsAt, TvOpt::ButtonLabels,
                             TvOpt::BarSizePct, TvOpt::BarRaise, TvOpt::BarFill, TvOpt::BarOpacity, TvOpt::BarIconBrightness, TvOpt::BarIconOpacity,
                             TvOpt::HoldOk, TvOpt::SkipBackSec, TvOpt::SkipFwdSec },
-          true, false, L"\xE768", { { 0, L"When it shows" }, { 6, L"What's on it" }, { 11, L"Look" }, { 17, L"Button actions" } } },
+          true, false, L"\xE768", { { 0, L"When it shows" }, { 7, L"What's on it" }, { 12, L"Look" }, { 18, L"Button actions" } } },
         // the player around the bar: starting, pausing, the end of a file, Back; partly MPC-HC's own settings
         { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen,
                        TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction, TvOpt::ServerReport, TvOpt::ServerResume,
@@ -958,7 +958,10 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
             case TvOpt::OverlayMode: return L"Own window works with any renderer; inside madVR for HDR passthrough";
             case TvOpt::ShowOnStart: return L"Show the bar when a file starts playing";
-            case TvOpt::ShowOnPause: return L"Show the bar while paused";
+            case TvOpt::ShowOnPause:
+                return PauseScreenMs() == 1 && !CTvMode::IsOn(TvOpt::PauseCardBar) ? L"The pause card shows right away instead of the bar; with the option below both show"
+                                                                                  : L"Show the bar while paused";
+            case TvOpt::PauseCardBar: return L"On: paused, the bar stays with the pause card above it. Off: the pause card takes its place";
             case TvOpt::PauseScreenOn: return L"The card with the time and end time added, after a while paused";
             case TvOpt::CardStartPlace:
             case TvOpt::CardPausePlace: return L"Shows the card on the picture: change where it is and what it shows, live";
@@ -6981,7 +6984,7 @@ void CTvMenu::OnPaused(CMainFrame* pMainFrame)
     if (pMainFrame->m_bPausedForAutochangeMonitorMode) {
         return; // only while the display changes its mode: it plays on by itself
     }
-    if (PauseScreenMs() == 1 && !m_bOpen) {
+    if (PauseScreenMs() == 1 && !m_bOpen && !(CTvMode::IsOn(TvOpt::PauseCardBar) && CTvMode::IsOn(TvOpt::ShowOnPause))) {
         ShowPauseCard(); // right away; an open bar stays until it is closed or its time is up
         return;
     }
@@ -7031,8 +7034,12 @@ void CTvMenu::CheckPauseScreen()
     }
     // after a key at least 3 s: the bar stays usable, and a card put away doesn't come straight back
     // (a bar that was open already or is being used: as long as it stays while playing)
-    const bool bar = m_bOpen && m_page == Page::Bar && !(m_bBarByPause && m_nLastInput <= m_nPausedAt);
-    const ULONGLONG need = bar ? std::max(delay, CTvMode::Get(TvOpt::BarHideSec) * 1000) : m_nLastInput > m_nPausedAt ? std::max(delay, 3000) : delay;
+    const bool over = PauseCardOverBar(); // joins the bar instead of replacing it: at its own time
+    if (over && m_bBarCard) {
+        return;
+    }
+    const bool bar = !over && m_bOpen && m_page == Page::Bar && !(m_bBarByPause && m_nLastInput <= m_nPausedAt);
+    const ULONGLONG need = bar ? std::max(delay, CTvMode::Get(TvOpt::BarHideSec) * 1000) : !over && m_nLastInput > m_nPausedAt ? std::max(delay, 3000) : delay;
     const ULONGLONG idle = GetTickCount64() - m_nLastInput;
     if ((bar || !atOnce) && idle + 50 < need) {
         ArmPauseTimer(static_cast<int>(need - idle)); // a key in the meantime: wait the rest
@@ -7045,11 +7052,34 @@ void CTvMenu::CheckPauseScreen()
         StepStartInfo();
         return;
     }
-    if ((m_bOpen && m_page != Page::Bar) || m_bDragSeek || m_rtPreview >= 0 || m_nMovingItem >= 0) {
+    if ((m_bOpen && m_page != Page::Bar) || m_bDragSeek || m_rtPreview >= 0 || m_nMovingItem >= 0 || (over && m_bBarEdit)) {
         ArmPauseTimer(static_cast<int>(std::max<ULONGLONG>(need, 1000))); // another menu is open: don't cover it
         return;
     }
+    if (over) {
+        ShowCardOverBar(false);
+        return;
+    }
     ShowPauseCard();
+}
+
+bool CTvMenu::PauseCardOverBar() const
+{
+    return m_bOpen && m_page == Page::Bar && CTvMode::IsOn(TvOpt::PauseCardBar) && PauseScreenMs() > 0 && IsPaused();
+}
+
+void CTvMenu::ShowCardOverBar(bool atOnce)
+{
+    if (m_nStartInfoTimer && !m_bStartInfoHeld && !m_bStartInfoTime) {
+        ArmPauseTimer(300); // the card of the start is still there: after it
+        return;
+    }
+    BeginStartInfo(m_pMainFrame, 1, true, true);
+    m_bBarCard = m_bStartInfoHeld = m_nStartInfoTimer != 0;
+    m_bStartInfoAtOnce = atOnce;
+    if (m_bBarCard) {
+        StepStartInfo();
+    }
 }
 
 void CTvMenu::ShowPauseCard(bool withTime)
@@ -7106,6 +7136,9 @@ void CTvMenu::HoldInfoCard(bool atOnce)
 
 void CTvMenu::ShowInfoWhilePaused()
 {
+    if (!CTvMode::IsOn(TvOpt::PauseOneCard) && m_bBarCard && m_bStartInfoHeld) { // the pause card was above the bar: it stays, in its own place
+        ShowPauseCard();
+    }
     if (!CTvMode::IsOn(TvOpt::PauseOneCard) && m_bOpen && m_page == Page::Pause && m_bPauseTime) {
         HoldInfoCard(false);
         return;
@@ -8324,7 +8357,7 @@ void CTvMenu::Close()
     } else {
         StartTick();
     }
-    if (m_page != Page::Pause && PauseScreenMs() == 1 && IsPaused()) {
+    if (m_page != Page::Pause && (PauseScreenMs() == 1 || (m_bBarCard && m_bStartInfoHeld)) && IsPaused()) { // (a pause card above the bar stays)
         ArmPauseTimer(1); // "Right away": nothing else is open now. By a timer: whatever closed it may play on or open something
         m_bCardNow = true;
     }
@@ -8380,6 +8413,7 @@ void CTvMenu::RemoveNow()
 
 void CTvMenu::ShowPage(Page page, int focusRow)
 {
+    const bool fromPauseCard = m_bOpen && m_page == Page::Pause && m_bPauseTime && m_fFade > 0.5f; // (not one put away before)
     if (m_page == Page::ColourPicker && page != Page::ColourPicker) {
         PickerLeave();
     }
@@ -8435,6 +8469,13 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     if (page == Page::Bar || page == Page::MiniSeek || page == Page::NextUp) {
         m_rows.clear();
         Render();
+        if (PauseCardOverBar() && !m_bBarEdit) {
+            if (fromPauseCard) {
+                ShowCardOverBar(true); // it stays, now above the bar
+            } else {
+                ArmPauseTimer(PauseScreenMs());
+            }
+        }
         return;
     }
     if (page == Page::ColourPicker) {
@@ -9668,7 +9709,7 @@ void CTvMenu::BuildRowsContent()
                         (opt == TvOpt::SmoothScrub && InstantSeek()) ||                   // jumps at once: no preview
                         (opt == TvOpt::SeekCardPlace && CTvMode::Get(TvOpt::ShowOnSeek) != 1) ||          // only the time box has a place
                         (opt == TvOpt::StartInfoSec && !CTvMode::IsOn(TvOpt::StartInfoOn)) ||
-                        (opt == TvOpt::PauseScreen && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off (its key still shows it)
+                        ((opt == TvOpt::PauseScreen || opt == TvOpt::PauseCardBar) && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off (its key still shows it)
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept
                         (opt == TvOpt::BarPausePlay && (CTvMode::Get(TvOpt::BarOpensOn) == 0 || !CTvMode::IsOn(TvOpt::ShowOnPause))) || // Play anyway, or no bar
                         ((opt == TvOpt::NextAutoPlay || opt == TvOpt::NextPopupSec || opt == TvOpt::NextOverBar) && !CTvMode::IsOn(TvOpt::NextPopup)) || // no pop-up: nothing starts
@@ -17454,6 +17495,7 @@ void CTvMenu::EndStartInfo()
     }
     m_bStartInfoShown = false;
     m_bStartInfoHeld = false;
+    m_bBarCard = false;
     m_bStartInfoAtOnce = false;
     m_nStartInfoEndAt = 0;
     m_bCardTitleNew = false;
@@ -17477,7 +17519,7 @@ void CTvMenu::StepStartInfo()
     const ULONGLONG now = GetTickCount64();
     const bool withPause = m_page == Page::Pause && m_bPauseTime && !CTvMode::IsOn(TvOpt::PauseOneCard); // both cards show
     const bool menuOpen = m_bOpen && m_page != Page::Bar && m_page != Page::MiniSeek && !withPause;
-    if (m_bStartInfoHeld && !(m_bOpen && withPause && IsPaused())) { // the pause card went: so does this one
+    if (m_bStartInfoHeld && !(m_bBarCard ? PauseCardOverBar() : m_bOpen && withPause && IsPaused())) { // the pause card or the bar went: so does this one
         m_bStartInfoHeld = false;
         m_nStartInfoEndAt = now;
         if (!m_bStartInfoShown) {
@@ -17567,7 +17609,7 @@ bool CTvMenu::RenderStartInfo(float fade)
     if (m_bStartInfoByKey && !m_bStartInfoTime && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
         m_bCardTitle = true;
     }
-    HBITMAP hbm = DrawCard(outW, outH, m_bStartInfoTime, fade, box, pad, false);
+    HBITMAP hbm = DrawCard(outW, outH, m_bStartInfoTime, fade, box, pad, m_bBarCard);
     if (!hbm) {
         return false;
     }

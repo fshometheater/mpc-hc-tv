@@ -642,6 +642,7 @@ namespace
             { _T("PauseCardLanguage"), L"Audio language", Fmt::OnOff, 0, { 0, 1 } },
             { _T("PauseCardColorful"), L"Colorful tags", Fmt::OnOff, 0, { 0, 1 } },
             { _T("BarOpensOn"), L"Control bar opens on", Fmt::Named, 0, Range(0, _countof(kBarOpensNames) - 1, 1) },
+            { _T("BarPausePlay"), L"Pausing selects Play", Fmt::OnOff, 1, { 0, 1 } },
             { _T("PauseOneCard"), L"One card at a time", Fmt::OnOff, 0, { 0, 1 } },
             { _T("SeekCardPlace"), L"Position", Fmt::Named, CardPlace { true, 1, false }.Value(), Range(0, CardPlace::kCount - 2, 2) }, // the narrow ones
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's

@@ -5162,3 +5162,33 @@ msgstr "เส้นเวลา"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "สิ่งที่ถูกเลือกเมื่อปุ่มของแถบ (ลง) เปิดแถบ"
+
+msgid "Move the control bar up"
+msgstr "เลื่อนแถบควบคุมขึ้น"
+
+msgid "Fill the area below the bar"
+msgstr "เติมพื้นที่ใต้แถบ"
+
+msgid "Pausing selects Play"
+msgstr "หยุดชั่วคราวแล้วเลือกปุ่มเล่น"
+
+msgid "Add a shortcut"
+msgstr "เพิ่มปุ่มลัด"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "แถบอยู่เหนือขอบล่างเท่าใด เป็น % ของความสูง เมนูและการ์ดจะอยู่เหนือแถบเสมอ"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "เมื่อเลื่อนแถบขึ้น: พื้นหลังของแถบจะยาวลงไปถึงขอบล่าง"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "แสดงเวลาบนภาพ: เปลี่ยนตำแหน่งได้ทันที"
+
+msgid "What is selected when the bar opens"
+msgstr "สิ่งที่ถูกเลือกเมื่อแถบเปิด"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "เปิด: เมื่อการหยุดชั่วคราวเปิดแถบ ปุ่มเล่นจะถูกเลือก กด OK เพื่อเล่นต่อ ปิด: ตามที่ตั้งไว้ด้านบน"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "เลือกปุ่มหนึ่งของแถบ แล้วกดปุ่มที่จะใช้เปิด"

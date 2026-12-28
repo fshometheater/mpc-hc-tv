@@ -5162,3 +5162,33 @@ msgstr "Iskalna črta"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Kaj je izbrano, ko njena tipka (Dol) odpre vrstico"
+
+msgid "Move the control bar up"
+msgstr "Premakni vrstico navzgor"
+
+msgid "Fill the area below the bar"
+msgstr "Zapolni prostor pod vrstico"
+
+msgid "Pausing selects Play"
+msgstr "Premor izbere predvajanje"
+
+msgid "Add a shortcut"
+msgstr "Dodaj bližnjico"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Kako visoko nad spodnjim robom je vrstica, v % višine; meniji in kartice ostanejo nad njo"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Ko je vrstica premaknjena navzgor: njeno ozadje sega do spodnjega roba"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Pokaže čas na sliki: njegovo mesto spreminjate v živo"
+
+msgid "What is selected when the bar opens"
+msgstr "Kaj je izbrano, ko se vrstica odpre"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Vklopljeno: ko vrstico odpre premor, je izbran gumb za predvajanje, zato OK nadaljuje. Izklopljeno: kot je nastavljeno zgoraj"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Izberite gumb vrstice, nato pritisnite tipko, ki ga bo odprla"

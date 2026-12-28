@@ -5162,3 +5162,33 @@ msgstr "Bilaketa-lerroa"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Zer dagoen hautatuta bere teklak (Behera) barra irekitzean"
+
+msgid "Move the control bar up"
+msgstr "Igo kontrol-barra"
+
+msgid "Fill the area below the bar"
+msgstr "Bete barraren azpiko lekua"
+
+msgid "Pausing selects Play"
+msgstr "Pausak erreproduzitzea hautatzen du"
+
+msgid "Add a shortcut"
+msgstr "Gehitu lasterbide bat"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Barra beheko ertzetik zenbat gora dagoen, altueraren %-tan; menuak eta fitxak haren gainean geratzen dira"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Barra igota dagoenean: haren atzealdea beheko ertzeraino iristen da"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Denbora irudiaren gainean erakusten du: aldatu lekua zuzenean"
+
+msgid "What is selected when the bar opens"
+msgstr "Zer dagoen hautatuta barra irekitzean"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Piztuta: pausak barra irekitzean, erreproduzitzeko botoia hautatuta dago eta OK-k jarraitu egiten du. Itzalita: goian ezarri bezala"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Aukeratu barrako botoi bat, eta sakatu hura irekiko duen tekla"

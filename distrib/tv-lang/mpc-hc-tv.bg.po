@@ -5162,3 +5162,33 @@ msgstr "Линия за превъртане"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Какво е избрано, когато клавишът ѝ (Надолу) отвори лентата"
+
+msgid "Move the control bar up"
+msgstr "Преместване на лентата нагоре"
+
+msgid "Fill the area below the bar"
+msgstr "Запълване на мястото под лентата"
+
+msgid "Pausing selects Play"
+msgstr "Паузата избира пускане"
+
+msgid "Add a shortcut"
+msgstr "Добавяне на клавиш"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Колко над долния край е лентата, в % от височината; менютата и картите остават над нея"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "При вдигната лента: фонът ѝ продължава до долния край"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Показва времето върху картината: сменяйте мястото му на живо"
+
+msgid "What is selected when the bar opens"
+msgstr "Какво е избрано, когато лентата се отвори"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Вкл.: когато паузата отвори лентата, е избран бутонът за пускане и OK продължава. Изкл.: както е зададено по-горе"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Изберете бутон от лентата, после натиснете клавиша, който да го отваря"

@@ -5162,3 +5162,33 @@ msgstr "קו הזמן"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "מה נבחר כשהמקש שלו (למטה) פותח את הסרגל"
+
+msgid "Move the control bar up"
+msgstr "הזזת סרגל הבקרה למעלה"
+
+msgid "Fill the area below the bar"
+msgstr "מילוי השטח מתחת לסרגל"
+
+msgid "Pausing selects Play"
+msgstr "השהיה בוחרת הפעלה"
+
+msgid "Add a shortcut"
+msgstr "הוספת קיצור"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "כמה הסרגל גבוה מהקצה התחתון, ב-% מהגובה; תפריטים וכרטיסים נשארים מעליו"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "כשהסרגל מוזז למעלה: הרקע שלו נמשך עד הקצה התחתון"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "מציג את הזמן על התמונה: משנים את מקומו בזמן אמת"
+
+msgid "What is selected when the bar opens"
+msgstr "מה נבחר כשהסרגל נפתח"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "פועל: כשהשהיה פותחת את הסרגל, לחצן הניגון נבחר ו-OK ממשיך. כבוי: כפי שנקבע למעלה"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "בוחרים לחצן מהסרגל ואז לוחצים על המקש שיפתח אותו"

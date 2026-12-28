@@ -5162,3 +5162,33 @@ msgstr "进度条"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "按其按键（下）打开控制栏时选中的项目"
+
+msgid "Move the control bar up"
+msgstr "上移控制栏"
+
+msgid "Fill the area below the bar"
+msgstr "填充控制栏下方区域"
+
+msgid "Pausing selects Play"
+msgstr "暂停时选中播放"
+
+msgid "Add a shortcut"
+msgstr "添加快捷键"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "控制栏距离屏幕底边的高度（占屏幕高度的 %）；菜单和卡片始终在其上方"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "控制栏上移后：其背景一直延伸到屏幕底边"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "在画面上显示时间：即时更改其位置"
+
+msgid "What is selected when the bar opens"
+msgstr "控制栏打开时选中的项目"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "开：暂停打开控制栏时选中播放按钮，按 OK 继续播放。关：按上面的设置"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "选择控制栏上的一个按钮，然后按下用来打开它的按键"

@@ -5162,3 +5162,33 @@ msgstr "Časová os"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Čo je vybraté, keď jej kláves (Dole) otvorí lištu"
+
+msgid "Move the control bar up"
+msgstr "Posunúť lištu nahor"
+
+msgid "Fill the area below the bar"
+msgstr "Vyplniť miesto pod lištou"
+
+msgid "Pausing selects Play"
+msgstr "Pauza vyberie prehrávanie"
+
+msgid "Add a shortcut"
+msgstr "Pridať skratku"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Ako vysoko je lišta nad dolným okrajom, v % výšky; ponuky a karty zostávajú nad ňou"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Keď je lišta posunutá nahor: jej pozadie pokračuje až k dolnému okraju"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Ukáže čas na obraze: jeho miesto zmeníte priamo pred očami"
+
+msgid "What is selected when the bar opens"
+msgstr "Čo je vybraté, keď sa lišta otvorí"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Zapnuté: keď lištu otvorí pauza, je vybraté prehrávanie, takže OK pokračuje. Vypnuté: podľa nastavenia vyššie"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Vyberte jedno z tlačidiel lišty a potom stlačte kláves, ktorý ho otvorí"

@@ -5162,3 +5162,33 @@ msgstr "Linia przewijania"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Co jest zaznaczone, gdy jego klawisz (W dół) otwiera pasek"
+
+msgid "Move the control bar up"
+msgstr "Przesuń pasek sterowania w górę"
+
+msgid "Fill the area below the bar"
+msgstr "Wypełnij obszar pod paskiem"
+
+msgid "Pausing selects Play"
+msgstr "Pauza zaznacza odtwarzanie"
+
+msgid "Add a shortcut"
+msgstr "Dodaj skrót"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Jak wysoko pasek jest nad dolną krawędzią, w % wysokości; menu i karty pozostają nad nim"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Gdy pasek jest przesunięty w górę: jego tło sięga do dolnej krawędzi"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Pokazuje czas na obrazie: zmieniaj jego miejsce na żywo"
+
+msgid "What is selected when the bar opens"
+msgstr "Co jest zaznaczone, gdy pasek się otwiera"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Wł.: gdy pasek otwiera pauza, zaznaczony jest przycisk odtwarzania i OK wznawia. Wył.: jak ustawiono powyżej"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Wybierz przycisk paska, a potem naciśnij klawisz, który ma go otwierać"

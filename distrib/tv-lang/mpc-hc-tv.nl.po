@@ -5162,3 +5162,33 @@ msgstr "Zoekbalk"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Wat geselecteerd is als de toets (Omlaag) de balk opent"
+
+msgid "Move the control bar up"
+msgstr "Bedieningsbalk omhoog zetten"
+
+msgid "Fill the area below the bar"
+msgstr "Gebied onder de balk vullen"
+
+msgid "Pausing selects Play"
+msgstr "Pauze selecteert Afspelen"
+
+msgid "Add a shortcut"
+msgstr "Sneltoets toevoegen"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Hoe ver de balk boven de onderrand staat, in % van de hoogte; menu's en kaarten blijven erboven"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Met de balk omhoog: de achtergrond loopt door tot de onderrand"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Toont de tijd op het beeld: wijzig direct zichtbaar de plek"
+
+msgid "What is selected when the bar opens"
+msgstr "Wat geselecteerd is als de balk opent"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Aan: als pauzeren de balk opent, is Afspelen geselecteerd en speelt OK verder. Uit: zoals hierboven ingesteld"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Kies een knop van de balk en druk dan op de toets die hem opent"

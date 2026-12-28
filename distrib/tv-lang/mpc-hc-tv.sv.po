@@ -5162,3 +5162,33 @@ msgstr "Söklinje"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Vad som är valt när dess tangent (Ned) öppnar fältet"
+
+msgid "Move the control bar up"
+msgstr "Flytta upp kontrollfältet"
+
+msgid "Fill the area below the bar"
+msgstr "Fyll området under fältet"
+
+msgid "Pausing selects Play"
+msgstr "Paus väljer uppspelning"
+
+msgid "Add a shortcut"
+msgstr "Lägg till en genväg"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Hur långt ovanför nederkanten fältet är, i % av höjden; menyer och kort håller sig ovanför det"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "När fältet är uppflyttat: dess bakgrund fortsätter ner till nederkanten"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Visar tiden på bilden: ändra dess plats direkt"
+
+msgid "What is selected when the bar opens"
+msgstr "Vad som är valt när fältet öppnas"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "På: när en paus öppnar fältet är uppspelningsknappen vald, så OK spelar vidare. Av: som inställt ovan"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Välj en av fältets knappar och tryck sedan på tangenten som ska öppna den"

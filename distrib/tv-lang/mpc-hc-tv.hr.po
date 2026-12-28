@@ -5162,3 +5162,33 @@ msgstr "Linija za premotavanje"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Što je odabrano kad njezina tipka (Dolje) otvori traku"
+
+msgid "Move the control bar up"
+msgstr "Pomakni traku prema gore"
+
+msgid "Fill the area below the bar"
+msgstr "Popuni prostor ispod trake"
+
+msgid "Pausing selects Play"
+msgstr "Pauza odabire reprodukciju"
+
+msgid "Add a shortcut"
+msgstr "Dodaj prečac"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Koliko je traka iznad donjeg ruba, u % visine; izbornici i kartice ostaju iznad nje"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Kad je traka pomaknuta gore: njezina pozadina ide sve do donjeg ruba"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Prikazuje vrijeme na slici: mjesto mijenjate uživo"
+
+msgid "What is selected when the bar opens"
+msgstr "Što je odabrano kad se traka otvori"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Uključeno: kad pauza otvori traku, odabran je gumb za reprodukciju pa OK nastavlja. Isključeno: kako je postavljeno iznad"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Odaberite gumb trake, zatim pritisnite tipku koja će ga otvarati"

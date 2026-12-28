@@ -5162,3 +5162,33 @@ msgstr "Որոնման գիծ"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Ինչն է ընտրված, երբ իր ստեղնը (Ներքև) բացում է վահանակը"
+
+msgid "Move the control bar up"
+msgstr "Վահանակը վեր տեղափոխել"
+
+msgid "Fill the area below the bar"
+msgstr "Լցնել վահանակի տակի տարածքը"
+
+msgid "Pausing selects Play"
+msgstr "Դադարն ընտրում է նվագարկումը"
+
+msgid "Add a shortcut"
+msgstr "Ավելացնել ստեղն"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Որքան բարձր է վահանակը ներքևի եզրից՝ բարձրության %-ով. ընտրացանկերն ու քարտերը մնում են դրա վերևում"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Երբ վահանակը վեր է տեղափոխված. դրա ֆոնը հասնում է մինչև ներքևի եզրը"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Ցույց է տալիս ժամանակը պատկերի վրա. փոխեք դրա տեղն անմիջապես"
+
+msgid "What is selected when the bar opens"
+msgstr "Ինչն է ընտրված, երբ վահանակը բացվում է"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Միացված՝ երբ դադարը բացում է վահանակը, ընտրված է նվագարկումը, և OK-ը շարունակում է։ Անջատված՝ ինչպես սահմանված է վերևում"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Ընտրեք վահանակի կոճակներից մեկը, ապա սեղմեք այն ստեղնը, որը կբացի այն"

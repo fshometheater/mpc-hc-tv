@@ -5162,3 +5162,33 @@ msgstr "Γραμμή χρόνου"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Τι είναι επιλεγμένο όταν το πλήκτρο της (Κάτω) ανοίγει τη γραμμή"
+
+msgid "Move the control bar up"
+msgstr "Μετακίνηση της γραμμής προς τα πάνω"
+
+msgid "Fill the area below the bar"
+msgstr "Γέμισμα του χώρου κάτω από τη γραμμή"
+
+msgid "Pausing selects Play"
+msgstr "Η παύση επιλέγει αναπαραγωγή"
+
+msgid "Add a shortcut"
+msgstr "Προσθήκη συντόμευσης"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Πόσο πάνω από το κάτω άκρο είναι η γραμμή, σε % του ύψους· τα μενού και οι κάρτες μένουν πάνω της"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Όταν η γραμμή είναι ψηλότερα: το φόντο της συνεχίζει ως το κάτω άκρο"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Δείχνει τον χρόνο πάνω στην εικόνα: αλλάξτε τη θέση του ζωντανά"
+
+msgid "What is selected when the bar opens"
+msgstr "Τι είναι επιλεγμένο όταν ανοίγει η γραμμή"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Ενεργό: όταν η παύση ανοίγει τη γραμμή, είναι επιλεγμένη η αναπαραγωγή και το OK συνεχίζει. Ανενεργό: όπως ορίζεται παραπάνω"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Επιλέξτε ένα κουμπί της γραμμής και μετά πατήστε το πλήκτρο που θα το ανοίγει"

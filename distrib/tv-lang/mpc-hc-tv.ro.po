@@ -5162,3 +5162,33 @@ msgstr "Linia de căutare"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Ce este selectat când tasta ei (Jos) deschide bara"
+
+msgid "Move the control bar up"
+msgstr "Mută bara de control mai sus"
+
+msgid "Fill the area below the bar"
+msgstr "Umple zona de sub bară"
+
+msgid "Pausing selects Play"
+msgstr "Pauza selectează redarea"
+
+msgid "Add a shortcut"
+msgstr "Adaugă o scurtătură"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Cât de sus este bara față de marginea de jos, în % din înălțime; meniurile și fișele rămân deasupra ei"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Cu bara mutată mai sus: fundalul ei continuă până la marginea de jos"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Arată timpul peste imagine: mutați-l pe loc"
+
+msgid "What is selected when the bar opens"
+msgstr "Ce este selectat când se deschide bara"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Activat: când pauza deschide bara, este selectat butonul de redare, iar OK continuă. Dezactivat: ca mai sus"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Alegeți un buton al barei, apoi apăsați tasta care îl va deschide"

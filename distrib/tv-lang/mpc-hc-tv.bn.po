@@ -5162,3 +5162,33 @@ msgstr "সিক লাইন"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "এর কী (নিচে) বার খুললে যা নির্বাচিত থাকে"
+
+msgid "Move the control bar up"
+msgstr "কন্ট্রোল বার উপরে সরান"
+
+msgid "Fill the area below the bar"
+msgstr "বারের নিচের জায়গা ভরাট করুন"
+
+msgid "Pausing selects Play"
+msgstr "বিরতিতে প্লে নির্বাচিত হয়"
+
+msgid "Add a shortcut"
+msgstr "শর্টকাট যোগ করুন"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "বারটি নিচের প্রান্ত থেকে কতটা উপরে, উচ্চতার %-এ; মেনু ও কার্ড এর উপরে থাকে"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "বার উপরে সরানো থাকলে: এর পটভূমি নিচের প্রান্ত পর্যন্ত যায়"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "ছবির উপর সময় দেখায়: জায়গা সরাসরি বদলান"
+
+msgid "What is selected when the bar opens"
+msgstr "বার খুললে যা নির্বাচিত থাকে"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "চালু: বিরতিতে বার খুললে প্লে নির্বাচিত থাকে, তাই OK আবার চালায়। বন্ধ: উপরে যেমন নির্ধারিত"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "বারের একটি বোতাম বেছে নিন, তারপর যে কী দিয়ে এটি খুলবে তা চাপুন"

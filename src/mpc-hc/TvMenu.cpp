@@ -1369,6 +1369,13 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         return buf;
     }
 
+    // Now, as minutes of the day
+    int MinuteNow() {
+        SYSTEMTIME st = {};
+        GetLocalTime(&st);
+        return st.wHour * 60 + st.wMinute;
+    }
+
     // When a backup was made ("2026-11-30 21:48" as stored in it), with its time in the "Clock" format
     CStringW BackupWhen(const CStringW& created) {
         SYSTEMTIME st = {};
@@ -12400,7 +12407,7 @@ void CTvMenu::OnTick()
             Close(); // playing again (any way): the pause screen goes
             return;
         }
-        if (!rendered && now - m_nLastRender >= (m_bCardComplete ? 5000u : 500u)) {
+        if (!rendered && (now - m_nLastRender >= (m_bCardComplete ? 5000u : 500u) || CardClockMoved(m_bPauseTime))) {
             Render(); // "Ends at" moves on while paused; the facts may still be on their way
         }
     } else if (m_page == Page::NextUp) {
@@ -16423,7 +16430,7 @@ void CTvMenu::RenderPauseScreen()
     const int outH = m_outRect.bottom - m_outRect.top;
     m_lastOutput = { outW, outH };
     ReadCard(m_pMainFrame, m_bPauseTime);
-    if (!m_bPauseTime && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
+    if (!m_bPauseTime && m_cardBadges.empty() && m_strCardLine.IsEmpty() && !CardClockOn(false)) {
         m_bCardTitle = true; // all of it is off, but it was asked for
     }
     const bool top = !CardPlace::From(CTvMode::Get(m_bPauseTime ? TvOpt::CardPausePlace : TvOpt::CardStartPlace)).bottom;
@@ -17597,7 +17604,7 @@ void CTvMenu::StepStartInfo()
         }
         ReadCard(pMF, m_bStartInfoTime);
         m_nStartInfoFactsAt = facts ? 1 : 0; // (known from the start: no fade of their own)
-        if (facts && !m_bStartInfoTime && !m_bCardTitle && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
+        if (facts && !m_bStartInfoTime && !m_bCardTitle && m_cardBadges.empty() && m_strCardLine.IsEmpty() && !CardClockOn(false)) {
             if (!m_bStartInfoByKey) {
                 EndStartInfo(); // all of it is off
                 return;
@@ -17637,7 +17644,7 @@ void CTvMenu::StepStartInfo()
     if (m_pOsd) {
         GetOutputSize(m_pOsd, w, h);
     }
-    if (newFacts || detail != m_fCardDetail || fade != m_fStartInfoFade || (m_bStartInfoTime && now - m_nStartInfoDrawn >= 500) || w != m_startInfoOut.cx || h != m_startInfoOut.cy || m_nStartInfoOver != StartInfoOver()) {
+    if (newFacts || detail != m_fCardDetail || fade != m_fStartInfoFade || (m_bStartInfoTime && now - m_nStartInfoDrawn >= 500) || CardClockMoved(m_bStartInfoTime) || w != m_startInfoOut.cx || h != m_startInfoOut.cy || m_nStartInfoOver != StartInfoOver()) {
         m_fCardDetail = detail;
         if (!RenderStartInfo(fade)) {
             EndStartInfo();
@@ -17662,7 +17669,7 @@ bool CTvMenu::RenderStartInfo(float fade)
     m_nStartInfoDrawn = GetTickCount64();
     m_nStartInfoOver = StartInfoOver();
     ReadCard(m_pMainFrame, m_bStartInfoTime); // the pause card, also while it fades out, reads its own into the same place
-    if (m_bStartInfoByKey && !m_bStartInfoTime && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
+    if (m_bStartInfoByKey && !m_bStartInfoTime && m_cardBadges.empty() && m_strCardLine.IsEmpty() && !CardClockOn(false)) {
         m_bCardTitle = true;
     }
     HBITMAP hbm = DrawCard(outW, outH, m_bStartInfoTime, fade, box, pad, m_bBarCard);
@@ -17761,6 +17768,17 @@ CStringW CTvMenu::CardOffsetText(TvCard card, int outH)
     return all;
 }
 
+bool CTvMenu::CardClockOn(bool paused)
+{
+    return CTvMode::IsOn(CTvMode::CardOpt(TvOpt::CardClock, paused));
+}
+
+bool CTvMenu::CardClockMoved(bool paused) const
+{
+    const int drawn = m_nCardMinute[paused ? 1 : 0];
+    return drawn >= 0 && drawn != MinuteNow();
+}
+
 HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& size, int& pad, bool withLabel)
 {
     // Sized next to the menus (follows "Menu size"): the title a little larger than a list row
@@ -17786,6 +17804,13 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
         }
     }
     const CStringW label = paused && withLabel ? TvText(L"PAUSED") : L"";
+    CStringW clock;
+    if (CardClockOn(paused)) {
+        SYSTEMTIME st = {};
+        GetLocalTime(&st);
+        clock = ClockTime(st);
+    }
+    m_nCardMinute[paused ? 1 : 0] = clock.IsEmpty() ? -1 : MinuteNow();
 
     const RawText raw(true); // titles, formats and values, and texts already in the interface language
     const int badgeGap = pad / 2, side = narrow ? pad * 2 : pad * 5 / 2;
@@ -17795,7 +17820,8 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
     std::vector<CStringW> titles, facts, times;
     std::vector<std::vector<std::pair<size_t, int>>> badgeRows; // which pill, how wide
     std::vector<int> badgeRowW;
-    int textW = 0;
+    int textW = 0, clockW = 0;
+    bool clockBeside = false; // on the first line's right end, else on a line of its own above it
     {
         HDC hdcScreen = GetDC(nullptr);
         // A text on as many lines as it needs, broken between its parts; what is left goes on the last one (cut off there)
@@ -17852,6 +17878,14 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
                 textW = std::max(textW, TextWidth(hdcScreen, fontTitle, l));
             }
         }
+        if (!clock.IsEmpty()) {
+            clockW = TextWidth(hdcScreen, fontLine, clock);
+            const int firstW = !label.IsEmpty() ? TextWidth(hdcScreen, fontLabel, label) : !series.IsEmpty() ? TextWidth(hdcScreen, fontLine, series)
+                                                : !titles.empty() ? TextWidth(hdcScreen, fontTitle, titles[0]) : 0;
+            const int both = firstW + (unit + clockW) * (centred ? 2 : 1); // centered: as much room on the left
+            clockBeside = both <= maxW && (!label.IsEmpty() || !series.IsEmpty() || m_bCardTitle);
+            textW = std::max(textW, clockBeside ? both : clockW);
+        }
         facts = wrap(fontLine, m_strCardLine, dot, narrow ? 3 : 1);
         times = wrap(fontLine, timeLine, dot, narrow ? 3 : 1);
         for (size_t i = 0; i < m_cardBadges.size(); i++) {
@@ -17879,7 +17913,8 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
     const int factsH = factLines == 0 ? 0 : pad / 2 + factLines * lineH;
     auto detail = [this](COLORREF c) { return Mix(kPanelColor, c, m_fCardDetail); }; // the facts fade in
     const int timesH = times.empty() ? 0 : pad / 2 + static_cast<int>(times.size()) * lineH;
-    const int boxH = pad * 3 / 2 + labelH + seriesH + titlesH + badgesH + factsH + timesH + (dur > 0 ? pad / 2 + trackH : 0) + pad * 3 / 2;
+    const int clockH = clock.IsEmpty() || clockBeside ? 0 : unit; // its own line
+    const int boxH = pad * 3 / 2 + clockH + labelH + seriesH + titlesH + badgesH + factsH + timesH + (dur > 0 ? pad / 2 + trackH : 0) + pad * 3 / 2;
     CDibCanvas canvas(boxW, boxH);
     if (!canvas.IsValid()) {
         return nullptr;
@@ -17890,7 +17925,7 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
     FillSolid(hdc, { 0, 0, boxW, boxH }, kPanelColor);
     HGDIOBJ old = SelectObject(hdc, fontTitle);
     const UINT align = centred ? DT_CENTER : DT_LEFT;
-    const int badgesY = pad * 3 / 2 + labelH + seriesH + titlesH + pad / 2;
+    const int badgesY = pad * 3 / 2 + clockH + labelH + seriesH + titlesH + pad / 2;
     // each pill's place; the shapes first: GDI text goes on top
     auto pills = [&](auto&& draw) {
         for (size_t row = 0; row < badgeRows.size(); row++) {
@@ -17912,6 +17947,13 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
         DrawLine(hdc, font, colour, text, { side, y, boxW - side, y + height }, align);
         y += height;
     };
+    if (clockBeside) {
+        const int firstH = labelH > 0 ? labelH : seriesH > 0 ? seriesH : titleH;
+        DrawLine(hdc, fontLine, kDimTextColor, clock, { boxW - side - clockW, y, boxW - side, y + firstH }, DT_RIGHT);
+    } else if (clockH > 0) {
+        DrawLine(hdc, fontLine, kDimTextColor, clock, { side, y, boxW - side, y + clockH }, centred ? DT_CENTER : DT_RIGHT);
+        y += clockH;
+    }
     if (labelH > 0) {
         line(fontLabel, kFocusColor, label, labelH);
     }
@@ -17924,7 +17966,7 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
     pills([&](const TvInfoBadge& b, const RECT& at) {
         DrawLine(hdc, fontBadge, detail(b.tone == 2 ? RGB(51, 36, 6) : kTextColor), b.text, at, DT_CENTER);
     });
-    y = pad * 3 / 2 + labelH + seriesH + titlesH + badgesH;
+    y = pad * 3 / 2 + clockH + labelH + seriesH + titlesH + badgesH;
     if (!facts.empty()) {
         y += pad / 2;
         for (const CStringW& l : facts) {
@@ -18085,7 +18127,7 @@ TvOpt CTvMenu::CardPartOpt(int field) const
 
 bool CTvMenu::HandleCardPlaceKey(UINT vk, bool isRepeat)
 {
-    static_assert(static_cast<int>(TvOpt::CardColorful) - static_cast<int>(TvOpt::CardTitle) + 1 == CardFields - CardParts, "a row for each part of the card");
+    static_assert(static_cast<int>(TvOpt::CardClock) - static_cast<int>(TvOpt::CardTitle) + 1 == CardFields - CardParts, "a row for each part of the card");
     if (m_nCardField >= CardParts && (vk == VK_LEFT || vk == VK_RIGHT || vk == VK_RETURN)) { // a switch
         if (!isRepeat) { // each of the three flips it, as in the menus
             SetCardPart(m_nCardField, !CTvMode::IsOn(CardPartOpt(m_nCardField)));
@@ -18197,7 +18239,7 @@ void CTvMenu::RenderCardPlace()
         const REFERENCE_TIME target = std::max(pos, std::min(pos + CTvMode::Get(TvOpt::SeekStepSec) * kSecond, dur));
         return DrawSeekCard(outH, target, target - pos, opacity, size, padding);
     };
-    if (m_card == TvCard::Start && !m_bCardTitle && m_cardBadges.empty() && m_strCardLine.IsEmpty()) {
+    if (m_card == TvCard::Start && !m_bCardTitle && m_cardBadges.empty() && m_strCardLine.IsEmpty() && !CardClockOn(false)) {
         m_bCardTitle = true; // all of it is off: say so, this card doesn't come then
         m_strCardTitle = TvText(L"Nothing to show");
         m_strCardSeries.Empty();
@@ -18261,7 +18303,7 @@ void CTvMenu::RenderCardPlace()
                                           TvText(CTvMode::Label(CardPartOpt(CardParts))), TvText(CTvMode::Label(CardPartOpt(CardParts + 1))), TvText(CTvMode::Label(CardPartOpt(CardParts + 2))),
                                           TvText(CTvMode::Label(CardPartOpt(CardParts + 3))), TvText(CTvMode::Label(CardPartOpt(CardParts + 4))), TvText(CTvMode::Label(CardPartOpt(CardParts + 5))),
                                           TvText(CTvMode::Label(CardPartOpt(CardParts + 6))), TvText(CTvMode::Label(CardPartOpt(CardParts + 7))), TvText(CTvMode::Label(CardPartOpt(CardParts + 8))),
-                                          TvText(CTvMode::Label(CardPartOpt(CardParts + 9))), TvText(CTvMode::Label(CardPartOpt(CardParts + 10))) };
+                                          TvText(CTvMode::Label(CardPartOpt(CardParts + 9))), TvText(CTvMode::Label(CardPartOpt(CardParts + 10))), TvText(CTvMode::Label(CardPartOpt(CardParts + 11))) };
     const CStringW values[CardFields] = {
         TvText(place.bottom ? L"Bottom" : L"Top"),
         TvText(place.column == 0 ? L"Left" : place.column == 1 ? L"Center" : L"Right"),

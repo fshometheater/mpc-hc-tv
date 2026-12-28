@@ -91,7 +91,7 @@ enum class TvOpt {
     StartInfoSec,    // ... for this long
     CardStartPlace,  // ... where and how wide (CardPlace)
     CardPausePlace,  // the pause screen is the same card, with a place and width of its own
-    CardTitle,       // what the card at the start shows: these eleven
+    CardTitle,       // what the card at the start shows: these twelve
     CardTitleWrap,   // a long title goes on on a second line (off: cut off with ...)
     CardResolution,
     CardHdr,
@@ -102,6 +102,7 @@ enum class TvOpt {
     CardSound,
     CardLanguage,
     CardColorful,    // its tags in color, as in the info panels (off: all plain)
+    CardClock,       // the time of day at its top right
     PauseTitle,      // ... and the pause screen's card, in the same order (CTvMode::CardOpt)
     PauseTitleWrap,
     PauseResolution,
@@ -113,6 +114,7 @@ enum class TvOpt {
     PauseSound,
     PauseLanguage,
     PauseColorful,
+    PauseClock,
     BarOpensOn,      // what is selected when the control bar opens: 0 play, 1 the seek line, 2 Settings
     BarPausePlay,    // ... but Play when pausing opened it
     PauseCardBar,    // paused with the control bar open: the pause card above it (off: instead of it)
@@ -223,7 +225,7 @@ public:
     static bool IsOn(TvOpt opt) { return Get(opt) != 0; }
     static void Step(TvOpt opt, int dir);     // next / previous choice (wraps)
     static void Set(TvOpt opt, int value);    // one of its choices
-    // The info card's part opt (CardTitle .. CardLanguage) for the start card, or the same one for the pause screen
+    // The info card's part opt (CardTitle .. CardClock) for the start card, or the same one for the pause screen
     static TvOpt CardOpt(TvOpt opt, bool paused)
     {
         return paused ? static_cast<TvOpt>(static_cast<int>(opt) + static_cast<int>(TvOpt::PauseTitle) - static_cast<int>(TvOpt::CardTitle)) : opt;

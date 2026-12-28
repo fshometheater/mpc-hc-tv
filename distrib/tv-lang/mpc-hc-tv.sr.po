@@ -5162,3 +5162,33 @@ msgstr "Линија за премотавање"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Шта је изабрано када њен тастер (Доле) отвори траку"
+
+msgid "Move the control bar up"
+msgstr "Помери траку нагоре"
+
+msgid "Fill the area below the bar"
+msgstr "Попуни простор испод траке"
+
+msgid "Pausing selects Play"
+msgstr "Пауза бира репродукцију"
+
+msgid "Add a shortcut"
+msgstr "Додај пречицу"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Колико је трака изнад доње ивице, у % висине; менији и картице остају изнад ње"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Када је трака померена нагоре: њена позадина иде све до доње ивице"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Приказује време на слици: место мењате уживо"
+
+msgid "What is selected when the bar opens"
+msgstr "Шта је изабрано када се трака отвори"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Укључено: када пауза отвори траку, изабрано је дугме за репродукцију, па OK наставља. Искључено: како је подешено изнад"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Изаберите дугме траке, затим притисните тастер који ће га отварати"

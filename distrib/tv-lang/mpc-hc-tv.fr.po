@@ -5162,3 +5162,33 @@ msgstr "Ligne de temps"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Ce qui est sélectionné quand sa touche (Bas) ouvre la barre"
+
+msgid "Move the control bar up"
+msgstr "Remonter la barre de contrôle"
+
+msgid "Fill the area below the bar"
+msgstr "Remplir l'espace sous la barre"
+
+msgid "Pausing selects Play"
+msgstr "La pause sélectionne Lecture"
+
+msgid "Add a shortcut"
+msgstr "Ajouter un raccourci"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "À quelle hauteur se trouve la barre au-dessus du bord inférieur, en % de la hauteur ; menus et fiches restent au-dessus"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Avec la barre remontée : son fond continue jusqu'au bord inférieur"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Affiche le temps sur l'image : changez sa place en direct"
+
+msgid "What is selected when the bar opens"
+msgstr "Ce qui est sélectionné quand la barre s'ouvre"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Activé : quand la pause ouvre la barre, Lecture est sélectionné et OK reprend. Désactivé : comme réglé ci-dessus"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Choisissez un bouton de la barre, puis appuyez sur la touche qui l'ouvrira"

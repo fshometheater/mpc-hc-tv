@@ -5162,3 +5162,33 @@ msgstr "Garis waktu"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Yang terpilih saat tombolnya (Bawah) membuka bilah"
+
+msgid "Move the control bar up"
+msgstr "Naikkan bilah kontrol"
+
+msgid "Fill the area below the bar"
+msgstr "Isi area di bawah bilah"
+
+msgid "Pausing selects Play"
+msgstr "Jeda memilih Putar"
+
+msgid "Add a shortcut"
+msgstr "Tambah pintasan"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Seberapa jauh bilah di atas tepi bawah, dalam % tinggi; menu dan kartu tetap di atasnya"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Saat bilah dinaikkan: latarnya berlanjut sampai tepi bawah"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Menampilkan waktu di atas gambar: ubah tempatnya secara langsung"
+
+msgid "What is selected when the bar opens"
+msgstr "Yang terpilih saat bilah terbuka"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Nyala: saat jeda membuka bilah, tombol putar terpilih, jadi OK melanjutkan. Mati: seperti diatur di atas"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Pilih salah satu tombol bilah, lalu tekan tombol yang akan membukanya"

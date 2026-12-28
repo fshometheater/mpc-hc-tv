@@ -5162,3 +5162,33 @@ msgstr "Línia de cerca"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Què queda seleccionat quan la seva tecla (Avall) obre la barra"
+
+msgid "Move the control bar up"
+msgstr "Puja la barra de control"
+
+msgid "Fill the area below the bar"
+msgstr "Omple l'espai sota la barra"
+
+msgid "Pausing selects Play"
+msgstr "La pausa selecciona Reprodueix"
+
+msgid "Add a shortcut"
+msgstr "Afegeix una drecera"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "A quina distància de la vora inferior és la barra, en % de l'alçada; els menús i les fitxes queden a sobre"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Amb la barra pujada: el seu fons continua fins a la vora inferior"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Mostra el temps sobre la imatge: canvieu-ne el lloc a l'instant"
+
+msgid "What is selected when the bar opens"
+msgstr "Què queda seleccionat quan s'obre la barra"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Activat: quan la pausa obre la barra, el botó de reproducció queda seleccionat i OK continua. Desactivat: com s'indica a dalt"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Trieu un botó de la barra i premeu la tecla que l'obrirà"

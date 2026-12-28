@@ -5162,3 +5162,33 @@ msgstr "進度列"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "按其按鍵（下）開啟控制列時選取的項目"
+
+msgid "Move the control bar up"
+msgstr "上移控制列"
+
+msgid "Fill the area below the bar"
+msgstr "填滿控制列下方區域"
+
+msgid "Pausing selects Play"
+msgstr "暫停時選取播放"
+
+msgid "Add a shortcut"
+msgstr "新增快速鍵"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "控制列距離螢幕底邊的高度（佔螢幕高度的 %）；選單和卡片始終在其上方"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "控制列上移後：其背景一直延伸到螢幕底邊"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "在畫面上顯示時間：即時變更其位置"
+
+msgid "What is selected when the bar opens"
+msgstr "控制列開啟時選取的項目"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "開：暫停開啟控制列時選取播放按鈕，按 OK 繼續播放。關：依上方的設定"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "選擇控制列上的一個按鈕，然後按下用來開啟它的按鍵"

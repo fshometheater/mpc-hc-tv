@@ -5162,3 +5162,33 @@ msgstr "Kelausviiva"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Mikä on valittuna, kun palkin näppäin (Alas) avaa sen"
+
+msgid "Move the control bar up"
+msgstr "Siirrä ohjauspalkkia ylös"
+
+msgid "Fill the area below the bar"
+msgstr "Täytä palkin alla oleva alue"
+
+msgid "Pausing selects Play"
+msgstr "Tauko valitsee toiston"
+
+msgid "Add a shortcut"
+msgstr "Lisää pikanäppäin"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Kuinka korkealla palkki on alareunasta, % korkeudesta; valikot ja kortit pysyvät sen yläpuolella"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Kun palkki on siirretty ylös: sen tausta jatkuu alareunaan asti"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Näyttää ajan kuvan päällä: muuta sen paikkaa suoraan"
+
+msgid "What is selected when the bar opens"
+msgstr "Mikä on valittuna, kun palkki avautuu"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Päällä: kun tauko avaa palkin, toistopainike on valittuna ja OK jatkaa toistoa. Pois: kuten yllä on valittu"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Valitse jokin palkin painikkeista ja paina sitten näppäintä, joka avaa sen"

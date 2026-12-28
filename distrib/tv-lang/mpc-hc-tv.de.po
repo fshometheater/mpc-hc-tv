@@ -5162,3 +5162,33 @@ msgstr "Suchleiste"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Was ausgewählt ist, wenn die Taste (Unten) die Leiste öffnet"
+
+msgid "Move the control bar up"
+msgstr "Steuerleiste nach oben rücken"
+
+msgid "Fill the area below the bar"
+msgstr "Bereich unter der Leiste füllen"
+
+msgid "Pausing selects Play"
+msgstr "Pause wählt Wiedergabe aus"
+
+msgid "Add a shortcut"
+msgstr "Taste hinzufügen"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Wie weit die Leiste über dem unteren Rand steht, in % der Höhe; Menüs und Karten bleiben darüber"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Bei hochgerückter Leiste: ihr Hintergrund reicht bis zum unteren Rand"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Zeigt die Zeit auf dem Bild: den Platz direkt sichtbar ändern"
+
+msgid "What is selected when the bar opens"
+msgstr "Was ausgewählt ist, wenn die Leiste aufgeht"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Ein: öffnet eine Pause die Leiste, ist die Wiedergabetaste ausgewählt und OK spielt weiter. Aus: wie oben eingestellt"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Einen Knopf der Leiste auswählen, dann die Taste drücken, die ihn öffnen soll"

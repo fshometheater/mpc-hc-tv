@@ -5162,3 +5162,33 @@ msgstr "シーク ライン"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "専用キー (下) でバーを開いたときに選択される項目"
+
+msgid "Move the control bar up"
+msgstr "コントロール バーを上に移動"
+
+msgid "Fill the area below the bar"
+msgstr "バーの下を塗りつぶす"
+
+msgid "Pausing selects Play"
+msgstr "一時停止で再生ボタンを選択"
+
+msgid "Add a shortcut"
+msgstr "ショートカットを追加"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "画面の下端からバーまでの距離 (高さの %)。メニューとカードはバーの上に表示されます"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "バーを上に移動したとき、背景を画面の下端まで伸ばします"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "映像の上に時間を表示し、位置をその場で変更"
+
+msgid "What is selected when the bar opens"
+msgstr "バーを開いたときに選択される項目"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "オン: 一時停止でバーが開くと再生ボタンが選択され、OK で再開します。オフ: 上の設定に従います"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "バーのボタンを選び、それを開くキーを押してください"

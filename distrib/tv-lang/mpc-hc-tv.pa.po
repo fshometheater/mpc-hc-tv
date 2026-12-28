@@ -5162,3 +5162,33 @@ msgstr "ਸੀਕ ਲਾਈਨ"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "ਜਦੋਂ ਇਸਦੀ ਕੁੰਜੀ (ਹੇਠਾਂ) ਬਾਰ ਖੋਲ੍ਹਦੀ ਹੈ ਤਾਂ ਕੀ ਚੁਣਿਆ ਹੁੰਦਾ ਹੈ"
+
+msgid "Move the control bar up"
+msgstr "ਕੰਟਰੋਲ ਬਾਰ ਉੱਪਰ ਕਰੋ"
+
+msgid "Fill the area below the bar"
+msgstr "ਬਾਰ ਹੇਠਲੀ ਥਾਂ ਭਰੋ"
+
+msgid "Pausing selects Play"
+msgstr "ਰੋਕਣ 'ਤੇ ਪਲੇ ਚੁਣਿਆ ਜਾਂਦਾ ਹੈ"
+
+msgid "Add a shortcut"
+msgstr "ਸ਼ਾਰਟਕੱਟ ਜੋੜੋ"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "ਬਾਰ ਹੇਠਲੇ ਕਿਨਾਰੇ ਤੋਂ ਕਿੰਨੀ ਉੱਪਰ ਹੈ, ਉਚਾਈ ਦੇ % ਵਿੱਚ; ਮੀਨੂ ਅਤੇ ਕਾਰਡ ਇਸ ਤੋਂ ਉੱਪਰ ਰਹਿੰਦੇ ਹਨ"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "ਬਾਰ ਉੱਪਰ ਹੋਣ 'ਤੇ: ਇਸਦਾ ਪਿਛੋਕੜ ਹੇਠਲੇ ਕਿਨਾਰੇ ਤੱਕ ਜਾਂਦਾ ਹੈ"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "ਤਸਵੀਰ ਉੱਤੇ ਸਮਾਂ ਦਿਖਾਉਂਦਾ ਹੈ: ਇਸਦੀ ਥਾਂ ਉਸੇ ਵੇਲੇ ਬਦਲੋ"
+
+msgid "What is selected when the bar opens"
+msgstr "ਬਾਰ ਖੁੱਲ੍ਹਣ 'ਤੇ ਕੀ ਚੁਣਿਆ ਹੁੰਦਾ ਹੈ"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "ਚਾਲੂ: ਜਦੋਂ ਰੋਕਣ ਨਾਲ ਬਾਰ ਖੁੱਲ੍ਹਦੀ ਹੈ, ਪਲੇ ਚੁਣਿਆ ਹੁੰਦਾ ਹੈ, ਇਸ ਲਈ OK ਅੱਗੇ ਚਲਾਉਂਦਾ ਹੈ। ਬੰਦ: ਜਿਵੇਂ ਉੱਪਰ ਸੈੱਟ ਹੈ"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "ਬਾਰ ਦਾ ਇੱਕ ਬਟਨ ਚੁਣੋ, ਫਿਰ ਉਹ ਕੁੰਜੀ ਦਬਾਓ ਜੋ ਇਸਨੂੰ ਖੋਲ੍ਹੇਗੀ"

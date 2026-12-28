@@ -5162,3 +5162,33 @@ msgstr "شريط التقديم"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "ما يتم تحديده عندما يفتح مفتاحه (أسفل) الشريط"
+
+msgid "Move the control bar up"
+msgstr "رفع شريط التحكم إلى أعلى"
+
+msgid "Fill the area below the bar"
+msgstr "ملء المساحة أسفل الشريط"
+
+msgid "Pausing selects Play"
+msgstr "الإيقاف المؤقت يحدد زر التشغيل"
+
+msgid "Add a shortcut"
+msgstr "إضافة اختصار"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "مدى ارتفاع الشريط عن الحافة السفلية، كنسبة % من الارتفاع؛ تبقى القوائم والبطاقات فوقه"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "عند رفع الشريط: تمتد خلفيته نزولًا حتى الحافة السفلية"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "تعرض الوقت فوق الصورة: غيّر مكانه مباشرة"
+
+msgid "What is selected when the bar opens"
+msgstr "ما يتم تحديده عندما يُفتح الشريط"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "تشغيل: عندما يفتح الإيقاف المؤقت الشريط، يكون زر التشغيل محددًا، فيتابع OK التشغيل. إيقاف: كما هو معيّن أعلاه"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "اختر أحد أزرار الشريط، ثم اضغط المفتاح الذي يفتحه"

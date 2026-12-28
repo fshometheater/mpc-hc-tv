@@ -5162,3 +5162,33 @@ msgstr "Линия перемотки"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Что выбрано, когда её клавиша (Вниз) открывает панель"
+
+msgid "Move the control bar up"
+msgstr "Поднять панель управления"
+
+msgid "Fill the area below the bar"
+msgstr "Заполнить место под панелью"
+
+msgid "Pausing selects Play"
+msgstr "Пауза выбирает воспроизведение"
+
+msgid "Add a shortcut"
+msgstr "Добавить клавишу"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Насколько панель выше нижнего края, в % высоты; меню и карточки остаются над ней"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Когда панель поднята: её фон продолжается до нижнего края"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Показывает время поверх картинки: место меняется сразу"
+
+msgid "What is selected when the bar opens"
+msgstr "Что выбрано, когда панель открывается"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Вкл.: когда панель открыла пауза, выбрана кнопка воспроизведения, и OK продолжает. Выкл.: как задано выше"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Выберите кнопку панели, затем нажмите клавишу, которая будет её открывать"

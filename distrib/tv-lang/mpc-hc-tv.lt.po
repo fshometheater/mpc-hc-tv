@@ -5162,3 +5162,33 @@ msgstr "Paieškos linija"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Kas pažymėta, kai jos klavišas (Žemyn) atidaro juostą"
+
+msgid "Move the control bar up"
+msgstr "Pakelti valdymo juostą"
+
+msgid "Fill the area below the bar"
+msgstr "Užpildyti vietą po juosta"
+
+msgid "Pausing selects Play"
+msgstr "Pauzė pažymi leidimą"
+
+msgid "Add a shortcut"
+msgstr "Pridėti klavišą"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Kiek juosta pakelta virš apatinio krašto, % aukščio; meniu ir kortelės lieka virš jos"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Kai juosta pakelta: jos fonas tęsiasi iki apatinio krašto"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Rodo laiką ant vaizdo: jo vietą keiskite čia pat"
+
+msgid "What is selected when the bar opens"
+msgstr "Kas pažymėta, kai juosta atsidaro"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Įjungta: kai juostą atidaro pauzė, pažymėtas leidimo mygtukas, tad OK tęsia. Išjungta: kaip nustatyta aukščiau"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Pasirinkite juostos mygtuką, tada paspauskite klavišą, kuris jį atidarys"

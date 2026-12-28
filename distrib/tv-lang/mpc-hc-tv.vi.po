@@ -5162,3 +5162,33 @@ msgstr "Thanh thời gian"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Mục được chọn khi phím của nó (Xuống) mở thanh"
+
+msgid "Move the control bar up"
+msgstr "Đưa thanh điều khiển lên"
+
+msgid "Fill the area below the bar"
+msgstr "Tô kín vùng dưới thanh"
+
+msgid "Pausing selects Play"
+msgstr "Tạm dừng thì chọn Phát"
+
+msgid "Add a shortcut"
+msgstr "Thêm phím tắt"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Thanh cách mép dưới bao xa, tính theo % chiều cao; menu và thẻ luôn ở phía trên thanh"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Khi thanh được đưa lên: nền của thanh kéo dài xuống tận mép dưới"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Hiện thời gian trên hình: đổi vị trí ngay tại chỗ"
+
+msgid "What is selected when the bar opens"
+msgstr "Mục được chọn khi thanh mở ra"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Bật: khi tạm dừng mở thanh, nút phát được chọn, nên OK sẽ phát tiếp. Tắt: theo thiết lập ở trên"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Chọn một nút của thanh, rồi nhấn phím sẽ mở nút đó"

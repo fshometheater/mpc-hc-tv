@@ -5162,3 +5162,33 @@ msgstr "Garis cari"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Apa yang dipilih apabila kekuncinya (Bawah) membuka bar"
+
+msgid "Move the control bar up"
+msgstr "Alihkan bar kawalan ke atas"
+
+msgid "Fill the area below the bar"
+msgstr "Isi kawasan di bawah bar"
+
+msgid "Pausing selects Play"
+msgstr "Jeda memilih Main"
+
+msgid "Add a shortcut"
+msgstr "Tambah pintasan"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Sejauh mana bar di atas tepi bawah, dalam % ketinggian; menu dan kad kekal di atasnya"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Apabila bar dialihkan ke atas: latarnya berterusan hingga ke tepi bawah"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Memaparkan masa pada gambar: ubah tempatnya secara langsung"
+
+msgid "What is selected when the bar opens"
+msgstr "Apa yang dipilih apabila bar dibuka"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Hidup: apabila jeda membuka bar, butang main dipilih, jadi OK menyambung main. Mati: seperti ditetapkan di atas"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Pilih satu butang bar, kemudian tekan kekunci yang akan membukanya"

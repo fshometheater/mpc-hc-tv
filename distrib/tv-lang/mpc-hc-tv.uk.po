@@ -5162,3 +5162,33 @@ msgstr "Лінія перемотування"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Що вибрано, коли її клавіша (Вниз) відкриває панель"
+
+msgid "Move the control bar up"
+msgstr "Підняти панель керування"
+
+msgid "Fill the area below the bar"
+msgstr "Заповнити місце під панеллю"
+
+msgid "Pausing selects Play"
+msgstr "Пауза вибирає відтворення"
+
+msgid "Add a shortcut"
+msgstr "Додати клавішу"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Наскільки панель вище за нижній край, у % висоти; меню і картки лишаються над нею"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Коли панель піднята: її тло продовжується до нижнього краю"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Показує час поверх зображення: місце змінюється одразу"
+
+msgid "What is selected when the bar opens"
+msgstr "Що вибрано, коли панель відкривається"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Увімк.: коли панель відкрила пауза, вибрано кнопку відтворення, і OK продовжує. Вимк.: як задано вище"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Виберіть кнопку панелі, потім натисніть клавішу, яка її відкриватиме"

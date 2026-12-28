@@ -5162,3 +5162,33 @@ msgstr "Linea di ricerca"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Cosa è selezionato quando il suo tasto (Giù) apre la barra"
+
+msgid "Move the control bar up"
+msgstr "Sposta in alto la barra di controllo"
+
+msgid "Fill the area below the bar"
+msgstr "Riempi l'area sotto la barra"
+
+msgid "Pausing selects Play"
+msgstr "La pausa seleziona Riproduci"
+
+msgid "Add a shortcut"
+msgstr "Aggiungi una scorciatoia"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Quanto la barra sta sopra il bordo inferiore, in % dell'altezza; menu e schede restano sopra"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Con la barra spostata in alto: il suo sfondo prosegue fino al bordo inferiore"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Mostra il tempo sull'immagine: cambia posto in tempo reale"
+
+msgid "What is selected when the bar opens"
+msgstr "Cosa è selezionato quando si apre la barra"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Attivo: quando la pausa apre la barra è selezionato Riproduci, quindi OK riprende. Disattivo: come impostato sopra"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Scegli un pulsante della barra, poi premi il tasto che lo aprirà"

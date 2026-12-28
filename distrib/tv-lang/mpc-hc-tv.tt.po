@@ -5162,3 +5162,33 @@ msgstr "Күчерү сызыгы"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Төймәсе (Аска) панельне ачканда нәрсә сайланган"
+
+msgid "Move the control bar up"
+msgstr "Идарә панелен күтәрү"
+
+msgid "Fill the area below the bar"
+msgstr "Панель астын тутыру"
+
+msgid "Pausing selects Play"
+msgstr "Пауза уйнатуны сайлый"
+
+msgid "Add a shortcut"
+msgstr "Төймә өстәү"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Панель аскы кырыйдан күпме югары, биеклекнең % ында; менюлар һәм карталар аның өстендә кала"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Панель күтәрелгәндә: аның фоны аскы кырыйга кадәр дәвам итә"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Вакытны сурәт өстендә күрсәтә: урынын шунда ук үзгәртегез"
+
+msgid "What is selected when the bar opens"
+msgstr "Панель ачылганда нәрсә сайланган"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Кабызылган: панельне пауза ачса, уйнату төймәсе сайланган була, OK дәвам итә. Сүнек: өстә куелганча"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Панель төймәләренең берсен сайлагыз, аннары аны ачачак төймәгә басыгыз"

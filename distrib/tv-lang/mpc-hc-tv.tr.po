@@ -5162,3 +5162,33 @@ msgstr "Arama çizgisi"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Tuşu (Aşağı) çubuğu açtığında seçili olan öğe"
+
+msgid "Move the control bar up"
+msgstr "Kontrol çubuğunu yukarı taşı"
+
+msgid "Fill the area below the bar"
+msgstr "Çubuğun altındaki alanı doldur"
+
+msgid "Pausing selects Play"
+msgstr "Duraklatınca Oynat seçilir"
+
+msgid "Add a shortcut"
+msgstr "Kısayol ekle"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Çubuğun alt kenardan ne kadar yukarıda olduğu, yüksekliğin yüzdesi olarak; menüler ve kartlar üstünde kalır"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Çubuk yukarı taşındığında: arka planı alt kenara kadar devam eder"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Süreyi görüntünün üzerinde gösterir: yerini canlı değiştirin"
+
+msgid "What is selected when the bar opens"
+msgstr "Çubuk açıldığında seçili olan öğe"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Açık: çubuğu duraklatma açtığında Oynat seçilidir, OK devam ettirir. Kapalı: yukarıda ayarlandığı gibi"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Çubuğun düğmelerinden birini seçin, sonra onu açacak tuşa basın"

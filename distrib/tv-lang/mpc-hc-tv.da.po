@@ -5162,3 +5162,33 @@ msgstr "Søgelinje"
 
 msgid "What is selected when its key (Down) opens the bar"
 msgstr "Hvad der er valgt, når dens tast (Ned) åbner linjen"
+
+msgid "Move the control bar up"
+msgstr "Flyt kontrollinjen op"
+
+msgid "Fill the area below the bar"
+msgstr "Udfyld området under linjen"
+
+msgid "Pausing selects Play"
+msgstr "Pause vælger afspilning"
+
+msgid "Add a shortcut"
+msgstr "Tilføj en genvej"
+
+msgid "How far the bar is above the bottom edge, in % of the height; menus and cards stay above it"
+msgstr "Hvor langt linjen er over den nederste kant, i % af højden; menuer og kort bliver over den"
+
+msgid "With the bar moved up: its background goes on down to the bottom edge"
+msgstr "Når linjen er flyttet op: dens baggrund fortsætter ned til den nederste kant"
+
+msgid "Shows the time on the picture: change where it is, live"
+msgstr "Viser tiden på billedet: ret placeringen direkte"
+
+msgid "What is selected when the bar opens"
+msgstr "Hvad der er valgt, når linjen åbner"
+
+msgid "On: when pausing opens the bar, Play is selected, so OK plays on. Off: as set above"
+msgstr "Til: når en pause åbner linjen, er afspilningsknappen valgt, så OK spiller videre. Fra: som valgt ovenfor"
+
+msgid "Pick one of the bar's buttons, then press the key that opens it"
+msgstr "Vælg en af linjens knapper, og tryk så på den tast, der skal åbne den"

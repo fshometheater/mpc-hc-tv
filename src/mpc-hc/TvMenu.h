@@ -515,6 +515,9 @@ private:
     static int HoldCommand(int action);     // what a hold of this action runs (0 = it can't have one)
     enum KeyChoice { kChoiceSet = 0, kChoiceHold, kChoiceEdit, kChoicePaused, kChoiceAlways, kChoiceClear };
     static std::vector<int> KeyChoices(int action); // the row's choices: Set, Set hold, Edit (2+ keys), Clear
+    int m_nKeyNew = -1;                     // Add a shortcut: the action being added (index in kKeyActions), its row shows without a key
+    void OpenKeyChoices(int keyAction);
+    bool DropNewKeyRow();
     int m_nKeyEditRow = -1;                 // Button / key mapping: row showing its choices
     int m_nKeyAddRow = 0;                   // "Add a shortcut" is this row, for Back
     int m_nKeyEditPart = 0;                // the chosen one (index into KeyChoices)

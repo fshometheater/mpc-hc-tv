@@ -6103,6 +6103,13 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
     }
     m_strKeyMessage.Empty();
     m_nLastInput = GetTickCount64();
+    if (m_nKeyNew >= 0 && KeyBindings(action).empty()) { // just being added, cancelled: its choices again
+        BuildRows();
+        OpenKeyChoices(m_nKeyNew);
+        Render();
+        return true;
+    }
+    m_nKeyNew = -1;
     BuildRows();
     for (int i = 0; i < static_cast<int>(m_rows.size()); i++) { // another button may have lost its key, and its row with it
         if (m_rows[i].kind == RowKind::KeyRow && m_rows[i].data == listened) {
@@ -6776,6 +6783,10 @@ bool CTvMenu::HandleKeyEditKey(UINT vk, bool isRepeat)
                 m_nKeyEditRow = -1;
                 if (choice == kChoiceClear) {
                     ClearAction(action);
+                    if (DropNewKeyRow()) {
+                        Render();
+                        return true;
+                    }
                 } else {
                     m_nListenKey = ki; // the next key pressed is taken (HandleKeyCapture)
                     m_bListenHold = (choice == kChoiceHold);
@@ -6790,16 +6801,53 @@ bool CTvMenu::HandleKeyEditKey(UINT vk, bool isRepeat)
         case VK_BROWSER_BACK:
             if (!isRepeat) {
                 m_nKeyEditRow = -1;
+                DropNewKeyRow();
                 Render();
             }
             return true;
         case VK_UP:
         case VK_DOWN:
             m_nKeyEditRow = -1;
+            if (DropNewKeyRow()) {
+                Render();
+                return true;
+            }
             return false; // and move on as usual
         default:
             return true;
     }
+}
+
+// Button / key mapping: the choices of this action's row (Set, Set hold, Edit, Clear)
+void CTvMenu::OpenKeyChoices(int keyAction)
+{
+    for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
+        if (m_rows[i].kind == RowKind::KeyRow && m_rows[i].data == keyAction) {
+            m_nFocus = m_nKeyEditRow = i;
+            m_nKeyEditPart = 0;
+            m_nKeyTag = -1;
+        }
+    }
+}
+
+// A button just picked in "Add a shortcut" that got no key: its row goes, back to "Add a shortcut"
+bool CTvMenu::DropNewKeyRow()
+{
+    const int added = m_nKeyNew;
+    m_nKeyNew = -1;
+    if (added < 0 || !KeyBindings(kKeyActions[added].id).empty()) {
+        return false;
+    }
+    m_nKeyEditRow = -1;
+    BuildRows();
+    for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
+        if (m_rows[i].kind == RowKind::KeyAdd) {
+            m_nFocus = i;
+        }
+    }
+    ScrollFocusIntoView();
+    m_rowFade.valid = false;
+    return true;
 }
 
 // Holds: "set as a hold" in Button / key mapping. Any plain key; stored as TvMode "HoldKeys" =
@@ -8459,6 +8507,7 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_nRowArrowHover = 0;
     m_nMovingItem = -1;
     m_nListenKey = -1;
+    m_nKeyNew = -1;
     m_nMadVrListen = -1;
     m_strListenId.Empty();
     m_bListenHold = false;
@@ -9768,7 +9817,7 @@ void CTvMenu::BuildRowsContent()
                     // on the right; Up / Down stay in a column, Left / Right change it
                     int group = -1;
                     for (size_t ki = 0; ki < _countof(kKeyActions); ki++) {
-                        if (IsBarShortcut(kKeyActions[ki].id) && m_nListenKey != static_cast<int>(ki) && KeyBindings(kKeyActions[ki].id).empty()) {
+                        if (IsBarShortcut(kKeyActions[ki].id) && m_nKeyNew != static_cast<int>(ki) && KeyBindings(kKeyActions[ki].id).empty()) {
                             continue; // not added
                         }
                         if (kKeyActions[ki].id == 0) { // group heading
@@ -11366,12 +11415,13 @@ void CTvMenu::Activate()
         case RowKind::KeyRow:
             // OK shows the row's choices: Set / Set hold / Edit / Clear (Left / Right pick, OK does it;
             // see HandleKeyEditKey). No Delete key needed on a remote.
-            m_nKeyEditRow = m_nFocus;
-            m_nKeyEditPart = 0;
-            m_nKeyTag = -1;
+            if (row.data != m_nKeyNew) {
+                DropNewKeyRow(); // (another row by mouse, with one just being added)
+            }
             m_strKeyMessage.Empty();
             m_rowFade.valid = false;
             BuildRows();
+            OpenKeyChoices(row.data);
             Render();
             break;
         case RowKind::BarItemRow:
@@ -11495,26 +11545,22 @@ void CTvMenu::Activate()
             StartBarEdit();
             break;
         case RowKind::KeyAdd:
+            DropNewKeyRow(); // (by mouse, with another one just being added)
             m_nKeyAddRow = m_nFocus;
             ShowPage(Page::KeyAdd, 0);
             break;
         case RowKind::KeyAddItem: {
-            // back to the list of keys, waiting for the key of this button (its row shows from now on, unless that is cancelled)
+            // back to the list of keys, on this button's new row with its choices open (without a key in the end it goes again)
             const int command = BarButtonCommand(static_cast<BarButton>(row.data));
             ShowPage(Page::OptionsSection, m_nKeyAddRow);
             for (int ki = 0; ki < static_cast<int>(_countof(kKeyActions)); ki++) {
                 if (kKeyActions[ki].id == command) {
-                    m_nListenKey = ki;
+                    m_nKeyNew = ki;
                 }
             }
-            m_bListenHold = false;
             m_strKeyMessage.Empty();
             BuildRows();
-            for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
-                if (m_rows[i].kind == RowKind::KeyRow && m_rows[i].data == m_nListenKey) {
-                    m_nFocus = i;
-                }
-            }
+            OpenKeyChoices(m_nKeyNew);
             ScrollFocusIntoView();
             m_rowFade.valid = false;
             Render();

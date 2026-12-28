@@ -113,6 +113,7 @@ enum class TvOpt {
     PauseColorful,
     BarOpensOn,      // what its key selects on the control bar: 0 play, 1 the seek line, 2 Settings
     PauseOneCard,    // paused, the info card replaces the pause card (off: both show)
+    SeekCardPlace,   // where the small time box of ShowOnSeek is (CardPlace, its width isn't used)
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,
@@ -160,6 +161,10 @@ struct CardPlace {
     constexpr int Value() const { return (bottom ? 6 : 0) + column * 2 + (wide ? 1 : 0); }
     static constexpr CardPlace From(int v) { return { v >= 6, (v % 6) / 2, v % 2 == 1 }; }
 };
+
+// The cards that can be placed by hand, each with a place and an offset of its own
+enum class TvCard { Start, Pause, Seek };
+constexpr TvCard InfoCard(bool paused) { return paused ? TvCard::Pause : TvCard::Start; }
 
 // True for the options above that change MPC-HC's subtitle style.
 inline bool IsSubtitleStyleOpt(TvOpt opt)
@@ -220,8 +225,11 @@ public:
         return paused ? static_cast<TvOpt>(static_cast<int>(opt) + static_cast<int>(TvOpt::PauseTitle) - static_cast<int>(TvOpt::CardTitle)) : opt;
     }
     // How far the card is moved from its place (right and down), in pixels of a 2160 lines high screen; 0 again at another place
-    static POINT CardOffset(bool paused);
-    static void SetCardOffset(bool paused, POINT offset);
+    static POINT CardOffset(TvCard card);
+    static void SetCardOffset(TvCard card, POINT offset);
+    static TvOpt CardPlaceOpt(TvCard card) { return card == TvCard::Pause ? TvOpt::CardPausePlace : card == TvCard::Seek ? TvOpt::SeekCardPlace : TvOpt::CardStartPlace; }
+    static bool IsCardPlace(TvOpt opt) { return opt == TvOpt::CardStartPlace || opt == TvOpt::CardPausePlace || opt == TvOpt::SeekCardPlace; }
+    static TvCard CardOf(TvOpt placeOpt) { return placeOpt == TvOpt::CardPausePlace ? TvCard::Pause : placeOpt == TvOpt::SeekCardPlace ? TvCard::Seek : TvCard::Start; }
     static std::vector<std::pair<int, CStringW>> Choices(TvOpt opt); // what can be picked: value, text
     static int ChoiceCount(TvOpt opt);
     static bool IsRange(TvOpt opt);           // a number with many steps (sizes, opacity, outline ...): a slider

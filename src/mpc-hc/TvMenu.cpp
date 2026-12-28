@@ -8319,6 +8319,9 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_nDragSlider = -1;
     m_bSliderHover = false;
     m_page = page;
+    if (m_bMessageLow) {
+        PlaceMessage(); // clear of this page
+    }
     if (m_bNextBar) {
         UpdateNextOverBar(); // the bar went: so does the card above it
     }
@@ -17183,17 +17186,32 @@ void CTvMenu::ShowMessage(const CStringW& text, int ms, bool low)
     SelectObject(canvas.DC(), old);
     canvas.ApplyRoundedAlpha(unit / 3, kPanelAlpha, 255);
     HBITMAP hbm = canvas.Detach();
-    const int y = low ? std::max(0, std::min(outH * 70 / 100, outH - BarHeightAt(outH) - outH * 2 / 100 - h)) : outH * 4 / 100;
-    m_pOsd->OsdSetBitmap(kMessageOsdName, hbm, nullptr, 0, (outW - w) / 2, y, false, kZOrder + 2, 0, BITMAP_USER_INTERFACE,
-                         nullptr, nullptr, nullptr);
-    if (m_hbmMessage) {
-        DeleteObject(m_hbmMessage);
-    }
+    const HBITMAP before = m_hbmMessage;
     m_hbmMessage = hbm;
+    m_messageSize = { w, h };
+    m_bMessageLow = low;
+    PlaceMessage();
+    if (before) {
+        DeleteObject(before);
+    }
     if (m_nMessageTimer) {
         KillTimer(nullptr, m_nMessageTimer);
     }
     m_nMessageTimer = SetTimer(nullptr, 0, ms, OnMessageTimer);
+}
+
+// At the top, or low: above where the bar is, and below the menus (at the bottom edge) while one is open
+void CTvMenu::PlaceMessage()
+{
+    if (!m_hbmMessage || !m_pOsd) {
+        return;
+    }
+    const RECT out = GetOutputRect(m_pOsd);
+    const int outW = out.right - out.left, outH = out.bottom - out.top, h = m_messageSize.cy;
+    const bool menu = m_bOpen && m_page != Page::Bar && m_page != Page::MiniSeek && m_page != Page::Pause && m_page != Page::NextUp;
+    const int y = !m_bMessageLow ? outH * 4 / 100 : menu ? outH - h - outH * 2 / 100 : std::min(outH * 70 / 100, outH - BarHeightAt(outH) - outH * 2 / 100 - h);
+    m_pOsd->OsdSetBitmap(kMessageOsdName, m_hbmMessage, nullptr, 0, (outW - m_messageSize.cx) / 2, std::max(0, y), false, kZOrder + 2, 0,
+                         BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
 }
 
 // VSFilter sits between the decoder and the video renderer, and the HDR information doesn't get past it: the film looks grey.

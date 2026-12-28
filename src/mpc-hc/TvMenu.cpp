@@ -6876,7 +6876,17 @@ void CALLBACK CTvMenu::OnArrowTimer(HWND /*hWnd*/, UINT /*msg*/, UINT_PTR /*id*/
 
 void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
 {
-    if (!AfxGetAppSettings().bTvMode || pMainFrame->GetLoadState() != MLS::LOADED) {
+    if (!AfxGetAppSettings().bTvMode) {
+        return;
+    }
+    if (pMainFrame->GetLoadState() != MLS::LOADED) {
+        if (nID == ID_TV_BAR_POWER && pMainFrame->GetLoadState() == MLS::CLOSED) { // without a file: the power menu only, as with Back
+            if (!m_bOpen) {
+                Open(pMainFrame, Page::Quit, Page::None);
+            } else if (m_page == Page::Quit) {
+                Close();
+            }
+        }
         return;
     }
     m_nLastInput = GetTickCount64();

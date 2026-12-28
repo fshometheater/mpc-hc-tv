@@ -24,7 +24,7 @@ a full-screen overlay for watching from the couch with a remote. Everything work
 Back, and with the mouse too. Outside TV Mode it is the normal MPC-HC: its menus, keys, Options dialog
 and web interface are unchanged.
 
-> **Version 0.4.0.** TV Mode is still growing toward 1.0, so new versions may add settings or change
+> **Version 0.4.1.** TV Mode is still growing toward 1.0, so new versions may add settings or change
 > how some pages work. Feedback and bug reports are welcome in the Issues.
 
 > **madVR:** TV Mode's madVR pages were made and tested with **madVR 0.92.17 test build 210**
@@ -55,11 +55,15 @@ and web interface are unchanged.
 - Smooth playhead, chapter snapping and a chapter list.
 - Choose what the bar opens on (play button, seek line or Settings), and whether moving the mouse shows it right away,
   only at the bottom of the screen, or not at all.
+- **Move the control bar up** for screens whose lower edge is cut off or masked, with or without its background down to the
+  bottom edge. Menus and cards stay above it.
+- Seeking shows on the bar or in a small time box, which can be placed anywhere on the picture (Settings > Seeking > *Position*).
 
 ### Info card
 - **When a film starts**, a card shows the title and the key facts (resolution, HDR format, frame rate, bit rate, sound) for
   a few seconds. For Jellyfin and Emby streams the title is the server's own: series, episode number and episode title.
-- **While paused**, a second card shows the title, the time, the time left and when the film ends.
+- **While paused**, a second card shows the title, the time, the time left and when the film ends, instead of the control bar or
+  above it. Back puts it away for the rest of the pause.
 - **Up** shows the info card at any time, playing or paused; Up or Back puts it away. Left / Right seek and Down opens the
   control bar while a card is up.
 - **Position and content** (Settings > Info card) opens a live view over the film: place each card, down to the pixel or by
@@ -181,18 +185,18 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
   this PC and files aimed outside the backup folders are left out, and the result says so.
 
 ### TV options
-- **Look**: accent colour (presets or custom), background colour, menu and bar opacity, icon
-  brightness, menu and bar size, font, the logo with no file (MPC-HC, MPC-HC TV or black), animation speed (Off to Slowest).
-- **Control bar**: when it shows (start, pause, mouse), what it opens on, what's on it, the clock (Windows' format, 24-hour or 12-hour), Hold OK, skip distances.
+- **Look**: accent colour (presets or custom), background colour, menu opacity and size, font, the logo with no file (MPC-HC, MPC-HC TV or black), animation speed (Off to Slowest).
+- **Control bar**: when it shows (start, pause, mouse), what it opens on, what's on it, its size, height and opacity, the clock (Windows' format, 24-hour or 12-hour), Hold OK, skip distances.
 - **Player**: **Resume the last file on start** (started on its own, with no file from a media server,
   Explorer or the command line, the player carries on with the last file if it was stopped part-way),
   the next episode, what Back does when nothing is open, and MPC-HC's own *remember file position*,
   *open in fullscreen*, *leave fullscreen at the end* and *after playback*, changed from the remote,
   and the media server switches (report playback, resume where the server says).
-- **Seeking**: step, hold speed-up, smooth scrubbing, chapter snapping, MPC-HC's jump distances.
+- **Seeking**: how it shows and where, step, hold speed-up, smooth scrubbing, chapter snapping, MPC-HC's jump distances.
 - **Button / key mapping**: any key for any command, including holds (0.6 s, OK included) and the arrow
   keys, so a remote with few buttons goes a long way. Set, Set hold, Edit and Clear work from the
   remote itself; Edit shows a command's keys as tags so one can be removed and the others kept.
+  *Add a shortcut* sets a key for a button of the control bar, such as Settings, madVR or the power menu.
 - **About**: the MPC-HC TV and MPC-HC versions and build, where the settings are saved, LAV Filters, madVR
   and the renderer in use, Windows, the graphics card with its driver, and the display mode.
 - Menus wrap around, scroll smoothly with the mouse wheel, and skip options that don't apply. When a page
@@ -284,7 +288,7 @@ As with choosing "Off" in the player, `off` turns MPC-HC's subtitles setting off
 
 ### Updates
 Update checks are off by default; the installer has an option, and Options > Miscellaneous changes it
-later. The player compares its own version (MPC-HC TV 0.4.0) with this repository.
+later. The player compares its own version (MPC-HC TV 0.4.1) with this repository.
 
 ## Building
 

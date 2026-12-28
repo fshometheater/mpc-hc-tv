@@ -5192,3 +5192,12 @@ msgstr "Vklopljeno: ko vrstico odpre premor, je izbran gumb za predvajanje, zato
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Izberite gumb vrstice, nato pritisnite tipko, ki ga bo odprla"
+
+msgid "Show the pause card above the bar"
+msgstr "Pokaži kartico premora nad vrstico"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Kartica premora se pokaže takoj namesto vrstice; s spodnjo možnostjo sta vidni obe"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Vklopljeno: med premorom vrstica ostane, kartica premora pa je nad njo. Izklopljeno: kartica premora zavzame njeno mesto"

@@ -5192,3 +5192,12 @@ msgstr "Activé : quand la pause ouvre la barre, Lecture est sélectionné et OK
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Choisissez un bouton de la barre, puis appuyez sur la touche qui l'ouvrira"
+
+msgid "Show the pause card above the bar"
+msgstr "Afficher la fiche de pause au-dessus de la barre"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "La fiche de pause s'affiche aussitôt à la place de la barre ; avec l'option ci-dessous, les deux s'affichent"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Activé : en pause, la barre reste avec la fiche de pause au-dessus. Désactivé : la fiche de pause prend sa place"

@@ -5192,3 +5192,12 @@ msgstr "Activat: quan la pausa obre la barra, el botó de reproducció queda sel
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Trieu un botó de la barra i premeu la tecla que l'obrirà"
+
+msgid "Show the pause card above the bar"
+msgstr "Fitxa de pausa sobre la barra"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "La fitxa de pausa surt de seguida en lloc de la barra; amb l'opció de sota es veuen totes dues"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Activat: en pausa, la barra es queda amb la fitxa de pausa a sobre. Desactivat: la fitxa de pausa ocupa el seu lloc"

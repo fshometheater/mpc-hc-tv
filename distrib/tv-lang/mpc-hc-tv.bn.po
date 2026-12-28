@@ -5192,3 +5192,12 @@ msgstr "চালু: বিরতিতে বার খুললে প্ল�
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "বারের একটি বোতাম বেছে নিন, তারপর যে কী দিয়ে এটি খুলবে তা চাপুন"
+
+msgid "Show the pause card above the bar"
+msgstr "বারের উপরে বিরতি কার্ড দেখান"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "বারের বদলে সঙ্গে সঙ্গে বিরতি কার্ড দেখা যায়; নিচের বিকল্প চালু থাকলে দুটিই দেখা যায়"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "চালু: বিরতিতে বার থাকে, তার উপরে বিরতি কার্ড। বন্ধ: বিরতি কার্ড বারের জায়গা নেয়"

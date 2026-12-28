@@ -5192,3 +5192,12 @@ msgstr "Įjungta: kai juostą atidaro pauzė, pažymėtas leidimo mygtukas, tad 
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Pasirinkite juostos mygtuką, tada paspauskite klavišą, kuris jį atidarys"
+
+msgid "Show the pause card above the bar"
+msgstr "Rodyti pauzės kortelę virš juostos"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Pauzės kortelė rodoma iškart vietoj juostos; su žemiau esančia parinktimi matomos abi"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Įjungta: per pauzę juosta lieka, o pauzės kortelė yra virš jos. Išjungta: pauzės kortelė užima jos vietą"

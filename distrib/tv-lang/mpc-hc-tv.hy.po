@@ -5192,3 +5192,12 @@ msgstr "Միացված՝ երբ դադարը բացում է վահանակը, �
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Ընտրեք վահանակի կոճակներից մեկը, ապա սեղմեք այն ստեղնը, որը կբացի այն"
+
+msgid "Show the pause card above the bar"
+msgstr "Դադարի քարտը վահանակի վերևում"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Դադարի քարտն անմիջապես երևում է վահանակի փոխարեն. ներքևի ընտրանքով երևում են երկուսն էլ"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Միացված՝ դադարի ժամանակ վահանակը մնում է, իսկ դադարի քարտը դրա վերևում է։ Անջատված՝ դադարի քարտը զբաղեցնում է դրա տեղը"

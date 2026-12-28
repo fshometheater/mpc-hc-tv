@@ -5192,3 +5192,12 @@ msgstr "Attivo: quando la pausa apre la barra è selezionato Riproduci, quindi O
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Scegli un pulsante della barra, poi premi il tasto che lo aprirà"
+
+msgid "Show the pause card above the bar"
+msgstr "Scheda di pausa sopra la barra"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "La scheda di pausa compare subito al posto della barra; con l'opzione sotto si vedono entrambe"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Attivo: in pausa la barra resta, con la scheda di pausa sopra. Disattivo: la scheda di pausa prende il suo posto"

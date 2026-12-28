@@ -5192,3 +5192,12 @@ msgstr "Wł.: gdy pasek otwiera pauza, zaznaczony jest przycisk odtwarzania i OK
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Wybierz przycisk paska, a potem naciśnij klawisz, który ma go otwierać"
+
+msgid "Show the pause card above the bar"
+msgstr "Pokaż kartę pauzy nad paskiem"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Karta pauzy pojawia się od razu zamiast paska; z opcją poniżej widać oba"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Wł.: podczas pauzy pasek zostaje, a karta pauzy jest nad nim. Wył.: karta pauzy zajmuje jego miejsce"

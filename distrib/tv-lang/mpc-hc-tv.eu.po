@@ -5192,3 +5192,12 @@ msgstr "Piztuta: pausak barra irekitzean, erreproduzitzeko botoia hautatuta dago
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Aukeratu barrako botoi bat, eta sakatu hura irekiko duen tekla"
+
+msgid "Show the pause card above the bar"
+msgstr "Erakutsi pausa-fitxa barraren gainean"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Pausa-fitxa berehala agertzen da barraren ordez; beheko aukerarekin biak ikusten dira"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Piztuta: pausan barra geratzen da, pausa-fitxa gainean duela. Itzalita: pausa-fitxak haren lekua hartzen du"

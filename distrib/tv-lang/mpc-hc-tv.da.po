@@ -5192,3 +5192,12 @@ msgstr "Til: når en pause åbner linjen, er afspilningsknappen valgt, så OK sp
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Vælg en af linjens knapper, og tryk så på den tast, der skal åbne den"
+
+msgid "Show the pause card above the bar"
+msgstr "Vis pausekortet over linjen"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Pausekortet vises med det samme i stedet for linjen; med indstillingen nedenfor vises begge"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Til: under pause bliver linjen med pausekortet over sig. Fra: pausekortet tager dens plads"

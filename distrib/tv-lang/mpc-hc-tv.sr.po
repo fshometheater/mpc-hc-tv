@@ -5192,3 +5192,12 @@ msgstr "Укључено: када пауза отвори траку, изаб�
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Изаберите дугме траке, затим притисните тастер који ће га отварати"
+
+msgid "Show the pause card above the bar"
+msgstr "Картица паузе изнад траке"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Картица паузе се приказује одмах уместо траке; уз опцију испод виде се обе"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Укључено: током паузе трака остаје, а картица паузе је изнад ње. Искључено: картица паузе заузима њено место"

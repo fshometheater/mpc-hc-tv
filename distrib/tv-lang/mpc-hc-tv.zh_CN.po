@@ -5192,3 +5192,12 @@ msgstr "开：暂停打开控制栏时选中播放按钮，按 OK 继续播放�
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "选择控制栏上的一个按钮，然后按下用来打开它的按键"
+
+msgid "Show the pause card above the bar"
+msgstr "在控制栏上方显示暂停卡"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "暂停卡会立即取代控制栏显示；开启下方选项则两者都显示"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "开：暂停时保留控制栏，暂停卡显示在其上方。关：暂停卡取代控制栏"

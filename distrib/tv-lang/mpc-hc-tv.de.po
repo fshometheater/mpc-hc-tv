@@ -5192,3 +5192,12 @@ msgstr "Ein: öffnet eine Pause die Leiste, ist die Wiedergabetaste ausgewählt 
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr "Einen Knopf der Leiste auswählen, dann die Taste drücken, die ihn öffnen soll"
+
+msgid "Show the pause card above the bar"
+msgstr "Pausenkarte über der Leiste zeigen"
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr "Die Pausenkarte erscheint sofort statt der Leiste; mit der Option darunter sind beide zu sehen"
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr "Ein: bei Pause bleibt die Leiste mit der Pausenkarte darüber. Aus: die Pausenkarte ersetzt die Leiste"

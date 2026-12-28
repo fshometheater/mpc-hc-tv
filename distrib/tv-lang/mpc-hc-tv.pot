@@ -5190,3 +5190,12 @@ msgstr ""
 
 msgid "Pick one of the bar's buttons, then press the key that opens it"
 msgstr ""
+
+msgid "Show the pause card above the bar"
+msgstr ""
+
+msgid "The pause card shows right away instead of the bar; with the option below both show"
+msgstr ""
+
+msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+msgstr ""

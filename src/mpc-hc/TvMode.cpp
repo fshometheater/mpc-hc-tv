@@ -631,6 +631,7 @@ namespace
             { _T("CardSound"), L"Sound format", Fmt::OnOff, 1, { 0, 1 } },
             { _T("CardLanguage"), L"Audio language", Fmt::OnOff, 1, { 0, 1 } },
             { _T("CardColorful"), L"Colorful tags", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("CardClock"), L"Clock", Fmt::OnOff, 0, { 0, 1 } },
             // while paused only the title and the time, until more is switched on
             { _T("PauseCardTitle"), L"Title", Fmt::OnOff, 1, { 0, 1 } },
             { _T("PauseCardTitleWrap"), L"Long title on two lines", Fmt::OnOff, 0, { 0, 1 } },
@@ -643,6 +644,7 @@ namespace
             { _T("PauseCardSound"), L"Sound format", Fmt::OnOff, 0, { 0, 1 } },
             { _T("PauseCardLanguage"), L"Audio language", Fmt::OnOff, 0, { 0, 1 } },
             { _T("PauseCardColorful"), L"Colorful tags", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("PauseCardClock"), L"Clock", Fmt::OnOff, 0, { 0, 1 } },
             { _T("BarOpensOn"), L"Control bar opens on", Fmt::Named, 0, Range(0, _countof(kBarOpensNames) - 1, 1) },
             { _T("BarPausePlay"), L"Pausing selects Play", Fmt::OnOff, 1, { 0, 1 } },
             { _T("PauseCardBar"), L"Show the pause card above the bar", Fmt::OnOff, 0, { 0, 1 } },

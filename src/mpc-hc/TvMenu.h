@@ -797,7 +797,7 @@ private:
     void MoveCard(int value);
     void NudgeCard(int dx, int dy, bool isRepeat); // by a pixel, faster while held
     void SetCardMoved(POINT moved);      // kept inside the picture
-    enum CardField { CardVertical, CardHorizontal, CardWidth, CardMoveX, CardMoveY, CardParts, CardFields = CardParts + 11 }; // the panel's rows; from CardParts: what the card shows
+    enum CardField { CardVertical, CardHorizontal, CardWidth, CardMoveX, CardMoveY, CardParts, CardFields = CardParts + 12 }; // the panel's rows; from CardParts: what the card shows
     TvOpt CardPartOpt(int field) const;  // ... the option of such a row
     int m_nCardField = CardVertical;
     void SetCardField(int field);
@@ -854,6 +854,9 @@ private:
     CStringW m_strCardSeries, m_strCardEpisode; // an episode's title in two parts, for when the whole doesn't fit on a line
     std::vector<TvInfoBadge> m_cardBadges;
     bool m_bCardTitle = true;            // the title is on
+    static bool CardClockOn(bool paused);
+    int m_nCardMinute[2] = { -1, -1 };   // the minute its clock was last drawn with, for the start card and the pause card (-1: no clock)
+    bool CardClockMoved(bool paused) const;
     bool m_bCardTitleNew = false;        // it changed with the facts: fades in with them
     float m_fCardDetail = 1.0f;          // how far the facts have faded in (the card at the start comes before them)
     bool m_bCardRowTags = false, m_bCardRowLine = false; // not known yet, but on: their rows are kept free

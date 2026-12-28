@@ -800,6 +800,17 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         { kExtraBackKey, L"Back (extra key)" },
         { kExtraOkKey, L"OK (extra key)" },
         { ID_TV_MODE, L"TV Mode on / off" },
+        // the bar's other buttons: only listed with a key set (IsBarShortcut), added with "Add a shortcut"
+        { ID_TV_BAR_SETTINGS, L"Settings" },
+        { ID_TV_BAR_MADVR, L"madVR" },
+        { ID_TV_BAR_VIDEO, L"Video" },
+        { ID_TV_BAR_CHAPTERS, L"Chapters" },
+        { ID_TV_BAR_VIDEOINFO, L"Info" },
+        { ID_TV_BAR_AUDIOINFO, L"Audio info" },
+        { ID_TV_BAR_SHADERS, L"Shaders" },
+        { ID_TV_BAR_SKIPBACK, L"Skip back" },
+        { ID_TV_BAR_SKIPFORWARD, L"Skip forward" },
+        { ID_TV_BAR_POWER, L"Power menu" },
         { 0, L"Playback" },
         { ID_PLAY_PLAYPAUSE, L"Play / pause" },
         { ID_PLAY_PLAY, L"Play" },
@@ -855,6 +866,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         { ID_TV_SHAPE_CUSTOM3, L"Custom 3" },
         { ID_TV_SHAPE_CUSTOM4, L"Custom 4" },
     };
+    bool IsBarShortcut(int action) { return action >= ID_TV_BAR_SETTINGS && action <= ID_TV_BAR_POWER; }
     LPCTSTR kExtraBackKeyName = _T("ExtraBackKey");
     LPCTSTR kExtraOkKeyName = _T("ExtraOkKey");
     LPCTSTR kBarKeyName = _T("BarKey");
@@ -1508,6 +1520,30 @@ LPCWSTR CTvMenu::BarButtonName(BarButton b)
         case BarButton::Fullscreen: return L"Fullscreen";
         case BarButton::Power: return L"Power menu";
         default: return L"";
+    }
+}
+
+int CTvMenu::BarButtonCommand(BarButton b)
+{
+    switch (b) {
+        case BarButton::Prev: return ID_NAVIGATE_SKIPBACK;
+        case BarButton::PlayPause: return ID_PLAY_PLAYPAUSE;
+        case BarButton::Next: return ID_NAVIGATE_SKIPFORWARD;
+        case BarButton::Subtitles: return ID_TV_SUBTITLES;
+        case BarButton::Audio: return ID_TV_AUDIO;
+        case BarButton::Volume: return ID_VOLUME_MUTE;
+        case BarButton::Fullscreen: return ID_VIEW_FULLSCREEN;
+        case BarButton::Settings: return ID_TV_BAR_SETTINGS;
+        case BarButton::Stats: return ID_TV_BAR_MADVR;
+        case BarButton::Video: return ID_TV_BAR_VIDEO;
+        case BarButton::Chapters: return ID_TV_BAR_CHAPTERS;
+        case BarButton::VideoInfo: return ID_TV_BAR_VIDEOINFO;
+        case BarButton::AudioInfo: return ID_TV_BAR_AUDIOINFO;
+        case BarButton::Shaders: return ID_TV_BAR_SHADERS;
+        case BarButton::Back10: return ID_TV_BAR_SKIPBACK;
+        case BarButton::Fwd30: return ID_TV_BAR_SKIPFORWARD;
+        case BarButton::Power: return ID_TV_BAR_POWER;
+        default: return 0;
     }
 }
 
@@ -5988,7 +6024,8 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
     const bool shift = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
     const bool alt = (GetKeyState(VK_MENU) & 0x8000) != 0;
     const bool plain = !ctrl && !shift && !alt;
-    const int action = kKeyActions[std::clamp(m_nListenKey, 0, static_cast<int>(_countof(kKeyActions)) - 1)].id;
+    const int listened = std::clamp(m_nListenKey, 0, static_cast<int>(_countof(kKeyActions)) - 1);
+    const int action = kKeyActions[listened].id;
     const bool extra = (action == kExtraBackKey || action == kExtraOkKey || action == kBarKey);
 
     const bool arrow = (vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT);
@@ -6061,6 +6098,13 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
     m_strKeyMessage.Empty();
     m_nLastInput = GetTickCount64();
     BuildRows();
+    for (int i = 0; i < static_cast<int>(m_rows.size()); i++) { // another button may have lost its key, and its row with it
+        if (m_rows[i].kind == RowKind::KeyRow && m_rows[i].data == listened) {
+            m_nFocus = i;
+        }
+    }
+    m_nFocus = std::clamp(m_nFocus, 0, std::max(0, static_cast<int>(m_rows.size()) - 1));
+    ScrollFocusIntoView();
     Render();
     return true;
 }
@@ -6503,7 +6547,8 @@ std::vector<int> CTvMenu::ArrowChoices(bool hold)
         v.push_back(a);
     }
     for (const KeyAction& k : kKeyActions) {
-        if (k.id > 0 && k.id != ID_TV_MENU && k.id != ID_TV_AUDIO && k.id != ID_TV_SUBTITLES) {
+        if (k.id > 0 && k.id != ID_TV_MENU && k.id != ID_TV_AUDIO && k.id != ID_TV_SUBTITLES &&
+                k.id != ID_TV_BAR_CHAPTERS && k.id != ID_TV_BAR_VIDEOINFO && k.id != ID_TV_BAR_SETTINGS) { // (those are above)
             v.push_back(k.id);
         }
     }
@@ -6830,10 +6875,26 @@ void CALLBACK CTvMenu::OnArrowTimer(HWND /*hWnd*/, UINT /*msg*/, UINT_PTR /*id*/
 
 void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
 {
-    if (!AfxGetAppSettings().bTvMode || pMainFrame->GetLoadState() != MLS::LOADED) {
+    if (!AfxGetAppSettings().bTvMode) {
+        return;
+    }
+    if (pMainFrame->GetLoadState() != MLS::LOADED) {
+        if (nID == ID_TV_BAR_POWER && pMainFrame->GetLoadState() == MLS::CLOSED) { // without a file: the power menu only, as with Back
+            if (!m_bOpen) {
+                Open(pMainFrame, Page::Quit, Page::None);
+            } else if (m_page == Page::Quit) {
+                Close();
+            }
+        }
         return;
     }
     m_nLastInput = GetTickCount64();
+    if (m_bOpen && m_page == Page::NextUp && m_nextState == NextState::Ended && nID != ID_TV_MENU) {
+        return; // the episode is over and the next one about to start: only the pop-up's own keys
+    }
+    if (m_bBarEdit && nID != ID_TV_MENU) {
+        m_bBarEdit = m_bBarEditCarry = false; // another page instead of editing the bar: the bar is the usual one afterwards
+    }
     switch (nID) {
         case ID_TV_MENU:
             if (m_bOpen && m_page == Page::NextUp) {
@@ -6849,9 +6910,28 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
         case ID_TV_PAUSECARD:
             ToggleCard(pMainFrame, nID == ID_TV_PAUSECARD);
             break;
+        case ID_TV_BAR_SHADERS:
+            m_pMainFrame = pMainFrame;
+            PressBarButton(BarButton::Shaders);
+            break;
+        case ID_TV_BAR_SKIPBACK:
+        case ID_TV_BAR_SKIPFORWARD:
+            m_pMainFrame = pMainFrame;
+            PressBarButton(nID == ID_TV_BAR_SKIPBACK ? BarButton::Back10 : BarButton::Fwd30);
+            break;
         case ID_TV_AUDIO:
-        case ID_TV_SUBTITLES: {
-            const Page page = (nID == ID_TV_AUDIO) ? Page::Audio : Page::Subtitles;
+        case ID_TV_SUBTITLES:
+        case ID_TV_BAR_SETTINGS:
+        case ID_TV_BAR_MADVR:
+        case ID_TV_BAR_VIDEO:
+        case ID_TV_BAR_CHAPTERS:
+        case ID_TV_BAR_VIDEOINFO:
+        case ID_TV_BAR_AUDIOINFO:
+        case ID_TV_BAR_POWER: {
+            const Page page = nID == ID_TV_AUDIO ? Page::Audio : nID == ID_TV_SUBTITLES ? Page::Subtitles : nID == ID_TV_BAR_SETTINGS ? Page::Main
+                              : nID == ID_TV_BAR_MADVR ? Page::MadVR : nID == ID_TV_BAR_VIDEO ? Page::Video : nID == ID_TV_BAR_CHAPTERS ? Page::Chapters
+                              : nID == ID_TV_BAR_VIDEOINFO ? Page::VideoInfo : nID == ID_TV_BAR_AUDIOINFO ? Page::AudioInfo : Page::Quit;
+            const int row = page == Page::MadVR ? 1 : page == Page::Audio || page == Page::Subtitles || page == Page::Chapters ? -1 : 0; // as from the bar
             if (m_bOpen && m_page == page) {
                 Close(); // same key again closes, like a toggle
             } else if (m_bOpen) {
@@ -6860,7 +6940,11 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
                 // Back goes where it went from the page this replaces (a list) or to Settings (its pages)
                 const Page from = m_page;
                 const Page back = m_crumbs.empty() ? m_parent : m_crumbs.front().parent;
-                OpenChild(page, -1);
+                if (page == Page::MadVR) {
+                    m_nMadVrSub = MvRoot;
+                    m_strEditGroup.Empty();
+                }
+                OpenChild(page, row);
                 m_crumbs.clear();
                 if (from == Page::OptionsSection || ((from == Page::SubStyle || from == Page::SubTexture) && m_subStyleReturn != Page::Subtitles) || from == Page::Choices || from == Page::ColourPicker ||
                     from == Page::Backup || from == Page::BackupFiles || from == Page::BackupRestore || from == Page::About) {
@@ -6869,7 +6953,13 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
                     m_parent = from == Page::BarAdd ? Page::Bar : back;
                 }
             } else {
-                Open(pMainFrame, page, Page::None);
+                if (page == Page::MadVR) {
+                    m_nMadVrSub = MvRoot;
+                    m_strEditGroup.Empty();
+                }
+                if (Open(pMainFrame, page, Page::None) && row > 0) {
+                    ShowPage(page, row);
+                }
             }
             break;
         }
@@ -8466,6 +8556,9 @@ void CTvMenu::Back()
         case Page::CardPlace:
             ShowPage(Page::OptionsSection, m_nCardRow);
             break;
+        case Page::KeyAdd:
+            ShowPage(Page::OptionsSection, m_nKeyAddRow);
+            break;
         case Page::BackupFiles:
             ShowPage(Page::Backup, 0);
             break;
@@ -8734,6 +8827,20 @@ void CTvMenu::BuildRowsContent()
             sep.data = static_cast<int>(BarButton::Separator);
             sep.text = TvText(L"Separator");
             m_rows.push_back(sep);
+            break;
+        }
+        case Page::KeyAdd: {
+            // Button / key mapping > Add a shortcut: the bar's buttons in its order, also the hidden ones, with the keys they have
+            for (const BarItem& it : BarLayout()) {
+                if (const int command = BarButtonCommand(it.id)) {
+                    Row r;
+                    r.kind = RowKind::KeyAddItem;
+                    r.data = static_cast<int>(it.id);
+                    r.text = it.id == BarButton::Volume ? L"Mute" : BarButtonName(it.id);
+                    r.value = KeyBindings(command).empty() ? CStringW() : KeyText(command);
+                    m_rows.push_back(r);
+                }
+            }
             break;
         }
         case Page::SubTexture: {
@@ -9614,7 +9721,17 @@ void CTvMenu::BuildRowsContent()
                     // on the right; Up / Down stay in a column, Left / Right change it
                     int group = -1;
                     for (size_t ki = 0; ki < _countof(kKeyActions); ki++) {
+                        if (IsBarShortcut(kKeyActions[ki].id) && m_nListenKey != static_cast<int>(ki) && KeyBindings(kKeyActions[ki].id).empty()) {
+                            continue; // not added
+                        }
                         if (kKeyActions[ki].id == 0) { // group heading
+                            if (group == 0) { // the end of "TV menu"
+                                Row add;
+                                add.kind = RowKind::KeyAdd;
+                                add.text = CStringW(L"+  ") + TvText(L"Add a shortcut");
+                                add.help = L"Pick one of the bar's buttons, then press the key that opens it";
+                                m_rows.push_back(add);
+                            }
                             group++;
                             Row h;
                             h.kind = RowKind::Heading;
@@ -11328,6 +11445,32 @@ void CTvMenu::Activate()
         case RowKind::BarEditStart:
             StartBarEdit();
             break;
+        case RowKind::KeyAdd:
+            m_nKeyAddRow = m_nFocus;
+            ShowPage(Page::KeyAdd, 0);
+            break;
+        case RowKind::KeyAddItem: {
+            // back to the list of keys, waiting for the key of this button (its row shows from now on, unless that is cancelled)
+            const int command = BarButtonCommand(static_cast<BarButton>(row.data));
+            ShowPage(Page::OptionsSection, m_nKeyAddRow);
+            for (int ki = 0; ki < static_cast<int>(_countof(kKeyActions)); ki++) {
+                if (kKeyActions[ki].id == command) {
+                    m_nListenKey = ki;
+                }
+            }
+            m_bListenHold = false;
+            m_strKeyMessage.Empty();
+            BuildRows();
+            for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
+                if (m_rows[i].kind == RowKind::KeyRow && m_rows[i].data == m_nListenKey) {
+                    m_nFocus = i;
+                }
+            }
+            ScrollFocusIntoView();
+            m_rowFade.valid = false;
+            Render();
+            break;
+        }
         case RowKind::BarAddItem: {
             // From the bar's "+": show the button (or add a separator) at the end of its side, then
             // back to editing the bar with it selected
@@ -11536,7 +11679,9 @@ void CTvMenu::PressBarButton(BarButton button)
             return;
     }
     m_nLastBarRender = 0; // redraw on the next tick (play state, position)
-    Render();
+    if (m_bOpen) { // (a key can do it with nothing shown)
+        Render();
+    }
 }
 
 // A new renderer takes effect when the file is opened again: reopen it at the same place, with the same
@@ -13204,6 +13349,7 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::Chapters ? L"Chapters"
                     : m_page == Page::Quit ? L"Power menu"
                     : m_page == Page::BarAdd ? L"Add to the bar"
+                    : m_page == Page::KeyAdd ? L"Add a shortcut"
                     : m_page == Page::Audio ? L"Audio" : L"Subtitles");
     RECT rTitle = { pad * 2, pad, panelW - pad * 2, pad + titleH };
     if (!compact) {
@@ -13965,6 +14111,8 @@ void CTvMenu::RenderPanel()
         hint.Format(TvFmt(L"%s%s choose   OK do it   Back cancel"), kTriLeft, kTriRight);
     } else if (m_nFocus < count && m_rows[m_nFocus].kind == RowKind::KeyRow) {
         hint.Format(TvFmt(L"%s move   OK choices   Back return"), kArrowUpDown);
+    } else if (m_nFocus < count && m_rows[m_nFocus].kind == RowKind::KeyAdd) {
+        hint.Format(TvFmt(L"%s move   OK %s   Back return"), kArrowUpDown, TvText(L"select"));
     } else if (m_nMovingItem >= 0) {
         hint.Format(TvFmt(L"%s move button   OK drop"), kArrowUpDown);
     } else if (m_nFocus < count && m_rows[m_nFocus].kind == RowKind::BarItemRow) {

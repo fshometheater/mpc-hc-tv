@@ -3070,6 +3070,16 @@ BEGIN
     IDS_TV_SHAPE_NEXT       "TV Mode: Next Menu Shape"
     IDS_TV_INFOCARD         "TV Mode: Show Info Card"
     IDS_TV_PAUSECARD        "TV Mode: Show Pause Card"
+    IDS_TV_BAR_SETTINGS     "TV Mode: Settings"
+    IDS_TV_BAR_MADVR        "TV Mode: madVR Panel"
+    IDS_TV_BAR_VIDEO        "TV Mode: Video Page"
+    IDS_TV_BAR_CHAPTERS     "TV Mode: Chapter List"
+    IDS_TV_BAR_VIDEOINFO    "TV Mode: Info"
+    IDS_TV_BAR_AUDIOINFO    "TV Mode: Audio Info"
+    IDS_TV_BAR_SHADERS      "TV Mode: Shaders On/Off"
+    IDS_TV_BAR_SKIPBACK     "TV Mode: Skip Back"
+    IDS_TV_BAR_SKIPFORWARD  "TV Mode: Skip Forward"
+    IDS_TV_BAR_POWER        "TV Mode: Power Menu"
 END
 
 STRINGTABLE

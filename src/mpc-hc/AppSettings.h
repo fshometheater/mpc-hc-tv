@@ -291,7 +291,7 @@ struct AutoChangeFullscreenMode {
     unsigned                    uDelay = 0u;
 };
 
-#define ACCEL_LIST_SIZE 222 // TV MODE: +15 (upstream 207)
+#define ACCEL_LIST_SIZE 232 // TV MODE: +25 (upstream 207)
 
 struct wmcmd_base : public ACCEL {
     BYTE mouse;

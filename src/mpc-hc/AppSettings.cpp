@@ -824,6 +824,16 @@ static constexpr wmcmd_base default_wmcmds[] = {
     { ID_TV_SHAPE_NEXT,                     0, 0,                 IDS_TV_SHAPE_NEXT },
     { ID_TV_INFOCARD,                       0, 0,                 IDS_TV_INFOCARD },
     { ID_TV_PAUSECARD,                      0, 0,                 IDS_TV_PAUSECARD },
+    { ID_TV_BAR_SETTINGS,                   0, 0,                 IDS_TV_BAR_SETTINGS },
+    { ID_TV_BAR_MADVR,                      0, 0,                 IDS_TV_BAR_MADVR },
+    { ID_TV_BAR_VIDEO,                      0, 0,                 IDS_TV_BAR_VIDEO },
+    { ID_TV_BAR_CHAPTERS,                   0, 0,                 IDS_TV_BAR_CHAPTERS },
+    { ID_TV_BAR_VIDEOINFO,                  0, 0,                 IDS_TV_BAR_VIDEOINFO },
+    { ID_TV_BAR_AUDIOINFO,                  0, 0,                 IDS_TV_BAR_AUDIOINFO },
+    { ID_TV_BAR_SHADERS,                    0, 0,                 IDS_TV_BAR_SHADERS },
+    { ID_TV_BAR_SKIPBACK,                   0, 0,                 IDS_TV_BAR_SKIPBACK },
+    { ID_TV_BAR_SKIPFORWARD,                0, 0,                 IDS_TV_BAR_SKIPFORWARD },
+    { ID_TV_BAR_POWER,                      0, 0,                 IDS_TV_BAR_POWER },
 };
 
 void CAppSettings::CreateCommands()

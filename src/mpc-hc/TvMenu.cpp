@@ -1532,13 +1532,6 @@ LPCWSTR CTvMenu::BarButtonName(BarButton b)
 int CTvMenu::BarButtonCommand(BarButton b)
 {
     switch (b) {
-        case BarButton::Prev: return ID_NAVIGATE_SKIPBACK;
-        case BarButton::PlayPause: return ID_PLAY_PLAYPAUSE;
-        case BarButton::Next: return ID_NAVIGATE_SKIPFORWARD;
-        case BarButton::Subtitles: return ID_TV_SUBTITLES;
-        case BarButton::Audio: return ID_TV_AUDIO;
-        case BarButton::Volume: return ID_VOLUME_MUTE;
-        case BarButton::Fullscreen: return ID_VIEW_FULLSCREEN;
         case BarButton::Settings: return ID_TV_BAR_SETTINGS;
         case BarButton::Stats: return ID_TV_BAR_MADVR;
         case BarButton::Video: return ID_TV_BAR_VIDEO;
@@ -1551,6 +1544,12 @@ int CTvMenu::BarButtonCommand(BarButton b)
         case BarButton::Power: return ID_TV_BAR_POWER;
         default: return 0;
     }
+}
+
+bool CTvMenu::CanAddShortcut(BarButton b)
+{
+    const int command = BarButtonCommand(b);
+    return command != 0 && KeyBindings(command).empty(); // with a key it has a row already
 }
 
 // Stored as "id:on,id:on,..." (BarButton values). Missing buttons are added in their default
@@ -8878,14 +8877,13 @@ void CTvMenu::BuildRowsContent()
             break;
         }
         case Page::KeyAdd: {
-            // Button / key mapping > Add a shortcut: the bar's buttons in its order, also the hidden ones, with the keys they have
+            // Button / key mapping > Add a shortcut: the bar's buttons that have no row there, in its order, also the hidden ones
             for (const BarItem& it : BarLayout()) {
-                if (const int command = BarButtonCommand(it.id)) {
+                if (CanAddShortcut(it.id)) {
                     Row r;
                     r.kind = RowKind::KeyAddItem;
                     r.data = static_cast<int>(it.id);
-                    r.text = it.id == BarButton::Volume ? L"Mute" : BarButtonName(it.id);
-                    r.value = KeyBindings(command).empty() ? CStringW() : KeyText(command);
+                    r.text = BarButtonName(it.id);
                     m_rows.push_back(r);
                 }
             }
@@ -9774,7 +9772,8 @@ void CTvMenu::BuildRowsContent()
                             continue; // not added
                         }
                         if (kKeyActions[ki].id == 0) { // group heading
-                            if (group == 0) { // the end of "TV menu"
+                            const auto layout = BarLayout();
+                            if (group == 0 && std::any_of(layout.begin(), layout.end(), [](const BarItem& it) { return CanAddShortcut(it.id); })) { // the end of "TV menu"
                                 Row add;
                                 add.kind = RowKind::KeyAdd;
                                 add.text = CStringW(L"+  ") + TvText(L"Add a shortcut");

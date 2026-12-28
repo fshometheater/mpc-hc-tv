@@ -475,7 +475,8 @@ private:
     static bool IsLeftButton(BarButton b) { return b <= BarButton::Next; }
     static bool CanHide(BarButton b) { return b != BarButton::PlayPause && b != BarButton::Settings; }
     static LPCWSTR BarButtonName(BarButton b);
-    static int BarButtonCommand(BarButton b); // the command that does the same, for a key (0: none)
+    static int BarButtonCommand(BarButton b); // for a key: the command of a button without a row of its own in Button / key mapping (else 0)
+    static bool CanAddShortcut(BarButton b);
     // Remote keys submenu: waiting for a key press for this action (-1 = not listening)
     int m_nMadVrListen = -1; // madVR's keyboard shortcuts page: the setting waiting for a key
     bool HandleMadVrKeyCapture(const MSG* pMsg);

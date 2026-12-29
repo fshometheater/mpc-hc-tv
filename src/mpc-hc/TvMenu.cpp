@@ -917,10 +917,10 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
         // set on the card itself (OpenCardPlace), for each of the two
         { L"Info card", { TvOpt::StartInfoOn, TvOpt::StartInfoSec, TvOpt::CardStartPlace, TvOpt::PauseScreenOn, TvOpt::PauseScreen, TvOpt::CardPausePlace, TvOpt::PauseOneCard },
           false, false, L"\xE946", { { 0, L"When a file starts" }, { 3, L"While paused" } } },
-        { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekCardPlace, TvOpt::SeekThumb, TvOpt::SeekThumbSize, TvOpt::SeekMode, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
+        { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekCardPlace, TvOpt::SeekThumb, TvOpt::SeekThumbSize, TvOpt::SeekThumbOpacity, TvOpt::SeekMode, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
                         TvOpt::ChapterSnap,
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
-          false, false, L"\xE916", { { 0, L"Left / Right" }, { 9, L"Jump distances (keys)" } } },
+          false, false, L"\xE916", { { 0, L"Left / Right" }, { 10, L"Jump distances (keys)" } } },
         { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xEC42" }, // the bar's subtitle icon
         { L"Button / key mapping", {}, false, true, L"\xE765" },
     };
@@ -972,6 +972,7 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
             case TvOpt::SeekThumb: return CTvMode::Get(TvOpt::SeekMode) == 1 ? L"Jumping right away, the film itself is there: only shown for the mouse on the seek line"
                                                                              : L"A small picture of the film at that place; the file is opened a second time for it";
             case TvOpt::SeekThumbSize: return L"Its width, in % of the screen";
+            case TvOpt::SeekThumbOpacity: return L"Below 100 % the film shows through the picture";
             case TvOpt::PauseOneCard: return L"Up while paused: on, the info card replaces the pause card; off, both show";
             case TvOpt::PauseScreen: return L"How long paused (without a key) before the card shows";
             case TvOpt::ShowOnMouse: return L"Right away: any mouse move shows the bar. At the bottom: only where the bar is";
@@ -7143,6 +7144,9 @@ void CTvMenu::ShowCardOverBar(bool atOnce)
     BeginStartInfo(m_pMainFrame, 1, true, true);
     m_bBarCard = m_bStartInfoHeld = m_nStartInfoTimer != 0;
     m_bStartInfoAtOnce = atOnce;
+    if (atOnce) {
+        m_moveStartInfo = m_movePause; // from where it is
+    }
     if (m_bBarCard) {
         StepStartInfo();
     }
@@ -7155,8 +7159,14 @@ void CTvMenu::ShowPauseCard(bool withTime)
         m_bPauseCardAway = false;
     }
     if (m_bOpen && m_page == Page::Pause) {
+        m_movePause = {};
         Render(); // the other of the two cards
         return;
+    }
+    // the same card above the bar: it goes on as this one and moves to its place
+    m_bCardMoves = withTime && m_bBarCard && m_hbmStartInfo && m_bStartInfoTime && m_fStartInfoFade > 0.5f && m_moveStartInfo.valid;
+    if (m_bCardMoves) {
+        m_movePause = m_moveStartInfo;
     }
     GetCursorPos(&m_ptPauseMouse); // the mouse has to move from here (screen) to bring the bar back
     CTvInfo::Prepare(m_pMainFrame); // the file's title tag (read in the background; the card updates)
@@ -7165,6 +7175,7 @@ void CTvMenu::ShowPauseCard(bool withTime)
     } else {
         Open(m_pMainFrame, Page::Pause, Page::None);
     }
+    m_bCardMoves = false;
 }
 
 void CTvMenu::PickOnBar()
@@ -8505,6 +8516,13 @@ void CTvMenu::ShowPage(Page page, int focusRow)
         StartOldFrame();                   // the page on screen fades out and drifts away...
         m_fFade = std::min(m_fFade, 0.2f); // ...while the new one fades / slides in
     }
+    m_nOldSince = 0;
+    if (m_bCardMoves) {
+        m_fFade = 1.0f; // the pause card was there already, above the bar: only the bar fades
+        m_nOldSince = GetTickCount64();
+    } else if (page == Page::Pause) {
+        m_movePause = {};
+    }
     m_bForceTransition = false;
     CancelXfade();
     m_fMorph = 1.0f;
@@ -8549,13 +8567,13 @@ void CTvMenu::ShowPage(Page page, int focusRow)
             m_bPauseCardAway = false;
             ArmPauseTimer(PauseScreenMs());
         }
+        const bool cardToo = PauseCardOverBar() && !m_bBarEdit;
+        if (cardToo && fromPauseCard) {
+            ShowCardOverBar(true); // it stays, and moves above the bar (before that is drawn in its place)
+        }
         Render();
-        if (PauseCardOverBar() && !m_bBarEdit) {
-            if (fromPauseCard) {
-                ShowCardOverBar(true); // it stays, now above the bar
-            } else {
-                ArmPauseTimer(PauseScreenMs());
-            }
+        if (cardToo && !fromPauseCard) {
+            ArmPauseTimer(PauseScreenMs());
         }
         return;
     }
@@ -9811,7 +9829,7 @@ void CTvMenu::BuildRowsContent()
                         (opt == TvOpt::SmoothPlayhead && CTvMode::AnimScale() <= 0.0f) || // Animations Off: no glide
                         (opt == TvOpt::SmoothScrub && InstantSeek()) ||                   // jumps at once: no preview
                         (opt == TvOpt::SeekCardPlace && CTvMode::Get(TvOpt::ShowOnSeek) != 1) ||          // only the time box has a place
-                        (opt == TvOpt::SeekThumbSize && !CTvMode::IsOn(TvOpt::SeekThumb)) ||
+                        ((opt == TvOpt::SeekThumbSize || opt == TvOpt::SeekThumbOpacity) && !CTvMode::IsOn(TvOpt::SeekThumb)) ||
                         (opt == TvOpt::StartInfoSec && !CTvMode::IsOn(TvOpt::StartInfoOn)) ||
                         ((opt == TvOpt::PauseScreen || opt == TvOpt::PauseCardBar) && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off (its key still shows it)
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept
@@ -12459,7 +12477,7 @@ void CTvMenu::OnTick()
             Close(); // playing again (any way): the pause screen goes
             return;
         }
-        if (!rendered && (now - m_nLastRender >= (m_bCardComplete ? 5000u : 500u) || CardClockMoved(m_bPauseTime))) {
+        if (!rendered && (m_movePause.since != 0 || now - m_nLastRender >= (m_bCardComplete ? 5000u : 500u) || CardClockMoved(m_bPauseTime))) {
             Render(); // "Ends at" moves on while paused; the facts may still be on their way
         }
     } else if (m_page == Page::NextUp) {
@@ -12751,7 +12769,9 @@ void CTvMenu::StepOldFrame()
     }
     const float f = std::clamp(m_fFade, 0.0f, 1.0f);
     const float a = m_oldShown.alpha / 255.0f;
-    const float k = (f >= 1.0f || m_fFadeTarget <= 0.0f) ? 0.0f : (1.0f - f) / std::max(0.05f, 1.0f - a * f);
+    const float ownMs = 160.0f * CTvMode::AnimScale(); // as a closing menu (kFadeOutStep)
+    const float k = m_nOldSince ? (ownMs <= 0.0f ? 0.0f : std::max(0.0f, 1.0f - (GetTickCount64() - m_nOldSince) / ownMs))
+                    : (f >= 1.0f || m_fFadeTarget <= 0.0f) ? 0.0f : (1.0f - f) / std::max(0.05f, 1.0f - a * f);
     m_fOld = std::min(m_fOld, k * m_fOldStart); // never comes back up
     if (m_fOld <= 0.01f) {
         m_fOld = 0.0f;
@@ -16535,7 +16555,7 @@ void CTvMenu::RenderPauseScreen()
     if (!hbm) {
         return;
     }
-    const POINT at = CardAt(InfoCard(m_bPauseTime), outW, outH, box, pad);
+    const POINT at = m_movePause.Step(CardAt(InfoCard(m_bPauseTime), outW, outH, box, pad));
     const int boxX = at.x, boxY = at.y;
     m_elemRect = { boxX, boxY, boxX + box.cx, boxY + box.cy };
     m_hitButtons.clear();
@@ -16548,7 +16568,36 @@ void CTvMenu::RenderPauseScreen()
     }
     m_hbmMenu = hbm;
     m_shown[ElemMenu].valid = false; // drawn the older way (no kept drawing)
+    if (m_bCardMoves) {
+        EndStartInfo(); // the one above the bar, now that this one is in its place
+    }
 }
+
+POINT CTvMenu::CardMove::Step(POINT target)
+{
+    const ULONGLONG now = GetTickCount64();
+    const float ms = 260.0f * CTvMode::AnimScale();
+    if (!valid || ms <= 0.0f) {
+        since = 0;
+    } else if (std::abs(target.y - to.y) > 2) {
+        from = at;
+        since = now;
+    } // (else still or nearly the same place: its texts have another width)
+    valid = true;
+    to = at = target;
+    if (since) {
+        const float t = (now - since) / ms;
+        if (t >= 1.0f) {
+            since = 0;
+        } else {
+            const float left = 1.0f - t * t * (3.0f - 2.0f * t); // starts and ends gently
+            at.x += static_cast<LONG>(std::lround((from.x - target.x) * left));
+            at.y += static_cast<LONG>(std::lround((from.y - target.y) * left));
+        }
+    }
+    return at;
+}
+
 // Next episode --------------------------------------------------------------
 // Near the end of an episode played from a Jellyfin / Emby server: a card at the lower right with the next one and
 // "Play now" / "Not now". Left alone, the next one starts when this one ends (TV options > Player). An episode that ends
@@ -16940,6 +16989,9 @@ void CTvMenu::UpdateThumb()
     }
     std::shared_ptr<const CTvThumbs::Picture> picture = m_rtThumb >= 0 ? CTvThumbs::Instance().Get(at) : nullptr;
     const bool show = picture != nullptr;
+    if (!show) {
+        m_rcThumb = {};
+    }
     if (!show && !m_hbmThumb) {
         m_nThumbAt = now;
         return;
@@ -16955,23 +17007,20 @@ void CTvMenu::UpdateThumb()
     if (show) {
         const RECT out = GetOutputRect(m_pOsd);
         const int outW = out.right - out.left, outH = out.bottom - out.top;
-        const int edge = std::max(2, outH / 360), gap = outH / 90; // its frame, and the room to the bar or the time box
-        const int w = picture->w + 2 * edge, h = picture->h + 2 * edge, margin = std::max(gap, outW / 40);
+        const int gap = outH / 90; // the room to the bar or the time box
+        const int w = picture->w, h = picture->h, margin = std::max(gap, outW / 40);
         const int centre = bar ? m_nThumbX : (m_elemRect.left + m_elemRect.right) / 2;
         m_ptThumb.x = std::clamp(centre - w / 2, margin, std::max(margin, outW - margin - w));
         m_ptThumb.y = m_elemRect.top - gap - h;
         if (m_ptThumb.y < 0) { // a time box at the top: below it
             m_ptThumb.y = bar ? 0 : m_elemRect.bottom + gap;
         }
-        // not over a card that shows above the bar: over that one
-        for (const RECT& card : { m_rcStartInfo, m_bNextBar ? m_rcNextBar : RECT {} }) {
-            const RECT mine = { m_ptThumb.x - gap, m_ptThumb.y, m_ptThumb.x + w + gap, m_ptThumb.y + h };
-            RECT both;
-            if (IntersectRect(&both, &mine, &card) && card.top - gap - h >= 0) {
-                m_ptThumb.y = card.top - gap - h;
-            }
+        if (bar && m_bNextBar && m_ptThumb.x + w + gap > m_rcNextBar.left && m_ptThumb.y + h > m_rcNextBar.top) {
+            m_ptThumb.x = std::max(margin, static_cast<int>(m_rcNextBar.left) - gap - w); // beside the next episode card (the mouse can use its buttons)
         }
+        m_rcThumb = { m_ptThumb.x, m_ptThumb.y, m_ptThumb.x + w, m_ptThumb.y + h }; // (the pause card makes room itself)
     }
+    const int opacity = CTvMode::Get(TvOpt::SeekThumbOpacity);
     const bool redraw = !m_hbmThumb || m_fThumb != m_fThumbDrawn || (show && picture != m_thumb);
     if (!redraw && m_ptThumb.x == m_ptThumbShown.x && m_ptThumb.y == m_ptThumbShown.y) {
         return;
@@ -16981,17 +17030,14 @@ void CTvMenu::UpdateThumb()
         if (show) {
             m_thumb = std::move(picture);
         }
-        const int edge = std::max(2, static_cast<int>(m_lastOutput.cy) / 360);
-        CDibCanvas canvas(m_thumb->w + 2 * edge, m_thumb->h + 2 * edge);
+        CDibCanvas canvas(m_thumb->w, m_thumb->h);
         if (!canvas.IsValid()) {
             return;
         }
-        FillSolid(canvas.DC(), { 0, 0, canvas.Width(), canvas.Height() }, kPanelColor);
-        GdiFlush();
-        for (int y = 0; y < m_thumb->h; y++) {
-            memcpy(canvas.Bits() + (static_cast<size_t>(y + edge) * canvas.Width() + edge) * 4, m_thumb->px.data() + static_cast<size_t>(y) * m_thumb->w, m_thumb->w * sizeof(DWORD));
-        }
-        canvas.ApplyRoundedAlpha(edge * 2, static_cast<BYTE>(255 * m_fThumb + 0.5f));
+        memcpy(canvas.Bits(), m_thumb->px.data(), m_thumb->px.size() * sizeof(DWORD));
+        // the corners of the info and pause card (DrawCard)
+        const int radius = std::max(12, static_cast<int>(m_lastOutput.cy / 22.0f * 0.55f * Scale(TvOpt::MenuTextPct))) / 2;
+        canvas.ApplyRoundedAlpha(radius, static_cast<BYTE>(255 * m_fThumb * opacity / 100 + 0.5f));
         old = m_hbmThumb;
         m_hbmThumb = canvas.Detach();
         m_fThumbDrawn = m_fThumb;
@@ -17001,6 +17047,13 @@ void CTvMenu::UpdateThumb()
     if (old) {
         DeleteObject(old);
     }
+}
+
+bool CTvMenu::ThumbMeetsCard() const
+{
+    RECT card = m_rcStartInfo, both;
+    InflateRect(&card, m_nStartInfoPad, m_nStartInfoPad);
+    return !IsRectEmpty(&m_rcStartInfo) && !IsRectEmpty(&m_rcThumb) && IntersectRect(&both, &card, &m_rcThumb);
 }
 
 void CTvMenu::EndThumb()
@@ -17013,6 +17066,7 @@ void CTvMenu::EndThumb()
         m_hbmThumb = nullptr;
     }
     m_thumb.reset();
+    m_rcThumb = {};
     m_fThumb = 0.0f;
     m_fThumbDrawn = -1.0f;
     m_rtThumb = -1;
@@ -17762,6 +17816,7 @@ void CTvMenu::EndStartInfo()
     m_bCardTitleNew = false;
     m_fCardDetail = 1.0f;
     m_fStartInfoFade = 0.0f;
+    m_moveStartInfo = {};
     m_startInfoOut = {};
 }
 
@@ -17776,6 +17831,9 @@ void CTvMenu::StepStartInfo()
     if (!pMF || !AfxGetAppSettings().bTvMode || pMF->GetLoadState() != MLS::LOADED) {
         EndStartInfo();
         return;
+    }
+    if (m_bBarCard && m_bStartInfoHeld && m_bCardNow && !m_bOpen && IsPaused()) {
+        return; // the bar has just closed: the pause screen takes this card over in a moment (CheckPauseScreen)
     }
     const ULONGLONG now = GetTickCount64();
     const bool withPause = m_page == Page::Pause && m_bPauseTime && !CTvMode::IsOn(TvOpt::PauseOneCard); // both cards show
@@ -17842,7 +17900,7 @@ void CTvMenu::StepStartInfo()
     if (m_pOsd) {
         GetOutputSize(m_pOsd, w, h);
     }
-    if (newFacts || detail != m_fCardDetail || fade != m_fStartInfoFade || (m_bStartInfoTime && now - m_nStartInfoDrawn >= 500) || CardClockMoved(m_bStartInfoTime) || w != m_startInfoOut.cx || h != m_startInfoOut.cy || m_nStartInfoOver != StartInfoOver()) {
+    if (newFacts || detail != m_fCardDetail || fade != m_fStartInfoFade || (m_bStartInfoTime && now - m_nStartInfoDrawn >= 500) || CardClockMoved(m_bStartInfoTime) || w != m_startInfoOut.cx || h != m_startInfoOut.cy || m_nStartInfoOver != StartInfoOver() || m_moveStartInfo.since != 0 || ThumbMeetsCard() != m_bCardOverThumb) {
         m_fCardDetail = detail;
         if (!RenderStartInfo(fade)) {
             EndStartInfo();
@@ -17903,7 +17961,14 @@ bool CTvMenu::RenderStartInfo(float fade)
             }
         }
     }
+    // the preview picture has its place above the bar: the card goes above that
     m_rcStartInfo = { at.x, at.y, at.x + box.cx, at.y + box.cy };
+    m_nStartInfoPad = pad;
+    m_bCardOverThumb = ThumbMeetsCard();
+    if (m_bCardOverThumb) {
+        at.y = std::max<LONG>(0, m_rcThumb.top - pad - box.cy);
+    }
+    at = m_moveStartInfo.Step(at);
     m_pOsd->OsdSetBitmap(kStartInfoOsdName, hbm, nullptr, 0, at.x, at.y, false, kZOrder - 3, 0, BITMAP_USER_INTERFACE,
                          nullptr, nullptr, nullptr);
     if (m_hbmStartInfo) {

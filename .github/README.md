@@ -24,7 +24,7 @@ a full-screen overlay for watching from the couch with a remote. Everything work
 Back, and with the mouse too. Outside TV Mode it is the normal MPC-HC: its menus, keys, Options dialog
 and web interface are unchanged.
 
-> **Version 0.4.1.** TV Mode is still growing toward 1.0, so new versions may add settings or change
+> **Version 0.4.2.** TV Mode is still growing toward 1.0, so new versions may add settings or change
 > how some pages work. Feedback and bug reports are welcome in the Issues.
 
 > **madVR:** TV Mode's madVR pages were made and tested with **madVR 0.92.17 test build 210**
@@ -53,6 +53,8 @@ and web interface are unchanged.
   (right away, the skip buttons) land on a nearby keyframe when MPC-HC's *Fast seek* is on (Options > Tweaks,
   on by default), so the picture shows sooner; chapter starts stay exact.
 - Smooth playhead, chapter snapping and a chapter list.
+- **Blu-ray playlists**: on a Blu-ray with more than one playlist, a disc button lists them with their lengths, for discs where
+  the longest one (which the player opens) isn't the film.
 - Choose what the bar opens on (play button, seek line or Settings), and whether moving the mouse shows it right away,
   only at the bottom of the screen, or not at all.
 - **Move the control bar up** for screens whose lower edge is cut off or masked, with or without its background down to the
@@ -67,7 +69,7 @@ and web interface are unchanged.
 - **Up** shows the info card at any time, playing or paused; Up or Back puts it away. Left / Right seek and Down opens the
   control bar while a card is up.
 - **Position and content** (Settings > Info card) opens a live view over the film: place each card, down to the pixel or by
-  dragging it, and turn each of its parts on or off.
+  dragging it, and turn each of its parts on or off, a clock included.
 
 ### Audio and subtitles
 - Track lists with language, title, codec or format, channel layout and default / forced flags; the
@@ -288,7 +290,7 @@ As with choosing "Off" in the player, `off` turns MPC-HC's subtitles setting off
 
 ### Updates
 Update checks are off by default; the installer has an option, and Options > Miscellaneous changes it
-later. The player compares its own version (MPC-HC TV 0.4.1) with this repository.
+later. The player compares its own version (MPC-HC TV 0.4.2) with this repository.
 
 ## Building
 

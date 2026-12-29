@@ -277,7 +277,7 @@ namespace
     const LPCWSTR kHoldNames[] = { L"Off", L"Slowest", L"Slower", L"Normal", L"Faster", L"Fastest" };
     const LPCWSTR kBarOpensNames[] = { L"Play button", L"Seek line", L"Settings" };
     const LPCWSTR kMouseShowNames[] = { L"Off", L"Right away", L"At the bottom" };
-    const LPCWSTR kSeekShowNames[] = { L"Control bar", L"Time only", L"Nothing" };
+    const LPCWSTR kSeekShowNames[] = { L"Control bar", L"Time only", L"Nothing", L"Control bar (seek only)" };
     const LPCWSTR kSeekModeNames[] = { L"After a short pause", L"Right away", L"After OK" }; // 2: the preview waits for OK (Back cancels)
     const LPCWSTR kHoldOkNames[] = { L"Off", L"Opens Info", L"Opens Settings" };
     const LPCWSTR kBackActionNames[] = { L"Opens the power menu", L"Exits fullscreen", L"Exits the player" };
@@ -543,7 +543,7 @@ namespace
             { _T("ShowControlsOnStart"), L"Show controls when playback starts", Fmt::OnOff, 1, { 0, 1 } },
             { _T("ShowControlsOnPause"), L"Show controls when paused", Fmt::OnOff, 1, { 0, 1 } },
             // Was On/Off ("ShowControlsOnSeek"); now three choices under a new key.
-            { _T("SeekDisplay"), L"When seeking, show", Fmt::Named, 0, Range(0, _countof(kSeekShowNames) - 1, 1) },
+            { _T("SeekDisplay"), L"When seeking, show", Fmt::Named, 0, { 0, 3, 1, 2 } },
             { _T("ShowControlsOnMouse"), L"Show controls on mouse move", Fmt::Named, 1, Range(0, _countof(kMouseShowNames) - 1, 1) },
             { _T("StatsButton"), L"madVR stats button (Ctrl+J)", Fmt::OnOff, 0, { 0, 1 } },
             { _T("VideoInfoButton"), L"Video info button", Fmt::OnOff, 1, { 0, 1 } },

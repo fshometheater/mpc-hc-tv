@@ -6645,7 +6645,7 @@ bool CTvMenu::RunArrowAction(int action, UINT vk, bool isRepeat, bool deferred)
             // shown on the bar's seek row, in a small time box, or (Nothing) without anything on
             // screen, jumping right away
             const int dir = action == kActSeekFwd ? 1 : -1;
-            const int display = CTvMode::Get(TvOpt::ShowOnSeek); // 0 bar, 1 time box, 2 nothing
+            const int display = CTvMode::Get(TvOpt::ShowOnSeek); // 0 bar, 1 time box, 2 nothing, 3 the bar's seek line only
             if (display == 2) {
                 Scrub(dir, isRepeat); // instant (see InstantSeek)
                 return true;
@@ -8168,6 +8168,10 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 ScrollToY(pt.y);
                 m_bSwallowLUp = true;
                 return true;
+            }
+            if (SeekOnly() && inside) { // a click on the seek line: the whole bar, which can be dragged on
+                m_page = Page::Bar;
+                m_nBarRow = 0;
             }
             if (m_page == Page::Bar) {
                 if (!inside) {
@@ -9807,7 +9811,7 @@ void CTvMenu::BuildRowsContent()
                         thumb.kind = RowKind::OpenSection;
                         thumb.data = static_cast<int>(kThumbSection);
                         thumb.text = kOptionSections[kThumbSection].heading;
-                        thumb.value = CTvMode::ValueText(opt);
+                        thumb.value = CTvMode::ValueText(opt) + L"   " + kMidDot + L"   " + TvText(L"OK to set");
                         thumb.help = OptionHelp(opt);
                         m_rows.push_back(thumb);
                         continue;
@@ -12542,9 +12546,14 @@ void CTvMenu::OnTick()
         if (m_rtPreview >= 0 && idle >= kSeekApplyMs && !SeekWaitsForOk()) {
             ApplySeek();
         }
-        if (m_rtPreview < 0 && idle >= kSeekApplyMs) {
+        const bool line = SeekOnly(); // stays a little longer: the playhead glides to the new place
+        if (m_rtPreview < 0 && idle >= kSeekApplyMs + (line ? 1200 : 0)) {
             Close();
             return;
+        }
+        if (line && !rendered && (m_bDotMoving || now < m_nDotWatchUntil || now - m_nLastBarRender >= kBarRefreshMs)) { // as the bar
+            Render();
+            rendered = true;
         }
     } else if (m_page == Page::Scopes) {
         // New measurements arrive every couple of frames: redraw up to ~6 times a second
@@ -14488,7 +14497,8 @@ void CTvMenu::RenderBar(bool preview)
     // The preview under "Button name under the selected button" and the icon options shows a selected
     // button, Play and Settings in turn (both are always on the bar), with its name if that's on
     const bool demoFocus = preview && PreviewShowsSelection();
-    const int barRow = preview ? (demoFocus ? 1 : -1) : m_nBarRow; // -1: nothing focused
+    const bool seekOnly = !preview && SeekOnly(); // ends below the seek row
+    const int barRow = preview ? (demoFocus ? 1 : -1) : seekOnly ? 0 : m_nBarRow; // -1: nothing focused
     const BarButton focusedButton = demoFocus ? ((GetTickCount64() / 1600) % 2 ? BarButton::Settings : BarButton::PlayPause)
                                               : m_barButton;
 
@@ -14505,7 +14515,7 @@ void CTvMenu::RenderBar(bool preview)
     // editing the bar in place (the line says what the keys do)
     const bool editing = m_bBarEdit && !preview;
     const int labelRowH = (CTvMode::IsOn(TvOpt::ButtonLabels) || editing) ? unit * 55 / 100 : 0;
-    const int barH = unit * 4 + chapterRowH + labelRowH; // was 5: less empty space above the seek row
+    const int barH = seekOnly ? unit * 22 / 10 + chapterRowH : unit * 4 + chapterRowH + labelRowH; // was 5: less empty space above the seek row
     const int bubbleCy = unit * 6 / 10;        // time bubble, only shown while seeking / hovering
     const int seekCy = unit * 3 / 2;
     const int buttonCy = barH - labelRowH - unit * 6 / 5;
@@ -14681,6 +14691,16 @@ void CTvMenu::RenderBar(bool preview)
             DrawLine(hdc, fontChapter, bubbleTime >= 0 ? kTextColor : kDimTextColor, cur->name, rName, DT_CENTER);
             ReleaseFont(fontChapter);
         }
+    }
+
+    if (seekOnly) {
+        SelectObject(hdc, oldFont);
+        ReleaseFont(fontTime);
+        ReleaseFont(fontIcon);
+        ReleaseFont(fontBubble);
+        Present(ElemMenu, SlotBar, 0, barY, 0, kBarAlpha, 2, outH * 3 / 100);
+        m_hitButtons.clear();
+        return;
     }
 
     // --- Button row
@@ -17004,7 +17024,7 @@ bool CTvMenu::OnThumbPage() const
 void CTvMenu::UpdateThumb()
 {
     CMainFrame* pMF = m_pMainFrame;
-    const bool live = OnThumbPage(), bar = m_page == Page::Bar || live;
+    const bool live = OnThumbPage(), bar = m_page == Page::Bar || live || SeekOnly();
     const bool can = m_bOpen && m_pOsd && pMF && (bar || m_page == Page::MiniSeek) && !m_bBarEdit && CTvMode::IsOn(TvOpt::SeekThumb) &&
                      pMF->GetLoadState() == MLS::LOADED && pMF->GetPlaybackMode() == PM_FILE && !pMF->m_fAudioOnly && pMF->GetDur() > 0;
     if (!live) {
@@ -17229,8 +17249,17 @@ HBITMAP CTvMenu::DrawNext(int outW, int outH, int focus, float fade, SIZE& size,
     size = { boxW, boxH };
     return canvas.Detach();
 }
+bool CTvMenu::SeekOnly() const
+{
+    return m_page == Page::MiniSeek && CTvMode::Get(TvOpt::ShowOnSeek) == 3;
+}
+
 void CTvMenu::RenderMiniSeek()
 {
+    if (SeekOnly()) {
+        RenderBar();
+        return;
+    }
     CMainFrame* pMF = m_pMainFrame;
     m_outRect = GetOutputRect(m_pOsd);
     const int outW = m_outRect.right - m_outRect.left;

@@ -644,6 +644,7 @@ private:
     POINT m_subCacheOrigin = {}; // X and Y count from here in the video window
     float m_subCacheFade = -1.0f;
     void RenderMiniSeek();
+    bool SeekOnly() const;               // it is the bar's seek line without the buttons (ShowOnSeek), not the time box
     HBITMAP DrawSeekCard(int outH, REFERENCE_TIME target, REFERENCE_TIME delta, float fade, SIZE& size, int& unit);
     void RemoveOsd();
 

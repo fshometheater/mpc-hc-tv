@@ -296,10 +296,22 @@ namespace
             , m_evDone(TRUE) {
         }
 
-        CAMEvent m_evDone;            // a frame, or the end of the file without one
+        CAMEvent m_evDone;            // a frame, or the end of the file without one: for the seek m_nDone says
         std::atomic<int> m_nWidth = 0;
         std::atomic<int> m_nRotation = 0;
-        std::shared_ptr<CTvThumbs::Picture> Take() // once m_evDone is set
+        // Every seek has a number (flushes so far). What belongs to an earlier one can still arrive while the next is
+        // asked for, above all the end of the stream after its frame: that isn't an answer to it
+        int Seeks() const { return m_nSeek; }
+        bool IsDone(int seek)
+        {
+            CAutoLock lock(&m_csPicture);
+            if (m_nDone >= seek) {
+                return true;
+            }
+            m_evDone.Reset();
+            return false;
+        }
+        std::shared_ptr<CTvThumbs::Picture> Take()
         {
             CAutoLock lock(&m_csPicture);
             return std::move(m_picture);
@@ -321,6 +333,9 @@ namespace
         HRESULT EndFlush() override // a seek: the next frame counts
         {
             const HRESULT hr = __super::EndFlush();
+            CAutoLock lock(&m_csPicture);
+            m_picture.reset();
+            m_nSeek++;
             m_bArmed = true;
             return hr;
         }
@@ -343,18 +358,27 @@ namespace
             auto picture = std::make_shared<CTvThumbs::Picture>();
             if (m_format.stride > 0 && MakePicture(sample, m_format, m_nWidth, m_nRotation, *picture)) {
                 m_picture = std::move(picture);
-            }
-            m_evDone.Set();
+                Done();
+            } // (else the end of the stream says so)
             Ready(); // paused
             return S_FALSE; // enough: no more until the next seek
         }
         HRESULT EndOfStream() override
         {
-            m_evDone.Set();
+            CAutoLock lock(&m_csPicture);
+            Done();
             return S_OK;
         }
 
     private:
+        void Done()
+        {
+            m_nDone = m_nSeek;
+            m_evDone.Set();
+        }
+
+        std::atomic<int> m_nSeek = 0;
+        int m_nDone = -1;
         CCritSec m_csPicture;
         Format m_format;
         std::shared_ptr<CTvThumbs::Picture> m_picture;
@@ -567,7 +591,7 @@ namespace
                 return false;
             }
             CComPtr<IPin> out = VideoOut(source), gateIn = FirstPin(gateRef, PINDIR_INPUT), gateOut = FirstPin(gateRef, PINDIR_OUTPUT), in = FirstPin(decoder, PINDIR_INPUT);
-            if (!out || !in || FAILED(graph->ConnectDirect(out, gateIn, nullptr)) || FAILED(graph->ConnectDirect(gateOut, in, nullptr))) {
+            if (!out || !in || !Connect(out, gateIn, gateOut, in)) {
                 return false;
             }
             CComPtr<IPin> frames = FirstPin(decoder, PINDIR_OUTPUT), end = FirstPin(sinkRef, PINDIR_INPUT);
@@ -588,9 +612,9 @@ namespace
             sink->m_nWidth = width;
             sink->m_nRotation = rotation;
             for (;;) {
-                sink->m_evDone.Reset();
-                sink->Take();
-                REFERENCE_TIME to = rt;
+                const int seek = sink->Seeks() + (m_bRunning ? 1 : 0); // (not running yet: nothing to flush)
+                REFERENCE_TIME to = rt != m_rtLast ? rt : rt + 1; // the same place again would not be a seek
+                m_rtLast = to;
                 if (FAILED(seeking->SetPositions(&to, AM_SEEKING_AbsolutePositioning, nullptr, AM_SEEKING_NoPositioning))) {
                     return nullptr;
                 }
@@ -598,9 +622,13 @@ namespace
                     m_bRunning = SUCCEEDED(control->Pause());
                 }
                 const HANDLE wait[] = { sink->m_evDone, abort };
-                if (WaitForMultipleObjects(2, wait, FALSE, kFrameMs) != WAIT_OBJECT_0) {
-                    return nullptr;
-                }
+                const ULONGLONG until = GetTickCount64() + kFrameMs;
+                do {
+                    const ULONGLONG now = GetTickCount64();
+                    if (now >= until || WaitForMultipleObjects(2, wait, FALSE, static_cast<DWORD>(until - now)) != WAIT_OBJECT_0) {
+                        return nullptr;
+                    }
+                } while (!sink->IsDone(seek));
                 if (auto picture = sink->Take()) {
                     picture->from = std::max<REFERENCE_TIME>(0, gate->m_rtKeyFrame);
                     return picture;
@@ -626,7 +654,34 @@ namespace
         }
 
     private:
+        // The splitter can offer several types for one stream, and the gate would take any: the first one the decoder takes
+        bool Connect(IPin* out, IPin* gateIn, IPin* gateOut, IPin* in)
+        {
+            CComPtr<IEnumMediaTypes> types;
+            if (FAILED(out->EnumMediaTypes(&types))) {
+                return false;
+            }
+            AM_MEDIA_TYPE* mt = nullptr;
+            while (types->Next(1, &mt, nullptr) == S_OK && mt) {
+                bool ok = false;
+                if (in->QueryAccept(mt) == S_OK && SUCCEEDED(graph->ConnectDirect(out, gateIn, mt))) {
+                    ok = SUCCEEDED(graph->ConnectDirect(gateOut, in, nullptr));
+                    if (!ok) {
+                        graph->Disconnect(out);
+                        graph->Disconnect(gateIn);
+                    }
+                }
+                DeleteMediaType(mt);
+                mt = nullptr;
+                if (ok) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         bool m_bRunning = false;
+        REFERENCE_TIME m_rtLast = -1;
     };
 }
 

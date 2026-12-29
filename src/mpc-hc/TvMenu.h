@@ -74,6 +74,10 @@ public:
     void OnOpening(LPCWSTR path);                // a file starts opening
     void OnPaused(CMainFrame* pMainFrame);      // end of CMainFrame::OnPlayPause (any way of pausing)
     void OnMediaLoaded(CMainFrame* pMainFrame); // end of CMainFrame::OnFilePostOpenmedia
+    // CTvUpdate: a new version is out. False: not a good moment yet (it asks again)
+    bool ShowUpdateNotice(const CStringW& version, bool whilePlaying);
+    void CloseForUpdate();  // its installer runs: the player makes room
+    void UpdateRefused();   // ... or didn't get Windows' permission
     // The next episode of a Jellyfin / Emby series (CTvMediaServer::GetNext): a pop-up near the end, started at the end
     void OnServerTick(CMainFrame* pMainFrame);    // a few times a second while a server's stream plays: time for the pop-up?
     bool OnPlaybackEnded(CMainFrame* pMainFrame); // start of CMainFrame::DoAfterPlaybackEvent; true = taken care of
@@ -112,13 +116,15 @@ private:
                       MenuShape, // Video > Menu shape: for anamorphic lenses (TvShape)
                       Profiles, // madVR panel > Profiles: madVR's profile groups (TvMadVrProfiles)
                       KeyAdd,   // Button / key mapping > Add a shortcut: the bar's buttons
-                      Playlists }; // the playlists of the Blu-ray that's playing
+                      Playlists, // the playlists of the Blu-ray that's playing
+                      Updates,  // Settings > Updates (TvUpdate)
+                      UpdateNotes }; // ... what's new in the version found
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
                p == Page::Chapters || p == Page::Playlists ||
                p == Page::Video || p == Page::Advanced || p == Page::Backup || p == Page::BackupFiles || p == Page::BackupRestore ||
-               p == Page::Choices || p == Page::About || p == Page::Profiles;
+               p == Page::Choices || p == Page::About || p == Page::Profiles || p == Page::Updates || p == Page::UpdateNotes;
     }
     static bool IsInfoPage(Page p) { return p == Page::VideoInfo || p == Page::AudioInfo; }
 
@@ -191,6 +197,8 @@ private:
         KeyAdd,          // Button / key mapping: "Add a shortcut", the list of the bar's buttons
         KeyAddItem,      // ... one of them (data = BarButton), OK asks for its key
         PlaylistRow,     // Blu-ray playlists: one of them (data = index in CDiscController::m_MPLSPlaylist), OK plays it
+        OpenUpdates,     // Settings: Updates
+        UpdateRow,       // Updates page (data = UpdateAction)
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
@@ -772,7 +780,17 @@ private:
     void RenderShapeTest();              // Menu shape page: a circle and a square
     bool m_bShapeTestShown = false;
     HBITMAP m_hbmShapeTest = nullptr;
-    void ShowMessage(const CStringW& text, int ms = 1800, bool low = false); // a short message at the top (low: above the bar), without opening the menu
+    void ShowMessage(const CStringW& text, int ms = 1800, bool low = false, LPCWSTR icon = nullptr); // a short message at the top (low: above the bar; with an icon: in the upper right corner), without opening the menu
+    bool m_bMessageCorner = false;
+    // Settings > Updates
+    enum UpdateAction { UpdCheck, UpdDownload, UpdOnExit, UpdNotes, UpdSkip, UpdPage };
+    void BuildUpdateRows();
+    void BuildUpdateNotes();
+    void DoUpdateAction(int action);
+    int m_nUpdateSeen = 0;               // CTvUpdate::Revision() the page was built with
+    bool m_bUpdateArmed = false;         // "Install now" was pressed once: the next OK installs
+    int m_nNoticeState = -1;             // the notice waits until the player has been like this (MLS) for a few seconds, since:
+    ULONGLONG m_nNoticeSince = 0;
     void WatchVsFilterHdr(bool start);   // an HDR film played with VSFilter: a message about its colors
     void CheckVsFilterHdr();
     static void CALLBACK OnVsHdrTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().CheckVsFilterHdr(); }

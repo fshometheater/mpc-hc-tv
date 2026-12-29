@@ -289,8 +289,14 @@ is out of range is ignored. They also work when the player is already running an
 As with choosing "Off" in the player, `off` turns MPC-HC's subtitles setting off until a track is chosen again.
 
 ### Updates
-Update checks are off by default; the installer has an option, and Options > Miscellaneous changes it
-later. The player compares its own version (MPC-HC TV 0.4.2) with this repository.
+**Settings > Updates** checks for a new version, shows what's new in it, downloads its installer with a progress display, checks
+the file against the SHA-256 GitHub gives for it, and installs it right away or when the player closes. Windows asks for
+permission; the settings stay as they are. (A portable copy opens the download page instead.)
+
+Everything automatic is off by default: checking at the start (every day, week, 2 weeks or month), and a small notice in the corner,
+either only with no film open or also while one plays. A new version is then also marked on the Settings button until it is
+installed or skipped. The installer has a box for all of it. The check asks GitHub for this repository's newest release and sends
+nothing but the player's version (MPC-HC TV 0.4.2).
 
 ## Building
 

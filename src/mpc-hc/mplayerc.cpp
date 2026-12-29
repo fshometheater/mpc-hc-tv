@@ -38,6 +38,7 @@
 #include "TvMode.h" // TV MODE
 #include "TvBackup.h" // TV MODE
 #include "TvMediaServer.h" // TV MODE
+#include "TvUpdate.h" // TV MODE
 #include "Struct.h"
 #include "UpdateChecker.h"
 #include "WebServer.h"
@@ -2501,7 +2502,9 @@ BOOL CMPlayerCApp::InitInstance()
         m_s->WinLircClient.Connect(m_s->strWinLircAddr);
     }
 
-    if (UpdateChecker::IsAutoUpdateEnabled()) {
+    if (m_s->bTvMode) {
+        CTvUpdate::Instance().AtStart(); // TV MODE: its own check and notice (Settings > Updates), no dialog
+    } else if (UpdateChecker::IsAutoUpdateEnabled()) {
         UpdateChecker::CheckForUpdate(true);
     }
 

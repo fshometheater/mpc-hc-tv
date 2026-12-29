@@ -25,6 +25,7 @@
 #include "TvMenu.h"
 #include "TvMadVrVersion.h"
 #include "TvPrivacy.h"
+#include "TvUpdate.h"
 #include "TvXyStyle.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
@@ -136,6 +137,26 @@ namespace
                         pMainFrame->m_subs.UpdateSubtitleRenderingParameters();
                         pMainFrame->RepaintVideo();
                     }
+                }
+                return true;
+            case TvOpt::UpdateCheck: {
+                bool on = s.nUpdaterAutoCheck == 1; // (-1: never set)
+                const bool before = on;
+                flag(on);
+                if (set) {
+                    s.nUpdaterAutoCheck = on ? 1 : 0;
+                    if (on && !before) {
+                        CTvUpdate::Instance().Check(); // the first time right now
+                    }
+                }
+                return true;
+            }
+            case TvOpt::UpdateEvery:
+                if (get) {
+                    *get = s.nUpdaterDelay;
+                }
+                if (set) {
+                    s.nUpdaterDelay = *set;
                 }
                 return true;
             case TvOpt::SubTextureRes: {
@@ -368,6 +389,10 @@ namespace
                 }
                 return text;
             }
+            case TvOpt::UpdateEvery: // (MPC-HC's own page takes any number of days: the nearest)
+                return v <= 3 ? L"Every day" : v <= 10 ? L"Every week" : v <= 21 ? L"Every 2 weeks" : L"Every month";
+            case TvOpt::UpdateNotice:
+                return v == 2 ? L"Also while a film plays" : v == 1 ? L"Only with no film open" : L"Off";
             case TvOpt::ShapeSubtitleSize:
             case TvOpt::ShapeMenuSize:
                 return v == 1 ? L"Extend height" : L"Squeeze width";
@@ -694,6 +719,9 @@ namespace
             { _T("ShapeSubtitles"), L"Subtitles too", Fmt::OnOff, 1, { 0, 1 } },
             { _T("ShapeSubtitleSize"), L"Subtitles", Fmt::Named, 0, { 0, 1 } },
             { _T("ShapeMenuSize"), L"Menus", Fmt::Named, 0, { 0, 1 } },
+            { nullptr, L"Check for updates automatically", Fmt::OnOff, 0, { 0, 1 } },
+            { nullptr, L"How often", Fmt::Named, 7, { 1, 7, 14, 30 } },
+            { _T("UpdateNotice"), L"Show a notice", Fmt::Named, 0, { 0, 1, 2 } },
         };
         static_assert(_countof(defs) == static_cast<size_t>(TvOpt::Count), "one definition per TvOpt");
         return defs[static_cast<size_t>(opt)];

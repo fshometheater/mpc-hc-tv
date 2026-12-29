@@ -669,6 +669,16 @@ private:
     bool m_bBarCard = false;             // that layer has it
     bool m_bPauseCardAway = false;       // put away with Back or its key: not again in this pause, unless the bar is opened
     bool m_bStartInfoAtOnce = false;     // no fade in: it was up already, on the other layer
+    // A card whose place changes while it shows (the bar comes or goes) glides there
+    struct CardMove {
+        bool valid = false;              // it was drawn before: at
+        POINT at = {}, from = {}, to = {};
+        ULONGLONG since = 0;             // when it started moving, 0 = it is in its place
+        POINT Step(POINT target);        // where to draw it now
+    };
+    CardMove m_moveStartInfo, m_movePause; // the card on its own layer, the pause screen's
+    bool m_bCardMoves = false;           // the pause card goes over from the one layer to the other: no fade, the same place
+    ULONGLONG m_nOldSince = 0;           // the previous page fades out by itself since then (the new one is there at once)
     bool m_bCardNow = false;             // the last menu was closed while paused: the pause screen without the wait after a key
     bool MouseShowsBar(CMainFrame* pMainFrame); // where the mouse is, moving it shows the bar (ShowOnMouse)
     ULONGLONG m_nMouseQuietUntil = 0;    // a file just started: the pointer still settling doesn't show the bar

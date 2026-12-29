@@ -288,7 +288,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_COMMAND_RANGE(ID_STREAM_AUDIO_NEXT, ID_STREAM_AUDIO_PREV, OnStreamAudio)
     ON_COMMAND(ID_AUDIOSHIFT_ONOFF, OnAudioShiftOnOff)
     ON_COMMAND_RANGE(ID_TV_MENU, ID_VIEW_PRESETS_TV_MINIMAL, OnTvCommand) // TV MODE
-    ON_COMMAND_RANGE(ID_TV_SHAPE_AUTO, ID_TV_BAR_POWER, OnTvCommand) // TV MODE
+    ON_COMMAND_RANGE(ID_TV_SHAPE_AUTO, ID_TV_BAR_PLAYLISTS, OnTvCommand) // TV MODE
     ON_UPDATE_COMMAND_UI(ID_TV_MODE, OnUpdateTvMode) // TV MODE
     ON_UPDATE_COMMAND_UI(ID_VIEW_PRESETS_TV, OnUpdateTvMode) // TV MODE
 
@@ -5343,7 +5343,9 @@ void CMainFrame::OnFileRecycle()
 
 void CMainFrame::OnFileReopen()
 {
-    if (!m_disc.m_LastOpenBDPath.IsEmpty() && m_disc.OpenBD(m_disc.m_LastOpenBDPath)) {
+    if (CTvMenu::KeepsDiscPlaylist(this)) { // TV MODE: the Blu-ray playlist that's playing, not the disc's longest one again
+        m_disc.m_bIsBDPlay = true;
+    } else if (!m_disc.m_LastOpenBDPath.IsEmpty() && m_disc.OpenBD(m_disc.m_LastOpenBDPath)) {
         return;
     }
 

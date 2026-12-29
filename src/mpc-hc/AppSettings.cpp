@@ -834,6 +834,7 @@ static constexpr wmcmd_base default_wmcmds[] = {
     { ID_TV_BAR_SKIPBACK,                   0, 0,                 IDS_TV_BAR_SKIPBACK },
     { ID_TV_BAR_SKIPFORWARD,                0, 0,                 IDS_TV_BAR_SKIPFORWARD },
     { ID_TV_BAR_POWER,                      0, 0,                 IDS_TV_BAR_POWER },
+    { ID_TV_BAR_PLAYLISTS,                  0, 0,                 IDS_TV_BAR_PLAYLISTS },
 };
 
 void CAppSettings::CreateCommands()

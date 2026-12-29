@@ -5201,3 +5201,9 @@ msgstr "De pauzekaart verschijnt meteen in plaats van de balk; met de optie hier
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Aan: tijdens pauze blijft de balk staan met de pauzekaart erboven. Uit: de pauzekaart komt in de plaats van de balk"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray-afspeellijsten"
+
+msgid "No other Blu-ray playlists"
+msgstr "Geen andere Blu-ray-afspeellijsten"

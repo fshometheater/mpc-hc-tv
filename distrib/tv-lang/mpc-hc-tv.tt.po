@@ -5201,3 +5201,9 @@ msgstr "Пауза картасы панель урынына шунда ук к
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Кабызылган: паузада панель кала, пауза картасы аның өстендә. Сүнек: пауза картасы аның урынын ала"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray уйнату исемлекләре"
+
+msgid "No other Blu-ray playlists"
+msgstr "Башка Blu-ray уйнату исемлекләре юк"

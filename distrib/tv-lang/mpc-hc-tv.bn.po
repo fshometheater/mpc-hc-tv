@@ -5201,3 +5201,9 @@ msgstr "বারের বদলে সঙ্গে সঙ্গে বির�
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "চালু: বিরতিতে বার থাকে, তার উপরে বিরতি কার্ড। বন্ধ: বিরতি কার্ড বারের জায়গা নেয়"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray প্লেলিস্ট"
+
+msgid "No other Blu-ray playlists"
+msgstr "আর কোনো Blu-ray প্লেলিস্ট নেই"

@@ -243,6 +243,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
     const wchar_t kIconAudioInfo[] = { 0xEC4F, 0 }; // single note, with an "i" badge
     const wchar_t kIconInfoBadge[] = { 0xE946, 0 }; // "info" (circled i)
     const wchar_t kIconChapters[] = { 0xE8FD, 0 };  // "bulleted list"
+    const wchar_t kIconDisc[] = { 0xE958, 0 };      // a disc (Blu-ray playlists)
     const wchar_t kMidDot[] = { 0x00B7, 0 };        // separator in one-line texts
     const wchar_t kIconForward[] = { 0xE72A, 0 };   // arrow right (info panels: source -> output)
 
@@ -805,6 +806,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         { ID_TV_BAR_MADVR, L"madVR" },
         { ID_TV_BAR_VIDEO, L"Video" },
         { ID_TV_BAR_CHAPTERS, L"Chapters" },
+        { ID_TV_BAR_PLAYLISTS, L"Blu-ray playlists" },
         { ID_TV_BAR_VIDEOINFO, L"Info" },
         { ID_TV_BAR_AUDIOINFO, L"Audio info" },
         { ID_TV_BAR_SHADERS, L"Shaders" },
@@ -866,7 +868,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         { ID_TV_SHAPE_CUSTOM3, L"Custom 3" },
         { ID_TV_SHAPE_CUSTOM4, L"Custom 4" },
     };
-    bool IsBarShortcut(int action) { return action >= ID_TV_BAR_SETTINGS && action <= ID_TV_BAR_POWER; }
+    bool IsBarShortcut(int action) { return action >= ID_TV_BAR_SETTINGS && action <= ID_TV_BAR_PLAYLISTS; }
     LPCTSTR kExtraBackKeyName = _T("ExtraBackKey");
     LPCTSTR kExtraOkKeyName = _T("ExtraOkKey");
     LPCTSTR kBarKeyName = _T("BarKey");
@@ -1530,6 +1532,7 @@ LPCWSTR CTvMenu::BarButtonName(BarButton b)
         case BarButton::Shaders: return L"Shaders";
         case BarButton::Separator: return TvText(L"Separator");
         case BarButton::Chapters: return TvText(L"Chapters");
+        case BarButton::Playlists: return TvText(L"Blu-ray playlists");
         case BarButton::Fullscreen: return L"Fullscreen";
         case BarButton::Power: return L"Power menu";
         default: return L"";
@@ -1543,6 +1546,7 @@ int CTvMenu::BarButtonCommand(BarButton b)
         case BarButton::Stats: return ID_TV_BAR_MADVR;
         case BarButton::Video: return ID_TV_BAR_VIDEO;
         case BarButton::Chapters: return ID_TV_BAR_CHAPTERS;
+        case BarButton::Playlists: return ID_TV_BAR_PLAYLISTS;
         case BarButton::VideoInfo: return ID_TV_BAR_VIDEOINFO;
         case BarButton::AudioInfo: return ID_TV_BAR_AUDIOINFO;
         case BarButton::Shaders: return ID_TV_BAR_SHADERS;
@@ -1583,10 +1587,11 @@ std::vector<CTvMenu::BarItem> CTvMenu::BarLayout()
     const BarItem defaults[] = {
         { BarButton::Prev, true }, { BarButton::Back10, true }, { BarButton::PlayPause, true }, { BarButton::Fwd30, true },
         { BarButton::Next, true },
-        // Right side, default order: Volume | Subtitles, Audio | Chapters, Video | Info,
+        // Right side, default order: Volume | Subtitles, Audio | Chapters, Blu-ray playlists, Video | Info,
         // (madVR, shaders), Settings | Fullscreen, Power (the power menu, bottom right corner)
         { BarButton::Volume, true }, { BarButton::Subtitles, true }, { BarButton::Audio, true },
         { BarButton::Chapters, true }, // only drawn while the file has chapters
+        { BarButton::Playlists, true }, // only drawn for a Blu-ray with more than one
         { BarButton::Video, true },
         { BarButton::VideoInfo, CTvMode::IsOn(TvOpt::VideoInfoButton) },
         { BarButton::AudioInfo, CTvMode::IsOn(TvOpt::AudioInfoButton) },
@@ -1628,7 +1633,7 @@ std::vector<CTvMenu::BarItem> CTvMenu::BarLayout()
                 case BarButton::Stats: case BarButton::Shaders: case BarButton::VideoInfo: case BarButton::AudioInfo:
                 case BarButton::Settings: return 1;
                 case BarButton::Subtitles: case BarButton::Audio: return 2;
-                case BarButton::Video: case BarButton::Chapters: return 5;
+                case BarButton::Video: case BarButton::Chapters: case BarButton::Playlists: return 5;
                 case BarButton::Fullscreen: case BarButton::Power: return 3;
                 default: return 4; // volume
             }
@@ -5806,7 +5811,8 @@ std::vector<CTvMenu::BarButton> CTvMenu::VisibleButtons()
     const bool hasChapters = !Instance().GetChapters().empty();
     for (const BarItem& it : BarLayout()) {
         if (it.on && it.id != BarButton::Separator && // separators aren't buttons
-            (it.id != BarButton::Chapters || hasChapters)) { // Chapters: only while the file has some
+            (it.id != BarButton::Chapters || hasChapters) && // Chapters, Blu-ray playlists: only while there are some
+            (it.id != BarButton::Playlists || Instance().HasPlaylists())) {
             v.push_back(it.id);
         }
     }
@@ -6986,13 +6992,14 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
         case ID_TV_BAR_MADVR:
         case ID_TV_BAR_VIDEO:
         case ID_TV_BAR_CHAPTERS:
+        case ID_TV_BAR_PLAYLISTS:
         case ID_TV_BAR_VIDEOINFO:
         case ID_TV_BAR_AUDIOINFO:
         case ID_TV_BAR_POWER: {
             const Page page = nID == ID_TV_AUDIO ? Page::Audio : nID == ID_TV_SUBTITLES ? Page::Subtitles : nID == ID_TV_BAR_SETTINGS ? Page::Main
-                              : nID == ID_TV_BAR_MADVR ? Page::MadVR : nID == ID_TV_BAR_VIDEO ? Page::Video : nID == ID_TV_BAR_CHAPTERS ? Page::Chapters
+                              : nID == ID_TV_BAR_MADVR ? Page::MadVR : nID == ID_TV_BAR_VIDEO ? Page::Video : nID == ID_TV_BAR_CHAPTERS ? Page::Chapters : nID == ID_TV_BAR_PLAYLISTS ? Page::Playlists
                               : nID == ID_TV_BAR_VIDEOINFO ? Page::VideoInfo : nID == ID_TV_BAR_AUDIOINFO ? Page::AudioInfo : Page::Quit;
-            const int row = page == Page::MadVR ? 1 : page == Page::Audio || page == Page::Subtitles || page == Page::Chapters ? -1 : 0; // as from the bar
+            const int row = page == Page::MadVR ? 1 : page == Page::Audio || page == Page::Subtitles || page == Page::Chapters || page == Page::Playlists ? -1 : 0; // as from the bar
             if (m_bOpen && m_page == page) {
                 Close(); // same key again closes, like a toggle
             } else if (m_bOpen) {
@@ -7304,6 +7311,7 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     m_nNextWantedUntil = 0;
     m_rtNextRefused = m_rtNextNotBefore = 0;
     m_nNextOfferedAt = 0;
+    FindDiscPlaylists(pMainFrame);
     CTvShape::OnMediaLoaded(pMainFrame); // an anamorphic lens: the subtitles' shape too, so from the start
     if (AfxGetAppSettings().bTvMode) {
         pMainFrame->m_wndView.HideCursorNow(); // no arrow left in the middle of the picture at the start
@@ -8715,6 +8723,7 @@ void CTvMenu::Back()
         case Page::Video:
         case Page::Advanced:
         case Page::Chapters:
+        case Page::Playlists:
         case Page::VideoInfo:
         case Page::AudioInfo:
         case Page::Scopes:
@@ -8903,6 +8912,28 @@ void CTvMenu::BuildRowsContent()
             if (chapters.empty()) {
                 Row none;
                 none.text = L"This file has no chapters";
+                m_rows.push_back(none);
+            }
+            break;
+        }
+        case Page::Playlists: {
+            // One row per playlist of the disc, the longest first: its file name and length; the one playing now is
+            // marked (and the list opens on it)
+            const CStringW playing = PathFindFileNameW(pMF->lastOpenFile);
+            if (HasPlaylists()) {
+                int i = 0;
+                for (const auto& item : pMF->m_disc.m_MPLSPlaylist) {
+                    Row r;
+                    r.kind = RowKind::PlaylistRow;
+                    r.data = i++;
+                    r.text = PathFindFileNameW(item.m_strFileName);
+                    r.value = FormatTime(item.Duration());
+                    r.checked = r.text.CompareNoCase(playing) == 0;
+                    m_rows.push_back(r);
+                }
+            } else {
+                Row none;
+                none.text = L"No other Blu-ray playlists";
                 m_rows.push_back(none);
             }
             break;
@@ -11700,6 +11731,15 @@ void CTvMenu::Activate()
             }
             break;
         }
+        case RowKind::PlaylistRow: {
+            const int playlist = row.data;
+            const bool playing = row.checked;
+            Close();
+            if (!playing && playlist < static_cast<int>(m_pMainFrame->m_disc.m_MPLSPlaylist.size())) {
+                m_pMainFrame->OnNavigateJumpTo(ID_NAVIGATE_JUMPTO_SUBITEM_START + playlist); // as from Navigate > Blu-ray playlists
+            }
+            break;
+        }
         case RowKind::Info:
             Back();
             break;
@@ -11778,6 +11818,9 @@ void CTvMenu::PressBarButton(BarButton button)
             return;
         case BarButton::Chapters:
             OpenChild(Page::Chapters, -1); // opens on the current chapter
+            return;
+        case BarButton::Playlists:
+            OpenChild(Page::Playlists, -1);
             return;
         case BarButton::Settings:
             OpenChild(Page::Main, 0);
@@ -12465,7 +12508,7 @@ void CTvMenu::OnTick()
     } else {
         const int menuHideSec = CTvMode::Get(TvOpt::MenuHideSec); // 0 = never
         // TV options and the colour picker never close by themselves (you're busy adjusting).
-        const bool settingsPage = (IsBandPage(m_page) && m_page != Page::Main && m_page != Page::Chapters) || m_page == Page::ColourPicker || m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::MenuShape;
+        const bool settingsPage = (IsBandPage(m_page) && m_page != Page::Main && m_page != Page::Chapters && m_page != Page::Playlists) || m_page == Page::ColourPicker || m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::MenuShape;
         if (!settingsPage && menuHideSec > 0 && idle > static_cast<ULONGLONG>(menuHideSec) * 1000) {
             Close();
             return;
@@ -12919,6 +12962,44 @@ bool CTvMenu::HasChapters() const
     return m_pMainFrame && m_pMainFrame->m_pCB && m_pMainFrame->m_pCB->ChapGetCount() > 0 && m_pMainFrame->GetDur() > 0;
 }
 
+bool CTvMenu::HasPlaylists() const
+{
+    if (!m_pMainFrame || m_pMainFrame->GetLoadState() != MLS::LOADED || m_pMainFrame->GetPlaybackMode() != PM_FILE ||
+            m_pMainFrame->m_disc.m_MPLSPlaylist.size() < 2) {
+        return false;
+    }
+    const LPCWSTR ext = PathFindExtensionW(m_pMainFrame->lastOpenFile); // (the list can also come from a disc added to the playlist)
+    return _wcsicmp(ext, L".mpls") == 0 || _wcsicmp(ext, L".bdmv") == 0;
+}
+
+// A Blu-ray playlist opened by itself (.mpls), not through its disc or folder: the player has no list of the others then
+void CTvMenu::FindDiscPlaylists(CMainFrame* pMainFrame)
+{
+    if (!AfxGetAppSettings().bTvMode || pMainFrame->GetPlaybackMode() != PM_FILE || !pMainFrame->m_disc.m_MPLSPlaylist.empty()) {
+        return;
+    }
+    CStringW path = pMainFrame->lastOpenFile;
+    path.Replace(L'/', L'\\');
+    const LPCWSTR folder = StrStrIW(path, L"\\BDMV\\PLAYLIST\\");
+    if (!folder || _wcsicmp(PathFindExtensionW(path), L".mpls") != 0) {
+        return;
+    }
+    CHdmvClipInfo clipInfo;
+    CString mainFile;
+    CHdmvClipInfo::HdmvPlaylist mainPlaylist;
+    clipInfo.FindMainMovie(path.Left(static_cast<int>(folder - path.GetString()) + 1), mainFile, mainPlaylist, pMainFrame->m_disc.m_MPLSPlaylist);
+}
+
+// The player opens the disc again for that, which starts its longest playlist
+bool CTvMenu::KeepsDiscPlaylist(CMainFrame* pMainFrame)
+{
+    if (!AfxGetAppSettings().bTvMode || pMainFrame->m_disc.m_MPLSPlaylist.size() < 2) {
+        return false;
+    }
+    const CStringW file = pMainFrame->m_wndPlaylistBar.GetCurFileName();
+    return _wcsicmp(PathFindExtensionW(file), L".mpls") == 0 && PathFileExistsW(file);
+}
+
 int CTvMenu::BarUnit(int outH) const
 {
     const int wanted = std::max(14, static_cast<int>(outH / 22.0f * 0.7f * Scale(TvOpt::BarSizePct)));
@@ -12930,7 +13011,8 @@ int CTvMenu::BarUnit(int outH) const
     const float outW = static_cast<float>(out.right - out.left);
     float units = m_bBarEdit ? 2.7f : 1.0f; // (editing: the "+")
     for (const BarItem& it : BarLayout()) {
-        if (it.on && (it.id != BarButton::Chapters || m_bBarEdit || HasChapters())) {
+        if (it.on && (it.id != BarButton::Chapters || m_bBarEdit || HasChapters()) &&
+                (it.id != BarButton::Playlists || m_bBarEdit || HasPlaylists())) {
             units += it.id == BarButton::Separator ? 0.6f : it.id == BarButton::Volume ? 7.0f : 1.7f;
         }
     }
@@ -13496,6 +13578,7 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::BackupFiles ? L"Restore from a backup"
                     : m_page == Page::BackupRestore ? L"Restore"
                     : m_page == Page::Chapters ? L"Chapters"
+                    : m_page == Page::Playlists ? L"Blu-ray playlists"
                     : m_page == Page::Quit ? L"Power menu"
                     : m_page == Page::BarAdd ? L"Add to the bar"
                     : m_page == Page::KeyAdd ? L"Add a shortcut"
@@ -13600,7 +13683,7 @@ void CTvMenu::RenderPanel()
         }
         const Row& row = m_rows[i];
         const bool focused = (i == m_nFocus);
-        const RawText raw(row.kind == RowKind::AudioTrack || row.kind == RowKind::SubtitleTrack || row.kind == RowKind::ChapterRow ||
+        const RawText raw(row.kind == RowKind::AudioTrack || row.kind == RowKind::SubtitleTrack || row.kind == RowKind::ChapterRow || row.kind == RowKind::PlaylistRow ||
                           row.kind == RowKind::BackupFile);
 
         if (row.kind == RowKind::Heading) {
@@ -14562,6 +14645,7 @@ void CTvMenu::RenderBar(bool preview)
             case BarButton::Audio: return kIconAudio;
             case BarButton::Video: return kIconVideo;
             case BarButton::Chapters: return kIconChapters;
+            case BarButton::Playlists: return kIconDisc;
             case BarButton::Settings: return kIconSettings;
             case BarButton::Fullscreen: return pMF->IsFullScreenMode() ? kIconWindowed : kIconFullscreen;
             case BarButton::Power: return kIconPower;
@@ -14574,8 +14658,8 @@ void CTvMenu::RenderBar(bool preview)
     const auto barLayout = BarLayout();
     for (int li = 0; li < static_cast<int>(barLayout.size()); li++) {
         const BarItem& it = barLayout[li];
-        // Chapters: only for files that have them (always while editing, so it can be placed)
-        if (it.on && (it.id != BarButton::Chapters || hasChapters || editing)) {
+        // Chapters, Blu-ray playlists: only for files that have them (always while editing, so they can be placed)
+        if (it.on && (it.id != BarButton::Chapters || hasChapters || editing) && (it.id != BarButton::Playlists || HasPlaylists() || editing)) {
             (IsLeftButton(it.id) ? left : right).push_back({ it.id, iconFor(it.id), li });
         }
     }

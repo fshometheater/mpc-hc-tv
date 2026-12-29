@@ -5201,3 +5201,9 @@ msgstr "Kartu jeda langsung tampil menggantikan bilah; dengan opsi di bawah kedu
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Nyala: saat jeda, bilah tetap ada dengan kartu jeda di atasnya. Mati: kartu jeda menggantikannya"
+
+msgid "Blu-ray playlists"
+msgstr "Daftar putar Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Tidak ada daftar putar Blu-ray lain"

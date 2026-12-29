@@ -5201,3 +5201,9 @@ msgstr "Karta pauzy pojawia się od razu zamiast paska; z opcją poniżej widać
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Wł.: podczas pauzy pasek zostaje, a karta pauzy jest nad nim. Wył.: karta pauzy zajmuje jego miejsce"
+
+msgid "Blu-ray playlists"
+msgstr "Listy odtwarzania Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Brak innych list odtwarzania Blu-ray"

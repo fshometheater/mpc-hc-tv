@@ -5201,3 +5201,9 @@ msgstr "Картка паўзы з'яўляецца адразу замест п
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Укл.: на паўзе панэль застаецца, а картка паўзы над ёй. Выкл.: картка паўзы займае яе месца"
+
+msgid "Blu-ray playlists"
+msgstr "Плэйлісты Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Няма іншых плэйлістоў Blu-ray"

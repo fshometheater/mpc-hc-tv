@@ -5201,3 +5201,9 @@ msgstr "O cartão de pausa aparece logo em vez da barra; com a opção abaixo, a
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Ligado: em pausa, a barra fica com o cartão de pausa acima dela. Desligado: o cartão de pausa toma o lugar dela"
+
+msgid "Blu-ray playlists"
+msgstr "Listas de reprodução do Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Nenhuma outra lista de reprodução do Blu-ray"

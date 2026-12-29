@@ -5201,3 +5201,9 @@ msgstr "Η κάρτα παύσης εμφανίζεται αμέσως αντί 
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Ενεργό: σε παύση η γραμμή μένει, με την κάρτα παύσης από πάνω. Ανενεργό: η κάρτα παύσης παίρνει τη θέση της"
+
+msgid "Blu-ray playlists"
+msgstr "Λίστες αναπαραγωγής Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Καμία άλλη λίστα αναπαραγωγής Blu-ray"

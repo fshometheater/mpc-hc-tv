@@ -5201,3 +5201,9 @@ msgstr "כרטיס ההשהיה מוצג מיד במקום הסרגל; עם הא
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "פועל: בהשהיה הסרגל נשאר וכרטיס ההשהיה מעליו. כבוי: כרטיס ההשהיה בא במקומו"
+
+msgid "Blu-ray playlists"
+msgstr "רשימות השמעה של Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "אין רשימות השמעה אחרות של Blu-ray"

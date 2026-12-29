@@ -5201,3 +5201,9 @@ msgstr "Pauzės kortelė rodoma iškart vietoj juostos; su žemiau esančia pari
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Įjungta: per pauzę juosta lieka, o pauzės kortelė yra virš jos. Išjungta: pauzės kortelė užima jos vietą"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray grojaraščiai"
+
+msgid "No other Blu-ray playlists"
+msgstr "Kitų Blu-ray grojaraščių nėra"

@@ -5201,3 +5201,9 @@ msgstr "Картица паузе се приказује одмах умест�
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Укључено: током паузе трака остаје, а картица паузе је изнад ње. Искључено: картица паузе заузима њено место"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray плеј-листе"
+
+msgid "No other Blu-ray playlists"
+msgstr "Нема других Blu-ray плеј-листи"

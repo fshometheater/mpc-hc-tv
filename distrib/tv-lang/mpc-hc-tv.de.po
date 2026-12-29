@@ -5201,3 +5201,9 @@ msgstr "Die Pausenkarte erscheint sofort statt der Leiste; mit der Option darunt
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Ein: bei Pause bleibt die Leiste mit der Pausenkarte darüber. Aus: die Pausenkarte ersetzt die Leiste"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray-Wiedergabelisten"
+
+msgid "No other Blu-ray playlists"
+msgstr "Keine weiteren Blu-ray-Wiedergabelisten"

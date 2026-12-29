@@ -88,6 +88,7 @@ public:
 
     bool IsOpen() const { return m_bOpen; }
     void ForceClose(); // leaving TV Mode: close at once, no fade
+    static bool KeepsDiscPlaylist(CMainFrame* pMainFrame); // opening the file again: stay on this Blu-ray playlist
 
 private:
     CTvMenu() = default;
@@ -110,11 +111,12 @@ private:
                       SubTexture, // Subtitle style > Maximum texture resolution: its sizes
                       MenuShape, // Video > Menu shape: for anamorphic lenses (TvShape)
                       Profiles, // madVR panel > Profiles: madVR's profile groups (TvMadVrProfiles)
-                      KeyAdd }; // Button / key mapping > Add a shortcut: the bar's buttons
+                      KeyAdd,   // Button / key mapping > Add a shortcut: the bar's buttons
+                      Playlists }; // the playlists of the Blu-ray that's playing
     // Settings-type pages: may be as tall as the band between 5 % from the top and the control bar
     static bool IsBandPage(Page p) {
         return p == Page::Main || p == Page::Options || p == Page::OptionsSection || p == Page::MadVR || p == Page::Lav ||
-               p == Page::Chapters ||
+               p == Page::Chapters || p == Page::Playlists ||
                p == Page::Video || p == Page::Advanced || p == Page::Backup || p == Page::BackupFiles || p == Page::BackupRestore ||
                p == Page::Choices || p == Page::About || p == Page::Profiles;
     }
@@ -188,6 +190,7 @@ private:
         MadVrText,       // madVR panel: a keyboard shortcut or a folder (data = index in the list; data2 1 = clear the folder), OK sets it
         KeyAdd,          // Button / key mapping: "Add a shortcut", the list of the bar's buttons
         KeyAddItem,      // ... one of them (data = BarButton), OK asks for its key
+        PlaylistRow,     // Blu-ray playlists: one of them (data = index in CDiscController::m_MPLSPlaylist), OK plays it
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
@@ -225,7 +228,7 @@ private:
     // Values are stored in the "BarButtons" setting: only append new ones.
     // Shaders = MPC-HC's pixel shaders on / off (Play > Shaders), off by default.
     enum class BarButton { Prev, Back10, PlayPause, Fwd30, Next, Stats, VideoInfo, AudioInfo, Subtitles, Audio, Settings, Volume,
-                           Shaders, Video, Separator, Chapters, Fullscreen, Power, Count }; // Separator: a divider in the bar (any number)
+                           Shaders, Video, Separator, Chapters, Fullscreen, Power, Playlists, Count }; // Separator: a divider in the bar (any number)
     int m_nLoadedRenderer = -1; // the renderer the current file was opened with (-1: no file)
     int m_nLoadedSubRenderer = -1; // its subtitle renderer
     static bool ShadersOn(CMainFrame* pMainFrame);
@@ -881,6 +884,8 @@ private:
     int BarUnit(int outH) const;         // what the bar's sizes are made of (TvOpt::BarSizePct, as far as its buttons fit side by side)
     int BarOwnHeight(int outH) const;    // the bar without the room below it
     bool HasChapters() const;
+    bool HasPlaylists() const;           // a Blu-ray with more than one playlist is playing
+    static void FindDiscPlaylists(CMainFrame* pMainFrame);
     void SettingsBand(int outH, int& top, int& bottom) const; // where settings pages may sit
     void SwitchOverlay();
     void SwitchInfoKind();               // info panel: video <-> audio

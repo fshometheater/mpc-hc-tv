@@ -5201,3 +5201,9 @@ msgstr "Karta pozastavení se ukáže hned místo lišty; s volbou níže se zob
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Zapnuto: při pauze lišta zůstane a karta pozastavení je nad ní. Vypnuto: karta pozastavení ji nahradí"
+
+msgid "Blu-ray playlists"
+msgstr "Playlisty Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Žádné další playlisty Blu-ray"

@@ -5201,3 +5201,9 @@ msgstr "Pausekortet vises med det samme i stedet for linjen; med indstillingen n
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Til: under pause bliver linjen med pausekortet over sig. Fra: pausekortet tager dens plads"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray-afspilningslister"
+
+msgid "No other Blu-ray playlists"
+msgstr "Ingen andre Blu-ray-afspilningslister"

@@ -60,6 +60,7 @@ constexpr char kStartInfoOsdName[] = "MPC-HC.TvStartInfo";
 constexpr char kNextBarOsdName[] = "MPC-HC.TvNextOverBar";
     constexpr char kCardHintOsdName[] = "MPC-HC.TvCardHint";
 constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
+constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
     constexpr int kZOrder = 1000;            // above madVR's own OSD elements
     // Background opacity (straight alpha), from the "Background opacity" TV option; set in Render().
     BYTE kPanelAlpha = 235;
@@ -916,10 +917,10 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         // set on the card itself (OpenCardPlace), for each of the two
         { L"Info card", { TvOpt::StartInfoOn, TvOpt::StartInfoSec, TvOpt::CardStartPlace, TvOpt::PauseScreenOn, TvOpt::PauseScreen, TvOpt::CardPausePlace, TvOpt::PauseOneCard },
           false, false, L"\xE946", { { 0, L"When a file starts" }, { 3, L"While paused" } } },
-        { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekCardPlace, TvOpt::SeekMode, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
+        { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekCardPlace, TvOpt::SeekThumb, TvOpt::SeekThumbSize, TvOpt::SeekMode, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
                         TvOpt::ChapterSnap,
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
-          false, false, L"\xE916", { { 0, L"Left / Right" }, { 7, L"Jump distances (keys)" } } },
+          false, false, L"\xE916", { { 0, L"Left / Right" }, { 9, L"Jump distances (keys)" } } },
         { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xEC42" }, // the bar's subtitle icon
         { L"Button / key mapping", {}, false, true, L"\xE765" },
     };
@@ -968,6 +969,9 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::CardStartPlace:
             case TvOpt::CardPausePlace: return L"Shows the card on the picture: change where it is and what it shows, live";
             case TvOpt::SeekCardPlace: return L"Shows the time on the picture: change where it is, live";
+            case TvOpt::SeekThumb: return CTvMode::Get(TvOpt::SeekMode) == 1 ? L"Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+                                                                             : L"A small picture of the film at that place; the file is opened a second time for it";
+            case TvOpt::SeekThumbSize: return L"Its width, in % of the screen";
             case TvOpt::PauseOneCard: return L"Up while paused: on, the info card replaces the pause card; off, both show";
             case TvOpt::PauseScreen: return L"How long paused (without a key) before the card shows";
             case TvOpt::ShowOnMouse: return L"Right away: any mouse move shows the bar. At the bottom: only where the bar is";
@@ -7343,6 +7347,7 @@ void CTvMenu::OnCloseMedia()
     m_rtInstantTarget = -1;
     CTvShape::OnCloseMedia();
     RemoveNow();
+    CTvThumbs::Instance().Close(2000); // the file can be moved or deleted now
     HideMessage();
     EndStartInfo();
     EndNextOverBar();
@@ -8477,6 +8482,8 @@ void CTvMenu::RemoveNow()
     m_rows.clear();
     m_fFade = 0.0f;
     m_fFadeTarget = 0.0f;
+    EndThumb();
+    m_bThumbWarm = false;
     RemoveOsd();
 }
 
@@ -9804,6 +9811,7 @@ void CTvMenu::BuildRowsContent()
                         (opt == TvOpt::SmoothPlayhead && CTvMode::AnimScale() <= 0.0f) || // Animations Off: no glide
                         (opt == TvOpt::SmoothScrub && InstantSeek()) ||                   // jumps at once: no preview
                         (opt == TvOpt::SeekCardPlace && CTvMode::Get(TvOpt::ShowOnSeek) != 1) ||          // only the time box has a place
+                        (opt == TvOpt::SeekThumbSize && !CTvMode::IsOn(TvOpt::SeekThumb)) ||
                         (opt == TvOpt::StartInfoSec && !CTvMode::IsOn(TvOpt::StartInfoOn)) ||
                         ((opt == TvOpt::PauseScreen || opt == TvOpt::PauseCardBar) && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off (its key still shows it)
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept
@@ -12362,6 +12370,7 @@ void CTvMenu::OnTick()
         } // else: already presented with the new value by the page's fade step above
     }
 
+    UpdateThumb(); // its fade, or a picture that has come
     if (!m_bOpen) {
         return;
     }
@@ -12919,6 +12928,7 @@ void CTvMenu::Render()
         RenderPanel();
     }
     UpdateBarPreview();
+    UpdateThumb();
 }
 
 // Pages with a help line under the list (what the focused row does): TV options, backup, and madVR pages whose
@@ -14577,6 +14587,7 @@ void CTvMenu::RenderBar(bool preview)
     const REFERENCE_TIME bubbleTime = preview ? -1 : (m_rtPreview >= 0) ? m_rtPreview : m_rtHover;
     if (bubbleTime >= 0) {
         const int xb = xFor(bubbleTime);
+        m_nThumbX = xb;
         {
             // Seek target / mouse hover: a short white pill across the track (60 % of the old
             // line's height, rounded ends)
@@ -16905,6 +16916,108 @@ void CTvMenu::UpdateNextOverBar()
     m_hbmNextBar = hbm;
 }
 
+// The picture at the seek target: asked for as the target moves, drawn when it has come (the last one stays until then)
+void CTvMenu::UpdateThumb()
+{
+    CMainFrame* pMF = m_pMainFrame;
+    const bool bar = m_page == Page::Bar;
+    const bool can = m_bOpen && m_pOsd && pMF && (bar || m_page == Page::MiniSeek) && !m_bBarEdit && CTvMode::IsOn(TvOpt::SeekThumb) &&
+                     pMF->GetLoadState() == MLS::LOADED && pMF->GetPlaybackMode() == PM_FILE && !pMF->m_fAudioOnly && pMF->GetDur() > 0;
+    const REFERENCE_TIME at = !can ? -1 : m_rtPreview >= 0 ? m_rtPreview : bar ? m_rtHover : -1;
+    const ULONGLONG now = GetTickCount64();
+    if (can && (at >= 0 ? at != m_rtThumb : !m_bThumbWarm)) {
+        const RECT out = GetOutputRect(m_pOsd);
+        const CStringW path = pMF->lastOpenFile;
+        m_bThumbWarm = true; // the bar came up: the file is opened now, so that the first picture is there at once
+        if (CTvThumbs::CanShow(path)) {
+            m_rtThumb = at;
+            CTvThumbs::Instance().Want(path, at >= 0 ? at : pMF->GetPos(), (out.right - out.left) * CTvMode::Get(TvOpt::SeekThumbSize) / 100,
+                                       (360 + pMF->m_geometry.m_iDefRotation) % 360);
+        }
+    }
+    if (at < 0) {
+        m_rtThumb = -1;
+    }
+    std::shared_ptr<const CTvThumbs::Picture> picture = m_rtThumb >= 0 ? CTvThumbs::Instance().Get(at) : nullptr;
+    const bool show = picture != nullptr;
+    if (!show && !m_hbmThumb) {
+        m_nThumbAt = now;
+        return;
+    }
+    const float ms = (show ? 120.0f : 160.0f) * CTvMode::AnimScale(); // as the menus
+    const float step = ms <= 0.0f ? 1.0f : std::min<ULONGLONG>(now - m_nThumbAt, 100) / ms;
+    m_nThumbAt = now;
+    m_fThumb = std::clamp(m_fThumb + (show ? step : -step), 0.0f, m_bOpen ? 1.0f : std::max(0.0f, m_fFade)); // closing: not longer than the menu
+    if ((!show && m_fThumb <= 0.0f) || !m_pOsd) {
+        EndThumb();
+        return;
+    }
+    if (show) {
+        const RECT out = GetOutputRect(m_pOsd);
+        const int outW = out.right - out.left, outH = out.bottom - out.top;
+        const int edge = std::max(2, outH / 360), gap = outH / 90; // its frame, and the room to the bar or the time box
+        const int w = picture->w + 2 * edge, h = picture->h + 2 * edge, margin = std::max(gap, outW / 40);
+        const int centre = bar ? m_nThumbX : (m_elemRect.left + m_elemRect.right) / 2;
+        m_ptThumb.x = std::clamp(centre - w / 2, margin, std::max(margin, outW - margin - w));
+        m_ptThumb.y = m_elemRect.top - gap - h;
+        if (m_ptThumb.y < 0) { // a time box at the top: below it
+            m_ptThumb.y = bar ? 0 : m_elemRect.bottom + gap;
+        }
+        // not over a card that shows above the bar: over that one
+        for (const RECT& card : { m_rcStartInfo, m_bNextBar ? m_rcNextBar : RECT {} }) {
+            const RECT mine = { m_ptThumb.x - gap, m_ptThumb.y, m_ptThumb.x + w + gap, m_ptThumb.y + h };
+            RECT both;
+            if (IntersectRect(&both, &mine, &card) && card.top - gap - h >= 0) {
+                m_ptThumb.y = card.top - gap - h;
+            }
+        }
+    }
+    const bool redraw = !m_hbmThumb || m_fThumb != m_fThumbDrawn || (show && picture != m_thumb);
+    if (!redraw && m_ptThumb.x == m_ptThumbShown.x && m_ptThumb.y == m_ptThumbShown.y) {
+        return;
+    }
+    HBITMAP old = nullptr;
+    if (redraw) {
+        if (show) {
+            m_thumb = std::move(picture);
+        }
+        const int edge = std::max(2, static_cast<int>(m_lastOutput.cy) / 360);
+        CDibCanvas canvas(m_thumb->w + 2 * edge, m_thumb->h + 2 * edge);
+        if (!canvas.IsValid()) {
+            return;
+        }
+        FillSolid(canvas.DC(), { 0, 0, canvas.Width(), canvas.Height() }, kPanelColor);
+        GdiFlush();
+        for (int y = 0; y < m_thumb->h; y++) {
+            memcpy(canvas.Bits() + (static_cast<size_t>(y + edge) * canvas.Width() + edge) * 4, m_thumb->px.data() + static_cast<size_t>(y) * m_thumb->w, m_thumb->w * sizeof(DWORD));
+        }
+        canvas.ApplyRoundedAlpha(edge * 2, static_cast<BYTE>(255 * m_fThumb + 0.5f));
+        old = m_hbmThumb;
+        m_hbmThumb = canvas.Detach();
+        m_fThumbDrawn = m_fThumb;
+    }
+    m_ptThumbShown = m_ptThumb;
+    m_pOsd->OsdSetBitmap(kThumbOsdName, m_hbmThumb, nullptr, 0, m_ptThumb.x, m_ptThumb.y, false, kZOrder - 1, 0, BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
+    if (old) {
+        DeleteObject(old);
+    }
+}
+
+void CTvMenu::EndThumb()
+{
+    if (m_hbmThumb) {
+        if (m_pRawOsd) {
+            m_pRawOsd->OsdSetBitmap(kThumbOsdName, nullptr);
+        }
+        DeleteObject(m_hbmThumb);
+        m_hbmThumb = nullptr;
+    }
+    m_thumb.reset();
+    m_fThumb = 0.0f;
+    m_fThumbDrawn = -1.0f;
+    m_rtThumb = -1;
+}
+
 void CTvMenu::EndNextOverBar()
 {
     if (m_nNextBarTimer) {
@@ -17636,6 +17749,7 @@ void CTvMenu::EndStartInfo()
     if (m_hbmStartInfo) {
         if (m_pRawOsd) {
             m_pRawOsd->OsdSetBitmap(kStartInfoOsdName, nullptr);
+            m_rcStartInfo = {};
         }
         DeleteObject(m_hbmStartInfo);
         m_hbmStartInfo = nullptr;
@@ -17789,6 +17903,7 @@ bool CTvMenu::RenderStartInfo(float fade)
             }
         }
     }
+    m_rcStartInfo = { at.x, at.y, at.x + box.cx, at.y + box.cy };
     m_pOsd->OsdSetBitmap(kStartInfoOsdName, hbm, nullptr, 0, at.x, at.y, false, kZOrder - 3, 0, BITMAP_USER_INTERFACE,
                          nullptr, nullptr, nullptr);
     if (m_hbmStartInfo) {

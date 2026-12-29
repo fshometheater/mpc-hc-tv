@@ -120,6 +120,8 @@ enum class TvOpt {
     PauseCardBar,    // paused with the control bar open: the pause card above it (off: instead of it)
     PauseOneCard,    // paused, the info card replaces the pause card (off: both show)
     SeekCardPlace,   // where the small time box of ShowOnSeek is (CardPlace, its width isn't used)
+    SeekThumb,       // a small picture of the film at the place while seeking (CTvThumbs)
+    SeekThumbSize,   // ... its width in % of the screen's
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

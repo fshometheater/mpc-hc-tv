@@ -29,6 +29,7 @@
 #include "TvShape.h"
 #include "TvMediaServer.h"
 #include "TvMode.h"
+#include "TvThumbs.h"
 
 // Info > Scopes (waveform, tone curve; TvScopes.cpp) is held back from tv-mode for now: 0 = no Scopes
 // tab and nothing measured. Work on it continues on the feature/tv-scopes branch, where this is 1.
@@ -718,6 +719,20 @@ private:
     SIZE m_nextBarOut = {};
     RECT m_rcNextBar = {};
     HBITMAP m_hbmNextBar = nullptr;
+    // The picture of the film at the seek target (option), above the bar or next to the time box: its own OSD element
+    void UpdateThumb();
+    void EndThumb();
+    std::shared_ptr<const CTvThumbs::Picture> m_thumb; // what is drawn
+    HBITMAP m_hbmThumb = nullptr;
+    RECT m_rcStartInfo = {};             // where the info / pause card is, while it shows
+    float m_fThumb = 0.0f;               // its fade
+    float m_fThumbDrawn = -1.0f;
+    ULONGLONG m_nThumbAt = 0;            // the last step of its fade
+    REFERENCE_TIME m_rtThumb = -1;       // the place asked for last
+    POINT m_ptThumb = {};                // its lower edge's centre
+    POINT m_ptThumbShown = {};
+    int m_nThumbX = 0;                   // the seek target on the bar
+    bool m_bThumbWarm = false;           // the file was opened for it when the bar came up
     void BarOk();                        // OK on the bar (seek row / focused button)
     void ReleaseOk();                    // OK let go: the press that was waiting to see if it's a hold
     bool m_bOkPending = false;           // OK pressed on the bar, not yet let go or held long enough

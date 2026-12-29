@@ -1,0 +1,804 @@
+/*
+ * TV mode for MPC-HC (personal fork).
+ *
+ * This file is part of MPC-HC.
+ *
+ * MPC-HC is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * MPC-HC is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *
+ */
+
+#include "stdafx.h"
+#include "TvThumbs.h"
+#include "FGFilterLAV.h"
+#include "PathUtils.h"
+#include "DSUtil.h"
+#include "BaseClasses/streams.h"
+#include "LAVFilters/src/include/LAVSplitterSettings.h"
+#include "LAVFilters/src/include/LAVVideoSettings.h"
+#include <dvdmedia.h>
+#include <dxva.h>
+#include <dxva2api.h>
+#include <process.h>
+#include <atomic>
+#include <cmath>
+#include <initguid.h>
+#include "LAVFilters/src/include/IMediaSideData.h"
+
+bool PathIsOnOpticalDisc(CString path); // MainFrm.cpp
+
+// Keep this file ASCII-only (see TvMenu.cpp).
+
+namespace
+{
+    constexpr DWORD kIdleMs = 20000;       // the file is closed this long after the last picture was asked for
+    constexpr DWORD kFrameMs = 6000;       // longest wait for one picture
+#ifdef _WIN64
+    constexpr size_t kCacheBytes = 64u << 20;
+#else
+    constexpr size_t kCacheBytes = 16u << 20;
+#endif
+
+    // {16CE08C2-9E0F-4E3C-8F0B-5D33B0C3B6A7}
+    const CLSID CLSID_TvThumbSink = { 0x16ce08c2, 0x9e0f, 0x4e3c, { 0x8f, 0x0b, 0x5d, 0x33, 0xb0, 0xc3, 0xb6, 0xa7 } };
+
+    float PqToNits(float v)
+    {
+        const float p = std::pow(std::clamp(v, 0.0f, 1.0f), 1.0f / 78.84375f);
+        return 10000.0f * std::pow(std::max(0.0f, p - 0.8359375f) / (18.8515625f - 18.6875f * p), 1.0f / 0.1593017578125f);
+    }
+
+    float HlgToNits(float v)
+    {
+        const float x = std::clamp(v, 0.0f, 1.0f);
+        const float scene = x <= 0.5f ? x * x / 3.0f : (std::exp((x - 0.55991073f) / 0.17883277f) + 0.28466892f) / 12.0f;
+        return 1000.0f * std::pow(scene, 1.2f);
+    }
+
+    // The sample's format: what's needed to turn it into a picture
+    struct Format {
+        int stride = 0;   // bytes
+        int lines = 0;    // of the luma plane
+        RECT crop = {};
+        int arx = 0, ary = 0;
+        bool deep = false; // P010 instead of NV12
+        DWORD color = 0;   // DXVA_ExtendedFormat, 0 = not said
+
+        bool Read(const AM_MEDIA_TYPE& mt)
+        {
+            if (mt.subtype != MEDIASUBTYPE_NV12 && mt.subtype != MEDIASUBTYPE_P010) {
+                return false;
+            }
+            const BITMAPINFOHEADER* bih = nullptr;
+            RECT source = {};
+            if (mt.formattype == FORMAT_VideoInfo2 && mt.cbFormat >= sizeof(VIDEOINFOHEADER2)) {
+                const auto* vih = reinterpret_cast<const VIDEOINFOHEADER2*>(mt.pbFormat);
+                bih = &vih->bmiHeader;
+                source = vih->rcSource;
+                arx = static_cast<int>(vih->dwPictAspectRatioX);
+                ary = static_cast<int>(vih->dwPictAspectRatioY);
+                color = (vih->dwControlFlags & AMCONTROL_COLORINFO_PRESENT) ? vih->dwControlFlags : 0;
+            } else if (mt.formattype == FORMAT_VideoInfo && mt.cbFormat >= sizeof(VIDEOINFOHEADER)) {
+                const auto* vih = reinterpret_cast<const VIDEOINFOHEADER*>(mt.pbFormat);
+                bih = &vih->bmiHeader;
+                source = vih->rcSource;
+                arx = ary = 0;
+                color = 0;
+            } else {
+                return false;
+            }
+            deep = mt.subtype == MEDIASUBTYPE_P010;
+            stride = bih->biWidth * (deep ? 2 : 1);
+            lines = std::abs(bih->biHeight);
+            const RECT all = { 0, 0, bih->biWidth, lines };
+            if (IsRectEmpty(&source) || !IntersectRect(&crop, &source, &all)) {
+                crop = all;
+            }
+            if (arx <= 0 || ary <= 0) {
+                arx = crop.right - crop.left;
+                ary = crop.bottom - crop.top;
+            }
+            return stride > 0 && lines > 0 && crop.right - crop.left >= 8 && crop.bottom - crop.top >= 8;
+        }
+    };
+
+    // Dolby Vision without an HDR10 / SDR base picture (profile 5): its own color space, reshaped per frame
+    struct Dovi {
+        const MediaSideDataDOVIMetadata* md = nullptr;
+
+        explicit Dovi(IMediaSample* sample)
+        {
+            CComQIPtr<IMediaSideData> side = sample;
+            const BYTE* data = nullptr;
+            size_t size = 0;
+            if (side && SUCCEEDED(side->GetSideData(IID_MediaSideDataDOVIMetadataV2, &data, &size)) && data &&
+                    size >= offsetof(MediaSideDataDOVIMetadata, Extensions)) {
+                const auto* m = reinterpret_cast<const MediaSideDataDOVIMetadata*>(data);
+                if (m->Header.vdr_rpu_profile == 0 && m->Header.bl_video_full_range_flag && m->Header.bl_bit_depth >= 8 && m->Header.bl_bit_depth <= 16 &&
+                        m->Header.coef_log2_denom <= 32) {
+                    md = m;
+                }
+            }
+        }
+
+        // in: Y, Cb, Cr of 0..1 as coded; out: linear BT.2020 in cd/m2
+        void Convert(const float (&in)[3], float (&rgb)[3]) const
+        {
+            const float scale = 1.0f / static_cast<float>(1ull << md->Header.coef_log2_denom);
+            const float top = static_cast<float>((1 << md->Header.bl_bit_depth) - 1);
+            float sig[3];
+            for (int c = 0; c < 3; c++) {
+                const auto& curve = md->Mapping.curves[c];
+                const int pieces = std::clamp<int>(curve.num_pivots - 1, 0, LAV_DOVI_MAX_PIECES);
+                if (pieces == 0) {
+                    sig[c] = in[c];
+                    continue;
+                }
+                const float s = std::clamp(in[c], curve.pivots[0] / top, curve.pivots[pieces] / top);
+                int p = 0;
+                while (p < pieces - 1 && s >= curve.pivots[p + 1] / top) {
+                    p++;
+                }
+                float v = 0.0f;
+                if (curve.mapping_idc[p] == 0) { // polynomial
+                    v = (curve.poly_coef[p][2] * scale * s + curve.poly_coef[p][1] * scale) * s + curve.poly_coef[p][0] * scale;
+                } else { // from all three
+                    v = curve.mmr_constant[p] * scale;
+                    float t[7] = { in[0], in[1], in[2], in[0] * in[1], in[0] * in[2], in[1] * in[2], in[0] * in[1] * in[2] };
+                    float power[7] = { 1, 1, 1, 1, 1, 1, 1 };
+                    for (int o = 0; o < std::min<int>(curve.mmr_order[p], 3); o++) {
+                        for (int k = 0; k < 7; k++) {
+                            power[k] *= t[k];
+                            v += curve.mmr_coef[p][o][k] * scale * power[k];
+                        }
+                    }
+                }
+                sig[c] = std::clamp(v, 0.0f, 1.0f);
+            }
+            const auto& cm = md->ColorMetadata;
+            float lin[3], lms[3];
+            for (int r = 0; r < 3; r++) {
+                float v = 0.0f;
+                for (int k = 0; k < 3; k++) {
+                    v += static_cast<float>(cm.ycc_to_rgb_matrix[r * 3 + k]) * (sig[k] - static_cast<float>(cm.ycc_to_rgb_offset[k]));
+                }
+                lin[r] = PqToNits(v);
+            }
+            for (int r = 0; r < 3; r++) {
+                lms[r] = static_cast<float>(cm.rgb_to_lms_matrix[r * 3] * lin[0] + cm.rgb_to_lms_matrix[r * 3 + 1] * lin[1] + cm.rgb_to_lms_matrix[r * 3 + 2] * lin[2]);
+            }
+            rgb[0] = 3.06441879f * lms[0] - 2.16597676f * lms[1] + 0.10155818f * lms[2];
+            rgb[1] = -0.65612108f * lms[0] + 1.78554118f * lms[1] - 0.12943749f * lms[2];
+            rgb[2] = 0.01736321f * lms[0] - 0.04725154f * lms[1] + 1.03004253f * lms[2];
+        }
+    };
+
+    // Shrinks the frame (averaging) and turns it into SDR RGB
+    bool MakePicture(IMediaSample* sample, const Format& f, int width, int rotation, CTvThumbs::Picture& out)
+    {
+        BYTE* data = nullptr;
+        if (FAILED(sample->GetPointer(&data)) || !data || sample->GetActualDataLength() < f.stride * f.lines * 3 / 2) {
+            return false;
+        }
+        const int cropW = f.crop.right - f.crop.left, cropH = f.crop.bottom - f.crop.top;
+        const bool turned = rotation == 90 || rotation == 270;
+        const int w = std::clamp(turned ? MulDiv(width, f.ary, f.arx) : width, 16, 2048) & ~1; // (width: as shown, after turning)
+        const int h = std::clamp(MulDiv(w, f.ary, f.arx), 16, 2048) & ~1;
+
+        const DXVA2_ExtendedFormat ef = [&] { DXVA2_ExtendedFormat e; e.value = f.color; return e; }();
+        const UINT transfer = f.color ? ef.VideoTransferFunction : 0;
+        const bool pq = transfer == 15 /* MFVideoTransFunc_2084 */, hlg = transfer == 16 /* HLG */ || transfer == 18;
+        const bool full = f.color && ef.NominalRange == DXVA2_NominalRange_0_255;
+        const UINT matrix = f.color ? ef.VideoTransferMatrix : 0;
+        const bool wide = matrix == 4 /* BT.2020 */ || pq || hlg;
+        const bool sd = matrix == DXVA2_VideoTransferMatrix_BT601 || (matrix == 0 && cropW < 1024 && cropH < 600);
+        const float kr = wide ? 0.2627f : sd ? 0.299f : 0.2126f, kb = wide ? 0.0593f : sd ? 0.114f : 0.0722f, kg = 1.0f - kr - kb;
+        const Dovi dovi(sample);
+
+        // tables: the transfer functions are slow
+        static const std::vector<float> pqTable = [] { std::vector<float> t(4096); for (int i = 0; i < 4096; i++) { t[i] = PqToNits(i / 4095.0f); } return t; }();
+        static const std::vector<float> hlgTable = [] { std::vector<float> t(4096); for (int i = 0; i < 4096; i++) { t[i] = HlgToNits(i / 4095.0f); } return t; }();
+        static const std::vector<BYTE> gamma = [] { std::vector<BYTE> t(4096); for (int i = 0; i < 4096; i++) { t[i] = static_cast<BYTE>(std::pow(i / 4095.0f, 1.0f / 2.2f) * 255.0f + 0.5f); } return t; }();
+        auto at = [](float v) { return static_cast<int>(std::clamp(v, 0.0f, 1.0f) * 4095.0f + 0.5f); };
+
+        const BYTE* luma = data;
+        const BYTE* chroma = data + static_cast<size_t>(f.stride) * f.lines;
+        // 10 bits are the upper bits of 16: 64 .. 940 there is 16 .. 235 of 8 bits, full range goes to 1023
+        const bool wholeRange = full || dovi.md;
+        const float unit = !f.deep ? 1.0f / 255.0f : wholeRange ? 1.0f / (1023.0f * 64.0f) : 1.0f / (255.0f * 256.0f);
+        const float neutral = f.deep && wholeRange ? 512.0f / 1023.0f : 128.0f / 255.0f;
+        // average of a block, every n-th pixel of large ones
+        auto block = [&](const BYTE* plane, int x0, int x1, int y0, int y1, int channels, int channel) {
+            UINT64 sum = 0;
+            UINT count = 0;
+            const int sx = std::max(1, (x1 - x0) / 4), sy = std::max(1, (y1 - y0) / 4);
+            for (int y = y0; y < y1; y += sy) {
+                const BYTE* row = plane + static_cast<size_t>(y) * f.stride;
+                for (int x = x0; x < x1; x += sx) {
+                    const int i = x * channels + channel;
+                    sum += f.deep ? reinterpret_cast<const WORD*>(row)[i] : row[i];
+                    count++;
+                }
+            }
+            return count ? static_cast<float>(sum) / count * unit : 0.0f;
+        };
+
+        out.w = turned ? h : w;
+        out.h = turned ? w : h;
+        out.px.assign(static_cast<size_t>(w) * h, 0);
+        for (int y = 0; y < h; y++) {
+            const int y0 = f.crop.top + y * cropH / h, y1 = std::max(y0 + 1, static_cast<int>(f.crop.top) + (y + 1) * cropH / h);
+            for (int x = 0; x < w; x++) {
+                const int x0 = f.crop.left + x * cropW / w, x1 = std::max(x0 + 1, static_cast<int>(f.crop.left) + (x + 1) * cropW / w);
+                const float raw[3] = { block(luma, x0, x1, y0, y1, 1, 0),
+                                       block(chroma, x0 / 2, std::max(x0 / 2 + 1, x1 / 2), y0 / 2, std::max(y0 / 2 + 1, y1 / 2), 2, 0),
+                                       block(chroma, x0 / 2, std::max(x0 / 2 + 1, x1 / 2), y0 / 2, std::max(y0 / 2 + 1, y1 / 2), 2, 1) };
+                float rgb[3];
+                if (dovi.md) {
+                    dovi.Convert(raw, rgb);
+                } else {
+                    const float Y = full ? raw[0] : (raw[0] - 16.0f / 255.0f) * 255.0f / 219.0f;
+                    const float cb = (raw[1] - neutral) * (full ? 1.0f : 255.0f / 224.0f), cr = (raw[2] - neutral) * (full ? 1.0f : 255.0f / 224.0f);
+                    rgb[0] = Y + 2.0f * (1.0f - kr) * cr;
+                    rgb[2] = Y + 2.0f * (1.0f - kb) * cb;
+                    rgb[1] = (Y - kr * rgb[0] - kb * rgb[2]) / kg;
+                    if (pq || hlg) {
+                        for (float& c : rgb) {
+                            c = (pq ? pqTable : hlgTable)[at(c)];
+                        }
+                    }
+                }
+                BYTE px[3];
+                if (dovi.md || pq || hlg) {
+                    // down to SDR by the brightest part (keeps the hue): 1000 cd/m2 becomes white
+                    const float peak = std::max(1e-4f, std::max(rgb[0], std::max(rgb[1], rgb[2]))) / 80.0f;
+                    constexpr float kWhite = 1000.0f / 80.0f;
+                    const float k = std::min(1.0f, peak * (1.0f + peak / (kWhite * kWhite)) / (1.0f + peak)) / (peak * 80.0f);
+                    const float r = rgb[0] * k, g = rgb[1] * k, b = rgb[2] * k;
+                    px[0] = gamma[at(1.6605f * r - 0.5876f * g - 0.0728f * b)]; // BT.2020 -> BT.709
+                    px[1] = gamma[at(-0.1246f * r + 1.1329f * g - 0.0083f * b)];
+                    px[2] = gamma[at(-0.0182f * r - 0.1006f * g + 1.1187f * b)];
+                } else {
+                    for (int c = 0; c < 3; c++) {
+                        px[c] = static_cast<BYTE>(std::clamp(rgb[c], 0.0f, 1.0f) * 255.0f + 0.5f);
+                    }
+                }
+                size_t to = static_cast<size_t>(y) * w + x;
+                if (rotation == 180) {
+                    to = static_cast<size_t>(h - 1 - y) * w + (w - 1 - x);
+                } else if (rotation == 90) { // clockwise
+                    to = static_cast<size_t>(x) * h + (h - 1 - y);
+                } else if (rotation == 270) {
+                    to = static_cast<size_t>(w - 1 - x) * h + y;
+                }
+                out.px[to] = (px[0] << 16) | (px[1] << 8) | px[2];
+            }
+        }
+        return true;
+    }
+
+    // The end of the chain: takes the first frame after each seek, then lets the decoder rest
+    class CThumbSink : public CBaseRenderer
+    {
+    public:
+        CThumbSink(HRESULT* phr)
+            : CBaseRenderer(CLSID_TvThumbSink, NAME("TV thumbnails"), nullptr, phr)
+            , m_evDone(TRUE) {
+        }
+
+        CAMEvent m_evDone;            // a frame, or the end of the file without one
+        std::atomic<int> m_nWidth = 0;
+        std::atomic<int> m_nRotation = 0;
+        std::shared_ptr<CTvThumbs::Picture> Take() // once m_evDone is set
+        {
+            CAutoLock lock(&m_csPicture);
+            return std::move(m_picture);
+        }
+
+        HRESULT CheckMediaType(const CMediaType* pmt) override
+        {
+            Format f;
+            return pmt->majortype == MEDIATYPE_Video && f.Read(*pmt) ? S_OK : VFW_E_TYPE_NOT_ACCEPTED;
+        }
+        HRESULT SetMediaType(const CMediaType* pmt) override
+        {
+            CAutoLock lock(&m_csPicture);
+            m_format = Format();
+            return m_format.Read(*pmt) ? S_OK : VFW_E_TYPE_NOT_ACCEPTED;
+        }
+        HRESULT DoRenderSample(IMediaSample*) override { return S_OK; }
+
+        HRESULT EndFlush() override // a seek: the next frame counts
+        {
+            const HRESULT hr = __super::EndFlush();
+            m_bArmed = true;
+            return hr;
+        }
+        HRESULT Receive(IMediaSample* sample) override
+        {
+            const HRESULT hr = m_pInputPin->CBaseInputPin::Receive(sample); // flushing, stopped, a new format
+            if (hr != S_OK) {
+                return hr;
+            }
+            if (!m_bArmed.exchange(false)) {
+                return S_FALSE;
+            }
+            CAutoLock lock(&m_csPicture);
+            AM_MEDIA_TYPE* mt = nullptr;
+            if (sample->GetMediaType(&mt) == S_OK && mt) {
+                m_format = Format();
+                m_format.Read(*mt);
+                DeleteMediaType(mt);
+            }
+            auto picture = std::make_shared<CTvThumbs::Picture>();
+            if (m_format.stride > 0 && MakePicture(sample, m_format, m_nWidth, m_nRotation, *picture)) {
+                m_picture = std::move(picture);
+            }
+            m_evDone.Set();
+            Ready(); // paused
+            return S_FALSE; // enough: no more until the next seek
+        }
+        HRESULT EndOfStream() override
+        {
+            m_evDone.Set();
+            return S_OK;
+        }
+
+    private:
+        CCritSec m_csPicture;
+        Format m_format;
+        std::shared_ptr<CTvThumbs::Picture> m_picture;
+        std::atomic<bool> m_bArmed = true;
+    };
+
+    // Between splitter and decoder: lets one key frame through and ends the stream there, so that the decoder has
+    // exactly one frame to do, and hands it out at once. Its time is moved into the segment (the splitter starts at the
+    // key frame before the asked place; LAV Video drops what is before the segment)
+    class CKeyFrameGate : public CBaseFilter, public CCritSec
+    {
+        class CIn : public CBaseInputPin
+        {
+        public:
+            CIn(CKeyFrameGate* gate, HRESULT* phr) : CBaseInputPin(NAME("In"), gate, gate, phr, L"In"), m_gate(gate) {}
+            HRESULT CheckMediaType(const CMediaType* pmt) override { return pmt->majortype == MEDIATYPE_Video ? S_OK : VFW_E_TYPE_NOT_ACCEPTED; }
+            STDMETHODIMP Receive(IMediaSample* sample) override
+            {
+                const HRESULT hr = __super::Receive(sample);
+                return hr == S_OK ? m_gate->Pass(sample, CurrentStartTime()) : hr;
+            }
+            STDMETHODIMP BeginFlush() override
+            {
+                const HRESULT hr = __super::BeginFlush();
+                m_gate->m_out.DeliverBeginFlush();
+                return hr;
+            }
+            STDMETHODIMP EndFlush() override
+            {
+                m_gate->Reset();
+                m_gate->m_out.DeliverEndFlush();
+                return __super::EndFlush();
+            }
+            STDMETHODIMP NewSegment(REFERENCE_TIME start, REFERENCE_TIME stop, double rate) override
+            {
+                __super::NewSegment(start, stop, rate);
+                return m_gate->m_out.DeliverNewSegment(start, stop, rate);
+            }
+            STDMETHODIMP EndOfStream() override { return m_gate->m_bDone ? S_OK : m_gate->m_out.DeliverEndOfStream(); }
+            IMemAllocator* Allocator() const { return m_pAllocator; }
+            const CMediaType& Type() const { return m_mt; }
+            bool ReadOnlySamples() const { return !!m_bReadOnly; }
+
+        private:
+            CKeyFrameGate* m_gate;
+        };
+        class COut : public CBaseOutputPin
+        {
+        public:
+            COut(CKeyFrameGate* gate, HRESULT* phr) : CBaseOutputPin(NAME("Out"), gate, gate, phr, L"Out"), m_gate(gate) {}
+            HRESULT CheckMediaType(const CMediaType* pmt) override { return m_gate->m_in.IsConnected() && *pmt == m_gate->m_in.Type() ? S_OK : VFW_E_TYPE_NOT_ACCEPTED; }
+            HRESULT GetMediaType(int i, CMediaType* pmt) override
+            {
+                if (i != 0 || !m_gate->m_in.IsConnected()) {
+                    return VFW_S_NO_MORE_ITEMS;
+                }
+                return pmt->Set(m_gate->m_in.Type());
+            }
+            // the splitter's samples go on as they are
+            HRESULT DecideAllocator(IMemInputPin* pin, IMemAllocator** alloc) override
+            {
+                *alloc = m_gate->m_in.Allocator();
+                if (!*alloc) {
+                    return VFW_E_NO_ALLOCATOR;
+                }
+                (*alloc)->AddRef();
+                return pin->NotifyAllocator(*alloc, m_gate->m_in.ReadOnlySamples());
+            }
+            HRESULT DecideBufferSize(IMemAllocator*, ALLOCATOR_PROPERTIES*) override { return E_UNEXPECTED; }
+
+        private:
+            CKeyFrameGate* m_gate;
+        };
+
+    public:
+        CKeyFrameGate(HRESULT* phr)
+            : CBaseFilter(NAME("TV key frames"), nullptr, this, CLSID_TvThumbSink), m_in(this, phr), m_out(this, phr) {
+        }
+        int GetPinCount() override { return 2; }
+        CBasePin* GetPin(int n) override { return n == 0 ? static_cast<CBasePin*>(&m_in) : n == 1 ? &m_out : nullptr; }
+
+        std::atomic<bool> m_bOnlyOne = true;        // off: all frames from the key frame on, for streams whose key frame alone gives no picture
+        std::atomic<REFERENCE_TIME> m_rtKeyFrame = 0; // the time of the one let through
+
+    private:
+        void Reset()
+        {
+            m_bStarted = m_bDone = false;
+            m_nSkipped = 0;
+        }
+        HRESULT Pass(IMediaSample* sample, REFERENCE_TIME segment)
+        {
+            if (m_bDone) {
+                return S_FALSE;
+            }
+            REFERENCE_TIME start = 0, stop = 0;
+            const HRESULT timed = sample->GetTime(&start, &stop);
+            if (!m_bStarted) {
+                if (sample->IsSyncPoint() != S_OK && ++m_nSkipped < 500) {
+                    return S_OK; // from the middle of a group of pictures
+                }
+                m_bStarted = true;
+                m_rtShift = SUCCEEDED(timed) && start < 0 ? -start : 0;
+                m_rtKeyFrame = segment + (SUCCEEDED(timed) ? start : 0);
+            }
+            if (SUCCEEDED(timed)) {
+                start += m_rtShift;
+                stop += m_rtShift;
+                sample->SetTime(&start, timed == S_OK ? &stop : nullptr);
+            }
+            const HRESULT hr = m_out.Deliver(sample);
+            if (hr == S_OK && m_bOnlyOne) {
+                m_bDone = true;
+                m_out.DeliverEndOfStream();
+                return S_FALSE;
+            }
+            return hr;
+        }
+
+        CIn m_in;
+        COut m_out;
+        std::atomic<bool> m_bStarted = false, m_bDone = false;
+        int m_nSkipped = 0;
+        REFERENCE_TIME m_rtShift = 0;
+    };
+
+    CComPtr<IPin> VideoOut(IBaseFilter* filter)
+    {
+        CComPtr<IEnumPins> pins;
+        CComPtr<IPin> pin;
+        if (filter && SUCCEEDED(filter->EnumPins(&pins))) {
+            while (pins->Next(1, &pin, nullptr) == S_OK) {
+                PIN_DIRECTION dir;
+                CComPtr<IEnumMediaTypes> types;
+                if (SUCCEEDED(pin->QueryDirection(&dir)) && dir == PINDIR_OUTPUT && SUCCEEDED(pin->EnumMediaTypes(&types))) {
+                    AM_MEDIA_TYPE* mt = nullptr;
+                    if (types->Next(1, &mt, nullptr) == S_OK && mt) {
+                        const bool video = mt->majortype == MEDIATYPE_Video;
+                        DeleteMediaType(mt);
+                        if (video) {
+                            return pin;
+                        }
+                    }
+                }
+                pin.Release();
+            }
+        }
+        return nullptr;
+    }
+
+    CComPtr<IPin> FirstPin(IBaseFilter* filter, PIN_DIRECTION want)
+    {
+        CComPtr<IEnumPins> pins;
+        CComPtr<IPin> pin;
+        if (filter && SUCCEEDED(filter->EnumPins(&pins))) {
+            while (pins->Next(1, &pin, nullptr) == S_OK) {
+                PIN_DIRECTION dir;
+                if (SUCCEEDED(pin->QueryDirection(&dir)) && dir == want) {
+                    return pin;
+                }
+                pin.Release();
+            }
+        }
+        return nullptr;
+    }
+
+    // The file, opened a second time
+    struct Reader {
+        CComPtr<IGraphBuilder> graph;
+        CComPtr<IMediaControl> control;
+        CComPtr<IMediaSeeking> seeking;
+        CComPtr<IBaseFilter> gateRef, sinkRef;
+        CKeyFrameGate* gate = nullptr;
+        CThumbSink* sink = nullptr;
+
+        ~Reader() { Close(); }
+
+        bool Open(const CStringW& path)
+        {
+            CComPtr<IBaseFilter> source, decoder;
+            if (FAILED(graph.CoCreateInstance(CLSID_FilterGraphNoThread)) ||
+                    FAILED(LoadExternalFilter(CFGFilterLAV::GetFilterPath(CFGFilterLAV::SPLITTER_SOURCE), GUID_LAVSplitterSource, &source)) ||
+                    FAILED(LoadExternalFilter(CFGFilterLAV::GetFilterPath(CFGFilterLAV::VIDEO_DECODER), GUID_LAVVideo, &decoder))) {
+                return false;
+            }
+            // LAV's defaults, not what's set for LAV in Windows; nothing of this is saved
+            if (CComQIPtr<ILAVFSettings> settings = source) {
+                settings->SetRuntimeConfig(TRUE);
+                settings->SetTrayIcon(FALSE);
+            }
+            CComQIPtr<ILAVVideoSettings> settings = decoder;
+            if (!settings || FAILED(settings->SetRuntimeConfig(TRUE))) {
+                return false;
+            }
+            settings->SetTrayIcon(FALSE);
+            settings->SetHWAccel(HWAccel_None);
+            settings->SetNumThreads(1); // a single frame each time: more threads only cost time and memory
+            for (int i = 0; i < LAVOutPixFmt_NB; i++) {
+                settings->SetPixelFormat(static_cast<LAVOutPixFmts>(i), i == LAVOutPixFmt_NV12 || i == LAVOutPixFmt_P010);
+            }
+
+            HRESULT hr = S_OK;
+            sink = DEBUG_NEW CThumbSink(&hr);
+            sinkRef = sink;
+            gate = DEBUG_NEW CKeyFrameGate(&hr);
+            gateRef = gate;
+            CComQIPtr<IFileSourceFilter> file = source;
+            if (FAILED(hr) || !file || FAILED(graph->AddFilter(source, L"Source")) || FAILED(graph->AddFilter(decoder, L"Decoder")) ||
+                    FAILED(graph->AddFilter(gateRef, L"Key frames")) || FAILED(graph->AddFilter(sinkRef, L"Thumbnails")) || FAILED(file->Load(path, nullptr))) {
+                return false;
+            }
+            CComPtr<IPin> out = VideoOut(source), gateIn = FirstPin(gateRef, PINDIR_INPUT), gateOut = FirstPin(gateRef, PINDIR_OUTPUT), in = FirstPin(decoder, PINDIR_INPUT);
+            if (!out || !in || FAILED(graph->ConnectDirect(out, gateIn, nullptr)) || FAILED(graph->ConnectDirect(gateOut, in, nullptr))) {
+                return false;
+            }
+            CComPtr<IPin> frames = FirstPin(decoder, PINDIR_OUTPUT), end = FirstPin(sinkRef, PINDIR_INPUT);
+            if (!frames || !end || FAILED(graph->ConnectDirect(frames, end, nullptr))) {
+                return false;
+            }
+            if (CComQIPtr<IMediaFilter> clock = graph) {
+                clock->SetSyncSource(nullptr);
+            }
+            control = graph;
+            seeking = source; // (the gate isn't asked: the splitter is told directly)
+            return control && seeking;
+        }
+
+        // The key frame at or before rt
+        std::shared_ptr<CTvThumbs::Picture> At(REFERENCE_TIME rt, int width, int rotation, HANDLE abort)
+        {
+            sink->m_nWidth = width;
+            sink->m_nRotation = rotation;
+            for (;;) {
+                sink->m_evDone.Reset();
+                sink->Take();
+                REFERENCE_TIME to = rt;
+                if (FAILED(seeking->SetPositions(&to, AM_SEEKING_AbsolutePositioning, nullptr, AM_SEEKING_NoPositioning))) {
+                    return nullptr;
+                }
+                if (!m_bRunning) {
+                    m_bRunning = SUCCEEDED(control->Pause());
+                }
+                const HANDLE wait[] = { sink->m_evDone, abort };
+                if (WaitForMultipleObjects(2, wait, FALSE, kFrameMs) != WAIT_OBJECT_0) {
+                    return nullptr;
+                }
+                if (auto picture = sink->Take()) {
+                    picture->from = std::max<REFERENCE_TIME>(0, gate->m_rtKeyFrame);
+                    return picture;
+                }
+                if (!gate->m_bOnlyOne.exchange(false)) {
+                    return nullptr; // the end of the file
+                }
+            }
+        }
+
+        void Close()
+        {
+            if (control) {
+                control->Stop();
+            }
+            seeking.Release();
+            control.Release();
+            graph.Release();
+            gateRef.Release();
+            sinkRef.Release();
+            gate = nullptr;
+            sink = nullptr;
+        }
+
+    private:
+        bool m_bRunning = false;
+    };
+}
+
+CTvThumbs& CTvThumbs::Instance()
+{
+    static CTvThumbs* const instance = DEBUG_NEW CTvThumbs; // never deleted, see the destructor
+    return *instance;
+}
+
+bool CTvThumbs::CanShow(const CStringW& path)
+{
+    if (path.IsEmpty() || _wcsicmp(PathFindExtensionW(path), L".avs") == 0) {
+        return false;
+    }
+    CString url = path;
+    if (PathUtils::IsURL(url)) {
+        url.MakeLower();
+        if (url.Left(7) != L"http://" && url.Left(8) != L"https://") {
+            return false;
+        }
+        // a media server converts these while they play: a second reader would move the first one
+        const bool converted = url.Find(L".m3u8") >= 0 || url.Find(L"transcod") >= 0 ||
+                               (url.Find(L"/videos/") >= 0 && url.Find(L"/stream") >= 0 && url.Find(L"static=true") < 0);
+        return !converted;
+    }
+    return !PathIsOnOpticalDisc(path);
+}
+
+const CTvThumbs::Picture* CTvThumbs::Find(REFERENCE_TIME rt) const
+{
+    for (const auto& p : m_cache) {
+        if (rt >= p->from && rt <= p->to) {
+            return p.get();
+        }
+    }
+    return nullptr;
+}
+
+void CTvThumbs::Want(const CStringW& path, REFERENCE_TIME rt, int width, int rotation)
+{
+    std::lock_guard<std::mutex> lock(m_lock);
+    if (path == m_failed && !path.IsEmpty()) {
+        return;
+    }
+    if (path != m_path || width != m_nWidth || rotation != m_nRotation) {
+        m_cache.clear();
+    }
+    if (!m_hThread) {
+        m_hWake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
+        m_hAbort = CreateEventW(nullptr, TRUE, FALSE, nullptr);
+        m_hClosed = CreateEventW(nullptr, TRUE, TRUE, nullptr);
+        m_hThread = reinterpret_cast<HANDLE>(_beginthreadex(nullptr, 0, ThreadProc, this, 0, nullptr));
+        if (!m_hThread) {
+            return;
+        }
+    }
+    m_path = path;
+    m_nWidth = width;
+    m_nRotation = rotation;
+    m_rtWant = rt;
+    SetEvent(m_hWake);
+}
+
+std::shared_ptr<const CTvThumbs::Picture> CTvThumbs::Get(REFERENCE_TIME rt)
+{
+    std::lock_guard<std::mutex> lock(m_lock);
+    const Picture* found = Find(rt);
+    for (const auto& p : m_cache) {
+        if (!found || p.get() == found) {
+            return p;
+        }
+    }
+    return nullptr;
+}
+
+void CTvThumbs::Close(DWORD waitMs)
+{
+    {
+        std::lock_guard<std::mutex> lock(m_lock);
+        m_failed.Empty();
+        m_cache.clear();
+        if (!m_hThread || m_path.IsEmpty()) {
+            return;
+        }
+        m_path.Empty();
+        m_rtWant = -1;
+        SetEvent(m_hAbort);
+        SetEvent(m_hWake);
+    }
+    WaitForSingleObject(m_hClosed, waitMs);
+}
+
+UINT __stdcall CTvThumbs::ThreadProc(void* self)
+{
+    SetThreadName(DWORD(-1), "TV thumbnails");
+    SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+    if (SUCCEEDED(CoInitializeEx(nullptr, COINIT_MULTITHREADED))) {
+        static_cast<CTvThumbs*>(self)->Run();
+        CoUninitialize();
+    }
+    return 0;
+}
+
+void CTvThumbs::Run()
+{
+    std::unique_ptr<Reader> reader;
+    CStringW opened;
+    for (;;) {
+        const bool idle = WaitForSingleObject(m_hWake, reader ? kIdleMs : INFINITE) == WAIT_TIMEOUT;
+        for (;;) {
+            CStringW path;
+            REFERENCE_TIME rt;
+            int width, rotation;
+            {
+                std::lock_guard<std::mutex> lock(m_lock);
+                path = m_path;
+                rt = m_rtWant;
+                width = m_nWidth;
+                rotation = m_nRotation;
+                m_rtWant = -1;
+                ResetEvent(m_hAbort); // it did its work: nothing is being read here
+                if (rt >= 0 && Find(rt)) {
+                    rt = -1; // had it before
+                }
+                if (rt >= 0) {
+                    ResetEvent(m_hClosed);
+                }
+            }
+            if (reader && (idle || path != opened)) {
+                reader.reset();
+                opened.Empty();
+            }
+            if (!reader && (path.IsEmpty() || rt < 0)) {
+                SetEvent(m_hClosed);
+            }
+            if (path.IsEmpty() || rt < 0) {
+                break;
+            }
+            if (!reader) {
+                reader = std::make_unique<Reader>();
+                opened = path;
+                if (!reader->Open(path)) {
+                    reader.reset();
+                    opened.Empty();
+                    std::lock_guard<std::mutex> lock(m_lock);
+                    if (m_path == path) {
+                        m_failed = path;
+                        m_path.Empty();
+                    }
+                    continue;
+                }
+            }
+            auto picture = reader->At(rt, width, rotation, m_hAbort);
+            std::lock_guard<std::mutex> lock(m_lock);
+            if (picture && m_path == path && m_nWidth == width && m_nRotation == rotation) {
+                picture->from = std::min(picture->from, rt);
+                picture->to = rt;
+                auto known = std::find_if(m_cache.begin(), m_cache.end(), [&](const auto& p) { return p->from == picture->from; });
+                if (known != m_cache.end()) { // the same key frame for a later place
+                    picture->to = std::max(picture->to, (*known)->to);
+                    m_cache.erase(known);
+                }
+                m_cache.push_front(std::move(picture));
+                size_t bytes = 0;
+                for (size_t i = 0; i < m_cache.size(); i++) {
+                    bytes += m_cache[i]->px.size() * sizeof(DWORD);
+                    if (i > 0 && bytes > kCacheBytes) {
+                        m_cache.resize(i);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}

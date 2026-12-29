@@ -651,6 +651,9 @@
     <ClCompile Include="TvInfo.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
+    <ClCompile Include="TvThumbs.cpp">
+      <Filter>Main View</Filter>
+    </ClCompile>
     <ClCompile Include="TvMadVrVersion.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
@@ -1310,6 +1313,9 @@
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvInfo.h">
+      <Filter>Main View</Filter>
+    </ClInclude>
+    <ClInclude Include="TvThumbs.h">
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvMadVrVersion.h">

@@ -17615,6 +17615,17 @@ void CTvMenu::BuildUpdateRows()
         h.text = text;
         m_rows.push_back(h);
     };
+    // both versions, to compare: only read
+    auto info = [this](LPCWSTR text, const CStringW& value) {
+        Row r;
+        r.kind = RowKind::Info;
+        r.text = text;
+        r.value = value;
+        m_rows.push_back(r);
+    };
+    const CStringW newest = up.Newest();
+    info(L"Your version", CTvUpdate::OwnVersion());
+    info(L"Newest version on GitHub", !newest.IsEmpty() ? newest : CStringW(TvText(up.GetState() == CTvUpdate::State::Failed ? L"Unknown" : L"Not checked yet")));
     const CStringW found = up.Version();
     CStringW state, help = TvText(L"Asks GitHub for the newest version. It only sends the version of this player");
     if (!found.IsEmpty()) {

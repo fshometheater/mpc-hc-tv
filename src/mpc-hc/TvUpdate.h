@@ -46,6 +46,8 @@ public:
     void Check();                        // now
     State GetState() const { return m_state; }
     CStringW Version() const { return m_found; } // the newest version found, "" = none newer than this one
+    static CStringW OwnVersion();        // this player's
+    CStringW Newest() const;             // GitHub's as last heard, newer or not, also in an earlier run; "" = never
     bool Waiting() const;                // there is one, not skipped, and the check is on: the mark on the Settings button
     bool HasDetails() const { return !m_release.url.IsEmpty(); }
     LONGLONG Size() const { return m_release.size; }

@@ -249,6 +249,21 @@ void CTvUpdate::ReadFound()
                 ParseVersion(m_found, version) && !Less(skipped, version);
 }
 
+CStringW CTvUpdate::OwnVersion()
+{
+    return MPC_TV_VERSION_STR;
+}
+
+CStringW CTvUpdate::Newest() const
+{
+    if (!m_release.version.IsEmpty()) {
+        return m_release.version;
+    }
+    ::Version version = {};
+    const CStringW kept(AfxGetApp()->GetProfileString(kSection, kFoundKey));
+    return ParseVersion(kept, version) ? kept : CStringW();
+}
+
 bool CTvUpdate::Waiting() const
 {
     return AfxGetAppSettings().nUpdaterAutoCheck == 1 && !m_found.IsEmpty() && !m_skipped;

@@ -5333,6 +5333,11 @@ bool CTvMenu::MadVrClick(int row, POINT pt)
     return true;
 }
 
+bool CTvMenu::NothingToPickAbove(int row) const
+{
+    return std::none_of(m_rows.begin(), m_rows.begin() + row, [&](const Row& r) { return !IsSkipped(r) && r.col == m_rows[row].col; });
+}
+
 void CTvMenu::ScrollFocusIntoView()
 {
     if (m_nFocus < 0 || m_nFocus >= static_cast<int>(m_rows.size())) {
@@ -5340,7 +5345,9 @@ void CTvMenu::ScrollFocusIntoView()
     }
     const int l = m_rows[m_nFocus].line;
     const int oldScroll = m_nScroll;
-    if (l < m_nScroll) {
+    if (l < MaxRows() && NothingToPickAbove(m_nFocus)) {
+        m_nScroll = 0; // with the headings and notes above it
+    } else if (l < m_nScroll) {
         m_nScroll = l;
     } else if (l >= m_nScroll + MaxRows()) {
         m_nScroll = l - MaxRows() + 1;
@@ -10058,7 +10065,8 @@ void CTvMenu::Move(int delta, bool mayWrap)
     // which is the row index for one column and the line within its column for two
     const int line = m_rows[m_nFocus].line;
     const bool headingAbove = m_nFocus > 0 && m_rows[m_nFocus - 1].kind == RowKind::Heading && m_rows[m_nFocus - 1].col == m_rows[m_nFocus].col;
-    const int topWanted = headingAbove ? m_rows[m_nFocus - 1].line : line;
+    // The first row the highlight can reach: everything above it too (headings, notes, faded rows can't be selected)
+    const int topWanted = line < MaxRows() && NothingToPickAbove(m_nFocus) ? 0 : headingAbove ? m_rows[m_nFocus - 1].line : line;
     if (topWanted < m_nScroll) {
         m_nScroll = topWanted;
     } else if (line >= m_nScroll + MaxRows()) {

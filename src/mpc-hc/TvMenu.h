@@ -409,6 +409,7 @@ private:
     bool MadVrSetModes(std::vector<std::array<INT32, 4>> list);
     std::vector<std::array<INT32, 4>> MadVrModesFor(int action);
     bool HandleModeTagKey(UINT vk, bool isRepeat);
+    bool NothingToPickAbove(int row) const; // in its column: only headings, notes, faded settings
     void ScrollFocusIntoView();
     // Display mode list (devices\<id>\displayModes\displayModesData: 16 bytes per mode = int32
     // width, height, refresh (Windows' rounded value, e.g. 23 for 23.976), interlaced)

@@ -731,6 +731,11 @@ private:
     HBITMAP m_hbmNextBar = nullptr;
     // The picture of the film at the seek target (option), above the bar or next to the time box: its own OSD element
     void UpdateThumb();
+    bool OnThumbPage() const;            // its options (Seeking > Preview picture): it shows there, live
+    int m_nThumbRow = 0, m_nThumbFrom = 0; // where that page was opened: the row and the section
+    REFERENCE_TIME m_rtThumbLive = -1;   // the place it shows there
+    int m_nThumbOpacity = 0;             // as drawn
+    SIZE m_thumbSize = {}, m_thumbDrawn = {};
     void EndThumb();
     std::shared_ptr<const CTvThumbs::Picture> m_thumb; // what is drawn
     HBITMAP m_hbmThumb = nullptr;

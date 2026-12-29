@@ -651,8 +651,8 @@ namespace
             { _T("PauseOneCard"), L"One card at a time", Fmt::OnOff, 0, { 0, 1 } },
             { _T("SeekCardPlace"), L"Position", Fmt::Named, CardPlace { true, 1, false }.Value(), Range(0, CardPlace::kCount - 2, 2) }, // the narrow ones
             { _T("SeekThumb"), L"Preview picture", Fmt::OnOff, 0, { 0, 1 } },
-            { _T("SeekThumbSize"), L"Preview picture size", Fmt::Percent, 20, Range(10, 40, 5) },
-            { _T("SeekThumbOpacity"), L"Preview picture opacity", Fmt::Percent, 80, Range(20, 100, 5) },
+            { _T("SeekThumbSize"), L"Size", Fmt::Percent, 20, Range(1, 30, 1) },
+            { _T("SeekThumbOpacity"), L"Opacity", Fmt::Percent, 80, Range(10, 100, 5) },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

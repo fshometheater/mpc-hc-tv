@@ -5201,3 +5201,9 @@ msgstr "The pause card shows right away instead of the bar; with the option belo
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray playlists"
+
+msgid "No other Blu-ray playlists"
+msgstr "No other Blu-ray playlists"

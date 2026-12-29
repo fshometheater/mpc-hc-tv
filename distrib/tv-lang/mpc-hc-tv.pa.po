@@ -5201,3 +5201,9 @@ msgstr "ਬਾਰ ਦੀ ਥਾਂ ਰੋਕ ਕਾਰਡ ਤੁਰੰਤ ਦਿ
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "ਚਾਲੂ: ਰੋਕਣ 'ਤੇ ਬਾਰ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਰੋਕ ਕਾਰਡ ਉਸਦੇ ਉੱਪਰ ਹੁੰਦਾ ਹੈ। ਬੰਦ: ਰੋਕ ਕਾਰਡ ਉਸਦੀ ਥਾਂ ਲੈਂਦਾ ਹੈ"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray ਪਲੇਲਿਸਟਾਂ"
+
+msgid "No other Blu-ray playlists"
+msgstr "ਕੋਈ ਹੋਰ Blu-ray ਪਲੇਲਿਸਟ ਨਹੀਂ"

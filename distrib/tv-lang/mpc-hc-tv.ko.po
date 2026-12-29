@@ -5201,3 +5201,9 @@ msgstr "바 대신 일시 정지 카드가 바로 표시됩니다. 아래 옵션
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "켬: 일시 정지 중에도 바가 남고 그 위에 일시 정지 카드가 표시됩니다. 끔: 일시 정지 카드가 바를 대신합니다"
+
+msgid "Blu-ray playlists"
+msgstr "블루레이 재생 목록"
+
+msgid "No other Blu-ray playlists"
+msgstr "다른 블루레이 재생 목록 없음"

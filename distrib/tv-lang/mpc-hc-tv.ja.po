@@ -5201,3 +5201,9 @@ msgstr "バーの代わりに一時停止カードがすぐに表示されます
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "オン: 一時停止中もバーが残り、その上に一時停止カードを表示。オフ: 一時停止カードがバーと入れ替わります"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray プレイリスト"
+
+msgid "No other Blu-ray playlists"
+msgstr "他の Blu-ray プレイリストはありません"

@@ -5199,3 +5199,9 @@ msgstr ""
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr ""
+
+msgid "Blu-ray playlists"
+msgstr ""
+
+msgid "No other Blu-ray playlists"
+msgstr ""

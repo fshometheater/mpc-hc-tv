@@ -5201,3 +5201,9 @@ msgstr "Դադարի քարտն անմիջապես երևում է վահանա�
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Միացված՝ դադարի ժամանակ վահանակը մնում է, իսկ դադարի քարտը դրա վերևում է։ Անջատված՝ դադարի քարտը զբաղեցնում է դրա տեղը"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray նվագացանկեր"
+
+msgid "No other Blu-ray playlists"
+msgstr "Այլ Blu-ray նվագացանկեր չկան"

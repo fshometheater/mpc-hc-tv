@@ -5201,3 +5201,9 @@ msgstr "Taukokortti näkyy heti palkin sijaan; alla olevalla asetuksella molemma
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Päällä: tauolla palkki jää näkyviin ja taukokortti on sen yläpuolella. Pois: taukokortti tulee palkin tilalle"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray-soittolistat"
+
+msgid "No other Blu-ray playlists"
+msgstr "Ei muita Blu-ray-soittolistoja"

@@ -5201,3 +5201,9 @@ msgstr "การ์ดหยุดชั่วคราวแสดงทัน
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "เปิด: ขณะหยุดชั่วคราว แถบยังอยู่และมีการ์ดหยุดชั่วคราวอยู่เหนือแถบ ปิด: การ์ดหยุดชั่วคราวแสดงแทนแถบ"
+
+msgid "Blu-ray playlists"
+msgstr "เพลย์ลิสต์ Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "ไม่มีเพลย์ลิสต์ Blu-ray อื่น"

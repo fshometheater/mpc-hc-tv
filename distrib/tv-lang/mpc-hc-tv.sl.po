@@ -5201,3 +5201,9 @@ msgstr "Kartica premora se pokaže takoj namesto vrstice; s spodnjo možnostjo s
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Vklopljeno: med premorom vrstica ostane, kartica premora pa je nad njo. Izklopljeno: kartica premora zavzame njeno mesto"
+
+msgid "Blu-ray playlists"
+msgstr "Seznami predvajanja Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Ni drugih seznamov predvajanja Blu-ray"

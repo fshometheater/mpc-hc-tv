@@ -5201,3 +5201,9 @@ msgstr "تظهر بطاقة الإيقاف المؤقت فورًا بدلًا م
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "تشغيل: أثناء الإيقاف المؤقت يبقى الشريط وفوقه بطاقة الإيقاف المؤقت. إيقاف: تحل البطاقة محله"
+
+msgid "Blu-ray playlists"
+msgstr "قوائم تشغيل Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "لا توجد قوائم تشغيل Blu-ray أخرى"

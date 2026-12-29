@@ -5201,3 +5201,9 @@ msgstr "Fișa de pauză apare imediat în locul barei; cu opțiunea de mai jos s
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Activat: în pauză, bara rămâne cu fișa de pauză deasupra. Dezactivat: fișa de pauză îi ia locul"
+
+msgid "Blu-ray playlists"
+msgstr "Liste de redare Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Nicio altă listă de redare Blu-ray"

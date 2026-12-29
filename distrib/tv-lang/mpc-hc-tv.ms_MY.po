@@ -5201,3 +5201,9 @@ msgstr "Kad jeda dipaparkan serta-merta menggantikan bar; dengan pilihan di bawa
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Hidup: semasa jeda, bar kekal dengan kad jeda di atasnya. Mati: kad jeda mengambil tempatnya"
+
+msgid "Blu-ray playlists"
+msgstr "Senarai main Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Tiada senarai main Blu-ray lain"

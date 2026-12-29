@@ -5201,3 +5201,9 @@ msgstr "Карточка паузы появляется сразу вместо
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Вкл.: на паузе панель остаётся, а карточка паузы над ней. Выкл.: карточка паузы занимает её место"
+
+msgid "Blu-ray playlists"
+msgstr "Плейлисты Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Других плейлистов Blu-ray нет"

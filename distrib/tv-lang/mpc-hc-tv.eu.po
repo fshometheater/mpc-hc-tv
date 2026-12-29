@@ -5201,3 +5201,9 @@ msgstr "Pausa-fitxa berehala agertzen da barraren ordez; beheko aukerarekin biak
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Piztuta: pausan barra geratzen da, pausa-fitxa gainean duela. Itzalita: pausa-fitxak haren lekua hartzen du"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray erreprodukzio-zerrendak"
+
+msgid "No other Blu-ray playlists"
+msgstr "Ez dago beste Blu-ray erreprodukzio-zerrendarik"

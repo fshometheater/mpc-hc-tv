@@ -5201,3 +5201,9 @@ msgstr "Duraklatma kartı çubuğun yerine hemen görünür; aşağıdaki seçen
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Açık: duraklatılmışken çubuk kalır, duraklatma kartı üstünde görünür. Kapalı: duraklatma kartı çubuğun yerini alır"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray oynatma listeleri"
+
+msgid "No other Blu-ray playlists"
+msgstr "Başka Blu-ray oynatma listesi yok"

@@ -5201,3 +5201,9 @@ msgstr "A szünetkártya azonnal megjelenik a sáv helyett; az alábbi beállít
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Be: szünetben a sáv marad, felette a szünetkártyával. Ki: a szünetkártya a sáv helyére kerül"
+
+msgid "Blu-ray playlists"
+msgstr "Blu-ray lejátszási listák"
+
+msgid "No other Blu-ray playlists"
+msgstr "Nincs több Blu-ray lejátszási lista"

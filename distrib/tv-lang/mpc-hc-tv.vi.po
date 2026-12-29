@@ -5201,3 +5201,9 @@ msgstr "Thẻ tạm dừng hiện ngay thay cho thanh; với tùy chọn bên d�
 
 msgid "On: paused, the bar stays with the pause card above it. Off: the pause card takes its place"
 msgstr "Bật: khi tạm dừng, thanh vẫn còn và thẻ tạm dừng nằm phía trên. Tắt: thẻ tạm dừng thay chỗ thanh"
+
+msgid "Blu-ray playlists"
+msgstr "Danh sách phát Blu-ray"
+
+msgid "No other Blu-ray playlists"
+msgstr "Không có danh sách phát Blu-ray nào khác"

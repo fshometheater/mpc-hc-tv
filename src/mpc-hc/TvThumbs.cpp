@@ -32,6 +32,7 @@
 #include <process.h>
 #include <atomic>
 #include <cmath>
+#include <mvrInterfaces.h>
 #include <initguid.h>
 #include "LAVFilters/src/include/IMediaSideData.h"
 
@@ -43,6 +44,8 @@ namespace
 {
     constexpr DWORD kIdleMs = 20000;       // the file is closed this long after the last picture was asked for
     constexpr DWORD kFrameMs = 6000;       // longest wait for one picture
+    constexpr ULONGLONG kLookMs = 1500;    // madVR's tone mapping follows the scene: looked at again after this
+    constexpr float kGamma = 2.2f;
 #ifdef _WIN64
     constexpr size_t kCacheBytes = 64u << 20;
 #else
@@ -56,6 +59,184 @@ namespace
     {
         const float p = std::pow(std::clamp(v, 0.0f, 1.0f), 1.0f / 78.84375f);
         return 10000.0f * std::pow(std::max(0.0f, p - 0.8359375f) / (18.8515625f - 18.6875f * p), 1.0f / 0.1593017578125f);
+    }
+
+    float NitsToPq(float nits)
+    {
+        const float y = std::pow(std::clamp(nits / 10000.0f, 0.0f, 1.0f), 0.1593017578125f);
+        return std::pow((0.8359375f + 18.8515625f * y) / (1.0f + 18.6875f * y), 78.84375f);
+    }
+
+    using Matrix = std::array<float, 9>;
+
+    Matrix Multiply(const Matrix& a, const Matrix& b)
+    {
+        Matrix m;
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                m[r * 3 + c] = a[r * 3] * b[c] + a[r * 3 + 1] * b[3 + c] + a[r * 3 + 2] * b[6 + c];
+            }
+        }
+        return m;
+    }
+
+    Matrix Invert(const Matrix& m)
+    {
+        const float a = m[4] * m[8] - m[5] * m[7], b = m[5] * m[6] - m[3] * m[8], c = m[3] * m[7] - m[4] * m[6];
+        const float det = m[0] * a + m[1] * b + m[2] * c;
+        return { a / det, (m[2] * m[7] - m[1] * m[8]) / det, (m[1] * m[5] - m[2] * m[4]) / det,
+                 b / det, (m[0] * m[8] - m[2] * m[6]) / det, (m[2] * m[3] - m[0] * m[5]) / det,
+                 c / det, (m[1] * m[6] - m[0] * m[7]) / det, (m[0] * m[4] - m[1] * m[3]) / det };
+    }
+
+    // Linear RGB of these primaries (white D65) to XYZ
+    Matrix ToXyz(const float (&p)[6])
+    {
+        Matrix m;
+        for (int i = 0; i < 3; i++) {
+            m[i] = p[i * 2] / p[i * 2 + 1];
+            m[3 + i] = 1.0f;
+            m[6 + i] = (1.0f - p[i * 2] - p[i * 2 + 1]) / p[i * 2 + 1];
+        }
+        const Matrix inv = Invert(m);
+        constexpr float white[3] = { 0.3127f / 0.3290f, 1.0f, (1.0f - 0.3127f - 0.3290f) / 0.3290f };
+        for (int i = 0; i < 3; i++) {
+            const float s = inv[i * 3] * white[0] + inv[i * 3 + 1] * white[1] + inv[i * 3 + 2] * white[2];
+            for (int r = 0; r < 3; r++) {
+                m[r * 3 + i] *= s;
+            }
+        }
+        return m;
+    }
+
+    constexpr float kBt709[6] = { 0.640f, 0.330f, 0.300f, 0.600f, 0.150f, 0.060f };
+    constexpr float kBt2020[6] = { 0.708f, 0.292f, 0.170f, 0.797f, 0.131f, 0.046f };
+    constexpr float kSmpteC[6] = { 0.630f, 0.340f, 0.310f, 0.595f, 0.155f, 0.070f };
+    constexpr float kEbu[6] = { 0.640f, 0.330f, 0.290f, 0.600f, 0.150f, 0.060f };
+    constexpr float kP3[6] = { 0.680f, 0.320f, 0.265f, 0.690f, 0.150f, 0.060f };
+
+    // The names as in madVR's settings; not known: BT.709
+    Matrix ToGamut(const float (&from)[6], const CStringW& gamut)
+    {
+        const auto& to = gamut == L"BT.2020" ? kBt2020 : gamut == L"DCI-P3" ? kP3 : gamut == L"BT.601" ? kSmpteC : gamut == L"PAL" ? kEbu : kBt709;
+        return Multiply(Invert(ToXyz(to)), ToXyz(from));
+    }
+
+    // HDR down to SDR without madVR (and where it hasn't shown yet what it does): 1000 cd/m2 becomes white
+    float PlainToneMap(float nits)
+    {
+        const float x = nits / 80.0f;
+        constexpr float kWhite = 1000.0f / 80.0f;
+        return std::min(1.0f, x * (1.0f + x / (kWhite * kWhite)) / (1.0f + x));
+    }
+
+    // One frame of madVR, as it is shown now, at a quarter of the size: the brightest channel of each pixel
+    bool Grab(IMadVRFrameGrabber* grabber, DWORD flags, std::vector<BYTE>& out)
+    {
+        LPVOID dib = nullptr;
+        if (FAILED(grabber->GrabFrame(ZOOM_25_PERCENT, flags | FLAGS_NO_SUBTITLES | FLAGS_NO_CUSTOM_SHADERS, CHROMA_UPSCALING_BILINEAR,
+                                      IMAGE_DOWNSCALING_BILINEAR, IMAGE_UPSCALING_BILINEAR, 0, &dib, nullptr)) || !dib) {
+            return false;
+        }
+        const auto* bih = static_cast<const BITMAPINFOHEADER*>(dib);
+        const int w = bih->biWidth, h = std::abs(bih->biHeight), bytes = bih->biBitCount / 8, stride = (w * bytes + 3) & ~3;
+        out.clear();
+        if (bytes >= 3 && w > 0 && h > 0) {
+            out.reserve(static_cast<size_t>(w) * h);
+            for (int y = 0; y < h; y++) {
+                const BYTE* p = static_cast<const BYTE*>(dib) + bih->biSize + static_cast<size_t>(y) * stride;
+                for (int x = 0; x < w; x++, p += bytes) {
+                    out.push_back(std::max({ p[0], p[1], p[2] }));
+                }
+            }
+        }
+        LocalFree(dib);
+        return !out.empty();
+    }
+
+    // Adds what the film's current frame shows of madVR's processing. True: it is noticeably another look now
+    bool LearnLook(IUnknown* madVr, CTvThumbs::Look& look)
+    {
+        CComQIPtr<IMadVRFrameGrabber> grabber = madVr;
+        std::vector<BYTE> before, after;
+        if (!grabber || !Grab(grabber, FLAGS_NO_HDR_SDR_CONVERSION, before) || !Grab(grabber, FLAGS_APPLY_CALIBRATION, after) || before.size() != after.size()) {
+            return false;
+        }
+        float sum[256] = {};
+        int count[256] = {};
+        for (size_t i = 0; i < before.size(); i++) {
+            sum[before[i]] += std::pow(after[i] / 255.0f, kGamma);
+            count[before[i]]++;
+        }
+        // brighter before is brighter after: where a few pixels (edges) say otherwise, their neighbors' average by the numbers
+        struct Block { double sum, count; int first, last; };
+        std::vector<Block> blocks;
+        for (int c = 8; c < 256; c++) {
+            if (count[c] < 16) {
+                continue;
+            }
+            blocks.push_back({ sum[c], static_cast<double>(count[c]), c, c });
+            while (blocks.size() > 1 && blocks[blocks.size() - 2].sum / blocks[blocks.size() - 2].count > blocks.back().sum / blocks.back().count) {
+                const Block b = blocks.back();
+                blocks.pop_back();
+                blocks.back().sum += b.sum;
+                blocks.back().count += b.count;
+                blocks.back().last = b.last;
+            }
+        }
+        float change = 0.0f;
+        int seen = 0;
+        bool news = false;
+        for (const Block& b : blocks) {
+            for (int c = b.first; c <= b.last; c++) {
+                if (count[c] < 16) {
+                    continue;
+                }
+                const float y = std::max(1e-5f, static_cast<float>(b.sum / b.count));
+                if (look[c] > 0.0f) {
+                    change += std::fabs(std::log(y / look[c]));
+                    seen++;
+                } else {
+                    news = true;
+                }
+                look[c] = y;
+            }
+        }
+        return (seen == 0 && news) || (seen > 0 && change / seen > 0.12f);
+    }
+
+    // The whole curve: the values not seen follow the plain conversion, moved to fit their neighbors
+    CTvThumbs::Look WholeCurve(const CTvThumbs::Look& look, bool hdr)
+    {
+        CTvThumbs::Look plain, whole;
+        for (int c = 0; c < 256; c++) {
+            plain[c] = hdr ? PlainToneMap(PqToNits(c / 255.0f)) : std::pow(c / 255.0f, kGamma);
+        }
+        int last = -1;
+        for (int c = 0; c <= 256; c++) {
+            if (c < 256 && !(look[c] > 0.0f)) {
+                continue;
+            }
+            if (c == 256 && last < 0) {
+                return plain;
+            }
+            const float a = last >= 0 ? look[last] / std::max(1e-6f, plain[last]) : look[c] / std::max(1e-6f, plain[c]);
+            const float b = c < 256 ? look[c] / std::max(1e-6f, plain[c]) : a;
+            for (int k = last + 1; k < std::min(256, c + 1); k++) {
+                whole[k] = plain[k] * (last >= 0 && c < 256 ? a + (b - a) * (k - last) / (c - last) : c < 256 ? b : a);
+            }
+            last = c;
+        }
+        // brighter stays brighter, also where earlier scenes and this one meet
+        CTvThumbs::Look up = whole, down = whole;
+        for (int c = 1; c < 256; c++) {
+            up[c] = std::max(up[c], up[c - 1]);
+            down[255 - c] = std::min(down[255 - c], down[256 - c]);
+        }
+        for (int c = 0; c < 256; c++) {
+            whole[c] = std::min(1.0f, (up[c] + down[c]) / 2.0f);
+        }
+        return whole;
     }
 
     float HlgToNits(float v)
@@ -184,7 +365,7 @@ namespace
     };
 
     // Shrinks the frame (averaging) and turns it into SDR RGB
-    bool MakePicture(IMediaSample* sample, const Format& f, int width, int rotation, CTvThumbs::Picture& out)
+    bool MakePicture(IMediaSample* sample, const Format& f, int width, int rotation, const CTvThumbs::Look& look, const CStringW& gamut, bool pqOut, CTvThumbs::Picture& out)
     {
         BYTE* data = nullptr;
         if (FAILED(sample->GetPointer(&data)) || !data || sample->GetActualDataLength() < f.stride * f.lines * 3 / 2) {
@@ -208,8 +389,14 @@ namespace
         // tables: the transfer functions are slow
         static const std::vector<float> pqTable = [] { std::vector<float> t(4096); for (int i = 0; i < 4096; i++) { t[i] = PqToNits(i / 4095.0f); } return t; }();
         static const std::vector<float> hlgTable = [] { std::vector<float> t(4096); for (int i = 0; i < 4096; i++) { t[i] = HlgToNits(i / 4095.0f); } return t; }();
-        static const std::vector<BYTE> gamma = [] { std::vector<BYTE> t(4096); for (int i = 0; i < 4096; i++) { t[i] = static_cast<BYTE>(std::pow(i / 4095.0f, 1.0f / 2.2f) * 255.0f + 0.5f); } return t; }();
+        static const std::vector<float> sdrTable = [] { std::vector<float> t(4096); for (int i = 0; i < 4096; i++) { t[i] = std::pow(i / 4095.0f, kGamma); } return t; }();
+        // (by the square root: enough steps for the dark parts)
+        static const std::vector<BYTE> gamma = [] { std::vector<BYTE> t(4096); for (int i = 0; i < 4096; i++) { t[i] = static_cast<BYTE>(std::pow(i / 4095.0f, 2.0f / kGamma) * 255.0f + 0.5f); } return t; }();
         auto at = [](float v) { return static_cast<int>(std::clamp(v, 0.0f, 1.0f) * 4095.0f + 0.5f); };
+        const bool hdr = pq || hlg || dovi.md;
+        out.pq = pqOut && hdr;
+        const Matrix toDisplay = ToGamut(wide || dovi.md ? kBt2020 : kBt709, gamut);
+        const CTvThumbs::Look curve = WholeCurve(look, hdr);
 
         const BYTE* luma = data;
         const BYTE* chroma = data + static_cast<size_t>(f.stride) * f.lines;
@@ -252,25 +439,27 @@ namespace
                     rgb[0] = Y + 2.0f * (1.0f - kr) * cr;
                     rgb[2] = Y + 2.0f * (1.0f - kb) * cb;
                     rgb[1] = (Y - kr * rgb[0] - kb * rgb[2]) / kg;
-                    if (pq || hlg) {
-                        for (float& c : rgb) {
-                            c = (pq ? pqTable : hlgTable)[at(c)];
-                        }
+                    for (float& c : rgb) {
+                        c = (pq ? pqTable : hlg ? hlgTable : sdrTable)[at(c)];
                     }
                 }
                 BYTE px[3];
-                if (dovi.md || pq || hlg) {
-                    // down to SDR by the brightest part (keeps the hue): 1000 cd/m2 becomes white
-                    const float peak = std::max(1e-4f, std::max(rgb[0], std::max(rgb[1], rgb[2]))) / 80.0f;
-                    constexpr float kWhite = 1000.0f / 80.0f;
-                    const float k = std::min(1.0f, peak * (1.0f + peak / (kWhite * kWhite)) / (1.0f + peak)) / (peak * 80.0f);
-                    const float r = rgb[0] * k, g = rgb[1] * k, b = rgb[2] * k;
-                    px[0] = gamma[at(1.6605f * r - 0.5876f * g - 0.0728f * b)]; // BT.2020 -> BT.709
-                    px[1] = gamma[at(-0.1246f * r + 1.1329f * g - 0.0083f * b)];
-                    px[2] = gamma[at(-0.0182f * r - 0.1006f * g + 1.1187f * b)];
-                } else {
+                if (out.pq) { // as madVR sends the film itself
                     for (int c = 0; c < 3; c++) {
-                        px[c] = static_cast<BYTE>(std::clamp(rgb[c], 0.0f, 1.0f) * 255.0f + 0.5f);
+                        px[c] = static_cast<BYTE>(NitsToPq(rgb[c]) * 255.0f + 0.5f);
+                    }
+                } else {
+                    // the display's colors, then the brightness by the brightest part (keeps the hue)
+                    float to[3];
+                    for (int c = 0; c < 3; c++) {
+                        to[c] = std::max(0.0f, toDisplay[c * 3] * rgb[0] + toDisplay[c * 3 + 1] * rgb[1] + toDisplay[c * 3 + 2] * rgb[2]);
+                    }
+                    const float peak = std::max(1e-6f, std::max(to[0], std::max(to[1], to[2])));
+                    const float code = std::min(255.0f, (hdr ? NitsToPq(peak) : std::pow(peak, 1.0f / kGamma)) * 255.0f);
+                    const int c0 = static_cast<int>(code), c1 = std::min(255, c0 + 1);
+                    const float k = (curve[c0] + (curve[c1] - curve[c0]) * (code - c0)) / peak;
+                    for (int c = 0; c < 3; c++) {
+                        px[c] = gamma[at(std::sqrt(std::min(1.0f, to[c] * k)))];
                     }
                 }
                 size_t to = static_cast<size_t>(y) * w + x;
@@ -299,6 +488,13 @@ namespace
         CAMEvent m_evDone;            // a frame, or the end of the file without one: for the seek m_nDone says
         std::atomic<int> m_nWidth = 0;
         std::atomic<int> m_nRotation = 0;
+        void SetLook(const CTvThumbs::Look& look, const CStringW& gamut, bool pq)
+        {
+            CAutoLock lock(&m_csPicture);
+            m_look = look;
+            m_gamut = gamut;
+            m_bPq = pq;
+        }
         // Every seek has a number (flushes so far). What belongs to an earlier one can still arrive while the next is
         // asked for, above all the end of the stream after its frame: that isn't an answer to it
         int Seeks() const { return m_nSeek; }
@@ -356,7 +552,7 @@ namespace
                 DeleteMediaType(mt);
             }
             auto picture = std::make_shared<CTvThumbs::Picture>();
-            if (m_format.stride > 0 && MakePicture(sample, m_format, m_nWidth, m_nRotation, *picture)) {
+            if (m_format.stride > 0 && MakePicture(sample, m_format, m_nWidth, m_nRotation, m_look, m_gamut, m_bPq, *picture)) {
                 m_picture = std::move(picture);
                 Done();
             } // (else the end of the stream says so)
@@ -380,6 +576,9 @@ namespace
         std::atomic<int> m_nSeek = 0;
         int m_nDone = -1;
         CCritSec m_csPicture;
+        CTvThumbs::Look m_look = {};
+        CStringW m_gamut;
+        bool m_bPq = false;
         Format m_format;
         std::shared_ptr<CTvThumbs::Picture> m_picture;
         std::atomic<bool> m_bArmed = true;
@@ -720,13 +919,13 @@ const CTvThumbs::Picture* CTvThumbs::Find(REFERENCE_TIME rt) const
     return nullptr;
 }
 
-void CTvThumbs::Want(const CStringW& path, REFERENCE_TIME rt, int width, int rotation)
+void CTvThumbs::Want(const CStringW& path, REFERENCE_TIME rt, int width, int rotation, const Display& display)
 {
     std::lock_guard<std::mutex> lock(m_lock);
     if (path == m_failed && !path.IsEmpty()) {
         return;
     }
-    if (path != m_path || width != m_nWidth || rotation != m_nRotation) {
+    if (path != m_path || width != m_nWidth || rotation != m_nRotation || display.gamut != m_display.gamut || display.pq != m_display.pq) {
         m_cache.clear();
     }
     if (!m_hThread) {
@@ -741,6 +940,7 @@ void CTvThumbs::Want(const CStringW& path, REFERENCE_TIME rt, int width, int rot
     m_path = path;
     m_nWidth = width;
     m_nRotation = rotation;
+    m_display = display;
     m_rtWant = rt;
     SetEvent(m_hWake);
 }
@@ -767,6 +967,7 @@ void CTvThumbs::Close(DWORD waitMs)
             return;
         }
         m_path.Empty();
+        m_display = Display();
         m_rtWant = -1;
         SetEvent(m_hAbort);
         SetEvent(m_hWake);
@@ -789,12 +990,15 @@ void CTvThumbs::Run()
 {
     std::unique_ptr<Reader> reader;
     CStringW opened;
+    Look look = {};
+    ULONGLONG lookAt = 0;
     for (;;) {
         const bool idle = WaitForSingleObject(m_hWake, reader ? kIdleMs : INFINITE) == WAIT_TIMEOUT;
         for (;;) {
             CStringW path;
             REFERENCE_TIME rt;
             int width, rotation;
+            Display display; // (gone before the file counts as closed)
             {
                 std::lock_guard<std::mutex> lock(m_lock);
                 path = m_path;
@@ -802,6 +1006,9 @@ void CTvThumbs::Run()
                 width = m_nWidth;
                 rotation = m_nRotation;
                 m_rtWant = -1;
+                if (rt >= 0) {
+                    display = m_display;
+                }
                 ResetEvent(m_hAbort); // it did its work: nothing is being read here
                 if (rt >= 0 && Find(rt)) {
                     rt = -1; // had it before
@@ -823,6 +1030,8 @@ void CTvThumbs::Run()
             if (!reader) {
                 reader = std::make_unique<Reader>();
                 opened = path;
+                look.fill(-1.0f);
+                lookAt = 0;
                 if (!reader->Open(path)) {
                     reader.reset();
                     opened.Empty();
@@ -834,6 +1043,17 @@ void CTvThumbs::Run()
                     continue;
                 }
             }
+            if (display.madVr && !display.pq && (lookAt == 0 || GetTickCount64() - lookAt > kLookMs)) {
+                if (LearnLook(display.madVr, look)) {
+                    std::lock_guard<std::mutex> lock(m_lock);
+                    for (auto& p : m_cache) {
+                        p->to = p->from - 1; // made anew when asked for; until then the last one stays on the screen
+                    }
+                }
+                lookAt = GetTickCount64();
+            }
+            display.madVr.Release();
+            reader->sink->SetLook(look, display.gamut, display.pq);
             auto picture = reader->At(rt, width, rotation, m_hAbort);
             std::lock_guard<std::mutex> lock(m_lock);
             if (picture && m_path == path && m_nWidth == width && m_nRotation == rotation) {

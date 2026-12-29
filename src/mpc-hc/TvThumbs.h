@@ -20,6 +20,7 @@
 
 #pragma once
 
+#include <array>
 #include <deque>
 #include <memory>
 #include <mutex>
@@ -28,7 +29,9 @@
 // Small pictures of the film at any place, for the seek preview. The file is opened a second time (LAV Splitter
 // and LAV Video, in software, without a renderer) on a thread of its own, only once pictures are asked for, and
 // closed again when none have been for a while. Each picture is the key frame at or before the asked place.
-// HDR pictures are brought down to SDR.
+// They look as the film does on the screen: with madVR, its own frame before and after its processing says what it
+// does to the brightness (tone mapping), and the colors go into the gamut it sends to the display. Without it HDR is
+// brought down to SDR in a fixed way.
 class CTvThumbs
 {
 public:
@@ -37,14 +40,24 @@ public:
         std::vector<DWORD> px;   // B G R X, top-down
         REFERENCE_TIME from = 0; // the key frame's time
         REFERENCE_TIME to = 0;   // the latest place this key frame was found for
+        bool pq = false;         // coded for an HDR output (PQ, BT.2020)
     };
+    // How the film gets to the screen
+    struct Display {
+        CComPtr<IUnknown> madVr;  // null: another renderer
+        CStringW gamut;           // of what madVR sends in SDR ("BT.2020" ...), empty = not known
+        bool pq = false;          // madVR sends HDR to the display, and the overlay is drawn in madVR
+    };
+    // What madVR makes of each brightness: the brightest channel (0..1, linear light, 1 = the display's white) for each
+    // value of it before (8 bits, as coded), -1 = not seen yet
+    using Look = std::array<float, 256>;
 
     static CTvThumbs& Instance();
 
     static bool CanShow(const CStringW& path); // not for discs in a drive, live streams and transcoded ones
 
     // The picture wanted next (the last one asked for counts). width: of the picture as it is shown
-    void Want(const CStringW& path, REFERENCE_TIME rt, int width, int rotation);
+    void Want(const CStringW& path, REFERENCE_TIME rt, int width, int rotation, const Display& display);
     // The picture for this place, or the last one made while that is on its way. Null: none yet
     std::shared_ptr<const Picture> Get(REFERENCE_TIME rt);
     void Close(DWORD waitMs);    // lets go of the file
@@ -66,6 +79,7 @@ private:
     REFERENCE_TIME m_rtWant = -1;
     int m_nWidth = 0;
     int m_nRotation = 0;
+    Display m_display;
     CStringW m_failed;           // couldn't be opened: not tried again
     std::deque<std::shared_ptr<Picture>> m_cache; // newest first
 };

@@ -17040,8 +17040,15 @@ void CTvMenu::UpdateThumb()
         m_bThumbWarm = true; // the bar came up: the file is opened now, so that the first picture is there at once
         if (CTvThumbs::CanShow(path)) {
             m_rtThumb = at;
+            CTvThumbs::Display display;
+            if (m_pMadVr && !m_bWindowOsd) {
+                CComQIPtr<IMadVRInfo> info = m_pMadVr;
+                display.pq = info && SUCCEEDED(info->GetBool("hdrOutput", &display.pq)) && display.pq;
+            }
+            display.madVr = m_pMadVr;
+            display.gamut = MadVrSdrGamut();
             CTvThumbs::Instance().Want(path, at >= 0 ? at : pMF->GetPos(), (out.right - out.left) * (live ? 30 : CTvMode::Get(TvOpt::SeekThumbSize)) / 100, // (live: the largest, drawn smaller)
-                                       (360 + pMF->m_geometry.m_iDefRotation) % 360);
+                                       (360 + pMF->m_geometry.m_iDefRotation) % 360, display);
         }
     }
     if (at < 0) {
@@ -17121,7 +17128,7 @@ void CTvMenu::UpdateThumb()
     }
     m_ptThumbShown = m_ptThumb;
     m_pOsd->OsdSetBitmap(kThumbOsdName, m_hbmThumb, nullptr, 0, m_ptThumb.x, m_ptThumb.y, false, kZOrder - 4, 0, // under the cards: they move off it
-                         BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
+                         BITMAP_USER_INTERFACE | (m_thumb->pq ? BITMAP_HDR_PQ : 0), nullptr, nullptr, nullptr);
     if (old) {
         DeleteObject(old);
     }

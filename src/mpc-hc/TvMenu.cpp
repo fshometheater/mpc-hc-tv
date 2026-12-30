@@ -2095,7 +2095,7 @@ namespace
                     .Help(i == 0 ? L"Adaptation speed when the target nits barely change"
                                  : L"Adaptation speed when the target nits change by about this much"));
         }
-        add(tmOn(MvInt(MvHdr, L"hdr\\flickerRiskMul", L"Flicker risk multiplier", 1, 99999, 1).Wide()).Col(1)
+        add(tmOn(MvInt(MvHdr, L"hdr\\flickerRiskMul", L"Flicker risk multiplier", 1, 10000, 1).Wide()).Col(1)
                 .Help(L"How visible madVR rates a quick brightness change: higher = calmer, slower changes"));
         add(tmOn(MvHead(MvHdr, L"Dynamic")).Col(1));
         add(tmOn(MvBool(MvHdr, L"hdr\\applyTargetNitsSelection", L"Dynamic target nits")).Col(1)
@@ -2164,7 +2164,7 @@ namespace
                 .Help(L"Undoes overall darkening by HSTM"));
         add(tmOn(MvBool(MvHdr, L"hdr\\flickerProtect", L"Flicker protection")).Col(1)
                 .Help(L"Smooths contrast recovery (HSTM) over this time, against flicker"));
-        add(MvInt(MvHdr, L"hdr\\flickerProtectMs", L"Flicker protection time", 0, 99999, 50, L" ms").Wide().Paired().Col(1));
+        add(MvInt(MvHdr, L"hdr\\flickerProtectMs", L"Flicker protection time", 20, 10000, 50, L" ms").Wide().Paired().Col(1));
         // --- Calibration
         add(MvChoice(MvCalibration, L"calibration\\calibrate", L"Calibration",
                      { { L"disable calibration controls for this display", L"disable calibration controls for this display" },

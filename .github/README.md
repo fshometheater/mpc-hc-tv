@@ -24,7 +24,7 @@ a full-screen overlay for watching from the couch with a remote. Everything work
 Back, and with the mouse too. Outside TV Mode it is the normal MPC-HC: its menus, keys, Options dialog
 and web interface are unchanged.
 
-> **Version 0.4.2.** TV Mode is still growing toward 1.0, so new versions may add settings or change
+> **Version 0.4.3.** TV Mode is still growing toward 1.0, so new versions may add settings or change
 > how some pages work. Feedback and bug reports are welcome in the Issues.
 
 > **madVR:** TV Mode's madVR pages were made and tested with **madVR 0.92.17 test build 210**
@@ -59,7 +59,10 @@ and web interface are unchanged.
   only at the bottom of the screen, or not at all.
 - **Move the control bar up** for screens whose lower edge is cut off or masked, with or without its background down to the
   bottom edge. Menus and cards stay above it.
-- Seeking shows on the bar or in a small time box, which can be placed anywhere on the picture (Settings > Seeking > *Position*).
+- Seeking shows on the bar, on its seek line alone, or in a small time box, which can be placed anywhere on the picture (Settings > Seeking > *Position*).
+- **Preview picture** (Settings > Seeking, off by default): a small picture of the film at the place you are seeking to, with the
+  brightness and colors of the film on the screen. Its size and opacity are set in a live view, as well as its
+  smoothness and whether the graphics card decodes it.
 
 ### Info card
 - **When a film starts**, a card shows the title and the key facts (resolution, HDR format, frame rate, bit rate, sound) for
@@ -69,7 +72,7 @@ and web interface are unchanged.
 - **Up** shows the info card at any time, playing or paused; Up or Back puts it away. Left / Right seek and Down opens the
   control bar while a card is up.
 - **Position and content** (Settings > Info card) opens a live view over the film: place each card, down to the pixel or by
-  dragging it, and turn each of its parts on or off, a clock included.
+  dragging it, and turn each of its parts on or off, a clock and the audio track's bit rate and sample rate included.
 
 ### Audio and subtitles
 - Track lists with language, title, codec or format, channel layout and default / forced flags; the
@@ -169,6 +172,7 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
 - **Next episode** (Jellyfin and Emby): near the end of an episode a card offers the next one (*Play now* / *Not now*), and it
   starts when this one ends. It comes with a last chapter of up to 2 minutes, or at a time you choose before the end, and stays up above
   the control bar. The Next button goes there too once there are no more chapters. Settings > Player changes it or turns it off.
+  *Keep tracks for the next episode* (off by default) goes on with the same audio language and subtitles where the next one has them.
 - **Access keys stay private**: an address's key or password is never kept in history, recent files,
   Windows' recent items or the saved playlist, and the window title, the OSD and the web interface show it
   as "hidden". The player talks only to the server in the address.
@@ -223,6 +227,8 @@ When an app starts the player with a **stream address** from a Jellyfin, Emby or
   animated at the display's refresh rate.
 - **Inside madVR**: drawn into madVR's own picture, which keeps working in HDR passthrough and
   exclusive fullscreen.
+- **Menu brightness (HDR)** (Settings > Appearance): how bright the menus are while madVR sends HDR to the display, like Windows'
+  own SDR brightness or 50 to 600 nits.
 
 ### Languages
 - TV Mode is in the View menu in every language MPC-HC is translated into.
@@ -296,7 +302,7 @@ permission; the settings stay as they are. (A portable copy opens the download p
 Everything automatic is off by default: checking at the start (every day, week, 2 weeks or month), and a small notice in the corner,
 either only with no film open or also while one plays. A new version is then also marked on the Settings button until it is
 installed or skipped. The installer has a box for all of it. The check asks GitHub for this repository's newest release and sends
-nothing but the player's version (MPC-HC TV 0.4.2).
+nothing but the player's version (MPC-HC TV 0.4.3).
 
 ## Building
 

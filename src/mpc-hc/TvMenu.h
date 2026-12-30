@@ -27,6 +27,7 @@
 #include "TvBackup.h"
 #include "TvMadVrProfiles.h"
 #include "TvShape.h"
+#include "TvHdrOsd.h"
 #include "TvMediaServer.h"
 #include "TvMode.h"
 
@@ -763,6 +764,7 @@ private:
     CMainFrame* m_pMainFrame = nullptr;
     CComPtr<IMadVROsdServices> m_pOsd;   // where the overlay is drawn: m_pRawOsd, or through a menu shape (m_pShapeOsd)
     CComPtr<IMadVROsdServices> m_pRawOsd; // madVR, or our own windows
+    CComPtr<CTvHdrOsd> m_pHdrOsd;        // in front of madVR: right colors and brightness while it sends HDR
     CComPtr<CTvShapeOsd> m_pShapeOsd, m_pSubShapeOsd; // the squeeze for the menus, and the one for the sample subtitle
     double m_fShape = 1.0;               // the shape m_pOsd draws with
     bool m_bShapeArea = false;           // and if it stays in CTvShape::OpenArea

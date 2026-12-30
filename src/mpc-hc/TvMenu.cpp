@@ -6346,6 +6346,7 @@ CTvMenu::~CTvMenu()
     // madVR may already be gone, so only free our own GDI objects here.
     m_pOsd.Detach();
     m_pRawOsd.Detach();
+    m_pHdrOsd.Detach();
     m_pShapeOsd.Detach();
     m_pSubShapeOsd.Detach();
     if (m_hbmPreview) {
@@ -7350,6 +7351,7 @@ void CTvMenu::OnCloseMedia()
     m_pShapeOsd.Release();
     m_pSubShapeOsd.Release();
     m_pRawOsd.Release();
+    m_pHdrOsd.Release();
     m_pMadVr.Release();
     m_bMadVrLooked = false;
 }
@@ -18707,7 +18709,10 @@ bool CTvMenu::ChooseOverlay()
         }
         m_pRawOsd = m_pWinOsd;
     } else {
-        m_pRawOsd = m_pMadVr;
+        if (m_pMadVr && (!m_pHdrOsd || m_pHdrOsd->Target() != m_pMadVr)) {
+            m_pHdrOsd.Attach(new CTvHdrOsd(m_pMadVr, video)); // starts with one reference
+        }
+        m_pRawOsd = m_pHdrOsd;
     }
     m_fShape = CTvShape::Factor();
     m_bShapeArea = CTvShape::HasArea();

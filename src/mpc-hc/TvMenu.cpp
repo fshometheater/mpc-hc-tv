@@ -922,7 +922,7 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
           false, false, L"\xE916", { { 0, L"Left / Right" }, { 8, L"Jump distances (keys)" } } },
         { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xEC42" }, // the bar's subtitle icon
-        { L"Preview picture", { TvOpt::SeekThumb, TvOpt::SeekThumbSize, TvOpt::SeekThumbOpacity } }, // opened from Seeking, shows it live
+        { L"Preview picture", { TvOpt::SeekThumb, TvOpt::SeekThumbSize, TvOpt::SeekThumbOpacity, TvOpt::SeekThumbSmooth, TvOpt::SeekThumbGpu } }, // opened from Seeking, shows it live
         { L"Button / key mapping", {}, false, true, L"\xE765" },
     };
     // Pause screen delay in ms; 0 = switched off, 1 = right away
@@ -974,6 +974,8 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
                                                                              : L"A small picture of the film at that place; the file is opened a second time for it";
             case TvOpt::SeekThumbSize: return L"Its width, in % of the screen";
             case TvOpt::SeekThumbOpacity: return L"Below 100 % the film shows through the picture";
+            case TvOpt::SeekThumbSmooth: return L"How often the picture changes while seeking; more often takes more processor time";
+            case TvOpt::SeekThumbGpu: return L"Graphics card: less processor time, but a lot of its memory while seeking (given back right after)";
             case TvOpt::PauseOneCard: return L"Up while paused: on, the info card replaces the pause card; off, both show";
             case TvOpt::PauseScreen: return L"How long paused (without a key) before the card shows";
             case TvOpt::ShowOnMouse: return L"Right away: any mouse move shows the bar. At the bottom: only where the bar is";
@@ -9858,7 +9860,7 @@ void CTvMenu::BuildRowsContent()
                         (opt == TvOpt::SmoothPlayhead && CTvMode::AnimScale() <= 0.0f) || // Animations Off: no glide
                         (opt == TvOpt::SmoothScrub && InstantSeek()) ||                   // jumps at once: no preview
                         (opt == TvOpt::SeekCardPlace && CTvMode::Get(TvOpt::ShowOnSeek) != 1) ||          // only the time box has a place
-                        ((opt == TvOpt::SeekThumbSize || opt == TvOpt::SeekThumbOpacity) && !CTvMode::IsOn(TvOpt::SeekThumb)) ||
+                        ((opt == TvOpt::SeekThumbSize || opt == TvOpt::SeekThumbOpacity || opt == TvOpt::SeekThumbSmooth || opt == TvOpt::SeekThumbGpu) && !CTvMode::IsOn(TvOpt::SeekThumb)) ||
                         (opt == TvOpt::StartInfoSec && !CTvMode::IsOn(TvOpt::StartInfoOn)) ||
                         ((opt == TvOpt::PauseScreen || opt == TvOpt::PauseCardBar) && !CTvMode::IsOn(TvOpt::PauseScreenOn)) || // pause screen off (its key still shows it)
                         (opt == TvOpt::ResumeLast && !CTvMode::IsOn(TvOpt::RememberFilePos)) || // no positions kept
@@ -17049,7 +17051,8 @@ void CTvMenu::UpdateThumb()
         m_nThumbOutW = out.right - out.left;
         const CStringW path = pMF->lastOpenFile;
         m_bThumbWarm = true; // the bar came up: the file is opened now, so that the first picture is there at once
-        if (CTvThumbs::CanShow(path)) {
+        const CTvThumbs::Effort effort = { CTvMode::Get(TvOpt::SeekThumbSmooth), CTvMode::Get(TvOpt::SeekThumbGpu) != 0 };
+        if (CTvThumbs::CanShow(path) && (at >= 0 || !effort.gpu)) { // (the graphics card: nothing before a picture is really wanted)
             m_rtThumb = at;
             CTvThumbs::Display display;
             if (CComQIPtr<IMadVRInfo> info = m_pMadVr) {
@@ -17058,7 +17061,7 @@ void CTvMenu::UpdateThumb()
             display.madVr = m_pMadVr;
             display.gamut = MadVrSdrGamut();
             CTvThumbs::Instance().Want(path, at >= 0 ? at : pMF->GetPos(), (out.right - out.left) * (live ? 30 : CTvMode::Get(TvOpt::SeekThumbSize)) / 100, // (live: the largest, drawn smaller)
-                                       (360 + pMF->m_geometry.m_iDefRotation) % 360, display);
+                                       (360 + pMF->m_geometry.m_iDefRotation) % 360, display, effort);
         }
     }
     if (at < 0) {

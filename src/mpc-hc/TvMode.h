@@ -123,6 +123,8 @@ enum class TvOpt {
     SeekThumb,       // a small picture of the film at the place while seeking (CTvThumbs)
     SeekThumbSize,   // ... its width in % of the screen's
     SeekThumbOpacity,
+    SeekThumbSmooth, // ... how many pictures while the place moves (CTvThumbs::Effort)
+    SeekThumbGpu,    // ... decoded by the graphics card
     // MPC-HC's own jump distances (Options > Tweaks), used by its small / medium / large jump
     // commands (assignable in Remote keys); read and written live, in ms
     JumpSmall,

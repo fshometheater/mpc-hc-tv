@@ -26,9 +26,11 @@
 #include "BaseClasses/streams.h"
 #include "LAVFilters/src/include/LAVSplitterSettings.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
+#include "LAVFilters/src/include/IKeyFrameInfo.h"
 #include <dvdmedia.h>
 #include <dxva.h>
 #include <dxva2api.h>
+#include <emmintrin.h>
 #include <process.h>
 #include <atomic>
 #include <cmath>
@@ -42,7 +44,14 @@ bool PathIsOnOpticalDisc(CString path); // MainFrm.cpp
 
 namespace
 {
-    constexpr DWORD kIdleMs = 20000;       // the file is closed this long after the last picture was asked for
+#ifdef _WIN64
+    constexpr DWORD kIdleMs = 300000;      // the file is closed this long after the last picture was asked for (opening it reads the most)
+#else
+    constexpr DWORD kIdleMs = 60000;       // (less memory to spare)
+#endif
+    constexpr DWORD kIdleGpuMs = 3000;     // ... with the graphics card decoding: its memory is the film's again
+    // While the place keeps moving (Effort::smooth): no more than one picture in this time, and in this many times what one takes
+    constexpr struct { ULONGLONG ms; int times; } kPace[] = { { 200, 4 }, { 60, 2 }, { 0, 0 } };
     constexpr DWORD kFrameMs = 6000;       // longest wait for one picture
     constexpr ULONGLONG kLookMs = 1500;    // madVR's tone mapping follows the scene: looked at again after this
     constexpr float kGamma = 2.2f;
@@ -66,6 +75,37 @@ namespace
         const float y = std::pow(std::clamp(nits / 10000.0f, 0.0f, 1.0f), 0.1593017578125f);
         return std::pow((0.8359375f + 18.8515625f * y) / (1.0f + 18.6875f * y), 78.84375f);
     }
+
+    // A smooth function of a positive number, from a table: 64 steps for each doubling, straight lines between them
+    class Table
+    {
+    public:
+        template <typename Function>
+        explicit Table(const Function& f)
+        {
+            for (int i = 0; i < kCount; i++) {
+                const int bits = kFirst + (i << kShift);
+                float x;
+                memcpy(&x, &bits, sizeof(x));
+                m_v[i] = f(x);
+            }
+        }
+        float operator()(float x) const
+        {
+            int bits;
+            memcpy(&bits, &x, sizeof(bits));
+            bits -= kFirst;
+            if (bits <= 0) { // (negative ones too)
+                return m_v[0];
+            }
+            const int i = bits >> kShift;
+            return i >= kCount - 1 ? m_v[kCount - 1] : m_v[i] + (m_v[i + 1] - m_v[i]) * ((bits & ((1 << kShift) - 1)) * (1.0f / (1 << kShift)));
+        }
+
+    private:
+        static constexpr int kShift = 23 - 6, kFirst = (127 - 20) << 23, kCount = 34 * 64 + 1; // 2^-20 to 2^14
+        float m_v[kCount];
+    };
 
     using Matrix = std::array<float, 9>;
 
@@ -172,10 +212,11 @@ namespace
         if (moved > before.size() * 4) {
             return false; // on average more than 4 of 255
         }
+        static const std::vector<float> light = [] { std::vector<float> t(256); for (int i = 0; i < 256; i++) { t[i] = std::pow(i / 255.0f, kGamma); } return t; }();
         float sum[256] = {};
         int count[256] = {};
         for (size_t i = 0; i < before.size(); i++) {
-            sum[before[i]] += std::pow(after[i] / 255.0f, kGamma);
+            sum[before[i]] += light[after[i]];
             count[before[i]]++;
         }
         // brighter before is brighter after: where a few pixels (edges) say otherwise, their neighbors' average by the numbers
@@ -379,6 +420,23 @@ namespace
         }
     };
 
+    // Adds a line of the frame to the sums of its columns
+    void AddLine(UINT32* sum, const BYTE* line, int count, bool deep)
+    {
+        const __m128i zero = _mm_setzero_si128();
+        int i = 0;
+        for (; i + 8 <= count; i += 8) {
+            const __m128i v = deep ? _mm_loadu_si128(reinterpret_cast<const __m128i*>(line + i * 2))
+                                   : _mm_unpacklo_epi8(_mm_loadl_epi64(reinterpret_cast<const __m128i*>(line + i)), zero);
+            __m128i* to = reinterpret_cast<__m128i*>(sum + i);
+            _mm_storeu_si128(to, _mm_add_epi32(_mm_loadu_si128(to), _mm_unpacklo_epi16(v, zero)));
+            _mm_storeu_si128(to + 1, _mm_add_epi32(_mm_loadu_si128(to + 1), _mm_unpackhi_epi16(v, zero)));
+        }
+        for (; i < count; i++) {
+            sum[i] += deep ? reinterpret_cast<const WORD*>(line)[i] : line[i];
+        }
+    }
+
     // Shrinks the frame (averaging) and turns it into SDR RGB
     bool MakePicture(IMediaSample* sample, const Format& f, int width, int rotation, const CTvThumbs::Look& look, const CStringW& gamut, bool pqOut, CTvThumbs::Picture& out)
     {
@@ -421,20 +479,24 @@ namespace
         const bool wholeRange = full || dovi.md;
         const float unit = !f.deep ? 1.0f / 255.0f : wholeRange ? 1.0f / (1023.0f * 64.0f) : 1.0f / (255.0f * 256.0f);
         const float neutral = f.deep && wholeRange ? 512.0f / 1023.0f : 128.0f / 255.0f;
-        // average of a block, every n-th pixel of large ones
-        auto block = [&](const BYTE* plane, int x0, int x1, int y0, int y1, int channels, int channel) {
-            UINT64 sum = 0;
-            UINT count = 0;
-            const int sx = std::max(1, (x1 - x0) / 4), sy = std::max(1, (y1 - y0) / 4);
-            for (int y = y0; y < y1; y += sy) {
-                const BYTE* row = plane + static_cast<size_t>(y) * f.stride;
-                for (int x = x0; x < x1; x += sx) {
-                    const int i = x * channels + channel;
-                    sum += f.deep ? reinterpret_cast<const WORD*>(row)[i] : row[i];
-                    count++;
-                }
+        static const Table toCode([](float v) { return std::pow(v, 1.0f / kGamma); }), toPq(NitsToPq);
+
+        // Each pixel is the average of a block of the frame (every n-th pixel of large ones). The lines of a row of blocks
+        // are added up first, column by column
+        struct Span { int from, to, step; float share; };
+        auto span = [](int from, int to) { const int step = std::max(1, (to - from) / 4); return Span { from, to, step, 1.0f / ((to - from + step - 1) / step) }; };
+        std::vector<Span> lumaAt(w), chromaAt(w);
+        for (int x = 0; x < w; x++) {
+            const int x0 = f.crop.left + x * cropW / w, x1 = std::max(x0 + 1, static_cast<int>(f.crop.left) + (x + 1) * cropW / w);
+            lumaAt[x] = span(x0, x1);
+            chromaAt[x] = span(x0 / 2, std::max(x0 / 2 + 1, x1 / 2));
+        }
+        std::vector<UINT32> lumaSum(f.crop.right), chromaSum(f.crop.right + 2);
+        auto addUp = [&](std::vector<UINT32>& sums, const BYTE* plane, const Span& lines) {
+            std::fill(sums.begin(), sums.end(), 0);
+            for (int y = lines.from; y < lines.to; y += lines.step) {
+                AddLine(sums.data(), plane + static_cast<size_t>(y) * f.stride, std::min<int>(static_cast<int>(sums.size()), f.stride / (f.deep ? 2 : 1)), f.deep);
             }
-            return count ? static_cast<float>(sum) / count * unit : 0.0f;
         };
 
         out.w = turned ? h : w;
@@ -442,11 +504,20 @@ namespace
         out.px.assign(static_cast<size_t>(w) * h, 0);
         for (int y = 0; y < h; y++) {
             const int y0 = f.crop.top + y * cropH / h, y1 = std::max(y0 + 1, static_cast<int>(f.crop.top) + (y + 1) * cropH / h);
+            const Span lumaLines = span(y0, y1), chromaLines = span(y0 / 2, std::max(y0 / 2 + 1, y1 / 2));
+            addUp(lumaSum, luma, lumaLines);
+            addUp(chromaSum, chroma, chromaLines);
+            const float lumaUnit = unit * lumaLines.share, chromaUnit = unit * chromaLines.share;
             for (int x = 0; x < w; x++) {
-                const int x0 = f.crop.left + x * cropW / w, x1 = std::max(x0 + 1, static_cast<int>(f.crop.left) + (x + 1) * cropW / w);
-                const float raw[3] = { block(luma, x0, x1, y0, y1, 1, 0),
-                                       block(chroma, x0 / 2, std::max(x0 / 2 + 1, x1 / 2), y0 / 2, std::max(y0 / 2 + 1, y1 / 2), 2, 0),
-                                       block(chroma, x0 / 2, std::max(x0 / 2 + 1, x1 / 2), y0 / 2, std::max(y0 / 2 + 1, y1 / 2), 2, 1) };
+                UINT32 sum[3] = {};
+                for (int i = lumaAt[x].from; i < lumaAt[x].to; i += lumaAt[x].step) {
+                    sum[0] += lumaSum[i];
+                }
+                for (int i = chromaAt[x].from; i < chromaAt[x].to; i += chromaAt[x].step) {
+                    sum[1] += chromaSum[i * 2];
+                    sum[2] += chromaSum[i * 2 + 1];
+                }
+                const float raw[3] = { sum[0] * lumaUnit * lumaAt[x].share, sum[1] * chromaUnit * chromaAt[x].share, sum[2] * chromaUnit * chromaAt[x].share };
                 float rgb[3];
                 if (dovi.md) {
                     dovi.Convert(raw, rgb);
@@ -470,7 +541,7 @@ namespace
                     }
                     const float dither = (kDither[(y & 3) * 4 + (x & 3)] + 0.5f) / 16.0f;
                     for (int c = 0; c < 3; c++) {
-                        px[c] = static_cast<BYTE>(std::min(255.0f, NitsToPq(std::max(0.0f, rgb[c])) * 255.0f + dither));
+                        px[c] = static_cast<BYTE>(std::min(255.0f, toPq(rgb[c]) * 255.0f + dither));
                     }
                 } else {
                     // the display's colors, then the brightness by the brightest part (keeps the hue)
@@ -479,7 +550,7 @@ namespace
                         to[c] = std::max(0.0f, toDisplay[c * 3] * rgb[0] + toDisplay[c * 3 + 1] * rgb[1] + toDisplay[c * 3 + 2] * rgb[2]);
                     }
                     const float peak = std::max(1e-6f, std::max(to[0], std::max(to[1], to[2])));
-                    const float code = std::min(255.0f, (hdr ? NitsToPq(peak) : std::pow(peak, 1.0f / kGamma)) * 255.0f);
+                    const float code = std::min(255.0f, (hdr ? toPq : toCode)(peak) * 255.0f);
                     const int c0 = static_cast<int>(code), c1 = std::min(255, c0 + 1);
                     const float k = (curve[c0] + (curve[c1] - curve[c0]) * (code - c0)) / peak;
                     for (int c = 0; c < 3; c++) {
@@ -608,8 +679,9 @@ namespace
         std::atomic<bool> m_bArmed = true;
     };
 
-    // Between splitter and decoder: lets one key frame through and ends the stream there, so that the decoder has
-    // exactly one frame to do, and hands it out at once. Its time is moved into the segment (the splitter starts at the
+    // Between splitter and decoder: holds one key frame back and stops the splitter there (it would read ahead at full
+    // speed while that is decoded). The reader's thread hands it to the decoder (Decode) and ends the stream after it, so that there is
+    // exactly one frame to do, and it comes out at once. Its time is moved into the segment (the splitter starts at the
     // key frame before the asked place; LAV Video drops what is before the segment)
     class CKeyFrameGate : public CBaseFilter, public CCritSec
     {
@@ -640,7 +712,15 @@ namespace
                 __super::NewSegment(start, stop, rate);
                 return m_gate->m_out.DeliverNewSegment(start, stop, rate);
             }
-            STDMETHODIMP EndOfStream() override { return m_gate->m_bDone ? S_OK : m_gate->m_out.DeliverEndOfStream(); }
+            STDMETHODIMP EndOfStream() override
+            {
+                if (m_gate->m_bDone) {
+                    return S_OK;
+                }
+                const HRESULT hr = m_gate->m_out.DeliverEndOfStream();
+                m_gate->m_evStopped.Set();
+                return hr;
+            }
             IMemAllocator* Allocator() const { return m_pAllocator; }
             const CMediaType& Type() const { return m_mt; }
             bool ReadOnlySamples() const { return !!m_bReadOnly; }
@@ -678,24 +758,56 @@ namespace
 
     public:
         CKeyFrameGate(HRESULT* phr)
-            : CBaseFilter(NAME("TV key frames"), nullptr, this, CLSID_TvThumbSink), m_in(this, phr), m_out(this, phr) {
+            : CBaseFilter(NAME("TV key frames"), nullptr, this, CLSID_TvThumbSink), m_evStopped(TRUE), m_in(this, phr), m_out(this, phr) {
         }
         int GetPinCount() override { return 2; }
         CBasePin* GetPin(int n) override { return n == 0 ? static_cast<CBasePin*>(&m_in) : n == 1 ? &m_out : nullptr; }
 
         std::atomic<bool> m_bOnlyOne = true;        // off: all frames from the key frame on, for streams whose key frame alone gives no picture
-        std::atomic<REFERENCE_TIME> m_rtKeyFrame = 0; // the time of the one let through
+        std::atomic<REFERENCE_TIME> m_rtKeyFrame = 0; // the time of the one it stopped at
+        CAMEvent m_evStopped;                       // it holds a key frame, or the file ended without one
+
+        bool HasKeyFrame()
+        {
+            CAutoLock lock(&m_csKey);
+            return m_key != nullptr;
+        }
+        void Decode()
+        {
+            CComPtr<IMediaSample> key;
+            {
+                CAutoLock lock(&m_csKey);
+                key.Attach(m_key.Detach());
+            }
+            if (key) {
+                m_out.Deliver(key);
+                m_out.DeliverEndOfStream(); // (also when it didn't like it: the sink has its answer then)
+            }
+        }
+        // Nothing more from this place: the splitter stops reading, and what was held back goes
+        void Enough()
+        {
+            m_bDone = true;
+            CAutoLock lock(&m_csKey);
+            m_key.Release();
+        }
 
     private:
+        // (an error: at S_FALSE LAV Splitter first flushes and tries once more)
+        static constexpr HRESULT kStopReading = VFW_E_WRONG_STATE;
+
         void Reset()
         {
+            CAutoLock lock(&m_csKey);
+            m_key.Release();
             m_bStarted = m_bDone = false;
             m_nSkipped = 0;
+            m_evStopped.Reset();
         }
         HRESULT Pass(IMediaSample* sample, REFERENCE_TIME segment)
         {
             if (m_bDone) {
-                return S_FALSE;
+                return kStopReading;
             }
             REFERENCE_TIME start = 0, stop = 0;
             const HRESULT timed = sample->GetTime(&start, &stop);
@@ -712,13 +824,15 @@ namespace
                 stop += m_rtShift;
                 sample->SetTime(&start, timed == S_OK ? &stop : nullptr);
             }
-            const HRESULT hr = m_out.Deliver(sample);
-            if (hr == S_OK && m_bOnlyOne) {
+            if (m_bOnlyOne) {
+                CAutoLock lock(&m_csKey);
                 m_bDone = true;
-                m_out.DeliverEndOfStream();
-                return S_FALSE;
+                m_key = sample;
+                m_evStopped.Set();
+                return kStopReading;
             }
-            return hr;
+            const HRESULT hr = m_out.Deliver(sample);
+            return hr == S_FALSE ? kStopReading : hr;
         }
 
         CIn m_in;
@@ -726,6 +840,8 @@ namespace
         std::atomic<bool> m_bStarted = false, m_bDone = false;
         int m_nSkipped = 0;
         REFERENCE_TIME m_rtShift = 0;
+        CCritSec m_csKey;
+        CComPtr<IMediaSample> m_key;
     };
 
     CComPtr<IPin> VideoOut(IBaseFilter* filter)
@@ -776,10 +892,11 @@ namespace
         CComPtr<IBaseFilter> gateRef, sinkRef;
         CKeyFrameGate* gate = nullptr;
         CThumbSink* sink = nullptr;
+        std::vector<REFERENCE_TIME> keys; // the file's own list of key frames, if it has one
 
         ~Reader() { Close(); }
 
-        bool Open(const CStringW& path)
+        bool Open(const CStringW& path, bool gpu)
         {
             CComPtr<IBaseFilter> source, decoder;
             if (FAILED(graph.CoCreateInstance(CLSID_FilterGraphNoThread)) ||
@@ -791,13 +908,14 @@ namespace
             if (CComQIPtr<ILAVFSettings> settings = source) {
                 settings->SetRuntimeConfig(TRUE);
                 settings->SetTrayIcon(FALSE);
+                settings->SetMaxQueueSize(1); // it reads ahead until it is told to stop: only a little
             }
             CComQIPtr<ILAVVideoSettings> settings = decoder;
             if (!settings || FAILED(settings->SetRuntimeConfig(TRUE))) {
                 return false;
             }
             settings->SetTrayIcon(FALSE);
-            settings->SetHWAccel(HWAccel_None);
+            settings->SetHWAccel(gpu ? HWAccel_D3D11 : HWAccel_None); // (what the graphics card can't do, LAV does in software)
             settings->SetNumThreads(1); // a single frame each time: more threads only cost time and memory
             for (int i = 0; i < LAVOutPixFmt_NB; i++) {
                 settings->SetPixelFormat(static_cast<LAVOutPixFmts>(i), i == LAVOutPixFmt_NV12 || i == LAVOutPixFmt_P010);
@@ -826,11 +944,35 @@ namespace
             }
             control = graph;
             seeking = source; // (the gate isn't asked: the splitter is told directly)
+            // Matroska, MP4, AVI: it goes to the key frame itself, so the first packet is enough. (In others it is found on the way)
+            UINT count = 0;
+            if (CComQIPtr<IKeyFrameInfo> info = source; info && SUCCEEDED(info->GetKeyFrameCount(count))) {
+                SetReadAhead(0);
+            }
             return control && seeking;
         }
 
-        // The key frame at or before rt
-        std::shared_ptr<CTvThumbs::Picture> At(REFERENCE_TIME rt, int width, int rotation, HANDLE abort)
+        // The last place that has the same key frame as rt, when that one is at from
+        REFERENCE_TIME LastPlaceOf(REFERENCE_TIME from, REFERENCE_TIME rt)
+        {
+            if (!m_bKeysRead) { // (after the first jump: a Matroska file's list is read then)
+                m_bKeysRead = true;
+                UINT count = 0;
+                CComQIPtr<IKeyFrameInfo> info = seeking; // Matroska, MP4, AVI
+                if (info && SUCCEEDED(info->GetKeyFrameCount(count)) && count > 1) {
+                    keys.resize(count);
+                    keys.resize(SUCCEEDED(info->GetKeyFrames(&TIME_FORMAT_MEDIA_TIME, keys.data(), count)) ? std::min<size_t>(count, keys.size()) : 0);
+                    std::sort(keys.begin(), keys.end());
+                }
+            }
+            constexpr REFERENCE_TIME kNear = 20000; // 2 ms: times are rounded differently
+            const auto next = std::upper_bound(keys.begin(), keys.end(), rt);
+            return next != keys.begin() && next != keys.end() && std::abs(*(next - 1) - from) <= kNear ? std::max(rt, *next - 1) : rt;
+        }
+
+        // The key frame at or before rt. known: whether there is a picture of the one at this time already (then none is made)
+        template <typename Known>
+        std::shared_ptr<CTvThumbs::Picture> At(REFERENCE_TIME rt, int width, int rotation, HANDLE abort, const Known& known, REFERENCE_TIME& from)
         {
             sink->m_nWidth = width;
             sink->m_nRotation = rotation;
@@ -844,26 +986,47 @@ namespace
                 if (!m_bRunning) {
                     m_bRunning = SUCCEEDED(control->Pause());
                 }
-                const HANDLE wait[] = { sink->m_evDone, abort };
                 const ULONGLONG until = GetTickCount64() + kFrameMs;
+                if (gate->m_bOnlyOne) {
+                    const HANDLE wait[] = { gate->m_evStopped, abort };
+                    if (WaitForMultipleObjects(2, wait, FALSE, kFrameMs) != WAIT_OBJECT_0) {
+                        gate->Enough();
+                        return nullptr;
+                    }
+                    if (gate->HasKeyFrame()) {
+                        from = std::max<REFERENCE_TIME>(0, gate->m_rtKeyFrame);
+                        if (known(from)) {
+                            gate->Enough();
+                            return nullptr;
+                        }
+                        gate->Decode();
+                    }
+                }
+                const HANDLE wait[] = { sink->m_evDone, abort };
                 do {
                     const ULONGLONG now = GetTickCount64();
                     if (now >= until || WaitForMultipleObjects(2, wait, FALSE, static_cast<DWORD>(until - now)) != WAIT_OBJECT_0) {
+                        gate->Enough();
                         return nullptr;
                     }
                 } while (!sink->IsDone(seek));
+                gate->Enough();
                 if (auto picture = sink->Take()) {
-                    picture->from = std::max<REFERENCE_TIME>(0, gate->m_rtKeyFrame);
+                    from = picture->from = std::max<REFERENCE_TIME>(0, gate->m_rtKeyFrame);
                     return picture;
                 }
                 if (!gate->m_bOnlyOne.exchange(false)) {
                     return nullptr; // the end of the file
                 }
+                SetReadAhead(1);
             }
         }
 
         void Close()
         {
+            if (gate) {
+                gate->Enough();
+            }
             if (control) {
                 control->Stop();
             }
@@ -877,6 +1040,13 @@ namespace
         }
 
     private:
+        void SetReadAhead(DWORD packets) // (of what waits for the decoder; 1 = up to 16 of them)
+        {
+            if (CComQIPtr<ILAVFSettings> settings = seeking) {
+                settings->SetMaxQueueSize(packets);
+            }
+        }
+
         // The splitter can offer several types for one stream, and the gate would take any: the first one the decoder takes
         bool Connect(IPin* out, IPin* gateIn, IPin* gateOut, IPin* in)
         {
@@ -904,6 +1074,7 @@ namespace
         }
 
         bool m_bRunning = false;
+        bool m_bKeysRead = false;
         REFERENCE_TIME m_rtLast = -1;
     };
 }
@@ -943,7 +1114,7 @@ const CTvThumbs::Picture* CTvThumbs::Find(REFERENCE_TIME rt) const
     return nullptr;
 }
 
-void CTvThumbs::Want(const CStringW& path, REFERENCE_TIME rt, int width, int rotation, const Display& display)
+void CTvThumbs::Want(const CStringW& path, REFERENCE_TIME rt, int width, int rotation, const Display& display, const Effort& effort)
 {
     std::lock_guard<std::mutex> lock(m_lock);
     if (path == m_failed && !path.IsEmpty()) {
@@ -965,6 +1136,7 @@ void CTvThumbs::Want(const CStringW& path, REFERENCE_TIME rt, int width, int rot
     m_nWidth = width;
     m_nRotation = rotation;
     m_display = display;
+    m_effort = effort;
     m_rtWant = rt;
     SetEvent(m_hWake);
 }
@@ -1014,21 +1186,28 @@ void CTvThumbs::Run()
 {
     std::unique_ptr<Reader> reader;
     CStringW opened;
+    bool openedGpu = false;
     Look look = {};
-    ULONGLONG lookAt = 0;
+    ULONGLONG lookAt = 0, paced = 0;
     for (;;) {
-        const bool idle = WaitForSingleObject(m_hWake, reader ? kIdleMs : INFINITE) == WAIT_TIMEOUT;
+        const bool idle = WaitForSingleObject(m_hWake, !reader ? INFINITE : openedGpu ? kIdleGpuMs : kIdleMs) == WAIT_TIMEOUT;
         for (;;) {
+            // the place moves on faster than pictures are of use: the newest one counts after a rest
+            if (const ULONGLONG now = GetTickCount64(); reader && now < paced) {
+                WaitForSingleObject(m_hAbort, static_cast<DWORD>(paced - now));
+            }
             CStringW path;
             REFERENCE_TIME rt;
             int width, rotation;
             Display display; // (gone before the file counts as closed)
+            Effort effort;
             {
                 std::lock_guard<std::mutex> lock(m_lock);
                 path = m_path;
                 rt = m_rtWant;
                 width = m_nWidth;
                 rotation = m_nRotation;
+                effort = m_effort;
                 m_rtWant = -1;
                 if (rt >= 0) {
                     display = m_display;
@@ -1041,7 +1220,7 @@ void CTvThumbs::Run()
                     ResetEvent(m_hClosed);
                 }
             }
-            if (reader && (idle || path != opened)) {
+            if (reader && (idle || path != opened || (rt >= 0 && effort.gpu != openedGpu))) {
                 reader.reset();
                 opened.Empty();
             }
@@ -1054,9 +1233,10 @@ void CTvThumbs::Run()
             if (!reader) {
                 reader = std::make_unique<Reader>();
                 opened = path;
+                openedGpu = effort.gpu;
                 look.fill(-1.0f);
                 lookAt = 0;
-                if (!reader->Open(path)) {
+                if (!reader->Open(path, openedGpu)) {
                     reader.reset();
                     opened.Empty();
                     std::lock_guard<std::mutex> lock(m_lock);
@@ -1080,11 +1260,26 @@ void CTvThumbs::Run()
             }
             display.madVr.Release();
             reader->sink->SetLook(look, display.gamut, display.pq);
-            auto picture = reader->At(rt, width, rotation, m_hAbort);
+            const auto same = [&](REFERENCE_TIME time) { // a picture of that key frame that is still right, m_lock held
+                return std::find_if(m_cache.begin(), m_cache.end(), [&](const auto& p) { return p->from == time && p->to >= p->from; });
+            };
+            REFERENCE_TIME from = -1;
+            const ULONGLONG started = GetTickCount64();
+            auto picture = reader->At(rt, width, rotation, m_hAbort, [&](REFERENCE_TIME time) {
+                std::lock_guard<std::mutex> lock(m_lock);
+                return same(time) != m_cache.end();
+            }, from);
+            const auto& pace = kPace[std::clamp(effort.smooth, 0, 2)];
+            paced = started + std::max(pace.ms, (GetTickCount64() - started) * pace.times);
             std::lock_guard<std::mutex> lock(m_lock);
+            if (!picture && from >= 0) { // had this key frame, for an earlier place
+                if (const auto it = same(from); it != m_cache.end()) {
+                    (*it)->to = std::max((*it)->to, reader->LastPlaceOf(from, rt));
+                }
+            }
             if (picture && m_path == path && m_nWidth == width && m_nRotation == rotation) {
+                picture->to = reader->LastPlaceOf(picture->from, rt);
                 picture->from = std::min(picture->from, rt);
-                picture->to = rt;
                 auto known = std::find_if(m_cache.begin(), m_cache.end(), [&](const auto& p) { return p->from == picture->from; });
                 if (known != m_cache.end()) { // the same key frame for a later place
                     picture->to = std::max(picture->to, (*known)->to);

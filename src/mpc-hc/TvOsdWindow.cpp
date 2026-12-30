@@ -20,6 +20,7 @@
 
 #include "stdafx.h"
 #include "TvOsdWindow.h"
+#include "TvRows.h"
 #include <vector>
 #include <algorithm>
 
@@ -185,6 +186,7 @@ STDMETHODIMP CTvOsdWindow::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP /*
         e.hbm = CreateDIBSection(nullptr, &bi, DIB_RGB_COLORS, reinterpret_cast<void**>(&e.bits), nullptr, 0);
         e.w = w;
         e.h = h;
+        e.whole = 0;
         if (!e.hbm) {
             return E_OUTOFMEMORY;
         }
@@ -192,11 +194,12 @@ STDMETHODIMP CTvOsdWindow::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP /*
     // The overlay's bitmaps have straight alpha; layered windows want it premultiplied.
     GdiFlush();
     const BYTE* src = static_cast<const BYTE*>(ds.dsBm.bmBits);
-    for (int y = 0; y < h; y++) {
+    std::vector<BYTE> changed(h); // rows that are different now: mostly a few (the highlight, the playhead)
+    auto row = [&](int y) {
         const BYTE* in = src + static_cast<size_t>(topDown ? y : h - 1 - y) * ds.dsBm.bmWidthBytes;
         DWORD* out = reinterpret_cast<DWORD*>(e.bits + static_cast<size_t>(y) * w * 4);
         // panels are mostly long runs of the same background pixel: reuse the last result
-        DWORD lastIn = ~*reinterpret_cast<const DWORD*>(in), lastOut = 0;
+        DWORD lastIn = ~*reinterpret_cast<const DWORD*>(in), lastOut = 0, differs = 0;
         for (int x = 0; x < w; x++, in += 4) {
             const DWORD v = *reinterpret_cast<const DWORD*>(in);
             if (v != lastIn) {
@@ -210,18 +213,33 @@ STDMETHODIMP CTvOsdWindow::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP /*
                     lastOut = (a << 24) | (((in[2] * a + 127) / 255) << 16) | (((in[1] * a + 127) / 255) << 8) | ((in[0] * a + 127) / 255);
                 }
             }
+            differs |= out[x] ^ lastOut;
             out[x] = lastOut;
         }
-    }
+        changed[y] = differs != 0;
+    };
+    TvForRows(0, h, static_cast<size_t>(w) * h, row);
     POINT origin = { posX, posY };
     ClientToScreen(m_videoWnd, &origin);
+    // Only the changed rows go to Windows while the place is the same; all of it once a second all the same
+    const ULONGLONG now = GetTickCount64();
+    const bool whole = isNew || !e.whole || now - e.whole > 1000 || origin.x != e.at.x || origin.y != e.at.y;
+    const auto first = std::find(changed.begin(), changed.end(), static_cast<BYTE>(1));
+    const auto last = std::find(changed.rbegin(), changed.rend(), static_cast<BYTE>(1));
+    const RECT dirty = { 0, static_cast<LONG>(first - changed.begin()), w, static_cast<LONG>(changed.rend() - last) };
     SIZE size = { w, h };
     POINT zero = { 0, 0 };
     HDC screen = GetDC(nullptr);
     HDC mem = CreateCompatibleDC(screen);
     HGDIOBJ old = SelectObject(mem, e.hbm);
     BLENDFUNCTION blend = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
-    const BOOL ok = UpdateLayeredWindow(e.hwnd, screen, &origin, &size, mem, &zero, 0, &blend, ULW_ALPHA);
+    UPDATELAYEREDWINDOWINFO info = { sizeof(info), screen, &origin, &size, mem, &zero, 0, &blend, ULW_ALPHA, whole ? nullptr : &dirty };
+    const bool nothing = !whole && first == changed.end();
+    const BOOL ok = nothing || UpdateLayeredWindowIndirect(e.hwnd, &info);
+    e.at = origin;
+    if (whole || !ok) {
+        e.whole = ok ? now : 0; // not taken: all of it the next time
+    }
     if (GetEnvironmentVariableW(L"MPCHC_TV_PERF", nullptr, 0) > 0) { // timing log: did Windows take it?
         const DWORD err = ok ? 0 : GetLastError();
         wchar_t path[MAX_PATH];

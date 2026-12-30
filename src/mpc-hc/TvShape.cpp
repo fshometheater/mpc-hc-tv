@@ -20,13 +20,13 @@
 
 #include "stdafx.h"
 #include "TvShape.h"
+#include "TvRows.h"
 #include "TvMenu.h"
 #include "TvMode.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "../SubPic/SubPicAllocatorPresenterImpl.h"
 #include "../Subtitles/SubRendererSettings.h"
-#include <ppl.h>
 
 UINT_PTR CTvShape::s_timer = 0;
 double CTvShape::s_madVr = 1.0;
@@ -282,7 +282,7 @@ HBITMAP CTvShapeOsd::Squeeze(HBITMAP source, int posX, int& outX) const
     GdiFlush();
     const BYTE* src = static_cast<const BYTE*>(ds.dsBm.bmBits);
     const int pitch = ds.dsBm.bmWidthBytes;
-    concurrency::parallel_for(0, h, [&](int y) {
+    TvForRows(0, h, static_cast<size_t>(w) * h, [&](int y) {
         const DWORD* in = reinterpret_cast<const DWORD*>(src + static_cast<size_t>(y) * pitch);
         DWORD* out = reinterpret_cast<DWORD*>(bits) + static_cast<size_t>(y) * w;
         for (int x = 0; x < w; x++) {

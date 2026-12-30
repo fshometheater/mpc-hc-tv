@@ -960,8 +960,8 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
             case TvOpt::OverlayMode: return L"Own window works with any renderer; inside madVR for HDR passthrough";
             case TvOpt::HdrMenuWhite:
-                return CTvMode::Get(TvOpt::OverlayMode) == 1 ? L"With HDR passthrough. As Windows: its SDR content brightness, which is also the most an own window can have"
-                                                             : L"With HDR passthrough: how bright the menus are. As Windows: its SDR content brightness";
+                return CTvMode::Get(TvOpt::OverlayMode) == 1 ? L"White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+                                                             : L"White in the menus with HDR passthrough. As Windows: its SDR content brightness";
             case TvOpt::ShowOnStart: return L"Show the bar when a file starts playing";
             case TvOpt::ShowOnPause:
                 return PauseScreenMs() == 1 && !CTvMode::IsOn(TvOpt::PauseCardBar) ? L"The pause card shows right away instead of the bar; with the option below both show"

@@ -591,7 +591,7 @@ namespace
             // Default: own window (smoothest; same look unless HDR passthrough). Inside madVR is the
             // choice for HDR passthrough / exclusive mode; without madVR it's always the window.
             { _T("OverlayMode"), L"Draw the TV overlay", Fmt::Named, 1, { 0, 1 } },
-            { _T("HdrMenuWhite"), L"Menu white in HDR", Fmt::Named, 0, [] {
+            { _T("HdrMenuWhite"), L"Menu brightness (HDR)", Fmt::Named, 0, [] {
                   std::vector<int> v = Range(50, 600, 10);
                   v.insert(v.begin(), 0);
                   return v;

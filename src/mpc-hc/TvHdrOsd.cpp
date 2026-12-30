@@ -20,6 +20,7 @@
 
 #include "stdafx.h"
 #include "TvHdrOsd.h"
+#include "TvMode.h"
 #include <cmath>
 #include <ppl.h>
 
@@ -84,8 +85,9 @@ namespace
     }
 }
 
-CTvHdrOsd::CTvHdrOsd(IMadVROsdServices* madVr, HWND hVideo)
-    : m_target(madVr)
+CTvHdrOsd::CTvHdrOsd(IMadVROsdServices* target, IMadVROsdServices* madVr, HWND hVideo)
+    : m_target(target)
+    , m_madVr(madVr)
     , m_hVideo(hVideo)
 {
 }
@@ -127,28 +129,39 @@ STDMETHODIMP_(ULONG) CTvHdrOsd::Release()
 void CTvHdrOsd::Refresh()
 {
     const ULONGLONG now = GetTickCount64();
-    if (m_checkedAt && now - m_checkedAt < 200) {
+    const int set = CTvMode::Get(TvOpt::HdrMenuWhite);
+    if (m_checkedAt && now - m_checkedAt < 200 && set == m_set) {
         return; // (it is drawn at every frame while something moves)
     }
     m_checkedAt = now;
+    m_set = set;
     bool hdr = false;
-    CComQIPtr<IMadVRInfo> info = m_target;
-    m_hdr = info && SUCCEEDED(info->GetBool("hdrOutput", &hdr)) && hdr;
-    if (!m_hdr || (m_whiteAt && now - m_whiteAt < 5000)) {
+    CComQIPtr<IMadVRInfo> info = m_madVr;
+    m_convert = info && SUCCEEDED(info->GetBool("hdrOutput", &hdr)) && hdr;
+    if (!m_convert) {
         return;
     }
-    m_whiteAt = now;
-    const float white = WindowsSdrWhite(m_hVideo);
-    if (white != m_white) {
-        m_white = white;
-        for (int i = 0; i < static_cast<int>(_countof(m_pq)); i++) {
-            const float root = i / static_cast<float>(_countof(m_pq) - 1);
-            m_pq[i] = static_cast<BYTE>(NitsToPq(root * root * white) * 255.0f + 0.5f);
+    if (!m_whiteAt || now - m_whiteAt >= 5000) {
+        m_whiteAt = now;
+        m_windowsWhite = WindowsSdrWhite(m_hVideo);
+    }
+    float white = set > 0 ? static_cast<float>(set) : m_windowsWhite;
+    const bool window = m_target != m_madVr;
+    if (window) {
+        white /= m_windowsWhite;
+        m_convert = white < 0.99f;
+    }
+    if (m_convert && white != m_tableWhite) {
+        m_tableWhite = white;
+        for (int i = 0; i < static_cast<int>(_countof(m_code)); i++) {
+            const float root = i / static_cast<float>(_countof(m_code) - 1), v = root * root * white;
+            const float coded = !window ? NitsToPq(v) : v <= 0.0031308f ? v * 12.92f : 1.055f * std::pow(v, 1.0f / 2.4f) - 0.055f;
+            m_code[i] = static_cast<BYTE>(coded * 255.0f + 0.5f);
         }
     }
 }
 
-// The same picture (straight alpha) in BT.2020 and PQ
+// The same picture (straight alpha) in BT.2020 and PQ, for the own windows in sRGB as before
 HBITMAP CTvHdrOsd::Convert(HBITMAP source) const
 {
     DIBSECTION ds = {};
@@ -170,7 +183,8 @@ HBITMAP CTvHdrOsd::Convert(HBITMAP source) const
     }
     GdiFlush();
     const float* lin = SrgbToLinear();
-    auto code = [this](float v) { return static_cast<DWORD>(m_pq[static_cast<int>(std::sqrt(std::clamp(v, 0.0f, 1.0f)) * (_countof(m_pq) - 1) + 0.5f)]); };
+    auto code = [this](float v) { return static_cast<DWORD>(m_code[static_cast<int>(std::sqrt(std::clamp(v, 0.0f, 1.0f)) * (_countof(m_code) - 1) + 0.5f)]); };
+    const bool window = m_target != m_madVr;
     concurrency::parallel_for(0, h, [&](int y) {
         const DWORD* in = reinterpret_cast<const DWORD*>(static_cast<const BYTE*>(ds.dsBm.bmBits) + static_cast<size_t>(y) * pitch);
         DWORD* out = reinterpret_cast<DWORD*>(bits + static_cast<size_t>(y) * pitch);
@@ -179,7 +193,8 @@ HBITMAP CTvHdrOsd::Convert(HBITMAP source) const
             if (in[x] != last) {
                 last = in[x];
                 const float r = lin[(last >> 16) & 0xFF], g = lin[(last >> 8) & 0xFF], b = lin[last & 0xFF];
-                made = (last & 0xFF000000) | code(0.6274f * r + 0.3293f * g + 0.0433f * b) << 16 |
+                made = window ? (last & 0xFF000000) | code(r) << 16 | code(g) << 8 | code(b) :
+                       (last & 0xFF000000) | code(0.6274f * r + 0.3293f * g + 0.0433f * b) << 16 |
                        code(0.0691f * r + 0.9195f * g + 0.0114f * b) << 8 | code(0.0164f * r + 0.0880f * g + 0.8956f * b);
             }
             out[x] = made;
@@ -198,7 +213,7 @@ STDMETHODIMP CTvHdrOsd::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP right
     HBITMAP converted = nullptr;
     if (leftEye) {
         Refresh();
-        if (m_hdr) {
+        if (m_convert) {
             converted = Convert(leftEye);
         }
     }

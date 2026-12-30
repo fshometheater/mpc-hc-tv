@@ -24,14 +24,15 @@
 #include <string>
 #include <mvrInterfaces.h>
 
-// Sits between the TV overlay and madVR. While madVR sends HDR to the display it puts overlay bitmaps into that signal as
+// Sits between the TV overlay and where it is drawn. While madVR sends HDR to the display it puts overlay bitmaps into that signal as
 // they are, so ordinary colors would be read as PQ: white at 10,000 cd/m2, colors far too strong. Here they become what
-// they are meant to be in that signal, with the white Windows gives to SDR windows on this display. Otherwise the bitmaps
-// go through untouched.
+// they are meant to be in that signal, with the white Windows gives to SDR windows on this display, or the one set for
+// it (TvOpt::HdrMenuWhite). The own windows have Windows' white already: they are only made darker, where less is set.
+// Otherwise the bitmaps go through untouched.
 class CTvHdrOsd : public IMadVROsdServices
 {
 public:
-    CTvHdrOsd(IMadVROsdServices* madVr, HWND hVideo);
+    CTvHdrOsd(IMadVROsdServices* target, IMadVROsdServices* madVr, HWND hVideo);
     virtual ~CTvHdrOsd();
 
     // IUnknown
@@ -48,6 +49,7 @@ public:
     STDMETHODIMP OsdRedrawFrame() override { return m_target->OsdRedrawFrame(); }
 
     IMadVROsdServices* Target() const { return m_target; }
+    IMadVROsdServices* MadVr() const { return m_madVr; }
 
 private:
     void Refresh();
@@ -55,12 +57,15 @@ private:
 
     LONG m_ref = 1;
     CComPtr<IMadVROsdServices> m_target;
+    CComPtr<IMadVROsdServices> m_madVr; // the target itself, or what is under the own windows
     const HWND m_hVideo;
-    bool m_hdr = false;       // madVR sends HDR now
+    bool m_convert = false;   // madVR sends HDR now (and the own window has to be darker)
     ULONGLONG m_checkedAt = 0;
-    float m_white = 0.0f;     // cd/m2, what the table below is for
+    int m_set = 0;            // the option as last seen
+    float m_windowsWhite = 0.0f; // cd/m2
     ULONGLONG m_whiteAt = 0;
-    BYTE m_pq[4096] = {};     // by the square root of the linear light, 1 = white
+    float m_tableWhite = 0.0f; // what the table below is for: cd/m2, or the part of Windows' white (own windows)
+    BYTE m_code[4096] = {};   // by the square root of the linear light, 1 = white
     // the last two pictures of every element: the one on screen must stay valid until the next one is taken
     std::map<std::string, std::pair<HBITMAP, HBITMAP>> m_shown;
 };

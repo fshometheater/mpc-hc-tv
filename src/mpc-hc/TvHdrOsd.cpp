@@ -20,9 +20,9 @@
 
 #include "stdafx.h"
 #include "TvHdrOsd.h"
+#include "TvRows.h"
 #include "TvMode.h"
 #include <cmath>
-#include <ppl.h>
 
 // Keep this file ASCII-only (see TvMenu.cpp).
 
@@ -185,7 +185,7 @@ HBITMAP CTvHdrOsd::Convert(HBITMAP source) const
     const float* lin = SrgbToLinear();
     auto code = [this](float v) { return static_cast<DWORD>(m_code[static_cast<int>(std::sqrt(std::clamp(v, 0.0f, 1.0f)) * (_countof(m_code) - 1) + 0.5f)]); };
     const bool window = m_target != m_madVr;
-    concurrency::parallel_for(0, h, [&](int y) {
+    TvForRows(0, h, static_cast<size_t>(w) * h, [&](int y) {
         const DWORD* in = reinterpret_cast<const DWORD*>(static_cast<const BYTE*>(ds.dsBm.bmBits) + static_cast<size_t>(y) * pitch);
         DWORD* out = reinterpret_cast<DWORD*>(bits + static_cast<size_t>(y) * pitch);
         DWORD last = 0, made = 0; // most of a menu is one color; nothing at all stays nothing

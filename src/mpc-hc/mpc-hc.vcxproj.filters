@@ -648,6 +648,9 @@
     <ClCompile Include="TvMode.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
+    <ClCompile Include="TvHdrOsd.cpp">
+      <Filter>Main View</Filter>
+    </ClCompile>
     <ClCompile Include="TvInfo.cpp">
       <Filter>Main View</Filter>
     </ClCompile>
@@ -1315,6 +1318,9 @@
     <ClInclude Include="TvMode.h">
       <Filter>Main View</Filter>
     </ClInclude>
+    <ClInclude Include="TvHdrOsd.h">
+      <Filter>Main View</Filter>
+    </ClInclude>
     <ClInclude Include="TvInfo.h">
       <Filter>Main View</Filter>
     </ClInclude>
@@ -1355,6 +1361,9 @@
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvOsdWindow.h">
+      <Filter>Main View</Filter>
+    </ClInclude>
+    <ClInclude Include="TvRows.h">
       <Filter>Main View</Filter>
     </ClInclude>
     <ClInclude Include="TvNvApi.h">

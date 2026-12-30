@@ -60,6 +60,7 @@ enum class TvOpt {
     SeekMode,        // Left/Right seeking: 0 preview, jump after a short pause; 1 jump on every press
     ButtonLabels,    // name of the focused / hovered bar button shown under it
     OverlayMode,     // 0 drawn inside madVR (falls back to 1 without madVR), 1 own windows (display-rate, any renderer)
+    HdrMenuWhite,    // the menus' white in cd/m2 while madVR sends HDR to the display (CTvHdrOsd), 0 = as Windows has it
     MenuArea,        // CTvShape::Area: where the overlay goes: as madVR's messages, the whole screen, inside the picture
     SmoothPlayhead,  // the bar's playhead dot glides to the position (redraws the bar every frame while it moves)
     SmoothScrub,     // holding Left/Right glides the seek preview every frame (off: steps a few times a second)

@@ -900,7 +900,7 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
         // how everything looks (colours, font, motion, where the overlay is drawn) and how menus look and behave
         { L"Appearance", { TvOpt::AccentColour, TvOpt::AccentBrightness, TvOpt::FontFace, TvOpt::BackgroundColour, TvOpt::BackgroundOpacity, TvOpt::LogoChoice,
                            TvOpt::MenuTextPct, TvOpt::MenuArea, TvOpt::KeyHints, TvOpt::MenuHideSec, TvOpt::WrapAround, TvOpt::WrapWhileHeld, TvOpt::HoldSpeedupValues,
-                           TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode },
+                           TvOpt::AnimSpeed, TvOpt::SmoothPlayhead, TvOpt::OverlayMode, TvOpt::HdrMenuWhite },
           false, false, L"\xE790", { { 0, L"Look" }, { 6, L"Menus" }, { 13, L"Motion and drawing" } } },
         // everything about the bar: when it shows, what's on it, how it looks and where it is, then its buttons (show / hide, order)
         { L"Control bar", { TvOpt::ShowOnStart, TvOpt::ShowOnPause, TvOpt::PauseCardBar, TvOpt::ShowOnMouse, TvOpt::BarHideSec, TvOpt::BarOpensOn, TvOpt::BarPausePlay,
@@ -962,6 +962,9 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
             case TvOpt::AnimSpeed: return L"Fades, slides and glides; Off makes every change instant";
             case TvOpt::SmoothPlayhead: return L"The playhead dot glides to its new place; off for slower PCs";
             case TvOpt::OverlayMode: return L"Own window works with any renderer; inside madVR for HDR passthrough";
+            case TvOpt::HdrMenuWhite:
+                return CTvMode::Get(TvOpt::OverlayMode) == 1 ? L"White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+                                                             : L"White in the menus with HDR passthrough. As Windows: its SDR content brightness";
             case TvOpt::ShowOnStart: return L"Show the bar when a file starts playing";
             case TvOpt::ShowOnPause:
                 return PauseScreenMs() == 1 && !CTvMode::IsOn(TvOpt::PauseCardBar) ? L"The pause card shows right away instead of the bar; with the option below both show"
@@ -6378,6 +6381,7 @@ CTvMenu::~CTvMenu()
     // madVR may already be gone, so only free our own GDI objects here.
     m_pOsd.Detach();
     m_pRawOsd.Detach();
+    m_pHdrOsd.Detach();
     m_pShapeOsd.Detach();
     m_pSubShapeOsd.Detach();
     if (m_hbmPreview) {
@@ -7395,6 +7399,7 @@ void CTvMenu::OnCloseMedia()
     m_pThumbShapeOsd.Release();
     m_pSubShapeOsd.Release();
     m_pRawOsd.Release();
+    m_pHdrOsd.Release();
     m_pMadVr.Release();
     m_bMadVrLooked = false;
 }
@@ -19368,9 +19373,19 @@ bool CTvMenu::ChooseOverlay()
             m_pWinOsd.Attach(new CTvOsdWindow(video)); // starts with one reference
             m_hWinOsdVideo = video;
         }
-        m_pRawOsd = m_pWinOsd;
+        if (m_pMadVr) { // (it can only be made darker than Windows' SDR brightness)
+            if (!m_pHdrOsd || m_pHdrOsd->Target() != m_pWinOsd || m_pHdrOsd->MadVr() != m_pMadVr) {
+                m_pHdrOsd.Attach(new CTvHdrOsd(m_pWinOsd, m_pMadVr, video));
+            }
+            m_pRawOsd = m_pHdrOsd;
+        } else {
+            m_pRawOsd = m_pWinOsd;
+        }
     } else {
-        m_pRawOsd = m_pMadVr;
+        if (m_pMadVr && (!m_pHdrOsd || m_pHdrOsd->Target() != m_pMadVr)) {
+            m_pHdrOsd.Attach(new CTvHdrOsd(m_pMadVr, m_pMadVr, video)); // starts with one reference
+        }
+        m_pRawOsd = m_pHdrOsd;
     }
     m_fShape = CTvShape::Factor();
     m_bShapeArea = CTvShape::HasArea();

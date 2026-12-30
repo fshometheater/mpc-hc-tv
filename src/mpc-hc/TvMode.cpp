@@ -322,6 +322,13 @@ namespace
                 return pick(kAnimNames, _countof(kAnimNames));
             case TvOpt::OverlayMode:
                 return pick(kOverlayNames, _countof(kOverlayNames));
+            case TvOpt::HdrMenuWhite: {
+                CStringW s = L"As Windows";
+                if (v > 0) {
+                    s.Format(L"%d nits", v);
+                }
+                return s;
+            }
             case TvOpt::MenuArea:
                 return v == CTvShape::AreaScreen ? L"Whole screen" : v == CTvShape::AreaPicture ? L"Inside the picture" : L"Auto (as madVR)";
             case TvOpt::TimeDisplay:
@@ -613,6 +620,11 @@ namespace
             // Default: own window (smoothest; same look unless HDR passthrough). Inside madVR is the
             // choice for HDR passthrough / exclusive mode; without madVR it's always the window.
             { _T("OverlayMode"), L"Draw the TV overlay", Fmt::Named, 1, { 0, 1 } },
+            { _T("HdrMenuWhite"), L"Menu brightness (HDR)", Fmt::Named, 0, [] {
+                  std::vector<int> v = Range(50, 600, 10);
+                  v.insert(v.begin(), 0);
+                  return v;
+              }() },
             { _T("MenuArea"), L"Menu area", Fmt::Named, CTvShape::AreaAuto, { CTvShape::AreaAuto, CTvShape::AreaScreen, CTvShape::AreaPicture } },
             // Smooth motion that redraws the bar every frame while it moves: can be turned off on slower PCs
             { _T("SmoothPlayhead"), L"Smooth playhead", Fmt::OnOff, 1, { 0, 1 } },

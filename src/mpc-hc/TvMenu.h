@@ -740,6 +740,11 @@ private:
     void EndThumb();
     std::shared_ptr<const CTvThumbs::Picture> m_thumb; // what is drawn
     HBITMAP m_hbmThumb = nullptr;
+    // Where it is drawn: with the menus, but always in madVR while that sends HDR to the display. There the film and the
+    // picture are the same signal; a window of ours is limited to Windows' SDR brightness
+    CComPtr<IMadVROsdServices> ThumbOsd(bool hdrSignal);
+    CComPtr<IMadVROsdServices> m_pThumbOsd; // the one it was drawn in
+    CComPtr<CTvShapeOsd> m_pThumbShapeOsd;
     RECT m_rcStartInfo = {};             // the place of the info / pause card, without the picture
     float m_fThumb = 0.0f;               // its fade
     float m_fThumbDrawn = -1.0f;

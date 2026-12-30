@@ -40,13 +40,13 @@ public:
         std::vector<DWORD> px;   // B G R X, top-down
         REFERENCE_TIME from = 0; // the key frame's time
         REFERENCE_TIME to = 0;   // the latest place this key frame was found for
-        bool pq = false;         // coded for an HDR output (PQ, BT.2020)
+        bool pq = false;         // coded for madVR's HDR output (PQ, BT.2020)
     };
     // How the film gets to the screen
     struct Display {
         CComPtr<IUnknown> madVr;  // null: another renderer
         CStringW gamut;           // of what madVR sends in SDR ("BT.2020" ...), empty = not known
-        bool pq = false;          // madVR sends HDR to the display, and the overlay is drawn in madVR
+        bool pq = false;          // madVR sends HDR to the display: its overlay bitmaps go into that signal as they are
     };
     // What madVR makes of each brightness: the brightest channel (0..1, linear light, 1 = the display's white) for each
     // value of it before (8 bits, as coded), -1 = not seen yet

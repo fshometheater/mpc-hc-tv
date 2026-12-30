@@ -184,6 +184,9 @@ namespace
                 blocks.back().last = b.last;
             }
         }
+        if (blocks.empty() || (blocks.back().last >= 100 && blocks.back().sum / blocks.back().count < 1e-3)) {
+            return false; // bright before and black after: not what is on the screen (madVR has no such picture with HDR output)
+        }
         float change = 0.0f;
         int seen = 0;
         bool news = false;
@@ -394,8 +397,10 @@ namespace
         static const std::vector<BYTE> gamma = [] { std::vector<BYTE> t(4096); for (int i = 0; i < 4096; i++) { t[i] = static_cast<BYTE>(std::pow(i / 4095.0f, 2.0f / kGamma) * 255.0f + 0.5f); } return t; }();
         auto at = [](float v) { return static_cast<int>(std::clamp(v, 0.0f, 1.0f) * 4095.0f + 0.5f); };
         const bool hdr = pq || hlg || dovi.md;
-        out.pq = pqOut && hdr;
-        const Matrix toDisplay = ToGamut(wide || dovi.md ? kBt2020 : kBt709, gamut);
+        out.pq = pqOut;
+        // 8 bits are few for PQ: spread the steps over neighboring pixels
+        static constexpr BYTE kDither[16] = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
+        const Matrix toDisplay = ToGamut(wide || dovi.md ? kBt2020 : kBt709, pqOut ? CStringW(L"BT.2020") : gamut);
         const CTvThumbs::Look curve = WholeCurve(look, hdr);
 
         const BYTE* luma = data;
@@ -445,8 +450,15 @@ namespace
                 }
                 BYTE px[3];
                 if (out.pq) { // as madVR sends the film itself
+                    if (!hdr) { // SDR in an HDR signal: white at 200 cd/m2
+                        const float bt709[3] = { rgb[0] * 200.0f, rgb[1] * 200.0f, rgb[2] * 200.0f };
+                        for (int c = 0; c < 3; c++) {
+                            rgb[c] = toDisplay[c * 3] * bt709[0] + toDisplay[c * 3 + 1] * bt709[1] + toDisplay[c * 3 + 2] * bt709[2];
+                        }
+                    }
+                    const float dither = (kDither[(y & 3) * 4 + (x & 3)] + 0.5f) / 16.0f;
                     for (int c = 0; c < 3; c++) {
-                        px[c] = static_cast<BYTE>(NitsToPq(rgb[c]) * 255.0f + 0.5f);
+                        px[c] = static_cast<BYTE>(std::min(255.0f, NitsToPq(std::max(0.0f, rgb[c])) * 255.0f + dither));
                     }
                 } else {
                     // the display's colors, then the brightness by the brightest part (keeps the hue)

@@ -7366,6 +7366,7 @@ void CTvMenu::OnCloseMedia()
     EndNextOverBar();
     m_pOsd.Release();
     m_pShapeOsd.Release();
+    m_pThumbShapeOsd.Release();
     m_pSubShapeOsd.Release();
     m_pRawOsd.Release();
     m_pMadVr.Release();
@@ -17041,9 +17042,8 @@ void CTvMenu::UpdateThumb()
         if (CTvThumbs::CanShow(path)) {
             m_rtThumb = at;
             CTvThumbs::Display display;
-            if (m_pMadVr && !m_bWindowOsd) {
-                CComQIPtr<IMadVRInfo> info = m_pMadVr;
-                display.pq = info && SUCCEEDED(info->GetBool("hdrOutput", &display.pq)) && display.pq;
+            if (CComQIPtr<IMadVRInfo> info = m_pMadVr) {
+                display.pq = SUCCEEDED(info->GetBool("hdrOutput", &display.pq)) && display.pq;
             }
             display.madVr = m_pMadVr;
             display.gamut = MadVrSdrGamut();
@@ -17127,11 +17127,31 @@ void CTvMenu::UpdateThumb()
         m_thumbDrawn = m_thumbSize;
     }
     m_ptThumbShown = m_ptThumb;
-    m_pOsd->OsdSetBitmap(kThumbOsdName, m_hbmThumb, nullptr, 0, m_ptThumb.x, m_ptThumb.y, false, kZOrder - 4, 0, // under the cards: they move off it
-                         BITMAP_USER_INTERFACE | (m_thumb->pq ? BITMAP_HDR_PQ : 0), nullptr, nullptr, nullptr);
+    const CComPtr<IMadVROsdServices> osd = ThumbOsd(m_thumb->pq);
+    if (m_pThumbOsd && m_pThumbOsd != osd) {
+        m_pThumbOsd->OsdSetBitmap(kThumbOsdName, nullptr);
+    }
+    m_pThumbOsd = osd;
+    osd->OsdSetBitmap(kThumbOsdName, m_hbmThumb, nullptr, 0, m_ptThumb.x, m_ptThumb.y, false, kZOrder - 4, 0, // under the cards: they move off it
+                         BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
     if (old) {
         DeleteObject(old);
     }
+}
+
+CComPtr<IMadVROsdServices> CTvMenu::ThumbOsd(bool hdrSignal)
+{
+    if (!hdrSignal || !m_bWindowOsd || !m_pMadVr) {
+        return m_pOsd;
+    }
+    if (m_fShape == 1.0 && !m_bShapeArea) {
+        return m_pMadVr;
+    }
+    if (!m_pThumbShapeOsd || m_pThumbShapeOsd->Target() != m_pMadVr) { // as ChooseOverlay does for the menus
+        m_pThumbShapeOsd.Attach(new CTvShapeOsd(m_pMadVr, m_fShape, true));
+    }
+    m_pThumbShapeOsd->SetFactor(m_fShape);
+    return CComPtr<IMadVROsdServices>(m_pThumbShapeOsd.p);
 }
 
 bool CTvMenu::ThumbMeetsCard() const
@@ -17144,13 +17164,14 @@ bool CTvMenu::ThumbMeetsCard() const
 void CTvMenu::EndThumb()
 {
     if (m_hbmThumb) {
-        if (m_pRawOsd) {
-            m_pRawOsd->OsdSetBitmap(kThumbOsdName, nullptr);
+        if (m_pThumbOsd) {
+            m_pThumbOsd->OsdSetBitmap(kThumbOsdName, nullptr);
         }
         DeleteObject(m_hbmThumb);
         m_hbmThumb = nullptr;
     }
     m_thumb.reset();
+    m_pThumbOsd.Release();
     m_rcThumb = {};
     m_fThumb = 0.0f;
     m_fThumbDrawn = -1.0f;

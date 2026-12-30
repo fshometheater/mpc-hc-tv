@@ -14516,7 +14516,8 @@ void CTvMenu::RenderBar(bool preview)
     // editing the bar in place (the line says what the keys do)
     const bool editing = m_bBarEdit && !preview;
     const int labelRowH = (CTvMode::IsOn(TvOpt::ButtonLabels) || editing) ? unit * 55 / 100 : 0;
-    const int barH = seekOnly ? unit * 22 / 10 + chapterRowH : unit * 4 + chapterRowH + labelRowH; // was 5: less empty space above the seek row
+    // Only the seek row: the line in the middle, as much room below it (a chapter's name goes there) as above it.
+    const int barH = seekOnly ? unit * 3 : unit * 4 + chapterRowH + labelRowH; // was 5: less empty space above the seek row
     const int bubbleCy = unit * 6 / 10;        // time bubble, only shown while seeking / hovering
     const int seekCy = unit * 3 / 2;
     const int buttonCy = barH - labelRowH - unit * 6 / 5;

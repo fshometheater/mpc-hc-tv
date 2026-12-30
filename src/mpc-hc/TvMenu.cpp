@@ -11774,6 +11774,14 @@ void CTvMenu::Activate()
 // ---------------------------------------------------------------------------
 // Control bar actions
 
+// Would the bar look different now: the playhead half a pixel on, or playing / paused changed since it was drawn?
+bool CTvMenu::BarMoved()
+{
+    const REFERENCE_TIME dur = m_pMainFrame->GetDur();
+    return IsPlaying() != m_bBarDrawnPlaying ||
+           std::abs(static_cast<double>(m_pMainFrame->GetPos() - m_rtBarDrawn)) * (m_outRect.right - m_outRect.left) >= dur * 0.5;
+}
+
 bool CTvMenu::IsPlaying()
 {
     return m_pMainFrame && m_pMainFrame->GetMediaState() == State_Running;
@@ -12465,7 +12473,7 @@ void CTvMenu::OnTick()
         // Every frame while the playhead dot glides, and for a moment after a key / seek (the new
         // position can take a little while to be reported); otherwise twice a second.
         const bool dotWatch = CTvMode::IsOn(TvOpt::SmoothPlayhead) && CTvMode::AnimScale() > 0.0f &&
-                              (now - m_nLastInput < 1000 || now < m_nDotWatchUntil);
+                              (now - m_nLastInput < 1000 || now < m_nDotWatchUntil) && BarMoved();
         if (!rendered && (m_bDotMoving || dotWatch || now - m_nLastBarRender >= kBarRefreshMs)) {
             Render(); // time, play/pause icon, playhead
             rendered = true;
@@ -14461,6 +14469,10 @@ void CTvMenu::RenderBar(bool preview)
     const REFERENCE_TIME pos = pMF->GetPos();
     const REFERENCE_TIME dur = pMF->GetDur();
     const bool playing = IsPlaying();
+    if (!preview) {
+        m_rtBarDrawn = pos;
+        m_bBarDrawnPlaying = playing;
+    }
     // The preview under "Button name under the selected button" and the icon options shows a selected
     // button, Play and Settings in turn (both are always on the bar), with its name if that's on
     const bool demoFocus = preview && PreviewShowsSelection();

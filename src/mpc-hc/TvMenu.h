@@ -726,6 +726,7 @@ private:
     REFERENCE_TIME SnapToChapter(REFERENCE_TIME from, REFERENCE_TIME target, int dir) const; // ChapterSnap
     void CancelSeek();
     bool IsPlaying();
+    bool BarMoved();
 
     // Left/Right on the Playback list's Audio / Subtitles rows
     static constexpr int kNoPending = INT_MIN;
@@ -973,6 +974,8 @@ private:
     ULONGLONG m_nDotTick = 0;            // when the dot was last drawn
     ULONGLONG m_nDotWatchUntil = 0;      // after a seek: draw the bar every frame until then
     bool m_bDotMoving = false;           // the dot hasn't reached the position yet
+    REFERENCE_TIME m_rtBarDrawn = 0;     // the position and state the bar shows (BarMoved)
+    bool m_bBarDrawnPlaying = false;
     int m_nGlideDir = 0;                 // held Left / Right gliding the preview: -1 / +1, 0 not
     ULONGLONG m_nGlideTick = 0;          // when the glide last moved
     ULONGLONG m_nGlideKey = 0;           // last key repeat of the glide

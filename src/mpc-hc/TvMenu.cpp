@@ -17141,7 +17141,7 @@ void CTvMenu::UpdateThumb()
 
 CComPtr<IMadVROsdServices> CTvMenu::ThumbOsd(bool hdrSignal)
 {
-    if (!hdrSignal || !m_bWindowOsd || !m_pMadVr) {
+    if (!hdrSignal || !m_pMadVr) {
         return m_pOsd;
     }
     if (m_fShape == 1.0 && !m_bShapeArea) {

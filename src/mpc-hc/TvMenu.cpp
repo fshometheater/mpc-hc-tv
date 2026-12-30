@@ -6517,7 +6517,24 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
                 return false;
         }
     }
-    return HandleKeyDown(vk, isRepeat);
+    if (m_page == Page::Pause) {
+        return HandleKeyDown(vk, isRepeat); // (counts as nothing shown)
+    }
+    // Delete is "Move to Recycle Bin" in MPC-HC: never for the film behind a menu
+    return HandleKeyDown(vk, isRepeat) || IsRecycleKey(vk);
+}
+
+// The key (without Ctrl, Shift, Alt) of MPC-HC's "Move to Recycle Bin": Delete, or another one set in its options
+bool CTvMenu::IsRecycleKey(UINT vk)
+{
+    const auto& cmds = AfxGetAppSettings().wmcmds;
+    for (POSITION pos = cmds.GetHeadPosition(); pos;) {
+        const wmcmd& wc = cmds.GetNext(pos);
+        if (wc.cmd == ID_FILE_RECYCLE) {
+            return wc.key == vk && (wc.fVirt & (FCONTROL | FSHIFT | FALT)) == 0;
+        }
+    }
+    return false;
 }
 
 // Arrow keys during playback --------------------------------------------------

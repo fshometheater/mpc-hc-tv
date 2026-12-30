@@ -900,12 +900,23 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
     LPCTSTR kExtraBackKeyName = _T("ExtraBackKey");
     LPCTSTR kExtraOkKeyName = _T("ExtraOkKey");
     LPCTSTR kBarKeyName = _T("BarKey");
+    LPCTSTR kBarKeyTakenName = _T("BarKeyTaken"); // the arrow that was the bar's until another action took it
+    const UINT kArrowKeys[4] = { VK_LEFT, VK_RIGHT, VK_UP, VK_DOWN }; // ArrowAction slots / 2
 
     // Readable name of a plain virtual key (for the TV-only extra keys)
     CStringW VirtualKeyName(UINT vk)
     {
         if (vk == 0) {
             return L"Not set";
+        }
+        if (vk >= VK_BROWSER_BACK && vk <= VK_LAUNCH_APP2) { // Windows' name for these is that of a letter with the same scan code
+            static const LPCWSTR names[] = { // as MPC-HC's Keys page has them
+                L"Browser Back", L"Browser Forward", L"Browser Refresh", L"Browser Stop", L"Browser Search", L"Browser Favorites", L"Browser Home",
+                L"Volume Mute", L"Volume Down", L"Volume Up", L"Media Next Track", L"Media Prev Track", L"Media Stop", L"Media Play/Pause",
+                L"Launch Mail", L"Launch Media Select", L"Launch App1", L"Launch App2"
+            };
+            static_assert(_countof(names) == VK_LAUNCH_APP2 - VK_BROWSER_BACK + 1, "one name per key");
+            return names[vk - VK_BROWSER_BACK];
         }
         UINT scan = MapVirtualKeyW(vk, MAPVK_VK_TO_VSC);
         switch (vk) { // extended keys need the extended bit for the right name
@@ -6032,6 +6043,15 @@ std::vector<CTvMenu::KeyBinding> CTvMenu::KeyBindings(int action)
     return v;
 }
 
+// An arrow an action no longer has: the control bar gets it back if it was the bar's before (and the bar has no key since)
+void CTvMenu::GiveBarKeyBack(UINT vk)
+{
+    if (BarKey() == 0 && static_cast<UINT>(CTvMode::GetValue(kBarKeyTakenName, 0)) == vk) {
+        CTvMode::SetValue(kBarKeyName, static_cast<int>(vk));
+        CTvMode::SetValue(kBarKeyTakenName, 0);
+    }
+}
+
 // Takes one key off an action (Button / key mapping > Edit)
 void CTvMenu::RemoveBinding(int action, const KeyBinding& b)
 {
@@ -6039,8 +6059,10 @@ void CTvMenu::RemoveBinding(int action, const KeyBinding& b)
         AssignKey(action, 0, 0); // its MPC-HC key, or the TV-only key
     } else if (b.type == 1) {
         SetArrowAction(b.slot, kArrowDefault); // the arrow goes back to its normal job
+        GiveBarKeyBack(kArrowKeys[b.slot / 2]);
     } else if (b.type == 3) {
         CTvMode::SetValue(_T("CardOnUp"), 0);
+        GiveBarKeyBack(VK_UP);
     } else {
         auto m = HoldMap();
         m.erase(b.vk);
@@ -6083,6 +6105,9 @@ void CTvMenu::AssignKey(int actionId, UINT vk, BYTE fVirt)
         }
     }
     if (tvKey) {
+        if (actionId == kBarKey) {
+            CTvMode::SetValue(kBarKeyTakenName, 0); // set or cleared on purpose
+        }
         CTvMode::SetValue(actionId == kBarKey ? kBarKeyName : actionId == kExtraBackKey ? kExtraBackKeyName : kExtraOkKeyName,
                           static_cast<int>(vk));
         if (!vk || vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT) {
@@ -6145,8 +6170,8 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
     const bool extra = (action == kExtraBackKey || action == kExtraOkKey || action == kBarKey);
 
     const bool arrow = (vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT);
-    if (plain && (vk == VK_ESCAPE || vk == VK_BACK || vk == VK_BROWSER_BACK)) {
-        m_nListenKey = -1; // cancel
+    if (plain && (vk == VK_ESCAPE || vk == VK_BACK || vk == VK_BROWSER_BACK || (action != kExtraBackKey && ExtraKey(true) && vk == ExtraKey(true)))) {
+        m_nListenKey = -1; // cancel (also with the remote's own Back: taken for this action, there would be none left)
         m_bListenHold = false;
     } else if (plain && vk == VK_DELETE) {
         ClearAction(action); // a keyboard's shortcut for "Clear"
@@ -6188,6 +6213,7 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
         }
         if (BarKey() == vk) {
             CTvMode::SetValue(kBarKeyName, 0);
+            CTvMode::SetValue(kBarKeyTakenName, static_cast<int>(vk)); // back to the bar when this action lets go of it
         }
         m_nListenKey = -1;
     } else if (plain && action == kBarKey && (vk == VK_UP || vk == VK_DOWN)) {
@@ -6465,6 +6491,9 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
     if (pMsg->message >= WM_MOUSEFIRST && pMsg->message <= WM_MOUSELAST) {
         return IsTargetWindow(pMainFrame, pMsg->hwnd) && HandleMouse(pMainFrame, pMsg);
     }
+    if (pMsg->message == WM_HOTKEY) {
+        return pMsg->hwnd == pMainFrame->m_hWnd && HandleHotKey(pMainFrame, pMsg);
+    }
     if (m_bOpen && m_nListenKey >= 0 && IsTargetWindow(pMainFrame, pMsg->hwnd) && HandleKeyCapture(pMsg)) {
         return true; // Remote keys submenu: this key press is being assigned
     }
@@ -6504,7 +6533,7 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
         return true;
     }
     if (pMsg->message == WM_KEYDOWN && m_bOpen && m_nArrowPendingVk && static_cast<UINT>(pMsg->wParam) == m_nArrowPendingVk &&
-        (pMsg->lParam & (1 << 30))) {
+        (pMsg->lParam & (1 << 30)) && (m_page != Page::Pause || m_bArrowHoldDone)) { // (over the pause card it may still become a hold)
         m_nArrowLastKey = GetTickCount64();
         return true; // the rest of a hold that opened a menu: not moving around in it
     }
@@ -6561,10 +6590,10 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
         return true;
     }
 
-    if (!m_bOpen) {
-        if (pMainFrame->GetLoadState() != MLS::LOADED) {
-            return false;
-        }
+    if (!m_bOpen && pMainFrame->GetLoadState() != MLS::LOADED) {
+        return false;
+    }
+    if (!m_bOpen || m_page == Page::Pause) { // the pause and info cards count as nothing shown
         NoteInput(); // a key with nothing shown (e.g. seeking): the pause screen waits again
         // A key with a hold action (Button / key mapping): a press waits; let go = what the key does
         // normally (ReleaseArrow), held 0.6 s = the hold action (the rest of that hold does nothing)
@@ -6573,7 +6602,10 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
             if (const int hold = HoldFor(raw)) {
                 m_pMainFrame = pMainFrame;
                 const ULONGLONG now = GetTickCount64();
-                if (!isRepeat || m_nArrowPendingVk != raw) {
+                if (isRepeat && m_nArrowPendingVk != raw) {
+                    return true; // held since before (in a menu that is gone now): not a press of its own
+                }
+                if (!isRepeat) {
                     m_nArrowPendingVk = raw;
                     m_nArrowDownAt = now;
                     m_bArrowHoldDone = false;
@@ -6586,6 +6618,8 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
                 return true;
             }
         }
+    }
+    if (!m_bOpen) {
         // The control bar key (Button / key mapping; default Down). Another key set there gives
         // Down back its normal MPC-HC meaning.
         if (const UINT barKey = BarKey(); barKey && vk == barKey) {
@@ -6616,6 +6650,85 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
         }
     }
     return HandleKeyDown(vk, isRepeat);
+}
+
+UINT CTvMenu::AppCommandOf(UINT vk)
+{
+    switch (vk) {
+        case VK_MEDIA_PLAY_PAUSE: return APPCOMMAND_MEDIA_PLAY_PAUSE;
+        case VK_MEDIA_STOP: return APPCOMMAND_MEDIA_STOP;
+        case VK_MEDIA_NEXT_TRACK: return APPCOMMAND_MEDIA_NEXTTRACK;
+        case VK_MEDIA_PREV_TRACK: return APPCOMMAND_MEDIA_PREVIOUSTRACK;
+        case VK_VOLUME_DOWN: return APPCOMMAND_VOLUME_DOWN;
+        case VK_VOLUME_UP: return APPCOMMAND_VOLUME_UP;
+        case VK_VOLUME_MUTE: return APPCOMMAND_VOLUME_MUTE;
+        case VK_LAUNCH_MEDIA_SELECT: return APPCOMMAND_LAUNCH_MEDIA_SELECT;
+        case VK_LAUNCH_MAIL: return APPCOMMAND_LAUNCH_MAIL;
+        case VK_LAUNCH_APP1: return APPCOMMAND_LAUNCH_APP1;
+        case VK_LAUNCH_APP2: return APPCOMMAND_LAUNCH_APP2;
+        case VK_BROWSER_BACK: return APPCOMMAND_BROWSER_BACKWARD;
+        case VK_BROWSER_FORWARD: return APPCOMMAND_BROWSER_FORWARD;
+        case VK_BROWSER_REFRESH: return APPCOMMAND_BROWSER_REFRESH;
+        case VK_BROWSER_STOP: return APPCOMMAND_BROWSER_STOP;
+        case VK_BROWSER_SEARCH: return APPCOMMAND_BROWSER_SEARCH;
+        case VK_BROWSER_FAVORITES: return APPCOMMAND_BROWSER_FAVORITES;
+        case VK_BROWSER_HOME: return APPCOMMAND_BROWSER_HOME;
+        default: return 0;
+    }
+}
+
+// A media key: Windows sends WM_HOTKEY instead of a key press, and nothing when it is let go. One that TV Mode has a
+// use for (a hold, a key set in Button / key mapping, or it is being set right now) goes on as a key press, with its
+// repeats and its release read from the keyboard. False = MPC-HC's own command for it, as without TV Mode.
+bool CTvMenu::HandleHotKey(CMainFrame* pMainFrame, const MSG* pMsg)
+{
+    const UINT vk = HIWORD(pMsg->lParam);
+    if (m_nHotKey) {
+        return vk == m_nHotKey; // the keyboard's repeats: the timer makes them
+    }
+    if (GetForegroundWindow() != pMainFrame->m_hWnd) {
+        return false; // pressed for another program
+    }
+    UINT command = 0; // a plain key of an MPC-HC command, set by hand
+    for (POSITION pos = AfxGetAppSettings().wmcmds.GetHeadPosition(); pos && !command;) {
+        const wmcmd& wc = AfxGetAppSettings().wmcmds.GetNext(pos);
+        if (wc.key == vk && (wc.fVirt & (FCONTROL | FSHIFT | FALT)) == 0) {
+            command = wc.cmd;
+        }
+    }
+    const bool listening = m_bOpen && (m_nListenKey >= 0 || m_nMadVrListen >= 0);
+    if (!listening && !command && !HoldFor(vk) && vk != ExtraKey(true) && vk != ExtraKey(false) && vk != BarKey()) {
+        return false;
+    }
+    m_nHotKey = vk;
+    m_nHotKeyDownAt = GetTickCount64();
+    const MSG down = { pMsg->hwnd, WM_KEYDOWN, vk, 1 };
+    if (!PreTranslateMessage(pMainFrame, &down)) {
+        if (!command) {
+            m_nHotKey = 0;
+            return false;
+        }
+        pMainFrame->PostMessage(WM_COMMAND, command);
+    }
+    m_pMainFrame = pMainFrame;
+    m_nHotKeyTimer = SetTimer(nullptr, 0, 40, &CTvMenu::OnHotKeyTimer);
+    return true;
+}
+
+void CALLBACK CTvMenu::OnHotKeyTimer(HWND /*hWnd*/, UINT /*msg*/, UINT_PTR id, DWORD /*time*/)
+{
+    CTvMenu& m = Instance();
+    const UINT vk = m.m_nHotKey;
+    const bool down = vk && m.m_pMainFrame && (GetAsyncKeyState(static_cast<int>(vk)) & 0x8000);
+    if (!down) {
+        KillTimer(nullptr, id);
+        m.m_nHotKey = 0;
+        m.m_nHotKeyTimer = 0;
+    }
+    if (vk && m.m_pMainFrame && (!down || GetTickCount64() - m.m_nHotKeyDownAt >= 400)) {
+        const MSG msg = { m.m_pMainFrame->m_hWnd, static_cast<UINT>(down ? WM_KEYDOWN : WM_KEYUP), vk, down ? 0x40000001 : static_cast<LPARAM>(0xC0000001) };
+        m.PreTranslateMessage(m.m_pMainFrame, &msg);
+    }
 }
 
 // Arrow keys during playback --------------------------------------------------
@@ -6727,7 +6840,20 @@ bool CTvMenu::RunArrowAction(int action, UINT vk, bool isRepeat, bool deferred)
                 const wmcmd& wc = AfxGetAppSettings().wmcmds.GetNext(pos);
                 if (wc.key == vk && (wc.fVirt & (FCONTROL | FSHIFT | FALT)) == 0) {
                     pMF->PostMessage(WM_COMMAND, wc.cmd);
-                    break;
+                    return true;
+                }
+            }
+            if (const UINT app = AppCommandOf(vk)) { // a media, volume or browser key: MPC-HC's command for it, or what Windows does with it
+                bool found = false;
+                for (POSITION pos = AfxGetAppSettings().wmcmds.GetHeadPosition(); pos;) {
+                    const wmcmd& wc = AfxGetAppSettings().wmcmds.GetNext(pos);
+                    if (wc.appcmd == app) {
+                        pMF->PostMessage(WM_COMMAND, wc.cmd);
+                        found = true;
+                    }
+                }
+                if (!found && !(vk >= VK_VOLUME_MUTE && vk <= VK_VOLUME_UP)) { // (Windows changes its volume by itself, whoever takes the key)
+                    ::DefWindowProc(pMF->m_hWnd, WM_APPCOMMAND, reinterpret_cast<WPARAM>(pMF->m_hWnd), MAKELPARAM(0, FAPPCOMMAND_KEY | app));
                 }
             }
             return true;
@@ -6798,11 +6924,15 @@ void CTvMenu::ReleaseArrow()
         m_nArrowTimer = 0;
     }
     if (!held && m_pMainFrame && m_pMainFrame->GetLoadState() == MLS::LOADED) {
-        // let go before it counted as held: what a plain press of this key does
-        if (vk == VK_LEFT || vk == VK_RIGHT || vk == VK_UP || vk == VK_DOWN) {
-            RunArrowAction(ArrowAction(ArrowIndex(vk) * 2), vk, false, true);
+        // let go before it counted as held: what a plain press of this key does (the same order as in PreTranslateMessage)
+        if (m_bOpen) {
+            if (!HandleKeyDown(vk, false)) { // over the pause card, or something opened meanwhile
+                RunArrowAction(kActPass, vk, false, true);
+            }
         } else if (BarKey() == vk) {
-            Open(m_pMainFrame, Page::Bar, Page::None);
+            Open(m_pMainFrame, Page::Bar, Page::None); // first: it may be Down or Up
+        } else if (vk == VK_LEFT || vk == VK_RIGHT || vk == VK_UP || vk == VK_DOWN) {
+            RunArrowAction(ArrowAction(ArrowIndex(vk) * 2), vk, false, true);
         } else if (vk == VK_RETURN) {
             m_pMainFrame->PostMessage(WM_COMMAND, ID_PLAY_PLAYPAUSE);
         } else {
@@ -7002,10 +7132,12 @@ void CTvMenu::ClearAction(int action)
         for (int a = 0; a < 4; a++) {
             if (ArrowAction(a * 2) == action) {
                 SetArrowAction(a * 2, kArrowDefault); // the arrow goes back to its normal job
+                GiveBarKeyBack(kArrowKeys[a]);
             }
         }
         if (action == ID_TV_INFOCARD) {
             CTvMode::SetValue(_T("CardOnUp"), 0);
+            GiveBarKeyBack(VK_UP);
         }
     }
     if (const int hold = HoldCommand(action)) {

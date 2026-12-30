@@ -508,6 +508,7 @@ private:
     static void AssignKey(int actionId, UINT vk, BYTE fVirt); // vk 0 = clear
     static UINT ExtraKey(bool back);        // TV-only extra Back / OK key (0 = none)
     static UINT BarKey();                   // TV-only key that shows the control bar (default Down; 0 = none)
+    static void GiveBarKeyBack(UINT vk);    // an arrow that is free again
     // Arrow keys during playback (no menu open): tap / hold actions, slots 0-7 = Left, Left hold,
     // Right, Right hold, Up, Up hold, Down, Down hold
     static int ArrowIndex(UINT vk);
@@ -550,6 +551,13 @@ private:
     ULONGLONG m_nArrowDownAt = 0, m_nArrowLastKey = 0;
     bool m_bArrowHoldDone = false;
     UINT_PTR m_nArrowTimer = 0;
+    // Media keys come as Windows' hotkeys (MPC-HC's "global media keys"), not as key presses
+    bool HandleHotKey(CMainFrame* pMainFrame, const MSG* pMsg);
+    static void CALLBACK OnHotKeyTimer(HWND hWnd, UINT msg, UINT_PTR id, DWORD time);
+    static UINT AppCommandOf(UINT vk);
+    UINT m_nHotKey = 0;                     // the one that is down now, 0 = none
+    ULONGLONG m_nHotKeyDownAt = 0;
+    UINT_PTR m_nHotKeyTimer = 0;
     static bool NeedsBarFallback();         // no key / automatic way to bring up the bar
 public:
     // MPC-HC's right-click menu, just before it opens: "Show control bar" at the top while

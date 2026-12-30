@@ -5207,3 +5207,200 @@ msgstr "Blu-ray-spellistor"
 
 msgid "No other Blu-ray playlists"
 msgstr "Inga andra Blu-ray-spellistor"
+
+msgid "Updates"
+msgstr "Uppdateringar"
+
+msgid "Your version"
+msgstr "Din version"
+
+msgid "Newest version on GitHub"
+msgstr "Senaste versionen på GitHub"
+
+msgid "Not checked yet"
+msgstr "Inte kontrollerat än"
+
+msgid "Unknown"
+msgstr "Okänd"
+
+msgid "Check for updates"
+msgstr "Sök efter uppdateringar"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Frågar GitHub efter den senaste versionen. Skickar bara den här spelarens version"
+
+msgid "Checking..."
+msgstr "Kontrollerar..."
+
+msgid "This is the newest version"
+msgstr "Det här är den senaste versionen"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s finns tillgänglig"
+
+msgid "No answer from GitHub"
+msgstr "Inget svar från GitHub"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Senast kontrollerat: %s"
+
+msgid "New version"
+msgstr "Ny version"
+
+msgid "What's new"
+msgstr "Nyheter"
+
+msgid "The changes in this version (in English)"
+msgstr "Ändringarna i den här versionen (på engelska)"
+
+msgid "Download"
+msgstr "Hämta"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Hämtar installationsprogrammet från GitHub och kontrollerar det. Inget installeras än"
+
+msgid "Downloading"
+msgstr "Hämtar"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK stoppar det. Du kan lämna sidan, det fortsätter"
+
+msgid "The download failed"
+msgstr "Hämtningen misslyckades"
+
+msgid "Install now"
+msgstr "Installera nu"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Hämtat och kontrollerat. Windows ber om tillåtelse, sedan startar spelaren igen; dina inställningar finns kvar"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Tryck OK igen: spelaren stängs och uppdateringen börjar"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Väntar på Windows tillåtelse..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Svara ja på Windows fråga på skärmen"
+
+msgid "Install when the player closes"
+msgstr "Installera när spelaren stängs"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Hämtar den nu och startar installationen när du stänger spelaren"
+
+msgid "The update was not installed"
+msgstr "Uppdateringen installerades inte"
+
+msgid "Open the download page"
+msgstr "Öppna hämtningssidan"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Det här är en portabel kopia: hämta den nya zip-filen där och packa upp den över den här"
+
+msgid "Skip this version"
+msgstr "Hoppa över den här versionen"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Ingen markering och inget meddelande förrän det finns en nyare"
+
+msgid "Automatic"
+msgstr "Automatiskt"
+
+msgid "Check for updates automatically"
+msgstr "Sök efter uppdateringar automatiskt"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Frågar GitHub när spelaren startar. En ny version markeras på inställningsknappen"
+
+msgid "How often"
+msgstr "Hur ofta"
+
+msgid "How long after the last check it asks again"
+msgstr "Hur länge efter senaste kontrollen den frågar igen"
+
+msgid "Every day"
+msgstr "Varje dag"
+
+msgid "Every week"
+msgstr "Varje vecka"
+
+msgid "Every 2 weeks"
+msgstr "Varannan vecka"
+
+msgid "Every month"
+msgstr "Varje månad"
+
+msgid "Show a notice"
+msgstr "Visa ett meddelande"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "En liten notis i hörnet i några sekunder, en gång för varje ny version"
+
+msgid "Only with no film open"
+msgstr "Bara när ingen film är öppen"
+
+msgid "Also while a film plays"
+msgstr "Även medan en film spelas"
+
+msgid "Audio bit rate"
+msgstr "Ljudets bithastighet"
+
+msgid "Preview picture"
+msgstr "Förhandsbild"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "En liten bild av filmen på den platsen; filen öppnas en andra gång för den"
+
+msgid "Its width, in % of the screen"
+msgstr "Dess bredd, i % av skärmen"
+
+msgid "Opacity"
+msgstr "Opacitet"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Under 100 % syns filmen genom bilden"
+
+msgid "Control bar (seek only)"
+msgstr "Kontrollfält (bara spolning)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Vid direkta hopp syns själva filmen: visas bara för musen på spolningslinjen"
+
+msgid "Menu brightness (HDR)"
+msgstr "Menyernas ljusstyrka (HDR)"
+
+msgid "As Windows"
+msgstr "Som Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Vitt i menyerna vid HDR-vidarebefordran. Som Windows: dess ljusstyrka för SDR-innehåll, som också är det högsta för ett eget fönster"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Vitt i menyerna vid HDR-vidarebefordran. Som Windows: dess ljusstyrka för SDR-innehåll"
+
+msgid "Keep tracks for the next episode"
+msgstr "Behåll spåren till nästa avsnitt"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Nästa avsnitt startar med samma ljudspråk och samma undertexter (eller inga), om det har dem"
+
+msgid "Smoothness"
+msgstr "Mjukhet"
+
+msgid "Low"
+msgstr "Låg"
+
+msgid "High"
+msgstr "Hög"
+
+msgid "Processor"
+msgstr "Processor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Hur ofta bilden byts vid sökning; oftare kräver mer processortid"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Grafikkort: mindre processortid, men mycket av dess minne vid sökning (frigörs direkt efteråt)"

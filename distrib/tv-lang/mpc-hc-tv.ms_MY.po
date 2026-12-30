@@ -5207,3 +5207,200 @@ msgstr "Senarai main Blu-ray"
 
 msgid "No other Blu-ray playlists"
 msgstr "Tiada senarai main Blu-ray lain"
+
+msgid "Updates"
+msgstr "Kemas kini"
+
+msgid "Your version"
+msgstr "Versi anda"
+
+msgid "Newest version on GitHub"
+msgstr "Versi terbaru di GitHub"
+
+msgid "Not checked yet"
+msgstr "Belum disemak"
+
+msgid "Unknown"
+msgstr "Tidak diketahui"
+
+msgid "Check for updates"
+msgstr "Semak kemas kini"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Bertanya GitHub tentang versi terbaru. Hanya versi pemain ini dihantar"
+
+msgid "Checking..."
+msgstr "Menyemak..."
+
+msgid "This is the newest version"
+msgstr "Ini versi terbaru"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s tersedia"
+
+msgid "No answer from GitHub"
+msgstr "Tiada jawapan daripada GitHub"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Kali terakhir disemak: %s"
+
+msgid "New version"
+msgstr "Versi baharu"
+
+msgid "What's new"
+msgstr "Apa yang baharu"
+
+msgid "The changes in this version (in English)"
+msgstr "Perubahan dalam versi ini (dalam bahasa Inggeris)"
+
+msgid "Download"
+msgstr "Muat turun"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Memuat turun pemasang dari GitHub dan menyemaknya. Belum ada apa-apa dipasang"
+
+msgid "Downloading"
+msgstr "Memuat turun"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK menghentikannya. Anda boleh meninggalkan halaman ini, ia diteruskan"
+
+msgid "The download failed"
+msgstr "Muat turun gagal"
+
+msgid "Install now"
+msgstr "Pasang sekarang"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Sudah dimuat turun dan disemak. Windows meminta kebenaran, kemudian pemain bermula semula; tetapan anda kekal"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Tekan OK lagi: pemain ditutup dan kemas kini bermula"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Menunggu kebenaran Windows..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Jawab ya pada soalan Windows di skrin"
+
+msgid "Install when the player closes"
+msgstr "Pasang apabila pemain ditutup"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Memuat turunnya sekarang, dan memulakan pemasang apabila anda menutup pemain"
+
+msgid "The update was not installed"
+msgstr "Kemas kini tidak dipasang"
+
+msgid "Open the download page"
+msgstr "Buka halaman muat turun"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Ini salinan mudah alih: muat turun zip baharu di sana dan nyahmampatkannya di atas yang ini"
+
+msgid "Skip this version"
+msgstr "Langkau versi ini"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Tiada tanda dan pemberitahuan sehingga ada yang lebih baharu"
+
+msgid "Automatic"
+msgstr "Automatik"
+
+msgid "Check for updates automatically"
+msgstr "Semak kemas kini secara automatik"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Bertanya GitHub apabila pemain bermula. Versi baharu ditandakan pada butang tetapan"
+
+msgid "How often"
+msgstr "Berapa kerap"
+
+msgid "How long after the last check it asks again"
+msgstr "Berapa lama selepas semakan terakhir ia bertanya lagi"
+
+msgid "Every day"
+msgstr "Setiap hari"
+
+msgid "Every week"
+msgstr "Setiap minggu"
+
+msgid "Every 2 weeks"
+msgstr "Setiap 2 minggu"
+
+msgid "Every month"
+msgstr "Setiap bulan"
+
+msgid "Show a notice"
+msgstr "Tunjukkan pemberitahuan"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Nota kecil di sudut selama beberapa saat, sekali bagi setiap versi baharu"
+
+msgid "Only with no film open"
+msgstr "Hanya apabila tiada filem dibuka"
+
+msgid "Also while a film plays"
+msgstr "Juga semasa filem dimainkan"
+
+msgid "Audio bit rate"
+msgstr "Kadar bit audio"
+
+msgid "Preview picture"
+msgstr "Gambar pratonton"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Gambar kecil filem di tempat itu; fail dibuka kali kedua untuknya"
+
+msgid "Its width, in % of the screen"
+msgstr "Lebarnya, dalam % skrin"
+
+msgid "Opacity"
+msgstr "Kelegapan"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Di bawah 100 % filem kelihatan melalui gambar"
+
+msgid "Control bar (seek only)"
+msgstr "Bar kawalan (carian sahaja)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Apabila terus melompat, filem itu sendiri kelihatan: hanya ditunjukkan untuk tetikus pada garis carian"
+
+msgid "Menu brightness (HDR)"
+msgstr "Kecerahan menu (HDR)"
+
+msgid "As Windows"
+msgstr "Seperti Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Warna putih dalam menu dengan passthrough HDR. Seperti Windows: kecerahan kandungan SDR-nya, juga had tertinggi tetingkap sendiri"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Warna putih dalam menu dengan passthrough HDR. Seperti Windows: kecerahan kandungan SDR-nya"
+
+msgid "Keep tracks for the next episode"
+msgstr "Kekalkan trek untuk episod seterusnya"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Episod seterusnya bermula dengan bahasa audio dan subtitel yang sama (atau tiada), jika ada"
+
+msgid "Smoothness"
+msgstr "Kelancaran"
+
+msgid "Low"
+msgstr "Rendah"
+
+msgid "High"
+msgstr "Tinggi"
+
+msgid "Processor"
+msgstr "Pemproses"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Kekerapan gambar bertukar semasa mencari; lebih kerap menggunakan lebih banyak masa pemproses"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Kad grafik: kurang masa pemproses, tetapi banyak memorinya semasa mencari (dilepaskan sejurus selepas itu)"

@@ -5207,3 +5207,200 @@ msgstr "蓝光播放列表"
 
 msgid "No other Blu-ray playlists"
 msgstr "没有其他蓝光播放列表"
+
+msgid "Updates"
+msgstr "更新"
+
+msgid "Your version"
+msgstr "您的版本"
+
+msgid "Newest version on GitHub"
+msgstr "GitHub 上的最新版本"
+
+msgid "Not checked yet"
+msgstr "尚未检查"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Check for updates"
+msgstr "检查更新"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "向 GitHub 询问最新版本。只发送本播放器的版本号"
+
+msgid "Checking..."
+msgstr "正在检查..."
+
+msgid "This is the newest version"
+msgstr "这是最新版本"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s 可用"
+
+msgid "No answer from GitHub"
+msgstr "GitHub 没有响应"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "上次检查: %s"
+
+msgid "New version"
+msgstr "新版本"
+
+msgid "What's new"
+msgstr "新增内容"
+
+msgid "The changes in this version (in English)"
+msgstr "此版本的更改 (英文)"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "从 GitHub 下载安装程序并校验。暂不安装任何内容"
+
+msgid "Downloading"
+msgstr "正在下载"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "按 OK 停止。可以离开此页面, 下载会继续"
+
+msgid "The download failed"
+msgstr "下载失败"
+
+msgid "Install now"
+msgstr "立即安装"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "已下载并校验。Windows 会请求许可, 然后播放器重新启动; 您的设置会保留"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "再按一次 OK: 播放器将关闭并开始更新"
+
+msgid "Waiting for Windows' permission..."
+msgstr "正在等待 Windows 许可..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "请在屏幕上对 Windows 的询问选择“是”"
+
+msgid "Install when the player closes"
+msgstr "关闭播放器时安装"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "现在下载, 并在您关闭播放器后启动安装程序"
+
+msgid "The update was not installed"
+msgstr "更新未安装"
+
+msgid "Open the download page"
+msgstr "打开下载页面"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "这是便携版: 请在那里下载新的 zip 并解压覆盖此版本"
+
+msgid "Skip this version"
+msgstr "跳过此版本"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "在有更新的版本之前不显示标记和通知"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Check for updates automatically"
+msgstr "自动检查更新"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "播放器启动时询问 GitHub。新版本会在设置按钮上标出"
+
+msgid "How often"
+msgstr "检查频率"
+
+msgid "How long after the last check it asks again"
+msgstr "上次检查后多久再次询问"
+
+msgid "Every day"
+msgstr "每天"
+
+msgid "Every week"
+msgstr "每周"
+
+msgid "Every 2 weeks"
+msgstr "每 2 周"
+
+msgid "Every month"
+msgstr "每月"
+
+msgid "Show a notice"
+msgstr "显示通知"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "在角落显示几秒钟的小提示, 每个新版本一次"
+
+msgid "Only with no film open"
+msgstr "仅在没有打开影片时"
+
+msgid "Also while a film plays"
+msgstr "播放影片时也显示"
+
+msgid "Audio bit rate"
+msgstr "音频码率"
+
+msgid "Preview picture"
+msgstr "预览图片"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "影片在该位置的小图片; 为此会再次打开文件"
+
+msgid "Its width, in % of the screen"
+msgstr "图片宽度, 占屏幕的 %"
+
+msgid "Opacity"
+msgstr "不透明度"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "低于 100 % 时可透过图片看到影片"
+
+msgid "Control bar (seek only)"
+msgstr "控制栏 (仅定位)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "立即跳转时已能看到影片本身: 仅在鼠标位于定位线上时显示"
+
+msgid "Menu brightness (HDR)"
+msgstr "菜单亮度 (HDR)"
+
+msgid "As Windows"
+msgstr "与 Windows 相同"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "HDR 直通时菜单中的白色。与 Windows 相同: 其 SDR 内容亮度, 也是独立窗口的最高亮度"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "HDR 直通时菜单中的白色。与 Windows 相同: 其 SDR 内容亮度"
+
+msgid "Keep tracks for the next episode"
+msgstr "下一集保留音轨和字幕"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "下一集以相同的音频语言和字幕（或无字幕）开始，前提是它包含这些"
+
+msgid "Smoothness"
+msgstr "流畅度"
+
+msgid "Low"
+msgstr "低"
+
+msgid "High"
+msgstr "高"
+
+msgid "Processor"
+msgstr "处理器"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "跳转时画面更换的频率；越频繁占用处理器越多"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "显卡：占用处理器较少，但跳转时会占用大量显存（之后立即释放）"

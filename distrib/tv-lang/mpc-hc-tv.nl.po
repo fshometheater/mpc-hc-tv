@@ -5207,3 +5207,200 @@ msgstr "Blu-ray-afspeellijsten"
 
 msgid "No other Blu-ray playlists"
 msgstr "Geen andere Blu-ray-afspeellijsten"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Your version"
+msgstr "Uw versie"
+
+msgid "Newest version on GitHub"
+msgstr "Nieuwste versie op GitHub"
+
+msgid "Not checked yet"
+msgstr "Nog niet gecontroleerd"
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgid "Check for updates"
+msgstr "Controleren op updates"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Vraagt GitHub naar de nieuwste versie. Alleen de versie van deze speler wordt verstuurd"
+
+msgid "Checking..."
+msgstr "Controleren..."
+
+msgid "This is the newest version"
+msgstr "Dit is de nieuwste versie"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s is beschikbaar"
+
+msgid "No answer from GitHub"
+msgstr "Geen antwoord van GitHub"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Laatst gecontroleerd: %s"
+
+msgid "New version"
+msgstr "Nieuwe versie"
+
+msgid "What's new"
+msgstr "Wat is er nieuw"
+
+msgid "The changes in this version (in English)"
+msgstr "De wijzigingen in deze versie (in het Engels)"
+
+msgid "Download"
+msgstr "Downloaden"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Haalt het installatieprogramma van GitHub en controleert het. Er wordt nog niets geïnstalleerd"
+
+msgid "Downloading"
+msgstr "Bezig met downloaden"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK stopt het. U kunt deze pagina verlaten, het gaat door"
+
+msgid "The download failed"
+msgstr "Het downloaden is mislukt"
+
+msgid "Install now"
+msgstr "Nu installeren"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Gedownload en gecontroleerd. Windows vraagt toestemming, daarna start de speler opnieuw; uw instellingen blijven"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Druk nogmaals op OK: de speler sluit en de update begint"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Wachten op toestemming van Windows..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Antwoord Ja op de vraag van Windows op het scherm"
+
+msgid "Install when the player closes"
+msgstr "Installeren als de speler sluit"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Downloadt hem nu en start de installatie zodra u de speler sluit"
+
+msgid "The update was not installed"
+msgstr "De update is niet geïnstalleerd"
+
+msgid "Open the download page"
+msgstr "De downloadpagina openen"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Dit is een draagbare kopie: download daar de nieuwe zip en pak die over deze uit"
+
+msgid "Skip this version"
+msgstr "Deze versie overslaan"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Geen teken en geen melding tot er een nieuwere is"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Check for updates automatically"
+msgstr "Automatisch controleren op updates"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Vraagt het GitHub als de speler start. Een nieuwe versie wordt op de knop Instellingen aangegeven"
+
+msgid "How often"
+msgstr "Hoe vaak"
+
+msgid "How long after the last check it asks again"
+msgstr "Hoe lang na de laatste controle opnieuw wordt gevraagd"
+
+msgid "Every day"
+msgstr "Elke dag"
+
+msgid "Every week"
+msgstr "Elke week"
+
+msgid "Every 2 weeks"
+msgstr "Elke 2 weken"
+
+msgid "Every month"
+msgstr "Elke maand"
+
+msgid "Show a notice"
+msgstr "Een melding tonen"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Een klein bericht in de hoek, een paar seconden, één keer per nieuwe versie"
+
+msgid "Only with no film open"
+msgstr "Alleen als er geen film open is"
+
+msgid "Also while a film plays"
+msgstr "Ook tijdens een film"
+
+msgid "Audio bit rate"
+msgstr "Bitrate van audio"
+
+msgid "Preview picture"
+msgstr "Voorbeeldbeeld"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Een klein beeld van de film op die plek; het bestand wordt er een tweede keer voor geopend"
+
+msgid "Its width, in % of the screen"
+msgstr "De breedte, in % van het scherm"
+
+msgid "Opacity"
+msgstr "Dekking"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Onder 100 % is de film door het beeld heen te zien"
+
+msgid "Control bar (seek only)"
+msgstr "Bedieningsbalk (alleen zoeken)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Bij direct springen is de film zelf te zien: alleen getoond voor de muis op de zoekbalk"
+
+msgid "Menu brightness (HDR)"
+msgstr "Helderheid van menu's (HDR)"
+
+msgid "As Windows"
+msgstr "Zoals Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Wit in de menu's bij HDR-doorgifte. Zoals Windows: de helderheid van SDR-inhoud daar, ook het hoogste voor een eigen venster"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Wit in de menu's bij HDR-doorgifte. Zoals Windows: de helderheid van SDR-inhoud daar"
+
+msgid "Keep tracks for the next episode"
+msgstr "Sporen behouden voor volgende aflevering"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "De volgende aflevering start met dezelfde audiotaal en dezelfde ondertitels (of geen), als die er zijn"
+
+msgid "Smoothness"
+msgstr "Vloeiendheid"
+
+msgid "Low"
+msgstr "Laag"
+
+msgid "High"
+msgstr "Hoog"
+
+msgid "Processor"
+msgstr "Processor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Hoe vaak het beeld wisselt tijdens het zoeken; vaker kost meer processortijd"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Grafische kaart: minder processortijd, maar veel van haar geheugen tijdens het zoeken (direct daarna weer vrij)"

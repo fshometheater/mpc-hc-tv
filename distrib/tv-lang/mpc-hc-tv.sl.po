@@ -5207,3 +5207,200 @@ msgstr "Seznami predvajanja Blu-ray"
 
 msgid "No other Blu-ray playlists"
 msgstr "Ni drugih seznamov predvajanja Blu-ray"
+
+msgid "Updates"
+msgstr "Posodobitve"
+
+msgid "Your version"
+msgstr "Vaša različica"
+
+msgid "Newest version on GitHub"
+msgstr "Najnovejša različica na GitHubu"
+
+msgid "Not checked yet"
+msgstr "Še ni preverjeno"
+
+msgid "Unknown"
+msgstr "Neznana"
+
+msgid "Check for updates"
+msgstr "Preveri posodobitve"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Pri GitHubu vpraša za najnovejšo različico. Pošlje samo različico tega predvajalnika"
+
+msgid "Checking..."
+msgstr "Preverjanje..."
+
+msgid "This is the newest version"
+msgstr "To je najnovejša različica"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "Na voljo je MPC-HC TV %s"
+
+msgid "No answer from GitHub"
+msgstr "GitHub ne odgovarja"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Zadnje preverjanje: %s"
+
+msgid "New version"
+msgstr "Nova različica"
+
+msgid "What's new"
+msgstr "Kaj je novega"
+
+msgid "The changes in this version (in English)"
+msgstr "Spremembe v tej različici (v angleščini)"
+
+msgid "Download"
+msgstr "Prenesi"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Prenese namestitveni program z GitHuba in ga preveri. Nič še ni nameščeno"
+
+msgid "Downloading"
+msgstr "Prenašanje"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK ga ustavi. To stran lahko zapustite, prenos se nadaljuje"
+
+msgid "The download failed"
+msgstr "Prenos ni uspel"
+
+msgid "Install now"
+msgstr "Namesti zdaj"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Preneseno in preverjeno. Windows prosi za dovoljenje, nato se predvajalnik znova zažene; nastavitve ostanejo"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Znova pritisnite OK: predvajalnik se zapre in posodobitev se začne"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Čakanje na dovoljenje sistema Windows..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Na vprašanje sistema Windows na zaslonu odgovorite z Da"
+
+msgid "Install when the player closes"
+msgstr "Namesti, ko se predvajalnik zapre"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Prenese jo zdaj in zažene namestitev, ko zaprete predvajalnik"
+
+msgid "The update was not installed"
+msgstr "Posodobitev ni bila nameščena"
+
+msgid "Open the download page"
+msgstr "Odpri stran za prenos"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "To je prenosna kopija: tam prenesite novi zip in ga razširite čez to"
+
+msgid "Skip this version"
+msgstr "Preskoči to različico"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Brez oznake in obvestila, dokler ne izide novejša"
+
+msgid "Automatic"
+msgstr "Samodejno"
+
+msgid "Check for updates automatically"
+msgstr "Samodejno preverjaj posodobitve"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Vpraša GitHub ob zagonu predvajalnika. Nova različica je označena na gumbu za nastavitve"
+
+msgid "How often"
+msgstr "Kako pogosto"
+
+msgid "How long after the last check it asks again"
+msgstr "Koliko časa po zadnjem preverjanju znova vpraša"
+
+msgid "Every day"
+msgstr "Vsak dan"
+
+msgid "Every week"
+msgstr "Vsak teden"
+
+msgid "Every 2 weeks"
+msgstr "Vsaka 2 tedna"
+
+msgid "Every month"
+msgstr "Vsak mesec"
+
+msgid "Show a notice"
+msgstr "Pokaži obvestilo"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Majhno sporočilo v kotu za nekaj sekund, enkrat za vsako novo različico"
+
+msgid "Only with no film open"
+msgstr "Samo ko ni odprt noben film"
+
+msgid "Also while a film plays"
+msgstr "Tudi med filmom"
+
+msgid "Audio bit rate"
+msgstr "Bitna hitrost zvoka"
+
+msgid "Preview picture"
+msgstr "Slika predogleda"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Majhna slika filma na tistem mestu; datoteka se zanjo odpre drugič"
+
+msgid "Its width, in % of the screen"
+msgstr "Njena širina, v % zaslona"
+
+msgid "Opacity"
+msgstr "Prekrivnost"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Pod 100 % se film vidi skozi sliko"
+
+msgid "Control bar (seek only)"
+msgstr "Nadzorna vrstica (samo iskanje)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Pri takojšnjem skoku je viden sam film: prikazano samo za miško na iskalni črti"
+
+msgid "Menu brightness (HDR)"
+msgstr "Svetlost menijev (HDR)"
+
+msgid "As Windows"
+msgstr "Kot Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Bela v menijih pri prehodu HDR. Kot Windows: njegova svetlost vsebine SDR, hkrati največ za lastno okno"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Bela v menijih pri prehodu HDR. Kot Windows: njegova svetlost vsebine SDR"
+
+msgid "Keep tracks for the next episode"
+msgstr "Ohrani zvok in podnapise v naslednji epizodi"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Naslednja epizoda se začne z istim jezikom zvoka in istimi podnapisi (ali brez), če jih ima"
+
+msgid "Smoothness"
+msgstr "Tekočnost"
+
+msgid "Low"
+msgstr "Nizka"
+
+msgid "High"
+msgstr "Visoka"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Kako pogosto se slika menja med iskanjem; pogosteje bolj obremeni procesor"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Grafična kartica: manj obremeni procesor, a med iskanjem zasede veliko svojega pomnilnika (takoj zatem se sprosti)"

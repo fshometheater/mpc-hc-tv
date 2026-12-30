@@ -5207,3 +5207,200 @@ msgstr "Playlist Blu-ray"
 
 msgid "No other Blu-ray playlists"
 msgstr "Nessun'altra playlist Blu-ray"
+
+msgid "Updates"
+msgstr "Aggiornamenti"
+
+msgid "Your version"
+msgstr "La tua versione"
+
+msgid "Newest version on GitHub"
+msgstr "Versione più recente su GitHub"
+
+msgid "Not checked yet"
+msgstr "Non ancora controllato"
+
+msgid "Unknown"
+msgstr "Sconosciuta"
+
+msgid "Check for updates"
+msgstr "Cerca aggiornamenti"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Chiede a GitHub la versione più recente. Invia solo la versione di questo lettore"
+
+msgid "Checking..."
+msgstr "Controllo in corso..."
+
+msgid "This is the newest version"
+msgstr "Questa è la versione più recente"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s è disponibile"
+
+msgid "No answer from GitHub"
+msgstr "Nessuna risposta da GitHub"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Ultimo controllo: %s"
+
+msgid "New version"
+msgstr "Nuova versione"
+
+msgid "What's new"
+msgstr "Novità"
+
+msgid "The changes in this version (in English)"
+msgstr "Le modifiche di questa versione (in inglese)"
+
+msgid "Download"
+msgstr "Scarica"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Scarica il programma di installazione da GitHub e lo controlla. Non viene ancora installato nulla"
+
+msgid "Downloading"
+msgstr "Download in corso"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK lo interrompe. Puoi lasciare questa pagina, il download continua"
+
+msgid "The download failed"
+msgstr "Download non riuscito"
+
+msgid "Install now"
+msgstr "Installa ora"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Scaricato e controllato. Windows chiede l'autorizzazione, poi il lettore riparte; le impostazioni restano"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Premi di nuovo OK: il lettore si chiude e parte l'aggiornamento"
+
+msgid "Waiting for Windows' permission..."
+msgstr "In attesa dell'autorizzazione di Windows..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Rispondi Sì alla domanda di Windows sullo schermo"
+
+msgid "Install when the player closes"
+msgstr "Installa alla chiusura del lettore"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Lo scarica ora e avvia l'installazione quando chiudi il lettore"
+
+msgid "The update was not installed"
+msgstr "L'aggiornamento non è stato installato"
+
+msgid "Open the download page"
+msgstr "Apri la pagina di download"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Questa è una copia portatile: scarica lì il nuovo zip ed estrailo sopra questa"
+
+msgid "Skip this version"
+msgstr "Salta questa versione"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Nessun segno né avviso finché non ce n'è una più recente"
+
+msgid "Automatic"
+msgstr "Automatico"
+
+msgid "Check for updates automatically"
+msgstr "Cerca aggiornamenti automaticamente"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Chiede a GitHub all'avvio del lettore. Una nuova versione è segnalata sul pulsante Impostazioni"
+
+msgid "How often"
+msgstr "Frequenza"
+
+msgid "How long after the last check it asks again"
+msgstr "Quanto tempo dopo l'ultimo controllo chiede di nuovo"
+
+msgid "Every day"
+msgstr "Ogni giorno"
+
+msgid "Every week"
+msgstr "Ogni settimana"
+
+msgid "Every 2 weeks"
+msgstr "Ogni 2 settimane"
+
+msgid "Every month"
+msgstr "Ogni mese"
+
+msgid "Show a notice"
+msgstr "Mostra un avviso"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Una piccola nota nell'angolo per qualche secondo, una volta per ogni nuova versione"
+
+msgid "Only with no film open"
+msgstr "Solo senza film aperti"
+
+msgid "Also while a film plays"
+msgstr "Anche durante un film"
+
+msgid "Audio bit rate"
+msgstr "Bitrate audio"
+
+msgid "Preview picture"
+msgstr "Immagine di anteprima"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Una piccola immagine del film in quel punto; il file viene aperto una seconda volta"
+
+msgid "Its width, in % of the screen"
+msgstr "La sua larghezza, in % dello schermo"
+
+msgid "Opacity"
+msgstr "Opacità"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Sotto il 100 % il film si vede attraverso l'immagine"
+
+msgid "Control bar (seek only)"
+msgstr "Barra di controllo (solo ricerca)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Saltando subito si vede già il film: compare solo per il mouse sulla linea di ricerca"
+
+msgid "Menu brightness (HDR)"
+msgstr "Luminosità dei menu (HDR)"
+
+msgid "As Windows"
+msgstr "Come Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Il bianco dei menu con il passthrough HDR. Come Windows: la sua luminosità dei contenuti SDR, anche il massimo per una finestra propria"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Il bianco dei menu con il passthrough HDR. Come Windows: la sua luminosità dei contenuti SDR"
+
+msgid "Keep tracks for the next episode"
+msgstr "Mantieni le tracce per l'episodio successivo"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "L'episodio successivo parte con la stessa lingua audio e gli stessi sottotitoli (o senza), se li ha"
+
+msgid "Smoothness"
+msgstr "Fluidità"
+
+msgid "Low"
+msgstr "Bassa"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Processor"
+msgstr "Processore"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Quanto spesso cambia l'immagine durante la ricerca; più spesso richiede più processore"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Scheda grafica: meno processore, ma molta della sua memoria durante la ricerca (liberata subito dopo)"

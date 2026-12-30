@@ -5207,3 +5207,200 @@ msgstr "เพลย์ลิสต์ Blu-ray"
 
 msgid "No other Blu-ray playlists"
 msgstr "ไม่มีเพลย์ลิสต์ Blu-ray อื่น"
+
+msgid "Updates"
+msgstr "อัปเดต"
+
+msgid "Your version"
+msgstr "เวอร์ชันของคุณ"
+
+msgid "Newest version on GitHub"
+msgstr "เวอร์ชันล่าสุดบน GitHub"
+
+msgid "Not checked yet"
+msgstr "ยังไม่ได้ตรวจสอบ"
+
+msgid "Unknown"
+msgstr "ไม่ทราบ"
+
+msgid "Check for updates"
+msgstr "ตรวจหาอัปเดต"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "ถาม GitHub ว่าเวอร์ชันล่าสุดคืออะไร ส่งเฉพาะเวอร์ชันของโปรแกรมเล่นนี้"
+
+msgid "Checking..."
+msgstr "กำลังตรวจสอบ..."
+
+msgid "This is the newest version"
+msgstr "นี่คือเวอร์ชันล่าสุด"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "มี MPC-HC TV %s แล้ว"
+
+msgid "No answer from GitHub"
+msgstr "ไม่มีคำตอบจาก GitHub"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "ตรวจสอบล่าสุด: %s"
+
+msgid "New version"
+msgstr "เวอร์ชันใหม่"
+
+msgid "What's new"
+msgstr "มีอะไรใหม่"
+
+msgid "The changes in this version (in English)"
+msgstr "การเปลี่ยนแปลงในเวอร์ชันนี้ (ภาษาอังกฤษ)"
+
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "ดาวน์โหลดตัวติดตั้งจาก GitHub และตรวจสอบ ยังไม่ติดตั้งอะไร"
+
+msgid "Downloading"
+msgstr "กำลังดาวน์โหลด"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK เพื่อหยุด ออกจากหน้านี้ได้ การดาวน์โหลดจะทำงานต่อ"
+
+msgid "The download failed"
+msgstr "ดาวน์โหลดไม่สำเร็จ"
+
+msgid "Install now"
+msgstr "ติดตั้งเดี๋ยวนี้"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "ดาวน์โหลดและตรวจสอบแล้ว Windows จะขออนุญาต จากนั้นโปรแกรมเล่นจะเริ่มใหม่ การตั้งค่าของคุณยังอยู่"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "กด OK อีกครั้ง: โปรแกรมเล่นจะปิดและเริ่มอัปเดต"
+
+msgid "Waiting for Windows' permission..."
+msgstr "กำลังรออนุญาตจาก Windows..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "ตอบใช่ในคำถามของ Windows บนหน้าจอ"
+
+msgid "Install when the player closes"
+msgstr "ติดตั้งเมื่อปิดโปรแกรมเล่น"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "ดาวน์โหลดตอนนี้ และเริ่มติดตั้งเมื่อคุณปิดโปรแกรมเล่น"
+
+msgid "The update was not installed"
+msgstr "ไม่ได้ติดตั้งอัปเดต"
+
+msgid "Open the download page"
+msgstr "เปิดหน้าดาวน์โหลด"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "นี่คือสำเนาแบบพกพา: ดาวน์โหลด zip ใหม่จากที่นั่นแล้วแตกไฟล์ทับชุดนี้"
+
+msgid "Skip this version"
+msgstr "ข้ามเวอร์ชันนี้"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "ไม่มีเครื่องหมายและการแจ้งเตือนจนกว่าจะมีเวอร์ชันใหม่กว่า"
+
+msgid "Automatic"
+msgstr "อัตโนมัติ"
+
+msgid "Check for updates automatically"
+msgstr "ตรวจหาอัปเดตโดยอัตโนมัติ"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "ถาม GitHub เมื่อเริ่มโปรแกรมเล่น เวอร์ชันใหม่จะมีเครื่องหมายที่ปุ่มการตั้งค่า"
+
+msgid "How often"
+msgstr "บ่อยแค่ไหน"
+
+msgid "How long after the last check it asks again"
+msgstr "นานเท่าใดหลังการตรวจสอบครั้งล่าสุดจึงถามอีก"
+
+msgid "Every day"
+msgstr "ทุกวัน"
+
+msgid "Every week"
+msgstr "ทุกสัปดาห์"
+
+msgid "Every 2 weeks"
+msgstr "ทุก 2 สัปดาห์"
+
+msgid "Every month"
+msgstr "ทุกเดือน"
+
+msgid "Show a notice"
+msgstr "แสดงการแจ้งเตือน"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "ข้อความเล็ก ๆ ที่มุมจอไม่กี่วินาที หนึ่งครั้งต่อเวอร์ชันใหม่"
+
+msgid "Only with no film open"
+msgstr "เฉพาะเมื่อไม่ได้เปิดหนัง"
+
+msgid "Also while a film plays"
+msgstr "ระหว่างเล่นหนังด้วย"
+
+msgid "Audio bit rate"
+msgstr "บิตเรตเสียง"
+
+msgid "Preview picture"
+msgstr "ภาพตัวอย่าง"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "ภาพเล็กของหนังที่ตำแหน่งนั้น ไฟล์จะถูกเปิดอีกครั้งเพื่อการนี้"
+
+msgid "Its width, in % of the screen"
+msgstr "ความกว้างของภาพ เป็น % ของหน้าจอ"
+
+msgid "Opacity"
+msgstr "ความทึบ"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "ต่ำกว่า 100 % จะเห็นหนังผ่านภาพ"
+
+msgid "Control bar (seek only)"
+msgstr "แถบควบคุม (เลื่อนเวลาเท่านั้น)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "เมื่อข้ามทันทีจะเห็นตัวหนังเอง: แสดงเฉพาะเมื่อเมาส์อยู่บนเส้นเลื่อนเวลา"
+
+msgid "Menu brightness (HDR)"
+msgstr "ความสว่างของเมนู (HDR)"
+
+msgid "As Windows"
+msgstr "ตาม Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "สีขาวในเมนูเมื่อส่งผ่าน HDR ตาม Windows: ความสว่างเนื้อหา SDR ของ Windows ซึ่งเป็นค่าสูงสุดของหน้าต่างแยกด้วย"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "สีขาวในเมนูเมื่อส่งผ่าน HDR ตาม Windows: ความสว่างเนื้อหา SDR ของ Windows"
+
+msgid "Keep tracks for the next episode"
+msgstr "คงแทร็กไว้สำหรับตอนต่อไป"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "ตอนต่อไปเริ่มด้วยภาษาเสียงและคำบรรยายเดิม (หรือไม่มี) หากมีในตอนนั้น"
+
+msgid "Smoothness"
+msgstr "ความลื่นไหล"
+
+msgid "Low"
+msgstr "ต่ำ"
+
+msgid "High"
+msgstr "สูง"
+
+msgid "Processor"
+msgstr "โปรเซสเซอร์"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "ความถี่ที่ภาพเปลี่ยนขณะเลื่อนหา ยิ่งถี่ยิ่งใช้เวลาโปรเซสเซอร์มาก"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "การ์ดจอ: ใช้เวลาโปรเซสเซอร์น้อยลง แต่ใช้หน่วยความจำของการ์ดมากขณะเลื่อนหา (คืนให้ทันทีหลังจากนั้น)"

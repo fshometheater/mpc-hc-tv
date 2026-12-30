@@ -5207,3 +5207,200 @@ msgstr "Списки відтворення Blu-ray"
 
 msgid "No other Blu-ray playlists"
 msgstr "Інших списків відтворення Blu-ray немає"
+
+msgid "Updates"
+msgstr "Оновлення"
+
+msgid "Your version"
+msgstr "Ваша версія"
+
+msgid "Newest version on GitHub"
+msgstr "Найновіша версія на GitHub"
+
+msgid "Not checked yet"
+msgstr "Ще не перевірялося"
+
+msgid "Unknown"
+msgstr "Невідомо"
+
+msgid "Check for updates"
+msgstr "Перевірити оновлення"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Запитує у GitHub найновішу версію. Надсилає лише версію цього програвача"
+
+msgid "Checking..."
+msgstr "Перевірка..."
+
+msgid "This is the newest version"
+msgstr "Це найновіша версія"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "Доступна версія MPC-HC TV %s"
+
+msgid "No answer from GitHub"
+msgstr "GitHub не відповідає"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Остання перевірка: %s"
+
+msgid "New version"
+msgstr "Нова версія"
+
+msgid "What's new"
+msgstr "Що нового"
+
+msgid "The changes in this version (in English)"
+msgstr "Зміни в цій версії (англійською)"
+
+msgid "Download"
+msgstr "Завантажити"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Завантажує інсталятор із GitHub і перевіряє його. Поки нічого не встановлюється"
+
+msgid "Downloading"
+msgstr "Завантаження"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK зупиняє. Можна залишити цю сторінку, завантаження триватиме"
+
+msgid "The download failed"
+msgstr "Не вдалося завантажити"
+
+msgid "Install now"
+msgstr "Установити зараз"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Завантажено й перевірено. Windows попросить дозволу, потім програвач запуститься знову; налаштування залишаться"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Натисніть OK ще раз: програвач закриється й почнеться оновлення"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Очікування дозволу Windows..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Дайте відповідь «Так» на запитання Windows на екрані"
+
+msgid "Install when the player closes"
+msgstr "Установити після закриття програвача"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Завантажить зараз і запустить інсталятор, коли ви закриєте програвач"
+
+msgid "The update was not installed"
+msgstr "Оновлення не встановлено"
+
+msgid "Open the download page"
+msgstr "Відкрити сторінку завантаження"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Це портативна копія: завантажте там новий zip і розпакуйте його поверх цієї"
+
+msgid "Skip this version"
+msgstr "Пропустити цю версію"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Без позначки й сповіщення, доки не вийде новіша"
+
+msgid "Automatic"
+msgstr "Автоматично"
+
+msgid "Check for updates automatically"
+msgstr "Перевіряти оновлення автоматично"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Запитує GitHub під час запуску програвача. Нова версія позначається на кнопці налаштувань"
+
+msgid "How often"
+msgstr "Як часто"
+
+msgid "How long after the last check it asks again"
+msgstr "Через скільки після останньої перевірки запитувати знову"
+
+msgid "Every day"
+msgstr "Щодня"
+
+msgid "Every week"
+msgstr "Щотижня"
+
+msgid "Every 2 weeks"
+msgstr "Кожні 2 тижні"
+
+msgid "Every month"
+msgstr "Щомісяця"
+
+msgid "Show a notice"
+msgstr "Показувати сповіщення"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Невелика нотатка в кутку на кілька секунд, один раз для кожної нової версії"
+
+msgid "Only with no film open"
+msgstr "Лише коли фільм не відкрито"
+
+msgid "Also while a film plays"
+msgstr "Також під час фільму"
+
+msgid "Audio bit rate"
+msgstr "Бітрейт аудіо"
+
+msgid "Preview picture"
+msgstr "Картинка попереднього перегляду"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Маленька картинка фільму в цьому місці; файл для неї відкривається вдруге"
+
+msgid "Its width, in % of the screen"
+msgstr "Її ширина, у % екрана"
+
+msgid "Opacity"
+msgstr "Непрозорість"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Нижче 100 % крізь картинку видно фільм"
+
+msgid "Control bar (seek only)"
+msgstr "Панель керування (лише перемотування)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "За миттєвого переходу видно сам фільм: показується лише для миші на лінії перемотування"
+
+msgid "Menu brightness (HDR)"
+msgstr "Яскравість меню (HDR)"
+
+msgid "As Windows"
+msgstr "Як у Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Білий колір у меню за наскрізного HDR. Як у Windows: її яскравість вмісту SDR, це й максимум для власного вікна"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Білий колір у меню за наскрізного HDR. Як у Windows: її яскравість вмісту SDR"
+
+msgid "Keep tracks for the next episode"
+msgstr "Зберігати доріжки для наступної серії"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Наступна серія почнеться з тією ж мовою звуку й тими ж субтитрами (або без них), якщо вони в ній є"
+
+msgid "Smoothness"
+msgstr "Плавність"
+
+msgid "Low"
+msgstr "Низька"
+
+msgid "High"
+msgstr "Висока"
+
+msgid "Processor"
+msgstr "Процесор"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Як часто змінюється картинка під час перемотування; частіше - більше навантаження на процесор"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Відеокарта: менше навантаження на процесор, але багато її пам'яті під час перемотування (звільняється одразу після)"

@@ -5207,3 +5207,200 @@ msgstr "Blu-ray popisi za reprodukciju"
 
 msgid "No other Blu-ray playlists"
 msgstr "Nema drugih Blu-ray popisa za reprodukciju"
+
+msgid "Updates"
+msgstr "Ažuriranja"
+
+msgid "Your version"
+msgstr "Vaša inačica"
+
+msgid "Newest version on GitHub"
+msgstr "Najnovija inačica na GitHubu"
+
+msgid "Not checked yet"
+msgstr "Još nije provjereno"
+
+msgid "Unknown"
+msgstr "Nepoznato"
+
+msgid "Check for updates"
+msgstr "Provjeri ažuriranja"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Pita GitHub za najnoviju inačicu. Šalje samo inačicu ovog reproduktora"
+
+msgid "Checking..."
+msgstr "Provjera..."
+
+msgid "This is the newest version"
+msgstr "Ovo je najnovija inačica"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "Dostupan je MPC-HC TV %s"
+
+msgid "No answer from GitHub"
+msgstr "Nema odgovora s GitHuba"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Zadnja provjera: %s"
+
+msgid "New version"
+msgstr "Nova inačica"
+
+msgid "What's new"
+msgstr "Što je novo"
+
+msgid "The changes in this version (in English)"
+msgstr "Promjene u ovoj inačici (na engleskom)"
+
+msgid "Download"
+msgstr "Preuzmi"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Preuzima instalacijski program s GitHuba i provjerava ga. Još se ništa ne instalira"
+
+msgid "Downloading"
+msgstr "Preuzimanje"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK ga zaustavlja. Možete napustiti ovu stranicu, preuzimanje se nastavlja"
+
+msgid "The download failed"
+msgstr "Preuzimanje nije uspjelo"
+
+msgid "Install now"
+msgstr "Instaliraj sada"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Preuzeto i provjereno. Windows traži dopuštenje, zatim se reproduktor ponovno pokreće; vaše postavke ostaju"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Ponovno pritisnite OK: reproduktor se zatvara i ažuriranje počinje"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Čeka se dopuštenje sustava Windows..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Odgovorite s Da na pitanje sustava Windows na zaslonu"
+
+msgid "Install when the player closes"
+msgstr "Instaliraj kad se reproduktor zatvori"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Preuzima ga sada i pokreće instalaciju kad zatvorite reproduktor"
+
+msgid "The update was not installed"
+msgstr "Ažuriranje nije instalirano"
+
+msgid "Open the download page"
+msgstr "Otvori stranicu za preuzimanje"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Ovo je prijenosna kopija: ondje preuzmite novi zip i raspakirajte ga preko ove"
+
+msgid "Skip this version"
+msgstr "Preskoči ovu inačicu"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Bez oznake i obavijesti dok ne izađe novija"
+
+msgid "Automatic"
+msgstr "Automatski"
+
+msgid "Check for updates automatically"
+msgstr "Automatski provjeravaj ažuriranja"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Pita GitHub kad se reproduktor pokrene. Nova inačica označena je na gumbu Postavke"
+
+msgid "How often"
+msgstr "Koliko često"
+
+msgid "How long after the last check it asks again"
+msgstr "Koliko dugo nakon zadnje provjere ponovno pita"
+
+msgid "Every day"
+msgstr "Svaki dan"
+
+msgid "Every week"
+msgstr "Svaki tjedan"
+
+msgid "Every 2 weeks"
+msgstr "Svaka 2 tjedna"
+
+msgid "Every month"
+msgstr "Svaki mjesec"
+
+msgid "Show a notice"
+msgstr "Prikaži obavijest"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Mala poruka u kutu na nekoliko sekundi, jednom za svaku novu inačicu"
+
+msgid "Only with no film open"
+msgstr "Samo kad nijedan film nije otvoren"
+
+msgid "Also while a film plays"
+msgstr "I dok film ide"
+
+msgid "Audio bit rate"
+msgstr "Brzina prijenosa zvuka"
+
+msgid "Preview picture"
+msgstr "Slika pregleda"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Mala slika filma na tom mjestu; datoteka se za nju otvara drugi put"
+
+msgid "Its width, in % of the screen"
+msgstr "Njezina širina, u % zaslona"
+
+msgid "Opacity"
+msgstr "Neprozirnost"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Ispod 100 % film se vidi kroz sliku"
+
+msgid "Control bar (seek only)"
+msgstr "Upravljačka traka (samo premotavanje)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Kod trenutnog skoka vidi se sam film: prikazuje se samo za miš na liniji premotavanja"
+
+msgid "Menu brightness (HDR)"
+msgstr "Svjetlina izbornika (HDR)"
+
+msgid "As Windows"
+msgstr "Kao Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Bijela boja u izbornicima uz prolaz HDR-a. Kao Windows: njegova svjetlina SDR sadržaja, što je i najviše za vlastiti prozor"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Bijela boja u izbornicima uz prolaz HDR-a. Kao Windows: njegova svjetlina SDR sadržaja"
+
+msgid "Keep tracks for the next episode"
+msgstr "Zadrži zapise za sljedeću epizodu"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Sljedeća epizoda počinje s istim jezikom zvuka i istim titlovima (ili bez njih), ako ih ima"
+
+msgid "Smoothness"
+msgstr "Glatkoća"
+
+msgid "Low"
+msgstr "Niska"
+
+msgid "High"
+msgstr "Visoka"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Koliko se često slika mijenja pri premotavanju; češće više opterećuje procesor"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Grafička kartica: manje opterećuje procesor, ali zauzima puno svoje memorije pri premotavanju (oslobađa se odmah nakon toga)"

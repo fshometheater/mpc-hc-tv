@@ -13585,8 +13585,8 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::KeyAdd ? L"Add a shortcut"
                     : m_page == Page::Audio ? L"Audio" : L"Subtitles");
     RECT rTitle = { pad * 2, pad, panelW - pad * 2, pad + titleH };
+    CStringW shown = TvShown(title);
     if (!compact) {
-        CStringW shown = TvShown(title);
         if (m_page == Page::Profiles && (m_profileView == ProfileView::Group || m_profileView == ProfileView::Profile)) {
             shown = m_profileGroup.name;
             if (m_profileView == ProfileView::Profile) {
@@ -14210,7 +14210,10 @@ void CTvMenu::RenderPanel()
         RECT rBottom = { 0, listBottom, panelW, panelH };
         FillSolid(hdc, rTop, kPanelColor);
         FillSolid(hdc, rBottom, kPanelColor);
-        DrawLine(hdc, fontTitle, kDimTextColor, title, rTitle, DT_LEFT);
+        {
+            RawText raw(true);
+            DrawLine(hdc, fontTitle, kDimTextColor, shown, rTitle, DT_LEFT);
+        }
         if (m_nScroll > 0) {
             DrawLine(hdc, fontHint, kDimTextColor, kTriUp, rTitle, DT_RIGHT);
         }

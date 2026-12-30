@@ -44,11 +44,7 @@ bool PathIsOnOpticalDisc(CString path); // MainFrm.cpp
 
 namespace
 {
-#ifdef _WIN64
-    constexpr DWORD kIdleMs = 300000;      // the file is closed this long after the last picture was asked for (opening it reads the most)
-#else
-    constexpr DWORD kIdleMs = 60000;       // (less memory to spare)
-#endif
+    constexpr DWORD kIdleMs = 60000;       // the file is closed this long after the last picture was asked for (it takes some 300 MB for a 4K film)
     constexpr DWORD kIdleGpuMs = 3000;     // ... with the graphics card decoding: its memory is the film's again
     // While the place keeps moving (Effort::smooth): no more than one picture in this time, and in this many times what one takes
     constexpr struct { ULONGLONG ms; int times; } kPace[] = { { 200, 4 }, { 60, 2 }, { 0, 0 } };

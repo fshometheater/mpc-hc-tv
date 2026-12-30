@@ -155,6 +155,10 @@ enum class TvOpt {
     ShapeSubtitles,      // the subtitles take the menus' shape
     ShapeSubtitleSize,   // through the lens: 0 the player's style keeps its size (squeezed), 1 it grows with the wider picture
     ShapeMenuSize,       // through the lens: 0 the menus keep their size (squeezed), 1 they grow by the shape
+    // Settings > Updates (TvUpdate). The first two are MPC-HC's own (Options > Miscellaneous), read and written live
+    UpdateCheck,         // look for a new version by itself
+    UpdateEvery,         // ... this often (days)
+    UpdateNotice,        // ... and say so: 0 no, 1 with no film open, 2 also while one plays
     Count
 };
 
@@ -182,7 +186,8 @@ inline bool IsSubtitleStyleOpt(TvOpt opt)
 inline bool IsMpcSettingOpt(TvOpt opt)
 {
     return IsSubtitleStyleOpt(opt) || opt == TvOpt::JumpSmall || opt == TvOpt::JumpMedium || opt == TvOpt::JumpLarge ||
-           (opt >= TvOpt::LaunchFullscreen && opt <= TvOpt::SubOverrideStyled) || opt == TvOpt::LogoChoice;
+           (opt >= TvOpt::LaunchFullscreen && opt <= TvOpt::SubOverrideStyled) || opt == TvOpt::LogoChoice ||
+           opt == TvOpt::UpdateCheck || opt == TvOpt::UpdateEvery;
 }
 
 // Switching between TV Mode and Desktop Mode, and the TV options.

@@ -334,12 +334,20 @@ with no recent file (or history off) it opens File > Quick Open.
 
 ### Updates
 - MPC-HC's first-start question "check periodically for updates?" is gone. The installer has
-  **"Check for MPC-HC TV updates automatically (once a week)"**, unticked by default; ticked, it sets
-  `Settings\UpdaterAutoCheck = 1`. Unticked leaves the setting alone (never set = off). Options >
-  Miscellaneous still changes it.
-- The check reads `version-tv.txt` from this repository's `tv-mode` branch (backup: jsDelivr), and
-  "Download" / Help > Home page open this repository's releases (`include/mpc-hc_config.h`). The
-  repository is private for now, so the check fails quietly until it is public.
+  **"Tell me when a new version of MPC-HC TV is available (checks once a week)"**, unticked by default; ticked, it sets
+  `Settings\UpdaterAutoCheck = 1` and `TvMode\UpdateNotice = 2`. Unticked leaves both alone (never set = off).
+- **Settings > Updates** (`TvUpdate`) in TV Mode: asks GitHub's API for the newest release (`releases/latest`), takes the version
+  from the tag (`<mpc>-tv-<tv>`) and this player's installer from the files (`...-TV-<tv>-x64.exe` / `-x86.exe`). It only loads
+  a file from this repository's release downloads that has GitHub's SHA-256 (`digest`) and the right size, and checks it after
+  loading and once more right before it starts it. So a release needs those names, and must be published, not a pre-release.
+- "Install now" starts the installer with `/SILENT /TVUPDATE=1 /TVRESTART=1`: with `/TVUPDATE=1` it replaces the files and leaves
+  every setting alone, with `/TVRESTART=1` it starts the player again. The player closes once the installer has Windows'
+  permission (its mutex is there); refused, the player stays.
+- The automatic check uses MPC-HC's own settings (`UpdaterAutoCheck`, `UpdaterDelay` in days, `UpdaterIgnoreVersion`), so
+  Options > Miscellaneous shows the same. In TV Mode a new version shows as a mark on the Settings button and as the notice
+  (`UpdateNotice`: 0 off, 1 with no film open, 2 also while one plays; once per version), never as MPC-HC's dialog.
+- Outside TV Mode MPC-HC's check is unchanged: it reads `version-tv.txt` from this repository's `tv-mode` branch (backup:
+  jsDelivr), and "Download" / Help > Home page open this repository's releases (`include/mpc-hc_config.h`).
 
 ### Version numbers
 - This build has its own version, **MPC-HC TV 0.4.2**, in `include/version_tv.h`. It is shown as

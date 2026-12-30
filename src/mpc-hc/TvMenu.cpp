@@ -36,6 +36,7 @@
 #include "TvPrivacy.h"
 #include "TvXyStyle.h"
 #include "TvMediaServer.h"
+#include "TvUpdate.h"
 #include "../SubPic/SubPicAllocatorPresenterImpl.h"
 #include "../Subtitles/SubRendererSettings.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
@@ -981,6 +982,9 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::HoldOk: return L"Holding OK on the bar opens a page; a short OK acts when let go";
             case TvOpt::BackAction: return L"What Back / Esc does when no menu or bar is showing";
             case TvOpt::ResumeLast: return L"Started without a file: carry on with the last one if it was stopped part-way";
+            case TvOpt::UpdateCheck: return L"Asks GitHub when the player starts. A new version is marked on the Settings button";
+            case TvOpt::UpdateEvery: return L"How long after the last check it asks again";
+            case TvOpt::UpdateNotice: return L"A small note in the corner for a few seconds, once for each new version";
             case TvOpt::RememberFilePos: return L"MPC-HC carries on where a file was stopped (off if a media server handles resume)";
             case TvOpt::ServerReport: return L"Playing a Jellyfin / Emby / Plex stream: the server shows it as playing and keeps the position";
             case TvOpt::ServerResume: return L"Playing a Jellyfin / Emby / Plex stream: start where it was stopped last time";
@@ -1041,6 +1045,18 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
     };
 
     // Video > Menu shape
+    const TvOpt kUpdateOptions[] = { TvOpt::UpdateCheck, TvOpt::UpdateEvery, TvOpt::UpdateNotice }; // Settings > Updates > Automatic
+
+    // A new version waits: an arrow down onto a line, on a disc (the Settings button and the Updates row)
+    void DrawUpdateMark(CDibCanvas& canvas, float cx, float cy, float r, COLORREF disc, COLORREF ink) {
+        GdiFlush();
+        canvas.FillCircleAA(cx, cy, r, disc);
+        const float stem = r * 0.13f, head = r * 0.40f, top = cy - r * 0.58f, neck = cy + r * 0.02f, tip = cy + r * 0.34f, line = cy + r * 0.52f;
+        canvas.FillRoundPolyAA({ { cx - stem, top }, { cx + stem, top }, { cx + stem, neck + r * 0.05f }, { cx - stem, neck + r * 0.05f } }, stem * 0.5f, ink);
+        canvas.FillRoundPolyAA({ { cx - head, neck - r * 0.04f }, { cx + head, neck - r * 0.04f }, { cx, tip } }, r * 0.05f, ink);
+        canvas.FillRoundPolyAA({ { cx - head, line - stem * 0.8f }, { cx + head, line - stem * 0.8f }, { cx + head, line + stem * 0.8f }, { cx - head, line + stem * 0.8f } }, stem * 0.5f, ink);
+    }
+
     const OptionSection kShapeSections[] = {
         { L"Menu shape", { TvOpt::MenuShape, TvOpt::ShapeSubtitles, TvOpt::ShapeSubtitleSize, TvOpt::ShapeMenuSize } },
         { L"Custom shapes", { TvOpt::ShapeCustom1, TvOpt::ShapeCustom2, TvOpt::ShapeCustom3, TvOpt::ShapeCustom4 } },
@@ -7022,7 +7038,8 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
                 OpenChild(page, row);
                 m_crumbs.clear();
                 if (from == Page::OptionsSection || ((from == Page::SubStyle || from == Page::SubTexture) && m_subStyleReturn != Page::Subtitles) || from == Page::Choices || from == Page::ColourPicker ||
-                    from == Page::Backup || from == Page::BackupFiles || from == Page::BackupRestore || from == Page::About) {
+                    from == Page::Backup || from == Page::BackupFiles || from == Page::BackupRestore || from == Page::About ||
+                    from == Page::Updates || from == Page::UpdateNotes) {
                     m_parent = Page::Main;
                 } else if (from != Page::Bar && from != Page::Main) {
                     m_parent = from == Page::BarAdd ? Page::Bar : back;
@@ -8522,7 +8539,10 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_page = page;
     if (m_bMessageLow) {
         PlaceMessage(); // clear of this page
+    } else if (m_bMessageCorner && page != Page::Bar && page != Page::MiniSeek) {
+        HideMessage(); // a menu: not on top of it
     }
+    m_bUpdateArmed = false;
     if (m_bNextBar) {
         UpdateNextOverBar(); // the bar went: so does the card above it
     }
@@ -8680,7 +8700,19 @@ void CTvMenu::Back()
             break;
         case Page::Backup:
         case Page::About:
+        case Page::Updates:
             ShowPage(Page::Main, m_nMainFocus);
+            break;
+        case Page::UpdateNotes:
+            ShowPage(Page::Updates, 0);
+            for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
+                if (m_rows[i].kind == RowKind::UpdateRow && m_rows[i].data == UpdNotes) {
+                    m_nFocus = i;
+                }
+            }
+            ScrollFocusIntoView();
+            m_rowFade.valid = false;
+            Render();
             break;
         case Page::CardPlace:
             ShowPage(Page::OptionsSection, m_nCardRow);
@@ -8837,6 +8869,15 @@ void CTvMenu::BuildRowsContent()
             reset.kind = RowKind::ResetOptions;
             reset.text = m_bResetArmed ? L"Press OK again to reset all TV options" : L"Reset TV options to defaults";
             m_rows.push_back(reset);
+
+            Row updates;
+            updates.kind = RowKind::OpenUpdates;
+            updates.text = L"Updates";
+            updates.icon = L"\xE753"; // a cloud, with the mark on it when a new version waits
+            if (CTvUpdate::Instance().Waiting()) {
+                updates.value = CTvUpdate::Instance().Version();
+            }
+            m_rows.push_back(updates);
 
             Row about;
             about.kind = RowKind::OpenAbout;
@@ -9032,6 +9073,12 @@ void CTvMenu::BuildRowsContent()
             }
             break;
         }
+        case Page::Updates:
+            BuildUpdateRows();
+            break;
+        case Page::UpdateNotes:
+            BuildUpdateNotes();
+            break;
         case Page::Backup:
         case Page::BackupRestore: {
             // Backup and restore: the parts as switches (greyed when there's nothing of it: not set up yet,
@@ -9991,7 +10038,8 @@ void CTvMenu::Move(int delta, bool mayWrap)
     if (m_rows.empty()) {
         return;
     }
-    if (m_bResetArmed || m_bProfileDelete || (m_madVrUndo.empty() && !m_strMadVrReset.IsEmpty())) {
+    if (m_bResetArmed || m_bProfileDelete || m_bUpdateArmed || (m_madVrUndo.empty() && !m_strMadVrReset.IsEmpty())) {
+        m_bUpdateArmed = false; // the same for "Install now"
         m_bResetArmed = false; // moved away from a Reset row that was asking: nothing is reset
         m_bProfileDelete = false; // the same for deleting a profile or group
         m_strMadVrReset.Empty(); // (a finished madVR reset keeps its Undo)
@@ -10104,7 +10152,11 @@ bool CTvMenu::AdjustRow(int dir)
         m_nToggleAnimKey = ToggleKey(m_rows[m_nFocus]); // the switch slides to its new side
         m_nToggleAnimStart = GetTickCount64();
     }
-    if (kind == RowKind::SubtitleDelay) {
+    if (kind == RowKind::UpdateRow) {
+        if (m_rows[m_nFocus].toggle >= 0) {
+            DoUpdateAction(m_rows[m_nFocus].data);
+        }
+    } else if (kind == RowKind::SubtitleDelay) {
         CTvTracks::ChangeSubtitleDelay(m_pMainFrame, dir * CTvMode::Get(TvOpt::SubDelayStepMs));
         m_rows[m_nFocus].value = DelayText(m_pMainFrame);
         Render();
@@ -11654,6 +11706,19 @@ void CTvMenu::Activate()
         case RowKind::OpenAbout:
             OpenChild(Page::About, 0);
             break;
+        case RowKind::OpenUpdates:
+            OpenChild(Page::Updates, 0);
+            if (CTvUpdate::Instance().Waiting() && !CTvUpdate::Instance().HasDetails()) {
+                CTvUpdate::Instance().Check(); // found in an earlier run: its size and text again
+            }
+            break;
+        case RowKind::UpdateRow:
+            if (row.toggle >= 0) {
+                m_nToggleAnimKey = ToggleKey(row); // the switch slides to its new side
+                m_nToggleAnimStart = GetTickCount64();
+            }
+            DoUpdateAction(row.data);
+            break;
         case RowKind::BackupPart:
         case RowKind::BackupKeepDevices:
             AdjustRow(+1); // OK switches it like Left / Right
@@ -12521,6 +12586,21 @@ void CTvMenu::OnTick()
             Close();
             return;
         }
+        if (m_page == Page::Updates && !rendered && CTvUpdate::Instance().Revision() != m_nUpdateSeen) {
+            // an answer, or the download went on: the highlight stays on its row
+            const Row was = m_nFocus < static_cast<int>(m_rows.size()) ? m_rows[m_nFocus] : Row();
+            BuildRows();
+            for (int i = 0; i < static_cast<int>(m_rows.size()); i++) {
+                if (m_rows[i].kind == was.kind && m_rows[i].data == was.data) {
+                    m_nFocus = i;
+                }
+            }
+            m_nFocus = std::clamp(m_nFocus, 0, std::max(0, static_cast<int>(m_rows.size()) - 1));
+            ScrollFocusIntoView();
+            m_rowFade.valid = false;
+            Render();
+            rendered = true;
+        }
     }
 
     // Follow window / fullscreen size changes, so the panel stays placed and scaled.
@@ -12933,7 +13013,7 @@ void CTvMenu::Render()
 // settings have one
 bool CTvMenu::PageHasHelp() const
 {
-    if (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::MenuShape || m_page == Page::Backup || m_page == Page::BackupRestore) {
+    if (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::MenuShape || m_page == Page::Backup || m_page == Page::BackupRestore || m_page == Page::Updates) {
         return true;
     }
     return (m_page == Page::MadVR || m_page == Page::Profiles || m_page == Page::Choices) && std::any_of(m_rows.begin(), m_rows.end(), [](const Row& r) { return !r.help.IsEmpty(); });
@@ -13149,7 +13229,7 @@ void CTvMenu::RenderPanel()
     const bool isMain = (m_page == Page::Main || m_page == Page::Options || m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::MenuShape ||
                          m_page == Page::MadVR || m_page == Page::Lav || m_page == Page::Video || m_page == Page::Advanced ||
                          m_page == Page::Quit || m_page == Page::Backup || m_page == Page::BackupFiles || m_page == Page::BackupRestore ||
-                         m_page == Page::About || (m_page == Page::Profiles && m_profileView != ProfileView::Group));
+                         m_page == Page::About || m_page == Page::Updates || m_page == Page::UpdateNotes || (m_page == Page::Profiles && m_profileView != ProfileView::Group));
     const int count = static_cast<int>(m_rows.size());
     // madVR live-adjust strip: just the focused row, small, at the top of the picture
     const bool compact = m_bMadVrCompact && m_page == Page::MadVR && m_nFocus >= 0 && m_nFocus < count;
@@ -13184,10 +13264,10 @@ void CTvMenu::RenderPanel()
     // (two columns, like madVR's HDR page: nearly the full width)
     const int widthPct = compact ? 50 : cols == 2 ? 112 : m_page == Page::Quit ? 30
                          : (m_page == Page::OptionsSection || m_page == Page::MadVR || m_page == Page::Backup || m_page == Page::BackupFiles ||
-                            m_page == Page::BackupRestore || m_page == Page::About || m_page == Page::Profiles) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::MenuShape ? 42 : (isMain ? 44 : 50));
+                            m_page == Page::BackupRestore || m_page == Page::About || m_page == Page::Profiles || m_page == Page::Updates || m_page == Page::UpdateNotes) ? 58 : (m_page == Page::Options) ? 44 : (m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::MenuShape ? 42 : (isMain ? 44 : 50));
     int panelW = std::min(outW - unit, std::max(unit * 12, outW * widthPct / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 120));
     if (!compact && cols == 1 && (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::Lav || m_page == Page::MadVR ||
-                                  m_page == Page::Choices || m_page == Page::About || m_page == Page::Profiles)) {
+                                  m_page == Page::Choices || m_page == Page::About || m_page == Page::Profiles || m_page == Page::Updates)) {
         // Long labels and values (some languages) widen the page so nothing is cut, up to 80 % of the picture:
         // the widest label plus the widest value each option can take. Measured once per page, size and language.
         static intptr_t s_key[5] = {};
@@ -13583,6 +13663,8 @@ void CTvMenu::RenderPanel()
                     : m_page == Page::Advanced ? L"Advanced (mouse)"
                     : m_page == Page::Backup ? L"Backup and restore"
                     : m_page == Page::About ? L"About"
+                    : m_page == Page::Updates ? L"Updates"
+                    : m_page == Page::UpdateNotes ? L"What's new"
                     : m_page == Page::BackupFiles ? L"Restore from a backup"
                     : m_page == Page::BackupRestore ? L"Restore"
                     : m_page == Page::Chapters ? L"Chapters"
@@ -13956,6 +14038,9 @@ void CTvMenu::RenderPanel()
                     canvas.FillRoundPolyAA({ { px - s * 0.577f, py - s }, { px + s * 1.155f, py }, { px - s * 0.577f, py + s } }, s * 0.12f, textColor);
                 }
             }
+            if (row.kind == RowKind::OpenUpdates && !row.value.IsEmpty()) {
+                DrawUpdateMark(canvas, textLeft + fontH * 1.02f, r.top + rowH / 2 + fontH * 0.30f, fontH * 0.34f, focused ? kTextColor : kFocusColor, focused ? kFocusColor : kTextColor);
+            }
             textLeft += iconW;
         }
         if (row.kind == RowKind::KeyRow && i == m_nKeyEditRow) {
@@ -14034,7 +14119,8 @@ void CTvMenu::RenderPanel()
                 row.kind == RowKind::OpenShape || row.kind == RowKind::OpenShapeKeys ||
                 row.kind == RowKind::MadVrOpenSub || row.kind == RowKind::OpenLav || row.kind == RowKind::OpenMadVr ||
                 row.kind == RowKind::OpenVideo || row.kind == RowKind::OpenAdvanced || row.kind == RowKind::OpenBackup ||
-                row.kind == RowKind::OpenAbout || row.kind == RowKind::OpenProfiles ||
+                row.kind == RowKind::OpenAbout || row.kind == RowKind::OpenProfiles || row.kind == RowKind::OpenUpdates ||
+                (row.kind == RowKind::UpdateRow && row.data == UpdNotes) ||
                 (row.kind == RowKind::ProfileRow && (row.data == ProfOpenGroup || row.data == ProfNewGroup || row.data == ProfOpenProfile || row.data == ProfNew ||
                                                      row.data == ProfPage || row.data == ProfPagesDone || row.data == ProfTypeName || row.data == ProfRename ||
                                                      row.data == ProfRunOn || row.data == ProfRunOff || row.data == ProfGroupName)) ||
@@ -14341,7 +14427,7 @@ void CTvMenu::RenderPanel()
         }
     } else if (m_page == Page::Main) {
         hint.Format(TvFmt(L"%s move   %s%s change   OK open   Back return"), kArrowUpDown, kTriLeft, kTriRight);
-    } else if (m_page == Page::About) {
+    } else if (m_page == Page::About || m_page == Page::UpdateNotes) {
         hint.Format(TvFmt(L"%s move   Back return"), kArrowUpDown);
     } else if (m_nListenKey >= 0) {
         hint = L"Press the key to use   Back cancel";
@@ -14360,6 +14446,7 @@ void CTvMenu::RenderPanel()
     } else if (m_nFocus < count && m_rows[m_nFocus].kind == RowKind::MadVrSetting && m_rows[m_nFocus].data2 >= 0) {
         hint.Format(TvFmt(L"%s move   OK on / off   %s%s value   Back return"), kArrowUpDown, kTriLeft, kTriRight);
     } else if (m_page == Page::OptionsSection || m_page == Page::SubStyle || (m_page == Page::MadVR && m_nMadVrSub != MvRoot) ||
+               (m_page == Page::Updates && m_nFocus < count && m_rows[m_nFocus].kind == RowKind::Option) ||
                (m_page == Page::Lav && m_nFocus < count && m_rows[m_nFocus].kind == RowKind::LavSetting)) {
         hint.Format(TvFmt(L"%s move   %s%s change   Back return"), kArrowUpDown, kTriLeft, kTriRight);
     } else {
@@ -14814,6 +14901,7 @@ void CTvMenu::RenderBar(bool preview)
                                                     static_cast<BYTE>(GetBValue(kTextColor) * iconBright)),
                                    iconOpacity);
     const COLORREF fullTextColor = kTextColor;
+    const bool updateWaits = CTvUpdate::Instance().Waiting();
     auto drawButton = [&](const Btn& b, int cx) {
         // everything below draws the icon in kTextColor: this local one is the icon colour for it
         const bool selected = editing ? (b.li == editSelLi) : listSelLi != -3 ? (b.li == listSelLi) : (barRow == 1 && b.id == focusedButton);
@@ -14849,6 +14937,17 @@ void CTvMenu::RenderBar(bool preview)
             RECT rBadge = { static_cast<LONG>(bx - br * 2), static_cast<LONG>(by - br * 2), static_cast<LONG>(bx + br * 2),
                             static_cast<LONG>(by + br * 2) };
             DrawLine(hdc, fontBadge, kTextColor, kIconInfoBadge, rBadge, DT_CENTER);
+        } else if (b.id == BarButton::Settings && updateWaits) {
+            // a new version waits: its mark on the lower right corner, cut cleanly into the icon as the badge above
+            const float bx = cx + cell * 0.19f, by = buttonCy + cell * 0.17f, br = cell * 0.16f; // (the cut-out stays inside the focus circle)
+            GdiFlush();
+            const int sx = std::clamp(static_cast<int>(bx), 0, outW - 1), sy = std::clamp(static_cast<int>(by), 0, barH - 1);
+            const BYTE* px = canvas.Bits() + (static_cast<size_t>(sy) * outW + sx) * 4;
+            const COLORREF behind = RGB(px[2], px[1], px[0]);
+            DrawLine(hdc, fontIcon, kTextColor, b.icon, r, DT_CENTER);
+            GdiFlush();
+            canvas.FillCircleAA(bx, by, br * 1.22f, behind);
+            DrawUpdateMark(canvas, bx, by, br, selected ? fullTextColor : kFocusColor, selected ? kFocusColor : fullTextColor);
         } else if (b.id == BarButton::Stats) {
             // madVR: our own mark, a cube (a pointy-top hexagon in three faces with thin gaps), with
             // "m" on the top face and "V", "R" on the two lower faces, each letter centred in its face
@@ -17328,6 +17427,7 @@ void CTvMenu::RestartPlayer()
     }
     cmd.ReleaseBuffer();
     SetEnvironmentVariableW(L"MPCHC_TV_RESTART", nullptr);
+    CTvUpdate::Instance().SetOnExit(false); // the player is right back: not now
     ForceClose();
     pMF->PostMessage(WM_COMMAND, ID_FILE_EXIT);
 }
@@ -17501,7 +17601,239 @@ void CTvMenu::OnShapeCommand(CMainFrame* pMainFrame, UINT nID)
     }
 }
 
-void CTvMenu::ShowMessage(const CStringW& text, int ms, bool low)
+// Updates --------------------------------------------------------------------------
+// Settings > Updates: check, what was found and what to do with it, and the automatic check (TvUpdate does the work)
+
+void CTvMenu::BuildUpdateRows()
+{
+    CTvUpdate& up = CTvUpdate::Instance();
+    m_nUpdateSeen = up.Revision();
+    auto action = [this](UpdateAction what, LPCWSTR text, LPCWSTR help, const CStringW& value = L"") {
+        Row r;
+        r.kind = RowKind::UpdateRow;
+        r.data = what;
+        r.text = text;
+        r.help = help;
+        r.value = value;
+        m_rows.push_back(r);
+    };
+    auto heading = [this](const CStringW& text) {
+        Row h;
+        h.kind = RowKind::Heading;
+        h.text = text;
+        m_rows.push_back(h);
+    };
+    // both versions, to compare: only read
+    auto info = [this](LPCWSTR text, const CStringW& value) {
+        Row r;
+        r.kind = RowKind::Info;
+        r.text = text;
+        r.value = value;
+        m_rows.push_back(r);
+    };
+    const CStringW newest = up.Newest();
+    info(L"Your version", CTvUpdate::OwnVersion());
+    info(L"Newest version on GitHub", !newest.IsEmpty() ? newest : CStringW(TvText(up.GetState() == CTvUpdate::State::Failed ? L"Unknown" : L"Not checked yet")));
+    const CStringW found = up.Version();
+    CStringW state, help = TvText(L"Asks GitHub for the newest version. It only sends the version of this player");
+    if (!found.IsEmpty()) {
+        state.Format(TvFmt(L"MPC-HC TV %s is available"), found.GetString());
+    }
+    switch (up.GetState()) {
+        case CTvUpdate::State::Checking: state = TvText(L"Checking..."); break;
+        case CTvUpdate::State::Current: state = TvText(L"This is the newest version"); break;
+        case CTvUpdate::State::Failed: state = TvText(L"No answer from GitHub"); break;
+        default: break;
+    }
+    if (const CStringW last = up.LastCheck(); !last.IsEmpty()) {
+        CStringW when;
+        when.Format(TvFmt(L"Last checked: %s"), last.GetString());
+        help = when + L"   " + kMidDot + L"   " + help;
+    }
+    action(UpdCheck, L"Check for updates", help, state);
+
+    if (!found.IsEmpty()) {
+        heading(L"New version");
+        CStringW size;
+        if (up.HasDetails()) {
+            size.Format(L"%.1f MB", up.Size() / 1048576.0);
+        }
+        if (!CTvUpdate::IsInstalled()) {
+            action(UpdPage, L"Open the download page", L"This is a portable copy: load the new zip there and unpack it over this one");
+        } else {
+            switch (up.GetLoad()) {
+                case CTvUpdate::Load::Loading:
+                    state.Format(L"%d %%", up.Percent());
+                    action(UpdDownload, L"Downloading", L"OK stops it. You can leave this page, it goes on", state);
+                    break;
+                case CTvUpdate::Load::Ready:
+                    action(UpdDownload, m_bUpdateArmed ? L"Press OK again: the player closes and the update starts" : L"Install now",
+                           L"Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay");
+                    break;
+                case CTvUpdate::Load::Installing:
+                    action(UpdDownload, L"Waiting for Windows' permission...", L"Say yes to Windows' question on the screen");
+                    break;
+                default:
+                    action(UpdDownload, L"Download", L"Loads the installer from GitHub and checks it. Nothing is installed yet",
+                           up.GetLoad() == CTvUpdate::Load::Failed ? CStringW(TvText(L"The download failed")) : size);
+                    break;
+            }
+            action(UpdOnExit, L"Install when the player closes", L"Downloads it now, and starts the installer once you close the player");
+            m_rows.back().toggle = up.OnExit() ? 1 : 0;
+        }
+        if (up.HasDetails()) {
+            action(UpdNotes, L"What's new", L"The changes in this version (in English)");
+        }
+        action(UpdSkip, L"Skip this version", L"No mark and no notice until there is a newer one");
+        m_rows.back().toggle = up.IsSkipped() ? 1 : 0;
+    }
+
+    heading(L"Automatic");
+    for (const TvOpt opt : kUpdateOptions) {
+        Row r;
+        r.kind = RowKind::Option;
+        r.text = CTvMode::Label(opt);
+        r.value.Format(L"%s  %s  %s", kTriLeft, CTvMode::ValueText(opt).GetString(), kTriRight);
+        r.data = static_cast<int>(opt);
+        r.help = OptionHelp(opt);
+        if (CTvMode::IsOnOff(opt)) {
+            r.toggle = CTvMode::Get(opt) != 0 ? 1 : 0;
+        }
+        r.faded = opt != TvOpt::UpdateCheck && !CTvMode::IsOn(TvOpt::UpdateCheck);
+        m_rows.push_back(r);
+    }
+}
+
+// The release's text, broken to the page's width (as RenderPanel has it); only read, like About
+void CTvMenu::BuildUpdateNotes()
+{
+    const RECT out = GetOutputRect(m_pOsd);
+    const int outW = out.right - out.left, outH = out.bottom - out.top;
+    const int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct))), pad = unit / 3;
+    const int width = std::min(outW - unit, std::max(unit * 12, outW * 58 / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 120)) - pad * 5;
+    HFONT font = MakeFont(unit * 52 / 100, FW_NORMAL);
+    HDC hdc = CreateCompatibleDC(nullptr);
+    const RawText raw(true);
+    auto add = [this](const CStringW& text, bool heading) {
+        Row r;
+        r.kind = heading ? RowKind::Heading : RowKind::Info;
+        r.text = text;
+        m_rows.push_back(r);
+    };
+    for (const CTvUpdate::NoteLine& note : CTvUpdate::Instance().Notes()) {
+        if (note.heading) {
+            add(note.text, true);
+            continue;
+        }
+        const CStringW first = note.bullet ? L"\x2022  " : L"", next = note.bullet ? L"    " : L"";
+        CStringW line = first;
+        int from = 0;
+        for (CStringW word = note.text.Tokenize(L" ", from); !word.IsEmpty(); word = note.text.Tokenize(L" ", from)) {
+            const CStringW longer = line == first || line == next ? line + word : line + L" " + word;
+            if (line != first && line != next && TextWidth(hdc, font, longer) > width) {
+                add(line, false);
+                line = next + word;
+            } else {
+                line = longer;
+            }
+        }
+        add(line, false);
+    }
+    SelectObject(hdc, GetStockObject(SYSTEM_FONT));
+    DeleteDC(hdc);
+    ReleaseFont(font);
+    if (m_rows.empty()) {
+        add(TvText(L"Nothing to show"), false);
+    }
+}
+
+void CTvMenu::DoUpdateAction(int action)
+{
+    CTvUpdate& up = CTvUpdate::Instance();
+    const bool armed = m_bUpdateArmed;
+    m_bUpdateArmed = false;
+    switch (action) {
+        case UpdCheck:
+            up.Check();
+            break;
+        case UpdDownload:
+            if (up.GetLoad() == CTvUpdate::Load::Loading) {
+                up.CancelDownload();
+            } else if (up.GetLoad() == CTvUpdate::Load::Ready) {
+                if (armed) {
+                    up.Install();
+                } else {
+                    m_bUpdateArmed = true;
+                }
+            } else if (up.HasDetails()) {
+                up.Download();
+            } else {
+                up.Check(); // found in an earlier run: where it is has to be asked first
+            }
+            break;
+        case UpdOnExit:
+            up.SetOnExit(!up.OnExit());
+            break;
+        case UpdNotes:
+            ShowPage(Page::UpdateNotes, 0);
+            m_parent = Page::Main;
+            return;
+        case UpdSkip:
+            up.Skip(!up.IsSkipped());
+            break;
+        case UpdPage:
+            ShellExecuteW(nullptr, L"open", DOWNLOAD_URL, nullptr, nullptr, SW_SHOWNORMAL);
+            break;
+    }
+    BuildRows();
+    m_nFocus = std::clamp(m_nFocus, 0, std::max(0, static_cast<int>(m_rows.size()) - 1));
+    ScrollFocusIntoView();
+    Render();
+}
+
+bool CTvMenu::ShowUpdateNotice(const CStringW& version, bool whilePlaying)
+{
+    CMainFrame* pMF = AfxGetMainFrame();
+    if (!pMF || !AfxGetAppSettings().bTvMode) {
+        return false;
+    }
+    // Only in peace: with a film playing, or without one, for a few seconds (not between two files), nothing else showing
+    const int state = static_cast<int>(pMF->GetLoadState());
+    const bool quiet = !m_bOpen && !m_nStartInfoTimer && !m_hbmMessage;
+    if (state != m_nNoticeState || !quiet) {
+        m_nNoticeState = state;
+        m_nNoticeSince = GetTickCount64();
+        return false;
+    }
+    const bool film = pMF->GetLoadState() == MLS::LOADED;
+    if (GetTickCount64() - m_nNoticeSince < 3000 || (film ? !whilePlaying : pMF->GetLoadState() != MLS::CLOSED)) {
+        return false;
+    }
+    m_pMainFrame = pMF;
+    CStringW text;
+    text.Format(TvFmt(L"MPC-HC TV %s is available"), version.GetString());
+    ShowMessage(text + L"   " + kMidDot + L"   " + TvText(L"Settings") + L" > " + TvText(L"Updates"), 8000, false, L"\xE896");
+    return m_hbmMessage != nullptr;
+}
+
+void CTvMenu::CloseForUpdate()
+{
+    CMainFrame* pMF = AfxGetMainFrame();
+    ForceClose();
+    if (pMF) {
+        pMF->PostMessage(WM_COMMAND, ID_FILE_EXIT);
+    }
+}
+
+void CTvMenu::UpdateRefused()
+{
+    if (CMainFrame* pMF = AfxGetMainFrame()) {
+        m_pMainFrame = pMF;
+        ShowMessage(TvText(L"The update was not installed"), 5000);
+    }
+}
+
+void CTvMenu::ShowMessage(const CStringW& text, int ms, bool low, LPCWSTR icon)
 {
     if (!ChooseOverlay() || !m_pOsd) {
         return;
@@ -17525,7 +17857,8 @@ void CTvMenu::ShowMessage(const CStringW& text, int ms, bool low)
         unit = std::max(8, static_cast<int>(static_cast<LONGLONG>(unit) * outW * 94 / 100 / (textW + unit * 2))); // a long text with large menus: smaller
         font = MakeFont(unit * 52 / 100, FW_NORMAL);
     }
-    const int w = std::min(textW + unit * 2, outW), h = unit * 14 / 10;
+    const int iconW = icon ? unit : 0;
+    const int w = std::min(textW + unit * 2 + iconW, outW), h = unit * 14 / 10;
     CDibCanvas canvas(w, h);
     if (!canvas.IsValid()) {
         return;
@@ -17534,8 +17867,12 @@ void CTvMenu::ShowMessage(const CStringW& text, int ms, bool low)
     SetBkMode(canvas.DC(), TRANSPARENT);
     FillSolid(canvas.DC(), all, kPanelColor);
     HGDIOBJ old = SelectObject(canvas.DC(), font);
-    RECT rText = { unit / 2, 0, w - unit / 2, h };
+    RECT rText = { unit / 2 + iconW, 0, w - unit / 2, h };
     DrawLine(canvas.DC(), font, kTextColor, text, rText, DT_CENTER);
+    if (icon) {
+        RECT rIcon = { unit * 7 / 10, 0, unit * 7 / 10 + iconW, h };
+        DrawLine(canvas.DC(), MakeFont(unit * 66 / 100, FW_NORMAL, L"Segoe MDL2 Assets"), CTvMode::Accent(), icon, rIcon, DT_LEFT);
+    }
     SelectObject(canvas.DC(), old);
     canvas.ApplyRoundedAlpha(unit / 3, kPanelAlpha, 255);
     HBITMAP hbm = canvas.Detach();
@@ -17543,6 +17880,7 @@ void CTvMenu::ShowMessage(const CStringW& text, int ms, bool low)
     m_hbmMessage = hbm;
     m_messageSize = { w, h };
     m_bMessageLow = low;
+    m_bMessageCorner = icon != nullptr;
     PlaceMessage();
     if (before) {
         DeleteObject(before);
@@ -17563,7 +17901,8 @@ void CTvMenu::PlaceMessage()
     const int outW = out.right - out.left, outH = out.bottom - out.top, h = m_messageSize.cy;
     const bool menu = m_bOpen && m_page != Page::Bar && m_page != Page::MiniSeek && m_page != Page::Pause && m_page != Page::NextUp;
     const int y = !m_bMessageLow ? outH * 4 / 100 : menu ? outH - h - outH * 2 / 100 : std::min(outH * 70 / 100, outH - BarHeightAt(outH) - outH * 2 / 100 - h);
-    m_pOsd->OsdSetBitmap(kMessageOsdName, m_hbmMessage, nullptr, 0, (outW - m_messageSize.cx) / 2, std::max(0, y), false, kZOrder + 2, 0,
+    const int x = m_bMessageCorner ? std::max(0, static_cast<int>(outW - m_messageSize.cx) - outW * 2 / 100) : (outW - m_messageSize.cx) / 2;
+    m_pOsd->OsdSetBitmap(kMessageOsdName, m_hbmMessage, nullptr, 0, x, std::max(0, y), false, kZOrder + 2, 0,
                          BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
 }
 

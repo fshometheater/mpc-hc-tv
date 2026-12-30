@@ -304,8 +304,8 @@ Name: videofiles;         Description: "Open video files with MPC-HC TV (Windows
 Name: tv_recommended;          Description: "Apply recommended TV settings (overrides some player settings to work best with TV Mode)";       GroupDescription: "TV Mode:"; Check: not SettingsExist()
 Name: tv_recommended_existing; Description: "Apply recommended TV settings (overrides some of your current settings to work best with TV Mode)"; GroupDescription: "TV Mode:"; Check: SettingsExist()
 ; TV MODE: the update check (fshometheater/mpc-hc-tv), instead of MPC-HC's question on the first start. Off by
-; default; unticked leaves the current setting alone (never set = off), Options > Miscellaneous changes it later.
-Name: tv_updates;              Description: "Check for MPC-HC TV updates automatically (once a week)";                                         GroupDescription: "TV Mode:"; Flags: unchecked
+; default; unticked leaves the current settings alone (never set = off), Settings > Updates in TV Mode changes them later.
+Name: tv_updates;              Description: "Tell me when a new version of MPC-HC TV is available (checks once a week)";                                         GroupDescription: "TV Mode:"; Flags: unchecked
 ; TV MODE: clock format of TV Mode (bar clock, "Ends at", pause screen). Unticked leaves it alone (Windows' format).
 Name: tv_clock24;              Description: "Use a 24-hour clock in TV Mode (otherwise Windows' time format)";                               GroupDescription: "TV Mode:"; Flags: unchecked
 
@@ -362,6 +362,8 @@ Name: {group}\{cm:UninstallProgram,{#display_name}}; Filename: {uninstallexe};  
 
 [Run]
 Filename: {app}\{#mpchc_exe};                    Description: {cm:LaunchProgram,{#display_name}}; WorkingDir: {app}; Flags: nowait postinstall skipifsilent unchecked
+; TV MODE: after an update from the player's own page, as the user and not with the installer's rights
+Filename: {app}\{#mpchc_exe}; WorkingDir: {app}; Flags: nowait runasoriginaluser; Check: RestartAfterTvUpdate
 ; TV MODE: Windows' own page for the default programs (Windows 11 opens it on this player)
 Filename: "ms-settings:defaultapps?registeredAppMachine={#default_apps_name}"; Description: "Choose MPC-HC TV for video files in Windows' settings"; Flags: shellexec nowait postinstall skipifsilent runasoriginaluser; Tasks: videofiles; MinVersion: 10.0
 
@@ -606,12 +608,25 @@ begin
 end;
 
 
+// TV MODE: /TVUPDATE=1, from the player's Settings > Updates; /TVRESTART=1: and start the player again
+function IsTvUpdate(): Boolean;
+begin
+  Result := ExpandConstant('{param:TVUPDATE|0}') = '1';
+end;
+
+function RestartAfterTvUpdate(): Boolean;
+begin
+  Result := IsTvUpdate() and (ExpandConstant('{param:TVRESTART|0}') = '1');
+end;
+
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   iLanguage: Integer;
   iResult: Integer;
 begin
-  if CurStep = ssPostInstall then begin
+  // TV MODE: started by the player's own update page: the files only, every setting stays as it is
+  if (CurStep = ssPostInstall) and not IsTvUpdate() then begin
     if IsTaskSelected('reset_settings') then begin
       CleanUpSettingsAndFiles();
       RegWriteStringValue(HKCU, 'Software\MPC-HC\MPC-HC', 'ExePath', ExpandConstant('{app}\{#mpchc_exe}'));
@@ -641,12 +656,16 @@ begin
         RegWriteDWordValue(HKCU, 'Software\MPC-HC\MPC-HC\TvMode', 'ClockFormat', 1);
     end;
 
-    // TV MODE: turn the update check on (Settings\UpdaterAutoCheck = 1, as Options > Miscellaneous)
+    // TV MODE: the update check with its notice, also while a film plays (Settings > Updates: UpdaterAutoCheck = 1, UpdateNotice = 2)
     if IsTaskSelected('tv_updates') then begin
-      if FileExists(ExpandConstant('{app}\{#mpchc_ini}')) then
-        SetIniInt('Settings', 'UpdaterAutoCheck', 1, ExpandConstant('{app}\{#mpchc_ini}'))
-      else
+      if FileExists(ExpandConstant('{app}\{#mpchc_ini}')) then begin
+        SetIniInt('Settings', 'UpdaterAutoCheck', 1, ExpandConstant('{app}\{#mpchc_ini}'));
+        SetIniInt('TvMode', 'UpdateNotice', 2, ExpandConstant('{app}\{#mpchc_ini}'));
+      end
+      else begin
         RegWriteDWordValue(HKCU, 'Software\MPC-HC\MPC-HC\Settings', 'UpdaterAutoCheck', 1);
+        RegWriteDWordValue(HKCU, 'Software\MPC-HC\MPC-HC\TvMode', 'UpdateNotice', 2);
+      end;
     end;
 
     // TV MODE: register the video formats (the player does it and exits without a window)

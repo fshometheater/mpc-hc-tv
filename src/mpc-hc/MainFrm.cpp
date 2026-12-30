@@ -28,6 +28,7 @@
 #include "TvMode.h" // TV MODE
 #include "TvPrivacy.h" // TV MODE
 #include "TvMediaServer.h" // TV MODE
+#include "TvUpdate.h" // TV MODE
 #include "TvTracks.h" // TV MODE
 
 #include "GraphThread.h"
@@ -1101,6 +1102,7 @@ void CMainFrame::OnDestroy()
 {
     CrashReporter::LogEvent(CrashEvent::Destroy);
     CTvMediaServer::Instance().Shutdown(); // TV MODE: the media server's "stopped" report goes out first
+    CTvUpdate::Instance().AtExit(); // TV MODE: "Install when the player closes"
     WTSUnRegisterSessionNotification();
     ShowTrayIcon(false);
     m_dropTarget.Revoke();

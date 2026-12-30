@@ -298,7 +298,7 @@ namespace
     const LPCWSTR kHoldNames[] = { L"Off", L"Slowest", L"Slower", L"Normal", L"Faster", L"Fastest" };
     const LPCWSTR kBarOpensNames[] = { L"Play button", L"Seek line", L"Settings" };
     const LPCWSTR kMouseShowNames[] = { L"Off", L"Right away", L"At the bottom" };
-    const LPCWSTR kSeekShowNames[] = { L"Control bar", L"Time only", L"Nothing" };
+    const LPCWSTR kSeekShowNames[] = { L"Control bar", L"Time only", L"Nothing", L"Control bar (seek only)" };
     const LPCWSTR kSeekModeNames[] = { L"After a short pause", L"Right away", L"After OK" }; // 2: the preview waits for OK (Back cancels)
     const LPCWSTR kHoldOkNames[] = { L"Off", L"Opens Info", L"Opens Settings" };
     const LPCWSTR kBackActionNames[] = { L"Opens the power menu", L"Exits fullscreen", L"Exits the player" };
@@ -334,6 +334,10 @@ namespace
                 return pick(kMouseShowNames, _countof(kMouseShowNames));
             case TvOpt::ShowOnSeek:
                 return pick(kSeekShowNames, _countof(kSeekShowNames));
+            case TvOpt::SeekThumbSmooth:
+                return v == 0 ? L"Low" : v == 2 ? L"High" : L"Normal";
+            case TvOpt::SeekThumbGpu:
+                return v ? L"Graphics card" : L"Processor";
             case TvOpt::SeekMode:
                 return pick(kSeekModeNames, _countof(kSeekModeNames));
             case TvOpt::HoldOk:
@@ -568,7 +572,7 @@ namespace
             { _T("ShowControlsOnStart"), L"Show controls when playback starts", Fmt::OnOff, 1, { 0, 1 } },
             { _T("ShowControlsOnPause"), L"Show controls when paused", Fmt::OnOff, 1, { 0, 1 } },
             // Was On/Off ("ShowControlsOnSeek"); now three choices under a new key.
-            { _T("SeekDisplay"), L"When seeking, show", Fmt::Named, 0, Range(0, _countof(kSeekShowNames) - 1, 1) },
+            { _T("SeekDisplay"), L"When seeking, show", Fmt::Named, 0, { 0, 3, 1, 2 } },
             { _T("ShowControlsOnMouse"), L"Show controls on mouse move", Fmt::Named, 1, Range(0, _countof(kMouseShowNames) - 1, 1) },
             { _T("StatsButton"), L"madVR stats button (Ctrl+J)", Fmt::OnOff, 0, { 0, 1 } },
             { _T("VideoInfoButton"), L"Video info button", Fmt::OnOff, 1, { 0, 1 } },
@@ -679,6 +683,11 @@ namespace
             { _T("PauseCardBar"), L"Show the pause card above the bar", Fmt::OnOff, 0, { 0, 1 } },
             { _T("PauseOneCard"), L"One card at a time", Fmt::OnOff, 0, { 0, 1 } },
             { _T("SeekCardPlace"), L"Position", Fmt::Named, CardPlace { true, 1, false }.Value(), Range(0, CardPlace::kCount - 2, 2) }, // the narrow ones
+            { _T("SeekThumb"), L"Preview picture", Fmt::OnOff, 0, { 0, 1 } },
+            { _T("SeekThumbSize"), L"Size", Fmt::Percent, 20, Range(1, 30, 1) },
+            { _T("SeekThumbOpacity"), L"Opacity", Fmt::Percent, 80, Range(10, 100, 5) },
+            { _T("SeekThumbSmooth"), L"Smoothness", Fmt::Named, 1, { 0, 1, 2 } },
+            { _T("SeekThumbGpu"), L"Decoder", Fmt::Named, 0, { 0, 1 } },
             // MPC-HC's jump distances (no key: Options > Tweaks values, live); defaults = MPC-HC's
             { nullptr, L"Small jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_1, { 500, 1000, 2000, 3000, 5000, 10000 } },
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },

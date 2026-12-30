@@ -29,6 +29,7 @@
 #include "TvShape.h"
 #include "TvMediaServer.h"
 #include "TvMode.h"
+#include "TvThumbs.h"
 
 // Info > Scopes (waveform, tone curve; TvScopes.cpp) is held back from tv-mode for now: 0 = no Scopes
 // tab and nothing measured. Work on it continues on the feature/tv-scopes branch, where this is 1.
@@ -652,6 +653,7 @@ private:
     POINT m_subCacheOrigin = {}; // X and Y count from here in the video window
     float m_subCacheFade = -1.0f;
     void RenderMiniSeek();
+    bool SeekOnly() const;               // it is the bar's seek line without the buttons (ShowOnSeek), not the time box
     HBITMAP DrawSeekCard(int outH, REFERENCE_TIME target, REFERENCE_TIME delta, float fade, SIZE& size, int& unit);
     void RemoveOsd();
 
@@ -737,6 +739,36 @@ private:
     SIZE m_nextBarOut = {};
     RECT m_rcNextBar = {};
     HBITMAP m_hbmNextBar = nullptr;
+    // The picture of the film at the seek target (option), above the bar or next to the time box: its own OSD element
+    void UpdateThumb();
+    bool OnThumbPage() const;            // its options (Seeking > Preview picture): it shows there, live
+    int m_nThumbRow = 0, m_nThumbFrom = 0; // where that page was opened: the row and the section
+    REFERENCE_TIME m_rtThumbLive = -1;   // the place it shows there
+    int m_nThumbOpacity = 0;             // as drawn
+    int m_nThumbOutW = 0;                // the output's width it was asked for
+    bool ThumbPageHasRoom() const;       // the picture fits between that page and the bar
+    SIZE m_thumbSize = {}, m_thumbDrawn = {};
+    void EndThumb();
+    std::shared_ptr<const CTvThumbs::Picture> m_thumb; // what is drawn
+    HBITMAP m_hbmThumb = nullptr;
+    // Where it is drawn: with the menus, but always in madVR while that sends HDR to the display. There the film and the
+    // picture are the same signal; a window of ours is limited to Windows' SDR brightness
+    CComPtr<IMadVROsdServices> ThumbOsd(bool hdrSignal);
+    CComPtr<IMadVROsdServices> m_pThumbOsd; // the one it was drawn in
+    CComPtr<CTvShapeOsd> m_pThumbShapeOsd;
+    RECT m_rcStartInfo = {};             // the place of the info / pause card, without the picture
+    float m_fThumb = 0.0f;               // its fade
+    float m_fThumbDrawn = -1.0f;
+    ULONGLONG m_nThumbAt = 0;            // the last step of its fade
+    REFERENCE_TIME m_rtThumb = -1;       // the place asked for last
+    POINT m_ptThumb = {};                // its lower edge's centre
+    POINT m_ptThumbShown = {};
+    RECT m_rcThumb = {};                 // where it is, while it is wanted: the pause card goes above it
+    bool ThumbMeetsCard() const;         // it is under or over the card's place
+    bool m_bCardOverThumb = false;       // the card was drawn above it
+    int m_nStartInfoPad = 0;             // the room around the card
+    int m_nThumbX = 0;                   // the seek target on the bar
+    bool m_bThumbWarm = false;           // the file was opened for it when the bar came up
     void BarOk();                        // OK on the bar (seek row / focused button)
     void ReleaseOk();                    // OK let go: the press that was waiting to see if it's a hold
     bool m_bOkPending = false;           // OK pressed on the bar, not yet let go or held long enough

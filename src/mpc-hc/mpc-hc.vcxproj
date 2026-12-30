@@ -259,6 +259,7 @@ if not exist "$(OutDir)LAVFilters" if exist "$(SolutionDir)bin\mpc-hc_x86\LAVFil
     <ClCompile Include="TvTracks.cpp" />
     <ClCompile Include="TvMode.cpp" />
     <ClCompile Include="TvInfo.cpp" />
+    <ClCompile Include="TvThumbs.cpp" />
     <ClCompile Include="TvMadVrVersion.cpp" />
     <ClCompile Include="TvAbout.cpp" />
     <ClCompile Include="TvUpdate.cpp" />
@@ -502,6 +503,7 @@ if not exist "$(OutDir)LAVFilters" if exist "$(SolutionDir)bin\mpc-hc_x86\LAVFil
     <ClInclude Include="TvTracks.h" />
     <ClInclude Include="TvMode.h" />
     <ClInclude Include="TvInfo.h" />
+    <ClInclude Include="TvThumbs.h" />
     <ClInclude Include="TvMadVrVersion.h" />
     <ClInclude Include="TvAbout.h" />
     <ClInclude Include="TvUpdate.h" />

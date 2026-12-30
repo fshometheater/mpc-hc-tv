@@ -736,6 +736,8 @@ private:
     int m_nThumbRow = 0, m_nThumbFrom = 0; // where that page was opened: the row and the section
     REFERENCE_TIME m_rtThumbLive = -1;   // the place it shows there
     int m_nThumbOpacity = 0;             // as drawn
+    int m_nThumbOutW = 0;                // the output's width it was asked for
+    bool ThumbPageHasRoom() const;       // the picture fits between that page and the bar
     SIZE m_thumbSize = {}, m_thumbDrawn = {};
     void EndThumb();
     std::shared_ptr<const CTvThumbs::Picture> m_thumb; // what is drawn

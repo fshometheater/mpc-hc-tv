@@ -15181,7 +15181,7 @@ void CTvMenu::UpdateBarPreview()
     for (TvOpt o : barOptions) {
         wantBar = wantBar || opt == static_cast<int>(o);
     }
-    wantBar = (wantBar || OnThumbPage()) && m_bOpen;
+    wantBar = (wantBar || (OnThumbPage() && ThumbPageHasRoom())) && m_bOpen;
     const bool wantSub = m_bOpen && (OnSubStylePage() || subPicker); // sample subtitle for the whole page
 
     // Fades in when wanted and out when not (OnTick steps m_fPreviewFade towards the target)
@@ -16630,7 +16630,7 @@ POINT CTvMenu::CardMove::Step(POINT target)
     const float ms = 260.0f * CTvMode::AnimScale();
     if (!valid || ms <= 0.0f) {
         since = 0;
-    } else if (std::abs(target.y - to.y) > 2) {
+    } else if (std::abs(target.y - to.y) > 2 || std::abs(target.x - to.x) > 100) {
         from = at;
         since = now;
     } // (else still or nearly the same place: its texts have another width)
@@ -17021,6 +17021,13 @@ bool CTvMenu::OnThumbPage() const
     return (m_page == Page::OptionsSection || (m_page == Page::Choices && m_choicePage == Page::OptionsSection)) && m_nSection == static_cast<int>(kThumbSection);
 }
 
+bool CTvMenu::ThumbPageHasRoom() const
+{
+    const int outW = m_outRect.right - m_outRect.left, outH = m_outRect.bottom - m_outRect.top;
+    const int h = outW * CTvMode::Get(TvOpt::SeekThumbSize) / 100 * 9 / 16; // (about: most films are wider)
+    return !CTvMode::IsOn(TvOpt::SeekThumb) || outH - BarHeightAt(outH) - outH / 90 - h > m_elemRect.bottom;
+}
+
 // The picture at the seek target: asked for as the target moves, drawn when it has come (the last one stays until then)
 void CTvMenu::UpdateThumb()
 {
@@ -17035,8 +17042,10 @@ void CTvMenu::UpdateThumb()
     }
     const REFERENCE_TIME at = !can ? -1 : live ? m_rtThumbLive : m_rtPreview >= 0 ? m_rtPreview : bar ? m_rtHover : -1;
     const ULONGLONG now = GetTickCount64();
-    if (can && (at >= 0 ? at != m_rtThumb : !m_bThumbWarm)) {
-        const RECT out = GetOutputRect(m_pOsd);
+    const RECT outNow = can ? GetOutputRect(m_pOsd) : RECT {};
+    if (can && (at >= 0 ? at != m_rtThumb || outNow.right - outNow.left != m_nThumbOutW : !m_bThumbWarm)) {
+        const RECT& out = outNow;
+        m_nThumbOutW = out.right - out.left;
         const CStringW path = pMF->lastOpenFile;
         m_bThumbWarm = true; // the bar came up: the file is opened now, so that the first picture is there at once
         if (CTvThumbs::CanShow(path)) {
@@ -17080,7 +17089,8 @@ void CTvMenu::UpdateThumb()
         const int centre = live ? outW / 2 : bar ? m_nThumbX : (m_elemRect.left + m_elemRect.right) / 2;
         m_thumbSize = { w, h };
         m_ptThumb.x = std::clamp(centre - w / 2, margin, std::max(margin, outW - margin - w));
-        m_ptThumb.y = (live ? outH - BarHeightAt(outH) : m_elemRect.top) - gap - h;
+        // (its own page without room above the bar, with that moved up: at the bottom, and no bar)
+        m_ptThumb.y = (!live ? m_elemRect.top : ThumbPageHasRoom() ? outH - BarHeightAt(outH) : outH - gap) - gap - h;
         if (m_ptThumb.y < 0) { // a time box at the top: below it
             m_ptThumb.y = bar ? 0 : m_elemRect.bottom + gap;
         }
@@ -18081,7 +18091,13 @@ bool CTvMenu::RenderStartInfo(float fade)
     m_nStartInfoPad = pad;
     m_bCardOverThumb = ThumbMeetsCard();
     if (m_bCardOverThumb) {
-        at.y = std::max<LONG>(0, m_rcThumb.top - pad - box.cy);
+        if (m_rcThumb.top - pad - box.cy >= 0) {
+            at.y = m_rcThumb.top - pad - box.cy;
+        } else if (m_rcThumb.right + pad + box.cx <= outW) { // no room above it (the bar moved up): beside it
+            at.x = m_rcThumb.right + pad;
+        } else {
+            at.x = std::max<LONG>(0, m_rcThumb.left - pad - box.cx);
+        }
     }
     at = m_moveStartInfo.Step(at);
     m_pOsd->OsdSetBitmap(kStartInfoOsdName, hbm, nullptr, 0, at.x, at.y, false, kZOrder - 3, 0, BITMAP_USER_INTERFACE,

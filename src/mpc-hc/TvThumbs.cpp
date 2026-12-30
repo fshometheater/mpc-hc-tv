@@ -154,13 +154,23 @@ namespace
         return !out.empty();
     }
 
-    // Adds what the film's current frame shows of madVR's processing. True: it is noticeably another look now
-    bool LearnLook(IUnknown* madVr, CTvThumbs::Look& look)
+    // Adds what the film's current frame shows of madVR's processing. changed: it is noticeably another look now. False:
+    // nothing learned, the film went on to another picture in the meantime (a cut, a jump)
+    bool LearnLook(IUnknown* madVr, CTvThumbs::Look& look, bool& changed)
     {
+        changed = false;
         CComQIPtr<IMadVRFrameGrabber> grabber = madVr;
-        std::vector<BYTE> before, after;
-        if (!grabber || !Grab(grabber, FLAGS_NO_HDR_SDR_CONVERSION, before) || !Grab(grabber, FLAGS_APPLY_CALIBRATION, after) || before.size() != after.size()) {
+        std::vector<BYTE> before, after, again;
+        if (!grabber || !Grab(grabber, FLAGS_NO_HDR_SDR_CONVERSION, before) || !Grab(grabber, FLAGS_APPLY_CALIBRATION, after) ||
+                !Grab(grabber, FLAGS_NO_HDR_SDR_CONVERSION, again) || before.size() != after.size() || before.size() != again.size()) {
             return false;
+        }
+        UINT64 moved = 0;
+        for (size_t i = 0; i < before.size(); i++) {
+            moved += std::abs(before[i] - again[i]);
+        }
+        if (moved > before.size() * 4) {
+            return false; // on average more than 4 of 255
         }
         float sum[256] = {};
         int count[256] = {};
@@ -175,6 +185,7 @@ namespace
             if (count[c] < 16) {
                 continue;
             }
+            // (pixels that moved a little are in there too)
             blocks.push_back({ sum[c], static_cast<double>(count[c]), c, c });
             while (blocks.size() > 1 && blocks[blocks.size() - 2].sum / blocks[blocks.size() - 2].count > blocks.back().sum / blocks.back().count) {
                 const Block b = blocks.back();
@@ -185,7 +196,7 @@ namespace
             }
         }
         if (blocks.empty() || (blocks.back().last >= 100 && blocks.back().sum / blocks.back().count < 1e-3)) {
-            return false; // bright before and black after: not what is on the screen (madVR has no such picture with HDR output)
+            return true; // bright before and black after: not what is on the screen (madVR has no such picture with HDR output)
         }
         float change = 0.0f;
         int seen = 0;
@@ -205,7 +216,8 @@ namespace
                 look[c] = y;
             }
         }
-        return (seen == 0 && news) || (seen > 0 && change / seen > 0.12f);
+        changed = (seen == 0 && news) || (seen > 0 && change / seen > 0.12f);
+        return true;
     }
 
     // The whole curve: the values not seen follow the plain conversion, moved to fit their neighbors
@@ -1056,13 +1068,15 @@ void CTvThumbs::Run()
                 }
             }
             if (display.madVr && !display.pq && (lookAt == 0 || GetTickCount64() - lookAt > kLookMs)) {
-                if (LearnLook(display.madVr, look)) {
+                bool changed = false;
+                const bool learned = LearnLook(display.madVr, look, changed);
+                if (changed) {
                     std::lock_guard<std::mutex> lock(m_lock);
                     for (auto& p : m_cache) {
                         p->to = p->from - 1; // made anew when asked for; until then the last one stays on the screen
                     }
                 }
-                lookAt = GetTickCount64();
+                lookAt = GetTickCount64() - (learned ? 0 : kLookMs - 300); // else again soon
             }
             display.madVr.Release();
             reader->sink->SetLook(look, display.gamut, display.pq);

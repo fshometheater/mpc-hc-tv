@@ -1088,6 +1088,12 @@ private:
     float m_fFade = 0.0f;          // current opacity factor 0..1
     float m_fPreviewFade = 0.0f;   // bar preview under TV options: its own fade 0..1
     float m_fPreviewTarget = 0.0f;
+    // Sample of the pause card, shown while "Show the pause card above the bar" is focused
+    void UpdateCardSample();
+    HBITMAP m_hbmCardSample = nullptr;
+    float m_fCardSample = 0.0f, m_fCardSampleTarget = 0.0f; // its own fade 0..1
+    int m_nCardSampleFrom = 0, m_nCardSampleTo = INT_MIN, m_nCardSampleY = 0; // it glides when the option changes
+    ULONGLONG m_nCardSampleAt = 0;
     // Show / hide motion: pixels still to travel for the current fade (eased; 0 when fully shown)
     int SlideOffset(int distance) const {
         const float f = m_fFade < 0.0f ? 0.0f : (m_fFade > 1.0f ? 1.0f : m_fFade);

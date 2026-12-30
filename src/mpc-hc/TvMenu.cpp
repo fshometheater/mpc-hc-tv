@@ -6384,6 +6384,9 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
     if (pMsg->message >= WM_MOUSEFIRST && pMsg->message <= WM_MOUSELAST) {
         return IsTargetWindow(pMainFrame, pMsg->hwnd) && HandleMouse(pMainFrame, pMsg);
     }
+    if (pMsg->message == WM_HOTKEY) {
+        return pMsg->hwnd == pMainFrame->m_hWnd && HandleHotKey(pMainFrame, pMsg);
+    }
     if (m_bOpen && m_nListenKey >= 0 && IsTargetWindow(pMainFrame, pMsg->hwnd) && HandleKeyCapture(pMsg)) {
         return true; // Remote keys submenu: this key press is being assigned
     }
@@ -6542,6 +6545,85 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
     return HandleKeyDown(vk, isRepeat);
 }
 
+UINT CTvMenu::AppCommandOf(UINT vk)
+{
+    switch (vk) {
+        case VK_MEDIA_PLAY_PAUSE: return APPCOMMAND_MEDIA_PLAY_PAUSE;
+        case VK_MEDIA_STOP: return APPCOMMAND_MEDIA_STOP;
+        case VK_MEDIA_NEXT_TRACK: return APPCOMMAND_MEDIA_NEXTTRACK;
+        case VK_MEDIA_PREV_TRACK: return APPCOMMAND_MEDIA_PREVIOUSTRACK;
+        case VK_VOLUME_DOWN: return APPCOMMAND_VOLUME_DOWN;
+        case VK_VOLUME_UP: return APPCOMMAND_VOLUME_UP;
+        case VK_VOLUME_MUTE: return APPCOMMAND_VOLUME_MUTE;
+        case VK_LAUNCH_MEDIA_SELECT: return APPCOMMAND_LAUNCH_MEDIA_SELECT;
+        case VK_LAUNCH_MAIL: return APPCOMMAND_LAUNCH_MAIL;
+        case VK_LAUNCH_APP1: return APPCOMMAND_LAUNCH_APP1;
+        case VK_LAUNCH_APP2: return APPCOMMAND_LAUNCH_APP2;
+        case VK_BROWSER_BACK: return APPCOMMAND_BROWSER_BACKWARD;
+        case VK_BROWSER_FORWARD: return APPCOMMAND_BROWSER_FORWARD;
+        case VK_BROWSER_REFRESH: return APPCOMMAND_BROWSER_REFRESH;
+        case VK_BROWSER_STOP: return APPCOMMAND_BROWSER_STOP;
+        case VK_BROWSER_SEARCH: return APPCOMMAND_BROWSER_SEARCH;
+        case VK_BROWSER_FAVORITES: return APPCOMMAND_BROWSER_FAVORITES;
+        case VK_BROWSER_HOME: return APPCOMMAND_BROWSER_HOME;
+        default: return 0;
+    }
+}
+
+// A media key: Windows sends WM_HOTKEY instead of a key press, and nothing when it is let go. One that TV Mode has a
+// use for (a hold, a key set in Button / key mapping, or it is being set right now) goes on as a key press, with its
+// repeats and its release read from the keyboard. False = MPC-HC's own command for it, as without TV Mode.
+bool CTvMenu::HandleHotKey(CMainFrame* pMainFrame, const MSG* pMsg)
+{
+    const UINT vk = HIWORD(pMsg->lParam);
+    if (m_nHotKey) {
+        return vk == m_nHotKey; // the keyboard's repeats: the timer makes them
+    }
+    if (GetForegroundWindow() != pMainFrame->m_hWnd) {
+        return false; // pressed for another program
+    }
+    UINT command = 0; // a plain key of an MPC-HC command, set by hand
+    for (POSITION pos = AfxGetAppSettings().wmcmds.GetHeadPosition(); pos && !command;) {
+        const wmcmd& wc = AfxGetAppSettings().wmcmds.GetNext(pos);
+        if (wc.key == vk && (wc.fVirt & (FCONTROL | FSHIFT | FALT)) == 0) {
+            command = wc.cmd;
+        }
+    }
+    const bool listening = m_bOpen && (m_nListenKey >= 0 || m_nMadVrListen >= 0);
+    if (!listening && !command && !HoldFor(vk) && vk != ExtraKey(true) && vk != ExtraKey(false) && vk != BarKey()) {
+        return false;
+    }
+    m_nHotKey = vk;
+    m_nHotKeyDownAt = GetTickCount64();
+    const MSG down = { pMsg->hwnd, WM_KEYDOWN, vk, 1 };
+    if (!PreTranslateMessage(pMainFrame, &down)) {
+        if (!command) {
+            m_nHotKey = 0;
+            return false;
+        }
+        pMainFrame->PostMessage(WM_COMMAND, command);
+    }
+    m_pMainFrame = pMainFrame;
+    m_nHotKeyTimer = SetTimer(nullptr, 0, 40, &CTvMenu::OnHotKeyTimer);
+    return true;
+}
+
+void CALLBACK CTvMenu::OnHotKeyTimer(HWND /*hWnd*/, UINT /*msg*/, UINT_PTR id, DWORD /*time*/)
+{
+    CTvMenu& m = Instance();
+    const UINT vk = m.m_nHotKey;
+    const bool down = vk && m.m_pMainFrame && (GetAsyncKeyState(static_cast<int>(vk)) & 0x8000);
+    if (!down) {
+        KillTimer(nullptr, id);
+        m.m_nHotKey = 0;
+        m.m_nHotKeyTimer = 0;
+    }
+    if (vk && m.m_pMainFrame && (!down || GetTickCount64() - m.m_nHotKeyDownAt >= 400)) {
+        const MSG msg = { m.m_pMainFrame->m_hWnd, static_cast<UINT>(down ? WM_KEYDOWN : WM_KEYUP), vk, down ? 0x40000001 : static_cast<LPARAM>(0xC0000001) };
+        m.PreTranslateMessage(m.m_pMainFrame, &msg);
+    }
+}
+
 // Arrow keys during playback --------------------------------------------------
 // Eight actions (Left, Right, Up, Down; each tap and hold), set in Button / key mapping. Stored as
 // TvMode "ArrowAction0".."7"; not stored = the default (Left / Right seek, Up MPC-HC's own key,
@@ -6651,7 +6733,20 @@ bool CTvMenu::RunArrowAction(int action, UINT vk, bool isRepeat, bool deferred)
                 const wmcmd& wc = AfxGetAppSettings().wmcmds.GetNext(pos);
                 if (wc.key == vk && (wc.fVirt & (FCONTROL | FSHIFT | FALT)) == 0) {
                     pMF->PostMessage(WM_COMMAND, wc.cmd);
-                    break;
+                    return true;
+                }
+            }
+            if (const UINT app = AppCommandOf(vk)) { // a media, volume or browser key: MPC-HC's command for it, or what Windows does with it
+                bool found = false;
+                for (POSITION pos = AfxGetAppSettings().wmcmds.GetHeadPosition(); pos;) {
+                    const wmcmd& wc = AfxGetAppSettings().wmcmds.GetNext(pos);
+                    if (wc.appcmd == app) {
+                        pMF->PostMessage(WM_COMMAND, wc.cmd);
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    ::DefWindowProc(pMF->m_hWnd, WM_APPCOMMAND, reinterpret_cast<WPARAM>(pMF->m_hWnd), MAKELPARAM(0, FAPPCOMMAND_KEY | app));
                 }
             }
             return true;

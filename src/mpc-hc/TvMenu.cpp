@@ -59,6 +59,7 @@ namespace
 constexpr char kStartInfoOsdName[] = "MPC-HC.TvStartInfo";
 constexpr char kNextBarOsdName[] = "MPC-HC.TvNextOverBar";
     constexpr char kCardHintOsdName[] = "MPC-HC.TvCardHint";
+constexpr char kCardSampleOsdName[] = "MPC-HC.TvCardSample";
 constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
     constexpr int kZOrder = 1000;            // above madVR's own OSD elements
     // Background opacity (straight alpha), from the "Background opacity" TV option; set in Render().
@@ -12353,6 +12354,10 @@ void CTvMenu::OnTick()
         StepOldFrame();
     }
 
+    if (m_pOsd && (m_fCardSample != m_fCardSampleTarget || (m_hbmCardSample && m_nCardSampleY != m_nCardSampleTo))) {
+        m_fCardSample = m_fCardSampleTarget > m_fCardSample ? std::min(m_fCardSampleTarget, m_fCardSample + fadeIn) : std::max(m_fCardSampleTarget, m_fCardSample - fadeOut);
+        UpdateCardSample();
+    }
     if (previewChanged && m_pOsd) {
         const Shown p = m_shown[ElemPreview];
         if (!p.valid || m_fPreviewFade <= 0.0f || !g_content[p.slot]) {
@@ -12546,6 +12551,8 @@ void CTvMenu::RemoveOsd()
         DeleteObject(m_hbmPreview);
         m_hbmPreview = nullptr;
     }
+    m_fCardSample = m_fCardSampleTarget = 0.0f;
+    UpdateCardSample(); // removes it
     if (m_hbmSubPreview) {
         DeleteObject(m_hbmSubPreview);
         m_hbmSubPreview = nullptr;
@@ -12684,6 +12691,9 @@ bool CTvMenu::RepresentMenu()
     }
     if (m_bShapeTestShown) {
         RenderShapeTest();
+    }
+    if (m_hbmCardSample) {
+        UpdateCardSample(); // fades with the page
     }
     return true;
 }
@@ -14432,6 +14442,10 @@ void CTvMenu::RenderBar(bool preview)
     const BarButton focusedButton = demoFocus ? ((GetTickCount64() / 1600) % 2 ? BarButton::Settings : BarButton::PlayPause)
                                               : m_barButton;
 
+    // The preview marks what the focused option is about: a text on an accent rectangle, a button on its circle
+    const Row* optRow = preview && m_bOpen ? PreviewRow() : nullptr;
+    const TvOpt about = optRow && optRow->kind == RowKind::Option ? static_cast<TvOpt>(optRow->data) : TvOpt::Count;
+
     // Layout: bubble space, seek row, button row. Everything scales with the output height,
     // times the "Control bar size" option (100 % = 70 % of the original size, the chosen default look).
     const int unit = BarUnit(outH);
@@ -14509,6 +14523,14 @@ void CTvMenu::RenderBar(bool preview)
     RECT rPos = { margin, seekCy - unit / 2, margin + posW, seekCy + unit / 2 };
     RECT rDur = { outW - margin - durW, seekCy - unit / 2, outW - margin, seekCy + unit / 2 };
     DrawLine(hdc, fontTime, kTextColor, posText, rPos, DT_LEFT);
+    auto markText = [&](const RECT& r) { // the accent rectangle behind a text
+        const float l = r.left - unit * 0.3f, e = r.right + unit * 0.3f, cy = (r.top + r.bottom) / 2.0f, hh = unit * 0.45f;
+        canvas.FillRoundPolyAA({ { l, cy - hh }, { e, cy - hh }, { e, cy + hh }, { l, cy + hh } }, unit * 0.32f, kFocusColor);
+        markLinear((l + e) / 2.0f, cy, (e - l) / 2.0f, hh, kFocusColor);
+    };
+    if (about == TvOpt::TimeDisplay) {
+        markText(rDur);
+    }
     DrawLine(hdc, fontTime, kTextColor, durText, rDur, DT_RIGHT);
 
     const int x0 = rPos.right + unit;
@@ -14675,6 +14697,14 @@ void CTvMenu::RenderBar(bool preview)
     if (preview && m_page == Page::OptionsSection && m_nFocus >= 0 && m_nFocus < static_cast<int>(m_rows.size()) &&
         m_rows[m_nFocus].kind == RowKind::BarItemRow) {
         listSelLi = m_rows[m_nFocus].data;
+    }
+    if (about == TvOpt::SkipBackSec || about == TvOpt::SkipFwdSec) {
+        const BarButton id = about == TvOpt::SkipBackSec ? BarButton::Back10 : BarButton::Fwd30;
+        for (int li = 0; li < static_cast<int>(barLayout.size()); li++) {
+            if (barLayout[li].on && barLayout[li].id == id) {
+                listSelLi = li;
+            }
+        }
     }
     const COLORREF selColor = (editing ? m_bBarEditCarry : m_nMovingItem >= 0) ? Mix(kFocusColor, kTextColor, 0.35f) : kFocusColor;
     HFONT fontSkipNum = MakeFont(unit * 32 / 100, FW_SEMIBOLD);
@@ -15015,8 +15045,11 @@ void CTvMenu::RenderBar(bool preview)
     // Clock and "Ends at", each optional: "21:12  .  Ends at 23:15"
     {
         CStringW info, clock, ends;
-        if (CTvMode::IsOn(TvOpt::ShowClock)) {
-            clock = info = EndsAt(0).Mid(8); // "Ends at " + now -> just the time
+        // the "Clock" row is about how the time looks: the preview shows it there even when it's off
+        if (CTvMode::IsOn(TvOpt::ShowClock) || about == TvOpt::ClockFormat) {
+            SYSTEMTIME st = {};
+            GetLocalTime(&st);
+            clock = info = ClockTime(st);
         }
         if (dur > 0 && CTvMode::IsOn(TvOpt::ShowEndsAt)) {
             if (!info.IsEmpty()) {
@@ -15035,7 +15068,26 @@ void CTvMenu::RenderBar(bool preview)
             }
             info = shorter;
         }
-        if (!info.IsEmpty()) {
+        // what the focused option is about: the clock, "Ends at", or both ("Clock" is the format of both)
+        const CStringW part = about == TvOpt::ShowClock ? clock : about == TvOpt::ShowEndsAt ? ends : about == TvOpt::ClockFormat ? info : CStringW();
+        if (!part.IsEmpty() && info.Find(part) >= 0) {
+            // the clock is written first: at the left, or at the right in right-to-left languages
+            const int w = TextWidth(hdc, fontTime, info), partW = TextWidth(hdc, fontTime, part);
+            const bool atLeft = part == info || (part == clock) != (RtlReading(info) != 0);
+            RECT rPart = rEnds;
+            rPart.left += atLeft ? 0 : w - partW;
+            rPart.right = rPart.left + partW;
+            markText(rPart);
+            GdiFlush();
+            SaveDC(hdc);
+            ExcludeClipRect(hdc, rPart.left, rPart.top, rPart.right, rPart.bottom);
+            DrawLine(hdc, fontTime, kDimTextColor, info, rEnds, DT_LEFT);
+            RestoreDC(hdc, -1);
+            SaveDC(hdc);
+            IntersectClipRect(hdc, rPart.left, rPart.top, rPart.right, rPart.bottom);
+            DrawLine(hdc, fontTime, kTextColor, info, rEnds, DT_LEFT);
+            RestoreDC(hdc, -1);
+        } else if (!info.IsEmpty()) {
             DrawLine(hdc, fontTime, kDimTextColor, info, rEnds, DT_LEFT);
         }
     }
@@ -15090,12 +15142,13 @@ void CTvMenu::UpdateBarPreview()
     static const TvOpt barOptions[] = {
         TvOpt::BarSizePct, TvOpt::BarRaise, TvOpt::BarFill, TvOpt::BackgroundOpacity, TvOpt::BarOpacity, TvOpt::BackgroundColour, TvOpt::AccentColour,
         TvOpt::AccentBrightness, TvOpt::FontFace,
-        TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ShowEndsAt, TvOpt::StatsButton, TvOpt::VideoInfoButton,
+        TvOpt::TimeDisplay, TvOpt::ShowClock, TvOpt::ClockFormat, TvOpt::ShowEndsAt, TvOpt::StatsButton, TvOpt::VideoInfoButton,
         TvOpt::AudioInfoButton, TvOpt::SkipBackSec, TvOpt::SkipFwdSec, TvOpt::ButtonLabels, TvOpt::BarIconBrightness,
         TvOpt::BarIconOpacity,
     };
     const bool subPicker = m_page == Page::ColourPicker && m_nPickerTarget == 2; // subtitle colour: the sample subtitle shows
-    bool wantBar = (m_page == Page::ColourPicker && !subPicker) || (row &&(row->kind == RowKind::OpenPicker || row->kind == RowKind::BarItemRow));
+    bool wantBar = (opt == static_cast<int>(TvOpt::PauseCardBar) && CTvMode::IsOn(TvOpt::PauseCardBar)) || // off: the card takes the bar's place
+                   (m_page == Page::ColourPicker && !subPicker) || (row &&(row->kind == RowKind::OpenPicker || row->kind == RowKind::BarItemRow));
     for (TvOpt o : barOptions) {
         wantBar = wantBar || opt == static_cast<int>(o);
     }
@@ -15118,6 +15171,11 @@ void CTvMenu::UpdateBarPreview()
             m_hbmPreview = nullptr;
         }
     }
+    m_fCardSampleTarget = m_bOpen && opt == static_cast<int>(TvOpt::PauseCardBar) && CTvMode::IsOn(TvOpt::PauseScreenOn) ? 1.0f : 0.0f;
+    if (CTvMode::AnimScale() <= 0.0f) {
+        m_fCardSample = m_fCardSampleTarget;
+    }
+    UpdateCardSample();
     RenderShapeTest();
     if (wantSub) {
         HideFilterSubtitles(true);
@@ -15130,6 +15188,62 @@ void CTvMenu::UpdateBarPreview()
         DeleteObject(m_hbmSubPreview);
         m_hbmSubPreview = nullptr;
     }
+}
+
+// The pause card as it comes with the option as it is: above the bar, or in its own place without the bar. Beside the
+// list when that covers its place, there smaller if it has to be.
+void CTvMenu::UpdateCardSample()
+{
+    const float fade = std::clamp(m_fFade, 0.0f, 1.0f) * m_fCardSample;
+    if (!m_pOsd || fade <= 0.0f) {
+        if (m_hbmCardSample) {
+            if (m_pOsd) {
+                m_pOsd->OsdSetBitmap(kCardSampleOsdName, nullptr);
+            }
+            DeleteObject(m_hbmCardSample);
+            m_hbmCardSample = nullptr;
+        }
+        m_nCardSampleTo = INT_MIN; // comes at its place the next time
+        return;
+    }
+    const RECT out = GetOutputRect(m_pOsd);
+    const int outW = out.right - out.left, outH = out.bottom - out.top;
+    const int above = CTvMode::IsOn(TvOpt::PauseCardBar) ? BarHeightAt(outH) : 0;
+    ReadCard(m_pMainFrame, true);
+    m_fCardDetail = 1.0f;
+    SIZE box = {};
+    int pad = 0;
+    HBITMAP hbm = DrawCard(outW, outH, true, fade, box, pad);
+    POINT at = CardAt(TvCard::Pause, outW, outH, box, pad, above);
+    const RECT& list = m_elemRect;
+    if (hbm && at.x < list.right + pad && at.x + box.cx + pad > list.left && at.y < list.bottom + pad && at.y + box.cy + pad > list.top) {
+        const bool right = at.x + box.cx / 2 > outW / 2;
+        const int room = (right ? outW - list.right : list.left) - pad * 2;
+        if (room < box.cx) {
+            const float f = std::max(0.4f, room / static_cast<float>(box.cx));
+            DeleteObject(hbm);
+            int padSmall = 0;
+            hbm = DrawCard(static_cast<int>(outW * f), static_cast<int>(outH * f), true, fade, box, padSmall);
+            at.y = CardAt(TvCard::Pause, outW, outH, box, pad, above).y;
+        }
+        at.x = right ? outW - pad - box.cx : pad;
+    }
+    if (!hbm) {
+        return;
+    }
+    const ULONGLONG now = GetTickCount64();
+    if (m_nCardSampleTo != at.y) { // the option (or the size) changed: on from where it is
+        m_nCardSampleFrom = m_nCardSampleTo == INT_MIN ? static_cast<int>(at.y) : m_nCardSampleY;
+        m_nCardSampleTo = at.y;
+        m_nCardSampleAt = now;
+    }
+    const float ms = 260.0f * CTvMode::AnimScale(), left = ms > 0.0f ? 1.0f - std::clamp((now - m_nCardSampleAt) / ms, 0.0f, 1.0f) : 0.0f;
+    m_nCardSampleY = m_nCardSampleTo + static_cast<int>(std::lround((m_nCardSampleFrom - m_nCardSampleTo) * left * left * left));
+    m_pOsd->OsdSetBitmap(kCardSampleOsdName, hbm, nullptr, 0, at.x, m_nCardSampleY, false, kZOrder - 3, 0, BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
+    if (m_hbmCardSample) {
+        DeleteObject(m_hbmCardSample);
+    }
+    m_hbmCardSample = hbm;
 }
 
 void CTvMenu::HideFilterSubtitles(bool hide)

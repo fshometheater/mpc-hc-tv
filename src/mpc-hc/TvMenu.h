@@ -602,6 +602,7 @@ private:
     void RequestRender();                             // Render, at most ~30 times a second
 
     bool HandleKeyDown(UINT vk, bool isRepeat);
+    static bool IsRecycleKey(UINT vk);
     bool HandleBarKey(UINT vk, bool isRepeat);
     bool HandleMiniSeekKey(UINT vk, bool isRepeat);
     bool Open(CMainFrame* pMainFrame, Page page, Page parent);

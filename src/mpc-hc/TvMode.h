@@ -86,6 +86,7 @@ enum class TvOpt {
     NextPopup,       // a Jellyfin / Emby episode: offer the next one 0 never, 1 a fixed time before the end, 2 from the last chapter on
     NextPopupSec,    // ... the fixed time (also for 2 when the file has no fitting last chapter)
     NextAutoPlay,    // ... and start it at the end by itself, unless "Not now" was picked
+    NextTracks,      // ... with the audio language and subtitles of this one, when it has them (also by the Next button)
     NextOverBar,     // ... and keep the pop-up above the control bar while that shows
     NextInApp,       // the player closes after another episode than the app started: the app opens that one's page
     StartInfoOn,     // the info card (title and key facts) when a file starts, on / off

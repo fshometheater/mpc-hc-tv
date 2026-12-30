@@ -189,6 +189,10 @@ namespace
             title += CStringW(L" - ") + TvText(L"Default");
         }
         t.title = title;
+        t.lcid = lcid != LCID(-1) ? lcid : 0;
+        t.name = clean;
+        t.format = format;
+        t.forced = isForced;
 
         // Keep the full original name visible (it carries titles like "Commentary").
         // Without a language the title already is that name.
@@ -514,6 +518,100 @@ namespace
     int g_launchSubtitle = 0;
     bool g_launchGiven = false; // the file now playing came with a switch
 
+    // The tracks to go on with in the next file (KeepFor)
+    struct KeptTrack {
+        bool given = false;
+        bool off = false; // subtitles off
+        TvTrack track;
+        int nth = 0, count = 0; // its place among the tracks of its language
+    };
+    KeptTrack g_keptAudio, g_keptSubtitle;
+    CStringW g_keptFile;
+    // One that a file had no match for goes on to the file after it, unless another track was picked meanwhile
+    struct MissedTrack {
+        CStringW file;
+        KeptTrack kept;
+        int playing = -1; // what the player chose instead, -1 = none
+    };
+    MissedTrack g_missedAudio, g_missedSubtitle;
+
+    bool SameLanguage(const TvTrack& a, const TvTrack& b)
+    {
+        if (a.isVirtual || b.isVirtual || !a.lcid || !b.lcid) { // no language: only the same name says it's the same
+            return a.isVirtual == b.isVirtual && !a.lcid == !b.lcid && !a.name.IsEmpty() && a.name.CompareNoCase(b.name) == 0;
+        }
+        return PRIMARYLANGID(LANGIDFROMLCID(a.lcid)) == PRIMARYLANGID(LANGIDFROMLCID(b.lcid));
+    }
+
+    bool NameHas(const TvTrack& t, std::initializer_list<LPCWSTR> words)
+    {
+        CStringW lower(t.name);
+        lower.MakeLower();
+        return std::any_of(words.begin(), words.end(), [&](LPCWSTR w) { return lower.Find(w) >= 0; });
+    }
+
+    void Place(const std::vector<TvTrack>& tracks, const TvTrack& track, int& nth, int& count)
+    {
+        nth = count = 0;
+        for (const TvTrack& t : tracks) {
+            if (SameLanguage(t, track)) {
+                count++;
+                if (t.index == track.index) {
+                    nth = count;
+                }
+            }
+        }
+    }
+
+    KeptTrack Keep(const std::vector<TvTrack>& tracks)
+    {
+        KeptTrack kept;
+        for (const TvTrack& t : tracks) {
+            if (t.isCurrent) {
+                kept.given = true;
+                kept.track = t;
+                Place(tracks, t, kept.nth, kept.count);
+                break;
+            }
+        }
+        return kept;
+    }
+
+    int PlayingIndex(const std::vector<TvTrack>& tracks)
+    {
+        const auto it = std::find_if(tracks.begin(), tracks.end(), [](const TvTrack& t) { return t.isCurrent; });
+        return it != tracks.end() ? it->index : -1;
+    }
+
+    KeptTrack KeepOrMissed(const std::vector<TvTrack>& tracks, const MissedTrack& missed, const CStringW& playing)
+    {
+        return missed.kept.given && missed.file == playing && missed.playing == PlayingIndex(tracks) ? missed.kept : Keep(tracks);
+    }
+
+    // The track most like the kept one, or null. Language and kind have to be the same: a commentary, or subtitles
+    // for the foreign parts only (forced), never stand in for the normal track.
+    const TvTrack* FindKept(const KeptTrack& kept, const std::vector<TvTrack>& tracks)
+    {
+        const std::initializer_list<LPCWSTR> commentary = { L"comment" }, hearing = { L"sdh", L"hearing", L"(cc)", L"[cc]" };
+        const TvTrack* best = nullptr;
+        int bestScore = -1;
+        for (const TvTrack& t : tracks) {
+            if (!SameLanguage(t, kept.track) || t.forced != kept.track.forced || NameHas(t, commentary) != NameHas(kept.track, commentary)) {
+                continue;
+            }
+            int nth, count;
+            Place(tracks, t, nth, count);
+            const int score = (t.name.CompareNoCase(kept.track.name) == 0 ? 16 : 0) + (t.lcid == kept.track.lcid ? 8 : 0) +
+                              (NameHas(t, hearing) == NameHas(kept.track, hearing) ? 8 : 0) + (count == kept.count && nth == kept.nth ? 4 : 0) +
+                              (t.format == kept.track.format ? 2 : 0) + (t.external == kept.track.external ? 1 : 0);
+            if (score > bestScore) {
+                best = &t;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
     // A whole positive number, else 0
     int PositiveNumber(const CString& value)
     {
@@ -557,8 +655,65 @@ void CTvTracks::ApplyLaunchSwitches(CMainFrame* pMainFrame)
     // once, for the file the command line opened
     const int audio = g_launchAudio, subtitle = g_launchSubtitle;
     ClearLaunchSwitches();
-    g_launchGiven = audio != 0 || subtitle != 0;
+    g_launchGiven = ApplyKept(pMainFrame) || audio != 0 || subtitle != 0;
     SelectNth(pMainFrame, audio, subtitle);
+}
+
+void CTvTracks::KeepFor(CMainFrame* pMainFrame, const CStringW& file)
+{
+    g_keptAudio = g_keptSubtitle = KeptTrack();
+    g_keptFile = file;
+    if (file.IsEmpty() || !pMainFrame || pMainFrame->GetPlaybackMode() != PM_FILE) {
+        return;
+    }
+    const CStringW playing(pMainFrame->m_wndPlaylistBar.GetCurFileName());
+    std::vector<TvTrack> tracks;
+    if (GetAudio(pMainFrame, tracks)) {
+        g_keptAudio = KeepOrMissed(tracks, g_missedAudio, playing);
+    }
+    bool on = false;
+    if (GetSubtitles(pMainFrame, tracks, on)) {
+        if (on) {
+            g_keptSubtitle = KeepOrMissed(tracks, g_missedSubtitle, playing);
+        } else {
+            g_keptSubtitle.given = g_keptSubtitle.off = true;
+        }
+    }
+}
+
+// Once, for the file just opened. Returns whether something was decided here.
+bool CTvTracks::ApplyKept(CMainFrame* pMainFrame)
+{
+    const CStringW file = g_keptFile;
+    g_keptFile.Empty();
+    g_missedAudio = g_missedSubtitle = MissedTrack();
+    if (file.IsEmpty() || !pMainFrame || pMainFrame->GetPlaybackMode() != PM_FILE || file != CStringW(pMainFrame->m_wndPlaylistBar.GetCurFileName())) {
+        return false; // another file was opened instead
+    }
+    bool found = false;
+    std::vector<TvTrack> tracks;
+    if (g_keptAudio.given && GetAudio(pMainFrame, tracks)) {
+        if (const TvTrack* t = FindKept(g_keptAudio, tracks)) {
+            found = true;
+            if (!t->isCurrent) {
+                SelectAudio(pMainFrame, t->index);
+            }
+        } else {
+            g_missedAudio = { file, g_keptAudio, PlayingIndex(tracks) };
+        }
+    }
+    bool on = false;
+    if (g_keptSubtitle.given && GetSubtitles(pMainFrame, tracks, on)) {
+        const TvTrack* t = g_keptSubtitle.off ? nullptr : FindKept(g_keptSubtitle, tracks);
+        found |= g_keptSubtitle.off || t;
+        if (g_keptSubtitle.off ? on : (t && !t->isCurrent)) {
+            SelectSubtitle(pMainFrame, t ? t->index : -1);
+        }
+        if (!g_keptSubtitle.off && !t) {
+            g_missedSubtitle = { file, g_keptSubtitle, PlayingIndex(tracks) };
+        }
+    }
+    return found;
 }
 
 void CTvTracks::SelectNth(CMainFrame* pMainFrame, int audio, int subtitle)

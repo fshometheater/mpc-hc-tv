@@ -497,6 +497,7 @@ private:
     static void AssignKey(int actionId, UINT vk, BYTE fVirt); // vk 0 = clear
     static UINT ExtraKey(bool back);        // TV-only extra Back / OK key (0 = none)
     static UINT BarKey();                   // TV-only key that shows the control bar (default Down; 0 = none)
+    static void GiveBarKeyBack(UINT vk);    // an arrow that is free again
     // Arrow keys during playback (no menu open): tap / hold actions, slots 0-7 = Left, Left hold,
     // Right, Right hold, Up, Up hold, Down, Down hold
     static int ArrowIndex(UINT vk);

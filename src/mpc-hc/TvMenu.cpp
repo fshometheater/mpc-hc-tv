@@ -872,6 +872,8 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
     LPCTSTR kExtraBackKeyName = _T("ExtraBackKey");
     LPCTSTR kExtraOkKeyName = _T("ExtraOkKey");
     LPCTSTR kBarKeyName = _T("BarKey");
+    LPCTSTR kBarKeyTakenName = _T("BarKeyTaken"); // the arrow that was the bar's until another action took it
+    const UINT kArrowKeys[4] = { VK_LEFT, VK_RIGHT, VK_UP, VK_DOWN }; // ArrowAction slots / 2
 
     // Readable name of a plain virtual key (for the TV-only extra keys)
     CStringW VirtualKeyName(UINT vk)
@@ -5935,6 +5937,15 @@ std::vector<CTvMenu::KeyBinding> CTvMenu::KeyBindings(int action)
     return v;
 }
 
+// An arrow an action no longer has: the control bar gets it back if it was the bar's before (and the bar has no key since)
+void CTvMenu::GiveBarKeyBack(UINT vk)
+{
+    if (BarKey() == 0 && static_cast<UINT>(CTvMode::GetValue(kBarKeyTakenName, 0)) == vk) {
+        CTvMode::SetValue(kBarKeyName, static_cast<int>(vk));
+        CTvMode::SetValue(kBarKeyTakenName, 0);
+    }
+}
+
 // Takes one key off an action (Button / key mapping > Edit)
 void CTvMenu::RemoveBinding(int action, const KeyBinding& b)
 {
@@ -5942,8 +5953,10 @@ void CTvMenu::RemoveBinding(int action, const KeyBinding& b)
         AssignKey(action, 0, 0); // its MPC-HC key, or the TV-only key
     } else if (b.type == 1) {
         SetArrowAction(b.slot, kArrowDefault); // the arrow goes back to its normal job
+        GiveBarKeyBack(kArrowKeys[b.slot / 2]);
     } else if (b.type == 3) {
         CTvMode::SetValue(_T("CardOnUp"), 0);
+        GiveBarKeyBack(VK_UP);
     } else {
         auto m = HoldMap();
         m.erase(b.vk);
@@ -5986,6 +5999,9 @@ void CTvMenu::AssignKey(int actionId, UINT vk, BYTE fVirt)
         }
     }
     if (tvKey) {
+        if (actionId == kBarKey) {
+            CTvMode::SetValue(kBarKeyTakenName, 0); // set or cleared on purpose
+        }
         CTvMode::SetValue(actionId == kBarKey ? kBarKeyName : actionId == kExtraBackKey ? kExtraBackKeyName : kExtraOkKeyName,
                           static_cast<int>(vk));
         if (!vk || vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT) {
@@ -6048,8 +6064,8 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
     const bool extra = (action == kExtraBackKey || action == kExtraOkKey || action == kBarKey);
 
     const bool arrow = (vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT);
-    if (plain && (vk == VK_ESCAPE || vk == VK_BACK || vk == VK_BROWSER_BACK)) {
-        m_nListenKey = -1; // cancel
+    if (plain && (vk == VK_ESCAPE || vk == VK_BACK || vk == VK_BROWSER_BACK || (action != kExtraBackKey && ExtraKey(true) && vk == ExtraKey(true)))) {
+        m_nListenKey = -1; // cancel (also with the remote's own Back: taken for this action, there would be none left)
         m_bListenHold = false;
     } else if (plain && vk == VK_DELETE) {
         ClearAction(action); // a keyboard's shortcut for "Clear"
@@ -6091,6 +6107,7 @@ bool CTvMenu::HandleKeyCapture(const MSG* pMsg)
         }
         if (BarKey() == vk) {
             CTvMode::SetValue(kBarKeyName, 0);
+            CTvMode::SetValue(kBarKeyTakenName, static_cast<int>(vk)); // back to the bar when this action lets go of it
         }
         m_nListenKey = -1;
     } else if (plain && action == kBarKey && (vk == VK_UP || vk == VK_DOWN)) {
@@ -6406,7 +6423,7 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
         return true;
     }
     if (pMsg->message == WM_KEYDOWN && m_bOpen && m_nArrowPendingVk && static_cast<UINT>(pMsg->wParam) == m_nArrowPendingVk &&
-        (pMsg->lParam & (1 << 30))) {
+        (pMsg->lParam & (1 << 30)) && (m_page != Page::Pause || m_bArrowHoldDone)) { // (over the pause card it may still become a hold)
         m_nArrowLastKey = GetTickCount64();
         return true; // the rest of a hold that opened a menu: not moving around in it
     }
@@ -6463,10 +6480,10 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
         return true;
     }
 
-    if (!m_bOpen) {
-        if (pMainFrame->GetLoadState() != MLS::LOADED) {
-            return false;
-        }
+    if (!m_bOpen && pMainFrame->GetLoadState() != MLS::LOADED) {
+        return false;
+    }
+    if (!m_bOpen || m_page == Page::Pause) { // the pause and info cards count as nothing shown
         NoteInput(); // a key with nothing shown (e.g. seeking): the pause screen waits again
         // A key with a hold action (Button / key mapping): a press waits; let go = what the key does
         // normally (ReleaseArrow), held 0.6 s = the hold action (the rest of that hold does nothing)
@@ -6475,7 +6492,10 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
             if (const int hold = HoldFor(raw)) {
                 m_pMainFrame = pMainFrame;
                 const ULONGLONG now = GetTickCount64();
-                if (!isRepeat || m_nArrowPendingVk != raw) {
+                if (isRepeat && m_nArrowPendingVk != raw) {
+                    return true; // held since before (in a menu that is gone now): not a press of its own
+                }
+                if (!isRepeat) {
                     m_nArrowPendingVk = raw;
                     m_nArrowDownAt = now;
                     m_bArrowHoldDone = false;
@@ -6488,6 +6508,8 @@ bool CTvMenu::PreTranslateMessage(CMainFrame* pMainFrame, const MSG* pMsg)
                 return true;
             }
         }
+    }
+    if (!m_bOpen) {
         // The control bar key (Button / key mapping; default Down). Another key set there gives
         // Down back its normal MPC-HC meaning.
         if (const UINT barKey = BarKey(); barKey && vk == barKey) {
@@ -6700,11 +6722,15 @@ void CTvMenu::ReleaseArrow()
         m_nArrowTimer = 0;
     }
     if (!held && m_pMainFrame && m_pMainFrame->GetLoadState() == MLS::LOADED) {
-        // let go before it counted as held: what a plain press of this key does
-        if (vk == VK_LEFT || vk == VK_RIGHT || vk == VK_UP || vk == VK_DOWN) {
-            RunArrowAction(ArrowAction(ArrowIndex(vk) * 2), vk, false, true);
+        // let go before it counted as held: what a plain press of this key does (the same order as in PreTranslateMessage)
+        if (m_bOpen) {
+            if (!HandleKeyDown(vk, false)) { // over the pause card, or something opened meanwhile
+                RunArrowAction(kActPass, vk, false, true);
+            }
         } else if (BarKey() == vk) {
-            Open(m_pMainFrame, Page::Bar, Page::None);
+            Open(m_pMainFrame, Page::Bar, Page::None); // first: it may be Down or Up
+        } else if (vk == VK_LEFT || vk == VK_RIGHT || vk == VK_UP || vk == VK_DOWN) {
+            RunArrowAction(ArrowAction(ArrowIndex(vk) * 2), vk, false, true);
         } else if (vk == VK_RETURN) {
             m_pMainFrame->PostMessage(WM_COMMAND, ID_PLAY_PLAYPAUSE);
         } else {
@@ -6904,10 +6930,12 @@ void CTvMenu::ClearAction(int action)
         for (int a = 0; a < 4; a++) {
             if (ArrowAction(a * 2) == action) {
                 SetArrowAction(a * 2, kArrowDefault); // the arrow goes back to its normal job
+                GiveBarKeyBack(kArrowKeys[a]);
             }
         }
         if (action == ID_TV_INFOCARD) {
             CTvMode::SetValue(_T("CardOnUp"), 0);
+            GiveBarKeyBack(VK_UP);
         }
     }
     if (const int hold = HoldCommand(action)) {

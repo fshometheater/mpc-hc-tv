@@ -5380,3 +5380,9 @@ msgstr "สีขาวในเมนูเมื่อส่งผ่าน HD
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "สีขาวในเมนูเมื่อส่งผ่าน HDR ตาม Windows: ความสว่างเนื้อหา SDR ของ Windows"
+
+msgid "Keep tracks for the next episode"
+msgstr "คงแทร็กไว้สำหรับตอนต่อไป"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "ตอนต่อไปเริ่มด้วยภาษาเสียงและคำบรรยายเดิม (หรือไม่มี) หากมีในตอนนั้น"

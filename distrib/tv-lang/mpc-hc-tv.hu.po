@@ -5380,3 +5380,9 @@ msgstr "A menük fehérje HDR-átadásnál. Mint a Windows: az SDR-tartalom otta
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "A menük fehérje HDR-átadásnál. Mint a Windows: az SDR-tartalom ottani fényereje"
+
+msgid "Keep tracks for the next episode"
+msgstr "Sávok megtartása a következő epizódhoz"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "A következő epizód ugyanazzal a hangnyelvvel és felirattal (vagy felirat nélkül) indul, ha megvan benne"

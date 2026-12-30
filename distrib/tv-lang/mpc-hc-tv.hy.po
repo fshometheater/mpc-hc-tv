@@ -5380,3 +5380,9 @@ msgstr "Սպիտակը ընտրացանկերում HDR-ի անմիջական փ
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Սպիտակը ընտրացանկերում HDR-ի անմիջական փոխանցման դեպքում։ Ինչպես Windows-ում՝ SDR բովանդակության պայծառությունը"
+
+msgid "Keep tracks for the next episode"
+msgstr "Պահպանել ուղիները հաջորդ սերիայի համար"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Հաջորդ սերիան սկսվում է նույն ձայնի լեզվով և նույն ենթագրերով (կամ առանց դրանց), եթե դրանք կան"

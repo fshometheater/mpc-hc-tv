@@ -5380,3 +5380,9 @@ msgstr "Biel w menu przy przekazywaniu HDR. Jak Windows: jego jasność treści 
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Biel w menu przy przekazywaniu HDR. Jak Windows: jego jasność treści SDR"
+
+msgid "Keep tracks for the next episode"
+msgstr "Zachowaj ścieżki w następnym odcinku"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Następny odcinek rusza z tym samym językiem dźwięku i tymi samymi napisami (lub bez), jeśli je ma"

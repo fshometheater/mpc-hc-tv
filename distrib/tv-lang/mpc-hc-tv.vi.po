@@ -5380,3 +5380,9 @@ msgstr "Màu trắng trong menu khi truyền thẳng HDR. Như Windows: độ s�
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Màu trắng trong menu khi truyền thẳng HDR. Như Windows: độ sáng nội dung SDR của Windows"
+
+msgid "Keep tracks for the next episode"
+msgstr "Giữ các rãnh cho tập tiếp theo"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Tập tiếp theo bắt đầu với cùng ngôn ngữ âm thanh và phụ đề (hoặc không có), nếu tập đó có"

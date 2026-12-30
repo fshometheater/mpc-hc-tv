@@ -5380,3 +5380,9 @@ msgstr "Warna putih di menu dengan passthrough HDR. Seperti Windows: kecerahan k
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Warna putih di menu dengan passthrough HDR. Seperti Windows: kecerahan konten SDR-nya"
+
+msgid "Keep tracks for the next episode"
+msgstr "Pertahankan trek untuk episode berikutnya"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Episode berikutnya mulai dengan bahasa audio dan subtitel yang sama (atau tanpa), jika tersedia"

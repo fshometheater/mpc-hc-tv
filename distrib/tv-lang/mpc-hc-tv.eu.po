@@ -5380,3 +5380,9 @@ msgstr "Menuetako zuria HDR zuzenean pasatzean. Windows bezala: haren SDR edukia
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Menuetako zuria HDR zuzenean pasatzean. Windows bezala: haren SDR edukiaren distira"
+
+msgid "Keep tracks for the next episode"
+msgstr "Mantendu pistak hurrengo atalerako"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Hurrengo atala audio-hizkuntza eta azpititulu berekin (edo gabe) hasten da, baditu"

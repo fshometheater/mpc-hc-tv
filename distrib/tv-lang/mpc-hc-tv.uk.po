@@ -5380,3 +5380,9 @@ msgstr "Білий колір у меню за наскрізного HDR. Як 
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Білий колір у меню за наскрізного HDR. Як у Windows: її яскравість вмісту SDR"
+
+msgid "Keep tracks for the next episode"
+msgstr "Зберігати доріжки для наступної серії"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Наступна серія почнеться з тією ж мовою звуку й тими ж субтитрами (або без них), якщо вони в ній є"

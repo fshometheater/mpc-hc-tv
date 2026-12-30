@@ -5380,3 +5380,9 @@ msgstr "HDR পাসথ্রুতে মেনুর সাদা রং। W
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "HDR পাসথ্রুতে মেনুর সাদা রং। Windows-এর মতো: তার SDR কনটেন্টের উজ্জ্বলতা"
+
+msgid "Keep tracks for the next episode"
+msgstr "পরের পর্বের জন্য ট্র্যাক রাখুন"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "পরের পর্বে থাকলে সেটি এই পর্বের অডিওর ভাষা ও সাবটাইটেল (বা সাবটাইটেল ছাড়া) দিয়ে শুরু হয়"

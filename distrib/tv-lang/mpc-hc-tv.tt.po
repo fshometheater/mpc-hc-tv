@@ -5380,3 +5380,9 @@ msgstr "HDR турыдан-туры тапшырганда менюдагы ак
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "HDR турыдан-туры тапшырганда менюдагы ак төс. Windows кебек: аның SDR эчтәлеге яктылыгы"
+
+msgid "Keep tracks for the next episode"
+msgstr "Киләсе серия өчен юлларны саклау"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Киләсе серия шул ук тавыш теле һәм субтитрлар белән (яки аларсыз) башлана, әгәр алар анда булса"

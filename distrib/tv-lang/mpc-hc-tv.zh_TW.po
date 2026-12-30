@@ -5380,3 +5380,9 @@ msgstr "HDR 直通時選單中的白色。與 Windows 相同: 其 SDR 內容亮�
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "HDR 直通時選單中的白色。與 Windows 相同: 其 SDR 內容亮度"
+
+msgid "Keep tracks for the next episode"
+msgstr "下一集保留音軌和字幕"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "下一集以相同的音訊語言和字幕（或無字幕）開始，前提是它包含這些"

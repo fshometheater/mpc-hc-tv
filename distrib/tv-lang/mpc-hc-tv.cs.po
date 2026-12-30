@@ -5380,3 +5380,9 @@ msgstr "Bílá v nabídkách při průchodu HDR. Jako Windows: jejich jas obsahu
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Bílá v nabídkách při průchodu HDR. Jako Windows: jejich jas obsahu SDR"
+
+msgid "Keep tracks for the next episode"
+msgstr "Zachovat stopy pro další epizodu"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Další epizoda začne se stejným jazykem zvuku a stejnými titulky (nebo bez nich), pokud je má"

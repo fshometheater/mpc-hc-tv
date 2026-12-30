@@ -5380,3 +5380,9 @@ msgstr "Bela v menijih pri prehodu HDR. Kot Windows: njegova svetlost vsebine SD
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Bela v menijih pri prehodu HDR. Kot Windows: njegova svetlost vsebine SDR"
+
+msgid "Keep tracks for the next episode"
+msgstr "Ohrani zvok in podnapise v naslednji epizodi"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Naslednja epizoda se začne z istim jezikom zvoka in istimi podnapisi (ali brez), če jih ima"

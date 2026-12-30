@@ -5380,3 +5380,9 @@ msgstr "Vitt i menyerna vid HDR-vidarebefordran. Som Windows: dess ljusstyrka f�
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Vitt i menyerna vid HDR-vidarebefordran. Som Windows: dess ljusstyrka för SDR-innehåll"
+
+msgid "Keep tracks for the next episode"
+msgstr "Behåll spåren till nästa avsnitt"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Nästa avsnitt startar med samma ljudspråk och samma undertexter (eller inga), om det har dem"

@@ -5380,3 +5380,9 @@ msgstr "Το λευκό στα μενού με διέλευση HDR. Όπως τ
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Το λευκό στα μενού με διέλευση HDR. Όπως τα Windows: η φωτεινότητα περιεχομένου SDR τους"
+
+msgid "Keep tracks for the next episode"
+msgstr "Διατήρηση κομματιών στο επόμενο επεισόδιο"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Το επόμενο επεισόδιο αρχίζει με την ίδια γλώσσα ήχου και τους ίδιους υπότιτλους (ή χωρίς), αν τα έχει"

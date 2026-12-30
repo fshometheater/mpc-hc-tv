@@ -5380,3 +5380,9 @@ msgstr "Бела боја у менијима уз пролаз HDR-а. Као W
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Бела боја у менијима уз пролаз HDR-а. Као Windows: његова осветљеност SDR садржаја"
+
+msgid "Keep tracks for the next episode"
+msgstr "Задржи записе за следећу епизоду"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Следећа епизода почиње са истим језиком звука и истим титловима (или без њих), ако их има"

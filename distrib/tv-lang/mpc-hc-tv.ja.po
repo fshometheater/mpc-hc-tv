@@ -5380,3 +5380,9 @@ msgstr "HDR パススルー時のメニューの白。Windows と同じ: Windows
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "HDR パススルー時のメニューの白。Windows と同じ: Windows の SDR コンテンツの明るさ"
+
+msgid "Keep tracks for the next episode"
+msgstr "次のエピソードでもトラックを維持"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "次のエピソードに同じ音声言語と字幕（またはオフ）があれば、それで始まります"

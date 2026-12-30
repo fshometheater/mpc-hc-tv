@@ -5380,3 +5380,9 @@ msgstr "HDR ਪਾਸਥਰੂ ਨਾਲ ਮੇਨੂ ਦਾ ਚਿੱਟਾ ਰ
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "HDR ਪਾਸਥਰੂ ਨਾਲ ਮੇਨੂ ਦਾ ਚਿੱਟਾ ਰੰਗ। Windows ਵਾਂਗ: ਉਸਦੀ SDR ਸਮੱਗਰੀ ਦੀ ਚਮਕ"
+
+msgid "Keep tracks for the next episode"
+msgstr "ਅਗਲੇ ਐਪੀਸੋਡ ਲਈ ਟ੍ਰੈਕ ਰੱਖੋ"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "ਅਗਲਾ ਐਪੀਸੋਡ ਇਸੇ ਆਡੀਓ ਭਾਸ਼ਾ ਅਤੇ ਉਪਸਿਰਲੇਖਾਂ (ਜਾਂ ਬਿਨਾਂ) ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ, ਜੇ ਉਸ ਵਿੱਚ ਹੋਣ"

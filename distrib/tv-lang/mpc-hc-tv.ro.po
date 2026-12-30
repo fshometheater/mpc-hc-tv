@@ -5380,3 +5380,9 @@ msgstr "Albul din meniuri la transmiterea HDR. Ca Windows: luminozitatea conțin
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Albul din meniuri la transmiterea HDR. Ca Windows: luminozitatea conținutului SDR de acolo"
+
+msgid "Keep tracks for the next episode"
+msgstr "Păstrează pistele pentru episodul următor"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Episodul următor începe cu aceeași limbă audio și aceleași subtitrări (sau fără), dacă le are"

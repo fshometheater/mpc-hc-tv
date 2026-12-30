@@ -5380,3 +5380,9 @@ msgstr "Valikoiden valkoinen HDR-läpiviennissä. Kuten Windows: sen SDR-sisäll
 
 msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
 msgstr "Valikoiden valkoinen HDR-läpiviennissä. Kuten Windows: sen SDR-sisällön kirkkaus"
+
+msgid "Keep tracks for the next episode"
+msgstr "Säilytä raidat seuraavaan jaksoon"
+
+msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
+msgstr "Seuraava jakso alkaa samalla äänen kielellä ja samoilla tekstityksillä (tai ilman), jos siinä on ne"

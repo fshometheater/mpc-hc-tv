@@ -881,6 +881,15 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         if (vk == 0) {
             return L"Not set";
         }
+        if (vk >= VK_BROWSER_BACK && vk <= VK_LAUNCH_APP2) { // Windows' name for these is that of a letter with the same scan code
+            static const LPCWSTR names[] = { // as MPC-HC's Keys page has them
+                L"Browser Back", L"Browser Forward", L"Browser Refresh", L"Browser Stop", L"Browser Search", L"Browser Favorites", L"Browser Home",
+                L"Volume Mute", L"Volume Down", L"Volume Up", L"Media Next Track", L"Media Prev Track", L"Media Stop", L"Media Play/Pause",
+                L"Launch Mail", L"Launch Media Select", L"Launch App1", L"Launch App2"
+            };
+            static_assert(_countof(names) == VK_LAUNCH_APP2 - VK_BROWSER_BACK + 1, "one name per key");
+            return names[vk - VK_BROWSER_BACK];
+        }
         UINT scan = MapVirtualKeyW(vk, MAPVK_VK_TO_VSC);
         switch (vk) { // extended keys need the extended bit for the right name
             case VK_LEFT: case VK_RIGHT: case VK_UP: case VK_DOWN: case VK_PRIOR: case VK_NEXT:
@@ -6745,7 +6754,7 @@ bool CTvMenu::RunArrowAction(int action, UINT vk, bool isRepeat, bool deferred)
                         found = true;
                     }
                 }
-                if (!found) {
+                if (!found && !(vk >= VK_VOLUME_MUTE && vk <= VK_VOLUME_UP)) { // (Windows changes its volume by itself, whoever takes the key)
                     ::DefWindowProc(pMF->m_hWnd, WM_APPCOMMAND, reinterpret_cast<WPARAM>(pMF->m_hWnd), MAKELPARAM(0, FAPPCOMMAND_KEY | app));
                 }
             }

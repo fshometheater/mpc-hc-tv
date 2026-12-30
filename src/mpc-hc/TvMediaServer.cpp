@@ -341,7 +341,7 @@ CTvMediaServer::Stream CTvMediaServer::Parse(LPCWSTR url)
     if (!WinHttpCrackUrl(url, 0, 0, &uc) || !uc.lpszHostName || !uc.dwHostNameLength) {
         return st;
     }
-    st.secure = uc.nScheme == INTERNET_SCHEME_HTTPS;
+    st.secure = _wcsnicmp(url, L"https://", 8) == 0; // (not nScheme: INTERNET_SCHEME_HTTPS is another number in wininet.h, which comes first here)
     st.host = CStringW(uc.lpszHostName, uc.dwHostNameLength);
     st.port = uc.nPort;
     const CStringW path = uc.lpszUrlPath ? CStringW(uc.lpszUrlPath, uc.dwUrlPathLength) : CStringW();

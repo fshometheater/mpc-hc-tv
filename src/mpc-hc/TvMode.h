@@ -91,7 +91,7 @@ enum class TvOpt {
     StartInfoSec,    // ... for this long
     CardStartPlace,  // ... where and how wide (CardPlace)
     CardPausePlace,  // the pause screen is the same card, with a place and width of its own
-    CardTitle,       // what the card at the start shows: these twelve
+    CardTitle,       // what the card at the start shows: these fourteen
     CardTitleWrap,   // a long title goes on on a second line (off: cut off with ...)
     CardResolution,
     CardHdr,
@@ -100,6 +100,8 @@ enum class TvOpt {
     CardChroma,
     CardBitrate,
     CardSound,
+    CardAudioRate,   // the sound's bit rate and sample rate
+    CardSampleRate,
     CardLanguage,
     CardColorful,    // its tags in color, as in the info panels (off: all plain)
     CardClock,       // the time of day at its top right
@@ -112,6 +114,8 @@ enum class TvOpt {
     PauseChroma,
     PauseBitrate,
     PauseSound,
+    PauseAudioRate,
+    PauseSampleRate,
     PauseLanguage,
     PauseColorful,
     PauseClock,

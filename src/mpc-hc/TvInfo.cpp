@@ -953,7 +953,7 @@ void CTvInfo::BuildCard(CMainFrame* pMainFrame, bool paused, std::vector<TvInfoB
             add(rate.IsEmpty() ? snap->general.Text(L"OverallBitRate") : rate);
         }
     }
-    if (!isOn(TvOpt::CardSound) || soundTagged) {
+    if ((!isOn(TvOpt::CardSound) || soundTagged) && !isOn(TvOpt::CardAudioRate) && !isOn(TvOpt::CardSampleRate)) {
         return;
     }
     int current = 0;
@@ -966,8 +966,19 @@ void CTvInfo::BuildCard(CMainFrame* pMainFrame, bool paused, std::vector<TvInfoB
         }
     }
     if (snap && current >= 0 && current < static_cast<int>(snap->audio.size())) {
-        const CStringW commercial = snap->audio[current].Get(L"Format_Commercial_IfAny");
-        add(commercial.IsEmpty() ? snap->audio[current].Get(L"Format") : commercial);
+        const MiStream& a = snap->audio[current];
+        if (isOn(TvOpt::CardSound) && !soundTagged) {
+            const CStringW commercial = a.Get(L"Format_Commercial_IfAny");
+            add(commercial.IsEmpty() ? a.Get(L"Format") : commercial);
+        }
+        if (isOn(TvOpt::CardAudioRate)) {
+            if (const CStringW rate = a.Text(L"BitRate"); !rate.IsEmpty()) {
+                add(CStringW(TvText(L"Audio")) + L" " + rate); // (the video's is in the same line)
+            }
+        }
+        if (isOn(TvOpt::CardSampleRate)) {
+            add(a.Text(L"SamplingRate"));
+        }
     }
 }
 

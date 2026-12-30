@@ -18164,7 +18164,7 @@ void CTvMenu::ReadCard(CMainFrame* pMainFrame, bool paused)
     };
     const bool known = CTvInfo::IsReady(pMainFrame);
     m_bCardRowTags = !known && anyOn({ TvOpt::CardResolution, TvOpt::CardHdr, TvOpt::CardCodec, TvOpt::CardFps, TvOpt::CardSound, TvOpt::CardLanguage });
-    m_bCardRowLine = !known && anyOn({ TvOpt::CardChroma, TvOpt::CardBitrate });
+    m_bCardRowLine = !known && anyOn({ TvOpt::CardChroma, TvOpt::CardBitrate, TvOpt::CardAudioRate, TvOpt::CardSampleRate });
 }
 
 POINT CTvMenu::CardBase(TvCard card, int outW, int outH, SIZE box, int pad)
@@ -18317,7 +18317,7 @@ HBITMAP CTvMenu::DrawCard(int outW, int outH, bool paused, float fade, SIZE& siz
             clockBeside = both <= maxW && (!label.IsEmpty() || !series.IsEmpty() || m_bCardTitle);
             textW = std::max(textW, clockBeside ? both : clockW);
         }
-        facts = wrap(fontLine, m_strCardLine, dot, narrow ? 3 : 1);
+        facts = wrap(fontLine, m_strCardLine, CStringW(L" ") + kMidDot + L" ", narrow ? 3 : 1); // (its own separator, see CTvInfo::BuildCard)
         times = wrap(fontLine, timeLine, dot, narrow ? 3 : 1);
         for (size_t i = 0; i < m_cardBadges.size(); i++) {
             const int w = TextWidth(hdcScreen, fontBadge, m_cardBadges[i].text) + unit;
@@ -18734,7 +18734,8 @@ void CTvMenu::RenderCardPlace()
                                           TvText(CTvMode::Label(CardPartOpt(CardParts))), TvText(CTvMode::Label(CardPartOpt(CardParts + 1))), TvText(CTvMode::Label(CardPartOpt(CardParts + 2))),
                                           TvText(CTvMode::Label(CardPartOpt(CardParts + 3))), TvText(CTvMode::Label(CardPartOpt(CardParts + 4))), TvText(CTvMode::Label(CardPartOpt(CardParts + 5))),
                                           TvText(CTvMode::Label(CardPartOpt(CardParts + 6))), TvText(CTvMode::Label(CardPartOpt(CardParts + 7))), TvText(CTvMode::Label(CardPartOpt(CardParts + 8))),
-                                          TvText(CTvMode::Label(CardPartOpt(CardParts + 9))), TvText(CTvMode::Label(CardPartOpt(CardParts + 10))), TvText(CTvMode::Label(CardPartOpt(CardParts + 11))) };
+                                          TvText(CTvMode::Label(CardPartOpt(CardParts + 9))), TvText(CTvMode::Label(CardPartOpt(CardParts + 10))), TvText(CTvMode::Label(CardPartOpt(CardParts + 11))),
+                                          TvText(CTvMode::Label(CardPartOpt(CardParts + 12))), TvText(CTvMode::Label(CardPartOpt(CardParts + 13))) };
     const CStringW values[CardFields] = {
         TvText(place.bottom ? L"Bottom" : L"Top"),
         TvText(place.column == 0 ? L"Left" : place.column == 1 ? L"Center" : L"Right"),

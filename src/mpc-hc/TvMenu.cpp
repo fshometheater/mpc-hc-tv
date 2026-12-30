@@ -1705,6 +1705,7 @@ namespace
         std::vector<CStringW> listNames;  // ... and their names
         int minV = 0, maxV = 0;           // Int: range
         int step = 1, bigFrom = INT_MAX, bigStep = 1; // Int: step (bigStep from bigFrom up)
+        bool wide = false;                // Int: madVR allows far more than what is normally used (see Wide)
         int div = 1, decimals = 0;        // Int: shown as value / div with this many decimals
         LPCWSTR unit = L"";
         LPCWSTR zeroText = nullptr;       // Int: shown instead of 0 (e.g. "auto")
@@ -1746,6 +1747,15 @@ namespace
         bool boolList = false;            // List: madVR stores a bool; shown as its two names (values 1 and 0)
         LPCWSTR normal = nullptr;         // Key, Folder: madVR's own default
         LPCWSTR excludes = nullptr;       // Bool: madVR's window offers one or the other: on switches that one off (full path)
+        // Steps of 100 from 1000 up, and most of the slider for the small values
+        MadVrSettingDef Wide() const
+        {
+            MadVrSettingDef d = *this;
+            d.wide = true;
+            d.bigFrom = 1000;
+            d.bigStep = 100;
+            return d;
+        }
         MadVrSettingDef Col(int c) const
         {
             MadVrSettingDef d = *this;
@@ -2016,7 +2026,7 @@ namespace
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrHighlightRecovery", L"Highlight recovery",
                          Names({ L"disabled", L"low", L"medium", L"high", L"very high", L"are you nuts!?" })))
                 .Help(L"Brings back fine detail in bright areas that tone mapping flattens"));
-        add(tmOn(MvInt(MvHdr, L"hdr\\hdrHighlightRecoveryStrength", L"Highlight recovery strength", 0, 1000, 5))
+        add(tmOn(MvInt(MvHdr, L"hdr\\hdrHighlightRecoveryStrength", L"Highlight recovery strength", 0, 99999, 5).Wide())
                 .Help(L"How much of that detail comes back; lower it if it looks artificial"));
         add(tmOn(MvIndex(MvHdr, L"hdr\\hdrContrastRecovery", L"Contrast recovery",
                          Names({ L"disabled", L"Manni's L80", L"Soulnight's Mirror", L"Neo-XP's Equalizer", L"Fer15's old Medium",
@@ -2029,8 +2039,8 @@ namespace
                 .Help(L"Lifts shadow detail that dynamic tone mapping darkens"));
         add(tmOn(MvBool(MvHdr, L"hdr\\dynShadowBoost", L"Do shadow recovery only if at least"))
                 .Help(L"Full shadow recovery only when at least this share of the pixels is darker than below"));
-        add(MvInt(MvHdr, L"hdr\\dynShadowBoostPercent", L"percent", 0, 100, 1, L" %").Paired());
-        add(MvInt(MvHdr, L"hdr\\dynShadowBoostNits", L"... of the pixels are below", 0, 100, 1, L" nits").If(L"hdr\\dynShadowBoost", L"true")
+        add(MvInt(MvHdr, L"hdr\\dynShadowBoostPercent", L"percent", 0, 10000, 1, L" %").Wide().Paired());
+        add(MvInt(MvHdr, L"hdr\\dynShadowBoostNits", L"... of the pixels are below", 0, 10000, 1, L" nits").Wide().If(L"hdr\\dynShadowBoost", L"true")
                 .Help(L"How dark those pixels must be"));
         add(tmOn(MvHead(MvHdr, L"Clipping and output")));
         add(tmOn(MvBool(MvHdr, L"hdr\\applyDynamicClipping", L"Dynamic clipping"))
@@ -2045,16 +2055,16 @@ namespace
         add(tmOn(MvHead(MvHdr, L"Scene detection")));
         add(tmOn(MvBool(MvHdr, L"hdr\\noSceneChange", L"No scene change if APL is within"))
                 .Help(L"Not a new scene when the average brightness stays this close (percent or nits)"));
-        add(MvInt(MvHdr, L"hdr\\nscPercent", L"percent", 0, 100, 1, L" %").Paired());
-        add(MvInt(MvHdr, L"hdr\\nscNits", L"... or nits", 0, 100, 1, L" nits").If(L"hdr\\noSceneChange", L"true")
+        add(MvInt(MvHdr, L"hdr\\nscPercent", L"percent", 0, 99999, 1, L" %").Wide().Paired());
+        add(MvInt(MvHdr, L"hdr\\nscNits", L"... or nits", 0, 99999, 1, L" nits").Wide().If(L"hdr\\noSceneChange", L"true")
                 .Help(L"The same as a brightness difference in nits"));
-        add(tmOn(MvInt(MvHdr, L"hdr\\M2Low2New", L"No scene cut if M2 <", 0, 1000, 1))
+        add(tmOn(MvInt(MvHdr, L"hdr\\M2Low2New", L"No scene cut if M2 <", 0, 99999, 1).Wide())
                 .Help(L"Below this, never a scene cut (scene change measure 2)"));
-        add(tmOn(MvInt(MvHdr, L"hdr\\M1High", L"Definite cut if M1 >", 0, 10000, 5))
+        add(tmOn(MvInt(MvHdr, L"hdr\\M1High", L"Definite cut if M1 >", 0, 99999, 5).Wide())
                 .Help(L"Above this, always a scene cut (scene change measure 1)"));
-        add(tmOn(MvInt(MvHdr, L"hdr\\M1Thresh2New", L"M1 threshold", 0, 1000, 1))
+        add(tmOn(MvInt(MvHdr, L"hdr\\M1Thresh2New", L"M1 threshold", 0, 99999, 1).Wide())
                 .Help(L"In between, measure 1 is weighed against this (x10: 32 means 3.2)"));
-        add(tmOn(MvInt(MvHdr, L"hdr\\M2Thresh2New", L"M2 threshold", 0, 1000, 1))
+        add(tmOn(MvInt(MvHdr, L"hdr\\M2Thresh2New", L"M2 threshold", 0, 99999, 1).Wide())
                 .Help(L"In between, measure 2 is weighed against this (x10: 32 means 3.2)"));
         add(tmOn(MvBool(MvHdr, L"hdr\\adjSceneCutApl", L"Adjust scene cut detection for APL differences"))
                 .Help(L"Lets differences in average brightness count when finding scene cuts"));
@@ -2081,11 +2091,11 @@ namespace
         const LPCWSTR speedNames[] = { L"No difference", L"20% difference", L"50% difference", L"100% difference",
                                        L"200% difference", L"400% difference", L"800% difference" };
         for (int i = 0; i < 7; i++) {
-            add(tmOn(MvInt(MvHdr, speedIds[i], speedNames[i], 0, 5000, 5)).Col(1)
+            add(tmOn(MvInt(MvHdr, speedIds[i], speedNames[i], 0, 10000, 5).Wide()).Col(1)
                     .Help(i == 0 ? L"Adaptation speed when the target nits barely change"
                                  : L"Adaptation speed when the target nits change by about this much"));
         }
-        add(tmOn(MvInt(MvHdr, L"hdr\\flickerRiskMul", L"Flicker risk multiplier", 1, 100, 1)).Col(1)
+        add(tmOn(MvInt(MvHdr, L"hdr\\flickerRiskMul", L"Flicker risk multiplier", 1, 99999, 1).Wide()).Col(1)
                 .Help(L"How visible madVR rates a quick brightness change: higher = calmer, slower changes"));
         add(tmOn(MvHead(MvHdr, L"Dynamic")).Col(1));
         add(tmOn(MvBool(MvHdr, L"hdr\\applyTargetNitsSelection", L"Dynamic target nits")).Col(1)
@@ -2106,7 +2116,7 @@ namespace
             }
             add(MvList(MvHdr, L"hdr\\avgHFactor", L"avgHighlights ceiling value", v, n).Paired().Slider().Col(1));
         }
-        add(tmOn(MvInt(MvHdr, L"hdr\\noComprLimit", L"No compression limit", 0, 1000, 5)).Col(1)
+        add(tmOn(MvInt(MvHdr, L"hdr\\noComprLimit", L"No compression limit", 0, 10000, 5).Wide()).Col(1)
                 .Help(L"Brightness below this is never compressed"));
         {
             // madVR stores each as one number, 0 = off: a switch (ours) and the value (1 = 90 % ... 10 = 0 %; 1 ... 20)
@@ -2134,19 +2144,19 @@ namespace
             add(MvList(MvHdr, L"hdr\\fallDetail", L"Detail threshold value", detailV, detailN).Paired().ZeroOff().Slider().Col(1));
         }
         add(tmOn(MvHead(MvHdr, L"Sky")).Col(1));
-        add(tmOn(MvInt(MvHdr, L"hdr\\skyStrength", L"Sky strength", 0, 100, 1)).Col(1)
+        add(tmOn(MvInt(MvHdr, L"hdr\\skyStrength", L"Sky strength", 0, 10000, 1).Wide()).Col(1)
                 .Help(L"Sky detection: big bright skies darken the scene less; 0 = off"));
-        add(tmOn(MvInt(MvHdr, L"hdr\\maxSkyWidth", L"Sky max width", 0, 100, 1)).Col(1)
+        add(tmOn(MvInt(MvHdr, L"hdr\\maxSkyWidth", L"Sky max width", 0, 10000, 1).Wide()).Col(1)
                 .Help(L"How wide a bright area can be to count as sky (higher = stronger)"));
-        add(tmOn(MvInt(MvHdr, L"hdr\\minSky", L"Sky hill height min", 0, 100, 1)).Col(1)
+        add(tmOn(MvInt(MvHdr, L"hdr\\minSky", L"Sky hill height min", 0, 10000, 1).Wide()).Col(1)
                 .Help(L"Brightness hills lower than this aren't touched (15 = 1.5x)"));
-        add(tmOn(MvInt(MvHdr, L"hdr\\maxSky", L"Sky hill height max", 0, 100, 1)).Col(1)
+        add(tmOn(MvInt(MvHdr, L"hdr\\maxSky", L"Sky hill height max", 0, 10000, 1).Wide()).Col(1)
                 .Help(L"Hills between min and max are partly removed (30 = 3.0x)"));
         add(tmOn(MvHead(MvHdr, L"HSTM")).Col(1));
         add(tmOn(MvBool(MvHdr, L"hdr\\limitContrastRecovery", L"Limit HSTM (min)")).Col(1)
                 .Help(L"Keeps contrast recovery (HSTM) within a range"));
-        add(MvInt(MvHdr, L"hdr\\limitContrastRecoveryMin", L"Limit HSTM min", 0, 1000, 5).Paired().Col(1));
-        add(MvInt(MvHdr, L"hdr\\limitContrastRecoveryMax", L"Limit HSTM max", 0, 1000, 5).If(L"hdr\\limitContrastRecovery", L"true").Col(1)
+        add(MvInt(MvHdr, L"hdr\\limitContrastRecoveryMin", L"Limit HSTM min", 0, 10000, 5).Wide().Paired().Col(1));
+        add(MvInt(MvHdr, L"hdr\\limitContrastRecoveryMax", L"Limit HSTM max", 0, 10000, 5).Wide().If(L"hdr\\limitContrastRecovery", L"true").Col(1)
                 .Help(L"The top of that range"));
         add(tmOn(MvBool(MvHdr, L"hdr\\hstmNoBrighten", L"No brightening")).Col(1)
                 .Help(L"Undoes overall brightening by HSTM (can cost shadow detail)"));
@@ -2154,7 +2164,7 @@ namespace
                 .Help(L"Undoes overall darkening by HSTM"));
         add(tmOn(MvBool(MvHdr, L"hdr\\flickerProtect", L"Flicker protection")).Col(1)
                 .Help(L"Smooths contrast recovery (HSTM) over this time, against flicker"));
-        add(MvInt(MvHdr, L"hdr\\flickerProtectMs", L"Flicker protection time", 0, 5000, 50, L" ms").Paired().Col(1));
+        add(MvInt(MvHdr, L"hdr\\flickerProtectMs", L"Flicker protection time", 0, 99999, 50, L" ms").Wide().Paired().Col(1));
         // --- Calibration
         add(MvChoice(MvCalibration, L"calibration\\calibrate", L"Calibration",
                      { { L"disable calibration controls for this display", L"disable calibration controls for this display" },
@@ -2277,10 +2287,10 @@ namespace
             const LPCWSTR mask = L"screenConfig\\mask";
             add(MvBool(MvScreen, mask, L"Define visible screen area by cropping masked borders")
                     .Help(L"For a screen with masking: the picture stays inside the part that is left open"));
-            add(MvInt(MvScreen, L"screenConfig\\maskLeft", L"Left", 0, 4096, 1, L" px").If(mask, L"true").Help(L"How much of the picture the mask covers on this side"));
-            add(MvInt(MvScreen, L"screenConfig\\maskTop", L"Top", 0, 2160, 1, L" px").If(mask, L"true").Help(L"How much of the picture the mask covers on this side"));
-            add(MvInt(MvScreen, L"screenConfig\\maskRight", L"Right", 0, 4096, 1, L" px").If(mask, L"true").Help(L"How much of the picture the mask covers on this side"));
-            add(MvInt(MvScreen, L"screenConfig\\maskBottom", L"Bottom", 0, 2160, 1, L" px").If(mask, L"true").Help(L"How much of the picture the mask covers on this side"));
+            add(MvInt(MvScreen, L"screenConfig\\maskLeft", L"Left", 0, 8192, 1, L" px").If(mask, L"true").Help(L"How much of the picture the mask covers on this side"));
+            add(MvInt(MvScreen, L"screenConfig\\maskTop", L"Top", 0, 8192, 1, L" px").If(mask, L"true").Help(L"How much of the picture the mask covers on this side"));
+            add(MvInt(MvScreen, L"screenConfig\\maskRight", L"Right", 0, 8192, 1, L" px").If(mask, L"true").Help(L"How much of the picture the mask covers on this side"));
+            add(MvInt(MvScreen, L"screenConfig\\maskBottom", L"Bottom", 0, 8192, 1, L" px").If(mask, L"true").Help(L"How much of the picture the mask covers on this side"));
             add(MvBool(MvScreen, L"screenConfig\\moveOsd", L"Move OSD into active video area").If(mask, L"true").Help(L"madVR's own messages, e.g. its statistics"));
             add(MvHead(MvScreen, L"Lens"));
             add(MvBool(MvScreen, L"screenConfig\\setLensMem", L"Activate lens memory number")
@@ -3973,6 +3983,9 @@ void CTvMenu::StepMadVrSetting(int index, int dir, int multiplier)
             } else {
                 const int step = (dir > 0 ? v >= d.bigFrom : v > d.bigFrom) ? d.bigStep : d.step;
                 next = v + dir * step * std::max(1, multiplier);
+                if (d.wide && step == d.bigStep) { // on whole hundreds, also coming from the largest value
+                    next = dir > 0 ? next / step * step : (next + step - 1) / step * step;
+                }
                 if (dir < 0 && v > d.bigFrom && next < d.bigFrom) {
                     next = d.bigFrom; // land on the boundary when coming down
                 }
@@ -4996,9 +5009,9 @@ bool CTvMenu::SliderSetFrom(int key, float pos)
 }
 
 // Very wide ranges (nits up to 10000) give the low end more room: that's where the values in use are
-static bool SliderCurved(const MadVrSettingDef& d)
+static float SliderCurve(const MadVrSettingDef& d)
 {
-    return d.maxV - d.minV >= 2000;
+    return d.wide ? 3.0f : d.maxV - d.minV >= 2000 ? 2.0f : 1.0f;
 }
 
 float CTvMenu::SliderPos(int index, int value)
@@ -5019,7 +5032,7 @@ float CTvMenu::SliderPos(int index, int value)
         return best / static_cast<float>(n - 1);
     }
     const float f = std::clamp((value - d.minV) / static_cast<float>(std::max(1, d.maxV - d.minV)), 0.0f, 1.0f);
-    return SliderCurved(d) ? std::sqrt(f) : f;
+    return std::pow(f, 1.0f / SliderCurve(d));
 }
 
 int CTvMenu::SliderValue(int index, float pos)
@@ -5033,7 +5046,7 @@ int CTvMenu::SliderValue(int index, float pos)
     if (pos <= 0.0f || pos >= 1.0f) {
         return pos <= 0.0f ? d.minV : d.maxV; // the ends are reachable whatever the step
     }
-    const float v = d.minV + (SliderCurved(d) ? pos * pos : pos) * (d.maxV - d.minV);
+    const float v = d.minV + std::pow(pos, SliderCurve(d)) * (d.maxV - d.minV);
     const int picked = MadVrStepFor(index);
     const int step = std::max(1, picked > 0 ? picked : v >= d.bigFrom ? d.bigStep : d.step);
     return std::clamp(static_cast<int>(std::lround(v / step)) * step, d.minV, d.maxV);

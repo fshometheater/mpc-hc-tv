@@ -1707,6 +1707,7 @@ namespace
         int step = 1, bigFrom = INT_MAX, bigStep = 1; // Int: step (bigStep from bigFrom up)
         bool wide = false;                // Int: madVR allows far more than what is normally used (see Wide)
         int div = 1, decimals = 0;        // Int: shown as value / div with this many decimals
+        bool whole = false;               // ... a whole number without them ("16", "16.25")
         LPCWSTR unit = L"";
         LPCWSTR zeroText = nullptr;       // Int: shown instead of 0 (e.g. "auto")
         bool invert = false;              // Bool: the checkbox means the stored value is false
@@ -1754,6 +1755,12 @@ namespace
             d.wide = true;
             d.bigFrom = 1000;
             d.bigStep = 100;
+            return d;
+        }
+        MadVrSettingDef Whole() const
+        {
+            MadVrSettingDef d = *this;
+            d.whole = true;
             return d;
         }
         MadVrSettingDef Col(int c) const
@@ -2191,8 +2198,9 @@ namespace
                      { { L"TV Levels", L"TV levels (16-235)" }, { L"PC Levels", L"PC levels (0-255)" }, { L"Custom", L"custom levels" } },
                      { { L"Auto", L"Auto" } })
                 .Help(L"What the display expects. Wrong: black looks gray, or dark detail disappears"));
-        add(MvInt(MvProperties, L"properties\\black", L"Black", 0, 48, 1).If(L"properties\\levels", L"Custom").Help(L"The level the display shows as black: 0 for PC levels, 16 for TV levels"));
-        add(MvInt(MvProperties, L"properties\\white", L"White", 200, 255, 1).If(L"properties\\levels", L"Custom").Help(L"The level the display shows as white: 255 for PC levels, 235 for TV levels"));
+        // quarters of a level (10 bit); madVR's window keeps the older "black" and "white" in step (MvKeepOldLevel)
+        add(MvDec(MvProperties, L"properties\\black10", L"Black", 0, 192, 4, 4, 2).Whole().If(L"properties\\levels", L"Custom").Help(L"The level the display shows as black: 0 for PC levels, 16 for TV levels"));
+        add(MvDec(MvProperties, L"properties\\white10", L"White", 200, 1020, 4, 4, 2).Whole().If(L"properties\\levels", L"Custom").Help(L"The level the display shows as white: 255 for PC levels, 235 for TV levels"));
         add(MvList(MvProperties, L"properties\\displayBitdepth", L"Native display bitdepth", { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0 },
                    Names({ L"1 bit", L"2 bit", L"3 bit", L"4 bit", L"5 bit", L"6 bit", L"7 bit", L"8 bit", L"9 bit", L"10 bit (or higher)", L"auto" }))
                 .Help(L"The bits per color the display's panel really has; auto is right for most"));
@@ -2919,8 +2927,8 @@ namespace
             { L"calibration\\calibrate", L"disable calibration controls for this display" },
             { L"calibration\\disableGpuGammaRamps", L"false" }, { L"calibration\\displayPrimaries", L"BT.709 (HD)" },
             { L"calibration\\displayGammaCurve", L"pure power curve" }, { L"calibration\\displayGammaValue", L"2.20" },
-            { L"calibration\\report2020", L"false" }, { L"properties\\levels", L"PC Levels" }, { L"properties\\black", L"0" },
-            { L"properties\\white", L"255" }, { L"properties\\displayBitdepth", L"0" }, { L"properties\\3dFormat", L"auto" },
+            { L"calibration\\report2020", L"false" }, { L"properties\\levels", L"PC Levels" }, { L"properties\\black10", L"0" },
+            { L"properties\\white10", L"1020" }, { L"properties\\displayBitdepth", L"0" }, { L"properties\\3dFormat", L"auto" },
             { L"properties\\swapEyes", L"false" }, { L"scalingParent\\upRefine\\upRefSharpenEdges", L"false" },
             { L"scalingParent\\upRefine\\upRefSharpenEdgesStrength", L"10" },
             { L"scalingParent\\upRefine\\upRefCrispenEdges", L"false" },
@@ -3779,6 +3787,17 @@ CStringW CTvMenu::MadVrLabel(int index)
     return MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)].label;
 }
 
+static CStringW MvNumber(const MadVrSettingDef& d, int v)
+{
+    CStringW s;
+    if (d.div > 1 && !(d.whole && v % d.div == 0)) {
+        s.Format(L"%.*f", d.decimals, static_cast<double>(v) / d.div);
+    } else {
+        s.Format(L"%d", v / d.div);
+    }
+    return s;
+}
+
 // Every text a setting's value can show (formatted like MadVrValueText): both ends of a number range,
 // every name of a list or choice. While editing, the value chip is as wide as the widest of these, so
 // its arrows stay put while the value changes.
@@ -3789,13 +3808,7 @@ static std::vector<CStringW> MadVrAllValueTexts(const MadVrSettingDef& d)
         if (v == 0 && d.zeroText) {
             return CStringW(d.zeroText);
         }
-        CStringW s;
-        if (d.div > 1) {
-            s.Format(L"%.*f", d.decimals, static_cast<double>(v) / d.div);
-        } else {
-            s.Format(L"%d", v);
-        }
-        return s + d.unit;
+        return MvNumber(d, v) + d.unit;
     };
     switch (d.kind) {
         case MvKind::Bool:
@@ -3804,6 +3817,9 @@ static std::vector<CStringW> MadVrAllValueTexts(const MadVrSettingDef& d)
         case MvKind::Int:
             // the longest numbers are at the ends of the range (and "-" for negative ones); 0 for zeroText
             out = { number(d.minV), number(d.maxV), number(0) };
+            if (d.whole) {
+                out.push_back(number(d.maxV - 1)); // with decimals
+            }
             break;
         case MvKind::List:
             out.assign(d.listNames.begin(), d.listNames.end());
@@ -3834,13 +3850,7 @@ CStringW CTvMenu::MadVrValueText(int index)
             if (v == 0 && d.zeroText) {
                 return d.zeroText;
             }
-            CStringW s;
-            if (d.div > 1) {
-                s.Format(L"%.*f", d.decimals, static_cast<double>(v) / d.div);
-            } else {
-                s.Format(L"%d", v);
-            }
-            return s + d.unit;
+            return MvNumber(d, v) + d.unit;
         }
         case MvKind::List: {
             const int v = (d.zeroOff && _wtoi(cur) == 0) ? MadVrLastOn(index) : _wtoi(cur); // off: what on brings back
@@ -3912,12 +3922,21 @@ CStringW CTvMenu::MadVrStepText(int index, int step)
     }
     const MadVrSettingDef& d = MadVrDefs()[std::clamp(index, 0, MadVrSettingCount() - 1)];
     CStringW s;
-    if (d.div > 1) {
+    if (d.div > 1 && !(d.whole && step % d.div == 0)) {
         s.Format(TvFmt(L"Step %.*f"), d.decimals, static_cast<double>(step) / d.div);
     } else {
-        s.Format(TvFmt(L"Step %d"), step);
+        s.Format(TvFmt(L"Step %d"), step / d.div);
     }
     return s;
+}
+
+// madVR has the custom black and white levels twice: in quarters ("black10"), which it uses, and rounded ("black")
+static void MvKeepOldLevel(IMadVRSettings* s, const CStringW& written, int value)
+{
+    if (written.Right(8) == L"\\black10" || written.Right(8) == L"\\white10") {
+        const CStringW path = written.Left(written.GetLength() - 2);
+        s->SettingsSetInteger(path, (value + 2) / 4);
+    }
 }
 
 void CTvMenu::StepMadVrSetting(int index, int dir, int multiplier)
@@ -3991,7 +4010,9 @@ void CTvMenu::StepMadVrSetting(int index, int dir, int multiplier)
                 }
             }
             // a value outside our range (set in madVR's window) is kept until moved towards the range
-            s->SettingsSetInteger(path, std::clamp(next, std::min(d.minV, v), std::max(d.maxV, v)));
+            next = std::clamp(next, std::min(d.minV, v), std::max(d.maxV, v));
+            s->SettingsSetInteger(path, next);
+            MvKeepOldLevel(s, path, next);
             break;
         }
         case MvKind::Bool:
@@ -5004,6 +5025,7 @@ bool CTvMenu::SliderSetFrom(int key, float pos)
         return false;
     }
     s->SettingsSetInteger(MadVrPath(key), value); // applied right away, as Left / Right
+    MvKeepOldLevel(s, MadVrPath(key), value);
     RebuildKeepingMadVrFocus(m_rows[m_nFocus].data);
     return true;
 }
@@ -5613,6 +5635,7 @@ void CTvMenu::MadVrSetRaw(int index, const CStringW& raw)
                 break;
             }
             s->SettingsSetInteger(path, _wtoi(raw));
+            MvKeepOldLevel(s, path, _wtoi(raw));
             break;
         case MvKind::Choice:
         case MvKind::Key:

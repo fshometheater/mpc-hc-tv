@@ -30,6 +30,7 @@
 #include "PPageAccelTbl.h" // key names, same as Options > Keys
 #include "FGFilterLAV.h"
 #include "TvOsdWindow.h"
+#include "TvRows.h"
 #include "TvProbe.h"
 #include "TvScopes.h"
 #include "TvMadVrVersion.h"
@@ -44,7 +45,6 @@
 #include <map>
 #include <memory>
 #include <moreuuids.h>
-#include <ppl.h>
 #include <windowsx.h>
 
 // Keep this file ASCII-only: MSVC reads sources without a BOM in the ANSI code page.
@@ -731,13 +731,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
                 }
             }
         };
-        if (!only && w * h > 200000) { // a 4K panel is several million pixels
-            concurrency::parallel_for(0, h, row);
-        } else {
-            for (int y = 0; y < h; y++) {
-                row(y);
-            }
-        }
+        TvForRows(0, h, only ? 0 : static_cast<size_t>(w) * h, row);
     }
 
     // In a whole w x h output picture: rectangle r = picture a -> picture b by t, alpha `alpha`
@@ -749,7 +743,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         if (full < alpha) {
             full = alpha;
         }
-        concurrency::parallel_for(y0, std::max(y0, y1), [&](int y) {
+        TvForRows(y0, y1, static_cast<size_t>(std::max(0, x1 - x0)) * std::max(0, y1 - y0), [&](int y) {
             const size_t row = static_cast<size_t>(y) * w;
             const BYTE* pa = a + (row + x0) * 4;
             const BYTE* pb = b + (row + x0) * 4;

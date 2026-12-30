@@ -1345,6 +1345,9 @@
     <ClInclude Include="TvOsdWindow.h">
       <Filter>Main View</Filter>
     </ClInclude>
+    <ClInclude Include="TvRows.h">
+      <Filter>Main View</Filter>
+    </ClInclude>
     <ClInclude Include="TvNvApi.h">
       <Filter>Main View</Filter>
     </ClInclude>

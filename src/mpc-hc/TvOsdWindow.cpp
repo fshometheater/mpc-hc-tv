@@ -20,9 +20,9 @@
 
 #include "stdafx.h"
 #include "TvOsdWindow.h"
+#include "TvRows.h"
 #include <vector>
 #include <algorithm>
-#include <ppl.h>
 
 namespace
 {
@@ -218,13 +218,7 @@ STDMETHODIMP CTvOsdWindow::OsdSetBitmap(LPCSTR name, HBITMAP leftEye, HBITMAP /*
         }
         changed[y] = differs != 0;
     };
-    if (w * h > 200000) { // a 4K panel is several million pixels
-        concurrency::parallel_for(0, h, row);
-    } else {
-        for (int y = 0; y < h; y++) {
-            row(y);
-        }
-    }
+    TvForRows(0, h, static_cast<size_t>(w) * h, row);
     POINT origin = { posX, posY };
     ClientToScreen(m_videoWnd, &origin);
     // Only the changed rows go to Windows while the place is the same; all of it once a second all the same

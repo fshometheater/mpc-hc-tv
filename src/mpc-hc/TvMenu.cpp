@@ -44,6 +44,7 @@
 #include <map>
 #include <memory>
 #include <moreuuids.h>
+#include <ppl.h>
 #include <windowsx.h>
 
 // Keep this file ASCII-only: MSVC reads sources without a BOM in the ANSI code page.
@@ -543,10 +544,12 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
                                                 "MPC-HC.TvMenuFocus1" };
     enum ContentSlot { SlotPanel = 0, SlotBar, SlotPreview, SlotInfo, SlotOld, SlotXfade, SlotCount };
     std::unique_ptr<CDibCanvas> g_content[SlotCount];
+    ULONGLONG g_contentDrawn[SlotCount] = {}; // counts the drawings, so that a kept composition of an earlier one is known as such
 
     CDibCanvas& Content(int slot, int w, int h)
     {
         auto& c = g_content[slot];
+        g_contentDrawn[slot]++; // asked for only to draw on it
         if (!c || !c->IsValid() || c->Width() != w || c->Height() != h) {
             c = std::make_unique<CDibCanvas>(w, h);
         }
@@ -557,6 +560,15 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         HBITMAP hbm[2] = {};
         BYTE* bits[2] = {};
         int w = 0, h = 0, next = 0;
+        // What each of the two holds (Present), so that a frame of the focus crossfade only makes the rows that change
+        struct Made {
+            ULONGLONG drawn = 0; // 0: nothing known
+            int slot = -1, radius = 0;
+            BYTE alpha = 0, full = 0;
+            int blended = 0; // so many of its rows are in between the crossfade's two pictures:
+            RECT rows[3] = {};
+            bool Same(const Made& m) const { return drawn && drawn == m.drawn && slot == m.slot && radius == m.radius && alpha == m.alpha && full == m.full; }
+        } made[2];
     };
     OutBuf g_out[ElemCount];
 
@@ -659,18 +671,22 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
     // are transparent), and `holes` (picture coordinates) left transparent.
     // full: alpha of what's drawn on the panel background (see WithAlpha); 0 = the same as `alpha`
     void Compose(const BYTE* src, int srcW, int sx, int sy, int w, int h, BYTE* dst, int radius, BYTE alpha, int dy,
-                 const RECT* holes = nullptr, int holeCount = 0, BYTE full = 0, const std::vector<LinearArea>* linear = nullptr)
+                 const RECT* holes = nullptr, int holeCount = 0, BYTE full = 0, const std::vector<LinearArea>* linear = nullptr,
+                 const RECT* only = nullptr, int onlyCount = 0) // only: just the rows of these, the others stay as they are
     {
         const int r = std::max(0, std::min(radius, std::min(w, h) / 2));
         if (full < alpha) {
             full = alpha;
         }
-        for (int y = 0; y < h; y++) {
+        auto row = [&](int y) {
+            if (only && std::none_of(only, only + onlyCount, [y](const RECT& o) { return y >= o.top && y < o.bottom; })) {
+                return;
+            }
             DWORD* out = reinterpret_cast<DWORD*>(dst + static_cast<size_t>(y) * w * 4);
             const int py = y - dy; // row of the picture shown here
             if (py < 0 || py >= h || full == 0) {
                 memset(out, 0, static_cast<size_t>(w) * 4);
-                continue;
+                return;
             }
             const DWORD* in = reinterpret_cast<const DWORD*>(src + (static_cast<size_t>(sy + py) * srcW + sx) * 4);
             // mostly long runs of the same background pixel: reuse the last result (GDI leaves the
@@ -714,6 +730,13 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
                     }
                 }
             }
+        };
+        if (!only && w * h > 200000) { // a 4K panel is several million pixels
+            concurrency::parallel_for(0, h, row);
+        } else {
+            for (int y = 0; y < h; y++) {
+                row(y);
+            }
         }
     }
 
@@ -726,20 +749,28 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         if (full < alpha) {
             full = alpha;
         }
-        for (int y = y0; y < y1; y++) {
+        concurrency::parallel_for(y0, std::max(y0, y1), [&](int y) {
             const size_t row = static_cast<size_t>(y) * w;
             const BYTE* pa = a + (row + x0) * 4;
             const BYTE* pb = b + (row + x0) * 4;
             DWORD* out = reinterpret_cast<DWORD*>(dst) + row;
+            DWORD lastA = 0xFF000000, lastB = 0xFF000000; // (no pixel is that once its fourth byte is off)
             for (int x = x0; x < x1; x++, pa += 4, pb += 4) {
                 if (!full) {
                     out[x] = 0;
                     continue;
                 }
+                const DWORD ca = *reinterpret_cast<const DWORD*>(pa) & 0x00FFFFFF, cb = *reinterpret_cast<const DWORD*>(pb) & 0x00FFFFFF;
+                if (ca == lastA && cb == lastB) { // mostly long runs of the same two colors
+                    out[x] = out[x - 1];
+                    continue;
+                }
+                lastA = ca;
+                lastB = cb;
                 // each picture with its own opacity, then blended as see-through layers (premultiplied):
                 // a fading highlight thins out instead of turning into a solid dark box
-                const DWORD va = WithAlpha(*reinterpret_cast<const DWORD*>(pa) & 0x00FFFFFF, alpha, full);
-                const DWORD vb = WithAlpha(*reinterpret_cast<const DWORD*>(pb) & 0x00FFFFFF, alpha, full);
+                const DWORD va = WithAlpha(ca, alpha, full);
+                const DWORD vb = WithAlpha(cb, alpha, full);
                 const int aa = static_cast<int>(va >> 24), ab = static_cast<int>(vb >> 24);
                 const int a = aa + (((ab - aa) * ti) >> 8);
                 if (a <= 0) {
@@ -753,7 +784,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
                 }
                 out[x] = rgb | (static_cast<DWORD>(a) << 24);
             }
-        }
+        });
     }
 
     // Copy of a picture (used to keep the old state during a transition)
@@ -12603,11 +12634,22 @@ void CTvMenu::Present(int elem, int slot, int x, int y, int radius, BYTE alpha, 
     }
     const BYTE outAlpha = static_cast<BYTE>(alpha * fade + 0.5f);   // the background
     const BYTE outFull = static_cast<BYTE>(255 * fade + 0.5f);      // text etc. on it (solid)
-    Compose(c->Bits(), w, 0, 0, w, h, bits, radius, outAlpha, dy, nullptr, 0, outFull, g_linear[slot].empty() ? nullptr : &g_linear[slot]);
     // Focus crossfade: the two rows blend from the kept "before" picture to the new drawing, inside
     // this same picture (one element, so madVR always shows a complete page).
     CDibCanvas* was = g_content[SlotXfade].get();
-    if (elem == ElemMenu && slot == SlotPanel && m_xf.active && was && was->Width() == w && was->Height() == h && dy == 0) {
+    const bool blend = elem == ElemMenu && slot == SlotPanel && m_xf.active && was && was->Width() == w && was->Height() == h && dy == 0;
+    // This bitmap may hold the same drawing already, apart from the crossfade's rows: only those then
+    OutBuf::Made& made = g_out[elem].made[bits == g_out[elem].bits[0] ? 0 : 1];
+    OutBuf::Made now { dy == 0 ? g_contentDrawn[slot] : 0, slot, radius, outAlpha, outFull, blend ? m_xf.count : 0 };
+    std::copy_n(m_xf.rect, _countof(now.rows), now.rows);
+    const bool same = now.Same(made);
+    if (!same || made.blended || blend) {
+        const OutBuf::Made& rows = made.blended ? made : now;
+        Compose(c->Bits(), w, 0, 0, w, h, bits, radius, outAlpha, dy, nullptr, 0, outFull, g_linear[slot].empty() ? nullptr : &g_linear[slot],
+                same ? rows.rows : nullptr, rows.blended);
+    }
+    made = now;
+    if (blend) {
         const ULONGLONG ms = GetTickCount64() - m_xf.start;
         const float t = kFocusFadeMs ? std::min(1.0f, static_cast<float>(ms) / kFocusFadeMs) : 1.0f;
         const float e = 1.0f - (1.0f - t) * (1.0f - t); // ease-out

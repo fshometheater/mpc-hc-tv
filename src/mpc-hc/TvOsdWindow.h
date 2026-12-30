@@ -63,6 +63,8 @@ private:
         HBITMAP hbm = nullptr; // premultiplied copy shown by the window
         BYTE* bits = nullptr;
         int w = 0, h = 0;
+        POINT at = { LONG_MIN, LONG_MIN }; // where Windows last took it
+        ULONGLONG whole = 0; // when it last got all of it
     };
     void Restack();
     static HWND CreateLayer(HWND owner);

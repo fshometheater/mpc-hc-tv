@@ -614,6 +614,7 @@ namespace
             { _T("NextPopup"), L"Next episode pop-up", Fmt::Named, 2, Range(0, _countof(kNextPopupNames) - 1, 1) },
             { _T("NextPopupSec"), L"Time before the end", Fmt::Seconds, 30, { 15, 20, 30, 45, 60, 90, 120 } },
             { _T("NextAutoPlay"), L"Start the next episode by itself", Fmt::OnOff, 1, { 0, 1 } },
+            { _T("NextTracks"), L"Keep tracks for the next episode", Fmt::OnOff, 0, { 0, 1 } },
             { _T("NextOverBar"), L"Show it above the control bar", Fmt::OnOff, 1, { 0, 1 } },
             { _T("NextInApp"), L"Show the last episode in the app", Fmt::OnOff, 1, { 0, 1 } },
             { _T("StartInfoOn"), L"Show the info card", Fmt::OnOff, 1, { 0, 1 } },

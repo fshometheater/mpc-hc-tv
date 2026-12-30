@@ -909,7 +909,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
         // the player around the bar: starting, pausing, the end of a file, Back; partly MPC-HC's own settings
         { L"Player", { TvOpt::ResumeLast, TvOpt::RememberFilePos, TvOpt::LaunchFullscreen,
                        TvOpt::ExitFullscreenAtEnd, TvOpt::AfterPlayback, TvOpt::BackAction, TvOpt::ServerReport, TvOpt::ServerResume,
-                       TvOpt::NextPopup, TvOpt::NextPopupSec, TvOpt::NextAutoPlay, TvOpt::NextOverBar, TvOpt::NextInApp },
+                       TvOpt::NextPopup, TvOpt::NextPopupSec, TvOpt::NextAutoPlay, TvOpt::NextTracks, TvOpt::NextOverBar, TvOpt::NextInApp },
           false, false, L"\xE714", { { 0, L"Starting" }, { 3, L"At the end of a file" }, { 5, L"Keys" },
                                      { 6, L"Jellyfin / Emby / Plex streams" } } },
         // the card with the title and key facts: when a file starts, and as the pause screen; where it is and what it shows are
@@ -991,6 +991,7 @@ constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
             case TvOpt::NextOverBar: return L"The next episode pop-up stays while the control bar shows; off: it comes back once the bar hides";
             case TvOpt::NextInApp: return L"Emby / Jellyfin: when the player closes after another episode, the app opens that episode's page";
             case TvOpt::NextAutoPlay: return L"The next episode starts when this one ends, unless you pick Not now; off: it waits for your choice";
+            case TvOpt::NextTracks: return L"The next episode starts with this one's audio language and subtitles (or none), if it has them";
             case TvOpt::LaunchFullscreen: return L"Files open in fullscreen";
             case TvOpt::ExitFullscreenAtEnd: return L"Back to the window when a file has played to the end";
             case TvOpt::AfterPlayback: return L"What happens when a file has played to the end";
@@ -16717,6 +16718,7 @@ void CTvMenu::PlayNext(CMainFrame* pMainFrame, bool finished)
         }
     }
     CTvMediaServer::Instance().StartsNext(next.url);
+    CTvTracks::KeepFor(pMainFrame, CTvMode::IsOn(TvOpt::NextTracks) ? next.url : CStringW());
     std::list<CString> files;
     files.push_back(CString(next.url));
     pMainFrame->m_wndPlaylistBar.Open(files, false, nullptr, CString(label));

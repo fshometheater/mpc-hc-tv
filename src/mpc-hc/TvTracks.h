@@ -32,6 +32,10 @@ struct TvTrack {
     bool isCurrent = false;
     bool external = false;  // subtitles: a separate subtitle file, not a track inside the media file
     bool isVirtual = false; // subtitles: the splitter's "No subtitles" / "Forced Subtitles (auto)" entries
+    LCID lcid = 0;          // its language, 0 = not given
+    CStringW name;          // the stream's own name, cleaned
+    CStringW format;        // "TrueHD 7.1", "SRT" ...
+    bool forced = false;
 };
 
 // Read-only view of the player's audio and subtitle tracks, built the same way as
@@ -78,10 +82,14 @@ public:
     // The same choice from elsewhere (a media server's chosen tracks): audio / subtitle as the switches
     // count them, 0 = leave as it is, subtitle -1 = off
     static void SelectNth(CMainFrame* pMainFrame, int audio, int subtitle);
+    // Remembers the tracks playing now for the file opened next, if that is this one ("" forgets them): the same
+    // language and kind of track there, or subtitles off. What has no match is left to the player's own rules.
+    static void KeepFor(CMainFrame* pMainFrame, const CStringW& file);
 
 private:
     static bool HasSubtitleFilter(CMainFrame* pMainFrame); // VSFilter / XySubFilter draw the subtitles
     static int FilterFileCount(CMainFrame* pMainFrame);    // subtitle files that filter has loaded itself
     static void GetFilterSubtitles(CMainFrame* pMainFrame, std::vector<TvTrack>& tracks, bool& subtitlesOn);
     static void SelectFilterSubtitle(CMainFrame* pMainFrame, int index); // -1 = off
+    static bool ApplyKept(CMainFrame* pMainFrame);
 };

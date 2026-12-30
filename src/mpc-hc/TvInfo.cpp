@@ -249,13 +249,14 @@ namespace
         return true;
     }
 
-    // The file's name for showing: no folders, no query string, %20 etc. decoded, no extension
-    // (a web address shows only its last path part, never the server or an access key)
+    // The file's name for showing: no folders, no extension; of a web address only its last path part, never the server or
+    // an access key: no query string, %20 etc. decoded (in the name of a file # and % are letters like others)
     CStringW DisplayName(const CStringW& path)
     {
-        CStringW name = WithoutQuery(path);
+        const bool web = IsWebAddress(path);
+        CStringW name = web ? WithoutQuery(path) : path;
         name = name.Mid(std::max(name.ReverseFind(L'\\'), name.ReverseFind(L'/')) + 1);
-        if (name.Find(L'%') >= 0) {
+        if (web && name.Find(L'%') >= 0) {
             DWORD n = name.GetLength() + 1;
             CStringW out;
             if (SUCCEEDED(UrlUnescapeW(name.GetBuffer(), out.GetBuffer(n), &n, 0))) {

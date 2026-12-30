@@ -8771,6 +8771,7 @@ void CTvMenu::BuildRows()
         r.col = c;
         r.line = lines[c]++;
     }
+    m_nFocus = std::min(m_nFocus, std::max(0, static_cast<int>(m_rows.size()) - 1)); // a list can get shorter under the highlight
 }
 
 int CTvMenu::LineCount() const

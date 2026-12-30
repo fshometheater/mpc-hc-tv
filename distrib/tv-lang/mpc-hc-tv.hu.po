@@ -5207,3 +5207,176 @@ msgstr "Blu-ray lejátszási listák"
 
 msgid "No other Blu-ray playlists"
 msgstr "Nincs több Blu-ray lejátszási lista"
+
+msgid "Updates"
+msgstr "Frissítések"
+
+msgid "Your version"
+msgstr "Az Ön verziója"
+
+msgid "Newest version on GitHub"
+msgstr "Legújabb verzió a GitHubon"
+
+msgid "Not checked yet"
+msgstr "Még nincs ellenőrizve"
+
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "A legújabb verziót kérdezi le a GitHubtól. Csak ennek a lejátszónak a verzióját küldi el"
+
+msgid "Checking..."
+msgstr "Ellenőrzés..."
+
+msgid "This is the newest version"
+msgstr "Ez a legújabb verzió"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "Elérhető az MPC-HC TV %s"
+
+msgid "No answer from GitHub"
+msgstr "A GitHub nem válaszol"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Utolsó ellenőrzés: %s"
+
+msgid "New version"
+msgstr "Új verzió"
+
+msgid "What's new"
+msgstr "Újdonságok"
+
+msgid "The changes in this version (in English)"
+msgstr "A verzió változásai (angolul)"
+
+msgid "Download"
+msgstr "Letöltés"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Letölti a telepítőt a GitHubról, és ellenőrzi. Még semmi sem települ"
+
+msgid "Downloading"
+msgstr "Letöltés folyamatban"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "Az OK leállítja. Elhagyhatja ezt az oldalt, a letöltés folytatódik"
+
+msgid "The download failed"
+msgstr "A letöltés nem sikerült"
+
+msgid "Install now"
+msgstr "Telepítés most"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Letöltve és ellenőrizve. A Windows engedélyt kér, majd a lejátszó újraindul; a beállításai megmaradnak"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Nyomja meg újra az OK-t: a lejátszó bezárul, és elindul a frissítés"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Várakozás a Windows engedélyére..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Válaszoljon igennel a Windows kérdésére a képernyőn"
+
+msgid "Install when the player closes"
+msgstr "Telepítés a lejátszó bezárásakor"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Most letölti, és elindítja a telepítőt, amikor bezárja a lejátszót"
+
+msgid "The update was not installed"
+msgstr "A frissítés nem lett telepítve"
+
+msgid "Open the download page"
+msgstr "A letöltési oldal megnyitása"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Ez egy hordozható példány: töltse le onnan az új zipet, és csomagolja ki erre rá"
+
+msgid "Skip this version"
+msgstr "Verzió kihagyása"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Nincs jelzés és értesítés, amíg nincs újabb"
+
+msgid "Automatic"
+msgstr "Automatikus"
+
+msgid "Check for updates automatically"
+msgstr "Frissítések automatikus keresése"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "A lejátszó indulásakor kérdezi le a GitHubot. Az új verziót a Beállítások gomb jelzi"
+
+msgid "How often"
+msgstr "Milyen gyakran"
+
+msgid "How long after the last check it asks again"
+msgstr "Az utolsó ellenőrzés után mennyivel kérdez újra"
+
+msgid "Every day"
+msgstr "Naponta"
+
+msgid "Every week"
+msgstr "Hetente"
+
+msgid "Every 2 weeks"
+msgstr "2 hetente"
+
+msgid "Every month"
+msgstr "Havonta"
+
+msgid "Show a notice"
+msgstr "Értesítés megjelenítése"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Egy kis üzenet a sarokban néhány másodpercre, új verziónként egyszer"
+
+msgid "Only with no film open"
+msgstr "Csak ha nincs megnyitva film"
+
+msgid "Also while a film plays"
+msgstr "Film közben is"
+
+msgid "Audio bit rate"
+msgstr "Hang bitrátája"
+
+msgid "Preview picture"
+msgstr "Előnézeti kép"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Egy kis kép a filmből azon a helyen; ehhez a fájl másodszor is megnyílik"
+
+msgid "Its width, in % of the screen"
+msgstr "A szélessége, a képernyő %-ában"
+
+msgid "Opacity"
+msgstr "Fedettség"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "100 % alatt a film átlátszik a képen"
+
+msgid "Control bar (seek only)"
+msgstr "Vezérlősáv (csak tekerés)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Azonnali ugrásnál maga a film látszik: csak akkor jelenik meg, ha az egér a tekerősávon van"
+
+msgid "Menu brightness (HDR)"
+msgstr "Menük fényereje (HDR)"
+
+msgid "As Windows"
+msgstr "Mint a Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "A menük fehérje HDR-átadásnál. Mint a Windows: az SDR-tartalom ottani fényereje, a saját ablaknál ez a legtöbb"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "A menük fehérje HDR-átadásnál. Mint a Windows: az SDR-tartalom ottani fényereje"

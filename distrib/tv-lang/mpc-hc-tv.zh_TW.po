@@ -5207,3 +5207,176 @@ msgstr "藍光播放清單"
 
 msgid "No other Blu-ray playlists"
 msgstr "沒有其他藍光播放清單"
+
+msgid "Updates"
+msgstr "更新"
+
+msgid "Your version"
+msgstr "您的版本"
+
+msgid "Newest version on GitHub"
+msgstr "GitHub 上的最新版本"
+
+msgid "Not checked yet"
+msgstr "尚未檢查"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Check for updates"
+msgstr "檢查更新"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "向 GitHub 詢問最新版本。只傳送本播放器的版本號碼"
+
+msgid "Checking..."
+msgstr "正在檢查..."
+
+msgid "This is the newest version"
+msgstr "這是最新版本"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s 可供使用"
+
+msgid "No answer from GitHub"
+msgstr "GitHub 沒有回應"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "上次檢查: %s"
+
+msgid "New version"
+msgstr "新版本"
+
+msgid "What's new"
+msgstr "新增內容"
+
+msgid "The changes in this version (in English)"
+msgstr "此版本的變更 (英文)"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "從 GitHub 下載安裝程式並驗證。尚未安裝任何內容"
+
+msgid "Downloading"
+msgstr "正在下載"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "按 OK 停止。可以離開此頁面, 下載會繼續"
+
+msgid "The download failed"
+msgstr "下載失敗"
+
+msgid "Install now"
+msgstr "立即安裝"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "已下載並驗證。Windows 會要求許可, 然後播放器重新啟動; 您的設定會保留"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "再按一次 OK: 播放器將關閉並開始更新"
+
+msgid "Waiting for Windows' permission..."
+msgstr "正在等待 Windows 許可..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "請在螢幕上對 Windows 的詢問選擇「是」"
+
+msgid "Install when the player closes"
+msgstr "關閉播放器時安裝"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "現在下載, 並在您關閉播放器後啟動安裝程式"
+
+msgid "The update was not installed"
+msgstr "更新未安裝"
+
+msgid "Open the download page"
+msgstr "開啟下載頁面"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "這是可攜版: 請在那裡下載新的 zip 並解壓縮覆蓋此版本"
+
+msgid "Skip this version"
+msgstr "略過此版本"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "在有更新的版本之前不顯示標記和通知"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Check for updates automatically"
+msgstr "自動檢查更新"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "播放器啟動時詢問 GitHub。新版本會在設定按鈕上標示"
+
+msgid "How often"
+msgstr "檢查頻率"
+
+msgid "How long after the last check it asks again"
+msgstr "上次檢查後多久再次詢問"
+
+msgid "Every day"
+msgstr "每天"
+
+msgid "Every week"
+msgstr "每週"
+
+msgid "Every 2 weeks"
+msgstr "每 2 週"
+
+msgid "Every month"
+msgstr "每月"
+
+msgid "Show a notice"
+msgstr "顯示通知"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "在角落顯示幾秒鐘的小提示, 每個新版本一次"
+
+msgid "Only with no film open"
+msgstr "僅在沒有開啟影片時"
+
+msgid "Also while a film plays"
+msgstr "播放影片時也顯示"
+
+msgid "Audio bit rate"
+msgstr "音訊位元速率"
+
+msgid "Preview picture"
+msgstr "預覽圖片"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "影片在該位置的小圖片; 為此會再次開啟檔案"
+
+msgid "Its width, in % of the screen"
+msgstr "圖片寬度, 佔螢幕的 %"
+
+msgid "Opacity"
+msgstr "不透明度"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "低於 100 % 時可透過圖片看到影片"
+
+msgid "Control bar (seek only)"
+msgstr "控制列 (僅定位)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "立即跳轉時已能看到影片本身: 僅在滑鼠位於定位線上時顯示"
+
+msgid "Menu brightness (HDR)"
+msgstr "選單亮度 (HDR)"
+
+msgid "As Windows"
+msgstr "與 Windows 相同"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "HDR 直通時選單中的白色。與 Windows 相同: 其 SDR 內容亮度, 也是獨立視窗的最高亮度"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "HDR 直通時選單中的白色。與 Windows 相同: 其 SDR 內容亮度"

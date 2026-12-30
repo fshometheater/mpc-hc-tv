@@ -5207,3 +5207,176 @@ msgstr "Blu-ray-afspilningslister"
 
 msgid "No other Blu-ray playlists"
 msgstr "Ingen andre Blu-ray-afspilningslister"
+
+msgid "Updates"
+msgstr "Opdateringer"
+
+msgid "Your version"
+msgstr "Din version"
+
+msgid "Newest version on GitHub"
+msgstr "Nyeste version på GitHub"
+
+msgid "Not checked yet"
+msgstr "Endnu ikke tjekket"
+
+msgid "Unknown"
+msgstr "Ukendt"
+
+msgid "Check for updates"
+msgstr "Søg efter opdateringer"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Spørger GitHub om den nyeste version. Der sendes kun denne afspillers version"
+
+msgid "Checking..."
+msgstr "Tjekker..."
+
+msgid "This is the newest version"
+msgstr "Dette er den nyeste version"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s er tilgængelig"
+
+msgid "No answer from GitHub"
+msgstr "Intet svar fra GitHub"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Sidst tjekket: %s"
+
+msgid "New version"
+msgstr "Ny version"
+
+msgid "What's new"
+msgstr "Nyheder"
+
+msgid "The changes in this version (in English)"
+msgstr "Ændringerne i denne version (på engelsk)"
+
+msgid "Download"
+msgstr "Hent"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Henter installationsprogrammet fra GitHub og kontrollerer det. Intet installeres endnu"
+
+msgid "Downloading"
+msgstr "Henter"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK stopper det. Du kan forlade siden, det fortsætter"
+
+msgid "The download failed"
+msgstr "Hentningen mislykkedes"
+
+msgid "Install now"
+msgstr "Installer nu"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Hentet og kontrolleret. Windows beder om tilladelse, og afspilleren starter igen; dine indstillinger bevares"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Tryk OK igen: afspilleren lukker, og opdateringen starter"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Venter på Windows' tilladelse..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Svar ja til Windows' spørgsmål på skærmen"
+
+msgid "Install when the player closes"
+msgstr "Installer, når afspilleren lukkes"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Henter den nu og starter installationen, når du lukker afspilleren"
+
+msgid "The update was not installed"
+msgstr "Opdateringen blev ikke installeret"
+
+msgid "Open the download page"
+msgstr "Åbn downloadsiden"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Dette er en flytbar kopi: hent den nye zip dér, og pak den ud oven i denne"
+
+msgid "Skip this version"
+msgstr "Spring denne version over"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Intet mærke og ingen besked, før der er en nyere"
+
+msgid "Automatic"
+msgstr "Automatisk"
+
+msgid "Check for updates automatically"
+msgstr "Søg automatisk efter opdateringer"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Spørger GitHub, når afspilleren starter. En ny version markeres på knappen Indstillinger"
+
+msgid "How often"
+msgstr "Hvor ofte"
+
+msgid "How long after the last check it asks again"
+msgstr "Hvor længe efter sidste tjek der spørges igen"
+
+msgid "Every day"
+msgstr "Hver dag"
+
+msgid "Every week"
+msgstr "Hver uge"
+
+msgid "Every 2 weeks"
+msgstr "Hver 2. uge"
+
+msgid "Every month"
+msgstr "Hver måned"
+
+msgid "Show a notice"
+msgstr "Vis en besked"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "En lille note i hjørnet i få sekunder, én gang for hver ny version"
+
+msgid "Only with no film open"
+msgstr "Kun når ingen film er åben"
+
+msgid "Also while a film plays"
+msgstr "Også mens en film afspilles"
+
+msgid "Audio bit rate"
+msgstr "Lydens bitrate"
+
+msgid "Preview picture"
+msgstr "Eksempelbillede"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Et lille billede af filmen på det sted; filen åbnes en ekstra gang til det"
+
+msgid "Its width, in % of the screen"
+msgstr "Dets bredde, i % af skærmen"
+
+msgid "Opacity"
+msgstr "Opacitet"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Under 100 % ses filmen gennem billedet"
+
+msgid "Control bar (seek only)"
+msgstr "Kontrollinje (kun spoling)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Når der springes med det samme, ses selve filmen: vises kun for musen på spolelinjen"
+
+msgid "Menu brightness (HDR)"
+msgstr "Menuernes lysstyrke (HDR)"
+
+msgid "As Windows"
+msgstr "Som Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Hvid i menuerne ved HDR-videresendelse. Som Windows: dets lysstyrke for SDR-indhold, som også er det højeste for et eget vindue"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Hvid i menuerne ved HDR-videresendelse. Som Windows: dets lysstyrke for SDR-indhold"

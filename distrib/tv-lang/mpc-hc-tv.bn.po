@@ -5207,3 +5207,176 @@ msgstr "Blu-ray প্লেলিস্ট"
 
 msgid "No other Blu-ray playlists"
 msgstr "আর কোনো Blu-ray প্লেলিস্ট নেই"
+
+msgid "Updates"
+msgstr "আপডেট"
+
+msgid "Your version"
+msgstr "আপনার সংস্করণ"
+
+msgid "Newest version on GitHub"
+msgstr "GitHub-এ সবচেয়ে নতুন সংস্করণ"
+
+msgid "Not checked yet"
+msgstr "এখনো দেখা হয়নি"
+
+msgid "Unknown"
+msgstr "অজানা"
+
+msgid "Check for updates"
+msgstr "আপডেট খুঁজুন"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "GitHub-এ সবচেয়ে নতুন সংস্করণ খোঁজে। শুধু এই প্লেয়ারের সংস্করণ পাঠায়"
+
+msgid "Checking..."
+msgstr "দেখা হচ্ছে..."
+
+msgid "This is the newest version"
+msgstr "এটিই সবচেয়ে নতুন সংস্করণ"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s পাওয়া যাচ্ছে"
+
+msgid "No answer from GitHub"
+msgstr "GitHub থেকে উত্তর নেই"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "শেষ দেখা হয়েছে: %s"
+
+msgid "New version"
+msgstr "নতুন সংস্করণ"
+
+msgid "What's new"
+msgstr "নতুন কী আছে"
+
+msgid "The changes in this version (in English)"
+msgstr "এই সংস্করণের পরিবর্তন (ইংরেজিতে)"
+
+msgid "Download"
+msgstr "ডাউনলোড"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "GitHub থেকে ইনস্টলার নামিয়ে যাচাই করে। এখনো কিছু ইনস্টল হয় না"
+
+msgid "Downloading"
+msgstr "ডাউনলোড হচ্ছে"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK চাপলে থামে। এই পাতা ছেড়ে গেলেও চলতে থাকে"
+
+msgid "The download failed"
+msgstr "ডাউনলোড ব্যর্থ হয়েছে"
+
+msgid "Install now"
+msgstr "এখনই ইনস্টল করুন"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "ডাউনলোড ও যাচাই হয়েছে। Windows অনুমতি চাইবে, তারপর প্লেয়ার আবার চালু হবে; আপনার সেটিংস থেকে যাবে"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "আবার OK চাপুন: প্লেয়ার বন্ধ হবে ও আপডেট শুরু হবে"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Windows-এর অনুমতির অপেক্ষায়..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "পর্দায় Windows-এর প্রশ্নে হ্যাঁ বলুন"
+
+msgid "Install when the player closes"
+msgstr "প্লেয়ার বন্ধ হলে ইনস্টল করুন"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "এখন ডাউনলোড করে, আর প্লেয়ার বন্ধ করলে ইনস্টলার চালু করে"
+
+msgid "The update was not installed"
+msgstr "আপডেট ইনস্টল হয়নি"
+
+msgid "Open the download page"
+msgstr "ডাউনলোড পাতা খুলুন"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "এটি একটি পোর্টেবল কপি: সেখান থেকে নতুন zip নামিয়ে এটির ওপর আনপ্যাক করুন"
+
+msgid "Skip this version"
+msgstr "এই সংস্করণ বাদ দিন"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "আরও নতুন সংস্করণ না আসা পর্যন্ত চিহ্ন বা বিজ্ঞপ্তি নেই"
+
+msgid "Automatic"
+msgstr "স্বয়ংক্রিয়"
+
+msgid "Check for updates automatically"
+msgstr "স্বয়ংক্রিয়ভাবে আপডেট খুঁজুন"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "প্লেয়ার চালু হলে GitHub-এ খোঁজে। নতুন সংস্করণ সেটিংস বোতামে চিহ্নিত থাকে"
+
+msgid "How often"
+msgstr "কত ঘন ঘন"
+
+msgid "How long after the last check it asks again"
+msgstr "শেষবার দেখার কতদিন পর আবার খোঁজে"
+
+msgid "Every day"
+msgstr "প্রতিদিন"
+
+msgid "Every week"
+msgstr "প্রতি সপ্তাহে"
+
+msgid "Every 2 weeks"
+msgstr "প্রতি ২ সপ্তাহে"
+
+msgid "Every month"
+msgstr "প্রতি মাসে"
+
+msgid "Show a notice"
+msgstr "বিজ্ঞপ্তি দেখান"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "কোণে কয়েক সেকেন্ডের ছোট একটি বার্তা, প্রতিটি নতুন সংস্করণের জন্য একবার"
+
+msgid "Only with no film open"
+msgstr "শুধু কোনো ফিল্ম খোলা না থাকলে"
+
+msgid "Also while a film plays"
+msgstr "ফিল্ম চলার সময়ও"
+
+msgid "Audio bit rate"
+msgstr "অডিও বিটরেট"
+
+msgid "Preview picture"
+msgstr "প্রিভিউ ছবি"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "ফিল্মের ঐ জায়গার ছোট একটি ছবি; এর জন্য ফাইলটি দ্বিতীয়বার খোলা হয়"
+
+msgid "Its width, in % of the screen"
+msgstr "এর প্রস্থ, পর্দার % হিসেবে"
+
+msgid "Opacity"
+msgstr "অস্বচ্ছতা"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "100 %-এর নিচে ছবির ভেতর দিয়ে ফিল্ম দেখা যায়"
+
+msgid "Control bar (seek only)"
+msgstr "কন্ট্রোল বার (শুধু সিক)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "সঙ্গে সঙ্গে গেলে ফিল্মটিই দেখা যায়: শুধু সিক লাইনে মাউস থাকলে দেখায়"
+
+msgid "Menu brightness (HDR)"
+msgstr "মেনুর উজ্জ্বলতা (HDR)"
+
+msgid "As Windows"
+msgstr "Windows-এর মতো"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "HDR পাসথ্রুতে মেনুর সাদা রং। Windows-এর মতো: তার SDR কনটেন্টের উজ্জ্বলতা, আলাদা উইন্ডোতে এটিই সর্বোচ্চ"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "HDR পাসথ্রুতে মেনুর সাদা রং। Windows-এর মতো: তার SDR কনটেন্টের উজ্জ্বলতা"

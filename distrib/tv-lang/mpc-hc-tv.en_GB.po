@@ -5207,3 +5207,176 @@ msgstr "Blu-ray playlists"
 
 msgid "No other Blu-ray playlists"
 msgstr "No other Blu-ray playlists"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Your version"
+msgstr "Your version"
+
+msgid "Newest version on GitHub"
+msgstr "Newest version on GitHub"
+
+msgid "Not checked yet"
+msgstr "Not checked yet"
+
+msgid "Unknown"
+msgstr "Unknown"
+
+msgid "Check for updates"
+msgstr "Check for updates"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Asks GitHub for the newest version. It only sends the version of this player"
+
+msgid "Checking..."
+msgstr "Checking..."
+
+msgid "This is the newest version"
+msgstr "This is the newest version"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s is available"
+
+msgid "No answer from GitHub"
+msgstr "No answer from GitHub"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Last checked: %s"
+
+msgid "New version"
+msgstr "New version"
+
+msgid "What's new"
+msgstr "What's new"
+
+msgid "The changes in this version (in English)"
+msgstr "The changes in this version (in English)"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Loads the installer from GitHub and checks it. Nothing is installed yet"
+
+msgid "Downloading"
+msgstr "Downloading"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK stops it. You can leave this page, it goes on"
+
+msgid "The download failed"
+msgstr "The download failed"
+
+msgid "Install now"
+msgstr "Install now"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Press OK again: the player closes and the update starts"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Waiting for Windows' permission..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Say yes to Windows' question on the screen"
+
+msgid "Install when the player closes"
+msgstr "Install when the player closes"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Downloads it now, and starts the installer once you close the player"
+
+msgid "The update was not installed"
+msgstr "The update was not installed"
+
+msgid "Open the download page"
+msgstr "Open the download page"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "This is a portable copy: load the new zip there and unpack it over this one"
+
+msgid "Skip this version"
+msgstr "Skip this version"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "No mark and no notice until there is a newer one"
+
+msgid "Automatic"
+msgstr "Automatic"
+
+msgid "Check for updates automatically"
+msgstr "Check for updates automatically"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Asks GitHub when the player starts. A new version is marked on the Settings button"
+
+msgid "How often"
+msgstr "How often"
+
+msgid "How long after the last check it asks again"
+msgstr "How long after the last check it asks again"
+
+msgid "Every day"
+msgstr "Every day"
+
+msgid "Every week"
+msgstr "Every week"
+
+msgid "Every 2 weeks"
+msgstr "Every 2 weeks"
+
+msgid "Every month"
+msgstr "Every month"
+
+msgid "Show a notice"
+msgstr "Show a notice"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "A small note in the corner for a few seconds, once for each new version"
+
+msgid "Only with no film open"
+msgstr "Only with no film open"
+
+msgid "Also while a film plays"
+msgstr "Also while a film plays"
+
+msgid "Audio bit rate"
+msgstr "Audio bit rate"
+
+msgid "Preview picture"
+msgstr "Preview picture"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "A small picture of the film at that place; the file is opened a second time for it"
+
+msgid "Its width, in % of the screen"
+msgstr "Its width, in % of the screen"
+
+msgid "Opacity"
+msgstr "Opacity"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Below 100 % the film shows through the picture"
+
+msgid "Control bar (seek only)"
+msgstr "Control bar (seek only)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+
+msgid "Menu brightness (HDR)"
+msgstr "Menu brightness (HDR)"
+
+msgid "As Windows"
+msgstr "As Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "White in the menus with HDR passthrough. As Windows: its SDR content brightness"

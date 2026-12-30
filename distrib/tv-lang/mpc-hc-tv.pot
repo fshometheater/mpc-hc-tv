@@ -5205,3 +5205,176 @@ msgstr ""
 
 msgid "No other Blu-ray playlists"
 msgstr ""
+
+msgid "Updates"
+msgstr ""
+
+msgid "Your version"
+msgstr ""
+
+msgid "Newest version on GitHub"
+msgstr ""
+
+msgid "Not checked yet"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Check for updates"
+msgstr ""
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr ""
+
+msgid "Checking..."
+msgstr ""
+
+msgid "This is the newest version"
+msgstr ""
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr ""
+
+msgid "No answer from GitHub"
+msgstr ""
+
+#, c-format
+msgid "Last checked: %s"
+msgstr ""
+
+msgid "New version"
+msgstr ""
+
+msgid "What's new"
+msgstr ""
+
+msgid "The changes in this version (in English)"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr ""
+
+msgid "Downloading"
+msgstr ""
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr ""
+
+msgid "The download failed"
+msgstr ""
+
+msgid "Install now"
+msgstr ""
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr ""
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr ""
+
+msgid "Waiting for Windows' permission..."
+msgstr ""
+
+msgid "Say yes to Windows' question on the screen"
+msgstr ""
+
+msgid "Install when the player closes"
+msgstr ""
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr ""
+
+msgid "The update was not installed"
+msgstr ""
+
+msgid "Open the download page"
+msgstr ""
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr ""
+
+msgid "Skip this version"
+msgstr ""
+
+msgid "No mark and no notice until there is a newer one"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Check for updates automatically"
+msgstr ""
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr ""
+
+msgid "How often"
+msgstr ""
+
+msgid "How long after the last check it asks again"
+msgstr ""
+
+msgid "Every day"
+msgstr ""
+
+msgid "Every week"
+msgstr ""
+
+msgid "Every 2 weeks"
+msgstr ""
+
+msgid "Every month"
+msgstr ""
+
+msgid "Show a notice"
+msgstr ""
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr ""
+
+msgid "Only with no film open"
+msgstr ""
+
+msgid "Also while a film plays"
+msgstr ""
+
+msgid "Audio bit rate"
+msgstr ""
+
+msgid "Preview picture"
+msgstr ""
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr ""
+
+msgid "Its width, in % of the screen"
+msgstr ""
+
+msgid "Opacity"
+msgstr ""
+
+msgid "Below 100 % the film shows through the picture"
+msgstr ""
+
+msgid "Control bar (seek only)"
+msgstr ""
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr ""
+
+msgid "Menu brightness (HDR)"
+msgstr ""
+
+msgid "As Windows"
+msgstr ""
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr ""
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr ""

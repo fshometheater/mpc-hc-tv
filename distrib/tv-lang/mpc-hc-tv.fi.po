@@ -5207,3 +5207,176 @@ msgstr "Blu-ray-soittolistat"
 
 msgid "No other Blu-ray playlists"
 msgstr "Ei muita Blu-ray-soittolistoja"
+
+msgid "Updates"
+msgstr "Päivitykset"
+
+msgid "Your version"
+msgstr "Oma versiosi"
+
+msgid "Newest version on GitHub"
+msgstr "Uusin versio GitHubissa"
+
+msgid "Not checked yet"
+msgstr "Ei vielä tarkistettu"
+
+msgid "Unknown"
+msgstr "Tuntematon"
+
+msgid "Check for updates"
+msgstr "Tarkista päivitykset"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Kysyy GitHubilta uusinta versiota. Lähettää vain tämän soittimen version"
+
+msgid "Checking..."
+msgstr "Tarkistetaan..."
+
+msgid "This is the newest version"
+msgstr "Tämä on uusin versio"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s on saatavilla"
+
+msgid "No answer from GitHub"
+msgstr "GitHub ei vastaa"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Viimeksi tarkistettu: %s"
+
+msgid "New version"
+msgstr "Uusi versio"
+
+msgid "What's new"
+msgstr "Uutta"
+
+msgid "The changes in this version (in English)"
+msgstr "Tämän version muutokset (englanniksi)"
+
+msgid "Download"
+msgstr "Lataa"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Lataa asennusohjelman GitHubista ja tarkistaa sen. Mitään ei vielä asenneta"
+
+msgid "Downloading"
+msgstr "Ladataan"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK pysäyttää sen. Voit poistua sivulta, lataus jatkuu"
+
+msgid "The download failed"
+msgstr "Lataus epäonnistui"
+
+msgid "Install now"
+msgstr "Asenna nyt"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Ladattu ja tarkistettu. Windows pyytää lupaa, sitten soitin käynnistyy uudelleen; asetuksesi säilyvät"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Paina OK uudelleen: soitin sulkeutuu ja päivitys alkaa"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Odotetaan Windowsin lupaa..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Vastaa Kyllä Windowsin kysymykseen näytöllä"
+
+msgid "Install when the player closes"
+msgstr "Asenna, kun soitin suljetaan"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Lataa sen nyt ja käynnistää asennuksen, kun suljet soittimen"
+
+msgid "The update was not installed"
+msgstr "Päivitystä ei asennettu"
+
+msgid "Open the download page"
+msgstr "Avaa lataussivu"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Tämä on siirrettävä kopio: lataa sieltä uusi zip ja pura se tämän päälle"
+
+msgid "Skip this version"
+msgstr "Ohita tämä versio"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Ei merkkiä eikä ilmoitusta ennen seuraavaa uudempaa"
+
+msgid "Automatic"
+msgstr "Automaattisesti"
+
+msgid "Check for updates automatically"
+msgstr "Tarkista päivitykset automaattisesti"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Kysyy GitHubilta soittimen käynnistyessä. Uusi versio merkitään asetuspainikkeeseen"
+
+msgid "How often"
+msgstr "Kuinka usein"
+
+msgid "How long after the last check it asks again"
+msgstr "Kuinka pitkän ajan kuluttua kysytään uudelleen"
+
+msgid "Every day"
+msgstr "Joka päivä"
+
+msgid "Every week"
+msgstr "Joka viikko"
+
+msgid "Every 2 weeks"
+msgstr "2 viikon välein"
+
+msgid "Every month"
+msgstr "Joka kuukausi"
+
+msgid "Show a notice"
+msgstr "Näytä ilmoitus"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Pieni viesti kulmassa muutaman sekunnin ajan, kerran jokaisesta uudesta versiosta"
+
+msgid "Only with no film open"
+msgstr "Vain kun elokuvaa ei ole auki"
+
+msgid "Also while a film plays"
+msgstr "Myös elokuvan aikana"
+
+msgid "Audio bit rate"
+msgstr "Äänen bittinopeus"
+
+msgid "Preview picture"
+msgstr "Esikatselukuva"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Pieni kuva elokuvasta siinä kohdassa; tiedosto avataan sitä varten toisen kerran"
+
+msgid "Its width, in % of the screen"
+msgstr "Sen leveys, % näytöstä"
+
+msgid "Opacity"
+msgstr "Peittävyys"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Alle 100 % elokuva näkyy kuvan läpi"
+
+msgid "Control bar (seek only)"
+msgstr "Ohjauspalkki (vain siirtyminen)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Heti hypättäessä näkyy itse elokuva: näytetään vain hiirelle siirtymäviivalla"
+
+msgid "Menu brightness (HDR)"
+msgstr "Valikoiden kirkkaus (HDR)"
+
+msgid "As Windows"
+msgstr "Kuten Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Valikoiden valkoinen HDR-läpiviennissä. Kuten Windows: sen SDR-sisällön kirkkaus, joka on myös oman ikkunan enimmäisarvo"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Valikoiden valkoinen HDR-läpiviennissä. Kuten Windows: sen SDR-sisällön kirkkaus"

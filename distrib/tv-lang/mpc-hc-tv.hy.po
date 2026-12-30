@@ -5207,3 +5207,176 @@ msgstr "Blu-ray նվագացանկեր"
 
 msgid "No other Blu-ray playlists"
 msgstr "Այլ Blu-ray նվագացանկեր չկան"
+
+msgid "Updates"
+msgstr "Թարմացումներ"
+
+msgid "Your version"
+msgstr "Ձեր տարբերակը"
+
+msgid "Newest version on GitHub"
+msgstr "Նորագույն տարբերակը GitHub-ում"
+
+msgid "Not checked yet"
+msgstr "Դեռ չի ստուգվել"
+
+msgid "Unknown"
+msgstr "Անհայտ"
+
+msgid "Check for updates"
+msgstr "Ստուգել թարմացումները"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "GitHub-ից հարցնում է նորագույն տարբերակը։ Ուղարկում է միայն այս նվագարկիչի տարբերակը"
+
+msgid "Checking..."
+msgstr "Ստուգվում է..."
+
+msgid "This is the newest version"
+msgstr "Սա նորագույն տարբերակն է"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "Հասանելի է MPC-HC TV %s"
+
+msgid "No answer from GitHub"
+msgstr "GitHub-ը չի պատասխանում"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Վերջին ստուգումը՝ %s"
+
+msgid "New version"
+msgstr "Նոր տարբերակ"
+
+msgid "What's new"
+msgstr "Ինչն է նոր"
+
+msgid "The changes in this version (in English)"
+msgstr "Այս տարբերակի փոփոխությունները (անգլերեն)"
+
+msgid "Download"
+msgstr "Ներբեռնել"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Ներբեռնում է տեղադրիչը GitHub-ից և ստուգում այն։ Դեռ ոչինչ չի տեղադրվում"
+
+msgid "Downloading"
+msgstr "Ներբեռնվում է"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK-ը դադարեցնում է։ Կարող եք լքել այս էջը, ներբեռնումը կշարունակվի"
+
+msgid "The download failed"
+msgstr "Ներբեռնումը ձախողվեց"
+
+msgid "Install now"
+msgstr "Տեղադրել հիմա"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Ներբեռնված է և ստուգված։ Windows-ը թույլտվություն է խնդրում, ապա նվագարկիչը նորից է գործարկվում. ձեր կարգավորումները մնում են"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Կրկին սեղմեք OK. նվագարկիչը կփակվի, և թարմացումը կսկսվի"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Սպասվում է Windows-ի թույլտվությանը..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Էկրանին այո պատասխանեք Windows-ի հարցին"
+
+msgid "Install when the player closes"
+msgstr "Տեղադրել նվագարկիչը փակելիս"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Ներբեռնում է հիմա և տեղադրիչը գործարկում, երբ փակեք նվագարկիչը"
+
+msgid "The update was not installed"
+msgstr "Թարմացումը չի տեղադրվել"
+
+msgid "Open the download page"
+msgstr "Բացել ներբեռնման էջը"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Սա շարժական պատճեն է. այնտեղից ներբեռնեք նոր zip-ը և բացեք այն սրա վրա"
+
+msgid "Skip this version"
+msgstr "Բաց թողնել այս տարբերակը"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Ո՛չ նշան, ո՛չ ծանուցում, մինչև ավելի նորը լինի"
+
+msgid "Automatic"
+msgstr "Ինքնաշխատ"
+
+msgid "Check for updates automatically"
+msgstr "Ինքնաշխատ ստուգել թարմացումները"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Հարցնում է GitHub-ին նվագարկիչը գործարկելիս։ Նոր տարբերակը նշվում է կարգավորումների կոճակին"
+
+msgid "How often"
+msgstr "Որքան հաճախ"
+
+msgid "How long after the last check it asks again"
+msgstr "Վերջին ստուգումից որքան անց նորից հարցնել"
+
+msgid "Every day"
+msgstr "Ամեն օր"
+
+msgid "Every week"
+msgstr "Ամեն շաբաթ"
+
+msgid "Every 2 weeks"
+msgstr "2 շաբաթը մեկ"
+
+msgid "Every month"
+msgstr "Ամեն ամիս"
+
+msgid "Show a notice"
+msgstr "Ցույց տալ ծանուցում"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Փոքրիկ նշում անկյունում մի քանի վայրկյան, մեկ անգամ ամեն նոր տարբերակի համար"
+
+msgid "Only with no film open"
+msgstr "Միայն երբ ֆիլմ բացված չէ"
+
+msgid "Also while a film plays"
+msgstr "Նաև ֆիլմի ընթացքում"
+
+msgid "Audio bit rate"
+msgstr "Ձայնի բիթային արագություն"
+
+msgid "Preview picture"
+msgstr "Նախադիտման պատկեր"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Ֆիլմի փոքրիկ պատկեր այդ տեղից. դրա համար ֆայլը բացվում է երկրորդ անգամ"
+
+msgid "Its width, in % of the screen"
+msgstr "Դրա լայնությունը՝ էկրանի %-ով"
+
+msgid "Opacity"
+msgstr "Անթափանցություն"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "100 %-ից ցածր ֆիլմը երևում է պատկերի միջով"
+
+msgid "Control bar (seek only)"
+msgstr "Կառավարման վահանակ (միայն ոլորում)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Անմիջապես անցնելիս երևում է հենց ֆիլմը. ցուցադրվում է միայն մկնիկի համար՝ ոլորման գծի վրա"
+
+msgid "Menu brightness (HDR)"
+msgstr "Ընտրացանկերի պայծառություն (HDR)"
+
+msgid "As Windows"
+msgstr "Ինչպես Windows-ում"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Սպիտակը ընտրացանկերում HDR-ի անմիջական փոխանցման դեպքում։ Ինչպես Windows-ում՝ SDR բովանդակության պայծառությունը, որը նաև առանձին պատուհանի առավելագույնն է"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Սպիտակը ընտրացանկերում HDR-ի անմիջական փոխանցման դեպքում։ Ինչպես Windows-ում՝ SDR բովանդակության պայծառությունը"

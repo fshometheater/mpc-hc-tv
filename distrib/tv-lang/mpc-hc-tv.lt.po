@@ -5207,3 +5207,176 @@ msgstr "Blu-ray grojaraščiai"
 
 msgid "No other Blu-ray playlists"
 msgstr "Kitų Blu-ray grojaraščių nėra"
+
+msgid "Updates"
+msgstr "Naujinimai"
+
+msgid "Your version"
+msgstr "Jūsų versija"
+
+msgid "Newest version on GitHub"
+msgstr "Naujausia versija GitHub"
+
+msgid "Not checked yet"
+msgstr "Dar netikrinta"
+
+msgid "Unknown"
+msgstr "Nežinoma"
+
+msgid "Check for updates"
+msgstr "Ieškoti naujinimų"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Klausia GitHub naujausios versijos. Siunčia tik šio grotuvo versiją"
+
+msgid "Checking..."
+msgstr "Tikrinama..."
+
+msgid "This is the newest version"
+msgstr "Tai naujausia versija"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "Galima įdiegti MPC-HC TV %s"
+
+msgid "No answer from GitHub"
+msgstr "GitHub neatsako"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Paskutinį kartą tikrinta: %s"
+
+msgid "New version"
+msgstr "Nauja versija"
+
+msgid "What's new"
+msgstr "Kas naujo"
+
+msgid "The changes in this version (in English)"
+msgstr "Šios versijos pakeitimai (anglų kalba)"
+
+msgid "Download"
+msgstr "Atsisiųsti"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Atsisiunčia diegimo programą iš GitHub ir ją patikrina. Dar nieko nediegia"
+
+msgid "Downloading"
+msgstr "Atsisiunčiama"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK sustabdo. Galite išeiti iš šio puslapio, siuntimas tęsis"
+
+msgid "The download failed"
+msgstr "Atsisiųsti nepavyko"
+
+msgid "Install now"
+msgstr "Įdiegti dabar"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Atsisiųsta ir patikrinta. Windows paprašys leidimo, tada grotuvas vėl pasileis; nustatymai išliks"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Dar kartą paspauskite OK: grotuvas užsidarys ir prasidės naujinimas"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Laukiama Windows leidimo..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Atsakykite „Taip“ į Windows klausimą ekrane"
+
+msgid "Install when the player closes"
+msgstr "Įdiegti užvėrus grotuvą"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Atsisiunčia dabar ir paleidžia diegimą, kai užversite grotuvą"
+
+msgid "The update was not installed"
+msgstr "Naujinimas neįdiegtas"
+
+msgid "Open the download page"
+msgstr "Atverti atsisiuntimo puslapį"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Tai nešiojama kopija: atsisiųskite ten naują zip ir išskleiskite ant šios"
+
+msgid "Skip this version"
+msgstr "Praleisti šią versiją"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Jokio ženklo ir pranešimo, kol nebus naujesnės"
+
+msgid "Automatic"
+msgstr "Automatiškai"
+
+msgid "Check for updates automatically"
+msgstr "Automatiškai ieškoti naujinimų"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Klausia GitHub paleidus grotuvą. Nauja versija pažymima ant nustatymų mygtuko"
+
+msgid "How often"
+msgstr "Kaip dažnai"
+
+msgid "How long after the last check it asks again"
+msgstr "Po kiek laiko nuo paskutinio tikrinimo klausti vėl"
+
+msgid "Every day"
+msgstr "Kasdien"
+
+msgid "Every week"
+msgstr "Kas savaitę"
+
+msgid "Every 2 weeks"
+msgstr "Kas 2 savaites"
+
+msgid "Every month"
+msgstr "Kas mėnesį"
+
+msgid "Show a notice"
+msgstr "Rodyti pranešimą"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Maža žinutė kampe kelioms sekundėms, po kartą kiekvienai naujai versijai"
+
+msgid "Only with no film open"
+msgstr "Tik kai neatvertas joks filmas"
+
+msgid "Also while a film plays"
+msgstr "Ir rodant filmą"
+
+msgid "Audio bit rate"
+msgstr "Garso sparta"
+
+msgid "Preview picture"
+msgstr "Peržiūros vaizdas"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Mažas filmo vaizdas toje vietoje; tam failas atveriamas antrą kartą"
+
+msgid "Its width, in % of the screen"
+msgstr "Jo plotis, ekrano %"
+
+msgid "Opacity"
+msgstr "Neskaidrumas"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Mažiau nei 100 % filmas matomas per vaizdą"
+
+msgid "Control bar (seek only)"
+msgstr "Valdymo juosta (tik persukimas)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Peršokant iškart matomas pats filmas: rodoma tik pelei ant persukimo linijos"
+
+msgid "Menu brightness (HDR)"
+msgstr "Meniu ryškumas (HDR)"
+
+msgid "As Windows"
+msgstr "Kaip Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Balta spalva meniu perduodant HDR. Kaip Windows: jos SDR turinio ryškumas, tai ir didžiausias atskiro lango ryškumas"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Balta spalva meniu perduodant HDR. Kaip Windows: jos SDR turinio ryškumas"

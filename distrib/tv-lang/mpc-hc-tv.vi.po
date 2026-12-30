@@ -5207,3 +5207,176 @@ msgstr "Danh sách phát Blu-ray"
 
 msgid "No other Blu-ray playlists"
 msgstr "Không có danh sách phát Blu-ray nào khác"
+
+msgid "Updates"
+msgstr "Cập nhật"
+
+msgid "Your version"
+msgstr "Phiên bản của bạn"
+
+msgid "Newest version on GitHub"
+msgstr "Phiên bản mới nhất trên GitHub"
+
+msgid "Not checked yet"
+msgstr "Chưa kiểm tra"
+
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "Check for updates"
+msgstr "Kiểm tra cập nhật"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Hỏi GitHub về phiên bản mới nhất. Chỉ gửi phiên bản của trình phát này"
+
+msgid "Checking..."
+msgstr "Đang kiểm tra..."
+
+msgid "This is the newest version"
+msgstr "Đây là phiên bản mới nhất"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "Đã có MPC-HC TV %s"
+
+msgid "No answer from GitHub"
+msgstr "GitHub không trả lời"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Kiểm tra lần cuối: %s"
+
+msgid "New version"
+msgstr "Phiên bản mới"
+
+msgid "What's new"
+msgstr "Có gì mới"
+
+msgid "The changes in this version (in English)"
+msgstr "Các thay đổi trong phiên bản này (bằng tiếng Anh)"
+
+msgid "Download"
+msgstr "Tải xuống"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Tải trình cài đặt từ GitHub và kiểm tra nó. Chưa cài đặt gì cả"
+
+msgid "Downloading"
+msgstr "Đang tải xuống"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK để dừng. Bạn có thể rời trang này, việc tải vẫn tiếp tục"
+
+msgid "The download failed"
+msgstr "Tải xuống thất bại"
+
+msgid "Install now"
+msgstr "Cài đặt ngay"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Đã tải và kiểm tra. Windows sẽ xin phép, rồi trình phát khởi động lại; cài đặt của bạn được giữ"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Nhấn OK lần nữa: trình phát đóng và bắt đầu cập nhật"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Đang chờ Windows cho phép..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Trả lời Có cho câu hỏi của Windows trên màn hình"
+
+msgid "Install when the player closes"
+msgstr "Cài đặt khi đóng trình phát"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Tải xuống ngay và chạy trình cài đặt khi bạn đóng trình phát"
+
+msgid "The update was not installed"
+msgstr "Bản cập nhật chưa được cài đặt"
+
+msgid "Open the download page"
+msgstr "Mở trang tải xuống"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Đây là bản di động: tải tệp zip mới ở đó và giải nén đè lên bản này"
+
+msgid "Skip this version"
+msgstr "Bỏ qua phiên bản này"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Không đánh dấu, không thông báo cho đến khi có bản mới hơn"
+
+msgid "Automatic"
+msgstr "Tự động"
+
+msgid "Check for updates automatically"
+msgstr "Tự động kiểm tra cập nhật"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Hỏi GitHub khi trình phát khởi động. Phiên bản mới được đánh dấu trên nút cài đặt"
+
+msgid "How often"
+msgstr "Tần suất"
+
+msgid "How long after the last check it asks again"
+msgstr "Bao lâu sau lần kiểm tra cuối thì hỏi lại"
+
+msgid "Every day"
+msgstr "Mỗi ngày"
+
+msgid "Every week"
+msgstr "Mỗi tuần"
+
+msgid "Every 2 weeks"
+msgstr "2 tuần một lần"
+
+msgid "Every month"
+msgstr "Mỗi tháng"
+
+msgid "Show a notice"
+msgstr "Hiện thông báo"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Một ghi chú nhỏ ở góc trong vài giây, một lần cho mỗi phiên bản mới"
+
+msgid "Only with no film open"
+msgstr "Chỉ khi không mở phim"
+
+msgid "Also while a film plays"
+msgstr "Cả khi đang phát phim"
+
+msgid "Audio bit rate"
+msgstr "Bitrate âm thanh"
+
+msgid "Preview picture"
+msgstr "Hình xem trước"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Hình nhỏ của phim tại vị trí đó; tệp được mở thêm lần nữa để lấy hình"
+
+msgid "Its width, in % of the screen"
+msgstr "Chiều rộng của hình, theo % màn hình"
+
+msgid "Opacity"
+msgstr "Độ đặc"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Dưới 100 % sẽ thấy phim xuyên qua hình"
+
+msgid "Control bar (seek only)"
+msgstr "Thanh điều khiển (chỉ tua)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Khi nhảy ngay thì đã thấy chính bộ phim: chỉ hiện khi chuột ở trên thanh tua"
+
+msgid "Menu brightness (HDR)"
+msgstr "Độ sáng menu (HDR)"
+
+msgid "As Windows"
+msgstr "Như Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Màu trắng trong menu khi truyền thẳng HDR. Như Windows: độ sáng nội dung SDR của Windows, cũng là mức cao nhất của cửa sổ riêng"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Màu trắng trong menu khi truyền thẳng HDR. Như Windows: độ sáng nội dung SDR của Windows"

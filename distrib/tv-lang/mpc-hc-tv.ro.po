@@ -5207,3 +5207,176 @@ msgstr "Liste de redare Blu-ray"
 
 msgid "No other Blu-ray playlists"
 msgstr "Nicio altă listă de redare Blu-ray"
+
+msgid "Updates"
+msgstr "Actualizări"
+
+msgid "Your version"
+msgstr "Versiunea dvs."
+
+msgid "Newest version on GitHub"
+msgstr "Cea mai nouă versiune pe GitHub"
+
+msgid "Not checked yet"
+msgstr "Încă neverificat"
+
+msgid "Unknown"
+msgstr "Necunoscută"
+
+msgid "Check for updates"
+msgstr "Caută actualizări"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Întreabă GitHub care e cea mai nouă versiune. Trimite doar versiunea acestui player"
+
+msgid "Checking..."
+msgstr "Se verifică..."
+
+msgid "This is the newest version"
+msgstr "Aceasta este cea mai nouă versiune"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s este disponibil"
+
+msgid "No answer from GitHub"
+msgstr "Niciun răspuns de la GitHub"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Ultima verificare: %s"
+
+msgid "New version"
+msgstr "Versiune nouă"
+
+msgid "What's new"
+msgstr "Noutăți"
+
+msgid "The changes in this version (in English)"
+msgstr "Modificările din această versiune (în engleză)"
+
+msgid "Download"
+msgstr "Descarcă"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Descarcă programul de instalare de pe GitHub și îl verifică. Încă nu se instalează nimic"
+
+msgid "Downloading"
+msgstr "Se descarcă"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK o oprește. Puteți părăsi pagina, descărcarea continuă"
+
+msgid "The download failed"
+msgstr "Descărcarea a eșuat"
+
+msgid "Install now"
+msgstr "Instalează acum"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Descărcat și verificat. Windows cere permisiunea, apoi playerul repornește; setările rămân"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Apăsați din nou OK: playerul se închide și începe actualizarea"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Se așteaptă permisiunea Windows..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Răspundeți Da la întrebarea Windows de pe ecran"
+
+msgid "Install when the player closes"
+msgstr "Instalează la închiderea playerului"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "O descarcă acum și pornește instalarea când închideți playerul"
+
+msgid "The update was not installed"
+msgstr "Actualizarea nu a fost instalată"
+
+msgid "Open the download page"
+msgstr "Deschide pagina de descărcare"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Aceasta este o copie portabilă: descărcați de acolo noul zip și dezarhivați-l peste aceasta"
+
+msgid "Skip this version"
+msgstr "Omite această versiune"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Fără marcaj și fără notificare până apare una mai nouă"
+
+msgid "Automatic"
+msgstr "Automat"
+
+msgid "Check for updates automatically"
+msgstr "Caută automat actualizări"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Întreabă GitHub la pornirea playerului. O versiune nouă este marcată pe butonul de setări"
+
+msgid "How often"
+msgstr "Cât de des"
+
+msgid "How long after the last check it asks again"
+msgstr "După cât timp de la ultima verificare întreabă din nou"
+
+msgid "Every day"
+msgstr "În fiecare zi"
+
+msgid "Every week"
+msgstr "În fiecare săptămână"
+
+msgid "Every 2 weeks"
+msgstr "La fiecare 2 săptămâni"
+
+msgid "Every month"
+msgstr "În fiecare lună"
+
+msgid "Show a notice"
+msgstr "Afișează o notificare"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "O mică notă în colț pentru câteva secunde, o dată pentru fiecare versiune nouă"
+
+msgid "Only with no film open"
+msgstr "Doar când nu e deschis un film"
+
+msgid "Also while a film plays"
+msgstr "Și în timpul unui film"
+
+msgid "Audio bit rate"
+msgstr "Rata de biți audio"
+
+msgid "Preview picture"
+msgstr "Imagine de previzualizare"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "O mică imagine a filmului în acel loc; fișierul este deschis a doua oară pentru ea"
+
+msgid "Its width, in % of the screen"
+msgstr "Lățimea ei, în % din ecran"
+
+msgid "Opacity"
+msgstr "Opacitate"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Sub 100 % filmul se vede prin imagine"
+
+msgid "Control bar (seek only)"
+msgstr "Bara de control (doar derulare)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "La salt imediat se vede chiar filmul: afișată doar pentru mouse pe linia de derulare"
+
+msgid "Menu brightness (HDR)"
+msgstr "Luminozitatea meniurilor (HDR)"
+
+msgid "As Windows"
+msgstr "Ca Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Albul din meniuri la transmiterea HDR. Ca Windows: luminozitatea conținutului SDR de acolo, totodată maximul pentru o fereastră proprie"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Albul din meniuri la transmiterea HDR. Ca Windows: luminozitatea conținutului SDR de acolo"

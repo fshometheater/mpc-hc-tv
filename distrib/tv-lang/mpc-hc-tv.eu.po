@@ -5207,3 +5207,176 @@ msgstr "Blu-ray erreprodukzio-zerrendak"
 
 msgid "No other Blu-ray playlists"
 msgstr "Ez dago beste Blu-ray erreprodukzio-zerrendarik"
+
+msgid "Updates"
+msgstr "Eguneraketak"
+
+msgid "Your version"
+msgstr "Zure bertsioa"
+
+msgid "Newest version on GitHub"
+msgstr "GitHub-eko bertsio berriena"
+
+msgid "Not checked yet"
+msgstr "Oraindik egiaztatu gabe"
+
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+msgid "Check for updates"
+msgstr "Bilatu eguneraketak"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "GitHub-i bertsio berriena galdetzen dio. Erreproduzigailu honen bertsioa bakarrik bidaltzen du"
+
+msgid "Checking..."
+msgstr "Egiaztatzen..."
+
+msgid "This is the newest version"
+msgstr "Hau da bertsio berriena"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s eskuragarri dago"
+
+msgid "No answer from GitHub"
+msgstr "GitHub-ek ez du erantzun"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Azken egiaztapena: %s"
+
+msgid "New version"
+msgstr "Bertsio berria"
+
+msgid "What's new"
+msgstr "Berritasunak"
+
+msgid "The changes in this version (in English)"
+msgstr "Bertsio honen aldaketak (ingelesez)"
+
+msgid "Download"
+msgstr "Deskargatu"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Instalatzailea GitHub-etik deskargatu eta egiaztatzen du. Oraindik ez da ezer instalatzen"
+
+msgid "Downloading"
+msgstr "Deskargatzen"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK sakatuta gelditzen da. Orri honetatik irten zaitezke, deskargak jarraitzen du"
+
+msgid "The download failed"
+msgstr "Deskargak huts egin du"
+
+msgid "Install now"
+msgstr "Instalatu orain"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Deskargatuta eta egiaztatuta. Windows-ek baimena eskatzen du, gero erreproduzigailua berriro abiatzen da; ezarpenak gordetzen dira"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Sakatu berriro OK: erreproduzigailua itxi eta eguneraketa hasten da"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Windows-en baimenaren zain..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Erantzun baietz Windows-ek pantailan egindako galderari"
+
+msgid "Install when the player closes"
+msgstr "Instalatu erreproduzigailua ixtean"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Orain deskargatzen du, eta instalatzailea abiatzen du erreproduzigailua ixten duzunean"
+
+msgid "The update was not installed"
+msgstr "Eguneraketa ez da instalatu"
+
+msgid "Open the download page"
+msgstr "Ireki deskarga-orria"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Kopia eramangarria da hau: deskargatu han zip berria eta deskonprimitu honen gainean"
+
+msgid "Skip this version"
+msgstr "Saltatu bertsio hau"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Markarik eta oharrik ez berriagoa egon arte"
+
+msgid "Automatic"
+msgstr "Automatikoa"
+
+msgid "Check for updates automatically"
+msgstr "Bilatu eguneraketak automatikoki"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "GitHub-i galdetzen dio erreproduzigailua abiatzean. Bertsio berria Ezarpenak botoian markatzen da"
+
+msgid "How often"
+msgstr "Maiztasuna"
+
+msgid "How long after the last check it asks again"
+msgstr "Azken egiaztapenetik zenbatera galdetzen duen berriro"
+
+msgid "Every day"
+msgstr "Egunero"
+
+msgid "Every week"
+msgstr "Astero"
+
+msgid "Every 2 weeks"
+msgstr "2 astean behin"
+
+msgid "Every month"
+msgstr "Hilero"
+
+msgid "Show a notice"
+msgstr "Erakutsi oharra"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Ohar txiki bat izkinan segundo batzuez, behin bertsio berri bakoitzeko"
+
+msgid "Only with no film open"
+msgstr "Filmik irekita ez dagoenean bakarrik"
+
+msgid "Also while a film plays"
+msgstr "Filma ikusten ari zarela ere bai"
+
+msgid "Audio bit rate"
+msgstr "Audioaren bit-tasa"
+
+msgid "Preview picture"
+msgstr "Aurrebistako irudia"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Filmaren irudi txiki bat leku horretan; fitxategia bigarren aldiz irekitzen da horretarako"
+
+msgid "Its width, in % of the screen"
+msgstr "Haren zabalera, pantailaren %-tan"
+
+msgid "Opacity"
+msgstr "Opakutasuna"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "%100etik behera filma irudian zehar ikusten da"
+
+msgid "Control bar (seek only)"
+msgstr "Kontrol-barra (bilaketa soilik)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Berehala jauzi egitean filma bera ikusten da: saguarentzat bakarrik erakusten da, bilaketa-lerroan"
+
+msgid "Menu brightness (HDR)"
+msgstr "Menuen distira (HDR)"
+
+msgid "As Windows"
+msgstr "Windows bezala"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Menuetako zuria HDR zuzenean pasatzean. Windows bezala: haren SDR edukiaren distira, leiho propio batek izan dezakeen handiena ere bai"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Menuetako zuria HDR zuzenean pasatzean. Windows bezala: haren SDR edukiaren distira"

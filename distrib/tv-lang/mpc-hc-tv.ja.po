@@ -5207,3 +5207,176 @@ msgstr "Blu-ray プレイリスト"
 
 msgid "No other Blu-ray playlists"
 msgstr "他の Blu-ray プレイリストはありません"
+
+msgid "Updates"
+msgstr "更新"
+
+msgid "Your version"
+msgstr "お使いのバージョン"
+
+msgid "Newest version on GitHub"
+msgstr "GitHub の最新バージョン"
+
+msgid "Not checked yet"
+msgstr "まだ確認していません"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "Check for updates"
+msgstr "更新を確認"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "GitHub に最新バージョンを問い合わせます。送信するのはこのプレーヤーのバージョンだけです"
+
+msgid "Checking..."
+msgstr "確認中..."
+
+msgid "This is the newest version"
+msgstr "これが最新バージョンです"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "MPC-HC TV %s が利用できます"
+
+msgid "No answer from GitHub"
+msgstr "GitHub から応答がありません"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "最終確認: %s"
+
+msgid "New version"
+msgstr "新しいバージョン"
+
+msgid "What's new"
+msgstr "変更点"
+
+msgid "The changes in this version (in English)"
+msgstr "このバージョンの変更点 (英語)"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "GitHub からインストーラーを取得して検証します。まだ何もインストールしません"
+
+msgid "Downloading"
+msgstr "ダウンロード中"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "OK で中止します。このページを離れても続行します"
+
+msgid "The download failed"
+msgstr "ダウンロードに失敗しました"
+
+msgid "Install now"
+msgstr "今すぐインストール"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "ダウンロードと検証が完了しました。Windows が許可を求めたあと、プレーヤーが再起動します。設定はそのままです"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "もう一度 OK を押すと、プレーヤーを閉じて更新を開始します"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Windows の許可を待っています..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "画面の Windows の確認で「はい」を選んでください"
+
+msgid "Install when the player closes"
+msgstr "プレーヤーの終了時にインストール"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "今ダウンロードし、プレーヤーを閉じるとインストーラーを開始します"
+
+msgid "The update was not installed"
+msgstr "更新はインストールされませんでした"
+
+msgid "Open the download page"
+msgstr "ダウンロード ページを開く"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "これはポータブル版です。そこから新しい zip を取得し、ここに上書き展開してください"
+
+msgid "Skip this version"
+msgstr "このバージョンをスキップ"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "さらに新しいものが出るまで印も通知も出しません"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Check for updates automatically"
+msgstr "自動で更新を確認"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "プレーヤーの起動時に GitHub に問い合わせます。新しいバージョンは設定ボタンに印が付きます"
+
+msgid "How often"
+msgstr "確認の間隔"
+
+msgid "How long after the last check it asks again"
+msgstr "前回の確認からどれくらいで再び問い合わせるか"
+
+msgid "Every day"
+msgstr "毎日"
+
+msgid "Every week"
+msgstr "毎週"
+
+msgid "Every 2 weeks"
+msgstr "2 週間ごと"
+
+msgid "Every month"
+msgstr "毎月"
+
+msgid "Show a notice"
+msgstr "通知を表示"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "隅に数秒間の小さなお知らせ。新しいバージョンごとに 1 回"
+
+msgid "Only with no film open"
+msgstr "映画を開いていないときのみ"
+
+msgid "Also while a film plays"
+msgstr "映画の再生中も"
+
+msgid "Audio bit rate"
+msgstr "音声のビットレート"
+
+msgid "Preview picture"
+msgstr "プレビュー画像"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "その位置の映画の小さな画像。そのためにファイルをもう一度開きます"
+
+msgid "Its width, in % of the screen"
+msgstr "画像の幅 (画面に対する %)"
+
+msgid "Opacity"
+msgstr "不透明度"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "100 % 未満では画像を通して映画が見えます"
+
+msgid "Control bar (seek only)"
+msgstr "コントロール バー (シークのみ)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "すぐにジャンプする場合は映画そのものが見えるため、シーク ライン上のマウスでのみ表示します"
+
+msgid "Menu brightness (HDR)"
+msgstr "メニューの明るさ (HDR)"
+
+msgid "As Windows"
+msgstr "Windows と同じ"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "HDR パススルー時のメニューの白。Windows と同じ: Windows の SDR コンテンツの明るさ。独自ウィンドウではこれが上限です"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "HDR パススルー時のメニューの白。Windows と同じ: Windows の SDR コンテンツの明るさ"

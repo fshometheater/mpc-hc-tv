@@ -5207,3 +5207,176 @@ msgstr "Λίστες αναπαραγωγής Blu-ray"
 
 msgid "No other Blu-ray playlists"
 msgstr "Καμία άλλη λίστα αναπαραγωγής Blu-ray"
+
+msgid "Updates"
+msgstr "Ενημερώσεις"
+
+msgid "Your version"
+msgstr "Η έκδοσή σας"
+
+msgid "Newest version on GitHub"
+msgstr "Νεότερη έκδοση στο GitHub"
+
+msgid "Not checked yet"
+msgstr "Δεν έχει ελεγχθεί ακόμη"
+
+msgid "Unknown"
+msgstr "Άγνωστη"
+
+msgid "Check for updates"
+msgstr "Έλεγχος για ενημερώσεις"
+
+msgid "Asks GitHub for the newest version. It only sends the version of this player"
+msgstr "Ρωτά το GitHub για τη νεότερη έκδοση. Στέλνει μόνο την έκδοση αυτού του προγράμματος"
+
+msgid "Checking..."
+msgstr "Έλεγχος..."
+
+msgid "This is the newest version"
+msgstr "Αυτή είναι η νεότερη έκδοση"
+
+#, c-format
+msgid "MPC-HC TV %s is available"
+msgstr "Το MPC-HC TV %s είναι διαθέσιμο"
+
+msgid "No answer from GitHub"
+msgstr "Καμία απάντηση από το GitHub"
+
+#, c-format
+msgid "Last checked: %s"
+msgstr "Τελευταίος έλεγχος: %s"
+
+msgid "New version"
+msgstr "Νέα έκδοση"
+
+msgid "What's new"
+msgstr "Τι νέο υπάρχει"
+
+msgid "The changes in this version (in English)"
+msgstr "Οι αλλαγές σε αυτή την έκδοση (στα αγγλικά)"
+
+msgid "Download"
+msgstr "Λήψη"
+
+msgid "Loads the installer from GitHub and checks it. Nothing is installed yet"
+msgstr "Κατεβάζει το πρόγραμμα εγκατάστασης από το GitHub και το ελέγχει. Δεν εγκαθίσταται τίποτα ακόμη"
+
+msgid "Downloading"
+msgstr "Γίνεται λήψη"
+
+msgid "OK stops it. You can leave this page, it goes on"
+msgstr "Το OK τη σταματά. Μπορείτε να φύγετε από τη σελίδα, η λήψη συνεχίζεται"
+
+msgid "The download failed"
+msgstr "Η λήψη απέτυχε"
+
+msgid "Install now"
+msgstr "Εγκατάσταση τώρα"
+
+msgid "Downloaded and checked. Windows asks for permission, then the player starts again; your settings stay"
+msgstr "Λήφθηκε και ελέγχθηκε. Τα Windows ζητούν άδεια και μετά το πρόγραμμα ξεκινά ξανά· οι ρυθμίσεις σας μένουν"
+
+msgid "Press OK again: the player closes and the update starts"
+msgstr "Πατήστε ξανά OK: το πρόγραμμα κλείνει και αρχίζει η ενημέρωση"
+
+msgid "Waiting for Windows' permission..."
+msgstr "Αναμονή για την άδεια των Windows..."
+
+msgid "Say yes to Windows' question on the screen"
+msgstr "Απαντήστε Ναι στην ερώτηση των Windows στην οθόνη"
+
+msgid "Install when the player closes"
+msgstr "Εγκατάσταση όταν κλείσει το πρόγραμμα"
+
+msgid "Downloads it now, and starts the installer once you close the player"
+msgstr "Την κατεβάζει τώρα και ξεκινά την εγκατάσταση όταν κλείσετε το πρόγραμμα"
+
+msgid "The update was not installed"
+msgstr "Η ενημέρωση δεν εγκαταστάθηκε"
+
+msgid "Open the download page"
+msgstr "Άνοιγμα της σελίδας λήψης"
+
+msgid "This is a portable copy: load the new zip there and unpack it over this one"
+msgstr "Αυτό είναι φορητό αντίγραφο: κατεβάστε εκεί το νέο zip και αποσυμπιέστε το πάνω σε αυτό"
+
+msgid "Skip this version"
+msgstr "Παράλειψη αυτής της έκδοσης"
+
+msgid "No mark and no notice until there is a newer one"
+msgstr "Καμία ένδειξη ή ειδοποίηση μέχρι να βγει νεότερη"
+
+msgid "Automatic"
+msgstr "Αυτόματα"
+
+msgid "Check for updates automatically"
+msgstr "Αυτόματος έλεγχος για ενημερώσεις"
+
+msgid "Asks GitHub when the player starts. A new version is marked on the Settings button"
+msgstr "Ρωτά το GitHub στην εκκίνηση. Η νέα έκδοση επισημαίνεται στο κουμπί ρυθμίσεων"
+
+msgid "How often"
+msgstr "Πόσο συχνά"
+
+msgid "How long after the last check it asks again"
+msgstr "Πόσο μετά τον τελευταίο έλεγχο ρωτά ξανά"
+
+msgid "Every day"
+msgstr "Κάθε μέρα"
+
+msgid "Every week"
+msgstr "Κάθε εβδομάδα"
+
+msgid "Every 2 weeks"
+msgstr "Κάθε 2 εβδομάδες"
+
+msgid "Every month"
+msgstr "Κάθε μήνα"
+
+msgid "Show a notice"
+msgstr "Εμφάνιση ειδοποίησης"
+
+msgid "A small note in the corner for a few seconds, once for each new version"
+msgstr "Ένα μικρό σημείωμα στη γωνία για λίγα δευτερόλεπτα, μία φορά για κάθε νέα έκδοση"
+
+msgid "Only with no film open"
+msgstr "Μόνο χωρίς ανοιχτή ταινία"
+
+msgid "Also while a film plays"
+msgstr "Και όσο παίζει ταινία"
+
+msgid "Audio bit rate"
+msgstr "Ρυθμός bit ήχου"
+
+msgid "Preview picture"
+msgstr "Εικόνα προεπισκόπησης"
+
+msgid "A small picture of the film at that place; the file is opened a second time for it"
+msgstr "Μια μικρή εικόνα της ταινίας σε εκείνο το σημείο· το αρχείο ανοίγει δεύτερη φορά γι' αυτήν"
+
+msgid "Its width, in % of the screen"
+msgstr "Το πλάτος της, σε % της οθόνης"
+
+msgid "Opacity"
+msgstr "Αδιαφάνεια"
+
+msgid "Below 100 % the film shows through the picture"
+msgstr "Κάτω από 100 % η ταινία φαίνεται μέσα από την εικόνα"
+
+msgid "Control bar (seek only)"
+msgstr "Γραμμή ελέγχου (μόνο μετακίνηση)"
+
+msgid "Jumping right away, the film itself is there: only shown for the mouse on the seek line"
+msgstr "Με άμεση μετάβαση φαίνεται η ίδια η ταινία: εμφανίζεται μόνο για το ποντίκι πάνω στη γραμμή χρόνου"
+
+msgid "Menu brightness (HDR)"
+msgstr "Φωτεινότητα μενού (HDR)"
+
+msgid "As Windows"
+msgstr "Όπως τα Windows"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness, also the most an own window can have"
+msgstr "Το λευκό στα μενού με διέλευση HDR. Όπως τα Windows: η φωτεινότητα περιεχομένου SDR τους, που είναι και το μέγιστο για δικό του παράθυρο"
+
+msgid "White in the menus with HDR passthrough. As Windows: its SDR content brightness"
+msgstr "Το λευκό στα μενού με διέλευση HDR. Όπως τα Windows: η φωτεινότητα περιεχομένου SDR τους"

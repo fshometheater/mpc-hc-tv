@@ -5386,3 +5386,21 @@ msgstr "Giữ các rãnh cho tập tiếp theo"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Tập tiếp theo bắt đầu với cùng ngôn ngữ âm thanh và phụ đề (hoặc không có), nếu tập đó có"
+
+msgid "Smoothness"
+msgstr "Độ mượt"
+
+msgid "Low"
+msgstr "Thấp"
+
+msgid "High"
+msgstr "Cao"
+
+msgid "Processor"
+msgstr "Bộ xử lý"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Tần suất đổi hình khi tua; càng thường xuyên càng tốn bộ xử lý"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Card đồ họa: tốn ít bộ xử lý hơn, nhưng dùng nhiều bộ nhớ của card khi tua (trả lại ngay sau đó)"

@@ -5386,3 +5386,21 @@ msgstr "Сохранять дорожки для следующей серии"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Следующая серия начнётся с тем же языком звука и теми же субтитрами (или без них), если они в ней есть"
+
+msgid "Smoothness"
+msgstr "Плавность"
+
+msgid "Low"
+msgstr "Низкая"
+
+msgid "High"
+msgstr "Высокая"
+
+msgid "Processor"
+msgstr "Процессор"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Как часто меняется картинка при перемотке; чаще - больше нагрузка на процессор"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Видеокарта: меньше нагрузка на процессор, но много её памяти при перемотке (освобождается сразу после)"

@@ -5386,3 +5386,21 @@ msgstr "Mantieni le tracce per l'episodio successivo"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "L'episodio successivo parte con la stessa lingua audio e gli stessi sottotitoli (o senza), se li ha"
+
+msgid "Smoothness"
+msgstr "Fluidità"
+
+msgid "Low"
+msgstr "Bassa"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Processor"
+msgstr "Processore"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Quanto spesso cambia l'immagine durante la ricerca; più spesso richiede più processore"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Scheda grafica: meno processore, ma molta della sua memoria durante la ricerca (liberata subito dopo)"

@@ -5386,3 +5386,21 @@ msgstr "الاحتفاظ بالمسارات للحلقة التالية"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "تبدأ الحلقة التالية بلغة الصوت والترجمة نفسيهما (أو من دون ترجمة)، إن توفرتا فيها"
+
+msgid "Smoothness"
+msgstr "السلاسة"
+
+msgid "Low"
+msgstr "منخفضة"
+
+msgid "High"
+msgstr "عالية"
+
+msgid "Processor"
+msgstr "المعالج"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "عدد مرات تغيّر الصورة أثناء التنقل؛ كلما زادت زاد استهلاك المعالج"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "بطاقة الرسومات: استهلاك أقل للمعالج، لكن قدر كبير من ذاكرتها أثناء التنقل (تُحرَّر بعده مباشرة)"

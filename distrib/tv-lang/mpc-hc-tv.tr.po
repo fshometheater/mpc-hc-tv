@@ -5386,3 +5386,21 @@ msgstr "Sonraki bölümde parçaları koru"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Sonraki bölüm, varsa, aynı ses diliyle ve aynı altyazılarla (veya altyazısız) başlar"
+
+msgid "Smoothness"
+msgstr "Akıcılık"
+
+msgid "Low"
+msgstr "Düşük"
+
+msgid "High"
+msgstr "Yüksek"
+
+msgid "Processor"
+msgstr "İşlemci"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Arama sırasında görüntünün ne sıklıkta değiştiği; daha sık olması işlemciyi daha çok kullanır"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Ekran kartı: işlemciyi daha az, ancak arama sırasında kendi belleğini çok kullanır (hemen ardından boşaltılır)"

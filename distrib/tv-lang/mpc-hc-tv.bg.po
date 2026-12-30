@@ -5386,3 +5386,21 @@ msgstr "Запазване на пистите за следващия епиз�
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Следващият епизод започва със същия език на звука и същите субтитри (или без тях), ако ги има"
+
+msgid "Smoothness"
+msgstr "Плавност"
+
+msgid "Low"
+msgstr "Ниска"
+
+msgid "High"
+msgstr "Висока"
+
+msgid "Processor"
+msgstr "Процесор"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Колко често се сменя картината при превъртане; по-често натоварва повече процесора"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Видеокарта: по-малко натоварване на процесора, но много от паметта ѝ при превъртане (освобождава се веднага след това)"

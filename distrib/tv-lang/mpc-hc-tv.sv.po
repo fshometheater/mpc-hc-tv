@@ -5386,3 +5386,21 @@ msgstr "Behåll spåren till nästa avsnitt"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Nästa avsnitt startar med samma ljudspråk och samma undertexter (eller inga), om det har dem"
+
+msgid "Smoothness"
+msgstr "Mjukhet"
+
+msgid "Low"
+msgstr "Låg"
+
+msgid "High"
+msgstr "Hög"
+
+msgid "Processor"
+msgstr "Processor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Hur ofta bilden byts vid sökning; oftare kräver mer processortid"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Grafikkort: mindre processortid, men mycket av dess minne vid sökning (frigörs direkt efteråt)"

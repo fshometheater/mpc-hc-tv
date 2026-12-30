@@ -5386,3 +5386,21 @@ msgstr "Zachovat stopy pro další epizodu"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Další epizoda začne se stejným jazykem zvuku a stejnými titulky (nebo bez nich), pokud je má"
+
+msgid "Smoothness"
+msgstr "Plynulost"
+
+msgid "Low"
+msgstr "Nízká"
+
+msgid "High"
+msgstr "Vysoká"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Jak často se obrázek mění při posunu; častěji zatěžuje více procesor"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Grafická karta: méně zatěžuje procesor, ale při posunu zabere hodně své paměti (hned poté se uvolní)"

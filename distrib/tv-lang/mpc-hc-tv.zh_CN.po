@@ -5386,3 +5386,21 @@ msgstr "下一集保留音轨和字幕"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "下一集以相同的音频语言和字幕（或无字幕）开始，前提是它包含这些"
+
+msgid "Smoothness"
+msgstr "流畅度"
+
+msgid "Low"
+msgstr "低"
+
+msgid "High"
+msgstr "高"
+
+msgid "Processor"
+msgstr "处理器"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "跳转时画面更换的频率；越频繁占用处理器越多"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "显卡：占用处理器较少，但跳转时会占用大量显存（之后立即释放）"

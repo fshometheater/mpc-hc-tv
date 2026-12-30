@@ -5386,3 +5386,21 @@ msgstr "Պահպանել ուղիները հաջորդ սերիայի համար
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Հաջորդ սերիան սկսվում է նույն ձայնի լեզվով և նույն ենթագրերով (կամ առանց դրանց), եթե դրանք կան"
+
+msgid "Smoothness"
+msgstr "Սահունություն"
+
+msgid "Low"
+msgstr "Ցածր"
+
+msgid "High"
+msgstr "Բարձր"
+
+msgid "Processor"
+msgstr "Պրոցեսոր"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Որքան հաճախ է պատկերը փոխվում որոնելիս. ավելի հաճախը պահանջում է պրոցեսորի ավելի շատ ժամանակ"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Տեսաքարտ. պրոցեսորի ավելի քիչ ժամանակ, բայց դրա հիշողության մեծ մասը որոնելիս (անմիջապես ազատվում է հետո)"

@@ -5386,3 +5386,21 @@ msgstr "Киләсе серия өчен юлларны саклау"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Киләсе серия шул ук тавыш теле һәм субтитрлар белән (яки аларсыз) башлана, әгәр алар анда булса"
+
+msgid "Smoothness"
+msgstr "Шомалык"
+
+msgid "Low"
+msgstr "Түбән"
+
+msgid "High"
+msgstr "Югары"
+
+msgid "Processor"
+msgstr "Процессор"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Күчкәндә рәсем никадәр еш алышына; ешрак булса, процессор күбрәк эшли"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Видеокарта: процессор азрак эшли, әмма күчкәндә аның хәтере күп тотыла (шундук бушатыла)"

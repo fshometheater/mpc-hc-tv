@@ -5386,3 +5386,21 @@ msgstr "שמירת הרצועות לפרק הבא"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "הפרק הבא מתחיל עם אותה שפת שמע ואותן כתוביות (או בלעדיהן), אם הן קיימות בו"
+
+msgid "Smoothness"
+msgstr "חלקות"
+
+msgid "Low"
+msgstr "נמוכה"
+
+msgid "High"
+msgstr "גבוהה"
+
+msgid "Processor"
+msgstr "מעבד"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "באיזו תדירות התמונה מתחלפת בזמן דילוג; תדירות גבוהה יותר צורכת יותר זמן מעבד"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "כרטיס מסך: פחות זמן מעבד, אבל הרבה מהזיכרון שלו בזמן דילוג (מתפנה מיד אחר כך)"

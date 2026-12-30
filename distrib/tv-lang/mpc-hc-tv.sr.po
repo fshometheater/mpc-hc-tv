@@ -5386,3 +5386,21 @@ msgstr "Задржи записе за следећу епизоду"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Следећа епизода почиње са истим језиком звука и истим титловима (или без њих), ако их има"
+
+msgid "Smoothness"
+msgstr "Глаткоћа"
+
+msgid "Low"
+msgstr "Ниска"
+
+msgid "High"
+msgstr "Висока"
+
+msgid "Processor"
+msgstr "Процесор"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Колико често се слика мења при премотавању; чешће више оптерећује процесор"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Графичка картица: мање оптерећује процесор, али заузима много своје меморије при премотавању (ослобађа се одмах после)"

@@ -5386,3 +5386,21 @@ msgstr "다음 화에도 트랙 유지"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "다음 화에 같은 오디오 언어와 자막이 있으면 그대로(자막 끔 포함) 시작합니다"
+
+msgid "Smoothness"
+msgstr "부드러움"
+
+msgid "Low"
+msgstr "낮음"
+
+msgid "High"
+msgstr "높음"
+
+msgid "Processor"
+msgstr "프로세서"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "탐색 중 그림이 바뀌는 빈도입니다. 자주 바뀔수록 프로세서를 더 사용합니다"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "그래픽 카드: 프로세서를 덜 사용하지만 탐색 중 그래픽 메모리를 많이 씁니다(끝나면 바로 반환)"

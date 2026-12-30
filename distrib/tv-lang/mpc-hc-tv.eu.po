@@ -5386,3 +5386,21 @@ msgstr "Mantendu pistak hurrengo atalerako"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Hurrengo atala audio-hizkuntza eta azpititulu berekin (edo gabe) hasten da, baditu"
+
+msgid "Smoothness"
+msgstr "Leuntasuna"
+
+msgid "Low"
+msgstr "Baxua"
+
+msgid "High"
+msgstr "Altua"
+
+msgid "Processor"
+msgstr "Prozesadorea"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Zenbatero aldatzen den irudia bilatzean; maizago aldatzeak prozesadore gehiago erabiltzen du"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Txartel grafikoa: prozesadore gutxiago, baina bere memoria asko bilatzean (berehala askatzen da ondoren)"

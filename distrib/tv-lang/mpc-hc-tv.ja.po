@@ -5386,3 +5386,21 @@ msgstr "次のエピソードでもトラックを維持"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "次のエピソードに同じ音声言語と字幕（またはオフ）があれば、それで始まります"
+
+msgid "Smoothness"
+msgstr "滑らかさ"
+
+msgid "Low"
+msgstr "低"
+
+msgid "High"
+msgstr "高"
+
+msgid "Processor"
+msgstr "プロセッサ"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "シーク中に画像が切り替わる頻度。多いほどプロセッサの負荷が増えます"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "グラフィックカード: プロセッサの負荷は減りますが、シーク中はそのメモリを多く使います（直後に解放されます）"

@@ -5386,3 +5386,21 @@ msgstr "Išlaikyti takelius kitai serijai"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Kita serija prasideda ta pačia garso kalba ir tais pačiais subtitrais (arba be jų), jei juos turi"
+
+msgid "Smoothness"
+msgstr "Sklandumas"
+
+msgid "Low"
+msgstr "Žemas"
+
+msgid "High"
+msgstr "Aukštas"
+
+msgid "Processor"
+msgstr "Procesorius"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Kaip dažnai keičiasi vaizdas ieškant; dažniau labiau apkrauna procesorių"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Vaizdo plokštė: mažiau apkrauna procesorių, bet ieškant užima daug savo atminties (iškart po to atlaisvinama)"

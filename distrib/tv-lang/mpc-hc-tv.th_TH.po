@@ -5386,3 +5386,21 @@ msgstr "คงแทร็กไว้สำหรับตอนต่อไป
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "ตอนต่อไปเริ่มด้วยภาษาเสียงและคำบรรยายเดิม (หรือไม่มี) หากมีในตอนนั้น"
+
+msgid "Smoothness"
+msgstr "ความลื่นไหล"
+
+msgid "Low"
+msgstr "ต่ำ"
+
+msgid "High"
+msgstr "สูง"
+
+msgid "Processor"
+msgstr "โปรเซสเซอร์"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "ความถี่ที่ภาพเปลี่ยนขณะเลื่อนหา ยิ่งถี่ยิ่งใช้เวลาโปรเซสเซอร์มาก"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "การ์ดจอ: ใช้เวลาโปรเซสเซอร์น้อยลง แต่ใช้หน่วยความจำของการ์ดมากขณะเลื่อนหา (คืนให้ทันทีหลังจากนั้น)"

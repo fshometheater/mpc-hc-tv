@@ -5386,3 +5386,21 @@ msgstr "Sávok megtartása a következő epizódhoz"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "A következő epizód ugyanazzal a hangnyelvvel és felirattal (vagy felirat nélkül) indul, ha megvan benne"
+
+msgid "Smoothness"
+msgstr "Folyamatosság"
+
+msgid "Low"
+msgstr "Alacsony"
+
+msgid "High"
+msgstr "Magas"
+
+msgid "Processor"
+msgstr "Processzor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Milyen gyakran változik a kép tekerés közben; a gyakoribb jobban terheli a processzort"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Videokártya: kevesebb processzoridő, de tekerés közben sok a saját memóriájából (utána rögtön felszabadul)"

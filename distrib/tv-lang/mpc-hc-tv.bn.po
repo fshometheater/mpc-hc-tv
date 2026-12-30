@@ -5386,3 +5386,21 @@ msgstr "পরের পর্বের জন্য ট্র্যাক র�
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "পরের পর্বে থাকলে সেটি এই পর্বের অডিওর ভাষা ও সাবটাইটেল (বা সাবটাইটেল ছাড়া) দিয়ে শুরু হয়"
+
+msgid "Smoothness"
+msgstr "মসৃণতা"
+
+msgid "Low"
+msgstr "কম"
+
+msgid "High"
+msgstr "বেশি"
+
+msgid "Processor"
+msgstr "প্রসেসর"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "খোঁজার সময় ছবি কত ঘন ঘন বদলায়; বেশি হলে প্রসেসরের সময় বেশি লাগে"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "গ্রাফিক্স কার্ড: প্রসেসরের সময় কম লাগে, তবে খোঁজার সময় এর অনেক মেমরি লাগে (পরে সাথে সাথে ফেরত দেওয়া হয়)"

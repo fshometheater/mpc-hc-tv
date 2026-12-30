@@ -5386,3 +5386,21 @@ msgstr "ਅਗਲੇ ਐਪੀਸੋਡ ਲਈ ਟ੍ਰੈਕ ਰੱਖੋ"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "ਅਗਲਾ ਐਪੀਸੋਡ ਇਸੇ ਆਡੀਓ ਭਾਸ਼ਾ ਅਤੇ ਉਪਸਿਰਲੇਖਾਂ (ਜਾਂ ਬਿਨਾਂ) ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ, ਜੇ ਉਸ ਵਿੱਚ ਹੋਣ"
+
+msgid "Smoothness"
+msgstr "ਰਵਾਨੀ"
+
+msgid "Low"
+msgstr "ਘੱਟ"
+
+msgid "High"
+msgstr "ਵੱਧ"
+
+msgid "Processor"
+msgstr "ਪ੍ਰੋਸੈਸਰ"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "ਖੋਜਣ ਵੇਲੇ ਤਸਵੀਰ ਕਿੰਨੀ ਵਾਰ ਬਦਲਦੀ ਹੈ; ਵੱਧ ਵਾਰ ਬਦਲਣ ਨਾਲ ਪ੍ਰੋਸੈਸਰ ਦਾ ਵੱਧ ਸਮਾਂ ਲੱਗਦਾ ਹੈ"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ: ਪ੍ਰੋਸੈਸਰ ਦਾ ਘੱਟ ਸਮਾਂ, ਪਰ ਖੋਜਣ ਵੇਲੇ ਇਸਦੀ ਬਹੁਤ ਮੈਮੋਰੀ (ਬਾਅਦ ਵਿੱਚ ਤੁਰੰਤ ਵਾਪਸ)"

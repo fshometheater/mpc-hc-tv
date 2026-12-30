@@ -5386,3 +5386,21 @@ msgstr "Behold sporene til næste afsnit"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Næste afsnit starter med samme lydsprog og samme undertekster (eller ingen), hvis det har dem"
+
+msgid "Smoothness"
+msgstr "Jævnhed"
+
+msgid "Low"
+msgstr "Lav"
+
+msgid "High"
+msgstr "Høj"
+
+msgid "Processor"
+msgstr "Processor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Hvor ofte billedet skifter under spoling; oftere bruger mere processortid"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Grafikkort: mindre processortid, men meget af dets hukommelse under spoling (frigives lige efter)"

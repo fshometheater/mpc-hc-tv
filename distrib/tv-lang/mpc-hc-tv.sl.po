@@ -5386,3 +5386,21 @@ msgstr "Ohrani zvok in podnapise v naslednji epizodi"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Naslednja epizoda se začne z istim jezikom zvoka in istimi podnapisi (ali brez), če jih ima"
+
+msgid "Smoothness"
+msgstr "Tekočnost"
+
+msgid "Low"
+msgstr "Nizka"
+
+msgid "High"
+msgstr "Visoka"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Kako pogosto se slika menja med iskanjem; pogosteje bolj obremeni procesor"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Grafična kartica: manj obremeni procesor, a med iskanjem zasede veliko svojega pomnilnika (takoj zatem se sprosti)"

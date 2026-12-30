@@ -5386,3 +5386,21 @@ msgstr "Säilytä raidat seuraavaan jaksoon"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Seuraava jakso alkaa samalla äänen kielellä ja samoilla tekstityksillä (tai ilman), jos siinä on ne"
+
+msgid "Smoothness"
+msgstr "Sulavuus"
+
+msgid "Low"
+msgstr "Matala"
+
+msgid "High"
+msgstr "Korkea"
+
+msgid "Processor"
+msgstr "Suoritin"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Kuinka usein kuva vaihtuu siirryttäessä; useammin kuormittaa suoritinta enemmän"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Näytönohjain: vähemmän suoritinkuormaa, mutta paljon sen muistia siirryttäessä (vapautuu heti sen jälkeen)"

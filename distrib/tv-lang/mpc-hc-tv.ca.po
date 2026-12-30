@@ -5386,3 +5386,21 @@ msgstr "Conserva les pistes per a l'episodi següent"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "L'episodi següent comença amb el mateix idioma d'àudio i els mateixos subtítols (o cap), si els té"
+
+msgid "Smoothness"
+msgstr "Fluïdesa"
+
+msgid "Low"
+msgstr "Baixa"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Processor"
+msgstr "Processador"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Amb quina freqüència canvia la imatge en cercar; més sovint consumeix més processador"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Targeta gràfica: menys processador, però molta de la seva memòria mentre se cerca (s'allibera tot seguit)"

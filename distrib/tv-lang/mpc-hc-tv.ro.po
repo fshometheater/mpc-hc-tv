@@ -5386,3 +5386,21 @@ msgstr "Păstrează pistele pentru episodul următor"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Episodul următor începe cu aceeași limbă audio și aceleași subtitrări (sau fără), dacă le are"
+
+msgid "Smoothness"
+msgstr "Fluiditate"
+
+msgid "Low"
+msgstr "Scăzută"
+
+msgid "High"
+msgstr "Ridicată"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Cât de des se schimbă imaginea la derulare; mai des solicită mai mult procesorul"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Placă grafică: solicită mai puțin procesorul, dar folosește multă memorie proprie la derulare (eliberată imediat după)"

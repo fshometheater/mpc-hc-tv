@@ -5386,3 +5386,21 @@ msgstr "Sporen behouden voor volgende aflevering"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "De volgende aflevering start met dezelfde audiotaal en dezelfde ondertitels (of geen), als die er zijn"
+
+msgid "Smoothness"
+msgstr "Vloeiendheid"
+
+msgid "Low"
+msgstr "Laag"
+
+msgid "High"
+msgstr "Hoog"
+
+msgid "Processor"
+msgstr "Processor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Hoe vaak het beeld wisselt tijdens het zoeken; vaker kost meer processortijd"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Grafische kaart: minder processortijd, maar veel van haar geheugen tijdens het zoeken (direct daarna weer vrij)"

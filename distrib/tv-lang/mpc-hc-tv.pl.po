@@ -5386,3 +5386,21 @@ msgstr "Zachowaj ścieżki w następnym odcinku"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "Następny odcinek rusza z tym samym językiem dźwięku i tymi samymi napisami (lub bez), jeśli je ma"
+
+msgid "Smoothness"
+msgstr "Płynność"
+
+msgid "Low"
+msgstr "Niska"
+
+msgid "High"
+msgstr "Wysoka"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Jak często zmienia się obraz podczas przewijania; częściej bardziej obciąża procesor"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Karta graficzna: mniej obciąża procesor, ale zajmuje dużo swojej pamięci podczas przewijania (zaraz potem zwalnia)"

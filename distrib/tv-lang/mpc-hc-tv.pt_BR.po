@@ -5386,3 +5386,21 @@ msgstr "Manter as faixas no próximo episódio"
 
 msgid "The next episode starts with this one's audio language and subtitles (or none), if it has them"
 msgstr "O próximo episódio começa com o mesmo idioma de áudio e as mesmas legendas (ou nenhuma), se os tiver"
+
+msgid "Smoothness"
+msgstr "Fluidez"
+
+msgid "Low"
+msgstr "Baixa"
+
+msgid "High"
+msgstr "Alta"
+
+msgid "Processor"
+msgstr "Processador"
+
+msgid "How often the picture changes while seeking; more often takes more processor time"
+msgstr "Com que frequência a imagem muda durante a busca; mais vezes usa mais o processador"
+
+msgid "Graphics card: less processor time, but a lot of its memory while seeking (given back right after)"
+msgstr "Placa de vídeo: usa menos o processador, mas muita memória dela durante a busca (liberada logo depois)"

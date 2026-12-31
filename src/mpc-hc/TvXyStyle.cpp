@@ -24,6 +24,7 @@
 #include "AppSettings.h"
 #include "DSUtil.h"
 #include "../Subtitles/STS.h"
+#include "../Subtitles/SubRendererSettings.h"
 #include <atlbase.h>
 #include <mutex>
 
@@ -126,6 +127,11 @@ namespace
         const double size = lines / (video.cy * fit);
         style.fontSize *= size;
         CRect& margin = style.marginRect;
+        if (s.bTvMode && onVideo) {
+            style.fontSize *= SubtitleSizeFactor(style.fontScaleX, video.cx, video.cy);
+            margin.top = std::lround(SubtitleMarginFor(margin.top, 1.0, video.cx, video.cy));
+            margin.bottom = std::lround(SubtitleMarginFor(margin.bottom, 1.0, video.cx, video.cy));
+        }
         margin.SetRect(std::lround(margin.left * size), std::lround(margin.top * size), std::lround(margin.right * size), std::lround(margin.bottom * size));
     }
 }

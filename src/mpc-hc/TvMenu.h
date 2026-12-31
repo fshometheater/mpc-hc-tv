@@ -687,6 +687,7 @@ private:
     ULONGLONG m_nInputBefore = 0;        // calling the info card doesn't put off the pause card
     bool PauseCardOverBar() const;       // paused, the bar open: the pause card belongs above it (option)
     void ShowCardOverBar(bool atOnce);   // ... there it is, on the start card's layer
+    void HandOverLayers(bool barComes);  // the pause card and the bar change roles: each stays the overlay element it is
     bool m_bBarCard = false;             // that layer has it
     bool m_bPauseCardAway = false;       // put away with Back or its key: not again in this pause, unless the bar is opened
     bool m_bStartInfoAtOnce = false;     // no fade in: it was up already, on the other layer
@@ -698,6 +699,26 @@ private:
         POINT Step(POINT target);        // where to draw it now
     };
     CardMove m_moveStartInfo, m_movePause; // the card on its own layer, the pause screen's
+    // The bar comes, or goes, and a card makes room for it, or moves back: both the same way in the same time, as one
+    struct BarMove {
+        ULONGLONG since = 0;             // 0 = the bar comes and goes by itself
+        bool comes = false;
+        int way = 0;                     // pixels
+    };
+    BarMove m_barMove;
+    void MoveBarAlong(const CardMove& move, bool comes);
+    int BarMoveOffset() const;           // how far below its place the bar is now
+    struct CardDrawn {                   // a card's last drawing: while it glides only that is moved, so that it keeps up with the bar
+        HBITMAP hbm = nullptr;           // (not its owner)
+        SIZE box = {};
+        int pad = 0;
+        ULONGLONG at = 0;
+        bool Use(HBITMAP now, const CardMove& move, ULONGLONG time) const { return hbm && hbm == now && move.since && time - at < 500; }
+    };
+    CardDrawn m_drawnStartInfo, m_drawnPause;
+    ULONGLONG m_nMoveNow = 0;            // the time of the frame being drawn: what moves together is drawn for the same moment
+    ULONGLONG MoveNow() const { return m_nMoveNow ? m_nMoveNow : GetTickCount64(); }
+    bool m_bCardWithBar = false;         // the pause card comes in with the bar: faded and rising as that
     bool m_bCardMoves = false;           // the pause card goes over from the one layer to the other: no fade, the same place
     ULONGLONG m_nOldSince = 0;           // the previous page fades out by itself since then (the new one is there at once)
     bool m_bCardNow = false;             // the last menu was closed while paused: the pause screen without the wait after a key
@@ -873,11 +894,16 @@ private:
     void MoveCard(int value);
     void NudgeCard(int dx, int dy, bool isRepeat); // by a pixel, faster while held
     void SetCardMoved(POINT moved);      // kept inside the picture
-    enum CardField { CardVertical, CardHorizontal, CardWidth, CardMoveX, CardMoveY, CardParts, CardFields = CardParts + 14 }; // the panel's rows; from CardParts: what the card shows
+    enum CardField { CardVertical, CardHorizontal, CardWidth, CardMoveX, CardMoveY, CardAboveBar, CardParts, CardFields = CardParts + 14 }; // the panel's rows; from CardAboveBar: switches, from CardParts: what the card shows
     TvOpt CardPartOpt(int field) const;  // ... the option of such a row
     int m_nCardField = CardVertical;
     void SetCardField(int field);
-    bool CardHasField(int field) const { return m_card != TvCard::Seek || (field < CardParts && field != CardWidth); }
+    bool CardHasField(int field) const {
+        return field == CardAboveBar ? m_card == TvCard::Pause : m_card != TvCard::Seek || (field < CardParts && field != CardWidth);
+    }
+    bool CardPlaceShowsBar() const;      // on the pause card's "above the bar", switched on: with the bar, as it will be
+    int m_nCardLift = 0;                 // ... how far the bar moves the card up
+    ULONGLONG m_nPreviewDrawn = 0;       // when that bar was last drawn (its fade shows the same drawing again)
     int NextCardField(int dir, bool wrap) const;
     bool CardPartFaded(int field) const; // only matters while another one is on
     void SetCardPart(int field, bool on);
@@ -911,7 +937,12 @@ private:
     bool m_bCardMoving = false;
     bool m_bCardHint = false;            // the box with the keys is on screen
     HBITMAP m_hbmCardHint = nullptr;
-    static void CALLBACK OnStartInfoTimer(HWND, UINT, UINT_PTR, DWORD) { Instance().StepStartInfo(); }
+    static void CALLBACK OnStartInfoTimer(HWND, UINT, UINT_PTR, DWORD) {
+        CTvMenu& menu = Instance();
+        if (!menu.m_nTickTimer || (!menu.m_barMove.since && !menu.m_bBarCard)) { // (above the bar: OnTick draws both)
+            menu.StepStartInfo();
+        }
+    }
     UINT_PTR m_nStartInfoTimer = 0;
     ULONGLONG m_nStartInfoSince = 0;     // waiting for the facts / shown since
     bool m_bStartInfoShown = false;
@@ -1097,12 +1128,6 @@ private:
     float m_fFade = 0.0f;          // current opacity factor 0..1
     float m_fPreviewFade = 0.0f;   // bar preview under TV options: its own fade 0..1
     float m_fPreviewTarget = 0.0f;
-    // Sample of the pause card, shown while "Show the pause card above the bar" is focused
-    void UpdateCardSample();
-    HBITMAP m_hbmCardSample = nullptr;
-    float m_fCardSample = 0.0f, m_fCardSampleTarget = 0.0f; // its own fade 0..1
-    int m_nCardSampleFrom = 0, m_nCardSampleTo = INT_MIN, m_nCardSampleY = 0; // it glides when the option changes
-    ULONGLONG m_nCardSampleAt = 0;
     // Show / hide motion: pixels still to travel for the current fade (eased; 0 when fully shown)
     int SlideOffset(int distance) const {
         const float f = m_fFade < 0.0f ? 0.0f : (m_fFade > 1.0f ? 1.0f : m_fFade);

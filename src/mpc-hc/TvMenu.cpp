@@ -12480,8 +12480,8 @@ void CTvMenu::ApplySeek()
     }
     const REFERENCE_TIME target = m_rtPreview;
     m_rtPreview = -1;
-    RememberJump(target);
     const REFERENCE_TIME place = LandingPlace(target, m_rtDragSought >= 0 ? DragJump() : target - m_pMainFrame->GetPos());
+    RememberJump(place); // (the time box and the next press count from where the film goes)
     if (place != m_rtDragSought) { // (the mouse let go where the film is already: it just plays on)
         TvSeek(m_pMainFrame, place);
     }

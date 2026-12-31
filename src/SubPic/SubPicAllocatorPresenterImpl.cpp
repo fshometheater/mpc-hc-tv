@@ -153,6 +153,7 @@ HRESULT CSubPicAllocatorPresenterImpl::AlphaBltSubPic(const CRect& windowRect,
                 rcDest.left = lround(rcDest.left / lens);
                 rcDest.right = lround(rcDest.right / lens);
             }
+            pSubPic->SetBrightness(SubtitleBrightness(rcDest));
             return pSubPic->AlphaBlt(rcSource, rcDest, pTarget);
         }
     }

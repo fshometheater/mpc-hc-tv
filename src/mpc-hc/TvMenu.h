@@ -27,6 +27,7 @@
 #include "TvBackup.h"
 #include "TvMadVrProfiles.h"
 #include "TvShape.h"
+#include "TvCurve.h"
 #include "TvHdrOsd.h"
 #include "TvMediaServer.h"
 #include "TvMode.h"
@@ -109,6 +110,7 @@ private:
                       MadVR, Lav, Video, Advanced, Chapters, Pause, Scopes,
                       NextUp = 100, // near the end of a media server's episode: play the next one? (a number of its own)
                       CardPlace = 101, // Info card > position: the card itself, moved with the arrows
+                      Curve = 102,     // Subtitle options: a curve and its presets over the film (CTvCurve)
                       Quit = Scopes + 1, // Quit: Back with nothing open (exit, fullscreen, restart)
                       BarAdd,   // editing the bar in place: the "+" list (hidden buttons, a separator)
                       Backup, BackupFiles, BackupRestore, // Settings > Backup and restore (TvBackup)
@@ -201,6 +203,7 @@ private:
         PlaylistRow,     // Blu-ray playlists: one of them (data = index in CDiscController::m_MPLSPlaylist), OK plays it
         OpenUpdates,     // Settings: Updates
         UpdateRow,       // Updates page (data = UpdateAction)
+        OpenCurve,       // Subtitle options, a curve: size or distance by picture shape, brightness by scene (data = TvCurve)
     };
     // Rows whose value is changed in place; while faded (they need another setting on) they can't be
     static bool IsSettingRow(RowKind k) {
@@ -650,6 +653,22 @@ private:
     void PickerGet(int& h, int& s, int& l) const;
     void PickerSet(int h, int s, int l);
     void PickerSetFromX(int row, int x);     // mouse on a bar
+    void OpenCurve(TvCurve curve);
+    void RenderCurve();
+    bool HandleCurveKey(UINT vk, bool isRepeat);
+    void SetCurvePoint(int point, int value);
+    void PickCurvePreset(int preset);        // -1: the custom one
+    void NextCurvePreset(int dir);
+    void DragCurvePoint(int y);              // the selected one, to the mouse
+    double CurveNow() const;                 // the picture shape or light of what is on the screen; < 0: not known
+    int CurveNowPlace() const;               // ... as a number that changes when the drawing would
+    TvCurve m_curve = TvCurve::Size;
+    std::vector<std::pair<RECT, int>> m_hitCurvePresets; // output coordinates, as all of these
+    std::vector<POINT> m_hitCurvePoints;
+    int m_nCurveTop = 0, m_nCurveBottom = 0; // where the highest and the lowest value on the drawing are
+    int m_nCurveLow = 0, m_nCurveHigh = 1;   // ... and which these are
+    int m_nCurveNow = -1;                    // CurveNowPlace as drawn
+    double m_fSubShape = 0.0;                // the shape of the area the sample subtitle is in
     void BuildInfo();        // (re)reads the info lines for the current info page and level
     int InfoLevel() const;   // remembered per panel
     void SetInfoLevel(int level);

@@ -164,8 +164,11 @@ enum class TvOpt {
     SubMargin240,
     SubMargin260,
     SubScene,            // the subtitles' brightness follows the scene (SubtitleLight.h)
-    SubSceneDark,        // ... in dark scenes, %
-    SubSceneBright,      // ... in bright ones
+    SubSceneDark,        // ... %, up to 1 % light; at 2, 5 and 10 % (-1 = not set); from 20 % on (CTvCurve)
+    SubScene2,
+    SubScene5,
+    SubScene10,
+    SubSceneBright,
     // Video > Menu shape (TvShape)
     MenuShape,           // CTvShape::Choice: Auto (madVR's lens setting), Off, fixed shapes, custom ones
     ShapeCustom1,        // custom shapes in hundredths, 100 = not set
@@ -279,8 +282,6 @@ public:
     static void UpdateSubtitleScene(); // SubScene .. SubSceneBright for the video renderer
     static bool IsSubtitleScene(TvOpt opt) { return opt >= TvOpt::SubScene && opt <= TvOpt::SubSceneBright; }
     static bool IsSubtitleShape(TvOpt opt) { return opt >= TvOpt::SubSize200 && opt <= TvOpt::SubMargin260; }
-    static double SubtitleShape(TvOpt opt); // the picture shape that option is for
-    static int SubtitleShapeNow(TvOpt opt); // its size or distance there, set or not
     static int SubTextureForDisplay(HWND hWnd); // the SubTextureRes nearest to the width of the display hWnd is on
 
     static COLORREF Accent();        // from AccentColour (+ custom colour) and AccentBrightness

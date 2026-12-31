@@ -26,8 +26,27 @@
 #include <cmath>
 #include <vector>
 
-// TV Mode's options: the subtitles' brightness (%) in dark and in bright scenes. dark < 0: they don't follow the scene
-inline std::atomic<int> g_subtitleSceneDark { -1 }, g_subtitleSceneBright { 100 };
+// TV Mode's options: the subtitles' brightness (%) by the average light of the picture (1 = all white): what they are set to at each of
+// these lights, on straight lines (for the eye) in between, the same below the first and above the last. The first < 0: they don't
+// follow the scene
+constexpr float kSubtitleLights[] = { 0.01f, 0.02f, 0.05f, 0.10f, 0.20f };
+inline std::atomic<int> g_subtitleScene[5] { -1, -1, -1, -1, -1 };
+inline std::atomic<float> g_subtitleSceneLight { -1.0f }; // the light of the scene that shows; < 0: not known
+
+inline float SubtitleLightForEye(float light) { return std::pow(light, 1.0f / 2.2f); }
+inline float SubtitleBrightnessAt(const int* percent, float light) // percent: one for each of kSubtitleLights
+{
+    if (light <= kSubtitleLights[0]) {
+        return static_cast<float>(percent[0]);
+    }
+    for (int i = 1; i < 5; i++) {
+        if (light < kSubtitleLights[i]) {
+            const float before = SubtitleLightForEye(kSubtitleLights[i - 1]), after = SubtitleLightForEye(kSubtitleLights[i]);
+            return percent[i - 1] + (percent[i] - percent[i - 1]) * (SubtitleLightForEye(light) - before) / (after - before);
+        }
+    }
+    return static_cast<float>(percent[4]);
+}
 
 // How much light the scene has, and from that how bright the subtitles are drawn. Works on a renderer's Direct3D 9 render target when the
 // picture is finished on it and the subtitles are not. The picture is made small on the graphics card and read when the card is done with
@@ -35,7 +54,6 @@ inline std::atomic<int> g_subtitleSceneDark { -1 }, g_subtitleSceneBright { 100 
 class CSubtitleLight
 {
     static constexpr int kW = 64, kH = 36, kMidW = 480, kMidH = 270; // in two steps: one from 4K would leave out most pixels
-    static constexpr float kDark = 0.01f, kBright = 0.20f; // average light of the picture, 1 = all white, up to which a scene is dark and from which it is bright
     static constexpr float kFollow = 0.7f; // seconds a text on the screen takes for most of a change
     static constexpr float kCut = 0.10f; // pictures that differ this much on average are different scenes: no gliding then
 
@@ -55,7 +73,7 @@ class CSubtitleLight
     int m_barX = 0, m_barY = 0; // cells at each side that are black bars in the video
     REFERENCE_TIME m_time = 0, m_drawnAt = 0;
     bool m_started = false, m_drawn = false, m_newScene = true;
-    float m_share = 1.0f; // 0 = as in a dark scene, 1 = as in a bright one
+    float m_percent = 100.0f; // how bright the subtitles are now
 
     static float Half(WORD h)
     {
@@ -172,6 +190,7 @@ class CSubtitleLight
         m_started = m_drawn = false;
         m_newScene = true;
         m_barX = m_barY = 0;
+        g_subtitleSceneLight = -1.0f;
     }
 
     void Take(Copy& c)
@@ -196,6 +215,7 @@ class CSubtitleLight
         m_cells.swap(cells);
         FindBars(m_cells);
         m_average = LightOf(m_barX, m_barY, kW - 1 - m_barX, kH - 1 - m_barY);
+        g_subtitleSceneLight = m_average;
     }
 
     // The average light of these cells, both ends included
@@ -223,7 +243,7 @@ class CSubtitleLight
     }
 
 public:
-    static bool On() { return g_subtitleSceneDark >= 0; }
+    static bool On() { return g_subtitleScene[0] >= 0; }
 
     // nullptr: the device is about to go
     void SetDevice(IDirect3DDevice9* device)
@@ -291,23 +311,22 @@ public:
     // What to multiply the subtitles' colors by, for a text at this place in the frame looked at last
     float Brightness(const CRect& text)
     {
-        const int dark = g_subtitleSceneDark, bright = g_subtitleSceneBright;
-        if (dark < 0 || m_cells.empty() || text.IsRectEmpty()) {
+        int set[5];
+        std::copy(std::begin(g_subtitleScene), std::end(g_subtitleScene), set);
+        if (*std::min_element(set, set + 5) < 0 || m_cells.empty() || text.IsRectEmpty()) {
             return 1.0f;
         }
         // a text on something bright has to stand out from it, however dark the rest is
-        const float light = std::clamp(std::max(m_average, Behind(text)), kDark, kBright);
-        const auto eye = [](float v) { return std::pow(v, 1.0f / 2.2f); }; // even steps for the eye in between
-        const float x = (eye(light) - eye(kDark)) / (eye(kBright) - eye(kDark)), share = x * x * (3.0f - 2.0f * x);
+        const float percent = SubtitleBrightnessAt(set, std::max(m_average, Behind(text)));
         const float seconds = (m_time - m_drawnAt) / 1e7f;
         if (m_newScene || !m_drawn || seconds < 0.0f || seconds > 0.3f) { // or no text was there just now
-            m_share = share;
+            m_percent = percent;
         } else {
-            m_share += (share - m_share) * (1.0f - std::exp(-seconds / kFollow));
+            m_percent += (percent - m_percent) * (1.0f - std::exp(-seconds / kFollow));
         }
         m_newScene = false;
         m_drawn = true;
         m_drawnAt = m_time;
-        return (dark + (bright - dark) * m_share) / 100.0f;
+        return m_percent / 100.0f;
     }
 };

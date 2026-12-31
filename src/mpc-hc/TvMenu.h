@@ -1031,7 +1031,9 @@ private:
     REFERENCE_TIME m_rtDragSought = -1;  // mouse drag: last position actually sought
     ULONGLONG m_nLastDragSeek = 0;
     void DragSeekNow(bool force);        // mouse drag: live seek (throttled, key frames like MPC-HC's bar)
-    void EndDragSeek();                  // mouse drag released: exact seek, resume if paused for it
+    void EndDragSeek();                  // mouse drag released: resume if paused for it
+    REFERENCE_TIME DragJump() const;
+    REFERENCE_TIME LandingPlace(REFERENCE_TIME target, REFERENCE_TIME jump) const; // where a jump to target goes: a key frame near it
     bool m_bPausedForDrag = false;       // MPC-HC's "pause while dragging the seek bar"
     REFERENCE_TIME m_rtInstantTarget = -1; // last jump's target (positions lag a moment, see JumpBase)
     ULONGLONG m_nInstantAt = 0;

@@ -175,12 +175,12 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
         pMF->SeekTo(rt, osd);
     }
 
-    // MPC-HC's "Fast seek (on keyframe)" (Options > Tweaks, on by default) for jumps that seek at once
-    // (seeking "Right away", the skip buttons), with the limits of MPC-HC's own jump keys: the nearest
-    // keyframe within 30 % of the jump (at most 10 s); with "allow inaccurate fast seek" up to 20 s on
+    // MPC-HC's "Fast seek (on keyframe)" (Options > Tweaks, on by default; TvOpt::SeekExact), with the limits of
+    // MPC-HC's own jump keys: the nearest keyframe within 30 % of the jump (at most 10 s); with "allow inaccurate fast seek" up to 20 s on
     // in the jump's direction or half the jump back. The decoder then shows the picture at once
     // instead of decoding up from the keyframe before. Files under a minute, Shift held: exact.
-    REFERENCE_TIME FastSeekTarget(CMainFrame* pMF, REFERENCE_TIME target, REFERENCE_TIME jump)
+    // before: only one at or before the target
+    REFERENCE_TIME FastSeekTarget(CMainFrame* pMF, REFERENCE_TIME target, REFERENCE_TIME jump, bool before = false)
     {
         const CAppSettings& s = AfxGetAppSettings();
         if (!s.bFastSeek || jump == 0 || pMF->GetDur() < 600000000LL || GetKeyState(VK_SHIFT) < 0) {
@@ -193,7 +193,7 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
         } else {
             fwd = back = std::min<REFERENCE_TIME>(100000000LL, std::abs(jump) * 3 / 10);
         }
-        const REFERENCE_TIME key = pMF->GetClosestKeyFrame(target, fwd, back);
+        const REFERENCE_TIME key = pMF->GetClosestKeyFrame(target, before ? 0 : fwd, back);
         if (g_perfOn) {
             wchar_t path[MAX_PATH];
             GetTempPathW(MAX_PATH, path);
@@ -955,10 +955,10 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
         // set on the card itself (OpenCardPlace), for each of the two
         { L"Info card", { TvOpt::StartInfoOn, TvOpt::StartInfoSec, TvOpt::CardStartPlace, TvOpt::PauseScreenOn, TvOpt::PauseScreen, TvOpt::CardPausePlace, TvOpt::PauseOneCard },
           false, false, L"\xE946", { { 0, L"When a file starts" }, { 3, L"While paused" } } },
-        { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekCardPlace, TvOpt::SeekThumb, TvOpt::SeekMode, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
+        { L"Seeking", { TvOpt::ShowOnSeek, TvOpt::SeekCardPlace, TvOpt::SeekThumb, TvOpt::SeekMode, TvOpt::SeekExact, TvOpt::SeekStepSec, TvOpt::HoldSpeedup, TvOpt::SmoothScrub,
                         TvOpt::ChapterSnap,
                         TvOpt::JumpSmall, TvOpt::JumpMedium, TvOpt::JumpLarge },
-          false, false, L"\xE916", { { 0, L"Left / Right" }, { 8, L"Jump distances (keys)" } } },
+          false, false, L"\xE916", { { 0, L"Left / Right" }, { 9, L"Jump distances (keys)" } } },
         { L"Audio and subtitles", { TvOpt::Count, TvOpt::AudioDelayStepMs, TvOpt::SubDelayStepMs }, false, false, L"\xEC42" }, // the bar's subtitle icon
         { L"Preview picture", { TvOpt::SeekThumb, TvOpt::SeekThumbSize, TvOpt::SeekThumbOpacity, TvOpt::SeekThumbSmooth, TvOpt::SeekThumbGpu } }, // opened from Seeking, shows it live
         { L"Button / key mapping", {}, false, true, L"\xE765" },
@@ -1051,6 +1051,7 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
             case TvOpt::SkipFwdSec: return L"How far the skip forward button goes";
             case TvOpt::ShowOnSeek: return L"What Left / Right show while seeking during playback";
             case TvOpt::SeekMode: return L"Jump once you stop pressing, on every press, or only when you press OK (Back cancels)";
+            case TvOpt::SeekExact: return L"Fast: a key frame near the place, the film goes on at once. Exact: the very place, but it can take longer and stutter at first";
             case TvOpt::SeekStepSec: return L"How far one Left / Right press moves";
             case TvOpt::HoldSpeedup: return L"Holding Left / Right moves faster the longer it's held";
             case TvOpt::SmoothScrub: return L"Holding Left / Right glides the preview; off for slower PCs";
@@ -8234,7 +8235,7 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             if (::GetCapture() == pMsg->hwnd) {
                 ::ReleaseCapture();
             }
-            EndDragSeek(); // final, exact position (and playing again if the drag paused it)
+            EndDragSeek(); // the final position (and playing again if the drag paused it)
             m_bSwallowLUp = false;
             return true;
         }
@@ -12443,6 +12444,25 @@ void CTvMenu::FinishSeek()
     }
 }
 
+// A film has a whole picture (key frame) only every few seconds; for any other place the decoder first works its way up from
+// the one before, and with 4K the film stands still and then stutters for that long. So a jump goes to a key frame near the
+// place: with the preview picture the one that shows (at or before the place), else the nearest. A chapter's start stays exact.
+REFERENCE_TIME CTvMenu::LandingPlace(REFERENCE_TIME target, REFERENCE_TIME jump) const
+{
+    for (const Chapter& c : GetChapters()) {
+        if (c.rt == target) {
+            return target;
+        }
+    }
+    return FastSeekTarget(m_pMainFrame, target, jump, CTvMode::IsOn(TvOpt::SeekThumb));
+}
+
+// With the mouse the film may land as far off as with MPC-HC's own seek bar: up to a 30th of the film (FastSeekTarget)
+REFERENCE_TIME CTvMenu::DragJump() const
+{
+    return m_pMainFrame->GetDur() / 9;
+}
+
 void CTvMenu::ApplySeek()
 {
     if (m_rtPreview < 0) {
@@ -12451,7 +12471,10 @@ void CTvMenu::ApplySeek()
     const REFERENCE_TIME target = m_rtPreview;
     m_rtPreview = -1;
     RememberJump(target);
-    TvSeek(m_pMainFrame, target);
+    const REFERENCE_TIME place = LandingPlace(target, m_rtDragSought >= 0 ? DragJump() : target - m_pMainFrame->GetPos());
+    if (place != m_rtDragSought) { // (the mouse let go where the film is already: it just plays on)
+        TvSeek(m_pMainFrame, place);
+    }
     m_nDotWatchUntil = GetTickCount64() + 1500; // the playhead glides there once it's reported
     m_nLastBarRender = 0;
     Render();
@@ -12464,23 +12487,16 @@ void CTvMenu::DragSeekNow(bool force)
     // Like MPC-HC's own seek bar (CPlayerSeekBar): with its "fast seek" option, files of a minute
     // or more seek to the nearest key frame while dragging (Shift = exact), which shows a picture
     // almost at once; with "pause while dragging the seek bar", playback pauses during the drag.
-    // The exact position follows on release (EndDragSeek).
     constexpr ULONGLONG kDragSeekMs = 100;
     const ULONGLONG now = GetTickCount64();
     if (m_rtPreview < 0 || (!force && now - m_nLastDragSeek < kDragSeekMs)) {
         return;
     }
-    const CAppSettings& s = AfxGetAppSettings();
-    REFERENCE_TIME target = m_rtPreview;
-    const REFERENCE_TIME dur = m_pMainFrame->GetDur();
-    if (dur >= 600000000LL && s.bFastSeek && GetKeyState(VK_SHIFT) >= 0) {
-        const REFERENCE_TIME maxDiff = s.bAllowInaccurateFastseek ? 200000000LL : std::min<REFERENCE_TIME>(100000000LL, dur / 30);
-        target = m_pMainFrame->GetClosestKeyFrame(target, maxDiff, maxDiff);
-    }
+    const REFERENCE_TIME target = LandingPlace(m_rtPreview, DragJump());
     if (target == m_rtDragSought) {
         return; // same key frame as last time
     }
-    if (m_rtDragSought < 0 && s.bPauseWhileDraggingSeekbar && m_pMainFrame->GetMediaState() == State_Running) {
+    if (m_rtDragSought < 0 && AfxGetAppSettings().bPauseWhileDraggingSeekbar && m_pMainFrame->GetMediaState() == State_Running) {
         m_pMainFrame->MediaControlPause();
         m_bPausedForDrag = true;
     }
@@ -12490,11 +12506,12 @@ void CTvMenu::DragSeekNow(bool force)
     m_nDotWatchUntil = now + 1500;        // the playhead glides after each live seek
 }
 
-// End of a mouse drag on the seek row: exact position, then playing again if the drag paused it
+// End of a mouse drag on the seek row: to the last place, then playing again if the drag paused it
 void CTvMenu::EndDragSeek()
 {
     m_bDragSeek = false;
     ApplySeek();
+    m_rtDragSought = -1;
     if (m_bPausedForDrag) {
         m_bPausedForDrag = false;
         m_pMainFrame->MediaControlRun();

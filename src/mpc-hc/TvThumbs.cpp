@@ -212,8 +212,10 @@ namespace
         float sum[256] = {};
         int count[256] = {};
         for (size_t i = 0; i < before.size(); i++) {
-            sum[before[i]] += light[after[i]];
-            count[before[i]]++;
+            if (std::abs(before[i] - again[i]) <= 2) { // (what moves would mix the brightness of different places)
+                sum[before[i]] += light[after[i]];
+                count[before[i]]++;
+            }
         }
         // brighter before is brighter after: where a few pixels (edges) say otherwise, their neighbors' average by the numbers
         struct Block { double sum, count; int first, last; };
@@ -257,10 +259,13 @@ namespace
         return true;
     }
 
-    // The whole curve: the values not seen follow the plain conversion, moved to fit their neighbors
+    // The whole curve: the values not seen follow the plain conversion, moved to fit their neighbors. Moved as odds, v / (1 - v):
+    // black stays black and white white, whatever a dark scene says about its few values. (Multiplied, all of a brighter
+    // picture was full white after it, in flat patches)
     CTvThumbs::Look WholeCurve(const CTvThumbs::Look& look, bool hdr)
     {
         CTvThumbs::Look plain, whole;
+        const auto odds = [](float v) { v = std::clamp(v, 1e-6f, 0.9999f); return v / (1.0f - v); };
         for (int c = 0; c < 256; c++) {
             plain[c] = hdr ? PlainToneMap(PqToNits(c / 255.0f)) : std::pow(c / 255.0f, kGamma);
         }
@@ -272,10 +277,11 @@ namespace
             if (c == 256 && last < 0) {
                 return plain;
             }
-            const float a = last >= 0 ? look[last] / std::max(1e-6f, plain[last]) : look[c] / std::max(1e-6f, plain[c]);
-            const float b = c < 256 ? look[c] / std::max(1e-6f, plain[c]) : a;
+            const float a = last >= 0 ? odds(look[last]) / odds(plain[last]) : odds(look[c]) / odds(plain[c]);
+            const float b = c < 256 ? odds(look[c]) / odds(plain[c]) : a;
             for (int k = last + 1; k < std::min(256, c + 1); k++) {
-                whole[k] = plain[k] * (last >= 0 && c < 256 ? a + (b - a) * (k - last) / (c - last) : c < 256 ? b : a);
+                const float o = odds(plain[k]) * (last >= 0 && c < 256 ? a + (b - a) * (k - last) / (c - last) : c < 256 ? b : a);
+                whole[k] = k == c ? look[c] : o / (1.0f + o);
             }
             last = c;
         }

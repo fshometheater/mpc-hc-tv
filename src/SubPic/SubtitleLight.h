@@ -35,7 +35,7 @@ inline std::atomic<int> g_subtitleSceneDark { -1 }, g_subtitleSceneBright { 100 
 class CSubtitleLight
 {
     static constexpr int kW = 64, kH = 36, kMidW = 480, kMidH = 270; // in two steps: one from 4K would leave out most pixels
-    static constexpr float kDark = 0.08f, kBright = 0.40f; // average signal level of what counts as a dark and as a bright scene
+    static constexpr float kDark = 0.01f, kBright = 0.20f; // average light of the picture, 1 = all white, up to which a scene is dark and from which it is bright
     static constexpr float kFollow = 0.7f; // seconds a text on the screen takes for most of a change
     static constexpr float kCut = 0.10f; // pictures that differ this much on average are different scenes: no gliding then
 
@@ -50,8 +50,9 @@ class CSubtitleLight
     D3DFORMAT m_format = D3DFMT_UNKNOWN;
     int m_next = 0;
     std::vector<float> m_cells; // signal level of the small picture, 0 .. 1 as in SDR; empty: not known
-    float m_average = 0.0f;
+    float m_average = 0.0f; // light of the picture without its black bars
     CRect m_picture;
+    int m_barX = 0, m_barY = 0; // cells at each side that are black bars in the video
     REFERENCE_TIME m_time = 0, m_drawnAt = 0;
     bool m_started = false, m_drawn = false, m_newScene = true;
     float m_share = 1.0f; // 0 = as in a dark scene, 1 = as in a bright one
@@ -92,6 +93,53 @@ class CSubtitleLight
         return std::clamp(0.2126f * r + 0.7152f * g + 0.0722f * b, 0.0f, 1.0f);
     }
 
+    static float Light(float level) { return std::pow(level, 2.2f); }
+
+    // Black bars that are part of the video are not the scene. Their edges show once the picture beside them is lit; until then, and in dark
+    // scenes later, what was found last stays. Something in the bars: they are gone (films that change their shape)
+    void FindBars(const std::vector<float>& cells)
+    {
+        const float black = cells[0];
+        // the same black from one end to the other, or how much of it is lit; x: a column
+        auto isBar = [&](bool x, int n) {
+            for (int i = 0; i < (x ? kH : kW); i++) {
+                if (std::fabs(cells[x ? i * kW + n : n * kW + i] - black) > 0.008f) {
+                    return false;
+                }
+            }
+            return true;
+        };
+        auto isLit = [&](bool x, int n) {
+            int lit = 0;
+            for (int i = 0; i < (x ? kH : kW); i++) {
+                lit += cells[x ? i * kW + n : n * kW + i] > black + 0.04f;
+            }
+            return lit * 2 > (x ? kH : kW);
+        };
+        auto find = [&](bool x, int& bar) {
+            const int size = x ? kW : kH, most = size * 3 / 8;
+            int a = 0, b = 0;
+            if (black < 0.07f) { // (16 of 255 where black is that)
+                while (a < size && isBar(x, a)) {
+                    a++;
+                }
+                while (b < size && isBar(x, size - 1 - b)) {
+                    b++;
+                }
+            }
+            const int both = std::min(a, b);
+            if (both == 0) {
+                bar = 0;
+            } else if (std::max(a, b) <= most && std::abs(a - b) <= 1 && isLit(x, a + 1) && isLit(x, size - 2 - b)) {
+                bar = std::max(a, b) + 1; // the cell at the edge has some of both
+            } else if (both < bar - 2) {
+                bar = both;
+            }
+        };
+        find(false, m_barY);
+        find(true, m_barX);
+    }
+
     bool MakeSurfaces(D3DFORMAT format)
     {
         if (format == m_format) {
@@ -123,6 +171,7 @@ class CSubtitleLight
         m_cells.clear();
         m_started = m_drawn = false;
         m_newScene = true;
+        m_barX = m_barY = 0;
     }
 
     void Take(Copy& c)
@@ -133,20 +182,32 @@ class CSubtitleLight
             return;
         }
         std::vector<float> cells(kW * kH);
-        float sum = 0.0f, changed = 0.0f;
+        float changed = 0.0f;
         for (int y = 0; y < kH; y++) {
             const BYTE* row = static_cast<const BYTE*>(lr.pBits) + static_cast<size_t>(y) * lr.Pitch;
             for (int x = 0; x < kW; x++) {
                 const float level = Level(m_format, row, x), v = c.hdr ? FromPq(level) : level;
                 cells[y * kW + x] = v;
-                sum += v;
                 changed += m_cells.empty() ? 0.0f : std::fabs(v - m_cells[y * kW + x]);
             }
         }
         c.read->UnlockRect();
         m_newScene = m_newScene || changed > kCut * kW * kH;
-        m_average = sum / (kW * kH);
         m_cells.swap(cells);
+        FindBars(m_cells);
+        m_average = LightOf(m_barX, m_barY, kW - 1 - m_barX, kH - 1 - m_barY);
+    }
+
+    // The average light of these cells, both ends included
+    float LightOf(int x0, int y0, int x1, int y1) const
+    {
+        float sum = 0.0f;
+        for (int y = y0; y <= y1; y++) {
+            for (int x = x0; x <= x1; x++) {
+                sum += Light(m_cells[y * kW + x]);
+            }
+        }
+        return x0 <= x1 && y0 <= y1 ? sum / ((x1 - x0 + 1) * (y1 - y0 + 1)) : 0.0f;
     }
 
     // The light behind this part of the screen, 0 where the picture isn't
@@ -158,13 +219,7 @@ class CSubtitleLight
         }
         const int x0 = (r.left - m_picture.left) * kW / m_picture.Width(), x1 = (r.right - 1 - m_picture.left) * kW / m_picture.Width();
         const int y0 = (r.top - m_picture.top) * kH / m_picture.Height(), y1 = (r.bottom - 1 - m_picture.top) * kH / m_picture.Height();
-        float sum = 0.0f;
-        for (int y = y0; y <= y1; y++) {
-            for (int x = x0; x <= x1; x++) {
-                sum += m_cells[y * kW + x];
-            }
-        }
-        return sum / ((x1 - x0 + 1) * (y1 - y0 + 1));
+        return LightOf(std::max(x0, m_barX), std::max(y0, m_barY), std::min(x1, kW - 1 - m_barX), std::min(y1, kH - 1 - m_barY));
     }
 
 public:
@@ -241,7 +296,9 @@ public:
             return 1.0f;
         }
         // a text on something bright has to stand out from it, however dark the rest is
-        const float x = std::clamp((std::max(m_average, Behind(text)) - kDark) / (kBright - kDark), 0.0f, 1.0f), share = x * x * (3.0f - 2.0f * x);
+        const float light = std::clamp(std::max(m_average, Behind(text)), kDark, kBright);
+        const auto eye = [](float v) { return std::pow(v, 1.0f / 2.2f); }; // even steps for the eye in between
+        const float x = (eye(light) - eye(kDark)) / (eye(kBright) - eye(kDark)), share = x * x * (3.0f - 2.0f * x);
         const float seconds = (m_time - m_drawnAt) / 1e7f;
         if (m_newScene || !m_drawn || seconds < 0.0f || seconds > 0.3f) { // or no text was there just now
             m_share = share;

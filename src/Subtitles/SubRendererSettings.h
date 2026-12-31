@@ -23,34 +23,30 @@ public:
 extern SubRendererSettings GetSubRendererSettings();
 
 // The player's own style (TV Mode) by the shape of the area the lines are in, for scope films and films that change their shape: its size
-// (%) and its distance from the top and bottom (288-line script pixels) at 2.00:1, 2.40:1 and 2.60:1. The style's own ones count up to
-// 1.85:1. -1: not set (2.40: as the style's own; the others: on the line through those two)
-constexpr double kSubtitleShapes[] = { 1.85, 2.00, 2.40, 2.60 };
-inline std::atomic<int> g_subtitleShapeSize[3] { -1, -1, -1 }, g_subtitleShapeMargin[3] { -1, -1, -1 };
-// own: the style's own value, in units of 1 / unit of the set ones. Between the shapes it changes with the area's height, wider than
-// 2.60:1 it stays. (Lines in the black bars of a whole screen have the screen as their area)
-inline double SubtitleShapeValue(const std::atomic<int> (&shapeSet)[3], double own, double unit, double width, double height)
+// (%) and its distance from the top and bottom (288-line script pixels) in each of these shapes (CTvCurve). The first < 0: the style's own
+// ones everywhere
+constexpr double kSubtitleShapes[] = { 1.33, 1.43, 1.66, 1.78, 1.85, 2.00, 2.20, 2.39, 2.60, 2.76 };
+constexpr int kSubtitleShapeCount = 10;
+inline std::atomic<int> g_subtitleShapeSize[kSubtitleShapeCount] { -1 }, g_subtitleShapeMargin[kSubtitleShapeCount] { -1 };
+// own: the style's own value, in units of 1 / unit of the set ones. Between the shapes it changes with the area's height, beyond the first
+// and the last it stays. (Lines in the black bars of a whole screen have the screen as their area)
+inline double SubtitleShapeValue(const std::atomic<int> (&values)[kSubtitleShapeCount], double own, double unit, double width, double height)
 {
-    const int set[] = { shapeSet[0], shapeSet[1], shapeSet[2] };
-    if (width <= 0.0 || height <= 0.0 || (set[0] < 0 && set[1] < 0 && set[2] < 0)) {
+    if (width <= 0.0 || height <= 0.0 || values[0] < 0) {
         return own;
     }
-    double at[4] = { own, 0.0, set[1] < 0 ? own : set[1] * unit, 0.0 };
-    const double share = (1.0 / kSubtitleShapes[0] - 1.0 / kSubtitleShapes[1]) / (1.0 / kSubtitleShapes[0] - 1.0 / kSubtitleShapes[2]);
-    at[1] = set[0] < 0 ? at[0] + (at[2] - at[0]) * share : set[0] * unit;
-    at[3] = set[2] < 0 ? std::max(0.0, at[2] + (at[2] - at[0]) * 0.2) : set[2] * unit;
     const double h = height / width;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < kSubtitleShapeCount; i++) {
         const double here = 1.0 / kSubtitleShapes[i];
         if (h >= here) {
             if (i == 0) {
-                return at[0];
+                return values[0] * unit;
             }
             const double before = 1.0 / kSubtitleShapes[i - 1];
-            return at[i] + (at[i - 1] - at[i]) * (h - here) / (before - here);
+            return (values[i] + (values[i - 1] - values[i]) * (h - here) / (before - here)) * unit;
         }
     }
-    return at[3];
+    return values[kSubtitleShapeCount - 1] * unit;
 }
 inline double SubtitleMarginFor(double margin, double unit, double width, double height)
 {

@@ -24,42 +24,40 @@
 #include <vector>
 
 // The subtitle options that are a curve and not one number: size and distance by the shape of the picture, brightness by the light of
-// the scene. Their values are TvOpts, one for each point; here is what belongs together, what is in between, and the presets.
+// the scene. A curve is a preset or custom points (its TvOpt: the preset, -1 = custom), at any of its stops: the shapes and lights that
+// can have one. In between it goes straight, before the first and after the last point it stays the same.
 // (The popup that edits them: CTvMenu::RenderCurve)
 enum class TvCurve { Size, Distance, Light };
 
 class CTvCurve
 {
 public:
-    // The row that opens the editor stands for the option of one of its points
-    static bool IsRow(TvOpt opt) { return opt == TvOpt::SubSize240 || opt == TvOpt::SubMargin240 || opt == TvOpt::SubSceneDark; }
-    static TvCurve OfRow(TvOpt opt) { return opt == TvOpt::SubSize240 ? TvCurve::Size : opt == TvOpt::SubMargin240 ? TvCurve::Distance : TvCurve::Light; }
+    static bool IsCurve(TvOpt opt) { return opt == TvOpt::SubSizeCurve || opt == TvOpt::SubMarginCurve || opt == TvOpt::SubSceneCurve; }
+    static TvCurve Of(TvOpt opt) { return opt == TvOpt::SubSizeCurve ? TvCurve::Size : opt == TvOpt::SubMarginCurve ? TvCurve::Distance : TvCurve::Light; }
     static LPCWSTR Name(TvCurve curve);
 
-    static int Points(TvCurve curve) { return curve == TvCurve::Light ? 5 : 4; }
-    static TvOpt Opt(TvCurve curve, int point);
-    static double PointAt(TvCurve curve, int point); // the picture shape (width / height) or light (0 .. 1) it is for
-    static CStringW AtText(TvCurve curve, double at); // "2.40:1", "5 %"
-    static float X(TvCurve curve, double at);        // where that is on the axis, 0 .. 1 from the first to the last point
-    static CStringW ValueText(TvCurve curve, int value);
+    static int Stops(TvCurve curve);
+    static double StopAt(TvCurve curve, int stop);   // the picture shape (width / height) or light (0 .. 1)
+    static int NearestStop(TvCurve curve, double at);
+    static float X(TvCurve curve, double at);        // where that is on the axis, 0 .. 1 from the first to the last stop, which are evenly spread
+    static CStringW AtText(TvCurve curve, double at, bool number = false); // "2.39", "5 %"; number: "5"
+    static CStringW ValueText(TvCurve curve, int value, bool number = false);
 
-    // The points' settings; -1 = not set, it follows the others. The first one of size and distance is the style's own, for 1.85:1
-    static std::vector<int> Get(TvCurve curve);
-    static void Put(TvCurve curve, const std::vector<int>& points); // (leaves the style's own one alone)
-    static std::vector<int> Values(TvCurve curve, const std::vector<int>& points); // with what the ones that aren't set come to
-    static int Value(TvCurve curve, int point) { return Values(curve, Get(curve))[point]; }
+    // One value for each stop, -1 = no point there. Size and distance always have one at 1.85: the style's own
+    static std::vector<int> Points(TvCurve curve);
+    static std::vector<int> Values(TvCurve curve);   // ... with what the stops without one come to
     static double ValueAt(TvCurve curve, double at);
+    static bool IsOwn(TvCurve curve, int stop);      // the style's own size or distance: can be changed, not removed
+    static bool CanRemove(TvCurve curve, int stop);
+    static void SetPoint(TvCurve curve, int stop, int value); // -1: removes it. The curve becomes the custom one (not with the style's own)
     static int Step(TvCurve curve, int value, int dir); // the next value up or down
     static int Lowest(TvCurve curve);
     static int Highest(TvCurve curve);
 
     static int PresetCount(TvCurve curve);
     static LPCWSTR PresetName(TvCurve curve, int preset); // -1: "Custom"
-    static std::vector<int> Preset(TvCurve curve, int preset); // its points, for the style's own size or distance as it is now
-    static int CurrentPreset(TvCurve curve); // -1: none of them
-
-    // The points last set by hand, kept to come back to from a preset; empty: none
-    static std::vector<int> Custom(TvCurve curve);
-    static void KeepCustom(TvCurve curve);   // the points as they are now, unless they are a preset's
+    static int Preset(TvCurve curve);
+    static void SetPreset(TvCurve curve, int preset);
+    static bool HasCustom(TvCurve curve);            // points were set by hand once; they stay while a preset is used
     static void ForgetCustom();
 };

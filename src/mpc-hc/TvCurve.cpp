@@ -29,34 +29,90 @@
 
 namespace
 {
-    struct ShapePreset {
-        LPCWSTR name;
-        double at240; // share of the style's own size or distance at 2.40:1, the other points follow; 0: nothing set
-    };
-    // "With the height": the same share of the picture's height in every shape
-    const ShapePreset kSizePresets[] = { { L"Same everywhere", 0.0 }, { L"Slightly smaller", 0.9 }, { L"With the height", 1.85 / 2.40 }, { L"Larger", 1.15 } };
-    const ShapePreset kDistancePresets[] = { { L"Same everywhere", 0.0 }, { L"Slightly closer", 2.0 / 3.0 }, { L"Closer", 1.0 / 3.0 } };
+    constexpr double kOwnShape = 1.85; // the picture shape the style's own size and distance are for
 
-    struct LightPreset {
-        LPCWSTR name;
-        int points[5];
+    struct PresetPoint {
+        int stop;     // StopId
+        double value; // brightness: %; size and distance: share of the style's own
     };
-    const LightPreset kLightPresets[] = {
-        { L"Gentle", { 80, -1, -1, -1, 100 } },
-        { L"Standard", { 60, -1, -1, -1, 100 } },
-        { L"Strong", { 40, -1, -1, -1, 100 } },
-        { L"Bright sooner", { 60, 75, 90, 100, 100 } },
-        { L"HDR passthrough", { 45, -1, -1, -1, 60 } }, // the percentage is of the PQ signal there: about 60 to 250 cd/m2
+    struct CurvePreset {
+        LPCWSTR name;
+        std::vector<PresetPoint> points;
     };
 
-    LPCTSTR CustomKey(TvCurve curve)
+    const std::vector<CurvePreset>& Presets(TvCurve curve)
     {
-        return curve == TvCurve::Size ? _T("SubSizeCustom") : curve == TvCurve::Distance ? _T("SubMarginCustom") : _T("SubSceneCustom");
+        static const std::vector<CurvePreset> size = {
+            { L"Same everywhere", {} },
+            { L"Slightly smaller", { { 239, 0.9 } } },
+            { L"With the height", { { 133, kOwnShape / 1.33 }, { 276, kOwnShape / 2.76 } } }, // the same share of the picture's height in every shape
+            { L"Larger", { { 239, 1.15 } } },
+        };
+        static const std::vector<CurvePreset> distance = {
+            { L"Same everywhere", {} },
+            { L"Slightly closer", { { 239, 2.0 / 3.0 } } },
+            { L"Closer", { { 239, 1.0 / 3.0 }, { 260, 0.2 } } },
+        };
+        static const std::vector<CurvePreset> light = {
+            { L"Gentle", { { 1, 80 }, { 5, 85 }, { 10, 90 }, { 20, 100 } } },
+            { L"Standard", { { 1, 60 }, { 5, 70 }, { 10, 85 }, { 20, 100 } } },
+            { L"Strong", { { 1, 40 }, { 5, 55 }, { 10, 80 }, { 20, 100 } } },
+            { L"Bright sooner", { { 1, 60 }, { 5, 90 }, { 10, 100 } } },
+            { L"HDR passthrough", { { 1, 45 }, { 5, 50 }, { 10, 55 }, { 20, 60 } } }, // the percentage is of the PQ signal there: about 60 to 250 cd/m2
+        };
+        return curve == TvCurve::Size ? size : curve == TvCurve::Distance ? distance : light;
     }
 
-    const ShapePreset& ShapePresetOf(TvCurve curve, int preset)
+    TvOpt Opt(TvCurve curve)
     {
-        return curve == TvCurve::Size ? kSizePresets[preset] : kDistancePresets[preset];
+        return curve == TvCurve::Size ? TvOpt::SubSizeCurve : curve == TvCurve::Distance ? TvOpt::SubMarginCurve : TvOpt::SubSceneCurve;
+    }
+
+    LPCTSTR PointsKey(TvCurve curve)
+    {
+        return curve == TvCurve::Size ? _T("SubSizePoints") : curve == TvCurve::Distance ? _T("SubMarginPoints") : _T("SubScenePoints");
+    }
+
+    // What a stop is called in the settings: 239 for 2.39:1, 5 for 5 %
+    int StopId(TvCurve curve, int stop)
+    {
+        return static_cast<int>(std::lround(CTvCurve::StopAt(curve, stop) * 100.0));
+    }
+
+    int StopOf(TvCurve curve, int id)
+    {
+        for (int i = 0; i < CTvCurve::Stops(curve); i++) {
+            if (StopId(curve, i) == id) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    // What is on straight lines: the light for the eye, and the picture's height
+    double Place(TvCurve curve, double at)
+    {
+        return curve == TvCurve::Light ? static_cast<double>(SubtitleLightForEye(static_cast<float>(at))) : 1.0 / std::max(at, 0.01);
+    }
+
+    // The points set by hand: "133:120,239:80"
+    std::vector<int> CustomPoints(TvCurve curve)
+    {
+        std::vector<int> points(CTvCurve::Stops(curve), -1);
+        const CString text = CTvMode::GetText(PointsKey(curve));
+        int pos = 0;
+        for (CString part = text.Tokenize(_T(","), pos); pos >= 0; part = text.Tokenize(_T(","), pos)) {
+            const int colon = part.Find(_T(':')), stop = colon > 0 ? StopOf(curve, _ttoi(part.Left(colon))) : -1;
+            if (stop >= 0) {
+                points[stop] = std::clamp(_ttoi(part.Mid(colon + 1)), CTvCurve::Lowest(curve), CTvCurve::Highest(curve));
+            }
+        }
+        return points;
+    }
+
+    bool Empty(const std::vector<int>& points)
+    {
+        return std::all_of(points.begin(), points.end(), [](int v) { return v < 0; });
     }
 }
 
@@ -65,77 +121,97 @@ LPCWSTR CTvCurve::Name(TvCurve curve)
     return curve == TvCurve::Size ? L"Size by picture shape" : curve == TvCurve::Distance ? L"Distance by picture shape" : L"Brightness by scene";
 }
 
-TvOpt CTvCurve::Opt(TvCurve curve, int point)
+int CTvCurve::Stops(TvCurve curve)
 {
-    static const TvOpt opts[][5] = {
-        { TvOpt::SubSize, TvOpt::SubSize200, TvOpt::SubSize240, TvOpt::SubSize260 },
-        { TvOpt::SubMargin, TvOpt::SubMargin200, TvOpt::SubMargin240, TvOpt::SubMargin260 },
-        { TvOpt::SubSceneDark, TvOpt::SubScene2, TvOpt::SubScene5, TvOpt::SubScene10, TvOpt::SubSceneBright },
-    };
-    return opts[static_cast<int>(curve)][point];
+    return curve == TvCurve::Light ? kSubtitleLightCount : kSubtitleShapeCount;
 }
 
-double CTvCurve::PointAt(TvCurve curve, int point)
+double CTvCurve::StopAt(TvCurve curve, int stop)
 {
-    return curve == TvCurve::Light ? kSubtitleLights[point] : kSubtitleShapes[point];
+    stop = std::clamp(stop, 0, Stops(curve) - 1);
+    return curve == TvCurve::Light ? kSubtitleLights[stop] : kSubtitleShapes[stop];
 }
 
-CStringW CTvCurve::AtText(TvCurve curve, double at)
+int CTvCurve::NearestStop(TvCurve curve, double at)
 {
-    CStringW s;
-    if (curve == TvCurve::Light) {
-        s.Format(L"%d %%", static_cast<int>(std::lround(at * 100.0)));
-    } else {
-        s.Format(L"%.2f:1", at);
-    }
-    return s;
+    return static_cast<int>(std::lround(X(curve, at) * (Stops(curve) - 1)));
 }
 
 float CTvCurve::X(TvCurve curve, double at)
 {
-    // Even steps for the eye, or by the picture's height: what is between two points is on a straight line
-    auto place = [&](double v) { return curve == TvCurve::Light ? static_cast<double>(SubtitleLightForEye(static_cast<float>(v))) : 1.0 / v; };
-    const double first = place(PointAt(curve, 0)), last = place(PointAt(curve, Points(curve) - 1));
-    return static_cast<float>(std::clamp((place(std::max(at, 0.0001)) - first) / (last - first), 0.0, 1.0));
+    const int last = Stops(curve) - 1;
+    if (at <= StopAt(curve, 0)) {
+        return 0.0f;
+    }
+    for (int i = 1; i <= last; i++) {
+        if (at <= StopAt(curve, i)) {
+            const double from = Place(curve, StopAt(curve, i - 1)), to = Place(curve, StopAt(curve, i));
+            return static_cast<float>((i - 1 + (Place(curve, at) - from) / (to - from)) / last);
+        }
+    }
+    return 1.0f;
 }
 
-CStringW CTvCurve::ValueText(TvCurve curve, int value)
+CStringW CTvCurve::AtText(TvCurve curve, double at, bool number)
 {
     CStringW s;
-    s.Format(curve == TvCurve::Distance ? L"%d" : L"%d %%", value);
+    if (curve == TvCurve::Light) {
+        s.Format(number ? L"%d" : L"%d %%", static_cast<int>(std::lround(at * 100.0)));
+    } else {
+        s.Format(L"%.2f", at);
+    }
     return s;
 }
 
-std::vector<int> CTvCurve::Get(TvCurve curve)
+CStringW CTvCurve::ValueText(TvCurve curve, int value, bool number)
+{
+    CStringW s;
+    s.Format(curve == TvCurve::Distance || number ? L"%d" : L"%d %%", value);
+    return s;
+}
+
+std::vector<int> CTvCurve::Points(TvCurve curve)
 {
     std::vector<int> points;
-    for (int i = 0; i < Points(curve); i++) {
-        points.push_back(CTvMode::Get(Opt(curve, i)));
+    const int preset = Preset(curve), own = curve == TvCurve::Light ? 0 : CTvMode::Get(curve == TvCurve::Size ? TvOpt::SubSize : TvOpt::SubMargin);
+    if (preset < 0) {
+        points = CustomPoints(curve);
+    } else {
+        points.assign(Stops(curve), -1);
+        for (const PresetPoint& p : Presets(curve)[preset].points) {
+            const double value = curve == TvCurve::Light ? p.value : own * p.value;
+            points[StopOf(curve, p.stop)] = std::clamp(static_cast<int>(std::lround(value)), Lowest(curve), Highest(curve));
+        }
+    }
+    for (int i = 0; i < Stops(curve); i++) {
+        if (IsOwn(curve, i)) {
+            points[i] = own;
+        }
     }
     return points;
 }
 
-void CTvCurve::Put(TvCurve curve, const std::vector<int>& points)
+std::vector<int> CTvCurve::Values(TvCurve curve)
 {
-    for (int i = curve == TvCurve::Light ? 0 : 1; i < Points(curve); i++) {
-        CTvMode::Set(Opt(curve, i), points[i]);
-    }
-}
-
-std::vector<int> CTvCurve::Values(TvCurve curve, const std::vector<int>& points)
-{
+    const std::vector<int> points = Points(curve);
     std::vector<int> values(points);
-    if (curve == TvCurve::Light) {
-        for (int i = 1; i < 4; i++) {
-            if (points[i] < 0) { // slow at both ends
-                const double x = X(curve, kSubtitleLights[i]);
-                values[i] = static_cast<int>(std::lround(points[0] + (points[4] - points[0]) * x * x * (3.0 - 2.0 * x)));
-            }
+    const int count = Stops(curve);
+    for (int i = 0; i < count; i++) {
+        if (points[i] >= 0) {
+            continue;
         }
-    } else {
-        const std::atomic<int> set[3] { points[1], points[2], points[3] };
-        for (int i = 1; i < 4; i++) {
-            values[i] = static_cast<int>(std::lround(SubtitleShapeValue(set, points[0], 1.0, kSubtitleShapes[i], 1.0)));
+        int before = i, after = i;
+        while (before >= 0 && points[before] < 0) {
+            before--;
+        }
+        while (after < count && points[after] < 0) {
+            after++;
+        }
+        if (before >= 0 && after < count) {
+            const double from = Place(curve, StopAt(curve, before)), to = Place(curve, StopAt(curve, after));
+            values[i] = static_cast<int>(std::lround(points[before] + (points[after] - points[before]) * (Place(curve, StopAt(curve, i)) - from) / (to - from)));
+        } else {
+            values[i] = before >= 0 ? points[before] : after < count ? points[after] : 100;
         }
     }
     return values;
@@ -143,12 +219,41 @@ std::vector<int> CTvCurve::Values(TvCurve curve, const std::vector<int>& points)
 
 double CTvCurve::ValueAt(TvCurve curve, double at)
 {
-    const std::vector<int> points = Get(curve);
-    if (curve == TvCurve::Light) {
-        return SubtitleBrightnessAt(Values(curve, points).data(), static_cast<float>(at));
+    const std::vector<int> values = Values(curve);
+    const float x = X(curve, at) * (Stops(curve) - 1); // (between two stops both the axis and the curve are straight in Place)
+    const int i = std::min(static_cast<int>(x), Stops(curve) - 2);
+    return values[i] + (values[i + 1] - values[i]) * static_cast<double>(x - i);
+}
+
+bool CTvCurve::IsOwn(TvCurve curve, int stop)
+{
+    return curve != TvCurve::Light && StopAt(curve, stop) == kOwnShape;
+}
+
+bool CTvCurve::CanRemove(TvCurve curve, int stop)
+{
+    const std::vector<int> points = Points(curve);
+    return !IsOwn(curve, stop) && points[stop] >= 0 && std::count_if(points.begin(), points.end(), [](int v) { return v >= 0; }) > 1;
+}
+
+void CTvCurve::SetPoint(TvCurve curve, int stop, int value)
+{
+    if (IsOwn(curve, stop)) {
+        if (value >= 0) {
+            CTvMode::Set(curve == TvCurve::Size ? TvOpt::SubSize : TvOpt::SubMargin, value);
+        }
+        return;
     }
-    const std::atomic<int> set[3] { points[1], points[2], points[3] };
-    return SubtitleShapeValue(set, points[0], 1.0, at, 1.0);
+    std::vector<int> points = Points(curve);
+    points[stop] = value;
+    CString text;
+    for (int i = 0; i < Stops(curve); i++) {
+        if (points[i] >= 0 && !IsOwn(curve, i)) {
+            text.AppendFormat(text.IsEmpty() ? _T("%d:%d") : _T(",%d:%d"), StopId(curve, i), points[i]);
+        }
+    }
+    CTvMode::SetText(PointsKey(curve), text);
+    CTvMode::Set(Opt(curve), text.IsEmpty() ? 0 : -1);
 }
 
 int CTvCurve::Lowest(TvCurve curve)
@@ -170,63 +275,33 @@ int CTvCurve::Step(TvCurve curve, int value, int dir)
 
 int CTvCurve::PresetCount(TvCurve curve)
 {
-    return static_cast<int>(curve == TvCurve::Size ? _countof(kSizePresets) : curve == TvCurve::Distance ? _countof(kDistancePresets) : _countof(kLightPresets));
+    return static_cast<int>(Presets(curve).size());
 }
 
 LPCWSTR CTvCurve::PresetName(TvCurve curve, int preset)
 {
-    return preset < 0 ? L"Custom" : curve == TvCurve::Light ? kLightPresets[preset].name : ShapePresetOf(curve, preset).name;
+    return preset < 0 ? L"Custom" : Presets(curve)[preset].name;
 }
 
-std::vector<int> CTvCurve::Preset(TvCurve curve, int preset)
+int CTvCurve::Preset(TvCurve curve)
 {
-    if (curve == TvCurve::Light) {
-        return std::vector<int>(std::begin(kLightPresets[preset].points), std::end(kLightPresets[preset].points));
-    }
-    const int own = CTvMode::Get(Opt(curve, 0));
-    const double share = ShapePresetOf(curve, preset).at240;
-    return { own, -1, share > 0.0 ? std::clamp(static_cast<int>(std::lround(own * share)), Lowest(curve), Highest(curve)) : -1, -1 };
+    const int preset = CTvMode::Get(Opt(curve));
+    return preset >= PresetCount(curve) || (preset < 0 && !HasCustom(curve)) ? 0 : preset;
 }
 
-std::vector<int> CTvCurve::Custom(TvCurve curve)
+void CTvCurve::SetPreset(TvCurve curve, int preset)
 {
-    std::vector<int> points;
-    const CString text = CTvMode::GetText(CustomKey(curve));
-    int pos = 0;
-    for (CString part = text.Tokenize(_T(","), pos); pos >= 0; part = text.Tokenize(_T(","), pos)) {
-        const int point = static_cast<int>(points.size()), value = _ttoi(part);
-        const bool canFollow = curve != TvCurve::Light || (point > 0 && point < Points(curve) - 1);
-        points.push_back(value < 0 && canFollow ? -1 : std::clamp(value, Lowest(curve), Highest(curve)));
-    }
-    return static_cast<int>(points.size()) == Points(curve) ? points : std::vector<int>();
+    CTvMode::Set(Opt(curve), preset);
 }
 
-void CTvCurve::KeepCustom(TvCurve curve)
+bool CTvCurve::HasCustom(TvCurve curve)
 {
-    if (CurrentPreset(curve) >= 0) {
-        return;
-    }
-    CString text;
-    for (int v : Get(curve)) {
-        text.AppendFormat(text.IsEmpty() ? _T("%d") : _T(",%d"), v);
-    }
-    CTvMode::SetText(CustomKey(curve), text);
+    return !Empty(CustomPoints(curve));
 }
 
 void CTvCurve::ForgetCustom()
 {
     for (TvCurve curve : { TvCurve::Size, TvCurve::Distance, TvCurve::Light }) {
-        CTvMode::SetText(CustomKey(curve), _T(""));
+        CTvMode::SetText(PointsKey(curve), _T(""));
     }
-}
-
-int CTvCurve::CurrentPreset(TvCurve curve)
-{
-    const std::vector<int> values = Values(curve, Get(curve));
-    for (int i = 0; i < PresetCount(curve); i++) {
-        if (Values(curve, Preset(curve, i)) == values) {
-            return i;
-        }
-    }
-    return -1;
 }

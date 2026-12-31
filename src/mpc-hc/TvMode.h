@@ -157,18 +157,10 @@ enum class TvOpt {
     AfterPlayback,       // Play > After playback (MPC-HC's AfterPlayback values)
     SubOverrideStyled,   // Play > Subtitles > Override all styles: subtitles with their own styles use the default style too
     SubTextureRes,       // Options > Subtitles: maximum texture resolution (index in its list of sizes)
-    SubSize200,          // SubSize in pictures of 2.00:1, 2.40:1, 2.60:1 (g_subtitleShapeSize), -1 = not set
-    SubSize240,
-    SubSize260,
-    SubMargin200,        // ... and SubMargin (g_subtitleShapeMargin)
-    SubMargin240,
-    SubMargin260,
+    SubSizeCurve,        // SubSize by the picture's shape: a preset, -1 = points of its own (CTvCurve)
+    SubMarginCurve,      // ... and SubMargin
     SubScene,            // the subtitles' brightness follows the scene (SubtitleLight.h)
-    SubSceneDark,        // ... %, up to 1 % light; at 2, 5 and 10 % (-1 = not set); from 20 % on (CTvCurve)
-    SubScene2,
-    SubScene5,
-    SubScene10,
-    SubSceneBright,
+    SubSceneCurve,       // ... how (CTvCurve)
     // Video > Menu shape (TvShape)
     MenuShape,           // CTvShape::Choice: Auto (madVR's lens setting), Off, fixed shapes, custom ones
     ShapeCustom1,        // custom shapes in hundredths, 100 = not set
@@ -278,10 +270,10 @@ public:
     // settings loader when no subtitle style was saved yet), or into the live one.
     static void SubtitleStyleDefaults(STSStyle& style);
     static void ResetSubtitleStyle();
-    static void UpdateSubtitleShapes(); // SubSize200 .. SubMargin260 for the subtitle renderers
-    static void UpdateSubtitleScene(); // SubScene .. SubSceneBright for the video renderer
-    static bool IsSubtitleScene(TvOpt opt) { return opt >= TvOpt::SubScene && opt <= TvOpt::SubSceneBright; }
-    static bool IsSubtitleShape(TvOpt opt) { return opt >= TvOpt::SubSize200 && opt <= TvOpt::SubMargin260; }
+    static void UpdateSubtitleShapes(); // SubSizeCurve and SubMarginCurve for the subtitle renderers
+    static void UpdateSubtitleScene(); // SubScene and SubSceneCurve for the video renderer
+    static bool IsSubtitleScene(TvOpt opt) { return opt == TvOpt::SubScene || opt == TvOpt::SubSceneCurve; }
+    static bool IsSubtitleShape(TvOpt opt) { return opt == TvOpt::SubSizeCurve || opt == TvOpt::SubMarginCurve; }
     static int SubTextureForDisplay(HWND hWnd); // the SubTextureRes nearest to the width of the display hWnd is on
 
     static COLORREF Accent();        // from AccentColour (+ custom colour) and AccentBrightness

@@ -739,19 +739,11 @@ namespace
             { nullptr, L"After playback", Fmt::Named, 0, Range(0, _countof(kAfterPlaybackNames) - 1, 1) },
             { nullptr, L"Override styles", Fmt::OnOff, 0, { 0, 1 } },
             { nullptr, L"Maximum texture resolution", Fmt::Named, 8 /* 3840 x 2160; MPC-HC's own default is 2560 x 1440 */, Range(0, _countof(kSubTextureSizes) - 1, 1) },
-            // Points of curves, edited in a popup of their own (CTvCurve): no rows, no names; -1 = not set
-            { _T("SubSize200"), L"", Fmt::Percent, -1, Range(-1, 250, 1) },
-            { _T("SubSize240"), L"", Fmt::Percent, -1, Range(-1, 250, 1) },
-            { _T("SubSize260"), L"", Fmt::Percent, -1, Range(-1, 250, 1) },
-            { _T("SubMargin200"), L"", Fmt::Pixels, -1, Range(-1, 150, 1) },
-            { _T("SubMargin240"), L"", Fmt::Pixels, -1, Range(-1, 150, 1) },
-            { _T("SubMargin260"), L"", Fmt::Pixels, -1, Range(-1, 150, 1) },
+            // Curves, edited in a popup of their own (CTvCurve, which has the presets' names)
+            { _T("SubSizeCurve"), L"Size", Fmt::Named, 0, Range(-1, 9, 1) },
+            { _T("SubMarginCurve"), L"Distance from top / bottom", Fmt::Named, 0, Range(-1, 9, 1) },
             { _T("SubScene"), L"Follow the scene", Fmt::OnOff, 0, { 0, 1 } },
-            { _T("SubSceneDark"), L"", Fmt::Percent, 60, Range(10, 100, 5) },
-            { _T("SubScene2"), L"", Fmt::Percent, -1, Range(-1, 100, 1) },
-            { _T("SubScene5"), L"", Fmt::Percent, -1, Range(-1, 100, 1) },
-            { _T("SubScene10"), L"", Fmt::Percent, -1, Range(-1, 100, 1) },
-            { _T("SubSceneBright"), L"", Fmt::Percent, 100, Range(10, 100, 5) },
+            { _T("SubSceneCurve"), L"Brightness", Fmt::Named, 1, Range(-1, 9, 1) },
             { _T("MenuShape"), L"Shape", Fmt::Named, CTvShape::Auto, Range(0, CTvShape::ChoiceCount - 1, 1) },
             { _T("ShapeCustom1"), L"Custom 1", Fmt::Hundredths, 100, Range(50, 200, 1) },
             { _T("ShapeCustom2"), L"Custom 2", Fmt::Hundredths, 100, Range(50, 200, 1) },
@@ -1117,17 +1109,11 @@ void CTvMode::Step(TvOpt opt, int dir)
 
 void CTvMode::Set(TvOpt opt, int value)
 {
-    if (opt == TvOpt::SubSize || opt == TvOpt::SubMargin) { // a preset for other picture shapes goes with it
-        const TvCurve curve = opt == TvOpt::SubSize ? TvCurve::Size : TvCurve::Distance;
-        const int preset = CTvCurve::CurrentPreset(curve);
-        SubStyleSet(opt, value);
-        if (preset > 0) {
-            CTvCurve::Put(curve, CTvCurve::Preset(curve, preset));
-        }
-        return;
-    }
     if (IsSubtitleStyleOpt(opt)) {
         SubStyleSet(opt, value);
+        if (opt == TvOpt::SubSize || opt == TvOpt::SubMargin) {
+            UpdateSubtitleShapes(); // a preset for other picture shapes goes with it
+        }
         return;
     }
     if (int* jump = JumpDistance(opt)) {
@@ -1164,11 +1150,11 @@ void CTvMode::Set(TvOpt opt, int value)
             ApplySubtitleStyleSoon(); // the subtitles already drawn are kept by their size: drawn again
         }
     }
-    if (changed && IsSubtitleShape(opt)) {
+    if (IsSubtitleShape(opt)) { // (the same value: another point of the custom curve)
         UpdateSubtitleShapes();
         ApplySubtitleStyleSoon();
     }
-    if (changed && IsSubtitleScene(opt)) {
+    if (IsSubtitleScene(opt)) {
         UpdateSubtitleScene();
         ApplySubtitleStyleSoon(); // (draws a paused picture again)
     }
@@ -1496,8 +1482,8 @@ void CTvMode::SubtitleStyleDefaults(STSStyle& style)
 void CTvMode::ResetSubtitleStyle()
 {
     SubtitleStyleDefaults(AfxGetAppSettings().subtitlesDefStyle);
-    for (int i = static_cast<int>(TvOpt::SubSize200); i <= static_cast<int>(TvOpt::SubSceneBright); i++) {
-        SetInt(Def(static_cast<TvOpt>(i)).key, Def(static_cast<TvOpt>(i)).def);
+    for (TvOpt opt : { TvOpt::SubSizeCurve, TvOpt::SubMarginCurve, TvOpt::SubScene, TvOpt::SubSceneCurve }) {
+        SetInt(Def(opt).key, Def(opt).def);
     }
     CTvCurve::ForgetCustom();
     UpdateSubtitleShapes();
@@ -1508,8 +1494,8 @@ void CTvMode::ResetSubtitleStyle()
 void CTvMode::UpdateSubtitleScene()
 {
     const bool on = AfxGetAppSettings().bTvMode && IsOn(TvOpt::SubScene);
-    const std::vector<int> values = CTvCurve::Values(TvCurve::Light, CTvCurve::Get(TvCurve::Light));
-    for (int i = 0; i < static_cast<int>(values.size()); i++) {
+    const std::vector<int> values = CTvCurve::Values(TvCurve::Light);
+    for (int i = static_cast<int>(values.size()) - 1; i >= 0; i--) { // (the first says if it is on)
         g_subtitleScene[i] = on ? values[i] : -1;
     }
 }
@@ -1517,10 +1503,15 @@ void CTvMode::UpdateSubtitleScene()
 void CTvMode::UpdateSubtitleShapes()
 {
     const bool on = AfxGetAppSettings().bTvMode;
-    for (int i = 0; i < 3; i++) {
-        g_subtitleShapeSize[i] = on ? Get(static_cast<TvOpt>(static_cast<int>(TvOpt::SubSize200) + i)) : -1;
-        g_subtitleShapeMargin[i] = on ? Get(static_cast<TvOpt>(static_cast<int>(TvOpt::SubMargin200) + i)) : -1;
-    }
+    auto update = [&](TvCurve curve, std::atomic<int> (&out)[kSubtitleShapeCount]) {
+        const std::vector<int> values = CTvCurve::Values(curve);
+        const bool same = std::all_of(values.begin(), values.end(), [&](int v) { return v == values[0]; }); // the style's own then
+        for (int i = kSubtitleShapeCount - 1; i >= 0; i--) { // (the first says if it is on)
+            out[i] = on && !same ? values[i] : -1;
+        }
+    };
+    update(TvCurve::Size, g_subtitleShapeSize);
+    update(TvCurve::Distance, g_subtitleShapeMargin);
 }
 
 int CTvMode::SubTextureForDisplay(HWND hWnd)

@@ -29,8 +29,10 @@
 // TV Mode's options: the subtitles' brightness (%) by the average light of the picture (1 = all white): what they are set to at each of
 // these lights, on straight lines (for the eye) in between, the same below the first and above the last. The first < 0: they don't
 // follow the scene
-constexpr float kSubtitleLights[] = { 0.01f, 0.02f, 0.05f, 0.10f, 0.20f };
-inline std::atomic<int> g_subtitleScene[5] { -1, -1, -1, -1, -1 };
+constexpr float kSubtitleLights[] = { 0.01f, 0.02f, 0.03f, 0.04f, 0.05f, 0.06f, 0.07f, 0.08f, 0.09f, 0.10f, 0.12f, 0.14f, 0.16f, 0.18f, 0.20f,
+                                      0.25f, 0.30f, 0.35f, 0.40f, 0.45f, 0.50f };
+constexpr int kSubtitleLightCount = 21;
+inline std::atomic<int> g_subtitleScene[kSubtitleLightCount] { -1 };
 inline std::atomic<float> g_subtitleSceneLight { -1.0f }; // the light of the scene that shows; < 0: not known
 
 inline float SubtitleLightForEye(float light) { return std::pow(light, 1.0f / 2.2f); }
@@ -39,13 +41,13 @@ inline float SubtitleBrightnessAt(const int* percent, float light) // percent: o
     if (light <= kSubtitleLights[0]) {
         return static_cast<float>(percent[0]);
     }
-    for (int i = 1; i < 5; i++) {
+    for (int i = 1; i < kSubtitleLightCount; i++) {
         if (light < kSubtitleLights[i]) {
             const float before = SubtitleLightForEye(kSubtitleLights[i - 1]), after = SubtitleLightForEye(kSubtitleLights[i]);
             return percent[i - 1] + (percent[i] - percent[i - 1]) * (SubtitleLightForEye(light) - before) / (after - before);
         }
     }
-    return static_cast<float>(percent[4]);
+    return static_cast<float>(percent[kSubtitleLightCount - 1]);
 }
 
 // How much light the scene has, and from that how bright the subtitles are drawn. Works on a renderer's Direct3D 9 render target when the
@@ -311,9 +313,9 @@ public:
     // What to multiply the subtitles' colors by, for a text at this place in the frame looked at last
     float Brightness(const CRect& text)
     {
-        int set[5];
+        int set[kSubtitleLightCount];
         std::copy(std::begin(g_subtitleScene), std::end(g_subtitleScene), set);
-        if (*std::min_element(set, set + 5) < 0 || m_cells.empty() || text.IsRectEmpty()) {
+        if (set[0] < 0 || m_cells.empty() || text.IsRectEmpty()) {
             return 1.0f;
         }
         // a text on something bright has to stand out from it, however dark the rest is

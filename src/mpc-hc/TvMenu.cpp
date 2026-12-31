@@ -1073,6 +1073,9 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
                 return L"With the subtitles inside a picture of this shape (madVR: Move subtitles); in between it changes smoothly";
             case TvOpt::SubMargin200: case TvOpt::SubMargin240: case TvOpt::SubMargin260:
                 return L"Distance from the top and bottom inside a picture of this shape (madVR: Move subtitles); in between it changes smoothly";
+            case TvOpt::SubScene: return L"Darker subtitles in dark scenes, brighter ones in bright scenes. Needs madVR and MPC-HC's own subtitles";
+            case TvOpt::SubSceneDark: return L"How bright the subtitles are when the picture is dark, also behind them";
+            case TvOpt::SubSceneBright: return L"How bright the subtitles are when the picture is bright";
             case TvOpt::SubSideMargin: return L"Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner";
             case TvOpt::SubRelativeTo: return L"Place subtitles in the window or on the picture";
             case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colors use this style instead (signs lose their look)";
@@ -1094,6 +1097,7 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
                        TvOpt::SubShadowDepth, TvOpt::SubShadowOpacity } },
         { L"Position", { TvOpt::SubMargin, TvOpt::SubSideMargin, TvOpt::SubRelativeTo } },
         { L"By picture shape", { TvOpt::SubSize200, TvOpt::SubSize240, TvOpt::SubSize260, TvOpt::SubMargin200, TvOpt::SubMargin240, TvOpt::SubMargin260 } },
+        { L"Brightness by scene", { TvOpt::SubScene, TvOpt::SubSceneDark, TvOpt::SubSceneBright } },
         { L"Styled subtitles", { TvOpt::SubOverrideStyled } },
         { L"Resolution", { TvOpt::SubTextureRes } },
     };
@@ -10134,6 +10138,7 @@ void CTvMenu::BuildRowsContent()
                     if ((opt == TvOpt::SubShadowOpacity && CTvMode::Get(TvOpt::SubShadowDepth) == 0) ||
                         (opt == TvOpt::SubOutlineOpacity && CTvMode::Get(TvOpt::SubOutlineWidth) == 0 &&
                          CTvMode::Get(TvOpt::SubBorderStyle) == 0) ||
+                        ((opt == TvOpt::SubSceneDark || opt == TvOpt::SubSceneBright) && !CTvMode::IsOn(TvOpt::SubScene)) ||
                         (opt == TvOpt::SmoothPlayhead && CTvMode::AnimScale() <= 0.0f) || // Animations Off: no glide
                         (opt == TvOpt::SmoothScrub && InstantSeek()) ||                   // jumps at once: no preview
                         (opt == TvOpt::SeekCardPlace && CTvMode::Get(TvOpt::ShowOnSeek) != 1) ||          // only the time box has a place
@@ -15768,13 +15773,16 @@ void CTvMenu::RenderSubtitlePreview()
     const int targetW = target.Width();
     // By the picture's shape; while a row for one of them is selected, by that one, whatever the film's is
     double shapeW = targetW, shapeH = target.Height();
-    if (m_nFocus >= 0 && m_nFocus < static_cast<int>(m_rows.size()) && m_rows[m_nFocus].kind == RowKind::Option &&
-            CTvMode::IsSubtitleShape(static_cast<TvOpt>(m_rows[m_nFocus].data))) {
-        shapeW = CTvMode::SubtitleShape(static_cast<TvOpt>(m_rows[m_nFocus].data));
+    const TvOpt selected = m_nFocus >= 0 && m_nFocus < static_cast<int>(m_rows.size()) && m_rows[m_nFocus].kind == RowKind::Option ?
+                           static_cast<TvOpt>(m_rows[m_nFocus].data) : TvOpt::Count;
+    if (CTvMode::IsSubtitleShape(selected)) {
+        shapeW = CTvMode::SubtitleShape(selected);
         shapeH = 1.0;
     }
     const int marginLines = std::lround(SubtitleMarginFor(st.marginRect.bottom, 1.0, shapeW, shapeH));
     const double sizeFactor = SubtitleSizeFactor(st.fontScaleX, shapeW, shapeH);
+    // As bright as in bright scenes; on the row for dark ones as there
+    const int percent = CTvMode::IsOn(TvOpt::SubScene) ? CTvMode::Get(selected == TvOpt::SubSceneDark ? selected : TvOpt::SubSceneBright) : 100;
 
     // Rebuilt only when the style or the output size changes; otherwise the cached picture is
     // reused and only re-sent when the fade changed (this runs on every Render, i.e. every
@@ -15782,10 +15790,10 @@ void CTvMenu::RenderSubtitlePreview()
     const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
     CStringW key;
     const auto& texture = AfxGetAppSettings().m_RenderersSettings.subPicQueueSettings;
-    key.Format(L"%.4f|%.4f|%dx%d|%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d|%.4f", lens, g_subtitleLens.load(), outW, outH, subW, subH, texture.nMaxResX, texture.nMaxResY, target.left,
+    key.Format(L"%.4f|%.4f|%dx%d|%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d|%.4f|%d", lens, g_subtitleLens.load(), outW, outH, subW, subH, texture.nMaxResX, texture.nMaxResY, target.left,
                target.top, target.right, target.bottom, CStringW(st.fontName).GetString(), st.fontSize, st.fontScaleY, st.fontWeight,
                st.fItalic, st.borderStyle, st.outlineWidthX, st.outlineWidthY, st.shadowDepthX, st.shadowDepthY, st.colors[0],
-               st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], marginLines, sizeFactor);
+               st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], marginLines, sizeFactor, percent);
     if (key == m_subCacheKey && !m_subCache.empty()) {
         if (m_hbmSubPreview && std::fabs(fade - m_subCacheFade) < 0.002f) {
             return; // nothing changed on screen
@@ -15892,7 +15900,8 @@ void CTvMenu::RenderSubtitlePreview()
     DeleteObject(font); // made with CreateFontW here, not cached
 
     // Compose: text over outline over shadow, each with its own colour and opacity (alpha 0 = opaque).
-    const COLORREF tc = st.colors[0], oc = st.colors[2], sc = st.colors[3];
+    auto bright = [percent](COLORREF c) { return RGB(GetRValue(c) * percent / 100, GetGValue(c) * percent / 100, GetBValue(c) * percent / 100); };
+    const COLORREF tc = bright(st.colors[0]), oc = bright(st.colors[2]), sc = bright(st.colors[3]);
     const float ta = (255 - st.alpha[0]) / 255.0f, oa = (255 - st.alpha[2]) / 255.0f * (box ? 1.0f : outlineShare);
     const float sa = shadow > 0 ? (255 - st.alpha[3]) / 255.0f : 0.0f;
     const BYTE* pt = textMask.Bits();

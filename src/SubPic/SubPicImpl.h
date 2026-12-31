@@ -37,6 +37,7 @@ protected:
     CPoint m_virtualTextureTopLeft;
     bool   m_bInvAlpha;
     RelativeTo m_relativeTo;
+    float  m_brightness = 1.0f;
 
     /*
 
@@ -107,6 +108,8 @@ public:
     STDMETHODIMP_(REFERENCE_TIME) GetSegmentStop() const;
     STDMETHODIMP_(void) SetSegmentStart(REFERENCE_TIME rtStart);
     STDMETHODIMP_(void) SetSegmentStop(REFERENCE_TIME rtStop);
+
+    STDMETHODIMP_(void) SetBrightness(float brightness) { m_brightness = brightness; }
     STDMETHODIMP_(void) SetInverseAlpha(bool bInverted);
 };
 

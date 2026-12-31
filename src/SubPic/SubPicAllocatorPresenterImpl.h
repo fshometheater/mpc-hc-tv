@@ -76,6 +76,8 @@ protected:
                            SubPicDesc* pTarget = nullptr,
                            const double videoStretchFactor = 1.0,
                            int xOffsetInPixels = 0, int yOffsetInPixels = 0);
+    // What the colors of the subtitles drawn there are multiplied by
+    virtual float SubtitleBrightness(const CRect& where) { return 1.0f; }
 
     void UpdateXForm();
     HRESULT CreateDIBFromSurfaceData(D3DSURFACE_DESC desc, D3DLOCKED_RECT r, BYTE* lpDib) const;

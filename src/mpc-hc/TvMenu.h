@@ -687,6 +687,7 @@ private:
     ULONGLONG m_nInputBefore = 0;        // calling the info card doesn't put off the pause card
     bool PauseCardOverBar() const;       // paused, the bar open: the pause card belongs above it (option)
     void ShowCardOverBar(bool atOnce);   // ... there it is, on the start card's layer
+    void HandOverLayers(bool barComes);  // the pause card and the bar change roles: each stays the overlay element it is
     bool m_bBarCard = false;             // that layer has it
     bool m_bPauseCardAway = false;       // put away with Back or its key: not again in this pause, unless the bar is opened
     bool m_bStartInfoAtOnce = false;     // no fade in: it was up already, on the other layer

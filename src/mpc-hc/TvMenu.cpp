@@ -53,12 +53,11 @@
 
 namespace
 {
-    constexpr char kOsdName[] = "MPC-HC.TvMenu";
-    constexpr char kPreviewOsdName[] = "MPC-HC.TvBarPreview";
+        constexpr char kPreviewOsdName[] = "MPC-HC.TvBarPreview";
     constexpr char kSubPreviewOsdName[] = "MPC-HC.TvSubtitlePreview";
     constexpr char kShapeTestOsdName[] = "MPC-HC.TvShapeTest";
     constexpr char kMessageOsdName[] = "MPC-HC.TvMessage";
-constexpr char kStartInfoOsdName[] = "MPC-HC.TvStartInfo";
+const char* g_startInfoOsdName = "MPC-HC.TvStartInfo"; // (changes places with others: HandOverLayers)
 constexpr char kNextBarOsdName[] = "MPC-HC.TvNextOverBar";
     constexpr char kCardHintOsdName[] = "MPC-HC.TvCardHint";
 constexpr char kCardOldOsdName[] = "MPC-HC.TvCardOld";
@@ -550,7 +549,7 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
     // bitmaps per OSD element (used in turn, madVR may still read the last one), setting the
     // alpha (fade, rounded corners) on the way, and hands it to madVR.
     enum OsdElem { ElemMenu = 0, ElemPreview, ElemOld, ElemFocus0, ElemFocus1, ElemCount };
-    const char* const kElemNames[ElemCount] = { kOsdName, kPreviewOsdName, "MPC-HC.TvMenuOld", "MPC-HC.TvMenuFocus0",
+    const char* g_elemNames[ElemCount] = { "MPC-HC.TvMenu", kPreviewOsdName, "MPC-HC.TvMenuOld", "MPC-HC.TvMenuFocus0",
                                                 "MPC-HC.TvMenuFocus1" };
     enum ContentSlot { SlotPanel = 0, SlotBar, SlotPreview, SlotInfo, SlotOld, SlotXfade, SlotCount };
     std::unique_ptr<CDibCanvas> g_content[SlotCount];
@@ -7402,6 +7401,27 @@ void CTvMenu::ShowCardOverBar(bool atOnce)
     }
 }
 
+// madVR shows a picture that replaces another one of the same element without a gap, but a new element a frame or two late and
+// takes a removed one away at once. So where the pause card changes between its own page and the bar, the pictures on screen
+// stay the elements they are, and the elements change their roles.
+void CTvMenu::HandOverLayers(bool barComes)
+{
+    if (m_bWindowOsd || !m_pOsd) {
+        return; // windows: all of it shows at once
+    }
+    if (barComes) { // the card that is the page becomes the one above the bar
+        EndStartInfo();
+        std::swap(g_elemNames[ElemMenu], g_startInfoOsdName);
+    } else { // the bar becomes the old page that fades out, the card above it the page
+        HideElement(ElemOld);
+        m_fOld = 0.0f;
+        const char* bar = g_elemNames[ElemMenu];
+        g_elemNames[ElemMenu] = g_startInfoOsdName;
+        g_startInfoOsdName = g_elemNames[ElemOld];
+        g_elemNames[ElemOld] = bar;
+    }
+}
+
 void CTvMenu::ShowPauseCard(bool withTime)
 {
     m_bPauseTime = withTime;
@@ -8769,6 +8789,9 @@ void CTvMenu::ShowPage(Page page, int focusRow)
         m_strEditGroup.Empty(); // the madVR pages show the active profiles again
         m_strEditProfile.Empty();
     }
+    if (m_bCardMoves) {
+        HandOverLayers(false);
+    }
     if (m_bOpen && (page != m_page || m_bForceTransition) && CTvMode::AnimScale() > 0.0f) {
         StartOldFrame();                   // the page on screen fades out and drifts away...
         m_fFade = std::min(m_fFade, 0.2f); // ...while the new one fades / slides in
@@ -8776,6 +8799,9 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     m_nOldSince = 0;
     if (m_bCardMoves) {
         m_fFade = 1.0f; // the pause card was there already, above the bar: only the bar fades
+        if (!m_shown[ElemOld].valid) {
+            HideElement(ElemOld); // ... or goes at once
+        }
         m_nOldSince = GetTickCount64();
     } else if (page == Page::Pause) {
         m_movePause = {};
@@ -8830,7 +8856,13 @@ void CTvMenu::ShowPage(Page page, int focusRow)
         }
         const bool cardToo = PauseCardOverBar() && !m_bBarEdit;
         if (cardToo && fromPauseCard) {
+            if (!m_nStartInfoTimer || m_bStartInfoHeld) { // (not while the start card has its layer)
+                HandOverLayers(true);
+            }
             ShowCardOverBar(true); // it stays, and moves above the bar (before that is drawn in its place)
+            if (!m_hbmStartInfo && m_pOsd) {
+                m_pOsd->OsdSetBitmap(g_startInfoOsdName, nullptr); // it isn't there yet after all
+            }
         }
         Render();
         if (cardToo && !fromPauseCard) {
@@ -12948,7 +12980,7 @@ void CTvMenu::RemoveOsd()
 {
     HideCardHint();
     if (m_pOsd) {
-        m_pOsd->OsdSetBitmap(kOsdName, nullptr);
+        m_pOsd->OsdSetBitmap(g_elemNames[ElemMenu], nullptr);
         m_pOsd->OsdSetBitmap(kPreviewOsdName, nullptr);
         m_pOsd->OsdSetBitmap(kSubPreviewOsdName, nullptr);
         m_pOsd->OsdSetBitmap(kShapeTestOsdName, nullptr);
@@ -12973,7 +13005,7 @@ void CTvMenu::RemoveOsd()
     // Presented pictures, overlays and kept drawings
     for (int e = 0; e < ElemCount; e++) {
         if (m_pOsd && e != ElemMenu && e != ElemPreview) {
-            m_pOsd->OsdSetBitmap(kElemNames[e], nullptr);
+            m_pOsd->OsdSetBitmap(g_elemNames[e], nullptr);
         }
         FreeOut(e);
         m_shown[e].valid = false;
@@ -13071,7 +13103,7 @@ void CTvMenu::Present(int elem, int slot, int x, int y, int radius, BYTE alpha, 
     }
     PerfMark("alpha");
     const int z = elem == ElemPreview ? kZOrder - 1 : elem == ElemOld ? kZOrder - 2 : elem >= ElemFocus0 ? kZOrder + 1 : kZOrder;
-    m_pOsd->OsdSetBitmap(kElemNames[elem], hbm, nullptr, 0, x, yPos, false, z, 0, BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
+    m_pOsd->OsdSetBitmap(g_elemNames[elem], hbm, nullptr, 0, x, yPos, false, z, 0, BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
     PerfMark("osd");
     Shown& s = m_shown[elem];
     s.valid = true;
@@ -13090,7 +13122,7 @@ void CTvMenu::Present(int elem, int slot, int x, int y, int radius, BYTE alpha, 
 void CTvMenu::HideElement(int elem)
 {
     if (m_pOsd) {
-        m_pOsd->OsdSetBitmap(kElemNames[elem], nullptr);
+        m_pOsd->OsdSetBitmap(g_elemNames[elem], nullptr);
     }
     m_shown[elem].valid = false;
 }
@@ -13224,7 +13256,7 @@ void CTvMenu::PresentOld()
     }
     Compose(c->Bits(), c->Width(), 0, 0, c->Width(), c->Height(), bits, s.radius, static_cast<BYTE>(s.alpha * m_fOld + 0.5f), dy,
             nullptr, 0, static_cast<BYTE>((s.alpha ? 255 : 0) * m_fOld + 0.5f)); // text solid, background see-through
-    m_pOsd->OsdSetBitmap(kElemNames[ElemOld], hbm, nullptr, 0, s.x, y, false, kZOrder - 2, 0, BITMAP_USER_INTERFACE, nullptr,
+    m_pOsd->OsdSetBitmap(g_elemNames[ElemOld], hbm, nullptr, 0, s.x, y, false, kZOrder - 2, 0, BITMAP_USER_INTERFACE, nullptr,
                          nullptr, nullptr);
     m_shown[ElemOld].valid = true;
 }
@@ -17028,7 +17060,7 @@ void CTvMenu::RenderPicker()
     canvas.ApplyRoundedAlpha(pad, static_cast<BYTE>(kPanelAlpha * fade + 0.5f), static_cast<BYTE>(255 * fade + 0.5f));
 
     HBITMAP hbm = canvas.Detach();
-    m_pOsd->OsdSetBitmap(kOsdName, hbm, nullptr, 0, panelX, panelY + SlideOffset(outH * 2 / 100), false, kZOrder, 0,
+    m_pOsd->OsdSetBitmap(g_elemNames[ElemMenu], hbm, nullptr, 0, panelX, panelY + SlideOffset(outH * 2 / 100), false, kZOrder, 0,
                          BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
     if (m_hbmMenu) {
         DeleteObject(m_hbmMenu);
@@ -17068,7 +17100,7 @@ void CTvMenu::RenderPauseScreen()
     m_hitButtons.clear();
     m_hitRowsVisible = 0;
     m_hitSeekX1 = m_hitSeekX0 = 0;
-    m_pOsd->OsdSetBitmap(kOsdName, hbm, nullptr, 0, boxX, boxY + (top ? 0 : std::min(pad * 2, SlideOffset(outH * 2 / 100))), false, kZOrder, 0,
+    m_pOsd->OsdSetBitmap(g_elemNames[ElemMenu], hbm, nullptr, 0, boxX, boxY + (top ? 0 : std::min(pad * 2, SlideOffset(outH * 2 / 100))), false, kZOrder, 0,
                          BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
     if (m_hbmMenu && !same) {
         DeleteObject(m_hbmMenu);
@@ -17396,7 +17428,7 @@ void CTvMenu::RenderNext()
     m_hitButtons.clear();
     m_hitRowsVisible = 0;
     m_hitSeekX1 = m_hitSeekX0 = 0;
-    m_pOsd->OsdSetBitmap(kOsdName, hbm, nullptr, 0, boxX, boxY + std::min(unit, SlideOffset(outH * 2 / 100)), false, kZOrder, 0,
+    m_pOsd->OsdSetBitmap(g_elemNames[ElemMenu], hbm, nullptr, 0, boxX, boxY + std::min(unit, SlideOffset(outH * 2 / 100)), false, kZOrder, 0,
                          BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
     if (m_hbmMenu) {
         DeleteObject(m_hbmMenu);
@@ -17793,7 +17825,7 @@ void CTvMenu::RenderMiniSeek()
     m_hitButtons.clear();
     m_hitRowsVisible = 0;
     m_hitSeekX1 = m_hitSeekX0 = 0;
-    m_pOsd->OsdSetBitmap(kOsdName, hbm, nullptr, 0, at.x, at.y + (bottom ? std::min(unit, SlideOffset(outH * 2 / 100)) : 0), false, kZOrder, 0,
+    m_pOsd->OsdSetBitmap(g_elemNames[ElemMenu], hbm, nullptr, 0, at.x, at.y + (bottom ? std::min(unit, SlideOffset(outH * 2 / 100)) : 0), false, kZOrder, 0,
                          BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
     if (m_hbmMenu) {
         DeleteObject(m_hbmMenu);
@@ -18641,7 +18673,7 @@ void CTvMenu::EndStartInfo()
     }
     if (m_hbmStartInfo) {
         if (m_pRawOsd) {
-            m_pRawOsd->OsdSetBitmap(kStartInfoOsdName, nullptr);
+            m_pRawOsd->OsdSetBitmap(g_startInfoOsdName, nullptr);
             m_rcStartInfo = {};
         }
         DeleteObject(m_hbmStartInfo);
@@ -18838,7 +18870,7 @@ bool CTvMenu::RenderStartInfo(float fade)
         const float gone = !leaves ? (1.0f - fade) * (1.0f - fade) * (1.0f - fade) : m_bOpen && m_page == Page::Bar ? 0.0f : 1.0f - fade * fade * fade;
         at.y += static_cast<LONG>(gone * (outH * 3 / 100) + 0.5f);
     }
-    m_pOsd->OsdSetBitmap(kStartInfoOsdName, hbm, nullptr, 0, at.x, at.y, false, kZOrder - 3, 0, BITMAP_USER_INTERFACE,
+    m_pOsd->OsdSetBitmap(g_startInfoOsdName, hbm, nullptr, 0, at.x, at.y, false, kZOrder - 3, 0, BITMAP_USER_INTERFACE,
                          nullptr, nullptr, nullptr);
     if (m_hbmStartInfo && !same) {
         DeleteObject(m_hbmStartInfo);
@@ -19565,7 +19597,7 @@ void CTvMenu::RenderCardPlace()
     m_hitButtons.clear();
     m_hitRowsVisible = 0;
     m_hitSeekX1 = m_hitSeekX0 = 0;
-    m_pOsd->OsdSetBitmap(kOsdName, hbm, nullptr, 0, x, y, false, kZOrder, 0, BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
+    m_pOsd->OsdSetBitmap(g_elemNames[ElemMenu], hbm, nullptr, 0, x, y, false, kZOrder, 0, BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
     if (m_hbmMenu) {
         DeleteObject(m_hbmMenu);
     }

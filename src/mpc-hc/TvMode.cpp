@@ -737,6 +737,36 @@ namespace
             { nullptr, L"After playback", Fmt::Named, 0, Range(0, _countof(kAfterPlaybackNames) - 1, 1) },
             { nullptr, L"Override styles", Fmt::OnOff, 0, { 0, 1 } },
             { nullptr, L"Maximum texture resolution", Fmt::Named, 8 /* 3840 x 2160; MPC-HC's own default is 2560 x 1440 */, Range(0, _countof(kSubTextureSizes) - 1, 1) },
+            { _T("SubSize200"), L"Size at 2.00:1", Fmt::Percent, -1, [] {
+                  std::vector<int> v = Range(50, 250, 5);
+                  v.insert(v.begin(), -1);
+                  return v;
+              }() },
+            { _T("SubSize240"), L"Size at 2.40:1", Fmt::Percent, -1, [] {
+                  std::vector<int> v = Range(50, 250, 5);
+                  v.insert(v.begin(), -1);
+                  return v;
+              }() },
+            { _T("SubSize260"), L"Size at 2.60:1 and wider", Fmt::Percent, -1, [] {
+                  std::vector<int> v = Range(50, 250, 5);
+                  v.insert(v.begin(), -1);
+                  return v;
+              }() },
+            { _T("SubMargin200"), L"Distance at 2.00:1", Fmt::Pixels, -1, [] {
+                  std::vector<int> v = Range(-1, 50, 1), wide = Range(55, 150, 5);
+                  v.insert(v.end(), wide.begin(), wide.end());
+                  return v;
+              }() },
+            { _T("SubMargin240"), L"Distance at 2.40:1", Fmt::Pixels, -1, [] {
+                  std::vector<int> v = Range(-1, 50, 1), wide = Range(55, 150, 5);
+                  v.insert(v.end(), wide.begin(), wide.end());
+                  return v;
+              }() },
+            { _T("SubMargin260"), L"Distance at 2.60:1 and wider", Fmt::Pixels, -1, [] {
+                  std::vector<int> v = Range(-1, 50, 1), wide = Range(55, 150, 5);
+                  v.insert(v.end(), wide.begin(), wide.end());
+                  return v;
+              }() },
             { _T("MenuShape"), L"Shape", Fmt::Named, CTvShape::Auto, Range(0, CTvShape::ChoiceCount - 1, 1) },
             { _T("ShapeCustom1"), L"Custom 1", Fmt::Hundredths, 100, Range(50, 200, 1) },
             { _T("ShapeCustom2"), L"Custom 2", Fmt::Hundredths, 100, Range(50, 200, 1) },
@@ -1137,6 +1167,10 @@ void CTvMode::Set(TvOpt opt, int value)
             ApplySubtitleStyleSoon(); // the subtitles already drawn are kept by their size: drawn again
         }
     }
+    if (changed && IsSubtitleShape(opt)) {
+        UpdateSubtitleShapes();
+        ApplySubtitleStyleSoon();
+    }
     if (changed && opt == TvOpt::XyOwnStyle) {
         CTvXyStyle::Switch(value != 0);
     }
@@ -1377,6 +1411,10 @@ CStringW CTvMode::ValueTextFor(TvOpt opt, int v)
             s.Format(L"%d ms", v);
             break;
         case Fmt::Percent:
+            if (v < 0) {
+                s.Format(L"%s (%d %%)", TvText(L"Auto"), SubtitleShapeNow(opt));
+                break;
+            }
             s.Format(L"%d %%", v);
             break;
         case Fmt::Named:
@@ -1395,6 +1433,10 @@ CStringW CTvMode::ValueTextFor(TvOpt opt, int v)
             }
             break;
         case Fmt::Pixels:
+            if (v < 0) {
+                s.Format(L"%s (%d)", TvText(L"Auto"), SubtitleShapeNow(opt));
+                break;
+            }
             s.Format(L"%d", v);
             break;
         case Fmt::MsAsTime:
@@ -1461,7 +1503,32 @@ void CTvMode::SubtitleStyleDefaults(STSStyle& style)
 void CTvMode::ResetSubtitleStyle()
 {
     SubtitleStyleDefaults(AfxGetAppSettings().subtitlesDefStyle);
+    for (int i = static_cast<int>(TvOpt::SubSize200); i <= static_cast<int>(TvOpt::SubMargin260); i++) {
+        SetInt(Def(static_cast<TvOpt>(i)).key, Def(static_cast<TvOpt>(i)).def);
+    }
+    UpdateSubtitleShapes();
     ApplySubtitleStyleNow();
+}
+
+void CTvMode::UpdateSubtitleShapes()
+{
+    const bool on = AfxGetAppSettings().bTvMode;
+    for (int i = 0; i < 3; i++) {
+        g_subtitleShapeSize[i] = on ? Get(static_cast<TvOpt>(static_cast<int>(TvOpt::SubSize200) + i)) : -1;
+        g_subtitleShapeMargin[i] = on ? Get(static_cast<TvOpt>(static_cast<int>(TvOpt::SubMargin200) + i)) : -1;
+    }
+}
+
+double CTvMode::SubtitleShape(TvOpt opt)
+{
+    return kSubtitleShapes[1 + (static_cast<int>(opt) - static_cast<int>(TvOpt::SubSize200)) % 3];
+}
+
+int CTvMode::SubtitleShapeNow(TvOpt opt)
+{
+    const STSStyle& style = AfxGetAppSettings().subtitlesDefStyle;
+    return std::lround(opt < TvOpt::SubMargin200 ? style.fontScaleX * SubtitleSizeFactor(style.fontScaleX, SubtitleShape(opt), 1.0)
+                                                 : SubtitleMarginFor(style.marginRect.bottom, 1.0, SubtitleShape(opt), 1.0));
 }
 
 int CTvMode::SubTextureForDisplay(HWND hWnd)
@@ -1491,7 +1558,7 @@ void CTvMode::ResetOptions()
     CTvXyStyle::Switch(false); // XySubFilter's own style again
     for (int i = 0; i < static_cast<int>(TvOpt::Count); i++) {
         const OptionDef& d = Def(static_cast<TvOpt>(i));
-        if (d.key) { // not MPC-HC's own subtitle style
+        if (d.key && !IsSubtitleShape(static_cast<TvOpt>(i))) { // not the subtitle style
             SetInt(d.key, d.def);
         }
     }

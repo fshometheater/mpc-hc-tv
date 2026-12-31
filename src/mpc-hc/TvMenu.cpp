@@ -1069,6 +1069,10 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
             case TvOpt::SubShadowDepth: return L"Distance of the shadow; 0 = no shadow";
             case TvOpt::SubShadowOpacity: return L"How solid the shadow is";
             case TvOpt::SubMargin: return L"Distance of the subtitles from the top and bottom";
+            case TvOpt::SubSize200: case TvOpt::SubSize240: case TvOpt::SubSize260:
+                return L"With the subtitles inside a picture of this shape (madVR: Move subtitles); in between it changes smoothly";
+            case TvOpt::SubMargin200: case TvOpt::SubMargin240: case TvOpt::SubMargin260:
+                return L"Distance from the top and bottom inside a picture of this shape (madVR: Move subtitles); in between it changes smoothly";
             case TvOpt::SubSideMargin: return L"Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner";
             case TvOpt::SubRelativeTo: return L"Place subtitles in the window or on the picture";
             case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colors use this style instead (signs lose their look)";
@@ -1089,6 +1093,7 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
         { L"Border", { TvOpt::SubBorderStyle, TvOpt::SubOutlineWidth, TvOpt::SubOutlineOpacity,
                        TvOpt::SubShadowDepth, TvOpt::SubShadowOpacity } },
         { L"Position", { TvOpt::SubMargin, TvOpt::SubSideMargin, TvOpt::SubRelativeTo } },
+        { L"By picture shape", { TvOpt::SubSize200, TvOpt::SubSize240, TvOpt::SubSize260, TvOpt::SubMargin200, TvOpt::SubMargin240, TvOpt::SubMargin260 } },
         { L"Styled subtitles", { TvOpt::SubOverrideStyled } },
         { L"Resolution", { TvOpt::SubTextureRes } },
     };
@@ -15761,6 +15766,15 @@ void CTvMenu::RenderSubtitlePreview()
     }
     const int subW = window.Width(), subH = window.Height(); // what the subtitle texture covers
     const int targetW = target.Width();
+    // By the picture's shape; while a row for one of them is selected, by that one, whatever the film's is
+    double shapeW = targetW, shapeH = target.Height();
+    if (m_nFocus >= 0 && m_nFocus < static_cast<int>(m_rows.size()) && m_rows[m_nFocus].kind == RowKind::Option &&
+            CTvMode::IsSubtitleShape(static_cast<TvOpt>(m_rows[m_nFocus].data))) {
+        shapeW = CTvMode::SubtitleShape(static_cast<TvOpt>(m_rows[m_nFocus].data));
+        shapeH = 1.0;
+    }
+    const int marginLines = std::lround(SubtitleMarginFor(st.marginRect.bottom, 1.0, shapeW, shapeH));
+    const double sizeFactor = SubtitleSizeFactor(st.fontScaleX, shapeW, shapeH);
 
     // Rebuilt only when the style or the output size changes; otherwise the cached picture is
     // reused and only re-sent when the fade changed (this runs on every Render, i.e. every
@@ -15768,10 +15782,10 @@ void CTvMenu::RenderSubtitlePreview()
     const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
     CStringW key;
     const auto& texture = AfxGetAppSettings().m_RenderersSettings.subPicQueueSettings;
-    key.Format(L"%.4f|%.4f|%dx%d|%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", lens, g_subtitleLens.load(), outW, outH, subW, subH, texture.nMaxResX, texture.nMaxResY, target.left,
+    key.Format(L"%.4f|%.4f|%dx%d|%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d|%.4f", lens, g_subtitleLens.load(), outW, outH, subW, subH, texture.nMaxResX, texture.nMaxResY, target.left,
                target.top, target.right, target.bottom, CStringW(st.fontName).GetString(), st.fontSize, st.fontScaleY, st.fontWeight,
                st.fItalic, st.borderStyle, st.outlineWidthX, st.outlineWidthY, st.shadowDepthX, st.shadowDepthY, st.colors[0],
-               st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], st.marginRect.bottom);
+               st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], marginLines, sizeFactor);
     if (key == m_subCacheKey && !m_subCache.empty()) {
         if (m_hbmSubPreview && std::fabs(fade - m_subCacheFade) < 0.002f) {
             return; // nothing changed on screen
@@ -15784,7 +15798,7 @@ void CTvMenu::RenderSubtitlePreview()
     const float scale = static_cast<float>(PlayerStyleWidth(targetW, subW, subH) * 9.0 / 16.0 / 288.0);
     // RTS makes its font with a positive height (the whole character cell, CreateFont's convention),
     // so the same here: a negative height (the letters alone) came out about a third bigger
-    const int fontPx = std::max(12, static_cast<int>(st.fontSize * scale * st.fontScaleY / 100.0 + 0.5));
+    const int fontPx = std::max(12, static_cast<int>(st.fontSize * sizeFactor * scale * st.fontScaleY / 100.0 + 0.5));
     // Outline and shadow are NOT scaled with the area: for text subtitles and the player's own style RTS takes
     // their widths in screen pixels (no ScaledBorderAndShadow). A width under one pixel is drawn one pixel wide
     // at a share of its opacity, which is how a thinner edge looks.
@@ -15806,7 +15820,7 @@ void CTvMenu::RenderSubtitlePreview()
     const int outline = outlineW > 0.0 ? std::max(1, static_cast<int>(outlineW + 0.5)) : 0;
     const float outlineShare = outlineW > 0.0 && outlineW < 1.0 ? static_cast<float>(outlineW) : 1.0f;
     const int shadow = static_cast<int>(std::max(st.shadowDepthX, st.shadowDepthY) * texScale + 0.5);
-    const int marginPx = static_cast<int>(st.marginRect.bottom * scale + 0.5);
+    const int marginPx = static_cast<int>(marginLines * scale + 0.5);
     const bool box = (st.borderStyle == 1); // opaque box instead of an outline
     LPCWSTR text = L"This is how your subtitles look";
 

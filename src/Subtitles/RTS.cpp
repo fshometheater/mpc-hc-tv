@@ -3613,6 +3613,14 @@ CSubtitle* CRenderedTextSubtitle::GetSubtitle(int entry)
         stss.fontSize *= styleScale;
     }
     const double marginScale = m_bOverridePlacement || m_bTopAlignedPlacement ? 1.0 : styleScale; // a chosen place is a share of the height
+    if (playerStyle && m_SubRendererSettings.sizeByWidth && !m_bOverridePlacement && !m_bTopAlignedPlacement) {
+        for (LONG* margin : { &stss.marginRect.top, &stss.marginRect.bottom }) {
+            *margin = std::lround(SubtitleMarginFor(*margin, m_playRes.cy / 288.0, areaRect.Width(), areaRect.Height()));
+        }
+    }
+    if (playerStyle && m_SubRendererSettings.sizeByWidth) {
+        stss.fontSize *= SubtitleSizeFactor(m_SubRendererSettings.defaultStyle.fontScaleX, areaRect.Width(), areaRect.Height());
+    }
 
     STSStyle orgstss = stss;
 

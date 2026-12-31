@@ -119,6 +119,12 @@ namespace
         };
         switch (opt) {
             case TvOpt::LaunchFullscreen: return flag(s.fLaunchfullscreen);
+            case TvOpt::SeekExact: { // Options > Tweaks > Fast seek
+                bool exact = !s.bFastSeek;
+                flag(exact);
+                s.bFastSeek = !exact;
+                return true;
+            }
             case TvOpt::RememberFilePos: return flag(s.fRememberFilePos);
             case TvOpt::ExitFullscreenAtEnd: return flag(s.fExitFullScreenAtTheEnd);
             case TvOpt::AfterPlayback:
@@ -347,6 +353,8 @@ namespace
                 return v ? L"Graphics card" : L"Processor";
             case TvOpt::SeekMode:
                 return pick(kSeekModeNames, _countof(kSeekModeNames));
+            case TvOpt::SeekExact:
+                return v ? L"Exact" : L"Fast";
             case TvOpt::HoldOk:
                 return pick(kHoldOkNames, _countof(kHoldOkNames));
             case TvOpt::BackAction:
@@ -706,6 +714,7 @@ namespace
             { nullptr, L"Medium jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_2, { 5000, 10000, 15000, 20000, 30000, 60000 } },
             { nullptr, L"Big jump", Fmt::MsAsTime, DEFAULT_JUMPDISTANCE_3,
               { 20000, 30000, 60000, 120000, 180000, 300000, 600000 } },
+            { nullptr, L"Seeking accuracy", Fmt::Named, 0, { 0, 1 } },
             // MPC-HC's default subtitle style (no key: read and written live, see SubStyleGet / SubStyleSet).
             // Defaults = this build's TV look; used for "(default)", "Reset subtitle style" and a fresh setup.
             { nullptr, L"Font", Fmt::Named, 3 /* Segoe UI Semibold */, Range(0, _countof(kSubFonts) - 1, 1) },

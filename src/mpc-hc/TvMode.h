@@ -136,6 +136,7 @@ enum class TvOpt {
     JumpSmall,
     JumpMedium,
     JumpLarge,
+    SeekExact,       // ... and its "Fast seek (on keyframe)" the other way round: 1 jumps to the very place, 0 to a key frame near it
     // MPC-HC's own default subtitle style (Options > Subtitles > Default Style), read and
     // written live; not stored in the TvMode section. SubOpacity above is one of them too.
     SubFont,         // font name (short list of installed fonts)
@@ -196,7 +197,7 @@ inline bool IsSubtitleStyleOpt(TvOpt opt)
 // True for options that live in MPC-HC's own settings (not the TvMode section).
 inline bool IsMpcSettingOpt(TvOpt opt)
 {
-    return IsSubtitleStyleOpt(opt) || opt == TvOpt::JumpSmall || opt == TvOpt::JumpMedium || opt == TvOpt::JumpLarge ||
+    return IsSubtitleStyleOpt(opt) || opt == TvOpt::JumpSmall || opt == TvOpt::JumpMedium || opt == TvOpt::JumpLarge || opt == TvOpt::SeekExact ||
            (opt >= TvOpt::LaunchFullscreen && opt <= TvOpt::SubOverrideStyled) || opt == TvOpt::LogoChoice ||
            opt == TvOpt::UpdateCheck || opt == TvOpt::UpdateEvery;
 }

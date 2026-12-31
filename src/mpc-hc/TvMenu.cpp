@@ -8273,6 +8273,12 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             return false;
         }
         if (!moved && !m_bDragSeek && !m_bDragScroll && m_nDragPicker < 0 && m_nDragSlider < 0) {
+            // on the seek line every pixel is a few seconds: the time and the picture follow it, so that a click goes where they say
+            POINT pt;
+            if (m_page == Page::Bar && m_rtHover >= 0 && !m_bDragVolume && ToOutput(pMsg, pt) && HitSeek(pt) && TimeAtX(pt.x) != m_rtHover) {
+                m_rtHover = TimeAtX(pt.x);
+                RequestRender();
+            }
             return false;
         }
         m_nLastInput = GetTickCount64();
@@ -12446,9 +12452,13 @@ void CTvMenu::FinishSeek()
 
 // A film has a whole picture (key frame) only every few seconds; for any other place the decoder first works its way up from
 // the one before, and with 4K the film stands still and then stutters for that long. So a jump goes to a key frame near the
-// place: with the preview picture the one that shows (at or before the place), else the nearest. A chapter's start stays exact.
+// place: with the preview picture the one that shows (at or before the place), else the nearest. A chapter's start and the
+// film's end stay exact.
 REFERENCE_TIME CTvMenu::LandingPlace(REFERENCE_TIME target, REFERENCE_TIME jump) const
 {
+    if (target >= m_pMainFrame->GetDur()) {
+        return target;
+    }
     for (const Chapter& c : GetChapters()) {
         if (c.rt == target) {
             return target;

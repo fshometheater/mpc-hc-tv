@@ -17317,7 +17317,7 @@ void CTvMenu::RenderCurve()
     m_hitCurvePresets.clear();
     m_hitCurvePoints.clear();
 
-    CDibCanvas canvas(panelW, panelH);
+    CDibCanvas& canvas = Content(SlotInfo, panelW, panelH);
     if (!canvas.IsValid()) {
         return;
     }
@@ -17427,16 +17427,8 @@ void CTvMenu::RenderCurve()
     for (HFONT font : { fontTitle, fontRow, fontPoint, fontSmall, fontHint }) {
         ReleaseFont(font);
     }
-    const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
-    canvas.ApplyRoundedAlpha(pad, static_cast<BYTE>(kPanelAlpha * fade + 0.5f), static_cast<BYTE>(255 * fade + 0.5f));
-    HBITMAP hbm = canvas.Detach();
-    m_pOsd->OsdSetBitmap(kOsdName, hbm, nullptr, 0, panelX, panelY + SlideOffset(outH * 2 / 100), false, kZOrder, 0,
-                         BITMAP_USER_INTERFACE, nullptr, nullptr, nullptr);
-    if (m_hbmMenu) {
-        DeleteObject(m_hbmMenu);
-    }
-    m_hbmMenu = hbm;
-    m_shown[ElemMenu].valid = false; // drawn the older way (no kept drawing)
+    PerfMark("draw");
+    Present(ElemMenu, SlotInfo, panelX, panelY, pad, kPanelAlpha, 1, outH * 2 / 100);
 }
 
 void CTvMenu::RenderPauseScreen()

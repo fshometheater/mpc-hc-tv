@@ -17481,7 +17481,7 @@ void CTvMenu::RenderCurve()
         DrawLine(hdc, fontSmall, kTextColor, s, rCaption, DT_RIGHT);
         rCaption.right -= TextWidth(hdc, fontSmall, s) + unit / 2;
     }
-    DrawLine(hdc, fontSmall, kDimTextColor, m_curve == TvCurve::Light ? L"Average light of the picture (ADL), %" : L"Shape of the picture", rCaption, DT_LEFT);
+    DrawLine(hdc, fontSmall, kDimTextColor, m_curve == TvCurve::Light ? L"Average light of the picture (APL), %" : L"Shape of the picture", rCaption, DT_LEFT);
     if (showHints) {
         CStringW hint;
         if (selected < 0) {

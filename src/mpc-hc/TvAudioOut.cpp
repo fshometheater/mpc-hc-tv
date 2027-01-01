@@ -39,6 +39,23 @@ namespace
 {
     const LPCWSTR kDot = L"  \x00B7  ";
 
+    // The renderer hands out its own format, which its thread can replace at that very moment
+    bool CopyFormat(const WAVEFORMATEX* from, WAVEFORMATEXTENSIBLE& to)
+    {
+        __try {
+            if (!from) {
+                return false;
+            }
+            memcpy(&to, from, sizeof(WAVEFORMATEX));
+            if (to.Format.wFormatTag == WAVE_FORMAT_EXTENSIBLE && to.Format.cbSize >= 22) {
+                memcpy(&to, from, sizeof(WAVEFORMATEXTENSIBLE));
+            }
+            return true;
+        } __except (EXCEPTION_EXECUTE_HANDLER) {
+            return false;
+        }
+    }
+
     DWORD MaskOf(const WAVEFORMATEX* f)
     {
         return f->wFormatTag == WAVE_FORMAT_EXTENSIBLE && f->cbSize >= 22 ? reinterpret_cast<const WAVEFORMATEXTENSIBLE*>(f)->dwChannelMask
@@ -260,8 +277,9 @@ CTvAudioOut::Now CTvAudioOut::Playing(IFilterGraph* graph)
     } else {
         WAVEFORMATEX* in = nullptr, *out = nullptr;
         p->GetStatus(&in, &out);
-        now.film = FormatText(in);
-        now.sent = FormatText(out);
+        WAVEFORMATEXTENSIBLE film = {}, sent = {};
+        now.film = CopyFormat(in, film) ? FormatText(&film.Format) : CStringW();
+        now.sent = CopyFormat(out, sent) ? FormatText(&sent.Format) : CStringW();
         if (!now.sent.IsEmpty()) {
             now.sent += CStringW(kDot) + TvText(mode == MODE_WASAPI_EXCLUSIVE ? L"straight to the device" : L"through Windows");
         }

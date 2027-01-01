@@ -93,6 +93,7 @@ namespace
     // this PC's audio and display devices (kept on request when restoring a backup from another PC)
     const std::pair<LPCWSTR, LPCWSTR> kDeviceValues[] = {
         { L"Settings", L"AudioRendererType" }, { L"Internal Filters\\Audio Renderer", L"DeviceId" },
+        { L"Filters\\MPC Audio Renderer", L"SoundDeviceId" }, { L"Filters\\MPC Audio Renderer", L"SoundDeviceName" },
         { L"Settings", L"D3D9RenderDevice" }, { L"Settings", L"FullScreenMonitorDevice" },
     };
     // always this PC's, never taken from a backup: the web interface (it opens the player to the network)

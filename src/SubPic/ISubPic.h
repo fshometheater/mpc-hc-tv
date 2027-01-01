@@ -106,6 +106,9 @@ public IUnknown {
     STDMETHOD_(void, SetSegmentStart)(REFERENCE_TIME rtStart) PURE;
     STDMETHOD_(void, SetSegmentStop)(REFERENCE_TIME rtStop) PURE;
 
+    // What its colors are multiplied by when it is drawn (Direct3D 9 only), 1 = as they are
+    STDMETHOD_(void, SetBrightness)(float brightness) PURE;
+
     STDMETHOD_(void, SetInverseAlpha)(bool bInverted) PURE;
 };
 

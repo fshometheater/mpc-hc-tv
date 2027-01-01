@@ -22,12 +22,15 @@
 
 #include "../SubPic/SubPicAllocatorPresenterImpl.h"
 #include "../SubPic/ISubRender.h"
+#include "../SubPic/SubtitleLight.h"
 
 namespace DSObjects
 {
     class CmadVRAllocatorPresenter : public CSubPicAllocatorPresenterImpl, ISubRenderCallback4
     {
         CComPtr<IUnknown> m_pMVR;
+        CSubtitleLight m_light; // of the scene, for subtitles that follow it
+        float SubtitleBrightness(const CRect& where) override { return m_light.Brightness(where); }
     public:
         CmadVRAllocatorPresenter(HWND hWnd, HRESULT& hr, CString& _Error);
         virtual ~CmadVRAllocatorPresenter();

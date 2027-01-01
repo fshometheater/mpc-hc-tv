@@ -39,6 +39,7 @@
 #include "TvMediaServer.h"
 #include "TvUpdate.h"
 #include "../SubPic/SubPicAllocatorPresenterImpl.h"
+#include "../SubPic/SubtitleLight.h"
 #include "../Subtitles/SubRendererSettings.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
 #include "LAVFilters/src/include/LAVAudioSettings.h"
@@ -356,6 +357,28 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
                     px[0] = static_cast<BYTE>(px[0] + (GetBValue(c) - px[0]) * coverage + 0.5f);
                     px[1] = static_cast<BYTE>(px[1] + (GetGValue(c) - px[1]) * coverage + 0.5f);
                     px[2] = static_cast<BYTE>(px[2] + (GetRValue(c) - px[2]) * coverage + 0.5f);
+                }
+            }
+        }
+
+        // Anti-aliased line with round ends, `radius` to either side
+        void LineAA(float ax, float ay, float bx, float by, float radius, COLORREF c) {
+            GdiFlush();
+            const int x0 = std::max(0, static_cast<int>(std::min(ax, bx) - radius - 1)), x1 = std::min(m_w - 1, static_cast<int>(std::max(ax, bx) + radius + 1));
+            const int y0 = std::max(0, static_cast<int>(std::min(ay, by) - radius - 1)), y1 = std::min(m_h - 1, static_cast<int>(std::max(ay, by) + radius + 1));
+            const float ex = bx - ax, ey = by - ay, len2 = std::max(1e-6f, ex * ex + ey * ey);
+            for (int y = y0; y <= y1; y++) {
+                for (int x = x0; x <= x1; x++) {
+                    const float px = x + 0.5f - ax, py = y + 0.5f - ay;
+                    const float t = std::clamp((px * ex + py * ey) / len2, 0.0f, 1.0f);
+                    const float dx = px - t * ex, dy = py - t * ey;
+                    const float coverage = std::clamp(radius + 0.5f - std::sqrt(dx * dx + dy * dy), 0.0f, 1.0f);
+                    if (coverage > 0.0f) {
+                        BYTE* p = m_bits + (static_cast<size_t>(y) * m_w + x) * 4;
+                        p[0] = static_cast<BYTE>(p[0] + (GetBValue(c) - p[0]) * coverage + 0.5f);
+                        p[1] = static_cast<BYTE>(p[1] + (GetGValue(c) - p[1]) * coverage + 0.5f);
+                        p[2] = static_cast<BYTE>(p[2] + (GetRValue(c) - p[2]) * coverage + 0.5f);
+                    }
                 }
             }
         }
@@ -1069,6 +1092,10 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
             case TvOpt::SubShadowDepth: return L"Distance of the shadow; 0 = no shadow";
             case TvOpt::SubShadowOpacity: return L"How solid the shadow is";
             case TvOpt::SubMargin: return L"Distance of the subtitles from the top and bottom";
+            case TvOpt::SubSizeCurve: return L"Another size in wide or narrow pictures, for subtitles inside the picture (madVR: Move subtitles)";
+            case TvOpt::SubMarginCurve: return L"Another distance from the top and bottom in wide or narrow pictures, for subtitles inside the picture (madVR: Move subtitles)";
+            case TvOpt::SubScene: return L"Darker subtitles in dark scenes, brighter ones in bright scenes. Needs madVR and MPC-HC's own subtitles";
+            case TvOpt::SubSceneCurve: return L"How bright the subtitles are in dark, medium and bright scenes";
             case TvOpt::SubSideMargin: return L"Distance of the subtitles from the left and right. A bigger distance breaks long lines sooner";
             case TvOpt::SubRelativeTo: return L"Place subtitles in the window or on the picture";
             case TvOpt::SubOverrideStyled: return L"Subtitles that bring their own fonts and colors use this style instead (signs lose their look)";
@@ -1089,6 +1116,8 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
         { L"Border", { TvOpt::SubBorderStyle, TvOpt::SubOutlineWidth, TvOpt::SubOutlineOpacity,
                        TvOpt::SubShadowDepth, TvOpt::SubShadowOpacity } },
         { L"Position", { TvOpt::SubMargin, TvOpt::SubSideMargin, TvOpt::SubRelativeTo } },
+        { L"By picture shape", { TvOpt::SubSizeCurve, TvOpt::SubMarginCurve } },
+        { L"Brightness by scene", { TvOpt::SubScene, TvOpt::SubSceneCurve } },
         { L"Styled subtitles", { TvOpt::SubOverrideStyled } },
         { L"Resolution", { TvOpt::SubTextureRes } },
     };
@@ -7262,7 +7291,7 @@ void CTvMenu::OnCommand(CMainFrame* pMainFrame, UINT nID)
                 }
                 OpenChild(page, row);
                 m_crumbs.clear();
-                if (from == Page::OptionsSection || ((from == Page::SubStyle || from == Page::SubTexture) && m_subStyleReturn != Page::Subtitles) || from == Page::Choices || from == Page::ColourPicker ||
+                if (from == Page::OptionsSection || ((from == Page::SubStyle || from == Page::SubTexture || from == Page::Curve) && m_subStyleReturn != Page::Subtitles) || from == Page::Choices || from == Page::ColourPicker ||
                     from == Page::Backup || from == Page::BackupFiles || from == Page::BackupRestore || from == Page::About ||
                     from == Page::Updates || from == Page::UpdateNotes) {
                     m_parent = Page::Main;
@@ -7709,6 +7738,9 @@ bool CTvMenu::HandleKeyDown(UINT vk, bool isRepeat)
     }
     if (m_page == Page::ColourPicker) {
         return HandlePickerKey(vk, isRepeat);
+    }
+    if (m_page == Page::Curve) {
+        return HandleCurveKey(vk, isRepeat);
     }
     if (m_page == Page::Scopes) {
         // Scopes: OK goes on to the next tab (Video), Back as from the info panels
@@ -8289,7 +8321,11 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
             return false;
         }
         if (m_nDragPicker >= 0) {
-            PickerSetFromX(m_nDragPicker, pt.x); // dragging along a colour bar
+            if (m_page == Page::Curve) {
+                DragCurvePoint(pt.y);
+            } else {
+                PickerSetFromX(m_nDragPicker, pt.x); // dragging along a colour bar
+            }
             return false;
         }
         if (m_nDragSlider >= 0) {
@@ -8472,6 +8508,16 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 m_bSwallowLUp = true;
                 return true;
             }
+            // A curve: outside the panel = Back
+            if (m_page == Page::Curve) {
+                if (inside) {
+                    ClickCurve(pt, false);
+                } else {
+                    Back();
+                }
+                m_bSwallowLUp = true;
+                return true;
+            }
             // Scopes: a click on a tab switches, a click outside the panel = Back
             if (m_page == Page::Scopes) {
                 if (inside) {
@@ -8569,7 +8615,9 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 return false;
             }
             // On the bar or anywhere while a list is open: Back.
-            if (m_page == Page::Bar && m_rtPreview >= 0) {
+            if (m_page == Page::Curve && inside && ClickCurve(pt, true)) {
+                // (a point of the curve: removed)
+            } else if (m_page == Page::Bar && m_rtPreview >= 0) {
                 CancelSeek();
             } else {
                 Back();
@@ -8617,6 +8665,12 @@ bool CTvMenu::HandleMouse(CMainFrame* pMainFrame, const MSG* pMsg)
                 }
             }
             m_nWheelMovedAt = GetTickCount64();
+            if (m_page == Page::Curve) {
+                if (m_bCurvePoints) {
+                    HandleCurveKey(GET_WHEEL_DELTA_WPARAM(pMsg->wParam) > 0 ? VK_UP : VK_DOWN, false);
+                }
+                return true;
+            }
             if (m_page == Page::MadVR && m_bMadVrCompact) {
                 // mini view: the wheel runs through the settings like Up / Down (an active row stops being
                 // active), also right after the mini view was opened from its icon
@@ -8833,6 +8887,14 @@ void CTvMenu::ShowPage(Page page, int focusRow)
     if (page == Page::ColourPicker) {
         m_rows.clear();
         m_nFocus = std::clamp(focusRow, 0, 2);
+        m_fScroll = 0.0f; // no scrollbar here that could fade out
+        Render();
+        return;
+    }
+    if (page == Page::Curve) {
+        m_rows.clear();
+        m_nFocus = std::clamp(focusRow, 0, CTvCurve::Stops(m_curve) - 1);
+        m_fScroll = 0.0f; // no scrollbar here that could fade out
         Render();
         return;
     }
@@ -8940,6 +9002,9 @@ void CTvMenu::Back()
         case Page::ColourPicker:
             // back into the Look submenu, or the subtitle style page
             ShowPage(m_nPickerTarget == 2 ? Page::SubStyle : Page::OptionsSection, m_nOptionsFocus);
+            break;
+        case Page::Curve:
+            ShowPage(Page::SubStyle, m_nOptionsFocus);
             break;
         case Page::OptionsSection:
             if (m_bKeysFromShape) {
@@ -10098,6 +10163,18 @@ void CTvMenu::BuildRowsContent()
                         texture.value = CTvMode::ValueText(opt);
                         texture.help = OptionHelp(opt);
                         m_rows.push_back(texture);
+                        continue;
+                    }
+                    if (CTvCurve::IsCurve(opt)) {
+                        const TvCurve curve = CTvCurve::Of(opt);
+                        Row edit;
+                        edit.kind = RowKind::OpenCurve;
+                        edit.data = static_cast<int>(curve);
+                        edit.text = CTvMode::Label(opt);
+                        edit.value = CStringW(TvText(CTvCurve::PresetName(curve, CTvCurve::Preset(curve)))) + L"   " + kMidDot + L"   " + TvText(L"OK to set");
+                        edit.help = OptionHelp(opt);
+                        edit.faded = curve == TvCurve::Light && !CTvMode::IsOn(TvOpt::SubScene);
+                        m_rows.push_back(edit);
                         continue;
                     }
                     Row r;
@@ -11872,6 +11949,11 @@ void CTvMenu::Activate()
             Render();
             break;
         }
+        case RowKind::OpenCurve:
+            if (!row.faded) {
+                OpenCurve(static_cast<TvCurve>(row.data));
+            }
+            break;
         case RowKind::OpenSubTexture:
             m_nSubTextureReturnFocus = m_nFocus;
             ShowPage(Page::SubTexture, -1);
@@ -12846,6 +12928,11 @@ void CTvMenu::OnTick()
             Render(); // gliding, or the time going on
             rendered = true;
         }
+    } else if (m_page == Page::Curve) {
+        if (!rendered && now - m_nLastRender >= 100 && CurveNowPlace() != m_nCurveNow) {
+            Render(); // another scene, or another shape
+            rendered = true;
+        }
     } else if (m_page == Page::MiniSeek) {
         // The small indicator only lives as long as the seek preview (with instant seeking:
         // until the keys have been quiet for a moment).
@@ -13320,6 +13407,8 @@ void CTvMenu::Render()
         RenderScopes();
     } else if (m_page == Page::ColourPicker) {
         RenderPicker();
+    } else if (m_page == Page::Curve) {
+        RenderCurve();
     } else if (!m_rows.empty()) {
         RenderPanel();
     }
@@ -14433,7 +14522,7 @@ void CTvMenu::RenderPanel()
             CStringW text = TvShown(row.text); // in the interface language before the chevron is added
             if (IsCardPlaceRow(row) ||
                 row.kind == RowKind::OpenAudio || row.kind == RowKind::OpenSubtitles || row.kind == RowKind::OpenOptions ||
-                row.kind == RowKind::OpenPicker || row.kind == RowKind::OpenSubStyle || row.kind == RowKind::OpenSubTexture || row.kind == RowKind::OpenSection ||
+                row.kind == RowKind::OpenPicker || row.kind == RowKind::OpenSubStyle || row.kind == RowKind::OpenSubTexture || row.kind == RowKind::OpenCurve || row.kind == RowKind::OpenSection ||
                 row.kind == RowKind::OpenShape || row.kind == RowKind::OpenShapeKeys ||
                 row.kind == RowKind::MadVrOpenSub || row.kind == RowKind::OpenLav || row.kind == RowKind::OpenMadVr ||
                 row.kind == RowKind::OpenVideo || row.kind == RowKind::OpenAdvanced || row.kind == RowKind::OpenBackup ||
@@ -15588,7 +15677,7 @@ void CTvMenu::UpdateBarPreview()
         wantBar = wantBar || opt == static_cast<int>(o);
     }
     wantBar = (wantBar || (OnThumbPage() && ThumbPageHasRoom())) && m_bOpen;
-    const bool wantSub = m_bOpen && (OnSubStylePage() || subPicker); // sample subtitle for the whole page
+    const bool wantSub = m_bOpen && (OnSubStylePage() || subPicker || m_page == Page::Curve); // sample subtitle for the whole page
 
     // Fades in when wanted and out when not (OnTick steps m_fPreviewFade towards the target)
     m_fPreviewTarget = wantBar ? 1.0f : 0.0f;
@@ -15761,6 +15850,22 @@ void CTvMenu::RenderSubtitlePreview()
     }
     const int subW = window.Width(), subH = window.Height(); // what the subtitle texture covers
     const int targetW = target.Width();
+    // By the picture's shape; at a stop of its curve by that one, whatever the film's is
+    double shapeW = targetW, shapeH = target.Height();
+    m_fSubShape = shapeH > 0.0 ? shapeW / shapeH : 0.0;
+    if (m_page == Page::Curve && m_bCurvePoints && m_curve != TvCurve::Light) {
+        shapeW = CTvCurve::StopAt(m_curve, m_nFocus);
+        shapeH = 1.0;
+    }
+    const int marginLines = std::lround(SubtitleMarginFor(st.marginRect.bottom, 1.0, shapeW, shapeH));
+    const double sizeFactor = SubtitleSizeFactor(st.fontScaleX, shapeW, shapeH);
+    // As bright as in bright scenes; with the curve open as in this one, or as at the stop that is selected
+    int percent = 100;
+    if (CTvMode::IsOn(TvOpt::SubScene)) {
+        const bool curve = m_page == Page::Curve && m_curve == TvCurve::Light;
+        const double light = curve && m_bCurvePoints ? CTvCurve::StopAt(m_curve, m_nFocus) : curve && CurveNow() >= 0.0 ? CurveNow() : 1.0;
+        percent = static_cast<int>(std::lround(CTvCurve::ValueAt(TvCurve::Light, light)));
+    }
 
     // Rebuilt only when the style or the output size changes; otherwise the cached picture is
     // reused and only re-sent when the fade changed (this runs on every Render, i.e. every
@@ -15768,14 +15873,15 @@ void CTvMenu::RenderSubtitlePreview()
     const float fade = std::clamp(m_fFade, 0.0f, 1.0f);
     CStringW key;
     const auto& texture = AfxGetAppSettings().m_RenderersSettings.subPicQueueSettings;
-    key.Format(L"%.4f|%.4f|%dx%d|%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d", lens, g_subtitleLens.load(), outW, outH, subW, subH, texture.nMaxResX, texture.nMaxResY, target.left,
+    key.Format(L"%.4f|%.4f|%dx%d|%dx%d|%dx%d|%ld,%ld,%ld,%ld|%s|%g|%g|%d|%d|%d|%g|%g|%g|%g|%06x|%06x|%06x|%02x%02x%02x|%d|%.4f", lens, g_subtitleLens.load(), outW, outH, subW, subH, texture.nMaxResX, texture.nMaxResY, target.left,
                target.top, target.right, target.bottom, CStringW(st.fontName).GetString(), st.fontSize, st.fontScaleY, st.fontWeight,
                st.fItalic, st.borderStyle, st.outlineWidthX, st.outlineWidthY, st.shadowDepthX, st.shadowDepthY, st.colors[0],
-               st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], st.marginRect.bottom);
+               st.colors[2], st.colors[3], st.alpha[0], st.alpha[2], st.alpha[3], marginLines, sizeFactor);
     if (key == m_subCacheKey && !m_subCache.empty()) {
-        if (m_hbmSubPreview && std::fabs(fade - m_subCacheFade) < 0.002f) {
+        if (m_hbmSubPreview && std::fabs(fade - m_subCacheFade) < 0.002f && percent == m_nSubPercent) {
             return; // nothing changed on screen
         }
+        m_nSubPercent = percent;
         SendSubtitlePreview(fade);
         return;
     }
@@ -15784,7 +15890,7 @@ void CTvMenu::RenderSubtitlePreview()
     const float scale = static_cast<float>(PlayerStyleWidth(targetW, subW, subH) * 9.0 / 16.0 / 288.0);
     // RTS makes its font with a positive height (the whole character cell, CreateFont's convention),
     // so the same here: a negative height (the letters alone) came out about a third bigger
-    const int fontPx = std::max(12, static_cast<int>(st.fontSize * scale * st.fontScaleY / 100.0 + 0.5));
+    const int fontPx = std::max(12, static_cast<int>(st.fontSize * sizeFactor * scale * st.fontScaleY / 100.0 + 0.5));
     // Outline and shadow are NOT scaled with the area: for text subtitles and the player's own style RTS takes
     // their widths in screen pixels (no ScaledBorderAndShadow). A width under one pixel is drawn one pixel wide
     // at a share of its opacity, which is how a thinner edge looks.
@@ -15806,7 +15912,7 @@ void CTvMenu::RenderSubtitlePreview()
     const int outline = outlineW > 0.0 ? std::max(1, static_cast<int>(outlineW + 0.5)) : 0;
     const float outlineShare = outlineW > 0.0 && outlineW < 1.0 ? static_cast<float>(outlineW) : 1.0f;
     const int shadow = static_cast<int>(std::max(st.shadowDepthX, st.shadowDepthY) * texScale + 0.5);
-    const int marginPx = static_cast<int>(st.marginRect.bottom * scale + 0.5);
+    const int marginPx = static_cast<int>(marginLines * scale + 0.5);
     const bool box = (st.borderStyle == 1); // opaque box instead of an outline
     LPCWSTR text = L"This is how your subtitles look";
 
@@ -15922,6 +16028,7 @@ void CTvMenu::RenderSubtitlePreview()
         pd[i * 4 + 3] = static_cast<BYTE>(std::min(255.0f, a * 255.0f + 0.5f));
     }
     m_subCacheKey = key;
+    m_nSubPercent = percent;
     m_subCacheW = w;
     m_subCacheH = h;
     // Centred on the area, with its bottom at the chosen distance from the area's bottom (like a
@@ -15933,7 +16040,7 @@ void CTvMenu::RenderSubtitlePreview()
     SendSubtitlePreview(fade);
 }
 
-// Sends the cached sample subtitle to madVR at the given fade.
+// Sends the cached sample subtitle to madVR at the given fade, as bright as it is to be.
 void CTvMenu::SendSubtitlePreview(float fade)
 {
     IMadVROsdServices* osd = SubtitleOsd();
@@ -15948,10 +16055,14 @@ void CTvMenu::SendSubtitlePreview(float fade)
     BYTE* pd = out.Bits();
     const BYTE* ps = m_subCache.data();
     const size_t n = static_cast<size_t>(m_subCacheW) * m_subCacheH;
+    BYTE bright[256];
+    for (int i = 0; i < 256; i++) {
+        bright[i] = static_cast<BYTE>((i * m_nSubPercent + 50) / 100);
+    }
     for (size_t i = 0; i < n; i++) {
-        pd[i * 4 + 0] = ps[i * 4 + 0];
-        pd[i * 4 + 1] = ps[i * 4 + 1];
-        pd[i * 4 + 2] = ps[i * 4 + 2];
+        pd[i * 4 + 0] = bright[ps[i * 4 + 0]];
+        pd[i * 4 + 1] = bright[ps[i * 4 + 1]];
+        pd[i * 4 + 2] = bright[ps[i * 4 + 2]];
         pd[i * 4 + 3] = static_cast<BYTE>(ps[i * 4 + 3] * fade + 0.5f);
     }
     HBITMAP hbm = out.Detach();
@@ -17053,6 +17164,344 @@ void CTvMenu::RenderPicker()
     }
     m_hbmMenu = hbm;
     m_shown[ElemMenu].valid = false; // drawn the older way (no kept drawing)
+}
+
+// --- A curve of the subtitle options (CTvCurve), over the film. Two levels: the presets (Left / Right, used at once), and with Down or OK
+// the curve's own points, at any of its stops: Left / Right go along it, Up / Down change the value there, OK adds a point or removes it.
+// The sample subtitle shows the selected stop, a line on the curve the film as it is now
+void CTvMenu::OpenCurve(TvCurve curve)
+{
+    m_curve = curve;
+    m_bCurvePoints = false;
+    m_nOptionsFocus = m_nFocus;
+    const double now = CurveNow();
+    ShowPage(Page::Curve, CTvCurve::NearestStop(curve, now >= 0.0 ? now : curve == TvCurve::Light ? 0.0 : 1.85));
+}
+
+double CTvMenu::CurveNow() const
+{
+    return m_curve == TvCurve::Light ? static_cast<double>(g_subtitleSceneLight) : m_fSubShape > 0.0 ? m_fSubShape : -1.0;
+}
+
+int CTvMenu::CurveNowPlace() const
+{
+    const double now = CurveNow();
+    return now < 0.0 ? -1 : static_cast<int>(std::lround(CTvCurve::X(m_curve, now) * 200.0f)) * 1000 + static_cast<int>(std::lround(now * 100.0));
+}
+
+void CTvMenu::SetCurvePoint(int stop, int value)
+{
+    if (value != CTvCurve::Values(m_curve)[stop]) {
+        CTvCurve::SetPoint(m_curve, stop, value);
+    }
+}
+
+// Adds a point where there is none, on the curve; removes the one that is there
+void CTvMenu::ToggleCurvePoint(int stop)
+{
+    if (CTvCurve::Points(m_curve)[stop] < 0) {
+        CTvCurve::SetPoint(m_curve, stop, CTvCurve::Values(m_curve)[stop]);
+    } else if (CTvCurve::CanRemove(m_curve, stop)) {
+        CTvCurve::SetPoint(m_curve, stop, -1);
+    }
+    Render();
+}
+
+void CTvMenu::NextCurvePreset(int dir)
+{
+    const int count = CTvCurve::PresetCount(m_curve), last = count - (CTvCurve::HasCustom(m_curve) ? 0 : 1); // the custom one is the last
+    const int current = CTvCurve::Preset(m_curve);
+    const int next = std::clamp((current < 0 ? count : current) + dir, 0, last);
+    if (next != (current < 0 ? count : current)) {
+        CTvCurve::SetPreset(m_curve, next == count ? -1 : next);
+        Render();
+    }
+}
+
+void CTvMenu::DragCurvePoint(int y)
+{
+    if (m_nCurveBottom <= m_nCurveTop) {
+        return;
+    }
+    const double value = m_nCurveLow + (m_nCurveBottom - y) * static_cast<double>(m_nCurveHigh - m_nCurveLow) / (m_nCurveBottom - m_nCurveTop);
+    const int step = m_curve == TvCurve::Distance ? 1 : 5;
+    SetCurvePoint(m_nFocus, std::clamp(static_cast<int>(std::lround(value / step)) * step, std::max(m_nCurveLow, CTvCurve::Lowest(m_curve)), std::min(m_nCurveHigh, CTvCurve::Highest(m_curve))));
+    RequestRender();
+}
+
+// A click on a preset uses it; on the curve the nearest stop is selected and its value follows the mouse. right: removes the point there
+bool CTvMenu::ClickCurve(POINT pt, bool right)
+{
+    const auto preset = std::find_if(m_hitCurvePresets.begin(), m_hitCurvePresets.end(), [&](const auto& hit) { return PtInRect(&hit.first, pt); });
+    if (preset != m_hitCurvePresets.end()) {
+        if (!right) {
+            m_bCurvePoints = false;
+            CTvCurve::SetPreset(m_curve, preset->second);
+            Render();
+        }
+        return !right;
+    }
+    const int height = m_nCurveBottom - m_nCurveTop;
+    if (m_hitCurvePoints.size() < 2 || pt.y < m_nCurveTop - height / 4 || pt.y > m_nCurveBottom + height / 8) {
+        return false;
+    }
+    const auto nearest = std::min_element(m_hitCurvePoints.begin(), m_hitCurvePoints.end(), [&](const POINT& a, const POINT& b) { return std::abs(a.x - pt.x) < std::abs(b.x - pt.x); });
+    const int stop = static_cast<int>(nearest - m_hitCurvePoints.begin());
+    if (right) {
+        const int reach = (m_hitCurvePoints[1].x - m_hitCurvePoints[0].x) * 2 / 3;
+        if (std::abs(nearest->x - pt.x) > reach || std::abs(nearest->y - pt.y) > reach || !CTvCurve::CanRemove(m_curve, stop)) {
+            return false;
+        }
+        m_nFocus = stop;
+        ToggleCurvePoint(stop);
+        return true;
+    }
+    m_bCurvePoints = true;
+    m_nFocus = stop;
+    m_nDragPicker = stop;
+    DragCurvePoint(pt.y);
+    return true;
+}
+
+bool CTvMenu::HandleCurveKey(UINT vk, bool isRepeat)
+{
+    switch (vk) {
+        case VK_LEFT:
+        case VK_RIGHT: {
+            const int dir = vk == VK_RIGHT ? 1 : -1;
+            if (!m_bCurvePoints) {
+                NextCurvePreset(dir);
+                return true;
+            }
+            const int stop = std::clamp(m_nFocus + dir, 0, CTvCurve::Stops(m_curve) - 1);
+            if (stop != m_nFocus) {
+                m_nFocus = stop;
+                Render();
+            }
+            return true;
+        }
+        case VK_UP:
+        case VK_DOWN:
+            if (m_bCurvePoints) {
+                SetCurvePoint(m_nFocus, CTvCurve::Step(m_curve, CTvCurve::Values(m_curve)[m_nFocus], vk == VK_UP ? 1 : -1));
+                Render();
+            } else if (vk == VK_DOWN && !isRepeat) {
+                m_bCurvePoints = true;
+                Render();
+            }
+            return true;
+        case VK_RETURN:
+            if (!isRepeat) {
+                if (m_bCurvePoints) {
+                    ToggleCurvePoint(m_nFocus);
+                } else {
+                    m_bCurvePoints = true;
+                    Render();
+                }
+            }
+            return true;
+        case VK_ESCAPE:
+        case VK_BACK:
+        case VK_BROWSER_BACK:
+            if (!isRepeat) {
+                if (m_bCurvePoints) {
+                    m_bCurvePoints = false; // to the presets
+                    Render();
+                } else {
+                    Back(); // values are saved as they change
+                }
+            }
+            return true;
+        default:
+            return false;
+    }
+}
+
+void CTvMenu::RenderCurve()
+{
+    m_outRect = GetOutputRect(m_pOsd);
+    const int outW = m_outRect.right - m_outRect.left;
+    const int outH = m_outRect.bottom - m_outRect.top;
+    m_lastOutput = { outW, outH };
+
+    // Same scale as the lists ("Menu size")
+    const int unit = std::max(16, static_cast<int>(outH / 13.0f * 0.5f * Scale(TvOpt::MenuTextPct)));
+    const int pad = unit / 3;
+    const bool showHints = CTvMode::IsOn(TvOpt::KeyHints);
+    const int panelW = std::min(outW - unit, std::max(unit * 21, outW * 48 / 100 * CTvMode::Get(TvOpt::MenuTextPct) / 100));
+    HFONT fontTitle = MakeFont(unit * 52 / 100, FW_SEMIBOLD);
+    HFONT fontRow = MakeFont(unit * 44 / 100, FW_NORMAL);
+    HFONT fontPoint = MakeFont(unit * 44 / 100, FW_SEMIBOLD);
+    HFONT fontSmall = MakeFont(unit * 36 / 100, FW_NORMAL);
+    HFONT fontHint = MakeFont(unit * 31 / 100, FW_NORMAL);
+
+    // The presets, in as many lines as they need
+    const int current = CTvCurve::Preset(m_curve), count = CTvCurve::PresetCount(m_curve);
+    std::vector<std::pair<RECT, int>> presets;
+    const int chipH = unit * 74 / 100, chipGap = unit * 16 / 100;
+    int chipLines = 1, axisW = 0;
+    {
+        HDC hdcScreen = GetDC(nullptr);
+        HGDIOBJ old = SelectObject(hdcScreen, fontSmall);
+        int x = pad * 2, y = pad + unit;
+        const int all = count + (CTvCurve::HasCustom(m_curve) ? 1 : 0);
+        for (int i = 0; i < all; i++) {
+            const int preset = i < count ? i : -1;
+            const int w = TextWidth(hdcScreen, fontSmall, CTvCurve::PresetName(m_curve, preset)) + unit * 60 / 100;
+            if (x > pad * 2 && x + w > panelW - pad * 2) {
+                x = pad * 2;
+                y += chipH + chipGap;
+                chipLines++;
+            }
+            presets.push_back({ { x, y, std::min(x + w, panelW - pad * 2), y + chipH }, preset });
+            x += w + chipGap;
+        }
+        axisW = TextWidth(hdcScreen, fontSmall, CTvCurve::ValueText(m_curve, 100)) + unit * 20 / 100;
+        SelectObject(hdcScreen, old);
+        ReleaseDC(nullptr, hdcScreen);
+    }
+    const int graphTop = pad + unit + chipLines * (chipH + chipGap) + pad / 2;
+    const int namesH = unit * 60 / 100, captionH = unit * 64 / 100, hintH = showHints ? unit * 7 / 10 : 0;
+    const int rest = graphTop + namesH + captionH + hintH + pad;
+    const int graphH = std::clamp(outH * 62 / 100 - rest, unit * 5 / 2, unit * 5); // the sample subtitle stays clear
+    const int panelH = rest + graphH;
+    const int panelX = (outW - panelW) / 2;
+    const int panelY = outH * 4 / 100;
+    m_elemRect = { panelX, panelY, panelX + panelW, panelY + panelH };
+    m_hitRowsVisible = 0;
+    m_hitButtons.clear();
+    m_hitSeekX1 = m_hitSeekX0 = 0;
+    m_hitCurvePresets.clear();
+    m_hitCurvePoints.clear();
+
+    CDibCanvas& canvas = Content(SlotInfo, panelW, panelH);
+    if (!canvas.IsValid()) {
+        return;
+    }
+    HDC hdc = canvas.DC();
+    SetBkMode(hdc, TRANSPARENT);
+    RECT all = { 0, 0, panelW, panelH };
+    FillSolid(hdc, all, kPanelColor);
+    HGDIOBJ oldFont = SelectObject(hdc, fontTitle);
+
+    // The values it reaches from top to bottom; stays as it is while a point is dragged
+    const std::vector<int> points = CTvCurve::Points(m_curve), values = CTvCurve::Values(m_curve);
+    if (m_nDragPicker < 0) {
+        const int highest = *std::max_element(values.begin(), values.end());
+        m_nCurveLow = m_curve == TvCurve::Size ? 50 : 0;
+        m_nCurveHigh = m_curve == TvCurve::Size ? std::clamp((highest + 49) / 50 * 50, 150, 250) : m_curve == TvCurve::Light ? 100 : highest <= 30 ? 30 : highest <= 60 ? 60 : highest <= 100 ? 100 : 150;
+    }
+    const RECT rGraph = { pad * 2 + axisW, graphTop, panelW - pad * 2, graphTop + graphH };
+    const int plotTop = rGraph.top + unit * 70 / 100, plotBottom = rGraph.bottom - unit * 25 / 100; // (room for the values above the points)
+    const float left = rGraph.left + unit * 0.7f, right = rGraph.right - unit * 0.7f;
+    const int n = static_cast<int>(values.size());
+    std::vector<float> xs(n), ys(n);
+    auto yOf = [&](double value) { return plotBottom - static_cast<float>((value - m_nCurveLow) / (m_nCurveHigh - m_nCurveLow)) * (plotBottom - plotTop); };
+    for (int i = 0; i < n; i++) {
+        xs[i] = left + (right - left) * i / (n - 1);
+        ys[i] = yOf(values[i]);
+        m_hitCurvePoints.push_back({ panelX + static_cast<int>(xs[i]), panelY + static_cast<int>(ys[i]) });
+    }
+    m_nCurveTop = panelY + plotTop;
+    m_nCurveBottom = panelY + plotBottom;
+    FillSolid(hdc, rGraph, Mix(kPanelColor, kTextColor, 0.05f));
+    const int hair = std::max(1, unit / 40);
+    for (int k = 0; k <= 2; k++) {
+        const int y = static_cast<int>(yOf(m_nCurveLow + (m_nCurveHigh - m_nCurveLow) * k / 2.0));
+        RECT line = { rGraph.left, y, rGraph.right, y + hair };
+        FillSolid(hdc, line, Mix(kPanelColor, kTextColor, 0.16f));
+    }
+    // The film as it is now
+    const double now = CurveNow();
+    m_nCurveNow = CurveNowPlace();
+    if (now >= 0.0) {
+        const int x = static_cast<int>(left + (right - left) * CTvCurve::X(m_curve, now));
+        RECT line = { x - hair, rGraph.top, x + hair, rGraph.bottom };
+        FillSolid(hdc, line, Mix(kPanelColor, kTextColor, 0.45f));
+    }
+    // The curve: on beyond its ends, where it stays the same. Its points; a small dot at the stops without one
+    const int selected = m_bCurvePoints ? std::clamp(m_nFocus, 0, n - 1) : -1;
+    const float thick = std::max(1.5f, unit * 0.045f);
+    canvas.LineAA(rGraph.left + thick, ys[0], xs[0], ys[0], thick, kFocusColor);
+    for (int i = 1; i < n; i++) {
+        canvas.LineAA(xs[i - 1], ys[i - 1], xs[i], ys[i], thick, kFocusColor);
+    }
+    canvas.LineAA(xs[n - 1], ys[n - 1], rGraph.right - thick, ys[n - 1], thick, kFocusColor);
+    for (int i = 0; i < n; i++) {
+        const float r = unit * (i == selected ? 0.2f : points[i] >= 0 ? 0.14f : 0.065f);
+        if (i == selected) {
+            canvas.FillCircleAA(xs[i], ys[i], r * 1.45f, kFocusColor);
+        }
+        canvas.FillCircleAA(xs[i], ys[i], r, kTextColor);
+        if (i == selected && points[i] < 0) {
+            canvas.FillCircleAA(xs[i], ys[i], r * 0.65f, kPanelColor);
+        }
+    }
+    for (const auto& p : presets) {
+        const float l = static_cast<float>(p.first.left), t = static_cast<float>(p.first.top), r = static_cast<float>(p.first.right), b = static_cast<float>(p.first.bottom);
+        // the preset in use; brighter while the arrows are on them
+        const COLORREF back = p.second != current ? Mix(kPanelColor, kTextColor, 0.12f) : m_bCurvePoints ? Mix(kPanelColor, kFocusColor, 0.45f) : kFocusColor;
+        canvas.FillRoundPolyAA({ { l, t }, { r, t }, { r, b }, { l, b } }, (b - t) / 2.0f, back);
+        RECT hit = p.first;
+        OffsetRect(&hit, panelX, panelY);
+        m_hitCurvePresets.push_back({ hit, p.second });
+    }
+
+    // Texts
+    const wchar_t arrow[] = { L' ', L' ', 0x2192, L' ', L' ', 0 };
+    RECT rTitle = { pad * 2, pad, panelW - pad * 2, pad + unit };
+    DrawLine(hdc, fontTitle, kDimTextColor, CTvCurve::Name(m_curve), rTitle, DT_LEFT);
+    if (selected >= 0) {
+        DrawLine(hdc, fontRow, kTextColor, CTvCurve::AtText(m_curve, CTvCurve::StopAt(m_curve, selected)) + arrow + CTvCurve::ValueText(m_curve, values[selected]), rTitle, DT_RIGHT);
+    }
+    for (const auto& p : presets) {
+        DrawLine(hdc, fontSmall, kTextColor, CTvCurve::PresetName(m_curve, p.second), p.first, DT_CENTER);
+    }
+    for (int k = 0; k <= 2; k++) {
+        const int value = m_nCurveLow + (m_nCurveHigh - m_nCurveLow) * k / 2, y = static_cast<int>(yOf(value));
+        RECT r = { 0, y - unit / 2, rGraph.left - unit * 15 / 100, y + unit / 2 };
+        DrawLine(hdc, fontSmall, kDimTextColor, CTvCurve::ValueText(m_curve, value), r, DT_RIGHT);
+    }
+    for (int i = 0; i < n; i++) {
+        const bool chosen = i == selected;
+        const int x = static_cast<int>(xs[i]), y = static_cast<int>(ys[i]);
+        if (chosen || points[i] >= 0) {
+            RECT rValue = { x - unit, y - unit * 85 / 100, x + unit, y - unit * 30 / 100 };
+            DrawLine(hdc, chosen ? fontPoint : fontSmall, chosen ? kTextColor : kDimTextColor, CTvCurve::ValueText(m_curve, values[i], true), rValue, DT_CENTER);
+        }
+        RECT rName = { x - unit, rGraph.bottom, x + unit, rGraph.bottom + namesH };
+        DrawLine(hdc, chosen ? fontPoint : fontSmall, chosen || points[i] >= 0 ? kTextColor : kDimTextColor, CTvCurve::AtText(m_curve, CTvCurve::StopAt(m_curve, i), true), rName, DT_CENTER);
+    }
+    RECT rCaption = { pad * 2, rGraph.bottom + namesH, panelW - pad * 2, rGraph.bottom + namesH + captionH };
+    if (now >= 0.0) {
+        CStringW s;
+        s.Format(TvFmt(L"Now %s"), CTvCurve::AtText(m_curve, now).GetString());
+        s += arrow + CTvCurve::ValueText(m_curve, static_cast<int>(std::lround(CTvCurve::ValueAt(m_curve, now))));
+        const RawText raw(true);
+        DrawLine(hdc, fontSmall, kTextColor, s, rCaption, DT_RIGHT);
+        rCaption.right -= TextWidth(hdc, fontSmall, s) + unit / 2;
+    }
+    DrawLine(hdc, fontSmall, kDimTextColor, m_curve == TvCurve::Light ? L"Average light of the picture (APL), %" : L"Shape of the picture", rCaption, DT_LEFT);
+    if (showHints) {
+        CStringW hint;
+        if (selected < 0) {
+            hint.Format(TvFmt(L"%s%s preset   OK change the points   Back done"), kTriLeft, kTriRight);
+        } else if (points[selected] < 0 || CTvCurve::CanRemove(m_curve, selected)) {
+            hint.Format(TvFmt(L"%s%s along the curve   %s change   OK %s   Back presets"), kTriLeft, kTriRight, kArrowUpDown,
+                        TvText(points[selected] < 0 ? L"add a point" : L"remove the point"));
+        } else {
+            hint.Format(TvFmt(L"%s%s along the curve   %s change   Back presets"), kTriLeft, kTriRight, kArrowUpDown);
+        }
+        RECT rHint = { pad * 2, panelH - pad - hintH, panelW - pad * 2, panelH - pad };
+        DrawLine(hdc, fontHint, kDimTextColor, hint, rHint, DT_LEFT);
+    }
+
+    SelectObject(hdc, oldFont);
+    for (HFONT font : { fontTitle, fontRow, fontPoint, fontSmall, fontHint }) {
+        ReleaseFont(font);
+    }
+    PerfMark("draw");
+    Present(ElemMenu, SlotInfo, panelX, panelY, pad, kPanelAlpha, 1, outH * 2 / 100);
 }
 
 void CTvMenu::RenderPauseScreen()

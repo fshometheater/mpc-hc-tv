@@ -1321,6 +1321,10 @@ void LibassContext::ApplyArea(const CRect& frame, const CRect& whole, const CRec
             }
         }
         style.FontSize *= k;
+        if (byWidth && IsPlayerStyle(style)) {
+            style.MarginV = std::lround(SubtitleMarginFor(style.MarginV, track->PlayResY / 288.0, playerArea.Width(), playerArea.Height()));
+            style.FontSize *= SubtitleSizeFactor(m_STS->m_SubRendererSettings.defaultStyle.fontScaleX, playerArea.Width(), playerArea.Height());
+        }
         style.MarginV = std::lround(style.MarginV * k);
         if (barsKnown) {
             int left, right, vertical;

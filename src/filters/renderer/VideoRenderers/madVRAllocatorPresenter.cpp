@@ -74,6 +74,7 @@ STDMETHODIMP CmadVRAllocatorPresenter::NonDelegatingQueryInterface(REFIID riid, 
 
 HRESULT CmadVRAllocatorPresenter::SetDevice(IDirect3DDevice9* pD3DDev)
 {
+    m_light.SetDevice(pD3DDev);
     if (!pD3DDev) {
         // release all resources
         m_pSubPicQueue = nullptr;
@@ -142,6 +143,13 @@ HRESULT CmadVRAllocatorPresenter::RenderEx3(REFERENCE_TIME rtStart,
     if (atpf > 0 && m_pSubPicQueue) {
         m_fps = 10000000.0 / atpf;
         m_pSubPicQueue->SetFPS(m_fps);
+    }
+    if (m_pSubPicProvider && CSubtitleLight::On()) {
+        bool hdr = false; // madVR sends the picture as HDR: PQ
+        if (CComQIPtr<IMadVRInfo> pMVRI = m_pMVR) {
+            pMVRI->GetBool("hdrOutput", &hdr);
+        }
+        m_light.Measure(croppedVideoRect, rtStart, hdr);
     }
     AlphaBltSubPic(viewportRect, pictureRect, nullptr, videoStretchFactor, xOffsetInPixels);
     return S_OK;

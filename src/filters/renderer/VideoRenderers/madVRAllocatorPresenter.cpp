@@ -75,6 +75,7 @@ STDMETHODIMP CmadVRAllocatorPresenter::NonDelegatingQueryInterface(REFIID riid, 
 HRESULT CmadVRAllocatorPresenter::SetDevice(IDirect3DDevice9* pD3DDev)
 {
     m_light.SetDevice(pD3DDev);
+    m_picture.SetDevice(pD3DDev);
     if (!pD3DDev) {
         // release all resources
         m_pSubPicQueue = nullptr;
@@ -131,7 +132,11 @@ HRESULT CmadVRAllocatorPresenter::RenderEx3(REFERENCE_TIME rtStart,
         m_pictureRect = pictureRect;
         m_videoRect.SetRectEmpty(); // so that SetPosition takes both over
     }
-    __super::SetPosition(viewportRect, croppedVideoRect);
+    m_bWaitForSubPic = false;
+    const bool findPicture = g_subtitleFindPicture;
+    if (!findPicture) {
+        __super::SetPosition(viewportRect, croppedVideoRect);
+    }
     if (!g_bExternalSubtitleTime) {
         if (g_bExternalSubtitle && g_dRate != 0.0) {
             const REFERENCE_TIME sampleTime = rtStart - g_tSegmentStart;
@@ -144,6 +149,24 @@ HRESULT CmadVRAllocatorPresenter::RenderEx3(REFERENCE_TIME rtStart,
         m_fps = 10000000.0 / atpf;
         m_pSubPicQueue->SetFPS(m_fps);
     }
+    // The shape this very picture has. madVR's window for the subtitles is the cropped picture too when it moves them into it
+    if (!findPicture) {
+        m_picture.Forget();
+    } else {
+        CComPtr<ISubPic> now;
+        const CRect found = m_picture.Find(pictureRect, rtStart, atpf, m_pSubPicProvider && m_pSubPicQueue->LookupSubPic(m_rtNow, false, now));
+        now.Release();
+        CRect window(viewportRect), video(croppedVideoRect);
+        if (!found.IsRectEmpty()) {
+            window = window == video ? found : window;
+            video = found;
+        }
+        if (window != m_windowRect || video != m_videoRect) {
+            Place(window, video, m_rtNow);
+            SetTime(m_rtNow + m_rtSubtitleDelay);
+            m_bWaitForSubPic = true; // or the line would be gone for a moment
+        }
+    }
     if (m_pSubPicProvider && CSubtitleLight::On()) {
         bool hdr = false; // madVR sends the picture as HDR: PQ
         if (CComQIPtr<IMadVRInfo> pMVRI = m_pMVR) {
@@ -151,7 +174,7 @@ HRESULT CmadVRAllocatorPresenter::RenderEx3(REFERENCE_TIME rtStart,
         }
         m_light.Measure(croppedVideoRect, rtStart, hdr);
     }
-    AlphaBltSubPic(viewportRect, pictureRect, nullptr, videoStretchFactor, xOffsetInPixels);
+    AlphaBltSubPic(m_windowRect, pictureRect, nullptr, videoStretchFactor, xOffsetInPixels);
     return S_OK;
 }
 

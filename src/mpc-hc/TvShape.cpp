@@ -26,6 +26,7 @@
 #include "MainFrm.h"
 #include "mplayerc.h"
 #include "../SubPic/SubPicAllocatorPresenterImpl.h"
+#include "../SubPic/SubtitlePicture.h"
 #include "../Subtitles/SubRendererSettings.h"
 
 UINT_PTR CTvShape::s_timer = 0;
@@ -170,6 +171,7 @@ void CALLBACK CTvShape::OnTimer(HWND, UINT, UINT_PTR, DWORD)
 {
     s_madVr = AfxGetAppSettings().bTvMode && CTvMode::Get(TvOpt::MenuShape) == Auto ? CTvMenu::Instance().MadVrLensFactor() : 1.0;
     s_inPicture = false;
+    g_subtitleFindPicture = (g_subtitleShapeSize[0] >= 0 || g_subtitleShapeMargin[0] >= 0) && CTvMenu::Instance().MadVrMovesSubtitles();
     s_mask = AfxGetAppSettings().bTvMode ? CTvMenu::Instance().MadVrMask(s_inPicture) : RECT {};
     Apply();
 }

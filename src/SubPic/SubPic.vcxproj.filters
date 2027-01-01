@@ -76,6 +76,9 @@
     <ClInclude Include="SubtitleLight.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="SubtitlePicture.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="SubPicImpl.h">
       <Filter>Header Files</Filter>
     </ClInclude>

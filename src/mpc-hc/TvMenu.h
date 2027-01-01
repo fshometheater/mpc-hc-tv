@@ -91,6 +91,7 @@ public:
     void OnShapeCommand(CMainFrame* pMainFrame, UINT nID); // ID_TV_SHAPE_*: a menu shape, or the next one
     void OnShapeChanged();               // CTvShape: draw with the new shape
     double MadVrLensFactor();            // madVR's lens stretch for the display in use, 1 = no lens (or not madVR)
+    bool MadVrMovesSubtitles();          // into the picture, between black bars it finds
     RECT MadVrMask(bool& inPicture);     // the borders madVR keeps free (all 0 = none), and if its messages go inside the picture
 
     bool IsOpen() const { return m_bOpen; }

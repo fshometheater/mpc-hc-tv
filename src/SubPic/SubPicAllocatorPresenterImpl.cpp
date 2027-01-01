@@ -141,7 +141,7 @@ HRESULT CSubPicAllocatorPresenterImpl::AlphaBltSubPic(const CRect& windowRect,
                                                    int xOffsetInPixels /*= 0*/, int yOffsetInPixels /*= 0*/)
 {
     CComPtr<ISubPic> pSubPic;
-    if (m_pSubPicQueue->LookupSubPic(m_rtNow, !IsRendering(), pSubPic)) {
+    if (m_pSubPicQueue->LookupSubPic(m_rtNow, m_bWaitForSubPic || !IsRendering(), pSubPic)) {
         CRect rcSource, rcDest;
 
         const CRenderersSettings& r = GetRenderersSettings();
@@ -197,8 +197,13 @@ void CSubPicAllocatorPresenterImpl::SetAllocatorVideoRects()
 
 STDMETHODIMP_(void) CSubPicAllocatorPresenterImpl::SetPosition(RECT w, RECT v)
 {
+    Place(w, v, -1);
+}
+
+void CSubPicAllocatorPresenterImpl::Place(const CRect& w, const CRect& v, REFERENCE_TIME from)
+{
     bool bWindowPosChanged = !!(m_windowRect != w);
-    bool bWindowSizeChanged = !!(m_windowRect.Size() != CRect(w).Size());
+    bool bWindowSizeChanged = !!(m_windowRect.Size() != w.Size());
     bool bVideoRectChanged = !!(m_videoRect != v);
 
     m_windowRect = w;
@@ -237,11 +242,11 @@ STDMETHODIMP_(void) CSubPicAllocatorPresenterImpl::SetPosition(RECT w, RECT v)
         SetAllocatorVideoRects();
 
         if (m_pSubPicQueue) {
-            m_pSubPicQueue->Invalidate();
+            m_pSubPicQueue->Invalidate(from);
         }
     }
 
-	if (bWindowPosChanged || bVideoRectChanged || m_bOtherTransform) {
+	if (from < 0 && (bWindowPosChanged || bVideoRectChanged || m_bOtherTransform)) {
         Paint(false);
 		m_bOtherTransform = false;
     }

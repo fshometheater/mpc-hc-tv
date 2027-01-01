@@ -23,6 +23,7 @@
 #include "../SubPic/SubPicAllocatorPresenterImpl.h"
 #include "../SubPic/ISubRender.h"
 #include "../SubPic/SubtitleLight.h"
+#include "../SubPic/SubtitlePicture.h"
 
 namespace DSObjects
 {
@@ -30,6 +31,7 @@ namespace DSObjects
     {
         CComPtr<IUnknown> m_pMVR;
         CSubtitleLight m_light; // of the scene, for subtitles that follow it
+        CSubtitlePicture m_picture; // between black bars, for subtitles that go by its shape
         float SubtitleBrightness(const CRect& where) override { return m_light.Brightness(where); }
     public:
         CmadVRAllocatorPresenter(HWND hWnd, HRESULT& hr, CString& _Error);

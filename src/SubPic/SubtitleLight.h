@@ -83,6 +83,8 @@ class CSubtitleLight
         return (h & 0x8000) ? 0.0f : e ? std::ldexp(1.0f + m / 1024.0f, e - 15) : m / 16777216.0f;
     }
 
+    static float Light(float level) { return std::pow(level, 2.2f); }
+
     // BT.2020 PQ as the signal level SDR has for the same light (100 cd/m2 and up = white)
     static float FromPq(float code)
     {
@@ -91,6 +93,14 @@ class CSubtitleLight
         return std::pow(std::min(nits / 100.0f, 1.0f), 1.0f / 2.4f);
     }
 
+public:
+    static bool CanRead(D3DFORMAT format)
+    {
+        return format == D3DFMT_A8R8G8B8 || format == D3DFMT_X8R8G8B8 || format == D3DFMT_A2R10G10B10 || format == D3DFMT_A2B10G10R10 ||
+               format == D3DFMT_A16B16G16R16 || format == D3DFMT_A16B16G16R16F;
+    }
+
+    // Signal level of a pixel, 0 .. 1
     static float Level(D3DFORMAT format, const BYTE* row, int x)
     {
         float r, g, b;
@@ -113,8 +123,7 @@ class CSubtitleLight
         return std::clamp(0.2126f * r + 0.7152f * g + 0.0722f * b, 0.0f, 1.0f);
     }
 
-    static float Light(float level) { return std::pow(level, 2.2f); }
-
+private:
     // Black bars that are part of the video are not the scene. Their edges show once the picture beside them is lit; until then, and in dark
     // scenes later, what was found last stays. Something in the bars: they are gone (films that change their shape)
     void FindBars(const std::vector<float>& cells)
@@ -167,8 +176,7 @@ class CSubtitleLight
         }
         Release();
         m_format = format;
-        if (format != D3DFMT_A8R8G8B8 && format != D3DFMT_X8R8G8B8 && format != D3DFMT_A2R10G10B10 && format != D3DFMT_A2B10G10R10 &&
-                format != D3DFMT_A16B16G16R16 && format != D3DFMT_A16B16G16R16F) {
+        if (!CanRead(format)) {
             return false;
         }
         for (Copy& c : m_copies) {

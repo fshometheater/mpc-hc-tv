@@ -18606,6 +18606,18 @@ CComQIPtr<IMadVRSettings> CTvMenu::MadVrScreenConfig(CStringW& used)
     return device.IsEmpty() ? nullptr : s;
 }
 
+bool CTvMenu::MadVrMovesSubtitles()
+{
+    CStringW device;
+    const auto s = MadVrScreenConfig(device);
+    const auto isOn = [&](LPCWSTR path) {
+        BOOL on = FALSE;
+        return s->SettingsGetBoolean(MadVrResolve(m_pMadVr, path), &on) && on;
+    };
+    return s && isOn(L"processing\\zoomControl\\detectBars") && isOn(L"processing\\zoomControl\\moveSubs") &&
+           isOn(L"processing\\zoomControl\\moveSubsUp"); // (else to the bottom of the screen)
+}
+
 RECT CTvMenu::MadVrMask(bool& inPicture)
 {
     RECT mask = {};

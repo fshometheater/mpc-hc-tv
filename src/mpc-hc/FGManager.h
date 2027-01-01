@@ -114,6 +114,7 @@ protected:
     STDMETHODIMP ConnectFilter(IBaseFilter* pBF, IPin* pPinIn);
     STDMETHODIMP ConnectFilter(IPin* pPinOut, IBaseFilter* pBF);
     STDMETHODIMP ConnectFilterDirect(IPin* pPinOut, IBaseFilter* pBF, const AM_MEDIA_TYPE* pmt);
+    void AskXySubFilter();
     STDMETHODIMP NukeDownstream(IUnknown* pUnk);
     STDMETHODIMP FindInterface(REFIID iid, void** ppv, BOOL bRemove);
     STDMETHODIMP AddToROT();

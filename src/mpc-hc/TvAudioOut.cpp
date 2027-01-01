@@ -33,6 +33,7 @@
 
 CComPtr<IMpcAudioRendererFilter> CTvAudioOut::s_own;
 std::vector<std::pair<CStringW, CStringW>> CTvAudioOut::s_devices;
+CStringW CTvAudioOut::s_other;
 
 namespace
 {
@@ -148,9 +149,11 @@ CStringW CTvAudioOut::Name(const CStringW& displayName)
 std::vector<CStringW> CTvAudioOut::Renderers()
 {
     std::vector<CStringW> names = { Name(L""), Name(AUDRNDT_MPC), Name(AUDRNDT_INTERNAL) };
-    const CStringW set = AfxGetAppSettings().strAudioRendererDisplayName;
-    if (!set.IsEmpty() && set != AUDRNDT_MPC && set != AUDRNDT_INTERNAL) {
-        names.push_back(Name(set)); // picked in the Options
+    if (Renderer() == 3) {
+        s_other = AfxGetAppSettings().strAudioRendererDisplayName;
+    }
+    if (!s_other.IsEmpty()) {
+        names.push_back(Name(s_other));
     }
     return names;
 }
@@ -163,11 +166,12 @@ int CTvAudioOut::Renderer()
 
 void CTvAudioOut::SetRenderer(int index)
 {
-    if (index < 0 || index > 2) {
-        return; // the one that is set already
+    if (index < 0 || index > 3 || index == Renderer()) {
+        return;
     }
+    Renderers(); // (keeps the one picked in the Options)
     auto& s = AfxGetAppSettings();
-    const LPCWSTR names[] = { L"", AUDRNDT_MPC, AUDRNDT_INTERNAL };
+    const LPCWSTR names[] = { L"", AUDRNDT_MPC, AUDRNDT_INTERNAL, s_other };
     s.strAudioRendererDisplayName = names[index];
     s.SaveSettings();
 }

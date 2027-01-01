@@ -61,4 +61,5 @@ private:
     static CComPtr<IMpcAudioRendererFilter> InGraph(IFilterGraph* graph);
     static CComPtr<IMpcAudioRendererFilter> s_own;
     static std::vector<std::pair<CStringW, CStringW>> s_devices; // name, id
+    static CStringW s_other; // a renderer picked in the Options: it stays in the list after another was chosen
 };

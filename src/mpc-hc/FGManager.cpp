@@ -1213,6 +1213,34 @@ QWORD CFGManager::GetFileVersionFromRegCLSID(CString clsid)
     return qwFileVersion;
 }
 
+// XySubFilter's AutoLoader loads it for a subtitle file next to the film when a sound stream is connected and the video renderer
+// is there already. In a film without sound that never happens, so it is asked about one once the graph is complete.
+void CFGManager::AskXySubFilter()
+{
+    if (AfxGetAppSettings().GetSubtitleRenderer() != CAppSettings::SubtitleRenderer::XY_SUB_FILTER) {
+        return;
+    }
+    BeginEnumFilters(this, pEF, pBF) {
+        if (GetCLSID(pBF) == CLSID_XySubFilter) {
+            return;
+        }
+    }
+    EndEnumFilters;
+
+    CComPtr<IBaseFilter> pLoader;
+    if (FAILED(pLoader.CoCreateInstance(CLSID_XySubFilter_AutoLoader))) {
+        return;
+    }
+    CTvXyStyle::BeforeLoad(this);
+    if (SUCCEEDED(AddFilter(pLoader, L"XySubFilter AutoLoader"))) {
+        if (CComPtr<IPin> pPin = GetFirstPin(pLoader, PINDIR_INPUT)) {
+            const CMediaType mt(&MEDIATYPE_Audio);
+            pPin->QueryAccept(&mt); // it never accepts, the filter is in the graph afterwards
+        }
+        RemoveFilter(pLoader);
+    }
+}
+
 STDMETHODIMP CFGManager::RenderFile(LPCWSTR lpcwstrFileName, LPCWSTR lpcwstrPlayList)
 {
     TRACE(_T("CFGManager::RenderFile on thread: %lu\n"), GetCurrentThreadId());
@@ -1261,6 +1289,9 @@ STDMETHODIMP CFGManager::RenderFile(LPCWSTR lpcwstrFileName, LPCWSTR lpcwstrPlay
             }
 
             if (SUCCEEDED(hr = ConnectFilter(pBF, nullptr))) {
+                if (!m_bIsPreview && !m_ignoreVideo) {
+                    AskXySubFilter();
+                }
                 // insert null video renderer on next RenderFile call which is used for audio dubs
                 m_ignoreVideo = True;
                 TRACE(_T("CFGManager::RenderFile complete\n"));

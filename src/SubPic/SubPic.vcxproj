@@ -76,6 +76,8 @@
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="SubPicAllocatorPresenterImpl.h" />
     <ClInclude Include="SubPicImpl.h" />
+    <ClInclude Include="SubtitleLight.h" />
+    <ClInclude Include="SubtitlePicture.h" />
     <ClInclude Include="SubPicProviderImpl.h" />
     <ClInclude Include="SubPicQueueImpl.h" />
     <ClInclude Include="SubPicQueueTiming.h" />

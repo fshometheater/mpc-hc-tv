@@ -50,6 +50,9 @@ protected:
     CRect m_videoRect, m_windowRect;
     CRect m_pictureRect; // the whole picture, when m_videoRect is only its part without black bars; else empty
     void SetAllocatorVideoRects();
+    // SetPosition for the frame that is drawn right now: what is drawn for earlier times stays, and the renderer isn't asked to draw again
+    void Place(const CRect& w, const CRect& v, REFERENCE_TIME from);
+    bool m_bWaitForSubPic = false; // wait for a subtitle that isn't drawn yet, also while playing
     // An anamorphic lens shows everything this much wider than it is drawn: subtitles are laid out for a window that much
     // wider, and their picture is squeezed into the real one. 1 = no lens
     std::atomic<double> m_lens;
@@ -76,6 +79,8 @@ protected:
                            SubPicDesc* pTarget = nullptr,
                            const double videoStretchFactor = 1.0,
                            int xOffsetInPixels = 0, int yOffsetInPixels = 0);
+    // What the colors of the subtitles drawn there are multiplied by
+    virtual float SubtitleBrightness(const CRect& where) { return 1.0f; }
 
     void UpdateXForm();
     HRESULT CreateDIBFromSurfaceData(D3DSURFACE_DESC desc, D3DLOCKED_RECT r, BYTE* lpDib) const;

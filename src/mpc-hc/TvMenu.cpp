@@ -18609,7 +18609,9 @@ CComQIPtr<IMadVRSettings> CTvMenu::MadVrScreenConfig(CStringW& used)
 bool CTvMenu::MadVrMovesSubtitles()
 {
     CStringW device;
-    const auto s = MadVrScreenConfig(device);
+    MadVrScreenConfig(device); // (looks for madVR; the display doesn't matter here)
+    CMainFrame* pMF = AfxGetMainFrame();
+    const CComQIPtr<IMadVRSettings> s(pMF && pMF->GetLoadState() == MLS::LOADED ? m_pMadVr.p : nullptr);
     const auto isOn = [&](LPCWSTR path) {
         BOOL on = FALSE;
         return s->SettingsGetBoolean(MadVrResolve(m_pMadVr, path), &on) && on;

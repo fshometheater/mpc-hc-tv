@@ -89,6 +89,8 @@ public:
 
     void OnShapeCommand(CMainFrame* pMainFrame, UINT nID); // ID_TV_SHAPE_*: a menu shape, or the next one
     void OnShapeChanged();               // CTvShape: draw with the new shape
+    CComPtr<IBaseFilter> LavFilter(bool video); // the running one
+    void SetAudioAsFilm(struct IMpcAudioRendererFilter* p, bool on); // CTvAudioOut, LAV's mixing with it
     double MadVrLensFactor();            // madVR's lens stretch for the display in use, 1 = no lens (or not madVR)
     RECT MadVrMask(bool& inPicture);     // the borders madVR keeps free (all 0 = none), and if its messages go inside the picture
 
@@ -336,8 +338,13 @@ private:
     void BackupRestore();
     // LAV Audio / Video pages: settings changed through LAV's own interface on the running
     // filter, then saved the way MPC-HC's Options save them
-    int m_nLavPage = 0; // 0 audio, 1 video
-    CComPtr<IBaseFilter> LavFilter(bool video);
+    int m_nLavPage = 0; // 0 audio, 1 video, 2 the audio output (CTvAudioOut)
+    int m_nLavFocus = 0; // the row the audio output page was opened from
+    CStringW m_strAudioOutSeen; // what the audio output page shows as playing now
+    ULONGLONG m_nAudioOutAsked = 0;
+    CComPtr<IUnknown> LavTarget(int page);
+    CStringW AudioOutNow();
+    CStringW m_strLoadedAudioRenderer; // what this file plays with
     void LavStep(int defIndex, int dir);
     void LavSet(int defIndex, int value);
     void LavSave(bool video);

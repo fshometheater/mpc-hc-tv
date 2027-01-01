@@ -23,6 +23,7 @@
 #include "TvTracks.h"
 #include "TvMode.h"
 #include "TvAbout.h"
+#include "TvAudioOut.h"
 #include "TvLang.h"
 #include "MainFrm.h"
 #include "mplayerc.h"
@@ -42,6 +43,7 @@
 #include "../Subtitles/SubRendererSettings.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
 #include "LAVFilters/src/include/LAVAudioSettings.h"
+#include "../thirdparty/MpcAudioRenderer/IMpcAudioRenderer.h"
 #include <functional>
 #include <map>
 #include <memory>
@@ -4293,7 +4295,7 @@ namespace
 {
     enum class LvKind { Heading, Bool, Choice, Int };
     struct LavDef {
-        int page = 0;          // 0 audio, 1 video
+        int page = 0;          // 0 audio, 1 video, 2 audio output
         LvKind kind = LvKind::Heading;
         LPCWSTR label = L"";
         int col = 0;
@@ -4303,7 +4305,22 @@ namespace
         int fadeUnless = -1;   // faded while that setting is 0 (off / "None")
         std::function<bool(IUnknown*, int&)> get;
         std::function<void(IUnknown*, int)> set;
+        LPCWSTR help = L"";
+        std::function<std::vector<CStringW>()> list; // Choice: names that aren't fixed (already translated)
+        std::function<bool(IUnknown*)> faded;
     };
+
+    std::vector<CStringW> LavNames(const LavDef& d)
+    {
+        if (d.list) {
+            return d.list();
+        }
+        std::vector<CStringW> names;
+        for (LPCWSTR n : d.names) {
+            names.push_back(TvText(n));
+        }
+        return names;
+    }
 
     template <class I>
     LavDef LvDef(int page, LvKind kind, LPCWSTR label, int col, std::function<bool(I*, int&)> g, std::function<void(I*, int)> s)
@@ -4449,8 +4466,90 @@ namespace
             d.names = { L"Auto", L"Aggressive", L"Force", L"Disabled" };
             add(d);
         }
+
+        // Audio again: LAV's mixing page
+        head(0, L"Mixing", 1);
+        const int mix = aBool(L"Enable mixing", 1, &A::GetMixingEnabled, &A::SetMixingEnabled);
+        {
+            static const DWORD layouts[] = { 0x4, 0x3, 0x603, 0x60F, 0x70F, 0x63F };
+            LavDef d = LvDef<A>(0, LvKind::Choice, L"Output speaker configuration", 1,
+                                [](A* p, int& v) { v = static_cast<int>(std::find(std::begin(layouts), std::end(layouts), p->GetMixingLayout()) - std::begin(layouts)); return true; },
+                                [](A* p, int v) { p->SetMixingLayout(layouts[std::clamp(v, 0, static_cast<int>(_countof(layouts)) - 1)]); });
+            d.names = { L"Mono", L"Stereo", L"Quadraphonic", L"5.1 Surround", L"6.1 Surround", L"7.1 Surround" };
+            d.fadeUnless = mix;
+            add(d);
+        }
+        defs[add(LvDef<A>(0, LvKind::Bool, L"Don't mix stereo sources", 1, [](A* p, int& v) { v = (p->GetMixingFlags() & LAV_MIXING_FLAG_UNTOUCHED_STEREO) ? 1 : 0; return true; },
+                          [](A* p, int v) { const DWORD f = p->GetMixingFlags(); p->SetMixingFlags(v ? f | LAV_MIXING_FLAG_UNTOUCHED_STEREO : f & ~LAV_MIXING_FLAG_UNTOUCHED_STEREO); }))].fadeUnless = mix;
+
+        // Audio output: which renderer, and the settings of MPC Audio Renderer (left: what matters for the receiver; right: the rest)
+        using O = IMpcAudioRendererFilter;
+        auto oRow = [&](LvKind kind, LPCWSTR label, int col, std::function<int(O*)> get, std::function<void(O*, int)> set, LPCWSTR help, std::function<bool(O*)> faded) {
+            LavDef d = LvDef<O>(2, kind, label, col, [get](O* p, int& v) { v = get(p); return true; }, set);
+            d.help = help;
+            d.faded = [faded](IUnknown* u) { CComQIPtr<O> p(u); return p && faded(p); };
+            defs.push_back(d);
+            return static_cast<int>(defs.size()) - 1;
+        };
+        const auto notMpc = [](O*) { return !CTvAudioOut::IsMpc(); };
+        const auto notExclusive = [](O* p) { return !CTvAudioOut::IsMpc() || p->GetWasapiMode() != MODE_WASAPI_EXCLUSIVE; };
+        head(2, L"Output", 0);
+        {
+            LavDef d = LvDef<O>(2, LvKind::Bool, L"Send audio as the film has it", 0, [](O* p, int& v) { v = CTvAudioOut::IsAsFilm(p, CTvMenu::Instance().LavFilter(false)) ? 1 : 0; return true; },
+                                [](O* p, int v) { CTvMenu::Instance().SetAudioAsFilm(p, v != 0); });
+            d.help = L"Stereo goes out as stereo and 5.1 as 5.1, whatever Windows is set to. Other programs are silent while a film plays";
+            add(d);
+        }
+        defs[oRow(LvKind::Choice, L"Audio renderer", 0, [](O*) { return CTvAudioOut::Renderer(); }, [](O*, int v) { CTvAudioOut::SetRenderer(v); },
+                  L"What sends the sound to the device. The settings below are for MPC Audio Renderer", [](O*) { return false; })].list = [] { return CTvAudioOut::Renderers(); };
+        head(2, L"MPC Audio Renderer", 0);
+        defs[oRow(LvKind::Choice, L"Sound device", 0, [](O* p) { return CTvAudioOut::Device(p); }, [](O* p, int v) { CTvAudioOut::SetDevice(p, v); },
+                  L"The device the sound goes to", notMpc)].list = [] { return CTvAudioOut::Devices(); };
+        defs[oRow(LvKind::Choice, L"WASAPI mode", 0, [](O* p) { return p->GetWasapiMode() == MODE_WASAPI_EXCLUSIVE ? 1 : 0; },
+                  [](O* p, int v) { p->SetWasapiMode(v ? MODE_WASAPI_EXCLUSIVE : MODE_WASAPI_SHARED); },
+                  L"Exclusive: straight to the device, without Windows' mixer. Bitstreams always go this way", notMpc)].names = { L"Shared", L"Exclusive" };
+        oRow(LvKind::Bool, L"Allow bit-exact output", 0, [](O* p) { return p->GetBitExactOutput() ? 1 : 0; }, [](O* p, int v) { p->SetBitExactOutput(v); },
+             L"In the film's own format where the device takes it; else in the one Windows is set to", notExclusive);
+        oRow(LvKind::Bool, L"Use system layout channels", 0, [](O* p) { return p->GetSystemLayoutChannels() ? 1 : 0; }, [](O* p, int v) { p->SetSystemLayoutChannels(v); },
+             L"On: always as many channels as Windows is set to, also for stereo", notExclusive);
+        head(2, L"Options", 1);
+        defs[oRow(LvKind::Choice, L"Device buffer", 1, [](O* p) { const int ms = p->GetDevicePeriod(); return ms == 0 ? 0 : ms == 100 ? 2 : 1; }, [](O* p, int v) { p->SetDevicePeriod(v * 50); },
+                  L"A longer one helps against dropouts", notMpc)].names = { L"Default", L"50 ms", L"100 ms" };
+        defs[oRow(LvKind::Choice, L"WASAPI method", 1, [](O* p) { return p->GetWasapiMethod() == PUSH ? 1 : 0; }, [](O* p, int v) { p->SetWasapiMethod(v ? PUSH : EVENT); },
+                  L"Push for devices that have trouble with Event", notMpc)].names = { L"Event", L"Push" };
+        oRow(LvKind::Bool, L"Release device when idle", 1, [](O* p) { return p->GetReleaseDeviceIdle() ? 1 : 0; }, [](O* p, int v) { p->SetReleaseDeviceIdle(v); },
+             L"Other programs can use the device while the film is paused", notMpc);
+        oRow(LvKind::Bool, L"Keep audio device active when paused", 1, [](O* p) { return p->GetPauseKeepActive() ? 1 : 0; }, [](O* p, int v) { p->SetPauseKeepActive(v); },
+             L"Sends inaudible noise, so the receiver doesn't switch off or swallow the first sound after a pause", [](O* p) { return !CTvAudioOut::IsMpc() || p->GetReleaseDeviceIdle(); });
+        oRow(LvKind::Bool, L"Don't fill channels when upmixing", 1, [](O* p) { return p->GetDummyChannels() ? 1 : 0; }, [](O* p, int v) { p->SetDummyChannels(v); },
+             L"With more channels going out than the film has, the others stay silent", notMpc);
+        oRow(LvKind::Bool, L"Stereo crossfeed (for headphones)", 1, [](O* p) { return p->GetCrossFeed() ? 1 : 0; }, [](O* p, int v) { p->SetCrossFeed(v); },
+             L"Mixes a little of each side into the other, more like speakers in a room", notMpc);
+        oRow(LvKind::Bool, L"Alternative check of supported format", 1, [](O* p) { return p->GetAltCheckFormat() ? 1 : 0; }, [](O* p, int v) { p->SetAltCheckFormat(v); },
+             L"Tries the format right away instead of asking first, for devices that answer wrong", notExclusive);
         return defs;
     }
+}
+
+CComPtr<IUnknown> CTvMenu::LavTarget(int page)
+{
+    if (page == 2) {
+        return CComPtr<IUnknown>(CTvAudioOut::Target(m_pMainFrame ? m_pMainFrame->m_graph.m_pGB : nullptr));
+    }
+    return CComPtr<IUnknown>(LavFilter(page == 1));
+}
+
+void CTvMenu::SetAudioAsFilm(IMpcAudioRendererFilter* p, bool on)
+{
+    CTvAudioOut::SetAsFilm(p, LavFilter(false), on);
+    LavSave(false); // its mixing is off then
+}
+
+// What the audio output page shows as playing now: one text, to see when it changes
+CStringW CTvMenu::AudioOutNow()
+{
+    const auto now = CTvAudioOut::Playing(m_pMainFrame ? m_pMainFrame->m_graph.m_pGB : nullptr);
+    return now.film + L"|" + now.sent + L"|" + now.windows;
 }
 
 CComPtr<IBaseFilter> CTvMenu::LavFilter(bool video)
@@ -4515,7 +4614,7 @@ void CTvMenu::LavStep(int defIndex, int dir)
         return;
     }
     const LavDef& d = defs[defIndex];
-    CComPtr<IBaseFilter> pBF = LavFilter(d.page == 1);
+    const CComPtr<IUnknown> pBF = LavTarget(d.page);
     int v = 0;
     if (!pBF || !d.get(pBF, v)) {
         return;
@@ -4523,7 +4622,7 @@ void CTvMenu::LavStep(int defIndex, int dir)
     if (d.kind == LvKind::Bool) {
         v = v ? 0 : 1;
     } else if (d.kind == LvKind::Choice) {
-        const int n = static_cast<int>(d.names.size());
+        const int n = std::max(1, static_cast<int>(LavNames(d).size()));
         v = ((v + dir) % n + n) % n;
     } else if (d.kind == LvKind::Int) {
         v = std::clamp(v + dir * d.step, d.minV, d.maxV);
@@ -4542,9 +4641,13 @@ void CTvMenu::LavStep(int defIndex, int dir)
 void CTvMenu::LavSet(int defIndex, int value)
 {
     const LavDef& d = LavDefs()[defIndex];
-    if (CComPtr<IBaseFilter> pBF = LavFilter(d.page == 1)) {
+    if (const CComPtr<IUnknown> pBF = LavTarget(d.page)) {
         d.set(pBF, value);
-        LavSave(d.page == 1);
+        if (d.page == 2) {
+            CComQIPtr<IMpcAudioRendererFilter>(pBF)->Apply(); // saves them
+        } else {
+            LavSave(d.page == 1);
+        }
     }
 }
 
@@ -5019,7 +5122,7 @@ float CTvMenu::SliderPosFor(int key)
     if (key >= kSliderLav) {
         const LavDef& d = LavDefs()[key - kSliderLav];
         int v = 0;
-        CComPtr<IBaseFilter> pBF = LavFilter(d.page == 1);
+        const CComPtr<IUnknown> pBF = LavTarget(d.page);
         if (!pBF || !d.get(pBF, v)) {
             return 0.0f;
         }
@@ -5052,7 +5155,7 @@ bool CTvMenu::SliderSetFrom(int key, float pos)
         const int def = key - kSliderLav;
         const LavDef& d = LavDefs()[def];
         int cur = 0;
-        CComPtr<IBaseFilter> pBF = LavFilter(d.page == 1);
+        const CComPtr<IUnknown> pBF = LavTarget(d.page);
         if (!pBF || !d.get(pBF, cur)) {
             return false;
         }
@@ -7564,6 +7667,7 @@ void CTvMenu::OnMediaLoaded(CMainFrame* pMainFrame)
     CTvMediaServer::Instance().OnMediaLoaded(pMainFrame); // a Jellyfin / Emby stream: resume and report (any mode)
     m_nLoadedRenderer = AfxGetAppSettings().iDSVideoRendererType; // what this file plays with (Video page)
     m_nLoadedSubRenderer = static_cast<int>(AfxGetAppSettings().GetSubtitleRenderer());
+    m_strLoadedAudioRenderer = AfxGetAppSettings().SelectedAudioRenderer();
     WatchVsFilterHdr(true);
     m_bMadVrLooked = false;
     m_nextState = NextState::None;
@@ -8711,6 +8815,7 @@ void CTvMenu::RemoveNow()
     PickerLeave();
     StopTick();
     m_bOpen = false;
+    CTvAudioOut::Forget();
     if ((m_bDragSeek || m_bSliderCapture) && m_pMainFrame && m_pMainFrame->m_pVideoWnd && ::GetCapture() == m_pMainFrame->m_pVideoWnd->m_hWnd) {
         ::ReleaseCapture(); // closed in the middle of a seek drag
     }
@@ -8912,6 +9017,12 @@ void CTvMenu::Back()
     if (m_bMadVrCompact) {
         // the small live-adjust strip: back to the full madVR list, same row
         SetMadVrCompact(false);
+        return;
+    }
+    if (m_page == Page::Lav && m_nLavPage == 2) {
+        m_nLavPage = 0; // it is a part of LAV Audio's page
+        m_bForceTransition = true;
+        ShowPage(Page::Lav, m_nLavFocus);
         return;
     }
     if (!m_crumbs.empty() && (m_page == Page::Lav || m_page == Page::MenuShape || (m_page == Page::MadVR && m_nMadVrSub == MvRoot))) {
@@ -9954,8 +10065,31 @@ void CTvMenu::BuildRowsContent()
         case Page::Lav: {
             // LAV Audio / Video: two columns like LAV's own page; options this LAV doesn't have
             // are left out, and headings only appear above something
-            const bool video = (m_nLavPage == 1);
-            CComPtr<IBaseFilter> pBF = LavFilter(video);
+            const bool video = (m_nLavPage == 1), output = (m_nLavPage == 2);
+            const CComPtr<IUnknown> pBF = LavTarget(m_nLavPage);
+            const auto openOutput = [&](int col) { // from LAV Audio's page
+                Row head;
+                head.kind = RowKind::Heading;
+                head.text = L"Output";
+                head.col = col;
+                m_rows.push_back(head);
+                Row open;
+                open.kind = RowKind::OpenLav;
+                open.data = 2;
+                open.col = col;
+                open.text = L"Audio output";
+                open.value = CTvAudioOut::Summary(pMF->m_graph.m_pGB, LavFilter(false));
+                m_rows.push_back(open);
+            };
+            bool opener = (m_nLavPage == 0);
+            if (output && pMF->GetLoadState() == MLS::LOADED && m_strLoadedAudioRenderer != CStringW(AfxGetAppSettings().SelectedAudioRenderer())) {
+                Row reopen;
+                reopen.kind = RowKind::ReopenToApply;
+                reopen.text = L"Restart playback to apply";
+                reopen.icon = L"\xE72C"; // refresh
+                reopen.help = L"Reopens this file at the same place with the new renderer";
+                m_rows.push_back(reopen);
+            }
             if (!pBF) {
                 Row info;
                 info.kind = RowKind::Info;
@@ -9970,6 +10104,10 @@ void CTvMenu::BuildRowsContent()
                     const LavDef& d = defs[i];
                     if (d.page != m_nLavPage) {
                         continue;
+                    }
+                    if (opener && d.col == 1) {
+                        openOutput(1);
+                        opener = false;
                     }
                     if (d.kind == LvKind::Heading) {
                         pendingHead = Row();
@@ -9996,27 +10134,58 @@ void CTvMenu::BuildRowsContent()
                     if (d.kind == LvKind::Bool) {
                         text = v ? L"On" : L"Off";
                     } else if (d.kind == LvKind::Choice) {
-                        text = (v >= 0 && v < static_cast<int>(d.names.size())) ? CStringW(TvText(d.names[v])) : CStringW(L"?");
+                        const auto names = LavNames(d);
+                        text = (v >= 0 && v < static_cast<int>(names.size())) ? names[v] : CStringW(L"?");
                         if (video && wcscmp(d.label, L"Hardware decoder") == 0 && v > 0) {
                             const DWORD support = CComQIPtr<ILAVVideoSettings>(pBF)->CheckHWAccelSupport(static_cast<LAVHWAccel>(v));
-                            text += TvText(support == 0 ? L" (not available)" : LavActiveHw(pBF) == v ? L" (in use)" : L"");
+                            text += TvText(support == 0 ? L" (not available)" : LavActiveHw(CComQIPtr<IBaseFilter>(pBF)) == v ? L" (in use)" : L"");
                         }
                     } else {
                         text.Format(L"%d%s", v, d.unit);
                     }
                     int dep = 0;
-                    r.faded = d.fadeUnless >= 0 && defs[d.fadeUnless].get(pBF, dep) && dep == 0;
+                    r.faded = (d.fadeUnless >= 0 && defs[d.fadeUnless].get(pBF, dep) && dep == 0) || (d.faded && d.faded(pBF));
+                    r.help = d.help;
                     if (d.kind == LvKind::Bool) {
                         r.toggle = v ? 1 : 0; // drawn as a switch
                     }
                     r.value.Format(L"%s  %s  %s", kTriLeft, text.GetString(), kTriRight); // arrows hidden while faded
                     m_rows.push_back(r);
                 }
+                if (output) {
+                    const auto now = CTvAudioOut::Playing(pMF->m_graph.m_pGB);
+                    m_strAudioOutSeen = now.film + L"|" + now.sent + L"|" + now.windows;
+                    const std::pair<LPCWSTR, const CStringW*> lines[] = { { L"The film", &now.film }, { L"Sent to the device", &now.sent }, { L"Windows is set to", &now.windows } };
+                    Row head;
+                    head.kind = RowKind::Heading;
+                    head.text = L"Playing now";
+                    for (const auto& line : lines) {
+                        if (!line.second->IsEmpty()) {
+                            if (!head.text.IsEmpty()) {
+                                m_rows.push_back(head);
+                                head.text.Empty();
+                            }
+                            Row r;
+                            r.kind = RowKind::Info;
+                            r.text = line.first;
+                            r.value = *line.second;
+                            r.skip = true;
+                            m_rows.push_back(r);
+                        }
+                    }
+                    break;
+                }
                 Row note;
                 note.kind = RowKind::Info;
                 note.col = 1;
                 note.text = L"Some changes apply from the next file";
                 m_rows.push_back(note);
+            }
+            if (opener) {
+                openOutput(0); // nothing plays: the output can be set up all the same
+            }
+            if (output) {
+                break;
             }
             Row window;
             window.kind = RowKind::LavAction;
@@ -11567,13 +11736,14 @@ void CTvMenu::OpenChoices(const Row& row)
         }
     } else if (row.kind == RowKind::LavSetting) {
         const LavDef& d = LavDefs()[row.data];
-        CComPtr<IBaseFilter> pBF = LavFilter(d.page == 1);
+        const CComPtr<IUnknown> pBF = LavTarget(d.page);
         if (!pBF || !d.get(pBF, current)) {
             return;
         }
-        const int active = wcscmp(d.label, L"Hardware decoder") == 0 ? LavActiveHw(pBF) : -1;
-        for (int i = 0; i < static_cast<int>(d.names.size()); i++) {
-            add(i, CStringW(TvText(d.names[i])) + (i == active ? TvText(L" (in use)") : L""));
+        const int active = wcscmp(d.label, L"Hardware decoder") == 0 ? LavActiveHw(CComQIPtr<IBaseFilter>(pBF)) : -1;
+        const auto names = LavNames(d);
+        for (int i = 0; i < static_cast<int>(names.size()); i++) {
+            add(i, names[i] + (i == active ? TvText(L" (in use)") : L""));
         }
     } else if (row.kind == RowKind::VideoRenderer) {
         current = AfxGetAppSettings().iDSVideoRendererType;
@@ -11727,6 +11897,13 @@ void CTvMenu::Activate()
             OpenChild(Page::Options, 0);
             break;
         case RowKind::OpenLav:
+            if (row.data == 2) {
+                m_nLavFocus = m_nFocus;
+                m_nLavPage = 2;
+                m_bForceTransition = true; // the same page type, other content
+                ShowPage(Page::Lav, 1);
+                break;
+            }
             m_nLavPage = row.data;
             OpenChild(Page::Lav, 1); // row 0 is a heading
             break;
@@ -12885,7 +13062,12 @@ void CTvMenu::OnTick()
             Close();
             return;
         }
-        if (m_page == Page::Updates && !rendered && CTvUpdate::Instance().Revision() != m_nUpdateSeen) {
+        bool audioOut = false;
+        if (m_page == Page::Lav && m_nLavPage == 2 && !rendered && GetTickCount64() - m_nAudioOutAsked > 500) {
+            m_nAudioOutAsked = GetTickCount64();
+            audioOut = AudioOutNow() != m_strAudioOutSeen;
+        }
+        if (audioOut || (m_page == Page::Updates && !rendered && CTvUpdate::Instance().Revision() != m_nUpdateSeen)) {
             // an answer, or the download went on: the highlight stays on its row
             const Row was = m_nFocus < static_cast<int>(m_rows.size()) ? m_rows[m_nFocus] : Row();
             BuildRows();
@@ -13334,7 +13516,7 @@ bool CTvMenu::PageHasHelp() const
     if (m_page == Page::OptionsSection || m_page == Page::SubStyle || m_page == Page::SubTexture || m_page == Page::MenuShape || m_page == Page::Backup || m_page == Page::BackupRestore || m_page == Page::Updates) {
         return true;
     }
-    return (m_page == Page::MadVR || m_page == Page::Profiles || m_page == Page::Choices) && std::any_of(m_rows.begin(), m_rows.end(), [](const Row& r) { return !r.help.IsEmpty(); });
+    return (m_page == Page::MadVR || m_page == Page::Lav || m_page == Page::Profiles || m_page == Page::Choices) && std::any_of(m_rows.begin(), m_rows.end(), [](const Row& r) { return !r.help.IsEmpty(); });
 }
 
 int CTvMenu::MaxRows() const
@@ -13976,7 +14158,7 @@ void CTvMenu::RenderPanel()
                                                   : m_typeFor == TypeFor::GroupName ? L"Profile group name"
                                                   : m_typeFor == TypeFor::RunOn ? L"Command line to execute when this profile is activated"
                                                                                 : L"Command line to execute when this profile is deactivated")
-                    : m_page == Page::Lav ? (m_nLavPage == 1 ? L"LAV Video decoder" : L"LAV Audio decoder")
+                    : m_page == Page::Lav ? (m_nLavPage == 1 ? L"LAV Video decoder" : m_nLavPage == 2 ? L"Audio output" : L"LAV Audio decoder")
                     : m_page == Page::Video ? L"Video"
                     : m_page == Page::Advanced ? L"Advanced (mouse)"
                     : m_page == Page::Backup ? L"Backup and restore"

@@ -23,6 +23,7 @@
 #include "FGFilterLAV.h"
 #include "PathUtils.h"
 #include "DSUtil.h"
+#include "moreuuids.h"
 #include "BaseClasses/streams.h"
 #include "LAVFilters/src/include/LAVSplitterSettings.h"
 #include "LAVFilters/src/include/LAVVideoSettings.h"
@@ -34,6 +35,7 @@
 #include <process.h>
 #include <atomic>
 #include <cmath>
+#include <thread>
 #include <mvrInterfaces.h>
 #include <initguid.h>
 #include "LAVFilters/src/include/IMediaSideData.h"
@@ -49,6 +51,8 @@ namespace
     // While the place keeps moving (Effort::smooth): no more than one picture in this time, and in this many times what one takes
     constexpr struct { ULONGLONG ms; int times; } kPace[] = { { 200, 4 }, { 60, 2 }, { 0, 0 } };
     constexpr DWORD kFrameMs = 6000;       // longest wait for one picture
+    constexpr DWORD kRestMs = 120;         // the place has to rest this long before the frames up to it are decoded
+    constexpr REFERENCE_TIME kNear = 20000; // 2 ms: times are rounded differently
     constexpr ULONGLONG kLookMs = 1500;    // madVR's tone mapping follows the scene: looked at again after this
     constexpr float kGamma = 2.2f;
 #ifdef _WIN64
@@ -598,7 +602,7 @@ namespace
             m_evDone.Reset();
             return false;
         }
-        std::shared_ptr<CTvThumbs::Picture> Take()
+        std::shared_ptr<CTvThumbs::Picture> Take() // at: its time
         {
             CAutoLock lock(&m_csPicture);
             return std::move(m_picture);
@@ -644,6 +648,8 @@ namespace
             }
             auto picture = std::make_shared<CTvThumbs::Picture>();
             if (m_format.stride > 0 && MakePicture(sample, m_format, m_nWidth, m_nRotation, m_look, m_gamut, m_bPq, *picture)) {
+                REFERENCE_TIME start = 0, stop = 0;
+                picture->at = m_pInputPin->CurrentStartTime() + (SUCCEEDED(sample->GetTime(&start, &stop)) ? start : 0);
                 m_picture = std::move(picture);
                 Done();
             } // (else the end of the stream says so)
@@ -760,6 +766,7 @@ namespace
         CBasePin* GetPin(int n) override { return n == 0 ? static_cast<CBasePin*>(&m_in) : n == 1 ? &m_out : nullptr; }
 
         std::atomic<bool> m_bOnlyOne = true;        // off: all frames from the key frame on, for streams whose key frame alone gives no picture
+        std::atomic<bool> m_bToPlace = false;       // the frames from the key frame up to the asked place (the decoder shows the first one there)
         std::atomic<REFERENCE_TIME> m_rtKeyFrame = 0; // the time of the one it stopped at
         CAMEvent m_evStopped;                       // it holds a key frame, or the file ended without one
 
@@ -789,6 +796,56 @@ namespace
         }
 
     private:
+        // H.264, H.265: a frame that no other one is made from. Before the place it needs no decoding (often two of three)
+        bool NobodyNeeds(IMediaSample* sample)
+        {
+            const CMediaType& mt = m_in.Type();
+            const bool avc = mt.subtype == MEDIASUBTYPE_AVC1 || mt.subtype == MEDIASUBTYPE_H264 || mt.subtype == MEDIASUBTYPE_h264;
+            const bool hevc = mt.subtype == MEDIASUBTYPE_HEVC || mt.subtype == MEDIASUBTYPE_HVC1;
+            BYTE* p = nullptr;
+            const long size = sample->GetActualDataLength();
+            if ((!avc && !hevc) || mt.formattype != FORMAT_MPEG2Video || mt.cbFormat < sizeof(MPEG2VIDEOINFO) - sizeof(DWORD) || size < 8 || FAILED(sample->GetPointer(&p)) || !p) {
+                return false;
+            }
+            const bool startCodes = p[0] == 0 && p[1] == 0 && (p[2] == 1 || (p[2] == 0 && p[3] == 1));
+            const long prefix = static_cast<long>(reinterpret_cast<const MPEG2VIDEOINFO*>(mt.pbFormat)->dwFlags); // bytes of each length
+            if (!startCodes && (prefix < 1 || prefix > 4)) {
+                return false;
+            }
+            for (long i = 0; i + 6 < size;) { // its parts: the first one with picture data says it
+                if (startCodes) {
+                    if (p[i] != 0 || p[i + 1] != 0 || p[i + 2] != 1) {
+                        i++;
+                        continue;
+                    }
+                    i += 3;
+                }
+                ULONGLONG length = 0;
+                for (int k = 0; !startCodes && k < prefix; k++) {
+                    length = length << 8 | p[i++];
+                }
+                if (i + 1 >= size) {
+                    return false;
+                }
+                if (avc) {
+                    if (const int type = p[i] & 31; type >= 1 && type <= 5) {
+                        return (p[i] & 0x60) == 0;
+                    }
+                } else if (const int type = p[i] >> 1 & 63; type < 32) {
+                    const int layer = p[i + 1] & 7;
+                    m_nLayer = std::max(m_nLayer, layer);
+                    return type < 16 && type % 2 == 0 && layer >= m_nLayer; // (a higher layer can still be made from it)
+                }
+                if (!startCodes) {
+                    if (length > static_cast<ULONGLONG>(size - i)) {
+                        return false;
+                    }
+                    i += static_cast<long>(length);
+                }
+            }
+            return false;
+        }
+
         // (an error: at S_FALSE LAV Splitter first flushes and tries once more)
         static constexpr HRESULT kStopReading = VFW_E_WRONG_STATE;
 
@@ -812,7 +869,7 @@ namespace
                     return S_OK; // from the middle of a group of pictures
                 }
                 m_bStarted = true;
-                m_rtShift = SUCCEEDED(timed) && start < 0 ? -start : 0;
+                m_rtShift = SUCCEEDED(timed) && start < 0 && !m_bToPlace ? -start : 0;
                 m_rtKeyFrame = segment + (SUCCEEDED(timed) ? start : 0);
             }
             if (SUCCEEDED(timed)) {
@@ -820,7 +877,10 @@ namespace
                 stop += m_rtShift;
                 sample->SetTime(&start, timed == S_OK ? &stop : nullptr);
             }
-            if (m_bOnlyOne) {
+            if (m_bToPlace && timed == S_OK && start < 0 && NobodyNeeds(sample)) {
+                return S_OK;
+            }
+            if (m_bOnlyOne && !m_bToPlace) {
                 CAutoLock lock(&m_csKey);
                 m_bDone = true;
                 m_key = sample;
@@ -835,6 +895,7 @@ namespace
         COut m_out;
         std::atomic<bool> m_bStarted = false, m_bDone = false;
         int m_nSkipped = 0;
+        int m_nLayer = 0; // H.265: the highest temporal layer seen
         REFERENCE_TIME m_rtShift = 0;
         CCritSec m_csKey;
         CComPtr<IMediaSample> m_key;
@@ -912,7 +973,7 @@ namespace
             }
             settings->SetTrayIcon(FALSE);
             settings->SetHWAccel(gpu ? HWAccel_D3D11 : HWAccel_None); // (what the graphics card can't do, LAV does in software)
-            settings->SetNumThreads(1); // a single frame each time: more threads only cost time and memory
+            settings->SetNumThreads(std::clamp<DWORD>(std::thread::hardware_concurrency() / 2, 1, 4)); // a key frame alone is as fast with one, the way from it to a place three times as fast
             for (int i = 0; i < LAVOutPixFmt_NB; i++) {
                 settings->SetPixelFormat(static_cast<LAVOutPixFmts>(i), i == LAVOutPixFmt_NV12 || i == LAVOutPixFmt_P010);
             }
@@ -943,6 +1004,7 @@ namespace
             // Matroska, MP4, AVI: it goes to the key frame itself, so the first packet is enough. (In others it is found on the way)
             UINT count = 0;
             if (CComQIPtr<IKeyFrameInfo> info = source; info && SUCCEEDED(info->GetKeyFrameCount(count))) {
+                m_nReadAhead = 0;
                 SetReadAhead(0);
             }
             return control && seeking;
@@ -961,7 +1023,6 @@ namespace
                     std::sort(keys.begin(), keys.end());
                 }
             }
-            constexpr REFERENCE_TIME kNear = 20000; // 2 ms: times are rounded differently
             const auto next = std::upper_bound(keys.begin(), keys.end(), rt);
             return next != keys.begin() && next != keys.end() && std::abs(*(next - 1) - from) <= kNear ? std::max(rt, *next - 1) : rt;
         }
@@ -972,6 +1033,9 @@ namespace
         {
             sink->m_nWidth = width;
             sink->m_nRotation = rotation;
+            if (gate->m_bToPlace.exchange(false)) {
+                SetReadAhead(m_nReadAhead);
+            }
             for (;;) {
                 const int seek = sink->Seeks() + (m_bRunning ? 1 : 0); // (not running yet: nothing to flush)
                 REFERENCE_TIME to = rt != m_rtLast ? rt : rt + 1; // the same place again would not be a seek
@@ -1008,14 +1072,44 @@ namespace
                 } while (!sink->IsDone(seek));
                 gate->Enough();
                 if (auto picture = sink->Take()) {
-                    from = picture->from = std::max<REFERENCE_TIME>(0, gate->m_rtKeyFrame);
+                    from = picture->at = picture->from = std::max<REFERENCE_TIME>(0, gate->m_rtKeyFrame);
                     return picture;
                 }
                 if (!gate->m_bOnlyOne.exchange(false)) {
                     return nullptr; // the end of the file
                 }
+                SetReadAhead(m_nReadAhead = 1);
+            }
+        }
+
+        // The frame the film shows after a jump to this place. Nothing if another one is wanted meanwhile (wake)
+        std::shared_ptr<CTvThumbs::Picture> Exact(REFERENCE_TIME place, int width, int rotation, HANDLE abort, HANDLE wake)
+        {
+            sink->m_nWidth = width;
+            sink->m_nRotation = rotation;
+            if (!gate->m_bToPlace.exchange(true)) {
                 SetReadAhead(1);
             }
+            const int seek = sink->Seeks() + (m_bRunning ? 1 : 0);
+            REFERENCE_TIME to = place != m_rtLast ? place : std::max<REFERENCE_TIME>(0, place - 1);
+            m_rtLast = to;
+            if (FAILED(seeking->SetPositions(&to, AM_SEEKING_AbsolutePositioning, nullptr, AM_SEEKING_NoPositioning))) {
+                return nullptr;
+            }
+            if (!m_bRunning) {
+                m_bRunning = SUCCEEDED(control->Pause());
+            }
+            const ULONGLONG until = GetTickCount64() + kFrameMs;
+            const HANDLE wait[] = { sink->m_evDone, abort, wake };
+            do {
+                const ULONGLONG now = GetTickCount64();
+                if (now >= until || WaitForMultipleObjects(3, wait, FALSE, static_cast<DWORD>(until - now)) != WAIT_OBJECT_0) {
+                    gate->Enough();
+                    return nullptr;
+                }
+            } while (!sink->IsDone(seek));
+            gate->Enough();
+            return sink->Take();
         }
 
         void Close()
@@ -1069,6 +1163,7 @@ namespace
             return false;
         }
 
+        DWORD m_nReadAhead = 1; // for the key frames alone
         bool m_bRunning = false;
         bool m_bKeysRead = false;
         REFERENCE_TIME m_rtLast = -1;
@@ -1103,14 +1198,24 @@ bool CTvThumbs::CanShow(const CStringW& path)
 const CTvThumbs::Picture* CTvThumbs::Find(REFERENCE_TIME rt) const
 {
     for (const auto& p : m_cache) {
-        if (rt >= p->from && rt <= p->to) {
+        if (!p->exact && rt >= p->from && rt <= p->to) {
             return p.get();
         }
     }
     return nullptr;
 }
 
-void CTvThumbs::Want(const CStringW& path, REFERENCE_TIME rt, int width, int rotation, const Display& display, const Effort& effort)
+const CTvThumbs::Picture* CTvThumbs::FindExact(REFERENCE_TIME place) const
+{
+    for (const auto& p : m_cache) { // (an exact one that isn't right any more: to is before from)
+        if (p->to >= p->from && std::abs((p->exact ? p->from : p->at) - place) <= kNear) {
+            return p.get();
+        }
+    }
+    return nullptr;
+}
+
+void CTvThumbs::Want(const CStringW& path, REFERENCE_TIME rt, REFERENCE_TIME place, int width, int rotation, const Display& display, const Effort& effort)
 {
     std::lock_guard<std::mutex> lock(m_lock);
     if (path == m_failed && !path.IsEmpty()) {
@@ -1134,19 +1239,30 @@ void CTvThumbs::Want(const CStringW& path, REFERENCE_TIME rt, int width, int rot
     m_display = display;
     m_effort = effort;
     m_rtWant = rt;
+    m_rtPlace = place;
     SetEvent(m_hWake);
 }
 
-std::shared_ptr<const CTvThumbs::Picture> CTvThumbs::Get(REFERENCE_TIME rt)
+std::shared_ptr<const CTvThumbs::Picture> CTvThumbs::Get(REFERENCE_TIME rt, REFERENCE_TIME place, const Picture* shown)
 {
     std::lock_guard<std::mutex> lock(m_lock);
-    const Picture* found = Find(rt);
+    const Picture* found = place >= 0 ? FindExact(place) : nullptr;
+    if (!found) {
+        found = Find(rt);
+        if (found && place >= 0) { // on the way from place to place the picture doesn't go back to the key frame in between
+            for (const auto& p : m_cache) {
+                if ((p->to >= p->from || p.get() == shown) && p->at > found->at && p->at <= place) {
+                    found = p.get();
+                }
+            }
+        }
+    }
     for (const auto& p : m_cache) {
-        if (!found || p.get() == found) {
+        if (p.get() == (found ? found : shown)) {
             return p;
         }
     }
-    return nullptr;
+    return m_cache.empty() ? nullptr : m_cache.front(); // (nothing shown yet, or it made room for newer ones)
 }
 
 void CTvThumbs::Close(DWORD waitMs)
@@ -1193,7 +1309,8 @@ void CTvThumbs::Run()
                 WaitForSingleObject(m_hAbort, static_cast<DWORD>(paced - now));
             }
             CStringW path;
-            REFERENCE_TIME rt;
+            REFERENCE_TIME rt, place;
+            bool haveKey = false;
             int width, rotation;
             Display display; // (gone before the file counts as closed)
             Effort effort;
@@ -1201,6 +1318,7 @@ void CTvThumbs::Run()
                 std::lock_guard<std::mutex> lock(m_lock);
                 path = m_path;
                 rt = m_rtWant;
+                place = m_rtPlace;
                 width = m_nWidth;
                 rotation = m_nRotation;
                 effort = m_effort;
@@ -1209,7 +1327,11 @@ void CTvThumbs::Run()
                     display = m_display;
                 }
                 ResetEvent(m_hAbort); // it did its work: nothing is being read here
-                if (rt >= 0 && Find(rt)) {
+                if (place >= 0 && FindExact(place)) {
+                    place = -1;
+                }
+                haveKey = rt >= 0 && Find(rt);
+                if (haveKey && place < 0) {
                     rt = -1; // had it before
                 }
                 if (rt >= 0) {
@@ -1257,8 +1379,32 @@ void CTvThumbs::Run()
             display.madVr.Release();
             reader->sink->SetLook(look, display.gamut, display.pq);
             const auto same = [&](REFERENCE_TIME time) { // a picture of that key frame that is still right, m_lock held
-                return std::find_if(m_cache.begin(), m_cache.end(), [&](const auto& p) { return p->from == time && p->to >= p->from; });
+                return std::find_if(m_cache.begin(), m_cache.end(), [&](const auto& p) { return !p->exact && p->from == time && p->to >= p->from; });
             };
+            const auto keep = [&](std::shared_ptr<Picture> picture) { // m_lock held
+                m_cache.push_front(std::move(picture));
+                size_t bytes = 0;
+                for (size_t i = 0; i < m_cache.size(); i++) {
+                    bytes += m_cache[i]->px.size() * sizeof(DWORD);
+                    if (i > 0 && bytes > kCacheBytes) {
+                        m_cache.resize(i);
+                        break;
+                    }
+                }
+            };
+            if (haveKey) { // only the place itself is missing
+                if (WaitForSingleObject(m_hWake, kRestMs) == WAIT_TIMEOUT) {
+                    if (auto picture = reader->Exact(place, width, rotation, m_hAbort, m_hWake)) {
+                        std::lock_guard<std::mutex> lock(m_lock);
+                        if (m_path == path && m_nWidth == width && m_nRotation == rotation) {
+                            picture->exact = true;
+                            picture->from = picture->to = place;
+                            keep(std::move(picture));
+                        }
+                    }
+                }
+                continue;
+            }
             REFERENCE_TIME from = -1;
             const ULONGLONG started = GetTickCount64();
             auto picture = reader->At(rt, width, rotation, m_hAbort, [&](REFERENCE_TIME time) {
@@ -1276,20 +1422,15 @@ void CTvThumbs::Run()
             if (picture && m_path == path && m_nWidth == width && m_nRotation == rotation) {
                 picture->to = reader->LastPlaceOf(picture->from, rt);
                 picture->from = std::min(picture->from, rt);
-                auto known = std::find_if(m_cache.begin(), m_cache.end(), [&](const auto& p) { return p->from == picture->from; });
+                auto known = std::find_if(m_cache.begin(), m_cache.end(), [&](const auto& p) { return !p->exact && p->from == picture->from; });
                 if (known != m_cache.end()) { // the same key frame for a later place
                     picture->to = std::max(picture->to, (*known)->to);
                     m_cache.erase(known);
                 }
-                m_cache.push_front(std::move(picture));
-                size_t bytes = 0;
-                for (size_t i = 0; i < m_cache.size(); i++) {
-                    bytes += m_cache[i]->px.size() * sizeof(DWORD);
-                    if (i > 0 && bytes > kCacheBytes) {
-                        m_cache.resize(i);
-                        break;
-                    }
-                }
+                keep(std::move(picture));
+            }
+            if (place >= 0 && m_rtWant < 0 && m_path == path && Find(rt) && !FindExact(place)) {
+                m_rtWant = rt; // the key frame is there: now the place itself
             }
         }
     }

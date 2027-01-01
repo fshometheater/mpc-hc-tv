@@ -179,8 +179,8 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
     // MPC-HC's own jump keys: the nearest keyframe within 30 % of the jump (at most 10 s); with "allow inaccurate fast seek" up to 20 s on
     // in the jump's direction or half the jump back. The decoder then shows the picture at once
     // instead of decoding up from the keyframe before. Files under a minute, Shift held: exact.
-    // before: only one at or before the target
-    REFERENCE_TIME FastSeekTarget(CMainFrame* pMF, REFERENCE_TIME target, REFERENCE_TIME jump, bool before = false)
+    // before: only one at or before the target. most: not further off than this
+    REFERENCE_TIME FastSeekTarget(CMainFrame* pMF, REFERENCE_TIME target, REFERENCE_TIME jump, bool before = false, REFERENCE_TIME most = 100000000LL)
     {
         const CAppSettings& s = AfxGetAppSettings();
         if (!s.bFastSeek || jump == 0 || pMF->GetDur() < 600000000LL || GetKeyState(VK_SHIFT) < 0) {
@@ -191,7 +191,7 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
             fwd = jump > 0 ? 200000000LL : -jump / 2;
             back = jump > 0 ? jump / 2 : 200000000LL;
         } else {
-            fwd = back = std::min<REFERENCE_TIME>(100000000LL, std::abs(jump) * 3 / 10);
+            fwd = back = std::min<REFERENCE_TIME>(most, std::abs(jump) * 3 / 10);
         }
         const REFERENCE_TIME key = pMF->GetClosestKeyFrame(target, before ? 0 : fwd, back);
         if (g_perfOn) {
@@ -1051,7 +1051,7 @@ constexpr char kThumbOsdName[] = "MPC-HC.TvSeekPicture";
             case TvOpt::SkipFwdSec: return L"How far the skip forward button goes";
             case TvOpt::ShowOnSeek: return L"What Left / Right show while seeking during playback";
             case TvOpt::SeekMode: return L"Jump once you stop pressing, on every press, or only when you press OK (Back cancels)";
-            case TvOpt::SeekExact: return L"Fast: a key frame near the place, the film goes on at once. Exact: the very place, but it can take longer and stutter at first";
+            case TvOpt::SeekExact: return L"Fast: the film goes on at once; in 4K it starts at a key frame near the place. Exact: always the very place, but it can take longer and stutter at first";
             case TvOpt::SeekStepSec: return L"How far one Left / Right press moves";
             case TvOpt::HoldSpeedup: return L"Holding Left / Right moves faster the longer it's held";
             case TvOpt::SmoothScrub: return L"Holding Left / Right glides the preview; off for slower PCs";
@@ -12453,8 +12453,9 @@ void CTvMenu::FinishSeek()
 // A film has a whole picture (key frame) only every few seconds; for any other place the decoder first works its way up from
 // the one before, and with 4K the film stands still and then stutters for that long. So a jump goes to a key frame near the
 // place: with the preview picture the one that shows (at or before the place), else the nearest. A chapter's start and the
-// film's end stay exact.
-REFERENCE_TIME CTvMenu::LandingPlace(REFERENCE_TIME target, REFERENCE_TIME jump) const
+// film's end stay exact. Up to 1080p working up to the place takes hardly longer than the jump itself, so only a key frame
+// within a second counts there. rough: as with 4K (the film following the mouse)
+REFERENCE_TIME CTvMenu::LandingPlace(REFERENCE_TIME target, REFERENCE_TIME jump, bool rough) const
 {
     if (target >= m_pMainFrame->GetDur()) {
         return target;
@@ -12464,7 +12465,13 @@ REFERENCE_TIME CTvMenu::LandingPlace(REFERENCE_TIME target, REFERENCE_TIME jump)
             return target;
         }
     }
-    return FastSeekTarget(m_pMainFrame, target, jump, CTvMode::IsOn(TvOpt::SeekThumb));
+    return FastSeekTarget(m_pMainFrame, target, jump, CTvMode::IsOn(TvOpt::SeekThumb), rough || !IsLightVideo() ? 100000000LL : 10000000LL);
+}
+
+bool CTvMenu::IsLightVideo() const
+{
+    const CSize size = m_pMainFrame->GetVideoSize();
+    return size.cx > 0 && size.cx * size.cy <= 2200000; // (1920 x 1088, and what a picture shape makes of it)
 }
 
 // With the mouse the film may land as far off as with MPC-HC's own seek bar: up to a 30th of the film (FastSeekTarget)
@@ -12502,7 +12509,15 @@ void CTvMenu::DragSeekNow(bool force)
     if (m_rtPreview < 0 || (!force && now - m_nLastDragSeek < kDragSeekMs)) {
         return;
     }
-    const REFERENCE_TIME target = LandingPlace(m_rtPreview, DragJump());
+    if (m_rtDragSought < 0) {
+        m_rtDragFrom = m_rtPreview;
+    } else if (!force && m_rtDragFrom >= 0 && IsLightVideo()) {
+        if (std::abs(m_rtPreview - m_rtDragFrom) < m_pMainFrame->GetDur() / 300) {
+            return; // a click: the film is there already, a hand that isn't quite still doesn't count
+        }
+        m_rtDragFrom = -1;
+    }
+    const REFERENCE_TIME target = LandingPlace(m_rtPreview, DragJump(), m_rtDragSought >= 0);
     if (target == m_rtDragSought) {
         return; // same key frame as last time
     }
@@ -12520,8 +12535,11 @@ void CTvMenu::DragSeekNow(bool force)
 void CTvMenu::EndDragSeek()
 {
     m_bDragSeek = false;
+    if (m_rtPreview >= 0 && m_rtDragFrom >= 0 && IsLightVideo()) {
+        m_rtPreview = m_rtDragFrom; // only a click: no second jump
+    }
     ApplySeek();
-    m_rtDragSought = -1;
+    m_rtDragSought = m_rtDragFrom = -1;
     if (m_bPausedForDrag) {
         m_bPausedForDrag = false;
         m_pMainFrame->MediaControlRun();
@@ -17535,7 +17553,9 @@ void CTvMenu::UpdateThumb()
     } else if (can && m_rtThumbLive < 0) {
         m_rtThumbLive = pMF->GetPos(); // the picture stays the same one while its options are changed
     }
-    const REFERENCE_TIME at = !can ? -1 : live ? m_rtThumbLive : m_rtPreview >= 0 ? m_rtPreview : bar ? m_rtHover : -1;
+    const REFERENCE_TIME target = !can ? -1 : live ? m_rtThumbLive : m_rtPreview >= 0 ? m_rtPreview : bar ? m_rtHover : -1;
+    const REFERENCE_TIME last = can ? std::max<REFERENCE_TIME>(0, pMF->GetDur() - 1000000) : 0; // (the very end has no picture: its last ones)
+    const REFERENCE_TIME at = std::min(target, last);
     const ULONGLONG now = GetTickCount64();
     const RECT outNow = can ? GetOutputRect(m_pOsd) : RECT {};
     if (can && (at >= 0 ? at != m_rtThumb || outNow.right - outNow.left != m_nThumbOutW : !m_bThumbWarm)) {
@@ -17552,14 +17572,16 @@ void CTvMenu::UpdateThumb()
             }
             display.madVr = m_pMadVr;
             display.gamut = MadVrSdrGamut();
-            CTvThumbs::Instance().Want(path, at >= 0 ? at : pMF->GetPos(), (out.right - out.left) * (live ? 30 : CTvMode::Get(TvOpt::SeekThumbSize)) / 100, // (live: the largest, drawn smaller)
+            // what the film shows after the jump: a key frame, or else the very place
+            m_rtThumbPlace = at < 0 || live ? at : std::min(last, LandingPlace(target, m_rtPreview >= 0 && !m_bDragSeek ? target - pMF->GetPos() : DragJump()));
+            CTvThumbs::Instance().Want(path, at >= 0 ? at : pMF->GetPos(), m_rtThumbPlace, (out.right - out.left) * (live ? 30 : CTvMode::Get(TvOpt::SeekThumbSize)) / 100, // (live: the largest, drawn smaller)
                                        (360 + pMF->m_geometry.m_iDefRotation) % 360, display, effort);
         }
     }
     if (at < 0) {
         m_rtThumb = -1;
     }
-    std::shared_ptr<const CTvThumbs::Picture> picture = m_rtThumb >= 0 ? CTvThumbs::Instance().Get(at) : nullptr;
+    std::shared_ptr<const CTvThumbs::Picture> picture = m_rtThumb >= 0 ? CTvThumbs::Instance().Get(at, m_rtThumbPlace, m_thumb.get()) : nullptr;
     const bool show = picture != nullptr;
     if (!show) {
         m_rcThumb = {};

@@ -771,6 +771,7 @@ private:
     float m_fThumbDrawn = -1.0f;
     ULONGLONG m_nThumbAt = 0;            // the last step of its fade
     REFERENCE_TIME m_rtThumb = -1;       // the place asked for last
+    REFERENCE_TIME m_rtThumbPlace = -1;  // where the film would go from there
     POINT m_ptThumb = {};                // its lower edge's centre
     POINT m_ptThumbShown = {};
     RECT m_rcThumb = {};                 // where it is, while it is wanted: the pause card goes above it
@@ -1029,11 +1030,13 @@ private:
     BarButton m_barButton = BarButton::PlayPause;
     REFERENCE_TIME m_rtPreview = -1;     // seek preview target, -1 = none
     REFERENCE_TIME m_rtDragSought = -1;  // mouse drag: last position actually sought
+    REFERENCE_TIME m_rtDragFrom = -1;    // where the button went down, until the mouse really moved
     ULONGLONG m_nLastDragSeek = 0;
     void DragSeekNow(bool force);        // mouse drag: live seek (throttled, key frames like MPC-HC's bar)
     void EndDragSeek();                  // mouse drag released: resume if paused for it
     REFERENCE_TIME DragJump() const;
-    REFERENCE_TIME LandingPlace(REFERENCE_TIME target, REFERENCE_TIME jump) const; // where a jump to target goes: a key frame near it
+    REFERENCE_TIME LandingPlace(REFERENCE_TIME target, REFERENCE_TIME jump, bool rough = false) const; // where a jump to target goes: a key frame near it
+    bool IsLightVideo() const;           // decoding up from a key frame takes no time to speak of
     bool m_bPausedForDrag = false;       // MPC-HC's "pause while dragging the seek bar"
     REFERENCE_TIME m_rtInstantTarget = -1; // last jump's target (positions lag a moment, see JumpBase)
     ULONGLONG m_nInstantAt = 0;

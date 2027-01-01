@@ -28,7 +28,8 @@
 
 // Small pictures of the film at any place, for the seek preview. The file is opened a second time (LAV Splitter
 // and LAV Video, without a renderer) on a thread of its own, only once pictures are asked for, and
-// closed again when none have been for a while. Each picture is the key frame at or before the asked place.
+// closed again when none have been for a while. Each picture is the key frame at or before the asked place; once that
+// rests and the film would go somewhere else from there, the frame at that place follows (decoded up from the key frame).
 // They look as the film does on the screen: with madVR, its own frame before and after its processing says what it
 // does to the brightness (tone mapping), and the colors go into the gamut it sends to the display. Without it HDR is
 // brought down to SDR in a fixed way.
@@ -38,6 +39,8 @@ public:
     struct Picture {
         int w = 0, h = 0;
         std::vector<DWORD> px;   // B G R X, top-down
+        REFERENCE_TIME at = 0;   // where it is in the film
+        bool exact = false;      // made for one place, not a key frame: from and to are that place
         REFERENCE_TIME from = 0; // the key frame's time
         REFERENCE_TIME to = 0;   // the latest place this key frame was found for
         bool pq = false;         // coded for madVR's HDR output (PQ, BT.2020)
@@ -61,10 +64,11 @@ public:
 
     static bool CanShow(const CStringW& path); // not for discs in a drive, live streams and transcoded ones
 
-    // The picture wanted next (the last one asked for counts). width: of the picture as it is shown
-    void Want(const CStringW& path, REFERENCE_TIME rt, int width, int rotation, const Display& display, const Effort& effort);
-    // The picture for this place, or the last one made while that is on its way. Null: none yet
-    std::shared_ptr<const Picture> Get(REFERENCE_TIME rt);
+    // The picture wanted next (the last one asked for counts). place: where the film would go from there, -1 = the key frame
+    // is enough. width: of the picture as it is shown
+    void Want(const CStringW& path, REFERENCE_TIME rt, REFERENCE_TIME place, int width, int rotation, const Display& display, const Effort& effort);
+    // The picture for this place, or shown (what is on the screen now, null: the last one made) while that is on its way. Null: none yet
+    std::shared_ptr<const Picture> Get(REFERENCE_TIME rt, REFERENCE_TIME place, const Picture* shown);
     void Close(DWORD waitMs);    // lets go of the file
 
 private:
@@ -73,7 +77,8 @@ private:
 
     static UINT __stdcall ThreadProc(void* self);
     void Run();
-    const Picture* Find(REFERENCE_TIME rt) const; // m_lock held
+    const Picture* Find(REFERENCE_TIME rt) const; // its key frame; m_lock held
+    const Picture* FindExact(REFERENCE_TIME place) const; // the very place; m_lock held
 
     std::mutex m_lock;
     HANDLE m_hThread = nullptr;
@@ -82,6 +87,7 @@ private:
     HANDLE m_hClosed = nullptr;  // no file open
     CStringW m_path;             // empty: none wanted
     REFERENCE_TIME m_rtWant = -1;
+    REFERENCE_TIME m_rtPlace = -1;
     int m_nWidth = 0;
     int m_nRotation = 0;
     Display m_display;
